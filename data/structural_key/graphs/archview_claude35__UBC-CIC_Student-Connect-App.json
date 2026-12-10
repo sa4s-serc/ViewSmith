@@ -1,0 +1,197 @@
+{
+ "nodes": [
+  "Frontend",
+  "Authentication",
+  "API Layer",
+  "Backend Services",
+  "Data Storage",
+  "End Users",
+  "Frontend::ReactJS PWA",
+  "Authentication::AWS Cognito",
+  "Authentication::SAML Integration",
+  "API Layer::GraphQL API",
+  "API Layer::CloudWatch Events",
+  "Backend Services::Events Data",
+  "Backend Services::News Data",
+  "Backend Services::Blogs Data",
+  "Backend Services::Athletics Data",
+  "Backend Services::Clubs Data",
+  "Backend Services::ES Hasher",
+  "Backend Services::Stream Handler",
+  "Data Storage::DynamoDB",
+  "Data Storage::Elasticsearch",
+  "Data Storage::Redis Cache",
+  "Data Storage::Data Lake"
+ ],
+ "entity_nodes": [
+  "End Users",
+  "Frontend::ReactJS PWA",
+  "Authentication::AWS Cognito",
+  "Authentication::SAML Integration",
+  "API Layer::GraphQL API",
+  "API Layer::CloudWatch Events",
+  "Backend Services::Events Data",
+  "Backend Services::News Data",
+  "Backend Services::Blogs Data",
+  "Backend Services::Athletics Data",
+  "Backend Services::Clubs Data",
+  "Backend Services::ES Hasher",
+  "Backend Services::Stream Handler",
+  "Data Storage::DynamoDB",
+  "Data Storage::Elasticsearch",
+  "Data Storage::Redis Cache",
+  "Data Storage::Data Lake"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Authentication",
+  "API Layer",
+  "Backend Services",
+  "Data Storage"
+ ],
+ "edges": [
+  [
+   "API Layer::CloudWatch Events",
+   "Backend Services::Athletics Data"
+  ],
+  [
+   "API Layer::CloudWatch Events",
+   "Backend Services::Blogs Data"
+  ],
+  [
+   "API Layer::CloudWatch Events",
+   "Backend Services::Clubs Data"
+  ],
+  [
+   "API Layer::CloudWatch Events",
+   "Backend Services::Events Data"
+  ],
+  [
+   "API Layer::CloudWatch Events",
+   "Backend Services::News Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Backend Services::Athletics Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Backend Services::Blogs Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Backend Services::Clubs Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Backend Services::Events Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Backend Services::News Data"
+  ],
+  [
+   "API Layer::GraphQL API",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::Athletics Data",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Backend Services::Athletics Data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::Blogs Data",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Backend Services::Blogs Data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::Clubs Data",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Backend Services::Clubs Data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::ES Hasher",
+   "Data Storage::Elasticsearch"
+  ],
+  [
+   "Backend Services::Events Data",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Backend Services::Events Data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::News Data",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Backend Services::News Data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Services::Stream Handler",
+   "Data Storage::Elasticsearch"
+  ],
+  [
+   "Data Storage::DynamoDB",
+   "Backend Services::Stream Handler"
+  ],
+  [
+   "Data Storage::Elasticsearch",
+   "Data Storage::Redis Cache"
+  ],
+  [
+   "End Users",
+   "Frontend::ReactJS PWA"
+  ],
+  [
+   "Frontend::ReactJS PWA",
+   "API Layer::GraphQL API"
+  ],
+  [
+   "Frontend::ReactJS PWA",
+   "Authentication::AWS Cognito"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Authentication::AWS Cognito",
+   "Authentication::SAML Integration"
+  ]
+ ],
+ "labels": {
+  "Frontend": "Frontend",
+  "Authentication": "Authentication",
+  "API Layer": "API Layer",
+  "Backend Services": "Backend Services",
+  "Data Storage": "Data Storage",
+  "End Users": "End Users",
+  "Frontend::ReactJS PWA": "ReactJS PWA",
+  "Authentication::AWS Cognito": "AWS Cognito",
+  "Authentication::SAML Integration": "SAML Integration",
+  "API Layer::GraphQL API": "GraphQL API",
+  "API Layer::CloudWatch Events": "CloudWatch Events",
+  "Backend Services::Events Data": "Events Data",
+  "Backend Services::News Data": "News Data",
+  "Backend Services::Blogs Data": "Blogs Data",
+  "Backend Services::Athletics Data": "Athletics Data",
+  "Backend Services::Clubs Data": "Clubs Data",
+  "Backend Services::ES Hasher": "ES Hasher",
+  "Backend Services::Stream Handler": "Stream Handler",
+  "Data Storage::DynamoDB": "DynamoDB",
+  "Data Storage::Elasticsearch": "Elasticsearch",
+  "Data Storage::Redis Cache": "Redis Cache",
+  "Data Storage::Data Lake": "Data Lake"
+ },
+ "notes": []
+}

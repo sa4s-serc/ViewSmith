@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "MVI ViewModel subsystem",
+  "UI subsystem",
+  "Actor",
+  "MVI ViewModel subsystem::ViewModels",
+  "MVI ViewModel subsystem::Presentation Layer",
+  "MVI ViewModel subsystem::Business Logic Layer",
+  "MVI ViewModel subsystem::Data Access Layer",
+  "MVI ViewModel subsystem::AppDatabase",
+  "UI subsystem::Compose UI",
+  "Actor::User"
+ ],
+ "entity_nodes": [
+  "MVI ViewModel subsystem::ViewModels",
+  "MVI ViewModel subsystem::Presentation Layer",
+  "MVI ViewModel subsystem::Business Logic Layer",
+  "MVI ViewModel subsystem::Data Access Layer",
+  "MVI ViewModel subsystem::AppDatabase",
+  "UI subsystem::Compose UI",
+  "Actor::User"
+ ],
+ "grouping_nodes": [
+  "MVI ViewModel subsystem",
+  "UI subsystem",
+  "Actor"
+ ],
+ "edges": [
+  [
+   "Actor::User",
+   "UI subsystem::Compose UI"
+  ],
+  [
+   "MVI ViewModel subsystem::Business Logic Layer",
+   "MVI ViewModel subsystem::Data Access Layer"
+  ],
+  [
+   "MVI ViewModel subsystem::Data Access Layer",
+   "MVI ViewModel subsystem::AppDatabase"
+  ],
+  [
+   "MVI ViewModel subsystem::Presentation Layer",
+   "MVI ViewModel subsystem::AppDatabase"
+  ],
+  [
+   "MVI ViewModel subsystem::Presentation Layer",
+   "MVI ViewModel subsystem::Business Logic Layer"
+  ],
+  [
+   "MVI ViewModel subsystem::ViewModels",
+   "MVI ViewModel subsystem::Business Logic Layer"
+  ],
+  [
+   "MVI ViewModel subsystem::ViewModels",
+   "MVI ViewModel subsystem::Presentation Layer"
+  ],
+  [
+   "UI subsystem::Compose UI",
+   "MVI ViewModel subsystem::ViewModels"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "MVI ViewModel subsystem": "MVI ViewModel subsystem",
+  "UI subsystem": "UI subsystem",
+  "Actor": "Actor",
+  "MVI ViewModel subsystem::ViewModels": "ViewModels",
+  "MVI ViewModel subsystem::Presentation Layer": "Presentation Layer",
+  "MVI ViewModel subsystem::Business Logic Layer": "Business Logic Layer",
+  "MVI ViewModel subsystem::Data Access Layer": "Data Access Layer",
+  "MVI ViewModel subsystem::AppDatabase": "AppDatabase",
+  "UI subsystem::Compose UI": "Compose UI",
+  "Actor::User": "User"
+ },
+ "notes": []
+}

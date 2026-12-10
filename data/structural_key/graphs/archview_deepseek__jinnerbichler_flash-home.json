@@ -1,0 +1,131 @@
+{
+ "nodes": [
+  "Home Automation System",
+  "Home Automation System::Coffee Machine System",
+  "IOTA Flash System",
+  "IOTA Flash System::Flash Servers",
+  "IOTA Flash System::IOTA Network",
+  "Data Storage",
+  "Home Assistant User",
+  "Home Automation System::Home Assistant",
+  "Home Automation System::MQTT Broker",
+  "Home Automation System::Coffee Machine System::Coffee Machine Client",
+  "Home Automation System::Coffee Machine System::Smart Coffee Machine",
+  "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+  "IOTA Flash System::Flash Servers::Provider Flash Server",
+  "IOTA Flash System::IOTA Network::IOTA IRI Node",
+  "IOTA Flash System::IOTA Network::Coordinator",
+  "IOTA Flash System::IOTA Network::Explorer",
+  "Data Storage::Coffee MongoDB",
+  "Data Storage::Provider MongoDB",
+  "Internet"
+ ],
+ "entity_nodes": [
+  "Home Assistant User",
+  "Home Automation System::Home Assistant",
+  "Home Automation System::MQTT Broker",
+  "Home Automation System::Coffee Machine System::Coffee Machine Client",
+  "Home Automation System::Coffee Machine System::Smart Coffee Machine",
+  "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+  "IOTA Flash System::Flash Servers::Provider Flash Server",
+  "IOTA Flash System::IOTA Network::IOTA IRI Node",
+  "IOTA Flash System::IOTA Network::Coordinator",
+  "IOTA Flash System::IOTA Network::Explorer",
+  "Data Storage::Coffee MongoDB",
+  "Data Storage::Provider MongoDB",
+  "Internet"
+ ],
+ "grouping_nodes": [
+  "Home Automation System",
+  "Home Automation System::Coffee Machine System",
+  "IOTA Flash System",
+  "IOTA Flash System::Flash Servers",
+  "IOTA Flash System::IOTA Network",
+  "Data Storage"
+ ],
+ "edges": [
+  [
+   "Home Assistant User",
+   "Home Automation System::Home Assistant"
+  ],
+  [
+   "Home Automation System::Coffee Machine System::Coffee Machine Client",
+   "Home Automation System::Coffee Machine System::Smart Coffee Machine"
+  ],
+  [
+   "Home Automation System::Coffee Machine System::Coffee Machine Client",
+   "IOTA Flash System::Flash Servers::Coffee Machine Flash Server"
+  ],
+  [
+   "Home Automation System::Home Assistant",
+   "Home Automation System::MQTT Broker"
+  ],
+  [
+   "Home Automation System::Home Assistant",
+   "Internet"
+  ],
+  [
+   "Home Automation System::MQTT Broker",
+   "Home Automation System::Coffee Machine System::Coffee Machine Client"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+   "Data Storage::Coffee MongoDB"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+   "IOTA Flash System::Flash Servers::Provider Flash Server"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+   "IOTA Flash System::IOTA Network::IOTA IRI Node"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Coffee Machine Flash Server",
+   "Internet"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Provider Flash Server",
+   "Data Storage::Provider MongoDB"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Provider Flash Server",
+   "IOTA Flash System::IOTA Network::IOTA IRI Node"
+  ],
+  [
+   "IOTA Flash System::Flash Servers::Provider Flash Server",
+   "Internet"
+  ],
+  [
+   "IOTA Flash System::IOTA Network::IOTA IRI Node",
+   "IOTA Flash System::IOTA Network::Coordinator"
+  ],
+  [
+   "IOTA Flash System::IOTA Network::IOTA IRI Node",
+   "IOTA Flash System::IOTA Network::Explorer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Home Automation System": "Home Automation System",
+  "Home Automation System::Coffee Machine System": "Coffee Machine System",
+  "IOTA Flash System": "IOTA Flash System",
+  "IOTA Flash System::Flash Servers": "Flash Servers",
+  "IOTA Flash System::IOTA Network": "IOTA Network",
+  "Data Storage": "Data Storage",
+  "Home Assistant User": "Home Assistant User",
+  "Home Automation System::Home Assistant": "Home Assistant",
+  "Home Automation System::MQTT Broker": "MQTT Broker",
+  "Home Automation System::Coffee Machine System::Coffee Machine Client": "Coffee Machine Client",
+  "Home Automation System::Coffee Machine System::Smart Coffee Machine": "Smart Coffee Machine",
+  "IOTA Flash System::Flash Servers::Coffee Machine Flash Server": "Coffee Machine Flash Server",
+  "IOTA Flash System::Flash Servers::Provider Flash Server": "Provider Flash Server",
+  "IOTA Flash System::IOTA Network::IOTA IRI Node": "IOTA IRI Node",
+  "IOTA Flash System::IOTA Network::Coordinator": "Coordinator",
+  "IOTA Flash System::IOTA Network::Explorer": "Explorer",
+  "Data Storage::Coffee MongoDB": "Coffee MongoDB",
+  "Data Storage::Provider MongoDB": "Provider MongoDB",
+  "Internet": "Internet"
+ },
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "key": "awslabs_benchmark-ai",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 4,
+ "summary_chunks": 12,
+ "summary_adapted": [
+  "4 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 13,
+ "summary_seconds": 14780.882,
+ "summary_prompt_tokens": 444283,
+ "summary_completion_tokens": 21421,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7287.748,
+ "codegen_prompt_tokens": 61588,
+ "codegen_completion_tokens": 3511,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_1.py\", line 107\n    bff >- kafka_cluster:Kinesis(\"CMD_SUBMIT\")\n    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 19658,
+   "completion_tokens": 1187,
+   "seconds": 3482.523
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_2.py\", line 105\n    bff >- kafka_cluster:Kinesis(\"CMD_SUBMIT\")\n    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 20979,
+   "completion_tokens": 1158,
+   "seconds": 2008.016
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_3.py\", line 105\n    bff >- kafka_cluster:Kinesis(\"CMD_SUBMIT\")\n    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 20951,
+   "completion_tokens": 1166,
+   "seconds": 1797.209
+  }
+ ]
+}

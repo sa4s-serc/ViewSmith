@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Readable small diagram, but every edge is a generic 'uses', two nodes (Warehouse Worker Service, Order Management) are disconnected, and node names give no description of their function."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "None of the ground-truth Unity scripts appear (Warehouse, Warehouse_shelf/node/orders/box/training, NodesRow, OptimalRoute, Robot and its wheels/arm/actuator/sensor, CameraControl) nor their relationships; instead unrelated cloud services (Firebase, Speech-to-Text, Google APIs) and a Coppelia simulation are shown."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth is a module-level architecture of a Unity simulation centered on Robot.cs and warehouse modules; generated depicts a service/cloud dependency view that is structurally and semantically unaligned."
+  }
+}

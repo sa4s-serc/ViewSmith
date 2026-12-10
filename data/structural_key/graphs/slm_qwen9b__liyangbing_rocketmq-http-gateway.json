@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Transport Layer",
+  "Consumer Subsystem",
+  "Subscription Store",
+  "Common Protocol Module",
+  "Gateway Server",
+  "RocketMQ Broker",
+  "Producer Subsystem",
+  "Src"
+ ],
+ "entity_nodes": [
+  "Transport Layer",
+  "Consumer Subsystem",
+  "Subscription Store",
+  "Common Protocol Module",
+  "Gateway Server",
+  "RocketMQ Broker",
+  "Producer Subsystem",
+  "Src"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Common Protocol Module",
+   "Gateway Server"
+  ],
+  [
+   "Consumer Subsystem",
+   "Gateway Server"
+  ],
+  [
+   "Consumer Subsystem",
+   "RocketMQ Broker"
+  ],
+  [
+   "Consumer Subsystem",
+   "Subscription Store"
+  ],
+  [
+   "Producer Subsystem",
+   "Gateway Server"
+  ],
+  [
+   "Producer Subsystem",
+   "RocketMQ Broker"
+  ],
+  [
+   "Producer Subsystem",
+   "Subscription Store"
+  ],
+  [
+   "Src",
+   "Gateway Server"
+  ],
+  [
+   "Src",
+   "RocketMQ Broker"
+  ],
+  [
+   "Transport Layer",
+   "Gateway Server"
+  ],
+  [
+   "Transport Layer",
+   "RocketMQ Broker"
+  ],
+  [
+   "Transport Layer",
+   "Src"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Transport Layer": "Transport Layer",
+  "Consumer Subsystem": "Consumer Subsystem",
+  "Subscription Store": "Subscription Store",
+  "Common Protocol Module": "Common Protocol Module",
+  "Gateway Server": "Gateway Server",
+  "RocketMQ Broker": "RocketMQ Broker",
+  "Producer Subsystem": "Producer Subsystem",
+  "Src": "Src"
+ },
+ "notes": []
+}

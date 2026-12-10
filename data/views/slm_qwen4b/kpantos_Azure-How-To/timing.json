@@ -1,0 +1,60 @@
+{
+ "key": "kpantos_Azure-How-To",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.066,
+  "B": 0.0,
+  "C": 166.659,
+  "D": 0.009,
+  "E_links": 0.001,
+  "E_model": 125.204,
+  "F": 0.0,
+  "G": 1.52,
+  "DEFG": 126.734,
+  "total_wall": 293.463
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 5526,
+  "think_completion_tokens": 975,
+  "json_prompt_tokens": 6635,
+  "json_completion_tokens": 1956,
+  "prompt_tokens": 12161,
+  "completion_tokens": 2931,
+  "reasks": 0,
+  "step_a_seconds": 0.066,
+  "step_c_seconds": 166.659,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 586,
+  "think_completion_tokens": 341,
+  "json_prompt_tokens": 986,
+  "json_completion_tokens": 493,
+  "prompt_tokens": 1572,
+  "completion_tokens": 834,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 125.204,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "total_view_prompt_tokens": 13733,
+ "total_view_completion_tokens": 3765
+}

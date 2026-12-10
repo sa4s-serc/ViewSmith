@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "On-Chain Layer",
+  "Off-Chain Services",
+  "External Storage",
+  "On-Chain Layer::Smart Contract",
+  "On-Chain Layer::User",
+  "Off-Chain Services::Process Prediction Service",
+  "Off-Chain Services::Frontend",
+  "Off-Chain Services::Oracle Service",
+  "External Storage::IPFS (Pinata)"
+ ],
+ "entity_nodes": [
+  "On-Chain Layer::Smart Contract",
+  "On-Chain Layer::User",
+  "Off-Chain Services::Process Prediction Service",
+  "Off-Chain Services::Frontend",
+  "Off-Chain Services::Oracle Service",
+  "External Storage::IPFS (Pinata)"
+ ],
+ "grouping_nodes": [
+  "On-Chain Layer",
+  "Off-Chain Services",
+  "External Storage"
+ ],
+ "edges": [
+  [
+   "Off-Chain Services::Frontend",
+   "External Storage::IPFS (Pinata)"
+  ],
+  [
+   "Off-Chain Services::Frontend",
+   "On-Chain Layer::Smart Contract"
+  ],
+  [
+   "Off-Chain Services::Oracle Service",
+   "Off-Chain Services::Process Prediction Service"
+  ],
+  [
+   "Off-Chain Services::Process Prediction Service",
+   "Off-Chain Services::Oracle Service"
+  ],
+  [
+   "Off-Chain Services::Process Prediction Service",
+   "On-Chain Layer::Smart Contract"
+  ],
+  [
+   "On-Chain Layer::User",
+   "Off-Chain Services::Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "On-Chain Layer": "On-Chain Layer",
+  "Off-Chain Services": "Off-Chain Services",
+  "External Storage": "External Storage",
+  "On-Chain Layer::Smart Contract": "Smart Contract",
+  "On-Chain Layer::User": "User",
+  "Off-Chain Services::Process Prediction Service": "Process Prediction Service",
+  "Off-Chain Services::Frontend": "Frontend",
+  "Off-Chain Services::Oracle Service": "Oracle Service",
+  "External Storage::IPFS (Pinata)": "IPFS (Pinata)"
+ },
+ "notes": []
+}

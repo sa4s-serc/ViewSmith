@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Load Balancer",
+  "Application Tier",
+  "Application Tier::Auto Scaling Group",
+  "Data Tier",
+  "External Services",
+  "End User",
+  "Load Balancer::Application Load Balancer",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+  "Data Tier::PostgreSQL Database",
+  "Data Tier::Message Queue",
+  "Data Tier::Object Storage",
+  "External Services::OpenWeatherMap API"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Load Balancer::Application Load Balancer",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+  "Data Tier::PostgreSQL Database",
+  "Data Tier::Message Queue",
+  "Data Tier::Object Storage",
+  "External Services::OpenWeatherMap API"
+ ],
+ "grouping_nodes": [
+  "Load Balancer",
+  "Application Tier",
+  "Application Tier::Auto Scaling Group",
+  "Data Tier",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance",
+   "Data Tier::Message Queue"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance",
+   "Data Tier::Object Storage"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance",
+   "Data Tier::PostgreSQL Database"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance",
+   "External Services::OpenWeatherMap API"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+   "Data Tier::Message Queue"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+   "Data Tier::Object Storage"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+   "Data Tier::PostgreSQL Database"
+  ],
+  [
+   "Application Tier::Auto Scaling Group::Payara Micro Instance #2",
+   "External Services::OpenWeatherMap API"
+  ],
+  [
+   "End User",
+   "Load Balancer::Application Load Balancer"
+  ],
+  [
+   "Load Balancer::Application Load Balancer",
+   "Application Tier::Auto Scaling Group::Payara Micro Instance"
+  ],
+  [
+   "Load Balancer::Application Load Balancer",
+   "Application Tier::Auto Scaling Group::Payara Micro Instance #2"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Load Balancer": "Load Balancer",
+  "Application Tier": "Application Tier",
+  "Application Tier::Auto Scaling Group": "Auto Scaling Group",
+  "Data Tier": "Data Tier",
+  "External Services": "External Services",
+  "End User": "End User",
+  "Load Balancer::Application Load Balancer": "Application Load Balancer",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance": "Payara Micro Instance",
+  "Application Tier::Auto Scaling Group::Payara Micro Instance #2": "Payara Micro Instance",
+  "Data Tier::PostgreSQL Database": "PostgreSQL Database",
+  "Data Tier::Message Queue": "Message Queue",
+  "Data Tier::Object Storage": "Object Storage",
+  "External Services::OpenWeatherMap API": "OpenWeatherMap API"
+ },
+ "notes": []
+}

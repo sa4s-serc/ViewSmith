@@ -1,0 +1,70 @@
+{
+ "key": "SecHack365-Fans_PyJailBreak",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28511.109,
+ "summary_prompt_tokens": 20936,
+ "summary_completion_tokens": 2787,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 16737.916,
+ "codegen_prompt_tokens": 60353,
+ "codegen_completion_tokens": 2302,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/SecHack365-Fans_PyJailBreak/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19516,
+   "completion_tokens": 804,
+   "seconds": 8168.298
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/SecHack365-Fans_PyJailBreak/attempt_2.py\", line 6, in <module>\n    from diagrams.onprem.programming import Python\nModuleNotFoundError: No module named 'diagrams.onprem.programming'\n",
+   "prompt_tokens": 20424,
+   "completion_tokens": 768,
+   "seconds": 4876.423
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/SecHack365-Fans_PyJailBreak/attempt_3.py\", line 6\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20413,
+   "completion_tokens": 730,
+   "seconds": 3693.195
+  }
+ ]
+}

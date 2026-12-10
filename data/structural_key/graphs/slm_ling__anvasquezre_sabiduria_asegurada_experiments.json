@@ -1,0 +1,146 @@
+{
+ "nodes": [
+  "host",
+  "external_services",
+  "host::Qdrant Database",
+  "host::Data Preloader Service",
+  "host::Text Preprocessing",
+  "host::Environment Template",
+  "host::Chatbot Service",
+  "host::Qdrant Storage",
+  "host::Locust",
+  "host::Feedback Database",
+  "host::Health Check Service",
+  "host::Message Broker",
+  "host::Agent Utils",
+  "host::Images",
+  "host::Qdrant Docker Container",
+  "external_services::OpenAI API"
+ ],
+ "entity_nodes": [
+  "host::Qdrant Database",
+  "host::Data Preloader Service",
+  "host::Text Preprocessing",
+  "host::Environment Template",
+  "host::Chatbot Service",
+  "host::Qdrant Storage",
+  "host::Locust",
+  "host::Feedback Database",
+  "host::Health Check Service",
+  "host::Message Broker",
+  "host::Agent Utils",
+  "host::Images",
+  "host::Qdrant Docker Container",
+  "external_services::OpenAI API"
+ ],
+ "grouping_nodes": [
+  "host",
+  "external_services"
+ ],
+ "edges": [
+  [
+   "host::Data Preloader Service",
+   "host::Chatbot Service"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Environment Template"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Feedback Database"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Images"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Locust"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Message Broker"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Qdrant Database"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Qdrant Docker Container"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Qdrant Storage"
+  ],
+  [
+   "host::Data Preloader Service",
+   "host::Text Preprocessing"
+  ],
+  [
+   "host::Health Check Service",
+   "host::Chatbot Service"
+  ],
+  [
+   "host::Text Preprocessing",
+   "external_services::OpenAI API"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Agent Utils"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Chatbot Service"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Environment Template"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Feedback Database"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Locust"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Message Broker"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Qdrant Database"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Qdrant Docker Container"
+  ],
+  [
+   "host::Text Preprocessing",
+   "host::Qdrant Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "external_services": "external_services",
+  "host::Qdrant Database": "Qdrant Database",
+  "host::Data Preloader Service": "Data Preloader Service",
+  "host::Text Preprocessing": "Text Preprocessing",
+  "host::Environment Template": "Environment Template",
+  "host::Chatbot Service": "Chatbot Service",
+  "host::Qdrant Storage": "Qdrant Storage",
+  "host::Locust": "Locust",
+  "host::Feedback Database": "Feedback Database",
+  "host::Health Check Service": "Health Check Service",
+  "host::Message Broker": "Message Broker",
+  "host::Agent Utils": "Agent Utils",
+  "host::Images": "Images",
+  "host::Qdrant Docker Container": "Qdrant Docker Container",
+  "external_services::OpenAI API": "OpenAI API"
+ },
+ "notes": []
+}

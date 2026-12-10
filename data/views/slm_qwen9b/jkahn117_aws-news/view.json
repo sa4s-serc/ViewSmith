@@ -1,0 +1,439 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Amazon Pinpoint",
+   "kind": "external_service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Amazon ElastiCache (Redis)",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Next.js Frontend",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "AWS Amplify Console",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Kinesis Data Firehose",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Amazon EventBridge",
+   "kind": "queue",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Load Blogs Function",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Process Article Function",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Publish to AppSync Function",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "AWS Step Functions (Orchestrator)",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "AWS AppSync",
+   "kind": "external_service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "AWS Lambda",
+   "kind": "technology",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Ingestion Lambda Functions",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Amazon DynamoDB",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Publish to ElastiCache Function",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "GraphQL Data Fetch",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "User Analytics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "Stream Analytics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "kind": "uses",
+   "label": "Orchestrate Ingestion",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "kind": "uses",
+   "label": "Read/Write Metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "kind": "uses",
+   "label": "Cache Article Data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 6,
+   "kind": "uses",
+   "label": "Publish Completion Event",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "Trigger Content Update",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 15,
+   "kind": "uses",
+   "label": "Trigger Cache Refresh",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 14,
+   "kind": "uses",
+   "label": "Update Article Data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "kind": "uses",
+   "label": "Update Resolvers",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "Update Cache",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 2,
+   "kind": "uses",
+   "label": "Write Cache",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "kind": "uses",
+   "label": "Manage Resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 11,
+   "label": "GraphQL Data Fetch"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "User Analytics"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "Stream Analytics"
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "label": "Orchestrate Ingestion"
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "label": "Read/Write Metadata"
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "label": "Cache Article Data"
+  },
+  {
+   "from": 13,
+   "to": 6,
+   "label": "Publish Completion Event"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "Trigger Content Update"
+  },
+  {
+   "from": 6,
+   "to": 15,
+   "label": "Trigger Cache Refresh"
+  },
+  {
+   "from": 9,
+   "to": 14,
+   "label": "Update Article Data"
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "label": "Update Resolvers"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "Update Cache"
+  },
+  {
+   "from": 15,
+   "to": 2,
+   "label": "Write Cache"
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "Manage Resource"
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "label": "Manage Resource"
+  }
+ ]
+}

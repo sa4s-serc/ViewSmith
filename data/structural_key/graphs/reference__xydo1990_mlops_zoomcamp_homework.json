@@ -1,0 +1,175 @@
+{
+ "nodes": [
+  "images of minifigures",
+  "get_data",
+  "data_feeling",
+  "train_model (using train dataset)",
+  "get_model_from_registry",
+  "Amazon EC2::batch_prefect_flow_deployment",
+  "Amazon EC2::streaming_send_data",
+  "Amazon EC2::Flask",
+  "Amazon EC2::NGINX",
+  "Amazon EC2::mlflow",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store",
+  "Amazon EC2::PREFECT",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet",
+  "Amazon EC2::prediction_service_stream::prediction_service",
+  "Amazon EC2::mongoDB",
+  "Amazon EC2::EVIDENTLY AI",
+  "Amazon EC2::html report",
+  "Amazon EC2::monitoring service::Prometheus",
+  "Amazon EC2::monitoring service::Grafana",
+  "Amazon EC2",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]",
+  "Amazon EC2::prediction_service_stream",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]",
+  "Amazon EC2::monitoring service"
+ ],
+ "entity_nodes": [
+  "images of minifigures",
+  "get_data",
+  "data_feeling",
+  "train_model (using train dataset)",
+  "get_model_from_registry",
+  "Amazon EC2::batch_prefect_flow_deployment",
+  "Amazon EC2::streaming_send_data",
+  "Amazon EC2::Flask",
+  "Amazon EC2::NGINX",
+  "Amazon EC2::mlflow",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store",
+  "Amazon EC2::PREFECT",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet",
+  "Amazon EC2::prediction_service_stream::prediction_service",
+  "Amazon EC2::mongoDB",
+  "Amazon EC2::EVIDENTLY AI",
+  "Amazon EC2::html report",
+  "Amazon EC2::monitoring service::Prometheus",
+  "Amazon EC2::monitoring service::Grafana"
+ ],
+ "grouping_nodes": [
+  "Amazon EC2",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]",
+  "Amazon EC2::prediction_service_stream",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]",
+  "Amazon EC2::monitoring service"
+ ],
+ "edges": [
+  [
+   "Amazon EC2::EVIDENTLY AI",
+   "Amazon EC2::html report"
+  ],
+  [
+   "Amazon EC2::Flask",
+   "Amazon EC2::prediction_service_stream"
+  ],
+  [
+   "Amazon EC2::NGINX",
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow"
+  ],
+  [
+   "Amazon EC2::NGINX",
+   "Amazon EC2::mlflow"
+  ],
+  [
+   "Amazon EC2::NGINX",
+   "Amazon EC2::prediction_service_stream"
+  ],
+  [
+   "Amazon EC2::NGINX",
+   "get_model_from_registry"
+  ],
+  [
+   "Amazon EC2::PREFECT",
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow"
+  ],
+  [
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+   "Amazon EC2::PREFECT"
+  ],
+  [
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet"
+  ],
+  [
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+   "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow"
+  ],
+  [
+   "Amazon EC2::batch_prefect_flow_deployment",
+   "Amazon EC2::PREFECT"
+  ],
+  [
+   "Amazon EC2::mlflow",
+   "Amazon EC2::NGINX"
+  ],
+  [
+   "Amazon EC2::mongoDB",
+   "Amazon EC2::EVIDENTLY AI"
+  ],
+  [
+   "Amazon EC2::monitoring service::Prometheus",
+   "Amazon EC2::monitoring service::Grafana"
+  ],
+  [
+   "Amazon EC2::prediction_service_stream::prediction_service",
+   "Amazon EC2::EVIDENTLY AI"
+  ],
+  [
+   "Amazon EC2::prediction_service_stream::prediction_service",
+   "Amazon EC2::mongoDB"
+  ],
+  [
+   "Amazon EC2::streaming_send_data",
+   "Amazon EC2::Flask"
+  ],
+  [
+   "get_model_from_registry",
+   "Amazon EC2::NGINX"
+  ],
+  [
+   "images of minifigures",
+   "get_data"
+  ],
+  [
+   "train_model (using train dataset)",
+   "Amazon EC2::NGINX"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "images of minifigures": "images of minifigures",
+  "get_data": "get_data",
+  "data_feeling": "data_feeling",
+  "train_model (using train dataset)": "train_model (using train dataset)",
+  "get_model_from_registry": "get_model_from_registry",
+  "Amazon EC2::batch_prefect_flow_deployment": "batch_prefect_flow_deployment",
+  "Amazon EC2::streaming_send_data": "streaming_send_data",
+  "Amazon EC2::Flask": "Flask",
+  "Amazon EC2::NGINX": "NGINX",
+  "Amazon EC2::mlflow": "mlflow",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts": "Amazon S3 model artifacts",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store": "backend store",
+  "Amazon EC2::PREFECT": "PREFECT",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data": "test/new data",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow": "batch_prefect_flow",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet": "parquet",
+  "Amazon EC2::prediction_service_stream::prediction_service": "prediction_service",
+  "Amazon EC2::mongoDB": "mongoDB",
+  "Amazon EC2::EVIDENTLY AI": "EVIDENTLY AI",
+  "Amazon EC2::html report": "html report",
+  "Amazon EC2::monitoring service::Prometheus": "Prometheus",
+  "Amazon EC2::monitoring service::Grafana": "Grafana",
+  "Amazon EC2": "Amazon EC2",
+  "Amazon EC2::[unlabelled boundary around Prefect flow]": "[unlabelled boundary around Prefect flow]",
+  "Amazon EC2::prediction_service_stream": "prediction_service_stream",
+  "Amazon EC2::[unlabelled boundary around mlflow stores]": "[unlabelled boundary around mlflow stores]",
+  "Amazon EC2::monitoring service": "monitoring service"
+ },
+ "notes": []
+}

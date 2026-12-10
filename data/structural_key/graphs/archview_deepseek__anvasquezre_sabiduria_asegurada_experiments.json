@@ -1,0 +1,125 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Chatbot Application",
+  "Data Layer",
+  "External Services",
+  "Data Preprocessing",
+  "User",
+  "Frontend Layer::Chainlit Frontend",
+  "Application Layer::Chatbot Application::app.py",
+  "Application Layer::Chatbot Application::agent_utils.py",
+  "Application Layer::Chatbot Application::data_utils.py",
+  "Application Layer::Chatbot Application::config.py",
+  "Application Layer::Chatbot Application::text_templates.py",
+  "Data Layer::Qdrant Vector DB",
+  "Data Layer::S3 Storage",
+  "External Services::Google Search API",
+  "External Services::LangChain Agent",
+  "Data Preprocessing::Data Preloader",
+  "Data Preprocessing::document_utils.py",
+  "Data Preprocessing::config.py",
+  "Data Preprocessing::health_check.py"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend Layer::Chainlit Frontend",
+  "Application Layer::Chatbot Application::app.py",
+  "Application Layer::Chatbot Application::agent_utils.py",
+  "Application Layer::Chatbot Application::data_utils.py",
+  "Application Layer::Chatbot Application::config.py",
+  "Application Layer::Chatbot Application::text_templates.py",
+  "Data Layer::Qdrant Vector DB",
+  "Data Layer::S3 Storage",
+  "External Services::Google Search API",
+  "External Services::LangChain Agent",
+  "Data Preprocessing::Data Preloader",
+  "Data Preprocessing::document_utils.py",
+  "Data Preprocessing::config.py",
+  "Data Preprocessing::health_check.py"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Chatbot Application",
+  "Data Layer",
+  "External Services",
+  "Data Preprocessing"
+ ],
+ "edges": [
+  [
+   "Application Layer::Chatbot Application::agent_utils.py",
+   "External Services::Google Search API"
+  ],
+  [
+   "Application Layer::Chatbot Application::agent_utils.py",
+   "External Services::LangChain Agent"
+  ],
+  [
+   "Application Layer::Chatbot Application::app.py",
+   "Application Layer::Chatbot Application::agent_utils.py"
+  ],
+  [
+   "Application Layer::Chatbot Application::app.py",
+   "Application Layer::Chatbot Application::data_utils.py"
+  ],
+  [
+   "Application Layer::Chatbot Application::data_utils.py",
+   "Data Layer::Qdrant Vector DB"
+  ],
+  [
+   "Data Preprocessing::Data Preloader",
+   "Data Layer::Qdrant Vector DB"
+  ],
+  [
+   "Data Preprocessing::Data Preloader",
+   "Data Layer::S3 Storage"
+  ],
+  [
+   "Data Preprocessing::config.py",
+   "Data Preprocessing::Data Preloader"
+  ],
+  [
+   "Data Preprocessing::document_utils.py",
+   "Data Preprocessing::Data Preloader"
+  ],
+  [
+   "Data Preprocessing::health_check.py",
+   "Data Preprocessing::Data Preloader"
+  ],
+  [
+   "Frontend Layer::Chainlit Frontend",
+   "Application Layer::Chatbot Application::app.py"
+  ],
+  [
+   "User",
+   "Frontend Layer::Chainlit Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Application Layer": "Application Layer",
+  "Application Layer::Chatbot Application": "Chatbot Application",
+  "Data Layer": "Data Layer",
+  "External Services": "External Services",
+  "Data Preprocessing": "Data Preprocessing",
+  "User": "User",
+  "Frontend Layer::Chainlit Frontend": "Chainlit Frontend",
+  "Application Layer::Chatbot Application::app.py": "app.py",
+  "Application Layer::Chatbot Application::agent_utils.py": "agent_utils.py",
+  "Application Layer::Chatbot Application::data_utils.py": "data_utils.py",
+  "Application Layer::Chatbot Application::config.py": "config.py",
+  "Application Layer::Chatbot Application::text_templates.py": "text_templates.py",
+  "Data Layer::Qdrant Vector DB": "Qdrant Vector DB",
+  "Data Layer::S3 Storage": "S3 Storage",
+  "External Services::Google Search API": "Google Search API",
+  "External Services::LangChain Agent": "LangChain Agent",
+  "Data Preprocessing::Data Preloader": "Data Preloader",
+  "Data Preprocessing::document_utils.py": "document_utils.py",
+  "Data Preprocessing::config.py": "config.py",
+  "Data Preprocessing::health_check.py": "health_check.py"
+ },
+ "notes": []
+}

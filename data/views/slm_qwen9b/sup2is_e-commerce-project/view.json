@@ -1,0 +1,271 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Product Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "API Gateway (Zuul)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Authentication Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Order Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Redis Cache",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Nginx Load Balancer",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Member Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Eureka Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Zipkin Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "routes traffic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "caches session data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "kind": "uses",
+   "label": "service discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "distributed tracing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "internal load balancing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "caches stock levels",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "service discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "distributed tracing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "caches stock levels",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "service discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "kind": "uses",
+   "label": "distributed tracing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "caches session data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "service discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "caches session data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": []
+}

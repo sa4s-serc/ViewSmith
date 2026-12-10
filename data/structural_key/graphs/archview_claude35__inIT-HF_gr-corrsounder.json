@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "gr-corrsounder",
+  "Database",
+  "Message Queue",
+  "Data Storage",
+  "Web Interface",
+  "Monitoring",
+  "Signal Processing"
+ ],
+ "entity_nodes": [
+  "gr-corrsounder",
+  "Database",
+  "Message Queue",
+  "Data Storage",
+  "Web Interface",
+  "Monitoring",
+  "Signal Processing"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Data Storage",
+   "Monitoring"
+  ],
+  [
+   "Database",
+   "Monitoring"
+  ],
+  [
+   "Database",
+   "Web Interface"
+  ],
+  [
+   "Message Queue",
+   "Signal Processing"
+  ],
+  [
+   "Signal Processing",
+   "Data Storage"
+  ],
+  [
+   "Signal Processing",
+   "Database"
+  ],
+  [
+   "gr-corrsounder",
+   "Message Queue"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "gr-corrsounder": "gr-corrsounder",
+  "Database": "Database",
+  "Message Queue": "Message Queue",
+  "Data Storage": "Data Storage",
+  "Web Interface": "Web Interface",
+  "Monitoring": "Monitoring",
+  "Signal Processing": "Signal Processing"
+ },
+ "notes": []
+}

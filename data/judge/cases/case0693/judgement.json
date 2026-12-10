@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are labeled and grouped into named layers with actor/device icons, but many long, crossing edges from Census Data Source and the frontend tangle the layout, and edge labels like 'A1. 89 files' convey file counts rather than meaningful interactions."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth (whose text labels are not rendered) shows a left-to-right pipeline: a source group feeding a 3-node group, then a nested group with a linear chain of about six processing steps that branches to a 2-node output group and a 2-node sub-group. The generated diagram has no such sequential chain; it reduces processing to two nodes, adds actors (USDS, CEQ) and a presentation layer, and its connections do not match the ground truth's flow."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and group styling is uniform, but the structure (radial fan-out from a data source, actors deploying services) does not match the ground truth's nested, linear left-to-right flow with grouped subflows."
+  }
+}

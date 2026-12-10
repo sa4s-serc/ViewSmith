@@ -1,0 +1,224 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Storage Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "IceFireDB-SQLProxy",
+   "kind": "subsystem",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "IceFireDB-Redis-Proxy",
+   "kind": "subsystem",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "IceFireDB-PubSub",
+   "kind": "subsystem",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Protocol Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Network Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "CRDT Engine",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "SQLite Engine",
+   "kind": "database",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "P2P Networking",
+   "kind": "subsystem",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses PubSub for messaging",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses Redis Proxy for KV sync",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses P2P for networking",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses SQLite for storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses PubSub for messaging",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses P2P for networking",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses SQLite for storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses PubSub for consistency",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses Redis Proxy for KV",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses SQL Proxy for SQL",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses CRDT for replication",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses SQLite for local storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses PubSub for state sync",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses Redis Proxy for KV sync",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": []
+}

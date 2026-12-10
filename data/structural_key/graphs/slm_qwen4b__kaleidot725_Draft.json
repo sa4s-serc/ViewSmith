@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "Data Layer",
+  "EmoMemo Subsystem",
+  "Presentation Layer",
+  "Data Layer::NotebookRepository",
+  "Data Layer::MemoRepository",
+  "Domain Layer",
+  "AppDatabase",
+  "User",
+  "EmoMemo Subsystem::EmoMemo",
+  "EmoMemo Subsystem::MainViewModel"
+ ],
+ "entity_nodes": [
+  "Presentation Layer",
+  "Data Layer::NotebookRepository",
+  "Data Layer::MemoRepository",
+  "Domain Layer",
+  "AppDatabase",
+  "User",
+  "EmoMemo Subsystem::EmoMemo",
+  "EmoMemo Subsystem::MainViewModel"
+ ],
+ "grouping_nodes": [
+  "Data Layer",
+  "EmoMemo Subsystem"
+ ],
+ "edges": [
+  [
+   "Data Layer",
+   "AppDatabase"
+  ],
+  [
+   "Data Layer::MemoRepository",
+   "AppDatabase"
+  ],
+  [
+   "Data Layer::NotebookRepository",
+   "AppDatabase"
+  ],
+  [
+   "Domain Layer",
+   "Data Layer"
+  ],
+  [
+   "EmoMemo Subsystem::EmoMemo",
+   "EmoMemo Subsystem::MainViewModel"
+  ],
+  [
+   "EmoMemo Subsystem::MainViewModel",
+   "Domain Layer"
+  ],
+  [
+   "Presentation Layer",
+   "Domain Layer"
+  ],
+  [
+   "User",
+   "EmoMemo Subsystem::EmoMemo"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer": "Data Layer",
+  "EmoMemo Subsystem": "EmoMemo Subsystem",
+  "Presentation Layer": "Presentation Layer",
+  "Data Layer::NotebookRepository": "NotebookRepository",
+  "Data Layer::MemoRepository": "MemoRepository",
+  "Domain Layer": "Domain Layer",
+  "AppDatabase": "AppDatabase",
+  "User": "User",
+  "EmoMemo Subsystem::EmoMemo": "EmoMemo",
+  "EmoMemo Subsystem::MainViewModel": "MainViewModel"
+ },
+ "notes": []
+}

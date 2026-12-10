@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  "[robot and login form screenshot]",
+  "/api",
+  "TCP 22/80/443",
+  "FIREWALL",
+  "NGINX",
+  "/static",
+  "Reverse web proxy",
+  "./scan_results ./target_files",
+  "uWSGI",
+  "django",
+  "PostgreSQL",
+  "SSH / SSL Tunnel",
+  "FIREWALL #2",
+  "engine.py",
+  "Target 1",
+  "Target 2"
+ ],
+ "entity_nodes": [
+  "[robot and login form screenshot]",
+  "/api",
+  "TCP 22/80/443",
+  "FIREWALL",
+  "NGINX",
+  "/static",
+  "Reverse web proxy",
+  "./scan_results ./target_files",
+  "uWSGI",
+  "django",
+  "PostgreSQL",
+  "SSH / SSL Tunnel",
+  "FIREWALL #2",
+  "engine.py",
+  "Target 1",
+  "Target 2"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "/api",
+   "TCP 22/80/443"
+  ],
+  [
+   "NGINX",
+   "/static"
+  ],
+  [
+   "NGINX",
+   "Reverse web proxy"
+  ],
+  [
+   "PostgreSQL",
+   "django"
+  ],
+  [
+   "Reverse web proxy",
+   "uWSGI"
+  ],
+  [
+   "SSH / SSL Tunnel",
+   "/api"
+  ],
+  [
+   "TCP 22/80/443",
+   "./scan_results ./target_files"
+  ],
+  [
+   "[robot and login form screenshot]",
+   "TCP 22/80/443"
+  ],
+  [
+   "django",
+   "PostgreSQL"
+  ],
+  [
+   "uWSGI",
+   "django"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "SSH / SSL Tunnel",
+   "TCP 22/80/443"
+  ],
+  [
+   "SSH / SSL Tunnel",
+   "engine.py"
+  ]
+ ],
+ "labels": {
+  "[robot and login form screenshot]": "[robot and login form screenshot]",
+  "/api": "/api",
+  "TCP 22/80/443": "TCP 22/80/443",
+  "FIREWALL": "FIREWALL",
+  "NGINX": "NGINX",
+  "/static": "/static",
+  "Reverse web proxy": "Reverse web proxy",
+  "./scan_results ./target_files": "./scan_results ./target_files",
+  "uWSGI": "uWSGI",
+  "django": "django",
+  "PostgreSQL": "PostgreSQL",
+  "SSH / SSL Tunnel": "SSH / SSL Tunnel",
+  "FIREWALL #2": "FIREWALL",
+  "engine.py": "engine.py",
+  "Target 1": "Target 1",
+  "Target 2": "Target 2"
+ },
+ "notes": []
+}

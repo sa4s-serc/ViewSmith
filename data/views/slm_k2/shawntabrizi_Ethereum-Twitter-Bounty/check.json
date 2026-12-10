@@ -1,0 +1,20 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 11,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V1 dropped containment arrow 'ethereum-bridge' -hosts address resolver-> 'Oraclize oracle service'",
+  "V5 reversed 'TwitterOracle contract' -served by-> 'lite-server' as -serves->",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Truffle framework' -deploys contracts-> 'Ethereum blockchain (Ganache)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'lite-server' -serves frontend-> 'Frontend Web App'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'ethereum-bridge' -connects to local node-> 'Ethereum blockchain (Ganache)'"
+ ]
+}

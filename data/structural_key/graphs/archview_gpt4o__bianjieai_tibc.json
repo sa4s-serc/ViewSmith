@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "TIBC Core Protocol",
+  "Client Implementations",
+  "Relayer Algorithms",
+  "Light Clients",
+  "TIBC Core Protocol::Core Protocol",
+  "TIBC Core Protocol::Client Semantics",
+  "TIBC Core Protocol::Port & Packet Semantics",
+  "TIBC Core Protocol::Host Environments",
+  "TIBC Core Protocol::Packet Routing",
+  "Client Implementations::Tendermint Client",
+  "Client Implementations::BSC Client",
+  "Client Implementations::Ethereum Client",
+  "Relayer Algorithms::Relayer Algorithms",
+  "NFT Transfer Application",
+  "Routing Module"
+ ],
+ "entity_nodes": [
+  "Light Clients",
+  "TIBC Core Protocol::Core Protocol",
+  "TIBC Core Protocol::Client Semantics",
+  "TIBC Core Protocol::Port & Packet Semantics",
+  "TIBC Core Protocol::Host Environments",
+  "TIBC Core Protocol::Packet Routing",
+  "Client Implementations::Tendermint Client",
+  "Client Implementations::BSC Client",
+  "Client Implementations::Ethereum Client",
+  "Relayer Algorithms::Relayer Algorithms",
+  "NFT Transfer Application",
+  "Routing Module"
+ ],
+ "grouping_nodes": [
+  "TIBC Core Protocol",
+  "Client Implementations",
+  "Relayer Algorithms"
+ ],
+ "edges": [
+  [
+   "Light Clients",
+   "TIBC Core Protocol::Core Protocol"
+  ],
+  [
+   "TIBC Core Protocol::Core Protocol",
+   "NFT Transfer Application"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Client Implementations::BSC Client",
+   "Light Clients"
+  ],
+  [
+   "Client Implementations::Ethereum Client",
+   "Light Clients"
+  ],
+  [
+   "Client Implementations::Tendermint Client",
+   "Light Clients"
+  ],
+  [
+   "NFT Transfer Application",
+   "Routing Module"
+  ],
+  [
+   "Relayer Algorithms::Relayer Algorithms",
+   "Routing Module"
+  ],
+  [
+   "Relayer Algorithms::Relayer Algorithms",
+   "TIBC Core Protocol::Core Protocol"
+  ],
+  [
+   "TIBC Core Protocol::Client Semantics",
+   "TIBC Core Protocol::Core Protocol"
+  ],
+  [
+   "TIBC Core Protocol::Core Protocol",
+   "TIBC Core Protocol::Host Environments"
+  ],
+  [
+   "TIBC Core Protocol::Core Protocol",
+   "TIBC Core Protocol::Packet Routing"
+  ],
+  [
+   "TIBC Core Protocol::Core Protocol",
+   "TIBC Core Protocol::Port & Packet Semantics"
+  ]
+ ],
+ "labels": {
+  "TIBC Core Protocol": "TIBC Core Protocol",
+  "Client Implementations": "Client Implementations",
+  "Relayer Algorithms": "Relayer Algorithms",
+  "Light Clients": "Light Clients",
+  "TIBC Core Protocol::Core Protocol": "Core Protocol",
+  "TIBC Core Protocol::Client Semantics": "Client Semantics",
+  "TIBC Core Protocol::Port & Packet Semantics": "Port & Packet Semantics",
+  "TIBC Core Protocol::Host Environments": "Host Environments",
+  "TIBC Core Protocol::Packet Routing": "Packet Routing",
+  "Client Implementations::Tendermint Client": "Tendermint Client",
+  "Client Implementations::BSC Client": "BSC Client",
+  "Client Implementations::Ethereum Client": "Ethereum Client",
+  "Relayer Algorithms::Relayer Algorithms": "Relayer Algorithms",
+  "NFT Transfer Application": "NFT Transfer Application",
+  "Routing Module": "Routing Module"
+ },
+ "notes": []
+}

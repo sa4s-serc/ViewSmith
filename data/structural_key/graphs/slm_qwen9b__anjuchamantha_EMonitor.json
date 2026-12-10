@@ -1,0 +1,71 @@
+{
+ "nodes": [
+  "Edge Layer",
+  "Network Infrastructure",
+  "Cloud Layer",
+  "Presentation Layer",
+  "External Services",
+  "Edge Layer::ESP32 Device",
+  "Network Infrastructure::Internet/Wi-Fi Network",
+  "Cloud Layer::PostgreSQL Database",
+  "Cloud Layer::Flask Server",
+  "Presentation Layer::Web Dashboard",
+  "External Services::Email Service"
+ ],
+ "entity_nodes": [
+  "Edge Layer::ESP32 Device",
+  "Network Infrastructure::Internet/Wi-Fi Network",
+  "Cloud Layer::PostgreSQL Database",
+  "Cloud Layer::Flask Server",
+  "Presentation Layer::Web Dashboard",
+  "External Services::Email Service"
+ ],
+ "grouping_nodes": [
+  "Edge Layer",
+  "Network Infrastructure",
+  "Cloud Layer",
+  "Presentation Layer",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Cloud Layer::Flask Server",
+   "Cloud Layer::PostgreSQL Database"
+  ],
+  [
+   "Cloud Layer::Flask Server",
+   "Presentation Layer::Web Dashboard"
+  ],
+  [
+   "Edge Layer::ESP32 Device",
+   "Cloud Layer::Flask Server"
+  ],
+  [
+   "Edge Layer::ESP32 Device",
+   "External Services::Email Service"
+  ],
+  [
+   "Edge Layer::ESP32 Device",
+   "Network Infrastructure::Internet/Wi-Fi Network"
+  ],
+  [
+   "Presentation Layer::Web Dashboard",
+   "Cloud Layer::Flask Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Edge Layer": "Edge Layer",
+  "Network Infrastructure": "Network Infrastructure",
+  "Cloud Layer": "Cloud Layer",
+  "Presentation Layer": "Presentation Layer",
+  "External Services": "External Services",
+  "Edge Layer::ESP32 Device": "ESP32 Device",
+  "Network Infrastructure::Internet/Wi-Fi Network": "Internet/Wi-Fi Network",
+  "Cloud Layer::PostgreSQL Database": "PostgreSQL Database",
+  "Cloud Layer::Flask Server": "Flask Server",
+  "Presentation Layer::Web Dashboard": "Web Dashboard",
+  "External Services::Email Service": "Email Service"
+ },
+ "notes": []
+}

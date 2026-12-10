@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+component "Façade" as E6 <<class>>
+component "MVC view part" as E14 <<subsystem>> {
+  component "View" as E1 <<subsystem>>
+}
+component "MVC model part" as E15 <<subsystem>> {
+  component "Model layer" as E2 <<package>>
+  component "GenericDAO" as E5 <<class>>
+  component "usuarioBusiness" as E8 <<class>>
+  component "UsuarioDAO" as E10 <<class>>
+  component "FactoryBusiness" as E11 <<class>>
+  component "FactoryDAO" as E12 <<class>>
+}
+component "MVC controller part" as E16 <<subsystem>> {
+  component "CI_Controller" as E3 <<subsystem>>
+}
+component "persistence" as E17 <<subsystem>> {
+  database "Doctrine" as E4
+  database "Cubrid" as E7
+}
+component "framework" as E18 <<subsystem>> {
+  component "CodeIgniter" as E13 <<package>>
+}
+E3 ..> E2 : "controls data flow and screen validatons"
+E2 ..> E4 : "business rules and persistence"
+E2 ..> E5 : "business communicates with DAO"
+E5 ..> E4 : "uses Doctrine for persistence"
+E5 ..> E13 : "uses get instance() framework container"
+E6 ..> E11 : "calls factoryBusiness to get business"
+E6 ..> E12 : "calls factoryDAO to get DAO"
+E11 ..> E8 : "returns business object instance"
+E12 ..> E10 : "returns DAO object instance"
+E8 ..> E10 : "business communicates with DAO"
+E5 <|-- E10 : "extends GenericDAO"
+E8 ..> E2 : "business rules belong to model"
+E1 ..> E3 : "controller controls data flow to view"
+E13 ..> E3 : "framework container providing MVC"
+E4 ..> E7 : "persistence backed by database driver"
+E7 ..> E4 : "database driver backing Doctrine"
+E1 ..> E4 : "view uses Doctrine"
+E12 ..> E1 : "factoryDAO imports View"
+@enduml

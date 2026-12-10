@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 12,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop NGSIV2Connector: no connections and no files",
+  "drop System Handle: no connections and no files",
+  "drop Colcon: no connections and no files",
+  "break containment cycle at FIWARE Context Broker"
+ ],
+ "tidy": [
+  "V2 budget (18 arrows for 12 nodes): dropped 'Logger' -uses-> 'Listener'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Logger' -uses-> 'Message Threads'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Socket' -uses-> 'Listener'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Socket' -uses-> 'cURL'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Socket' -uses-> 'Configuration'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Integration Service' -uses-> 'FIWARE Context Broker'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Integration Service' -uses-> 'Message Threads'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Integration Service' -uses-> 'xTypes'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Socket' -uses-> 'xTypes'"
+ ]
+}

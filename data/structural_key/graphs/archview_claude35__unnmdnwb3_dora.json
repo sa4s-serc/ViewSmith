@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "DORA Metrics",
+  "Backend API (Gin-Gonic)",
+  "MongoDB",
+  "GitLab Connector",
+  "Prometheus Connector",
+  "Metrics Calculation Service",
+  "DORA Metrics::Deployment Frequency",
+  "DORA Metrics::Lead Time for Changes",
+  "DORA Metrics::Change Failure Rate",
+  "DORA Metrics::Mean Time to Restore",
+  "GitLab",
+  "Prometheus"
+ ],
+ "entity_nodes": [
+  "Backend API (Gin-Gonic)",
+  "MongoDB",
+  "GitLab Connector",
+  "Prometheus Connector",
+  "Metrics Calculation Service",
+  "DORA Metrics::Deployment Frequency",
+  "DORA Metrics::Lead Time for Changes",
+  "DORA Metrics::Change Failure Rate",
+  "DORA Metrics::Mean Time to Restore",
+  "GitLab",
+  "Prometheus"
+ ],
+ "grouping_nodes": [
+  "DORA Metrics"
+ ],
+ "edges": [
+  [
+   "Backend API (Gin-Gonic)",
+   "MongoDB"
+  ],
+  [
+   "GitLab",
+   "GitLab Connector"
+  ],
+  [
+   "GitLab Connector",
+   "Backend API (Gin-Gonic)"
+  ],
+  [
+   "Metrics Calculation Service",
+   "DORA Metrics::Change Failure Rate"
+  ],
+  [
+   "Metrics Calculation Service",
+   "DORA Metrics::Deployment Frequency"
+  ],
+  [
+   "Metrics Calculation Service",
+   "DORA Metrics::Lead Time for Changes"
+  ],
+  [
+   "Metrics Calculation Service",
+   "DORA Metrics::Mean Time to Restore"
+  ],
+  [
+   "MongoDB",
+   "Metrics Calculation Service"
+  ],
+  [
+   "Prometheus",
+   "Prometheus Connector"
+  ],
+  [
+   "Prometheus Connector",
+   "Backend API (Gin-Gonic)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DORA Metrics": "DORA Metrics",
+  "Backend API (Gin-Gonic)": "Backend API (Gin-Gonic)",
+  "MongoDB": "MongoDB",
+  "GitLab Connector": "GitLab Connector",
+  "Prometheus Connector": "Prometheus Connector",
+  "Metrics Calculation Service": "Metrics Calculation Service",
+  "DORA Metrics::Deployment Frequency": "Deployment Frequency",
+  "DORA Metrics::Lead Time for Changes": "Lead Time for Changes",
+  "DORA Metrics::Change Failure Rate": "Change Failure Rate",
+  "DORA Metrics::Mean Time to Restore": "Mean Time to Restore",
+  "GitLab": "GitLab",
+  "Prometheus": "Prometheus"
+ },
+ "notes": []
+}

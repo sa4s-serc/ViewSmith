@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Linear, numbered flow (Twitter -> Tweet Collector -> Kafka -> Flink -> Elasticsearch -> REST API / Kibana -> Angular) with recognizable icons and descriptive labels is easy to follow. Minor issues: User and Kubernetes Cluster float unconnected, and the tall vertical layout is long."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "All main ground-truth components and data flow are present. However, Kubernetes is not shown as enclosing the Tweet Collector and Spring Boot REST API, the bidirectional query/REST links are drawn one-way, labels like 'Tweet Trends', 'Geographical Heat Map' and Flink's Parse/Filter/Transform are missing, and an extra unconnected User node is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Mixes logo icons with plain rounded boxes (Tweet Collector, REST API Server, Kubernetes Cluster) somewhat unevenly. Flow semantics align with the ground truth, but the deployment grouping (K8s boundary around collector and Spring Boot) is lost, so structure is only partially aligned."
+  }
+}

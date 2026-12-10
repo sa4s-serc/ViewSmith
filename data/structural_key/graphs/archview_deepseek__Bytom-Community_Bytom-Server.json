@@ -1,0 +1,433 @@
+{
+ "nodes": [
+  "Client Layer",
+  "API Gateway",
+  "Application Layer",
+  "Application Layer::Core Blockchain",
+  "Application Layer::Networking",
+  "Application Layer::Transaction Processing",
+  "Application Layer::Mining",
+  "Data Layer",
+  "Data Layer::Storage",
+  "Data Layer::Caching",
+  "Data Layer::Messaging",
+  "Security Layer",
+  "Monitoring",
+  "Orchestration",
+  "Client Layer::Client",
+  "API Gateway::gRPC API",
+  "Application Layer::Core Blockchain::Protocol",
+  "Application Layer::Core Blockchain::TxPool",
+  "Application Layer::Core Blockchain::Validation",
+  "Application Layer::Networking::P2P",
+  "Application Layer::Networking::NetSync",
+  "Application Layer::Transaction Processing::Tx Builder",
+  "Application Layer::Transaction Processing::BVM",
+  "Application Layer::Transaction Processing::State Management",
+  "Application Layer::Mining::CPU Mining",
+  "Application Layer::Mining::Tensority",
+  "Data Layer::Storage::LevelDB",
+  "Data Layer::Storage::UTXO Index",
+  "Data Layer::Caching::Cache",
+  "Data Layer::Messaging::Event Queue",
+  "Security Layer::Access Token",
+  "Security Layer::Pseudohsm",
+  "Security Layer::Key Management",
+  "Monitoring::Monitoring",
+  "Monitoring::Logging",
+  "Orchestration::Workflow",
+  "Orchestration::Container Runtime"
+ ],
+ "entity_nodes": [
+  "Client Layer::Client",
+  "API Gateway::gRPC API",
+  "Application Layer::Core Blockchain::Protocol",
+  "Application Layer::Core Blockchain::TxPool",
+  "Application Layer::Core Blockchain::Validation",
+  "Application Layer::Networking::P2P",
+  "Application Layer::Networking::NetSync",
+  "Application Layer::Transaction Processing::Tx Builder",
+  "Application Layer::Transaction Processing::BVM",
+  "Application Layer::Transaction Processing::State Management",
+  "Application Layer::Mining::CPU Mining",
+  "Application Layer::Mining::Tensority",
+  "Data Layer::Storage::LevelDB",
+  "Data Layer::Storage::UTXO Index",
+  "Data Layer::Caching::Cache",
+  "Data Layer::Messaging::Event Queue",
+  "Security Layer::Access Token",
+  "Security Layer::Pseudohsm",
+  "Security Layer::Key Management",
+  "Monitoring::Monitoring",
+  "Monitoring::Logging",
+  "Orchestration::Workflow",
+  "Orchestration::Container Runtime"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "API Gateway",
+  "Application Layer",
+  "Application Layer::Core Blockchain",
+  "Application Layer::Networking",
+  "Application Layer::Transaction Processing",
+  "Application Layer::Mining",
+  "Data Layer",
+  "Data Layer::Storage",
+  "Data Layer::Caching",
+  "Data Layer::Messaging",
+  "Security Layer",
+  "Monitoring",
+  "Orchestration"
+ ],
+ "edges": [
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Core Blockchain::Protocol"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Core Blockchain::TxPool"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Core Blockchain::Validation"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Mining::CPU Mining"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Mining::Tensority"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Networking::NetSync"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Networking::P2P"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Transaction Processing::BVM"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Transaction Processing::State Management"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Application Layer::Transaction Processing::Tx Builder"
+  ],
+  [
+   "API Gateway::gRPC API",
+   "Security Layer::Access Token"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Application Layer::Core Blockchain::TxPool"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Application Layer::Core Blockchain::Validation"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Application Layer::Networking::NetSync"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Application Layer::Networking::P2P"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Core Blockchain::Protocol",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Core Blockchain::TxPool",
+   "Application Layer::Transaction Processing::Tx Builder"
+  ],
+  [
+   "Application Layer::Core Blockchain::TxPool",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Core Blockchain::TxPool",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Core Blockchain::TxPool",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Core Blockchain::TxPool",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Core Blockchain::Validation",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Core Blockchain::Validation",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Core Blockchain::Validation",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Core Blockchain::Validation",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Mining::CPU Mining",
+   "Application Layer::Mining::Tensority"
+  ],
+  [
+   "Application Layer::Mining::CPU Mining",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Mining::CPU Mining",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Mining::CPU Mining",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Mining::CPU Mining",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Mining::Tensority",
+   "Application Layer::Core Blockchain::Protocol"
+  ],
+  [
+   "Application Layer::Mining::Tensority",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Mining::Tensority",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Mining::Tensority",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Mining::Tensority",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Networking::NetSync",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Networking::NetSync",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Networking::NetSync",
+   "Data Layer::Storage::LevelDB"
+  ],
+  [
+   "Application Layer::Networking::NetSync",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Networking::NetSync",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Networking::P2P",
+   "Application Layer::Networking::NetSync"
+  ],
+  [
+   "Application Layer::Networking::P2P",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Networking::P2P",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Networking::P2P",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Networking::P2P",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Transaction Processing::BVM",
+   "Application Layer::Transaction Processing::State Management"
+  ],
+  [
+   "Application Layer::Transaction Processing::BVM",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Transaction Processing::BVM",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Transaction Processing::BVM",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Transaction Processing::BVM",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Transaction Processing::State Management",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Transaction Processing::State Management",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Transaction Processing::State Management",
+   "Data Layer::Storage::LevelDB"
+  ],
+  [
+   "Application Layer::Transaction Processing::State Management",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Transaction Processing::State Management",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Application Layer::Transaction Processing::Tx Builder",
+   "Application Layer::Transaction Processing::BVM"
+  ],
+  [
+   "Application Layer::Transaction Processing::Tx Builder",
+   "Data Layer::Caching::Cache"
+  ],
+  [
+   "Application Layer::Transaction Processing::Tx Builder",
+   "Data Layer::Messaging::Event Queue"
+  ],
+  [
+   "Application Layer::Transaction Processing::Tx Builder",
+   "Monitoring::Logging"
+  ],
+  [
+   "Application Layer::Transaction Processing::Tx Builder",
+   "Monitoring::Monitoring"
+  ],
+  [
+   "Client Layer::Client",
+   "API Gateway::gRPC API"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Core Blockchain::Protocol"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Core Blockchain::TxPool"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Core Blockchain::Validation"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Mining::CPU Mining"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Mining::Tensority"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Networking::NetSync"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Networking::P2P"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Transaction Processing::BVM"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Transaction Processing::State Management"
+  ],
+  [
+   "Orchestration::Container Runtime",
+   "Application Layer::Transaction Processing::Tx Builder"
+  ],
+  [
+   "Orchestration::Workflow",
+   "Orchestration::Container Runtime"
+  ],
+  [
+   "Security Layer::Access Token",
+   "Security Layer::Pseudohsm"
+  ],
+  [
+   "Security Layer::Pseudohsm",
+   "Security Layer::Key Management"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "API Gateway": "API Gateway",
+  "Application Layer": "Application Layer",
+  "Application Layer::Core Blockchain": "Core Blockchain",
+  "Application Layer::Networking": "Networking",
+  "Application Layer::Transaction Processing": "Transaction Processing",
+  "Application Layer::Mining": "Mining",
+  "Data Layer": "Data Layer",
+  "Data Layer::Storage": "Storage",
+  "Data Layer::Caching": "Caching",
+  "Data Layer::Messaging": "Messaging",
+  "Security Layer": "Security Layer",
+  "Monitoring": "Monitoring",
+  "Orchestration": "Orchestration",
+  "Client Layer::Client": "Client",
+  "API Gateway::gRPC API": "gRPC API",
+  "Application Layer::Core Blockchain::Protocol": "Protocol",
+  "Application Layer::Core Blockchain::TxPool": "TxPool",
+  "Application Layer::Core Blockchain::Validation": "Validation",
+  "Application Layer::Networking::P2P": "P2P",
+  "Application Layer::Networking::NetSync": "NetSync",
+  "Application Layer::Transaction Processing::Tx Builder": "Tx Builder",
+  "Application Layer::Transaction Processing::BVM": "BVM",
+  "Application Layer::Transaction Processing::State Management": "State Management",
+  "Application Layer::Mining::CPU Mining": "CPU Mining",
+  "Application Layer::Mining::Tensority": "Tensority",
+  "Data Layer::Storage::LevelDB": "LevelDB",
+  "Data Layer::Storage::UTXO Index": "UTXO Index",
+  "Data Layer::Caching::Cache": "Cache",
+  "Data Layer::Messaging::Event Queue": "Event Queue",
+  "Security Layer::Access Token": "Access Token",
+  "Security Layer::Pseudohsm": "Pseudohsm",
+  "Security Layer::Key Management": "Key Management",
+  "Monitoring::Monitoring": "Monitoring",
+  "Monitoring::Logging": "Logging",
+  "Orchestration::Workflow": "Workflow",
+  "Orchestration::Container Runtime": "Container Runtime"
+ },
+ "notes": []
+}

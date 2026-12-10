@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "Frontend (Go)",
+  "Backend (Java Dataflow)",
+  "Deployment and Monitoring",
+  "Web/Mobile App",
+  "Frontend (Go)::Event Reception",
+  "Frontend (Go)::Event Publishing",
+  "Backend (Java Dataflow)::Data Processing",
+  "Backend (Java Dataflow)::Schema Management",
+  "Deployment and Monitoring::Kubernetes",
+  "Deployment and Monitoring::Prometheus Metrics"
+ ],
+ "entity_nodes": [
+  "Web/Mobile App",
+  "Frontend (Go)::Event Reception",
+  "Frontend (Go)::Event Publishing",
+  "Backend (Java Dataflow)::Data Processing",
+  "Backend (Java Dataflow)::Schema Management",
+  "Deployment and Monitoring::Kubernetes",
+  "Deployment and Monitoring::Prometheus Metrics"
+ ],
+ "grouping_nodes": [
+  "Frontend (Go)",
+  "Backend (Java Dataflow)",
+  "Deployment and Monitoring"
+ ],
+ "edges": [
+  [
+   "Backend (Java Dataflow)::Schema Management",
+   "Backend (Java Dataflow)::Data Processing"
+  ],
+  [
+   "Frontend (Go)::Event Publishing",
+   "Backend (Java Dataflow)::Data Processing"
+  ],
+  [
+   "Frontend (Go)::Event Reception",
+   "Deployment and Monitoring::Kubernetes"
+  ],
+  [
+   "Frontend (Go)::Event Reception",
+   "Deployment and Monitoring::Prometheus Metrics"
+  ],
+  [
+   "Frontend (Go)::Event Reception",
+   "Frontend (Go)::Event Publishing"
+  ],
+  [
+   "Web/Mobile App",
+   "Frontend (Go)::Event Reception"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend (Go)": "Frontend (Go)",
+  "Backend (Java Dataflow)": "Backend (Java Dataflow)",
+  "Deployment and Monitoring": "Deployment and Monitoring",
+  "Web/Mobile App": "Web/Mobile App",
+  "Frontend (Go)::Event Reception": "Event Reception",
+  "Frontend (Go)::Event Publishing": "Event Publishing",
+  "Backend (Java Dataflow)::Data Processing": "Data Processing",
+  "Backend (Java Dataflow)::Schema Management": "Schema Management",
+  "Deployment and Monitoring::Kubernetes": "Kubernetes",
+  "Deployment and Monitoring::Prometheus Metrics": "Prometheus Metrics"
+ },
+ "notes": []
+}

@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "Frontend",
+  "Core Services",
+  "Load Balancing",
+  "Frontend::API Gateway",
+  "Frontend::Authentication",
+  "Core Services::GPS Logging Service",
+  "Core Services::GPS Data Store",
+  "Core Services::Log Files",
+  "Core Services::Notifications",
+  "Load Balancing::Load Balancer"
+ ],
+ "entity_nodes": [
+  "Frontend::API Gateway",
+  "Frontend::Authentication",
+  "Core Services::GPS Logging Service",
+  "Core Services::GPS Data Store",
+  "Core Services::Log Files",
+  "Core Services::Notifications",
+  "Load Balancing::Load Balancer"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Core Services",
+  "Load Balancing"
+ ],
+ "edges": [
+  [
+   "Core Services::GPS Logging Service",
+   "Core Services::GPS Data Store"
+  ],
+  [
+   "Core Services::GPS Logging Service",
+   "Core Services::Log Files"
+  ],
+  [
+   "Core Services::GPS Logging Service",
+   "Core Services::Notifications"
+  ],
+  [
+   "Frontend::API Gateway",
+   "Frontend::Authentication"
+  ],
+  [
+   "Frontend::Authentication",
+   "Load Balancing::Load Balancer"
+  ],
+  [
+   "Load Balancing::Load Balancer",
+   "Core Services::GPS Logging Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Core Services": "Core Services",
+  "Load Balancing": "Load Balancing",
+  "Frontend::API Gateway": "API Gateway",
+  "Frontend::Authentication": "Authentication",
+  "Core Services::GPS Logging Service": "GPS Logging Service",
+  "Core Services::GPS Data Store": "GPS Data Store",
+  "Core Services::Log Files": "Log Files",
+  "Core Services::Notifications": "Notifications",
+  "Load Balancing::Load Balancer": "Load Balancer"
+ },
+ "notes": []
+}

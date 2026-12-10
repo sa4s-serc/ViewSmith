@@ -1,0 +1,167 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Bugsnag",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Deployer Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Container Registry",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Git Repository",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "depctl CLI",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "trigger_action",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "read_config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "auth_check",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "push_image",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "list_tags",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "deploy_resource",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "report_error",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 6,
+   "to": 3,
+   "label": "trigger_action"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "read_config"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "auth_check"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "push_image"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "list_tags"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "deploy_resource"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "report_error"
+  }
+ ]
+}

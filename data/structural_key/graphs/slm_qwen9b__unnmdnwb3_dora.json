@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "Dora Backend Service",
+  "Dora Backend Service::Ingestion Service",
+  "Dora Backend Service::API Gateway / Router",
+  "Dora Backend Service::Metrics Calculation Service",
+  "Dora Backend Service::Data Aggregator",
+  "GitLab",
+  "Prometheus",
+  "MongoDB",
+  "Docker Compose Environment",
+  "Kind Cluster"
+ ],
+ "entity_nodes": [
+  "Dora Backend Service::Ingestion Service",
+  "Dora Backend Service::API Gateway / Router",
+  "Dora Backend Service::Metrics Calculation Service",
+  "Dora Backend Service::Data Aggregator",
+  "GitLab",
+  "Prometheus",
+  "MongoDB",
+  "Docker Compose Environment",
+  "Kind Cluster"
+ ],
+ "grouping_nodes": [
+  "Dora Backend Service"
+ ],
+ "edges": [
+  [
+   "Dora Backend Service",
+   "Docker Compose Environment"
+  ],
+  [
+   "Dora Backend Service",
+   "Kind Cluster"
+  ],
+  [
+   "Dora Backend Service::API Gateway / Router",
+   "Dora Backend Service::Metrics Calculation Service"
+  ],
+  [
+   "Dora Backend Service::Data Aggregator",
+   "MongoDB"
+  ],
+  [
+   "Dora Backend Service::Ingestion Service",
+   "Dora Backend Service::Data Aggregator"
+  ],
+  [
+   "Dora Backend Service::Metrics Calculation Service",
+   "MongoDB"
+  ],
+  [
+   "GitLab",
+   "Dora Backend Service::Ingestion Service"
+  ],
+  [
+   "Prometheus",
+   "Dora Backend Service::Ingestion Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Dora Backend Service": "Dora Backend Service",
+  "Dora Backend Service::Ingestion Service": "Ingestion Service",
+  "Dora Backend Service::API Gateway / Router": "API Gateway / Router",
+  "Dora Backend Service::Metrics Calculation Service": "Metrics Calculation Service",
+  "Dora Backend Service::Data Aggregator": "Data Aggregator",
+  "GitLab": "GitLab",
+  "Prometheus": "Prometheus",
+  "MongoDB": "MongoDB",
+  "Docker Compose Environment": "Docker Compose Environment",
+  "Kind Cluster": "Kind Cluster"
+ },
+ "notes": []
+}

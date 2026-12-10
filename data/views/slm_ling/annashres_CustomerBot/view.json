@@ -1,0 +1,244 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Azure Bot Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "External Services",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Bot Framework",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Feedback Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "PostDeploy Scripts",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Local Development",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Session Manager",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Data Store",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Database (conversationObject)",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Application Settings",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "botdisplay.js",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses (2 files)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses (2 files)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses (2 files)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses (2 files)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses (2 files)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses (1 file)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "manages state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "manages state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "displays details",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "kind": "uses",
+   "label": "displays details",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "deploys via",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

@@ -1,0 +1,60 @@
+{
+ "key": "IBM_kubernetes-storage",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.387,
+  "B": 0.0,
+  "C": 1496.839,
+  "D": 0.032,
+  "E_links": 0.001,
+  "E_model": 449.591,
+  "F": 0.244,
+  "G": 1.551,
+  "DEFG": 451.419,
+  "total_wall": 2881.475
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 7503,
+  "think_completion_tokens": 1211,
+  "json_prompt_tokens": 8849,
+  "json_completion_tokens": 2142,
+  "prompt_tokens": 16352,
+  "completion_tokens": 3353,
+  "reasks": 0,
+  "step_a_seconds": 0.387,
+  "step_c_seconds": 1496.839,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 583,
+  "think_completion_tokens": 383,
+  "json_prompt_tokens": 991,
+  "json_completion_tokens": 439,
+  "prompt_tokens": 1574,
+  "completion_tokens": 822,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 449.591,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 17926,
+ "total_view_completion_tokens": 4175
+}

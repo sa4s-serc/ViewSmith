@@ -1,0 +1,180 @@
+{
+ "nodes": [
+  "Main Application",
+  "Core Modules",
+  "External Components",
+  "Hardware",
+  "Main Application::main.c",
+  "Main Application::config.h",
+  "Core Modules::alarm.c/h",
+  "Core Modules::network.c/h",
+  "Core Modules::display.c/h",
+  "Core Modules::sound.c/h",
+  "Core Modules::pot.c/h",
+  "Core Modules::storage.c/h",
+  "External Components::FreeRTOS",
+  "External Components::ESP-IDF",
+  "External Components::sdkconfig",
+  "External Components::CMakeLists.txt",
+  "Hardware::WiFi",
+  "Hardware::E-Paper Display",
+  "Hardware::SD Card",
+  "Hardware::Potentiometers",
+  "Hardware::Buttons/Switches",
+  "Hardware::I2S Audio"
+ ],
+ "entity_nodes": [
+  "Main Application::main.c",
+  "Main Application::config.h",
+  "Core Modules::alarm.c/h",
+  "Core Modules::network.c/h",
+  "Core Modules::display.c/h",
+  "Core Modules::sound.c/h",
+  "Core Modules::pot.c/h",
+  "Core Modules::storage.c/h",
+  "External Components::FreeRTOS",
+  "External Components::ESP-IDF",
+  "External Components::sdkconfig",
+  "External Components::CMakeLists.txt",
+  "Hardware::WiFi",
+  "Hardware::E-Paper Display",
+  "Hardware::SD Card",
+  "Hardware::Potentiometers",
+  "Hardware::Buttons/Switches",
+  "Hardware::I2S Audio"
+ ],
+ "grouping_nodes": [
+  "Main Application",
+  "Core Modules",
+  "External Components",
+  "Hardware"
+ ],
+ "edges": [
+  [
+   "Core Modules::alarm.c/h",
+   "Core Modules::display.c/h"
+  ],
+  [
+   "Core Modules::alarm.c/h",
+   "Core Modules::sound.c/h"
+  ],
+  [
+   "Core Modules::alarm.c/h",
+   "Hardware::Buttons/Switches"
+  ],
+  [
+   "Core Modules::display.c/h",
+   "Hardware::E-Paper Display"
+  ],
+  [
+   "Core Modules::display.c/h",
+   "Main Application::config.h"
+  ],
+  [
+   "Core Modules::network.c/h",
+   "Core Modules::display.c/h"
+  ],
+  [
+   "Core Modules::network.c/h",
+   "Hardware::WiFi"
+  ],
+  [
+   "Core Modules::network.c/h",
+   "Main Application::config.h"
+  ],
+  [
+   "Core Modules::pot.c/h",
+   "Core Modules::alarm.c/h"
+  ],
+  [
+   "Core Modules::pot.c/h",
+   "Hardware::Potentiometers"
+  ],
+  [
+   "Core Modules::pot.c/h",
+   "Main Application::config.h"
+  ],
+  [
+   "Core Modules::sound.c/h",
+   "Hardware::I2S Audio"
+  ],
+  [
+   "Core Modules::sound.c/h",
+   "Main Application::config.h"
+  ],
+  [
+   "Core Modules::storage.c/h",
+   "Hardware::SD Card"
+  ],
+  [
+   "Core Modules::storage.c/h",
+   "Main Application::config.h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::alarm.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::display.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::network.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::pot.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::sound.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "Core Modules::storage.c/h"
+  ],
+  [
+   "Main Application::main.c",
+   "External Components::CMakeLists.txt"
+  ],
+  [
+   "Main Application::main.c",
+   "External Components::ESP-IDF"
+  ],
+  [
+   "Main Application::main.c",
+   "External Components::FreeRTOS"
+  ],
+  [
+   "Main Application::main.c",
+   "External Components::sdkconfig"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Main Application": "Main Application",
+  "Core Modules": "Core Modules",
+  "External Components": "External Components",
+  "Hardware": "Hardware",
+  "Main Application::main.c": "main.c",
+  "Main Application::config.h": "config.h",
+  "Core Modules::alarm.c/h": "alarm.c/h",
+  "Core Modules::network.c/h": "network.c/h",
+  "Core Modules::display.c/h": "display.c/h",
+  "Core Modules::sound.c/h": "sound.c/h",
+  "Core Modules::pot.c/h": "pot.c/h",
+  "Core Modules::storage.c/h": "storage.c/h",
+  "External Components::FreeRTOS": "FreeRTOS",
+  "External Components::ESP-IDF": "ESP-IDF",
+  "External Components::sdkconfig": "sdkconfig",
+  "External Components::CMakeLists.txt": "CMakeLists.txt",
+  "Hardware::WiFi": "WiFi",
+  "Hardware::E-Paper Display": "E-Paper Display",
+  "Hardware::SD Card": "SD Card",
+  "Hardware::Potentiometers": "Potentiometers",
+  "Hardware::Buttons/Switches": "Buttons/Switches",
+  "Hardware::I2S Audio": "I2S Audio"
+ },
+ "notes": []
+}

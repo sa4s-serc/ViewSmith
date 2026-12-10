@@ -1,0 +1,267 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "fetcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "executor",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "watcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Kafka (MSK)",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "anubis client",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "BFF (backend-for-frontend) service",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "CloudWatch",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 6,
+   "to": 7,
+   "kind": "uses",
+   "label": "submit descriptor / monitor status / get",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "orchestrate dataset download",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "launch and manage benchmark job",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "publish job events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "publish job events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "consume job events for status updates",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "store and index benchmark run logs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "export user-defined metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "export user-defined metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "monitor run metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "kind": "uses",
+   "label": "operational metrics for dashboards and",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "kind": "uses",
+   "label": "alerting",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 6,
+   "to": 7,
+   "label": "submit descriptor / monitor status / get"
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "label": "orchestrate dataset download"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "launch and manage benchmark job"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "publish job events"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "publish job events"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "consume job events for status updates"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "store and index benchmark run logs"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "export user-defined metrics"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "export user-defined metrics"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "monitor run metrics"
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "label": "operational metrics for dashboards and"
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "label": "alerting"
+  }
+ ]
+}

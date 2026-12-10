@@ -1,0 +1,60 @@
+{
+ "key": "sfujiwara_terraform-google-ai-platform-notification",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.009,
+  "B": 0.0,
+  "C": 268.328,
+  "D": 0.004,
+  "E_links": 0.001,
+  "E_model": 146.136,
+  "F": 0.001,
+  "G": 1.37,
+  "DEFG": 147.512,
+  "total_wall": 421.603
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 5442,
+  "think_completion_tokens": 924,
+  "json_prompt_tokens": 6501,
+  "json_completion_tokens": 1307,
+  "prompt_tokens": 11943,
+  "completion_tokens": 2231,
+  "reasks": 0,
+  "step_a_seconds": 0.009,
+  "step_c_seconds": 268.328,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1090,
+  "think_completion_tokens": 413,
+  "json_prompt_tokens": 1528,
+  "json_completion_tokens": 364,
+  "prompt_tokens": 2618,
+  "completion_tokens": 777,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 146.136,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "total_view_prompt_tokens": 14561,
+ "total_view_completion_tokens": 3008
+}

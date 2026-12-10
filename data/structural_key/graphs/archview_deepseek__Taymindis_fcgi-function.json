@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "HTTP Client",
+  "Web Server (Nginx/Apache)",
+  "FastCGI Server (ffunc.c)",
+  "getProfile Handler",
+  "postProfile Handler",
+  "postError Handler",
+  "Docker Container"
+ ],
+ "entity_nodes": [
+  "HTTP Client",
+  "Web Server (Nginx/Apache)",
+  "FastCGI Server (ffunc.c)",
+  "getProfile Handler",
+  "postProfile Handler",
+  "postError Handler",
+  "Docker Container"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Docker Container",
+   "FastCGI Server (ffunc.c)"
+  ],
+  [
+   "Docker Container",
+   "Web Server (Nginx/Apache)"
+  ],
+  [
+   "FastCGI Server (ffunc.c)",
+   "getProfile Handler"
+  ],
+  [
+   "FastCGI Server (ffunc.c)",
+   "postError Handler"
+  ],
+  [
+   "FastCGI Server (ffunc.c)",
+   "postProfile Handler"
+  ],
+  [
+   "HTTP Client",
+   "Web Server (Nginx/Apache)"
+  ],
+  [
+   "Web Server (Nginx/Apache)",
+   "FastCGI Server (ffunc.c)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "HTTP Client": "HTTP Client",
+  "Web Server (Nginx/Apache)": "Web Server (Nginx/Apache)",
+  "FastCGI Server (ffunc.c)": "FastCGI Server (ffunc.c)",
+  "getProfile Handler": "getProfile Handler",
+  "postProfile Handler": "postProfile Handler",
+  "postError Handler": "postError Handler",
+  "Docker Container": "Docker Container"
+ },
+ "notes": []
+}

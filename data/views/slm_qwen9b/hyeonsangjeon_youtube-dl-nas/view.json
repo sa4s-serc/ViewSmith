@@ -1,0 +1,163 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "YouTube-DL-NAS Queue Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "yt-dlp Download Engine",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Security Gateway",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Download Metadata Store",
+   "kind": "database",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "External User / Client",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "WebSocket Gateway",
+   "kind": "server",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Python Web Server (Bottle)",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "Auth & ToU Validation",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "kind": "uses",
+   "label": "Trust Boundary Enforcement",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "Execute Download",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "Persist State",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "Real-time Data Flow",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "Service Encapsulation",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 5,
+   "to": 3,
+   "label": "Auth & ToU Validation"
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "label": "Trust Boundary Enforcement"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "Execute Download"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "Persist State"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "Real-time Data Flow"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Service Encapsulation"
+  }
+ ]
+}

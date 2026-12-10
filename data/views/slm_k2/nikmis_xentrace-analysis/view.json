@@ -1,0 +1,319 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Event queue (in-memory)",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Event dispatch channel",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Xen Hypervisor",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Xen log files",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Reader subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "cpu_wait server",
+   "kind": "service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "blk_io_queues server",
+   "kind": "service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Lost records tracker",
+   "kind": "database",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "xen_dom_time_sharing Server",
+   "kind": "server",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Xen Stats",
+   "kind": "subsystem",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "produces raw log data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "parsed log data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "parsed events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "queued events",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "dispatched events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "dispatched events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "dispatched events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "lost/blocked event records",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "time-in-hypervisor data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "imported stats",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "imported blk_io_queues",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "imported cpu_wait",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "time-in-hypervisor data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "imported handler",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "imported handler",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 4,
+   "label": "produces raw log data"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "parsed log data"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "parsed events"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "queued events"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "dispatched events"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "dispatched events"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "dispatched events"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "lost/blocked event records"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "time-in-hypervisor data"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "imported stats"
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "label": "imported blk_io_queues"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "imported cpu_wait"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "time-in-hypervisor data"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "imported handler"
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "label": "imported handler"
+  }
+ ]
+}

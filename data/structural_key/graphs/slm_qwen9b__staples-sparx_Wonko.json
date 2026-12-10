@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "Kafka Consumer",
+  "Prometheus",
+  "PagerDuty",
+  "Kafka Producer",
+  "Web Server",
+  "Kafka Cluster",
+  "Alerting Module",
+  "Metrics Exporter",
+  "Kafka Admin"
+ ],
+ "entity_nodes": [
+  "Kafka Consumer",
+  "Prometheus",
+  "PagerDuty",
+  "Kafka Producer",
+  "Web Server",
+  "Kafka Cluster",
+  "Alerting Module",
+  "Metrics Exporter",
+  "Kafka Admin"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Alerting Module",
+   "PagerDuty"
+  ],
+  [
+   "Kafka Admin",
+   "Kafka Cluster"
+  ],
+  [
+   "Kafka Cluster",
+   "Kafka Consumer"
+  ],
+  [
+   "Kafka Consumer",
+   "Alerting Module"
+  ],
+  [
+   "Kafka Producer",
+   "Kafka Cluster"
+  ],
+  [
+   "Metrics Exporter",
+   "Web Server"
+  ],
+  [
+   "Web Server",
+   "Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kafka Consumer": "Kafka Consumer",
+  "Prometheus": "Prometheus",
+  "PagerDuty": "PagerDuty",
+  "Kafka Producer": "Kafka Producer",
+  "Web Server": "Web Server",
+  "Kafka Cluster": "Kafka Cluster",
+  "Alerting Module": "Alerting Module",
+  "Metrics Exporter": "Metrics Exporter",
+  "Kafka Admin": "Kafka Admin"
+ },
+ "notes": []
+}

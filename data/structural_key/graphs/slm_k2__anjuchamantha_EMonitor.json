@@ -1,0 +1,47 @@
+{
+ "nodes": [
+  "SMTP Email Service",
+  "SMTP Email Service::EMonitor ESP32 Device",
+  "EMonitor Server (Flask on Heroku)",
+  "SMTP Email Service::EMonitor ESP32 Device::OLED Display",
+  "SMTP Email Service::EMonitor ESP32 Device::Sensors (DHT11, BMP180, LDR)",
+  "EMonitor Server (Flask on Heroku)::PostgreSQL Database",
+  "EMonitor Server (Flask on Heroku)::Web Dashboard"
+ ],
+ "entity_nodes": [
+  "SMTP Email Service::EMonitor ESP32 Device::OLED Display",
+  "SMTP Email Service::EMonitor ESP32 Device::Sensors (DHT11, BMP180, LDR)",
+  "EMonitor Server (Flask on Heroku)::PostgreSQL Database",
+  "EMonitor Server (Flask on Heroku)::Web Dashboard"
+ ],
+ "grouping_nodes": [
+  "SMTP Email Service",
+  "SMTP Email Service::EMonitor ESP32 Device",
+  "EMonitor Server (Flask on Heroku)"
+ ],
+ "edges": [
+  [
+   "EMonitor Server (Flask on Heroku)::Web Dashboard",
+   "EMonitor Server (Flask on Heroku)::PostgreSQL Database"
+  ],
+  [
+   "SMTP Email Service::EMonitor ESP32 Device",
+   "EMonitor Server (Flask on Heroku)"
+  ],
+  [
+   "SMTP Email Service::EMonitor ESP32 Device",
+   "EMonitor Server (Flask on Heroku)::Web Dashboard"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "SMTP Email Service": "SMTP Email Service",
+  "SMTP Email Service::EMonitor ESP32 Device": "EMonitor ESP32 Device",
+  "EMonitor Server (Flask on Heroku)": "EMonitor Server (Flask on Heroku)",
+  "SMTP Email Service::EMonitor ESP32 Device::OLED Display": "OLED Display",
+  "SMTP Email Service::EMonitor ESP32 Device::Sensors (DHT11, BMP180, LDR)": "Sensors (DHT11, BMP180, LDR)",
+  "EMonitor Server (Flask on Heroku)::PostgreSQL Database": "PostgreSQL Database",
+  "EMonitor Server (Flask on Heroku)::Web Dashboard": "Web Dashboard"
+ },
+ "notes": []
+}

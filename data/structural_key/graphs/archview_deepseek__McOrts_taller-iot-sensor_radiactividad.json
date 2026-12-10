@@ -1,0 +1,123 @@
+{
+ "nodes": [
+  "Sensor Device",
+  "IoT Core",
+  "MQTT Broker",
+  "Kinesis Data Streams",
+  "Lambda Function",
+  "SageMaker",
+  "DynamoDB",
+  "S3 Bucket",
+  "CloudFront",
+  "Pinpoint",
+  "IAM"
+ ],
+ "entity_nodes": [
+  "Sensor Device",
+  "IoT Core",
+  "MQTT Broker",
+  "Kinesis Data Streams",
+  "Lambda Function",
+  "SageMaker",
+  "DynamoDB",
+  "S3 Bucket",
+  "CloudFront",
+  "Pinpoint",
+  "IAM"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "IoT Core",
+   "MQTT Broker"
+  ],
+  [
+   "Kinesis Data Streams",
+   "Lambda Function"
+  ],
+  [
+   "Lambda Function",
+   "DynamoDB"
+  ],
+  [
+   "Lambda Function",
+   "Pinpoint"
+  ],
+  [
+   "Lambda Function",
+   "S3 Bucket"
+  ],
+  [
+   "Lambda Function",
+   "SageMaker"
+  ],
+  [
+   "MQTT Broker",
+   "Kinesis Data Streams"
+  ],
+  [
+   "S3 Bucket",
+   "CloudFront"
+  ],
+  [
+   "Sensor Device",
+   "IoT Core"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "CloudFront",
+   "IAM"
+  ],
+  [
+   "DynamoDB",
+   "IAM"
+  ],
+  [
+   "IAM",
+   "IoT Core"
+  ],
+  [
+   "IAM",
+   "Kinesis Data Streams"
+  ],
+  [
+   "IAM",
+   "Lambda Function"
+  ],
+  [
+   "IAM",
+   "MQTT Broker"
+  ],
+  [
+   "IAM",
+   "Pinpoint"
+  ],
+  [
+   "IAM",
+   "S3 Bucket"
+  ],
+  [
+   "IAM",
+   "SageMaker"
+  ],
+  [
+   "IAM",
+   "Sensor Device"
+  ]
+ ],
+ "labels": {
+  "Sensor Device": "Sensor Device",
+  "IoT Core": "IoT Core",
+  "MQTT Broker": "MQTT Broker",
+  "Kinesis Data Streams": "Kinesis Data Streams",
+  "Lambda Function": "Lambda Function",
+  "SageMaker": "SageMaker",
+  "DynamoDB": "DynamoDB",
+  "S3 Bucket": "S3 Bucket",
+  "CloudFront": "CloudFront",
+  "Pinpoint": "Pinpoint",
+  "IAM": "IAM"
+ },
+ "notes": []
+}

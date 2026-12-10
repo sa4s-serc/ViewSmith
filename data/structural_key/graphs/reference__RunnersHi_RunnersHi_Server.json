@@ -1,0 +1,40 @@
+{
+ "nodes": [
+  "client",
+  "EC2::socket.io",
+  "EC2::node express",
+  "Amazon RDS::MySQL",
+  "EC2",
+  "Amazon RDS"
+ ],
+ "entity_nodes": [
+  "client",
+  "EC2::socket.io",
+  "EC2::node express",
+  "Amazon RDS::MySQL"
+ ],
+ "grouping_nodes": [
+  "EC2",
+  "Amazon RDS"
+ ],
+ "edges": [
+  [
+   "EC2",
+   "Amazon RDS"
+  ],
+  [
+   "client",
+   "EC2"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "EC2::socket.io": "socket.io",
+  "EC2::node express": "node express",
+  "Amazon RDS::MySQL": "MySQL",
+  "EC2": "EC2",
+  "Amazon RDS": "Amazon RDS"
+ },
+ "notes": []
+}

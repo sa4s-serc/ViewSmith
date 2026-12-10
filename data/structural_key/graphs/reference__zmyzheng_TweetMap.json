@@ -1,0 +1,77 @@
+{
+ "nodes": [
+  "twitter",
+  "kubernetes::Tweet Collector",
+  "kubernetes::spring BOOT",
+  "Angular Tweet Trends",
+  "Apache kafka",
+  "Apache Flink",
+  "elasticsearch",
+  "kibana Geographical Heat Map",
+  "kubernetes"
+ ],
+ "entity_nodes": [
+  "twitter",
+  "kubernetes::Tweet Collector",
+  "kubernetes::spring BOOT",
+  "Angular Tweet Trends",
+  "Apache kafka",
+  "Apache Flink",
+  "elasticsearch",
+  "kibana Geographical Heat Map"
+ ],
+ "grouping_nodes": [
+  "kubernetes"
+ ],
+ "edges": [
+  [
+   "Angular Tweet Trends",
+   "kubernetes::spring BOOT"
+  ],
+  [
+   "Apache Flink",
+   "elasticsearch"
+  ],
+  [
+   "Apache kafka",
+   "Apache Flink"
+  ],
+  [
+   "elasticsearch",
+   "kibana Geographical Heat Map"
+  ],
+  [
+   "elasticsearch",
+   "kubernetes::spring BOOT"
+  ],
+  [
+   "kubernetes::Tweet Collector",
+   "Apache kafka"
+  ],
+  [
+   "kubernetes::spring BOOT",
+   "Angular Tweet Trends"
+  ],
+  [
+   "kubernetes::spring BOOT",
+   "elasticsearch"
+  ],
+  [
+   "twitter",
+   "kubernetes::Tweet Collector"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "twitter": "twitter",
+  "kubernetes::Tweet Collector": "Tweet Collector",
+  "kubernetes::spring BOOT": "spring BOOT",
+  "Angular Tweet Trends": "Angular Tweet Trends",
+  "Apache kafka": "Apache kafka",
+  "Apache Flink": "Apache Flink",
+  "elasticsearch": "elasticsearch",
+  "kibana Geographical Heat Map": "kibana Geographical Heat Map",
+  "kubernetes": "kubernetes"
+ },
+ "notes": []
+}

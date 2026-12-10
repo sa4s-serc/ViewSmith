@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Orchestration Layer",
+  "Processing Layer",
+  "Data Layer",
+  "External Services",
+  "Client Layer::Microsoft Teams",
+  "Client Layer::Web Chat",
+  "Client Layer::User",
+  "Orchestration Layer::Microsoft Healthcare Bot",
+  "Processing Layer::Azure Functions",
+  "Data Layer::Azure SQL Database",
+  "Data Layer::Azure API for FHIR",
+  "External Services::SendGrid / Twilio",
+  "External Services::Power BI",
+  "External Services::Azure Active Directory"
+ ],
+ "entity_nodes": [
+  "Client Layer::Microsoft Teams",
+  "Client Layer::Web Chat",
+  "Client Layer::User",
+  "Orchestration Layer::Microsoft Healthcare Bot",
+  "Processing Layer::Azure Functions",
+  "Data Layer::Azure SQL Database",
+  "Data Layer::Azure API for FHIR",
+  "External Services::SendGrid / Twilio",
+  "External Services::Power BI",
+  "External Services::Azure Active Directory"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Orchestration Layer",
+  "Processing Layer",
+  "Data Layer",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Client Layer::Microsoft Teams",
+   "Orchestration Layer::Microsoft Healthcare Bot"
+  ],
+  [
+   "Client Layer::User",
+   "Client Layer::Microsoft Teams"
+  ],
+  [
+   "Client Layer::User",
+   "Client Layer::Web Chat"
+  ],
+  [
+   "Client Layer::Web Chat",
+   "Orchestration Layer::Microsoft Healthcare Bot"
+  ],
+  [
+   "Data Layer::Azure API for FHIR",
+   "External Services::Power BI"
+  ],
+  [
+   "Data Layer::Azure SQL Database",
+   "External Services::Power BI"
+  ],
+  [
+   "Orchestration Layer::Microsoft Healthcare Bot",
+   "Processing Layer::Azure Functions"
+  ],
+  [
+   "Processing Layer::Azure Functions",
+   "Data Layer::Azure API for FHIR"
+  ],
+  [
+   "Processing Layer::Azure Functions",
+   "Data Layer::Azure SQL Database"
+  ],
+  [
+   "Processing Layer::Azure Functions",
+   "External Services::Azure Active Directory"
+  ],
+  [
+   "Processing Layer::Azure Functions",
+   "External Services::SendGrid / Twilio"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Orchestration Layer": "Orchestration Layer",
+  "Processing Layer": "Processing Layer",
+  "Data Layer": "Data Layer",
+  "External Services": "External Services",
+  "Client Layer::Microsoft Teams": "Microsoft Teams",
+  "Client Layer::Web Chat": "Web Chat",
+  "Client Layer::User": "User",
+  "Orchestration Layer::Microsoft Healthcare Bot": "Microsoft Healthcare Bot",
+  "Processing Layer::Azure Functions": "Azure Functions",
+  "Data Layer::Azure SQL Database": "Azure SQL Database",
+  "Data Layer::Azure API for FHIR": "Azure API for FHIR",
+  "External Services::SendGrid / Twilio": "SendGrid / Twilio",
+  "External Services::Power BI": "Power BI",
+  "External Services::Azure Active Directory": "Azure Active Directory"
+ },
+ "notes": []
+}

@@ -1,0 +1,138 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Client Layer::Core Layer",
+  "App",
+  "Relayer Algorithms",
+  "ClientState",
+  "Client Layer::Ethereum Client",
+  "Client Layer::Tendermint Client",
+  "Client Layer::BSC Client",
+  "Client Layer::Core Layer::Host Environments",
+  "Client Layer::Core Layer::Core Transport (TIBC/TAO)",
+  "Client Layer::Core Layer::Packet Routing",
+  "Client Layer::Core Layer::Client Semantics",
+  "Proof",
+  "TIBC Protocol",
+  "Routing rules store",
+  "App::NFT Transfer"
+ ],
+ "entity_nodes": [
+  "Relayer Algorithms",
+  "ClientState",
+  "Client Layer::Ethereum Client",
+  "Client Layer::Tendermint Client",
+  "Client Layer::BSC Client",
+  "Client Layer::Core Layer::Host Environments",
+  "Client Layer::Core Layer::Core Transport (TIBC/TAO)",
+  "Client Layer::Core Layer::Packet Routing",
+  "Client Layer::Core Layer::Client Semantics",
+  "Proof",
+  "TIBC Protocol",
+  "Routing rules store",
+  "App::NFT Transfer"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Client Layer::Core Layer",
+  "App"
+ ],
+ "edges": [
+  [
+   "App::NFT Transfer",
+   "Client Layer::Core Layer::Client Semantics"
+  ],
+  [
+   "App::NFT Transfer",
+   "Client Layer::Core Layer::Packet Routing"
+  ],
+  [
+   "Client Layer::BSC Client",
+   "Client Layer::Core Layer::Client Semantics"
+  ],
+  [
+   "Client Layer::BSC Client",
+   "Client Layer::Core Layer::Host Environments"
+  ],
+  [
+   "Client Layer::BSC Client",
+   "Client Layer::Core Layer::Packet Routing"
+  ],
+  [
+   "Client Layer::Core Layer::Client Semantics",
+   "Client Layer::Core Layer::Host Environments"
+  ],
+  [
+   "Client Layer::Core Layer::Client Semantics",
+   "Client Layer::Core Layer::Packet Routing"
+  ],
+  [
+   "Client Layer::Core Layer::Client Semantics",
+   "ClientState"
+  ],
+  [
+   "Client Layer::Core Layer::Client Semantics",
+   "Proof"
+  ],
+  [
+   "Client Layer::Core Layer::Client Semantics",
+   "TIBC Protocol"
+  ],
+  [
+   "Client Layer::Core Layer::Host Environments",
+   "ClientState"
+  ],
+  [
+   "Client Layer::Core Layer::Packet Routing",
+   "Routing rules store"
+  ],
+  [
+   "Client Layer::Ethereum Client",
+   "Client Layer::Core Layer::Client Semantics"
+  ],
+  [
+   "Client Layer::Ethereum Client",
+   "Client Layer::Core Layer::Host Environments"
+  ],
+  [
+   "Client Layer::Ethereum Client",
+   "Client Layer::Core Layer::Packet Routing"
+  ],
+  [
+   "Client Layer::Tendermint Client",
+   "Client Layer::Core Layer::Client Semantics"
+  ],
+  [
+   "Client Layer::Tendermint Client",
+   "Client Layer::Core Layer::Host Environments"
+  ],
+  [
+   "Client Layer::Tendermint Client",
+   "Client Layer::Core Layer::Packet Routing"
+  ],
+  [
+   "Relayer Algorithms",
+   "Client Layer::Core Layer::Packet Routing"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Client Layer::Core Layer": "Core Layer",
+  "App": "App",
+  "Relayer Algorithms": "Relayer Algorithms",
+  "ClientState": "ClientState",
+  "Client Layer::Ethereum Client": "Ethereum Client",
+  "Client Layer::Tendermint Client": "Tendermint Client",
+  "Client Layer::BSC Client": "BSC Client",
+  "Client Layer::Core Layer::Host Environments": "Host Environments",
+  "Client Layer::Core Layer::Core Transport (TIBC/TAO)": "Core Transport (TIBC/TAO)",
+  "Client Layer::Core Layer::Packet Routing": "Packet Routing",
+  "Client Layer::Core Layer::Client Semantics": "Client Semantics",
+  "Proof": "Proof",
+  "TIBC Protocol": "TIBC Protocol",
+  "Routing rules store": "Routing rules store",
+  "App::NFT Transfer": "NFT Transfer"
+ },
+ "notes": []
+}

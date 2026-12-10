@@ -1,0 +1,384 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Packet Routing",
+   "kind": "subsystem",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Client State",
+   "kind": "database",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "TIBC Protocol",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Packet Processing",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Packet Verification",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Packet Encoding",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Packet Receipt",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Packet Validation",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Tendermint Client",
+   "kind": "external_service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "BSC Client",
+   "kind": "external_service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Client Semantics",
+   "kind": "subsystem",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Packet Storage",
+   "kind": "database",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "c17",
+   "name": "Client Implementations",
+   "kind": "subsystem",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 18,
+   "key": "c18",
+   "name": "Packet Handling",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 19,
+   "key": "c19",
+   "name": "Packet Committing",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 20,
+   "key": "c20",
+   "name": "Packet Writing",
+   "kind": "function",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "kind": "uses",
+   "label": "implements",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "kind": "uses",
+   "label": "implements",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 5,
+   "kind": "uses",
+   "label": "defines",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 15,
+   "to": 18,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 18,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 19,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 20,
+   "to": 18,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 18,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 19,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 20,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "kind": "uses",
+   "label": "implements",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 17,
+   "to": 14,
+   "kind": "uses",
+   "label": "implements",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

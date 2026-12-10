@@ -1,0 +1,72 @@
+{
+ "key": "beston123_Tarzan",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 5,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 5 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 6,
+ "summary_seconds": 28974.804,
+ "summary_prompt_tokens": 159072,
+ "summary_completion_tokens": 10556,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18395.808,
+ "codegen_prompt_tokens": 65838,
+ "codegen_completion_tokens": 8574,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/beston123_Tarzan/attempt_1.py\", line 76, in <module>\n    dot.edge(c1, r2, label=\"[PREPARE] / [COMMIT] / [ROLLBACK]\\nResult<T> (msgId deprecated)\",\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20248,
+   "completion_tokens": 2239,
+   "seconds": 8530.854
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/beston123_Tarzan/attempt_2.py\", line 71, in <module>\n    dot.edge(c1, r2, label=\"[PREPARE] / [COMMIT] / [ROLLBACK]\\nResult<T> (msgId deprecated)\",\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 22795,
+   "completion_tokens": 2239,
+   "seconds": 5039.675
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/beston123_Tarzan/attempt_3.py\", line 3\n    Wait, the error is in `quote_edge` - it's trying to partition the tail_name by `:` but tail_name is None. This means `c1` is None. But `dot.node()` should return a Node object...\n                                           ^\nSyntaxError: unterminated string literal (detected at line 3)\n",
+   "prompt_tokens": 22795,
+   "completion_tokens": 4096,
+   "seconds": 4825.279
+  }
+ ]
+}

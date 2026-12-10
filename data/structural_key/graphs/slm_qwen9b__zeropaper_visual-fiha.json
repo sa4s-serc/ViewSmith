@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Rendering Layer",
+  "Application Logic Layer",
+  "Presentation Layer::Layer Management",
+  "Presentation Layer::MIDIBridge",
+  "Rendering Layer::Display Worker",
+  "Rendering Layer::Canvas2D Layer",
+  "Rendering Layer::ThreeJS Layer",
+  "Application Logic Layer::External Systems",
+  "Application Logic Layer::Time Source"
+ ],
+ "entity_nodes": [
+  "Presentation Layer::Layer Management",
+  "Presentation Layer::MIDIBridge",
+  "Rendering Layer::Display Worker",
+  "Rendering Layer::Canvas2D Layer",
+  "Rendering Layer::ThreeJS Layer",
+  "Application Logic Layer::External Systems",
+  "Application Logic Layer::Time Source"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Rendering Layer",
+  "Application Logic Layer"
+ ],
+ "edges": [
+  [
+   "Application Logic Layer::Time Source",
+   "Presentation Layer::Layer Management"
+  ],
+  [
+   "Application Logic Layer::Time Source",
+   "Presentation Layer::MIDIBridge"
+  ],
+  [
+   "Application Logic Layer::Time Source",
+   "Rendering Layer::Canvas2D Layer"
+  ],
+  [
+   "Application Logic Layer::Time Source",
+   "Rendering Layer::Display Worker"
+  ],
+  [
+   "Presentation Layer::Layer Management",
+   "Application Logic Layer::Time Source"
+  ],
+  [
+   "Presentation Layer::Layer Management",
+   "Presentation Layer::MIDIBridge"
+  ],
+  [
+   "Presentation Layer::MIDIBridge",
+   "Application Logic Layer::Time Source"
+  ],
+  [
+   "Presentation Layer::MIDIBridge",
+   "Presentation Layer::Layer Management"
+  ],
+  [
+   "Rendering Layer::Canvas2D Layer",
+   "Application Logic Layer::Time Source"
+  ],
+  [
+   "Rendering Layer::Canvas2D Layer",
+   "Rendering Layer::Display Worker"
+  ],
+  [
+   "Rendering Layer::Display Worker",
+   "Application Logic Layer::Time Source"
+  ],
+  [
+   "Rendering Layer::Display Worker",
+   "Rendering Layer::Canvas2D Layer"
+  ],
+  [
+   "Rendering Layer::Display Worker",
+   "Rendering Layer::ThreeJS Layer"
+  ],
+  [
+   "Rendering Layer::ThreeJS Layer",
+   "Rendering Layer::Display Worker"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Rendering Layer": "Rendering Layer",
+  "Application Logic Layer": "Application Logic Layer",
+  "Presentation Layer::Layer Management": "Layer Management",
+  "Presentation Layer::MIDIBridge": "MIDIBridge",
+  "Rendering Layer::Display Worker": "Display Worker",
+  "Rendering Layer::Canvas2D Layer": "Canvas2D Layer",
+  "Rendering Layer::ThreeJS Layer": "ThreeJS Layer",
+  "Application Logic Layer::External Systems": "External Systems",
+  "Application Logic Layer::Time Source": "Time Source"
+ },
+ "notes": []
+}

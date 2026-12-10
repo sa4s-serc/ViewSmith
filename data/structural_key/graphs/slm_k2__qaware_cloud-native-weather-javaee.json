@@ -1,0 +1,112 @@
+{
+ "nodes": [
+  "Application",
+  "External Services",
+  "Cloud / Deployment",
+  "Application::Entities",
+  "Application::Persistence",
+  "Application::Interface Adapters",
+  "Application::Use Cases",
+  "External Services::PostgreSQL",
+  "External Services::OpenWeatherMap",
+  "External Services::MicroProfile",
+  "Cloud / Deployment::Kubernetes Cluster",
+  "Cloud / Deployment::Flux GitOps",
+  "Cloud / Deployment::CI/CD Pipeline",
+  "Cloud / Deployment::Docker Registry"
+ ],
+ "entity_nodes": [
+  "Application::Entities",
+  "Application::Persistence",
+  "Application::Interface Adapters",
+  "Application::Use Cases",
+  "External Services::PostgreSQL",
+  "External Services::OpenWeatherMap",
+  "External Services::MicroProfile",
+  "Cloud / Deployment::Kubernetes Cluster",
+  "Cloud / Deployment::Flux GitOps",
+  "Cloud / Deployment::CI/CD Pipeline",
+  "Cloud / Deployment::Docker Registry"
+ ],
+ "grouping_nodes": [
+  "Application",
+  "External Services",
+  "Cloud / Deployment"
+ ],
+ "edges": [
+  [
+   "Application::Entities",
+   "External Services::MicroProfile"
+  ],
+  [
+   "Application::Entities",
+   "External Services::OpenWeatherMap"
+  ],
+  [
+   "Application::Entities",
+   "External Services::PostgreSQL"
+  ],
+  [
+   "Application::Interface Adapters",
+   "Application::Use Cases"
+  ],
+  [
+   "Application::Interface Adapters",
+   "Cloud / Deployment::Flux GitOps"
+  ],
+  [
+   "Application::Interface Adapters",
+   "External Services::MicroProfile"
+  ],
+  [
+   "Application::Interface Adapters",
+   "External Services::OpenWeatherMap"
+  ],
+  [
+   "Application::Interface Adapters",
+   "External Services::PostgreSQL"
+  ],
+  [
+   "Application::Persistence",
+   "External Services::MicroProfile"
+  ],
+  [
+   "Application::Persistence",
+   "External Services::OpenWeatherMap"
+  ],
+  [
+   "Application::Persistence",
+   "External Services::PostgreSQL"
+  ],
+  [
+   "Cloud / Deployment::CI/CD Pipeline",
+   "Cloud / Deployment::Docker Registry"
+  ],
+  [
+   "Cloud / Deployment::CI/CD Pipeline",
+   "Cloud / Deployment::Kubernetes Cluster"
+  ],
+  [
+   "Cloud / Deployment::CI/CD Pipeline",
+   "External Services::OpenWeatherMap"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application": "Application",
+  "External Services": "External Services",
+  "Cloud / Deployment": "Cloud / Deployment",
+  "Application::Entities": "Entities",
+  "Application::Persistence": "Persistence",
+  "Application::Interface Adapters": "Interface Adapters",
+  "Application::Use Cases": "Use Cases",
+  "External Services::PostgreSQL": "PostgreSQL",
+  "External Services::OpenWeatherMap": "OpenWeatherMap",
+  "External Services::MicroProfile": "MicroProfile",
+  "Cloud / Deployment::Kubernetes Cluster": "Kubernetes Cluster",
+  "Cloud / Deployment::Flux GitOps": "Flux GitOps",
+  "Cloud / Deployment::CI/CD Pipeline": "CI/CD Pipeline",
+  "Cloud / Deployment::Docker Registry": "Docker Registry"
+ },
+ "notes": []
+}

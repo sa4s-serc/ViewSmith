@@ -1,0 +1,35 @@
+{
+ "summary": "# EMonitor Repository Analysis: Complete Overview\n\n## Project Overview\n\nThe **EMonitor** repository is a comprehensive IoT environmental monitoring system built on an ESP32 microcontroller, a Python Flask backend, and a web-based dashboard. It is a single-repo, multi-component project spanning 20 parts across analysis chunks, containing a total of 20 files and 13 directories.\n\nThe system is designed to collect, process, store, and visualize environmental data (temperature, humidity, pressure, light intensity) from field sensors, transmit it via CAP (Common Alert Protocol) over HTTP, and provide a real-time monitoring dashboard for end users.\n\n---\n\n## Key Functionalities\n\n### 1. ESP32 Device Firmware\nThe core IoT device running on the ESP32 microcontroller:\n\n- **Sensor Collection:** Reads temperature (DHT11), humidity (DHT11), pressure (BMP085), and light intensity (LDR) at 15-minute intervals.\n- **Data Buffering:** Queues raw sensor readings in memory when the network connection is lost, ensuring no data is lost during disconnection.\n- **Communication:** Sends CAP XML messages to the Flask server via HTTP POST.\n- **Display:** Provides real-time readings and connection status on a 0.96\" OLED (SSD1306) display.\n- **Alerting:** Automatically sends email alerts when temperature exceeds a configurable threshold (40°C).\n- **Resilience:** Auto-reconnects to Wi-Fi and server; buffers data during outages; self-starts after power loss.\n- **Statistics:** Calculates mean and standard deviation over a sliding window of readings for noise reduction.\n\n### 2. Flask Backend Server\nThe server-side implementation runs on a Raspberry Pi or cloud instance:\n\n- **REST API:** Exposes `POST /data` for receiving CAP/XML messages and `GET /` for retrieving the last 20 readings.\n- **Database:** Stores sensor data in a PostgreSQL table (`sensor_data`), with fields for `msg_id`, `timestamp`, and per-sensor readings plus standard deviations.\n- **XML Parsing:** Parses CAP format messages containing sensor parameters, identifiers, and metadata.\n- **Dashboard:** Serves a web frontend that displays real-time readings and historical data.\n- **Configuration:** Central `config.cpp/h` file stores sensitive data (Wi-Fi, SMTP, server URL).\n\n### 3. Web Dashboard\nThe user-facing frontend provides:\n\n- **Dashboard UI:** Displays current sensor readings, status, and charts.\n- **Charts:** Four Chart.js line charts (temperature, humidity, pressure, light) with time-series data.\n- **Data Table:** Shows the last 20 readings in a structured table.\n- **Real-Time Updates:** Uses JavaScript and WebSocket (Socket.IO) for dynamic data refresh.\n- **Alert System:** Displays threshold breach notifications.\n\n### 4. Hardware & Design\nThe device is supported by:\n\n- **SolidWorks CAD Models:** 5 files for enclosure (base, DHT cover, display cover, LDR cover, top cover) and a 3D assembly model.\n- **PCB Manufacturing:** `EMonitor production pcb.zip` for production-ready PCBs.\n- **Design Documents:** Technical reports, freeCAD models (`EMonitor design.fzz`), and circuit diagrams.\n\n---\n\n## Important Files and Their Roles\n\n| File | Role |\n|---|---|\n| `ESP32/EMonitor-ESP32Device/src/main.cpp` | Core device logic: sensor reads, buffering, CAP generation, sending |\n| `ESP32/EMonitor-ESP32Device/src/config.cpp/h` | Wi-Fi, SMTP, and server configuration |\n| `ESP32/EMonitor-ESP32Device/src/readings.cpp/h` | Sensor reading functions (DHT11, BMP085, LDR) |\n| `ESP32/EMonitor-ESP32Device/src/http.cpp/h` | HTTP POST requests to server |\n| `ESP32/EMonitor-ESP32Device/src/mail_client.cpp/h` | Email alert sending |\n| `ESP32/EMonitor-ESP32Device/src/xml.cpp/h` | CAP XML message generation |\n| `ESP32/EMonitor-ESP32Device/src/utils.cpp/h` | Statistical functions (mean, standard deviation) |\n| `ESP32/EMonitor-ESP32Device/src/wifi_con.cpp/h` | Wi-Fi connection and reconnection logic |\n| `Server/app.py` | Flask backend with REST endpoints and database integration |\n| `Server/templates/index.html` | Web dashboard template with Jinja2 rendering |\n| `Server/static/style.css` | Dashboard CSS styling |\n| `Server/requirements.txt` | Python dependencies (Flask, SQLAlchemy, Chart.js, etc.) |\n| `Server/runtime.txt` | Python version specification |\n| `Server/alert.xml` | XML alert data payload |\n| `Design and Documents/EMonitor design.fzz` | FreeCAD design file |\n| `Design and Documents/EMonitor production pcb.zip` | PCB production files |\n| `170074T Microcontoller Project report.html` | Project documentation and technical report |\n| `platformio.ini` | ESP32 PlatformIO build configuration |\n\n---\n\n## Architectural Insights\n\n### Data Flow\n1. **Reading:** Sensors collect data at intervals → stored in local arrays.\n2. **Processing:** Mean and SD are calculated for each sensor over the window.\n3. **Buffering:** Data is queued in memory if network is down.\n4. **Transmission:** When connection is restored, buffer is flushed to the server via HTTP POST.\n5. **Display:** Server returns last 20 readings via GET; dashboard displays them via Chart.js.\n\n### Design Patterns\n- **Event-Driven Buffering:** Queues sensor data when offline; flushes on reconnect.\n- **Modular Code Structure:** Each concern (sensor, network, communication, utilities) is isolated into separate source/header files.\n- **Flask REST API:** Simple endpoint design for data ingestion and retrieval.\n- **CAP Protocol:** Standard for alerting, ensuring interoperability.\n- **State Machine:** Tracks device state (connected/disconnected, alert sent/not yet sent).\n- **Configuration-Driven:** Sensitive settings (Wi-Fi, SMTP, server URL) are externalized.\n\n---\n\n## Summary\n\nThe EMonitor repository represents a complete, end-to-end IoT environmental monitoring system. It integrates **embedded device firmware** (ESP32 via PlatformIO), **backend server** (Python Flask + PostgreSQL), **web frontend** (Chart.js dashboard), and **hardware design** (SolidWorks, PCB). The system is designed for resilience (auto-reconnection, message buffering), alerting (threshold-based email alerts, XML-based CAP messages), and real-time monitoring (Web Dashboard with live charts). The architecture follows a clear separation of concerns: hardware (ESP32) → network (HTTP) → processing (Flask) → presentation (web UI). The next parts of the analysis likely cover additional source code, test data, and configuration details.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 20,
+ "adapted": [
+  "3 chunks of 50000 words split into 20 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 821436,
+ "completion_tokens": 24153,
+ "calls": 21,
+ "seconds": 4691.197,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

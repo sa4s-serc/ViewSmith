@@ -1,0 +1,36 @@
+{
+ "view_context": "Repository Name: Bytom-Community/Bytom-Server; Concern: performance, deployment; Behavior: dynamic; Granularity: high; Components Nature: DBs, network_components; Connectors Nature: communication, composition; Architecture Scope: part; Architectural Styles: NA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Load balancer",
+  "r2": "http api",
+  "r3": "http api #2",
+  "r4": "http api #3",
+  "r5": "db",
+  "r6": "sync from block chain"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::Client",
+  "p2": "API Gateway::gRPC API",
+  "p3": "Application Layer::Core Blockchain::Protocol",
+  "p4": "Application Layer::Core Blockchain::TxPool",
+  "p5": "Application Layer::Core Blockchain::Validation",
+  "p6": "Application Layer::Networking::P2P",
+  "p7": "Application Layer::Networking::NetSync",
+  "p8": "Application Layer::Transaction Processing::Tx Builder",
+  "p9": "Application Layer::Transaction Processing::BVM",
+  "p10": "Application Layer::Transaction Processing::State Management",
+  "p11": "Application Layer::Mining::CPU Mining",
+  "p12": "Application Layer::Mining::Tensority",
+  "p13": "Data Layer::Storage::LevelDB",
+  "p14": "Data Layer::Storage::UTXO Index",
+  "p15": "Data Layer::Caching::Cache",
+  "p16": "Data Layer::Messaging::Event Queue",
+  "p17": "Security Layer::Access Token",
+  "p18": "Security Layer::Pseudohsm",
+  "p19": "Security Layer::Key Management",
+  "p20": "Monitoring::Monitoring",
+  "p21": "Monitoring::Logging",
+  "p22": "Orchestration::Workflow",
+  "p23": "Orchestration::Container Runtime"
+ }
+}

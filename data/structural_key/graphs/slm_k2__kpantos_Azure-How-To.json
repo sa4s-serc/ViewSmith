@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Azure API Management deployment",
+  "On-premises API",
+  "Bot security",
+  "Consumers",
+  "Azure API Management deployment::Azure API Management",
+  "Azure API Management deployment::Network Security Group",
+  "Azure API Management deployment::Virtual Network",
+  "Azure API Management deployment::Virtual Machine",
+  "Azure API Management deployment::Public IP address",
+  "On-premises API::On-prem API server",
+  "Bot security::Web Application Firewall",
+  "Bot security::Bot",
+  "Consumers::Users"
+ ],
+ "entity_nodes": [
+  "Azure API Management deployment::Azure API Management",
+  "Azure API Management deployment::Network Security Group",
+  "Azure API Management deployment::Virtual Network",
+  "Azure API Management deployment::Virtual Machine",
+  "Azure API Management deployment::Public IP address",
+  "On-premises API::On-prem API server",
+  "Bot security::Web Application Firewall",
+  "Bot security::Bot",
+  "Consumers::Users"
+ ],
+ "grouping_nodes": [
+  "Azure API Management deployment",
+  "On-premises API",
+  "Bot security",
+  "Consumers"
+ ],
+ "edges": [
+  [
+   "Azure API Management deployment::Azure API Management",
+   "Azure API Management deployment::Network Security Group"
+  ],
+  [
+   "Azure API Management deployment::Azure API Management",
+   "Azure API Management deployment::Public IP address"
+  ],
+  [
+   "Azure API Management deployment::Azure API Management",
+   "Azure API Management deployment::Virtual Machine"
+  ],
+  [
+   "Azure API Management deployment::Azure API Management",
+   "Azure API Management deployment::Virtual Network"
+  ],
+  [
+   "Azure API Management deployment::Azure API Management",
+   "On-premises API::On-prem API server"
+  ],
+  [
+   "Azure API Management deployment::Network Security Group",
+   "Azure API Management deployment::Virtual Machine"
+  ],
+  [
+   "Azure API Management deployment::Virtual Machine",
+   "Azure API Management deployment::Public IP address"
+  ],
+  [
+   "Bot security::Web Application Firewall",
+   "Bot security::Bot"
+  ],
+  [
+   "Consumers::Users",
+   "Azure API Management deployment::Azure API Management"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure API Management deployment": "Azure API Management deployment",
+  "On-premises API": "On-premises API",
+  "Bot security": "Bot security",
+  "Consumers": "Consumers",
+  "Azure API Management deployment::Azure API Management": "Azure API Management",
+  "Azure API Management deployment::Network Security Group": "Network Security Group",
+  "Azure API Management deployment::Virtual Network": "Virtual Network",
+  "Azure API Management deployment::Virtual Machine": "Virtual Machine",
+  "Azure API Management deployment::Public IP address": "Public IP address",
+  "On-premises API::On-prem API server": "On-prem API server",
+  "Bot security::Web Application Firewall": "Web Application Firewall",
+  "Bot security::Bot": "Bot",
+  "Consumers::Users": "Users"
+ },
+ "notes": []
+}

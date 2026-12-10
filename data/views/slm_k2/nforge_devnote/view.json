@@ -1,0 +1,237 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Client-side JavaScript (Ember.js)",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Git-compatible Storage (GitFs)",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Template Engine (Handlebars/Jade)",
+   "kind": "package",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "i18n (Internationalization)",
+   "kind": "package",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Ember.js",
+   "kind": "package",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Underscore.js",
+   "kind": "package",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Web Server (Node.js)",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Markdown Rendering Engine",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Real-time Collaboration",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Static Assets (public/)",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Bootstrap UI Framework",
+   "kind": "external_service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Server-side (Node.js)",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "serves",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "server-side rendering",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "client-side rendering",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "conflict detection/display",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "serves documents from",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "kind": "uses",
+   "label": "server-side rendering",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "client-side rendering",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

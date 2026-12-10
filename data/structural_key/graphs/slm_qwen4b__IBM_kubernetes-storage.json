@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "IBM Cloud Object Storage",
+  "Kubernetes Cluster",
+  "Guestbook Application",
+  "PersistentVolumeClaim",
+  "StorageClass",
+  "Kubelet",
+  "User",
+  "FUSE",
+  "s3fs",
+  "Worker Node"
+ ],
+ "entity_nodes": [
+  "IBM Cloud Object Storage",
+  "Kubernetes Cluster",
+  "Guestbook Application",
+  "PersistentVolumeClaim",
+  "StorageClass",
+  "Kubelet",
+  "User",
+  "FUSE",
+  "s3fs",
+  "Worker Node"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Guestbook Application",
+   "IBM Cloud Object Storage"
+  ],
+  [
+   "Guestbook Application",
+   "Worker Node"
+  ],
+  [
+   "Kubelet",
+   "s3fs"
+  ],
+  [
+   "Kubernetes Cluster",
+   "PersistentVolumeClaim"
+  ],
+  [
+   "Kubernetes Cluster",
+   "Worker Node"
+  ],
+  [
+   "StorageClass",
+   "Kubernetes Cluster"
+  ],
+  [
+   "User",
+   "StorageClass"
+  ],
+  [
+   "Worker Node",
+   "Kubelet"
+  ],
+  [
+   "s3fs",
+   "FUSE"
+  ],
+  [
+   "s3fs",
+   "IBM Cloud Object Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "IBM Cloud Object Storage": "IBM Cloud Object Storage",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Guestbook Application": "Guestbook Application",
+  "PersistentVolumeClaim": "PersistentVolumeClaim",
+  "StorageClass": "StorageClass",
+  "Kubelet": "Kubelet",
+  "User": "User",
+  "FUSE": "FUSE",
+  "s3fs": "s3fs",
+  "Worker Node": "Worker Node"
+ },
+ "notes": []
+}

@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "Waze CCP",
+  "Data Processing Queue",
+  "Waze Data Download",
+  "Postgres Database",
+  "Waze Data Process",
+  "Power BI Traffic Study Tool",
+  "CARTO Connector",
+  "waze_data_incoming_bucket"
+ ],
+ "entity_nodes": [
+  "Waze CCP",
+  "Data Processing Queue",
+  "Waze Data Download",
+  "Postgres Database",
+  "Waze Data Process",
+  "Power BI Traffic Study Tool",
+  "CARTO Connector",
+  "waze_data_incoming_bucket"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Data Processing Queue",
+   "Waze Data Download"
+  ],
+  [
+   "Postgres Database",
+   "CARTO Connector"
+  ],
+  [
+   "Postgres Database",
+   "Power BI Traffic Study Tool"
+  ],
+  [
+   "Waze CCP",
+   "Waze Data Download"
+  ],
+  [
+   "Waze Data Download",
+   "Waze Data Process"
+  ],
+  [
+   "Waze Data Download",
+   "waze_data_incoming_bucket"
+  ],
+  [
+   "Waze Data Process",
+   "Postgres Database"
+  ],
+  [
+   "Waze Data Process",
+   "waze_data_incoming_bucket"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Waze CCP": "Waze CCP",
+  "Data Processing Queue": "Data Processing Queue",
+  "Waze Data Download": "Waze Data Download",
+  "Postgres Database": "Postgres Database",
+  "Waze Data Process": "Waze Data Process",
+  "Power BI Traffic Study Tool": "Power BI Traffic Study Tool",
+  "CARTO Connector": "CARTO Connector",
+  "waze_data_incoming_bucket": "waze_data_incoming_bucket"
+ },
+ "notes": []
+}

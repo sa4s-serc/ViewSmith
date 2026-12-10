@@ -1,0 +1,37 @@
+{
+ "summary": "# FudanOCR Repository: Comprehensive Analysis Report\n\n## 1. Repository Overview\n\n**FudanOCR** is a multi-model Chinese character recognition (OCR) research codebase developed at Fudan University (led by Jingye Chen; supervised by Bin Li and Xiangyang Xue, 2020). Rather than a monolithic system, it is a **research-grade model zoo**: ten-plus detection and recognition models unified under a single config-driven training infrastructure, plus a rotated-NMS detection pipeline inherited from an external Faster-RCNN fork.\n\n## 2. Architecture Overview\n\nThe repository exhibits a **two-tier wrapper pattern**: thin top-level scripts (`model/train/`, `model/test/`, `modelDict.py`) dispatch to self-contained third-party implementations via `sys.path.append()`. All configurations use Yacs (`yacs`) `CfgNode` objects loaded via `CN.load_cfg()`, with CLI overrides possible through `merge_from_list()`.\n\n```\nmodel/\n├── detection_model/      # EAST, AdvancedEAST, PSENet, PixelLink, LSN, TextSnake, maskscoring_rcnn\n├── recognition_model/    # CRNN, GRCNN, HARN, MORAN, MORAN_V2, RARE, AON, CAPSOCR, DAN, SAR\n├── super_resolution/     # DocumentSRModel (SRCNN, SRResNet, UnitNet cascades)\n└── maskrcnn_benchmark_architecture/  # Detectron-PyTorch fork + rotation/\n```\n\nThe codebase shows classic research-code characteristics: heavy hardcoded absolute paths (`/home/cjy/...`, `/home/shiki-alice/...`), Python 2/3 compatibility shims (`np.int`, print statements), backup files (`*-Copy1.py`), commented-out experiments, active debug prints, and committed build artifacts (Cython `.c` files, `RRPN.egg-info`).\n\n## 3. Core Components\n\n### Detection Model Zoo (`model/detection_model/`)\n\n- **EAST / AdvancedEAST**: Text detection with FCN architecture, custom NMS, RBOX geometry decoding\n- **PixelLink**: CNN with 8-neighbor connectivity graphs for polygon linking; 2s/3s variants\n- **PSENet**: FPN-based with progressive scale-expansion and OHE loss\n- **LSN**: U-Net with circle-proposal generation fused with Mask R-CNN-style RoIAlign (requires `princurve` for circle geometry)\n- **TextSnake (ECCV 2018)**: Multi-scale GCN backbone predicting text regions, center-lines, and geometry (TCTC output, 7 channels)\n- **Mask Scoring R-CNN**: Vendored Detectron-PyTorch fork (`model/maskrcnn_benchmark_architecture/`) with Cityscapes/COCO tooling\n\n### Rotation-Aware Detection (RRPN)\n\nThe most distinctive contribution is a forked **Rotation-Faster-RCNN** pipeline:\n\n- **5D anchors** in `(x, y, w, h, θ)` with 6 angles (−30°…120°), `RBoxList`/`RBoxCoder`\n- **GPU NMS**: Cython wrapper (`rotate_gpu_nms.pyx`) → CUDA kernel (`_rotate_nms`, `rotate_polygon_nms_kernel.cu`) using polygon-intersection geometry with bitmask parallel suppression (64 threads/block). CPU fallback uses Cython + OpenCV `rotatedRectangleIntersection`, plus a circle-approximation variant using segment-area math\n- **RROIAlign**: Rotation-aware ROI pooling kernel computing pooled-cell corner indices for backward pass\n- **Defect**: The polygon-variant kernel's intersection logic has reordering/intersection-counting issues\n\n### Recognition Models (`model/recognition_model/`)\n\nAll recognition models share a template: CNN backbone → multi-scale feature extraction → BiLSTM/attention decoder → `forward(input, text_length, text, text_rev, test=False)` returning `{'result': ...}`, with **bidirectional decoding** (L2R and R2L; select higher-confidence output).\n\n| Family | Key Design |\n|--------|------------|\n| CRNN/CRANN | VGG-style CNN (7 conv layers) + 2-layer BiLSTM; CTC with blank token 0; FINETUNE/RESUME modes |\n| GRCNN | Global recurrent conv blocks (GRCL) + BiLSTM; Python 2-era `Variable`/`.cuda()` |\n| MORAN/MORAN_V2 | Pixel-correction subnetwork predicting signed offset fields (disabled at train, enabled at test) |\n| RARE family | CNN → BiLSTM → GRUCell attention; standard, capsule-based, and self-supervised variants (the SR variant has an unfinished branch) |\n| SAR | ResNet + BiLSTM + attention cell expanding hidden states over spatial positions |\n| AON / CAPSOCR / DAN | Attention decoders (GRUCell, CapsNet EM routing, normalized attention) |\n\nSupporting infra: LMDB-backed dataset with `randomSequentialSampler` for variable-length texts; `strLabelConverter` (CTC) and `strLabelConverterForAttention` (EOS handling); alphabets of ~3,000–6,000 Chinese characters in `alphabet/`.\n\n### Super-Resolution Subsystem\n\n`model/super_resolution_model/DocumentSRModel/` implements cascaded 4× enhancement (SRCNN, SRResNet with VGG perceptual loss, UnitNet with WDSR) via `total.py`; EdgeGAN-style edge loss + adversarial + perceptual losses; RVL-CDIP data builders with scale/rotation augmentation. Hazards: module-level `.cuda()` calls crash on CPU-only machines.\n\n## 4. Evaluation Infrastructure\n\n- **`utils/Detval.py`**: Three-stage polygon matching (one-to-one / one-to-many / many-to-many) with σ > 0.7, τ > 0.6, fsc_k = 0.8\n- **`utils/Pascal_VOC.py`**: Standard IoU = 0.5 evaluation\n- **`polygon_wrapper.py`**: Polygon IoU via `skimage.draw.polygon` rasterization\n- **Multi-dataset**: ICDAR13/15/17, LSVT, ArT, CTW1500, TotalText\n- **Recognition**: Levenshtein distance per word\n\n## 5. Engineering Patterns and Weaknesses\n\n**Strengths**: Factory/registry (`modelDict.py`, Caffe2-style `registry.py`, `paths_catalog.py`); Yacs config composition; component splitting (backbone → RPN → ROI heads → losses); performance-tiered implementations (Python → Cython → CUDA) with zero-copy buffer-protocol access.\n\n**Fragility**: Legacy Python 2.7 stack; hardcoded paths throughout; vendored third-party code (full Detectron fork, pybind11, ClipperLib) bloating the repo; committed build artifacts; duplicate NMS/selection implementations; malformed test snippets; SE-ResNet 101/152 factory referencing undefined names; known unfinished RARE-SR forward branch.\n\n## 6. End-to-End Integration\n\n`demo/e2e_demo.py` with a TCP client/server architecture: detection (Mask R-CNN → text polygons) → recognition (CRNN) over the wire; `model/end2end_model/` holds a placeholder `Put Your Model Here.txt` for deployed pipelines.\n\n## 7. Summary\n\nFudanOCR is a **config-driven, model-zoo OCR framework** integrating ten-plus detection and recognition models under unified PyTorch/Yacs training infrastructure, spanning classic EAST-family detectors through a custom rotation-aware RRPN fork with CUDA NMS and RROIAlign, plus a cascaded super-resolution pipeline. It exemplifies effective research engineering — modular, extensible, and benchmark-ready across ICDAR13/15/17 and LSVT datasets — but accumulates classic academic-debt: hardcoded paths, dual implementations, committed build artifacts, and Python 2–3 legacy artifacts.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 15,
+ "chunks": 60,
+ "adapted": [
+  "15 chunks of 50000 words split into 60 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "prompt_tokens": 2434528,
+ "completion_tokens": 81199,
+ "calls": 63,
+ "seconds": 43961.309,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

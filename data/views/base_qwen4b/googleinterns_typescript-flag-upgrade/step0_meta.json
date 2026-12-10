@@ -1,0 +1,69 @@
+{
+ "key": "googleinterns_typescript-flag-upgrade",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2265.435,
+ "summary_prompt_tokens": 39974,
+ "summary_completion_tokens": 3335,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2391.251,
+ "codegen_prompt_tokens": 62854,
+ "codegen_completion_tokens": 6279,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_1.py\", line 158, in <module>\n    diagram_source = generator.generate_diagram()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_1.py\", line 143, in generate_diagram\n    legend = self.graph.subgraph('legend')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 340, in subgraph\n    if graph.directed != self.directed:\n       ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'directed'\n",
+   "prompt_tokens": 19316,
+   "completion_tokens": 2094,
+   "seconds": 784.31
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_2.py\", line 158, in <module>\n    diagram_source = generator.generate_diagram()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_2.py\", line 143, in generate_diagram\n    legend = self.graph.subgraph('legend')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 340, in subgraph\n    if graph.directed != self.directed:\n       ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'directed'\n",
+   "prompt_tokens": 21769,
+   "completion_tokens": 2094,
+   "seconds": 885.726
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_3.py\", line 156, in <module>\n    diagram_source = generator.generate_diagram()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/googleinterns_typescript-flag-upgrade/attempt_3.py\", line 141, in generate_diagram\n    legend = self.graph.subgraph('legend')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 340, in subgraph\n    if graph.directed != self.directed:\n       ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'directed'\n",
+   "prompt_tokens": 21769,
+   "completion_tokens": 2091,
+   "seconds": 721.215
+  }
+ ]
+}

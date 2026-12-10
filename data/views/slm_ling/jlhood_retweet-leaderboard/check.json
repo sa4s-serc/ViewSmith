@@ -1,0 +1,39 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 6,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop API Gateway: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -updates-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -uses-> 'Lambda Functions'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -invokes-> 'TweetProcessor'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -updates-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'HTML UI' -GET request-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'Leaderboard DynamoDB Table' -invokes-> 'GetLeaderboard'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -reads-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -updates-> 'TweetProcessor'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -invokes-> 'GetLeaderboard'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -updates-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'TweetProcessor' -uses-> 'Lambda Functions'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -uses-> 'Lambda Functions'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -invokes-> 'TweetProcessor'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -updates-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'HTML UI' -GET request-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'Leaderboard DynamoDB Table' -invokes-> 'GetLeaderboard'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -reads-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'GetLeaderboard' -updates-> 'TweetProcessor'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -invokes-> 'GetLeaderboard'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'AWS Serverless Twitter Event Source' -updates-> 'Leaderboard DynamoDB Table'",
+  "V2 budget (9 arrows for 6 nodes): dropped 'TweetProcessor' -uses-> 'Lambda Functions'"
+ ]
+}

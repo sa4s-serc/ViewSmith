@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Karura Server",
+  "Kintone App",
+  "Model Store (Joblib)",
+  "Prediction Handler",
+  "Training Handler",
+  "Ping Handler"
+ ],
+ "entity_nodes": [
+  "Karura Server",
+  "Kintone App",
+  "Model Store (Joblib)",
+  "Prediction Handler",
+  "Training Handler",
+  "Ping Handler"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Karura Server",
+   "Ping Handler"
+  ],
+  [
+   "Karura Server",
+   "Prediction Handler"
+  ],
+  [
+   "Karura Server",
+   "Training Handler"
+  ],
+  [
+   "Kintone App",
+   "Karura Server"
+  ],
+  [
+   "Prediction Handler",
+   "Karura Server"
+  ],
+  [
+   "Prediction Handler",
+   "Model Store (Joblib)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Karura Server": "Karura Server",
+  "Kintone App": "Kintone App",
+  "Model Store (Joblib)": "Model Store (Joblib)",
+  "Prediction Handler": "Prediction Handler",
+  "Training Handler": "Training Handler",
+  "Ping Handler": "Ping Handler"
+ },
+ "notes": []
+}

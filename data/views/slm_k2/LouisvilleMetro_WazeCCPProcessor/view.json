@@ -1,0 +1,139 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "waze-data-download Lambda",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "S3 Data Bucket",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "DataProcessingQueue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Waze CCP Data Feed",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "waze Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Users / API Consumers",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "polls feed every 2 minutes",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "saves JSON files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "publishes processing events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "triggers processing of JSON files into w",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "serves historic and real-time data via",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 1,
+   "label": "polls feed every 2 minutes"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "saves JSON files"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "publishes processing events"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "triggers processing of JSON files into w"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "serves historic and real-time data via"
+  }
+ ]
+}

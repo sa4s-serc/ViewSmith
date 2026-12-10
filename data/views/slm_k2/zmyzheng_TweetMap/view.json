@@ -1,0 +1,211 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Tweet Collector",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Flink Streaming Processor",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "REST API Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Angular Frontend",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Kafka",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Twitter Streaming API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Kibana",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "collects real-time tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "pushes collected tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "consumes tweets for processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "ingests processed tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "queries tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "serves tweet data for visualization",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "reads tweets for heat map",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "deployed as Dockerized microservice",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 8,
+   "label": "collects real-time tweets"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "pushes collected tweets"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "consumes tweets for processing"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "ingests processed tweets"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "queries tweets"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "serves tweet data for visualization"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "reads tweets for heat map"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "deployed as Dockerized microservice"
+  }
+ ]
+}

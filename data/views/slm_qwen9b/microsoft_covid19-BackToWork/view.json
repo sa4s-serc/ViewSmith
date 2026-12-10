@@ -1,0 +1,318 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Azure Functions",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Microsoft Healthcare Bot",
+   "kind": "service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Azure SQL Database",
+   "kind": "database",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "SendGrid / Twilio",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Power BI",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Microsoft Teams",
+   "kind": "client",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Web Chat",
+   "kind": "client",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "User",
+   "kind": "actor",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Azure API for FHIR",
+   "kind": "database",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Azure Active Directory",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "Client Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Orchestration Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Processing Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Data Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "External Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "initiates interaction",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "initiates interaction",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends user input",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends user input",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "triggers business logic",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "authenticates user",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "persists health records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "persists health records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "sends notifications",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "provides analytics data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "provides analytics data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 6,
+   "label": "initiates interaction"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "initiates interaction"
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "label": "sends user input"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "sends user input"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "triggers business logic"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "label": "authenticates user"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "persists health records"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "persists health records"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "sends notifications"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "provides analytics data"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "provides analytics data"
+  }
+ ]
+}

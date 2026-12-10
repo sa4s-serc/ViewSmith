@@ -1,0 +1,71 @@
+{
+ "key": "McOrts_taller-iot-sensor_radiactividad",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 4,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 4 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 5,
+ "summary_seconds": 4262.93,
+ "summary_prompt_tokens": 156431,
+ "summary_completion_tokens": 6685,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2276.098,
+ "codegen_prompt_tokens": 63007,
+ "codegen_completion_tokens": 5747,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_1.py\", line 510\n    from\n        ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19264,
+   "completion_tokens": 4096,
+   "seconds": 1634.075
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.network import MQTT\nImportError: cannot import name 'MQTT' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 23480,
+   "completion_tokens": 820,
+   "seconds": 346.741
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.network import MQTT\nImportError: cannot import name 'MQTT' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 20263,
+   "completion_tokens": 831,
+   "seconds": 295.282
+  }
+ ]
+}

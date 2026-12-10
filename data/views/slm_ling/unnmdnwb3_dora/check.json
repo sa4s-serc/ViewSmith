@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 13,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Change Data Model: no connections and no files",
+  "break containment cycle at api",
+  "drop metrics: empty group"
+ ],
+ "tidy": [
+  "V2 budget (20 arrows for 13 nodes): dropped 'Daos' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Daos' -data access-> 'trigger'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Daos' -data access-> 'api'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'gitlab_connector' -data access-> 'dataflow'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'api' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'api' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Metrics DAO' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Metrics DAO' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Metrics DAO' -data access-> 'gitlab_connector'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'api' -data access-> 'prometheus'"
+ ]
+}

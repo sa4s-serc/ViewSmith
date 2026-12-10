@@ -1,0 +1,138 @@
+{
+ "nodes": [
+  "[developer icon]",
+  "Frontend Repo::Vue 3",
+  "Frontend Repo::[GitHub Actions icon]",
+  "Backend Repo::[Node.js logo]",
+  "Backend Repo::[GitHub Actions icon]",
+  "[unlabelled boundary: Storage and CDN]::S3 bucket",
+  "[unlabelled boundary: Storage and CDN]::CloudFront",
+  "End User",
+  "[unlabelled boundary: Reverse Proxy and Express]::Nginx",
+  "[unlabelled boundary: Reverse Proxy and Express]::Express",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::[Redis icon]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::MySQL",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::influxdb",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::Exporter",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::Exporter",
+  "Frontend Repo",
+  "Backend Repo",
+  "[unlabelled boundary: Storage and CDN]",
+  "[unlabelled boundary: Reverse Proxy and Express]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database",
+  "[unlabelled boundary: sandboxes]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2"
+ ],
+ "entity_nodes": [
+  "[developer icon]",
+  "Frontend Repo::Vue 3",
+  "Frontend Repo::[GitHub Actions icon]",
+  "Backend Repo::[Node.js logo]",
+  "Backend Repo::[GitHub Actions icon]",
+  "[unlabelled boundary: Storage and CDN]::S3 bucket",
+  "[unlabelled boundary: Storage and CDN]::CloudFront",
+  "End User",
+  "[unlabelled boundary: Reverse Proxy and Express]::Nginx",
+  "[unlabelled boundary: Reverse Proxy and Express]::Express",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::[Redis icon]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::MySQL",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::influxdb",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::Exporter",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::Exporter"
+ ],
+ "grouping_nodes": [
+  "Frontend Repo",
+  "Backend Repo",
+  "[unlabelled boundary: Storage and CDN]",
+  "[unlabelled boundary: Reverse Proxy and Express]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database",
+  "[unlabelled boundary: sandboxes]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2"
+ ],
+ "edges": [
+  [
+   "Backend Repo",
+   "[unlabelled boundary: Reverse Proxy and Express]"
+  ],
+  [
+   "End User",
+   "[unlabelled boundary: Reverse Proxy and Express]"
+  ],
+  [
+   "End User",
+   "[unlabelled boundary: Storage and CDN]::CloudFront"
+  ],
+  [
+   "Frontend Repo",
+   "[unlabelled boundary: Storage and CDN]::S3 bucket"
+  ],
+  [
+   "[developer icon]",
+   "Backend Repo"
+  ],
+  [
+   "[developer icon]",
+   "Frontend Repo"
+  ],
+  [
+   "[unlabelled boundary: Reverse Proxy and Express]",
+   "End User"
+  ],
+  [
+   "[unlabelled boundary: Reverse Proxy and Express]::Express",
+   "[unlabelled boundary: sandboxes]"
+  ],
+  [
+   "[unlabelled boundary: Storage and CDN]::CloudFront",
+   "End User"
+  ],
+  [
+   "[unlabelled boundary: Storage and CDN]::S3 bucket",
+   "[unlabelled boundary: Storage and CDN]::CloudFront"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Frontend Repo",
+   "[unlabelled boundary: Storage and CDN]::CloudFront"
+  ],
+  [
+   "[unlabelled boundary: Reverse Proxy and Express]::Express",
+   "[unlabelled boundary: Storage and CDN]"
+  ]
+ ],
+ "labels": {
+  "[developer icon]": "[developer icon]",
+  "Frontend Repo::Vue 3": "Vue 3",
+  "Frontend Repo::[GitHub Actions icon]": "[GitHub Actions icon]",
+  "Backend Repo::[Node.js logo]": "[Node.js logo]",
+  "Backend Repo::[GitHub Actions icon]": "[GitHub Actions icon]",
+  "[unlabelled boundary: Storage and CDN]::S3 bucket": "S3 bucket",
+  "[unlabelled boundary: Storage and CDN]::CloudFront": "CloudFront",
+  "End User": "End User",
+  "[unlabelled boundary: Reverse Proxy and Express]::Nginx": "Nginx",
+  "[unlabelled boundary: Reverse Proxy and Express]::Express": "Express",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::[Redis icon]": "[Redis icon]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::MySQL": "MySQL",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database::influxdb": "influxdb",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::[Docker logo] + [Node.js logo]": "[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox::Exporter": "Exporter",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::[Docker logo] + [Node.js logo]": "[Docker logo] + [Node.js logo]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2::Exporter": "Exporter",
+  "Frontend Repo": "Frontend Repo",
+  "Backend Repo": "Backend Repo",
+  "[unlabelled boundary: Storage and CDN]": "[unlabelled boundary: Storage and CDN]",
+  "[unlabelled boundary: Reverse Proxy and Express]": "[unlabelled boundary: Reverse Proxy and Express]",
+  "[unlabelled boundary: Reverse Proxy and Express]::Database": "Database",
+  "[unlabelled boundary: sandboxes]": "[unlabelled boundary: sandboxes]",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox": "Coding Sandbox",
+  "[unlabelled boundary: sandboxes]::Coding Sandbox #2": "Coding Sandbox"
+ },
+ "notes": []
+}

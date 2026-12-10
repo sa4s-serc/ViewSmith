@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "session_mirror_tap",
+  "VPCConfig",
+  "Blacklist",
+  "Whitelist",
+  "NlbFactory",
+  "Vectra Cognito Detect",
+  "Spile",
+  "AWS Credentials Provider",
+  "Config Tools",
+  "Instance Discovery"
+ ],
+ "entity_nodes": [
+  "session_mirror_tap",
+  "VPCConfig",
+  "Blacklist",
+  "Whitelist",
+  "NlbFactory",
+  "Vectra Cognito Detect",
+  "Spile",
+  "AWS Credentials Provider",
+  "Config Tools",
+  "Instance Discovery"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Config Tools",
+   "Blacklist"
+  ],
+  [
+   "Config Tools",
+   "Whitelist"
+  ],
+  [
+   "Config Tools",
+   "session_mirror_tap"
+  ],
+  [
+   "Instance Discovery",
+   "session_mirror_tap"
+  ],
+  [
+   "NlbFactory",
+   "AWS Credentials Provider"
+  ],
+  [
+   "NlbFactory",
+   "session_mirror_tap"
+  ],
+  [
+   "Spile",
+   "AWS Credentials Provider"
+  ],
+  [
+   "Spile",
+   "VPCConfig"
+  ],
+  [
+   "Spile",
+   "session_mirror_tap"
+  ],
+  [
+   "VPCConfig",
+   "AWS Credentials Provider"
+  ],
+  [
+   "session_mirror_tap",
+   "AWS Credentials Provider"
+  ],
+  [
+   "session_mirror_tap",
+   "NlbFactory"
+  ],
+  [
+   "session_mirror_tap",
+   "Spile"
+  ],
+  [
+   "session_mirror_tap",
+   "VPCConfig"
+  ],
+  [
+   "session_mirror_tap",
+   "Vectra Cognito Detect"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "session_mirror_tap": "session_mirror_tap",
+  "VPCConfig": "VPCConfig",
+  "Blacklist": "Blacklist",
+  "Whitelist": "Whitelist",
+  "NlbFactory": "NlbFactory",
+  "Vectra Cognito Detect": "Vectra Cognito Detect",
+  "Spile": "Spile",
+  "AWS Credentials Provider": "AWS Credentials Provider",
+  "Config Tools": "Config Tools",
+  "Instance Discovery": "Instance Discovery"
+ },
+ "notes": []
+}

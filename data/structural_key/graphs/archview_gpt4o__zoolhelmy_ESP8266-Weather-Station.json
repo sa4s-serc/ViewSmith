@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "ESP8266 NodeMCU",
+  "OpenWRT Router",
+  "Local User",
+  "ThingSpeak Cloud",
+  "ESP8266 NodeMCU::ESP8266",
+  "ESP8266 NodeMCU::Temperature Sensor",
+  "ESP8266 NodeMCU::Humidity Sensor",
+  "ESP8266 NodeMCU::Pressure Sensor",
+  "ESP8266 NodeMCU::UV Index Sensor",
+  "ESP8266 NodeMCU::Altitude Sensor",
+  "OpenWRT Router::OpenWRT",
+  "OpenWRT Router::Mosquitto Subscriber",
+  "OpenWRT Router::collectd",
+  "OpenWRT Router::RRDTool",
+  "GitHub Repository",
+  "Data Storage"
+ ],
+ "entity_nodes": [
+  "Local User",
+  "ThingSpeak Cloud",
+  "ESP8266 NodeMCU::ESP8266",
+  "ESP8266 NodeMCU::Temperature Sensor",
+  "ESP8266 NodeMCU::Humidity Sensor",
+  "ESP8266 NodeMCU::Pressure Sensor",
+  "ESP8266 NodeMCU::UV Index Sensor",
+  "ESP8266 NodeMCU::Altitude Sensor",
+  "OpenWRT Router::OpenWRT",
+  "OpenWRT Router::Mosquitto Subscriber",
+  "OpenWRT Router::collectd",
+  "OpenWRT Router::RRDTool",
+  "GitHub Repository",
+  "Data Storage"
+ ],
+ "grouping_nodes": [
+  "ESP8266 NodeMCU",
+  "OpenWRT Router"
+ ],
+ "edges": [
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ESP8266 NodeMCU::Altitude Sensor"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ESP8266 NodeMCU::Humidity Sensor"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ESP8266 NodeMCU::Pressure Sensor"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ESP8266 NodeMCU::Temperature Sensor"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ESP8266 NodeMCU::UV Index Sensor"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "OpenWRT Router::OpenWRT"
+  ],
+  [
+   "ESP8266 NodeMCU::ESP8266",
+   "ThingSpeak Cloud"
+  ],
+  [
+   "Local User",
+   "ESP8266 NodeMCU::ESP8266"
+  ],
+  [
+   "OpenWRT Router::Mosquitto Subscriber",
+   "OpenWRT Router::collectd"
+  ],
+  [
+   "OpenWRT Router::OpenWRT",
+   "GitHub Repository"
+  ],
+  [
+   "OpenWRT Router::OpenWRT",
+   "OpenWRT Router::Mosquitto Subscriber"
+  ],
+  [
+   "OpenWRT Router::RRDTool",
+   "Data Storage"
+  ],
+  [
+   "OpenWRT Router::RRDTool",
+   "GitHub Repository"
+  ],
+  [
+   "OpenWRT Router::collectd",
+   "OpenWRT Router::RRDTool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP8266 NodeMCU": "ESP8266 NodeMCU",
+  "OpenWRT Router": "OpenWRT Router",
+  "Local User": "Local User",
+  "ThingSpeak Cloud": "ThingSpeak Cloud",
+  "ESP8266 NodeMCU::ESP8266": "ESP8266",
+  "ESP8266 NodeMCU::Temperature Sensor": "Temperature Sensor",
+  "ESP8266 NodeMCU::Humidity Sensor": "Humidity Sensor",
+  "ESP8266 NodeMCU::Pressure Sensor": "Pressure Sensor",
+  "ESP8266 NodeMCU::UV Index Sensor": "UV Index Sensor",
+  "ESP8266 NodeMCU::Altitude Sensor": "Altitude Sensor",
+  "OpenWRT Router::OpenWRT": "OpenWRT",
+  "OpenWRT Router::Mosquitto Subscriber": "Mosquitto Subscriber",
+  "OpenWRT Router::collectd": "collectd",
+  "OpenWRT Router::RRDTool": "RRDTool",
+  "GitHub Repository": "GitHub Repository",
+  "Data Storage": "Data Storage"
+ },
+ "notes": []
+}

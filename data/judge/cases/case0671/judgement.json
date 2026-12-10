@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "The top-down layout is clean, with descriptive component names, technology annotations and labeled edges; it is easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The Kafka-to-Spark-to-Cassandra pipeline is captured. It misses the Twitter Stream API, the Kafka producer, the tweets/retweets topics, the separate batch (trend) and stream (feed) processors, Spark master/worker, and the tweet/retweet dataset keyspaces. It adds a frontend, an API gateway, auth, user-activity and Redis components that the ground truth lacks."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform. The data pipeline branch aligns with the ground truth's flow, but the web/API half is extra structure, and the batch/stream split is collapsed into one processing node."
+  }
+}

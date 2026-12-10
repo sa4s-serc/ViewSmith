@@ -1,0 +1,34 @@
+{
+ "summary": "# Repository Analysis Report: reinvent2022-vote-app\n\n## Overview\n\nThe `reinvent2022-vote-app` repository is a real-time sports voting application built with a serverless architecture, featuring AWS AppSync as the core GraphQL API layer. The application allows users to cheer for either **Brazil (BR)** or **Cameroon (CM)** by selecting a message from a multilingual list (French, Portuguese, English, and Spanish), which is then stored, published to SNS, and displayed in a real-time voting timeline.\n\n---\n\n## Architecture Overview\n\nThe application implements several AWS architectural patterns:\n\n1. **Serverless Real-Time Architecture**: AppSync GraphQL API with Lambda resolvers replacing traditional backend services\n2. **Event-Driven Processing**: SNS topic decouples vote ingestion from downstream processing\n3. **Multi-Region Data Flow**: HTTP data sources use region-aware signing for SNS and Translate API calls\n4. **Pipeline Resolution Pattern**: Post-auth processing workflow where mutations flow through ordered resolvers\n5. **Amplify Client Integration**: Frontend uses AWS Amplify JS client with configured AppSync endpoint and API key authentication\n\n---\n\n## Key Components and Their Roles\n\n### Infrastructure Layer (CDK)\n\n| Component | Path | Role |\n|-----------|------|------|\n| CDK Stack | `cdk/lib/cdk-stack.ts` | Creates the complete AppSync stack: GraphqlApi, schema asset, SNS topic, DynamoDB table, and 3 Lambda resolvers |\n| Schema | `src/schema.graphql` | Core GraphQL schema defining the data model and API operations |\n| Deployed Output | `cdk/output.json` | Committed deployment outputs used to configure the Amplify client with `aws_appsync_...` prefix settings |\n\n**Pipeline Resolver Pattern:** `createResolver` in `cdk-stack.ts` abstracts resolver creation into a reusable helper supporting both single and multi-function pipelines, enabling dynamic resolver composition.\n\n### Data Processing Pipeline\n\nThe `plusOne` mutation uses a **pipeline resolver** with three stages:\n\n1. **`publishToSNS.ts`** – Publishes the vote to an SNS topic with timestamp and selected message\n2. **`saveToDynamodb.ts`** – Stores the vote in a DynamoDB table with auto-generated ID and a **conditional write** (`attributeExists` check) providing idempotency protection against duplicate votes on retry\n3. **`translateMessage.ts`** – Translates the selected message to English using the AWS Translate API\n\n### GraphQL Schema\n\n- `Vote` type\n- `CountryCode` enum (BR/CM)\n- `VoteInput`\n- `plusOne` mutation\n- `getTotals` query\n- `onPlusOne` subscription using the `@aws_subscribe` directive, which automatically **fans out** to all subscribers when `plusOne` executes\n\n### Frontend (Next.js)\n\n- **`app/pages/index.tsx`** – Main page with WebSocket subscription (via `@aws-amplify/api`), team statistics, and voting buttons\n- **`app/operations.ts`** – Generated GraphQL operations (`AddVote` mutation, `OnPlusOne` subscription)\n- **`app/m.ts`** – Duplicated message list (only 5 entries vs. 7 in source — a refactor artifact)\n- **`app/graphql.ts`** – Generated types (identical to `src/generated/graphql.ts`)\n- **`app/output.json`** – Amplify configuration referencing committed `aws_appsync_...` endpoint settings\n\n### Message System\n\n- **`src/common/messages.ts`** – Centralized message catalog with 7 messages across 4 languages\n- Translation occurs server-side rather than client-side\n- **`app/m.ts`** is a duplication of this catalog with 2 fewer entries\n\n---\n\n## Notable Design Patterns\n\n1. **Function-as-Dataplane** – Lambda functions handle both request and response phases, passing data via `ctx.prev.result` through the pipeline\n2. **Idempotency Guard** – Conditional write on the DynamoDB ID prevents duplicate votes if a request is retried\n3. **Subscription Fan-Out** – The `@aws_subscribe` directive propagates updates to all real-time subscribers\n\n---\n\n## Quality Observations & Issues\n\n| Severity | Observation |\n|----------|-------------|\n| Medium | **Code duplication** between `src/common/messages.ts` (7 entries) and `app/m.ts` (5 entries) — likely a development artifact |\n| Low | CDK README/template comments reference SQS, which is no longer part of the stack\n| Low | A test file asserts SQS Queue existence, contradicting the current stack resources (which use SNS) — **test is stale and will fail**\n| Low | Frontend imports images from `../public/` (e.g., `appsync.jpg`, flag PNGs) that do not exist in the repository\n\n---\n\n## Summary\n\nThis repository demonstrates a clean, production-oriented serverless architecture using CDK-provisioned infrastructure with AppSync, SNS, DynamoDB, and Lambda. The pipeline resolver pattern, idempotency guards, and fan-out subscriptions all showcase best practices for event-driven, real-time applications. Primary cleanup tasks would involve removing stale SQS references/tests and consolidating duplicated message files.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 9828,
+ "completion_tokens": 2010,
+ "calls": 2,
+ "seconds": 28338.926,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

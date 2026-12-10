@@ -1,0 +1,360 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "OCI Virtual Cloud Network",
+   "kind": "deployment_resource",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Confluent Broker",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "OCI Provider",
+   "kind": "technology",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Internet Gateway",
+   "kind": "deployment_resource",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Kafka Connect",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Security List",
+   "kind": "deployment_resource",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Route Table",
+   "kind": "deployment_resource",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "KSQL",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Confluent Control Center",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Kafka REST API",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Compartment",
+   "kind": "deployment_resource",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Oracle Object Storage",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Secret Store",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "confluent_schema_registry",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "OCI Infrastructure",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Confluent Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "depends on",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "depends on",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "depends on",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "depends on",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 14,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "kind": "uses",
+   "label": "provides network infrastructure for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "manages; manages OCI infrastructure and resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false,
+   "both": null
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "organizes resources within",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "manages OCI infrastructure and resource",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "provides internet connectivity for the V",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "defines routing paths for network",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "controls traffic to/from instances",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "managed on OCI compute instances",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "managed on OCI compute instances",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "managed on OCI compute instances",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

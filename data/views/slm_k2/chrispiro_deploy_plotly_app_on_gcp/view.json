@@ -1,0 +1,201 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "GCP App Engine Flexible Environment",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Cloud Storage",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "BigQuery",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Users",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Dash Web Application",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "GCP VPC Network",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kaggle",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Plotly",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "dataset source",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "dataset source",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "data source",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "data source",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "visualization library",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "deployment target",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "network communication",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "browser access",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 3,
+   "label": "dataset source"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "dataset source"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "data source"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "data source"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "visualization library"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "deployment target"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "network communication"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "browser access"
+  }
+ ]
+}

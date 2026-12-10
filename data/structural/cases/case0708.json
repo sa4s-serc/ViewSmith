@@ -1,0 +1,32 @@
+{
+ "view_context": "Repository Name: anvasquezre/sabiduria_asegurada_experiments; Concern: deployment, connectivity; Behavior: dynamic; Granularity: medium; Components Nature: containers, technologies, DBs; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: microservices; Nested Components?: y",
+ "reference_entities": {
+  "r1": "User",
+  "r2": "Azure System Architecture::Chainlit + FastAPI Frontend+Backend",
+  "r3": "Azure System Architecture::Vector Database",
+  "r4": "Azure System Architecture::Starting Services::Database Health-check",
+  "r5": "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading"
+ },
+ "generated_entities": {
+  "p1": "title::Policy Guru Insurance Chatbot — Microservice RAG Architecture",
+  "p2": "OpenAI GPT (LLM Generation)",
+  "p3": "Google News (Web Search)",
+  "p4": "AWS S3 (Policy PDFs)",
+  "p5": "Qdrant",
+  "p6": "Collection: chunks (Deep Retrieval, k=10)",
+  "p7": "Collection: summary (Metadata, Top-1 Retrieval)",
+  "p8": "data_preloader (Async Init Service)",
+  "p9": "db_healthcheck (Readiness Gateway)",
+  "p10": "app (Chainlit UI + Agent Runtime)",
+  "p11": "feedback.txt (User Feedback)",
+  "p12": "Policy PDFs (Downloaded from S3)",
+  "p13": "Shared Volume ./data_preloader/dataset",
+  "p14": "CustomOutputParser (Final Answer detection)",
+  "p15": "CustomPromptTemplate (Agent step formatting)",
+  "p16": "ChatBOT class (chat / achat)",
+  "p17": "Download Resources (get_filepaths, download_resources)",
+  "p18": "Split by Index (get_policies_index, split_by_index)",
+  "p19": "Tokenizer Splitter (tiktoken)",
+  "p20": "HF Embeddings + Qdrant Load (load_from_docs_qdrant)"
+ }
+}

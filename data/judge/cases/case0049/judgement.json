@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Numbered steps (1-8) give a readable top-down flow from User through Next.js client, AppSync GraphQL API, resolver, Lambda and SNS; names are descriptive. Minor issue: Vote Resolver Logic sits partly outside the AWS CDK container and a couple of edges curve awkwardly."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows an AppSync pipeline resolver with chained functions calling SNS, DynamoDB and Translate, request()/response() steps, a GraphQL response, and a subscription updating the app. The generated diagram omits DynamoDB, Translate, the pipeline function chain, the GraphQL response and the subscription back-flow; it adds a GraphQL Schema node and a separate Lambda not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styling is uniform. It shares the client -> GraphQL API -> SNS path with the ground truth, but the core structure (sequential pipeline of resolver functions with request/response round trips to multiple services) is not reflected."
+  }
+}

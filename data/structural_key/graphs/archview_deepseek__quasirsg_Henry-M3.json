@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Nginx",
+  "Application Server",
+  "Database",
+  "CI/CD",
+  "Monitoring",
+  "Logging",
+  "Tracing",
+  "Container",
+  "Infrastructure as Code",
+  "Workflow"
+ ],
+ "entity_nodes": [
+  "Nginx",
+  "Application Server",
+  "Database",
+  "CI/CD",
+  "Monitoring",
+  "Logging",
+  "Tracing",
+  "Container",
+  "Infrastructure as Code",
+  "Workflow"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Application Server",
+   "Database"
+  ],
+  [
+   "Application Server",
+   "Logging"
+  ],
+  [
+   "Application Server",
+   "Monitoring"
+  ],
+  [
+   "Application Server",
+   "Tracing"
+  ],
+  [
+   "CI/CD",
+   "Container"
+  ],
+  [
+   "Infrastructure as Code",
+   "Container"
+  ],
+  [
+   "Nginx",
+   "Application Server"
+  ],
+  [
+   "Workflow",
+   "Application Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Nginx": "Nginx",
+  "Application Server": "Application Server",
+  "Database": "Database",
+  "CI/CD": "CI/CD",
+  "Monitoring": "Monitoring",
+  "Logging": "Logging",
+  "Tracing": "Tracing",
+  "Container": "Container",
+  "Infrastructure as Code": "Infrastructure as Code",
+  "Workflow": "Workflow"
+ },
+ "notes": []
+}

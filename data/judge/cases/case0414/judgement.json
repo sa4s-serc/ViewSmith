@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Layers are labeled and edges are numbered with descriptive verbs, but the three flows (A, B, C) are disconnected islands, the A8 edge loops awkwardly across groups, and there is a large empty gap between layers."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Only a few elements overlap (AKS cluster, SQL Server, Virtual Machine, Storage, Log Analytics, Subscription); the ground truth's users with HTTP/RDP access, virtual network with FE/AKS/DB subnets, NSGs, web scale set with load balancer and autoscaling, Visual Studio VM, Key Vault, eShop databases and SQL 1433 links are missing, while Azure Migrate, ML Designer, Function App, CosmosDB, Alert Rule and Action Group are extra."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but the ground truth is a network-topology view of an Azure subscription with subnets and traffic paths, whereas the generated diagram is a set of logical management/compute/observability flows; structure and semantics do not align."
+  }
+}

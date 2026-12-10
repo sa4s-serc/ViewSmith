@@ -1,0 +1,34 @@
+{
+ "summary": "# Wonko: Monitoring & Alerting Service Report\n\n## Overview\n**Wonko** is a Clojure-based monitoring and alerting service designed for all Staples SparX services. It acts as a centralized platform that receives metrics from services through Kafka, processes alert and metric events, and exports them to Prometheus with PagerDuty integration for alerting.\n\n## Core Functionality\nThe system operates on a **push model** where services send monitoring events via the `wonko-client` library to Kafka topics:\n- `wonko-events` — carries counters, gauges, streams/histograms, and custom labeled metrics\n- `wonko-alerts` — carries alert events (e.g., `:alert-name` fields) for PagerDuty notification\n\nTwo key outputs occur downstream:\n1. **Prometheus Export** — Wonko dynamically creates and registers metrics (counters, gauges, histograms, summaries) with labels, exposed via per-service HTTP endpoints (`/:service/metrics`) that Prometheus polls\n2. **PagerDuty Alerting** — Alert events are forwarded to PagerDuty endpoints using configurable API keys, with retry/error handling\n\n## Architecture\n```\nService (krikkit/EP/Eccentrica)\n        │  kafka producer (wonko-client)\n        ▼\nKafka topics (wonko-events, wonko-alerts) ← central Kafka cluster\n        │  kafka consumer\n        ▼\nWonko (this service)\n   ├──→ PagerDuty (alerts from :alert-name fields)\n   └──→ Prometheus (metrics via per-service HTTP endpoint)\n              └─→ Grafana/Alerting (external)\n```\n\n**Notable Design Decisions:**\n- **Kafka as message buffer** — chosen for throughput and centralized event repository\n- **Dynamic metric registration** — metrics created on-the-fly (no static registration)\n- **Label-driven dynamic structure** — label names/values determined from first-seen properties, enabling schema-less metrics\n- **Separation of concerns** — clear boundaries between messaging (Kafka), business logic (alert/export processing), and infrastructure\n\n## Key Components\n\n| Component | Role |\n|-----------|------|\n| `src/wonko/core.clj` | Main entry point — starts nREPL and all subsystems (logging, alert threads, Kafka consumption, web server) |\n| `src/wonko/kafka/consume.clj` | Consumer — parses JSON messages from Kafka, dispatches to processing functions with thread pools |\n| `src/wonko/kafka/admin.clj` | Topic management via ZooKeeper (create/delete/list) |\n| `src/wonko/kafka/produce.clj` | Producer abstraction — JSON serialization, message sending (placeholder for `kits` library) |\n| `src/wonko/alert.clj` | PagerDuty integration — API requests with retry/error handling |\n| `src/wonko/export/prometheus.clj` | Metrics endpoint, registry management, thread-safe registration |\n| `src/wonko/export/prometheus/create.clj` | Factory for Prometheus metric objects |\n| `src/wonko/export/prometheus/register.clj` | Applies label values via observe/set/inc |\n| `src/wonko/config.clj` | Configuration management via EDN (`config.edn`) |\n| `src/wonko/web_server.clj` | Routes: metrics endpoint, clear-data (dev) endpoint |\n| `src/wonko/utils.clj` | Utilities (thread pool creation) |\n\n## Patterns & Practices\n1. **Producer/Consumer Pattern** — services produce events; Wonko consumes them\n2. **Factory Pattern** — Prometheus metric creation\n3. **Observer/Listener Pattern** — events trigger processing via consumer streams\n4. **Strategy Pattern** — alert handling and Prometheus registration applied per event\n5. **Defensive Programming** — JSON parse errors and per-stream exceptions caught and logged\n\n## Operational Notes\n- **Vagrant dev environment** (Ubuntu Trusty) with automated setup (`bin/setup.sh`)\n- **Service scripts**: `bin/svc` (start/stop/restart wonko, ZK, Kafka) and `bin/workspace`\n- **nREPL on port 12001** for remote development (Cider)\n- **Environment config** via EDN loaded from classpath\n- **Local `.m2` repository** configured for dependency management\n- Supports three metric types: counters (monotonic), gauges (snapshots), and streams (creating both histogram and summary buckets)\n\n## Summary\nWonko implements a scalable, push-based monitoring pipeline: services emit labeled metrics and alerts through Kafka, Wonko consumes and routes them to Prometheus (for time-series storage and Grafana visualization) and PagerDuty (for alerting), with dynamic on-demand metric registration and defensive, thread-pool-based processing.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 31514,
+ "completion_tokens": 2198,
+ "calls": 2,
+ "seconds": 5653.521,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

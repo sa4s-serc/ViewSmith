@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "GCP Cloud Run Deployment",
+  "External Data Sources",
+  "Data Storage",
+  "Actors",
+  "GCP Cloud Run Deployment::GCP Cloud Run",
+  "GCP Cloud Run Deployment::CompassUTD Web Client",
+  "GCP Cloud Run Deployment::Frontend Web App",
+  "GCP Cloud Run Deployment::AI Orchestration Service",
+  "External Data Sources::RateMyProfessors.com",
+  "External Data Sources::Google Vertex AI (PaLM 2)",
+  "External Data Sources::UT Dallas Course Catalog",
+  "External Data Sources::UT Dallas Catalog & Search Engines",
+  "Data Storage::MongoDB Atlas",
+  "Actors::User"
+ ],
+ "entity_nodes": [
+  "GCP Cloud Run Deployment::GCP Cloud Run",
+  "GCP Cloud Run Deployment::CompassUTD Web Client",
+  "GCP Cloud Run Deployment::Frontend Web App",
+  "GCP Cloud Run Deployment::AI Orchestration Service",
+  "External Data Sources::RateMyProfessors.com",
+  "External Data Sources::Google Vertex AI (PaLM 2)",
+  "External Data Sources::UT Dallas Course Catalog",
+  "External Data Sources::UT Dallas Catalog & Search Engines",
+  "Data Storage::MongoDB Atlas",
+  "Actors::User"
+ ],
+ "grouping_nodes": [
+  "GCP Cloud Run Deployment",
+  "External Data Sources",
+  "Data Storage",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "Actors::User",
+   "GCP Cloud Run Deployment::CompassUTD Web Client"
+  ],
+  [
+   "GCP Cloud Run Deployment::AI Orchestration Service",
+   "External Data Sources::Google Vertex AI (PaLM 2)"
+  ],
+  [
+   "GCP Cloud Run Deployment::AI Orchestration Service",
+   "External Data Sources::RateMyProfessors.com"
+  ],
+  [
+   "GCP Cloud Run Deployment::AI Orchestration Service",
+   "External Data Sources::UT Dallas Catalog & Search Engines"
+  ],
+  [
+   "GCP Cloud Run Deployment::AI Orchestration Service",
+   "External Data Sources::UT Dallas Course Catalog"
+  ],
+  [
+   "GCP Cloud Run Deployment::AI Orchestration Service",
+   "GCP Cloud Run Deployment::GCP Cloud Run"
+  ],
+  [
+   "GCP Cloud Run Deployment::CompassUTD Web Client",
+   "Data Storage::MongoDB Atlas"
+  ],
+  [
+   "GCP Cloud Run Deployment::CompassUTD Web Client",
+   "External Data Sources::RateMyProfessors.com"
+  ],
+  [
+   "GCP Cloud Run Deployment::CompassUTD Web Client",
+   "GCP Cloud Run Deployment::GCP Cloud Run"
+  ],
+  [
+   "GCP Cloud Run Deployment::Frontend Web App",
+   "GCP Cloud Run Deployment::GCP Cloud Run"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "GCP Cloud Run Deployment": "GCP Cloud Run Deployment",
+  "External Data Sources": "External Data Sources",
+  "Data Storage": "Data Storage",
+  "Actors": "Actors",
+  "GCP Cloud Run Deployment::GCP Cloud Run": "GCP Cloud Run",
+  "GCP Cloud Run Deployment::CompassUTD Web Client": "CompassUTD Web Client",
+  "GCP Cloud Run Deployment::Frontend Web App": "Frontend Web App",
+  "GCP Cloud Run Deployment::AI Orchestration Service": "AI Orchestration Service",
+  "External Data Sources::RateMyProfessors.com": "RateMyProfessors.com",
+  "External Data Sources::Google Vertex AI (PaLM 2)": "Google Vertex AI (PaLM 2)",
+  "External Data Sources::UT Dallas Course Catalog": "UT Dallas Course Catalog",
+  "External Data Sources::UT Dallas Catalog & Search Engines": "UT Dallas Catalog & Search Engines",
+  "Data Storage::MongoDB Atlas": "MongoDB Atlas",
+  "Actors::User": "User"
+ },
+ "notes": []
+}

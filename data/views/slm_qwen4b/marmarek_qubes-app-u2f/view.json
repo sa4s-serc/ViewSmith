@@ -1,0 +1,191 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Sys-USB VM",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Dom0",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "qubes-rpc",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "CTAP HID Token",
+   "kind": "external_service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Web Browser",
+   "kind": "client",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Qubes CTAP Proxy",
+   "kind": "server",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Work VM",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "u2f.Authenticate Policy",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Qubesctap",
+   "kind": "subsystem",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Sys Usb",
+   "kind": "subsystem",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Client",
+   "kind": "subsystem",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "initiates challenge",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "forwards to backend",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "kind": "uses",
+   "label": "imports logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "imports logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true,
+   "both": true
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "kind": "uses",
+   "label": "imports logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "enforces rules",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "defines policies",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "enforces boundaries",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

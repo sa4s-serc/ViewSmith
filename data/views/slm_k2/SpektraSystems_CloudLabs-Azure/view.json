@@ -1,0 +1,339 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Azure Portal",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Virtual Machine",
+   "kind": "deployment_resource",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "SQL Server",
+   "kind": "database",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Log Analytics",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Access control (IAM)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "CosmosDB",
+   "kind": "database",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Azure Monitor",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "eShoponWeb",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Azure Cloud Shell",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Azure subscription",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Application Insights",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Compute Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 13,
+   "kind": "uses",
+   "label": "user authentication and entry point",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "user authentication and entry point",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "kind": "uses",
+   "label": "CLI-based access to Azure resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "CLI-based access to Azure resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 13,
+   "kind": "uses",
+   "label": "root deployment scope for all lab",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "root deployment scope for all lab",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "kind": "uses",
+   "label": "compute lab environment for VM workshops",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 9,
+   "kind": "uses",
+   "label": "containerized application hosting on AKS",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 8,
+   "kind": "uses",
+   "label": "collects, visualizes, and alerts on",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "kind": "uses",
+   "label": "application telemetry and performance",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 4,
+   "kind": "uses",
+   "label": "log collection and query analytics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 3,
+   "kind": "uses",
+   "label": "relational data store for monitoring lab",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 6,
+   "kind": "uses",
+   "label": "NoSQL data store for modernized .NET app",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 13,
+   "kind": "uses",
+   "label": "identity and access management security",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "kind": "uses",
+   "label": "identity and access management security",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 13,
+   "label": "user authentication and entry point"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "user authentication and entry point"
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "label": "CLI-based access to Azure resources"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "CLI-based access to Azure resources"
+  },
+  {
+   "from": 11,
+   "to": 13,
+   "label": "root deployment scope for all lab"
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "label": "root deployment scope for all lab"
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "label": "compute lab environment for VM workshops"
+  },
+  {
+   "from": 13,
+   "to": 9,
+   "label": "containerized application hosting on AKS"
+  },
+  {
+   "from": 13,
+   "to": 8,
+   "label": "collects, visualizes, and alerts on"
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "label": "application telemetry and performance"
+  },
+  {
+   "from": 13,
+   "to": 4,
+   "label": "log collection and query analytics"
+  },
+  {
+   "from": 13,
+   "to": 3,
+   "label": "relational data store for monitoring lab"
+  },
+  {
+   "from": 13,
+   "to": 6,
+   "label": "NoSQL data store for modernized .NET app"
+  },
+  {
+   "from": 5,
+   "to": 13,
+   "label": "identity and access management security"
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "label": "identity and access management security"
+  }
+ ]
+}

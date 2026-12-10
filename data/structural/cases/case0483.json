@@ -1,0 +1,25 @@
+{
+ "view_context": "Repository Name: hyeonsangjeon/youtube-dl-nas; Concern: connectivity, control_flow, security; Behavior: dynamic; Granularity: high; Components Nature: network_components, firewalls; Connectors Nature: data_flow; Architecture Scope: entire+; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "External Users",
+  "r2": "Media Stream Data",
+  "r3": "House Region::Internet Router",
+  "r4": "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server",
+  "r5": "House Region::NAS subnet::NAS Server::NAS Storage Volume",
+  "r6": "Generic Firewall"
+ },
+ "generated_entities": {
+  "p1": "Authenticated User",
+  "p2": "Containerized Web Server::youtube-dl-server.py",
+  "p3": "Containerized Web Server::Basic Auth",
+  "p4": "Containerized Web Server::REST API",
+  "p5": "Containerized Web Server::WebSocket",
+  "p6": "Containerized Web Server::Download Queue",
+  "p7": "Containerized Web Server::Download Worker",
+  "p8": "External Systems::yt-dlp/youtube-dl",
+  "p9": "External Systems::Dockerized Application",
+  "p10": "External Systems::Daily Updates",
+  "p11": "External Systems::Auth.json",
+  "p12": "Real-time Monitoring"
+ }
+}

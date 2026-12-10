@@ -1,0 +1,33 @@
+{
+ "summary": "This repository serves as the canonical source for the **TIBC Terse Interchain Standards (TICS)**, a foundational, modular protocol for cross-chain communication on the Cosmos network. Each standard under `tbc` defines a distinct layer of the system.\n\n**Key Standards**\n- **TICS-002 (Client Semantics)**: Defines the light client model, state verification, and lifecycle.\n- **TICS-004 (Port & Packet Semantics)**: Establishes the port system, packet structure, and data flow.\n- **TICS-018 (Relayer Algorithms)**: Defines off-chain relay logic, packet relay, pending datagrams, and ordering.\n- **TICS-024 (Host Environments)**: Specifies host state machine requirements, module system, and data availability.\n- **TICS-026 (Packet Routing)**: Implements the routing module for packet routing, whitelisting, and module callbacks.\n- **TICS-030 (NFT Transfer)**: Application-layer protocol for cross-chain NFT transfer, preserving non-fungibility and asset ownership.\n\n**Architecture**\nThe system uses a layered architecture. `TICS-002` and `TICS-004` define core interfaces. `TICS-024` defines the host environment. `TICS-026` defines the routing layer. The `TICS-018` layer handles physical data relay. `TICS-030` is an application-layer integration. The protocol relies on a light client model to verify cross-chain data packets and consensus state introspection for reliability.\n\n**Important Files**\n- `CONTRIBUTING.md`: Development workflow, branch strategy, PR naming, and release procedures.\n- `README.md`: Overview of TICS standards and submodules.\n- `LICENSE`: Apache 2.0 license.\n- Client and relayer sections contain implementations for Tendermint, BSC, and Ethereum light clients.\n- NFT transfer is handled in the `apps/tics-030-non-fungible-token-transfer/` directory.\n\nThe repository is structured for modular, independently extensible development with each standard defined for independent review.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 50574,
+ "completion_tokens": 1444,
+ "calls": 2,
+ "seconds": 3740.07,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

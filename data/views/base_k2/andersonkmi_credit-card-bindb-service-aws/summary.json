@@ -1,0 +1,34 @@
+{
+ "summary": "# Repository Analysis Report: andersonkmi/sakura-bindb-service-aws\n\n## Overview\n\nThis repository functions as a **documentation hub and manifest** for the Sakura MK I — Credit Card Bindb service, a serverless data processing pipeline built on AWS Lambda with Scala. It does not contain application code; all implementations live in separate, linked service repositories. The sole content file is `README.md`, which serves as the central documentation for the entire platform.\n\n## Architecture & Pipeline\n\nThe service follows a classic event-driven serverless pattern:\n\n**S3** (CSV file upload) → **SQS/Kinesis** (message queue) → **Lambda consumer** (processing) → **DynamoDB** (persistent storage) → **API Gateway** (external access).\n\nThis architecture provides loose coupling between stages, enabling asynchronous, scalable processing of credit card data.\n\n## Core Components\n\nThe project is organized into four modular repositories, each implementing a distinct responsibility following the Single Responsibility Principle:\n\n| Component | Repository | Function |\n|-----------|-----------|----------|\n| CSV Processing | `sakura-csv-reader-aws-lambda` | Reads CSV files from S3, splits data into batches, and publishes to the message broker |\n| Message Consumer | `sakura-bindb-consumer-aws-lambda` | Consumes queued records from Kinesis/SQS and loads BindB information into DynamoDB |\n| API Gateway | `api-gw-aws-lambda` (separate repo) | Lambda functions exposed via API Gateway for external access |\n| Authentication | `custom-auth-aws-lambda` (separate repo) | Custom authorizer enforcing request authorization before routing |\n\n## Key Design Patterns\n\n1. **Repository-per-Function** — Each Lambda responsibility is maintained as a standalone repository, enabling independent versioning and deployment.\n2. **Layered Architecture** — Data ingestion, message orchestration, and external interfaces are cleanly separated.\n3. **Decoupled Data Flow** — SQS/Kinesis buffers between processing stages for asynchronous operation.\n\n## Current State\n\n- **1 documentation file** (`README.md`)\n- **1 directory** (`img/` — currently empty, intended for architecture diagrams/screenshots)\n\n## Noted Future Improvement\n\nThe author identifies a cost-optimization opportunity: replacing DynamoDB with an in-memory cache (Elasticache/Memcached) and having the API Gateway search bins directly against the cache, reducing DynamoDB read costs.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 1269,
+ "completion_tokens": 1230,
+ "calls": 2,
+ "seconds": 4753.755,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

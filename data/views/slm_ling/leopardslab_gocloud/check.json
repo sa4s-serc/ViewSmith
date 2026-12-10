@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 7,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop DigitalOcean Provider: no connections and no files",
+  "drop Ali-Cloud Provider: no connections and no files",
+  "break containment cycle at GCP Provider"
+ ],
+ "tidy": [
+  "V2 budget (11 arrows for 7 nodes): dropped 'Vultr Provider' -imports-> 'GCP Provider'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Storage Services' -imports-> 'Compute Services'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Storage Services' -imports-> 'GCP Provider'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Vultr Provider' -imports-> 'Compute Services'"
+ ]
+}

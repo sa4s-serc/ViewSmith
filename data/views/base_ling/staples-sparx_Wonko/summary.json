@@ -1,0 +1,33 @@
+{
+ "summary": "Wonko: Monitoring and Alerting Service for Staples SparX\n======================================================\n\nWonko is a Clojure-based monitoring and alerting service that collects, processes, and exports metrics for all Staples SparX services. It consumes events via Kafka, provides a Prometheus time-series export, and sends alerts to PagerDuty.\n\nCore Functionality and Components\n---------------------------------\n\n- **Monitoring Pipeline**: Wonko consumes Kafka events from `wonko-alerts` and `wonko-events` topics, processes them, and exports metrics to Prometheus.\n- **Alerting**: Events are sent to PagerDuty via HTTP POST when configured, with retry logic and error handling.\n- **Prometheus Integration**: Metrics are dynamically registered, exported via `TextFormat`, and include labels (host, IP address) based on event metadata.\n- **Kafka Consumer/Producer**: Uses the `clj-kafka` library to consume events and send metrics to Wonko.\n- **Web Server**: A Compojure-based Ring server exposes `/metrics` and `/clear-data` endpoints for Prometheus scraping.\n- **Thread Pool Management**: A reusable thread pool is created for alerting and consumption tasks using Java’s `Executors`.\n\nImportant Files and Their Roles\n-------------------------------\n\n| File | Role |\n|------|------|\n| `src/wonko/core.clj` | Core entry point — starts alerting, logging, Kafka consumption, web server, and Prometheus export. |\n| `src/wonko/alert.clj` | Handles sending alerts to PagerDuty (HTTP POST), with retry logic and error handling. |\n| `src/wonko/config.clj` | Reads and reloads configuration from `config.edn`, provides lookups for service settings. |\n| `src/wonko/kafka/consume.clj` | Manages Kafka consumer, parses messages, and processes them through a user-provided handler function. |\n| `src/wonko/kafka/produce.clj` | Manages Kafka producer for sending metrics to Wonko; provides `counter`, `gauge`, and `stream` functions. |\n| `src/wonko/export/prometheus.clj` | Registers and exports metrics to Prometheus; creates a `CollectorRegistry` for each service. |\n| `src/wonko/export/prometheus/register.clj` | Utility functions for setting label values, observing values, and registering metrics. |\n| `src/wonko/export/prometheus/create.clj` | Creates Prometheus metric types (`Counter`, `Gauge`, `Histogram`, `Summary`) with proper label handling. |\n| `src/wonko/web_server.clj` | Compojure route definitions for metric queries and data clearing. |\n| `bin/svc` | Start/stop/restart service command for Wonko. |\n| `bin/workspace` | Starts Zookeeper, Kafka, and Wonko services. |\n| `resources/config.edn.dev` | Development configuration (Kafka topic streams, PagerDuty config). |\n\nArchitectural Insights\n-----------------------\n\n- **Event-Driven Architecture**: Metrics are produced from services (e.g., krikkit, eccentrica) and consumed by Wonko via Kafka, with the processing pipeline fully isolated.\n- **Modular Design**: Prometheus export is separated into `create`, `register`, and `export` sub-namespaces for clean API design.\n- **Thread Pool Management**: The alerting thread pool and consumption thread pool are managed centrally.\n- **Plugin Architecture**: The Kafka producer is designed to be used by services (like krikkit or EP) as a separate plugin, though it lives in the main repo.\n\nNotable Design Patterns\n-----------------------\n\n- **Protocol-Oriented**: The `wonko.kafka.produce` namespace provides `counter`, `gauge`, and `stream` as higher-level functions for metric emission.\n- **Factory Pattern**: Prometheus metric types are created through factory functions in `create.clj`.\n- **Actor Pattern**: The thread pool is used as a simple actor-like model for managing concurrent alerts.\n- **Event Sourcing**: Wonko acts as an event handler, receiving and processing Kafka messages.\n- **Immutable Configuration**: Configuration is read once and stored in an atom, with a reload mechanism for production.\n\nNotable Design Decisions\n------------------------\n\n1. **Prometheus Metrics**: The repo uses a `CollectorRegistry` per service with dynamic metric creation — allowing for a clean separation of metric registration and export.\n2. **Kafka as a Messaging Bus**: Kafka is used to transport monitoring events between services and Wonko.\n3. **No Internal Caching**: Metrics are computed on the fly via the Kafka consumer stream.\n4. **Synchronous Alerting**: PagerDuty sends are synchronous with HTTP POST, wrapped in try/catch for resilience.\n5. **Stream-Based Metrics**: For histogram metrics, custom bucket configurations are passed through the `stream` function rather than Prometheus built-in histograms (to allow flexible bucket sizing).\n\nSummary\n-------\n\nWonko is a robust, modular monitoring and alerting service built in Clojure. It integrates with Kafka for event transport, Prometheus for time-series metrics, and PagerDuty for alerting. The architecture emphasizes clean separation of concerns (Prometheus export, Kafka messaging, alerting), event-driven processing, and a plugin-based Kafka producer. The design follows established patterns such as protocol-oriented programming, factory pattern for metrics, and actor-like thread pool management, ensuring flexibility, resilience, and maintainability.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 34986,
+ "completion_tokens": 2272,
+ "calls": 2,
+ "seconds": 328.715,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

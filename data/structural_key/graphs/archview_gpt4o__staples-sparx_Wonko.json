@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Wonko Monitoring Service",
+  "Kafka",
+  "Prometheus",
+  "PagerDuty",
+  "Krikkit Service",
+  "Eccentrica Service",
+  "HTTP API"
+ ],
+ "entity_nodes": [
+  "Wonko Monitoring Service",
+  "Kafka",
+  "Prometheus",
+  "PagerDuty",
+  "Krikkit Service",
+  "Eccentrica Service",
+  "HTTP API"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Eccentrica Service",
+   "Kafka"
+  ],
+  [
+   "Kafka",
+   "Wonko Monitoring Service"
+  ],
+  [
+   "Krikkit Service",
+   "Kafka"
+  ],
+  [
+   "Wonko Monitoring Service",
+   "HTTP API"
+  ],
+  [
+   "Wonko Monitoring Service",
+   "PagerDuty"
+  ],
+  [
+   "Wonko Monitoring Service",
+   "Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Wonko Monitoring Service": "Wonko Monitoring Service",
+  "Kafka": "Kafka",
+  "Prometheus": "Prometheus",
+  "PagerDuty": "PagerDuty",
+  "Krikkit Service": "Krikkit Service",
+  "Eccentrica Service": "Eccentrica Service",
+  "HTTP API": "HTTP API"
+ },
+ "notes": []
+}

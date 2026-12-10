@@ -1,0 +1,177 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Web Browser (React SPA)",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Express Server",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "S3 (AWS)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Redis",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Voice Recognition API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "VRPics / A-Frame",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "API calls (sign-in/up, data)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "session storage",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "store/retrieve users, photos, comments, ",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "photo viewing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "voice-to-text for comments",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "photo upload processing",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "render 360-degree photos",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "label": "API calls (sign-in/up, data)"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "session storage"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "store/retrieve users, photos, comments, "
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "photo viewing"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "voice-to-text for comments"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "photo upload processing"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "render 360-degree photos"
+  }
+ ]
+}

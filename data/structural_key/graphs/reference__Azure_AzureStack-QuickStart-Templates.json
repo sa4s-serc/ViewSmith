@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Azure Active Directory",
+  "Internet",
+  "Azure DNS",
+  "Traffic Manager",
+  "Resource group::Web front end::Autoscaling",
+  "Resource group::Web front end::Web App",
+  "Resource group::Web Workers::Autoscaling",
+  "Resource group::Web Workers::API App",
+  "Resource group::Web Workers::API App #2",
+  "Resource group::Azure Functions",
+  "Resource group::[unlabelled boundary]::Logs",
+  "Resource group::[unlabelled boundary]::Storage for logs",
+  "Resource group::[unlabelled boundary] #2::Backup containers",
+  "Resource group::[unlabelled boundary] #2::Storage for backup",
+  "Resource group::Azure SQL Database",
+  "Resource group::Azure Key Vault",
+  "Resource group",
+  "Resource group::Web front end",
+  "Resource group::Web Workers",
+  "Resource group::[unlabelled boundary]",
+  "Resource group::[unlabelled boundary] #2"
+ ],
+ "entity_nodes": [
+  "Azure Active Directory",
+  "Internet",
+  "Azure DNS",
+  "Traffic Manager",
+  "Resource group::Web front end::Autoscaling",
+  "Resource group::Web front end::Web App",
+  "Resource group::Web Workers::Autoscaling",
+  "Resource group::Web Workers::API App",
+  "Resource group::Web Workers::API App #2",
+  "Resource group::Azure Functions",
+  "Resource group::[unlabelled boundary]::Logs",
+  "Resource group::[unlabelled boundary]::Storage for logs",
+  "Resource group::[unlabelled boundary] #2::Backup containers",
+  "Resource group::[unlabelled boundary] #2::Storage for backup",
+  "Resource group::Azure SQL Database",
+  "Resource group::Azure Key Vault"
+ ],
+ "grouping_nodes": [
+  "Resource group",
+  "Resource group::Web front end",
+  "Resource group::Web Workers",
+  "Resource group::[unlabelled boundary]",
+  "Resource group::[unlabelled boundary] #2"
+ ],
+ "edges": [
+  [
+   "Internet",
+   "Azure Active Directory"
+  ],
+  [
+   "Internet",
+   "Azure DNS"
+  ],
+  [
+   "Resource group::Azure Functions",
+   "Resource group::Azure SQL Database"
+  ],
+  [
+   "Resource group::Azure SQL Database",
+   "Resource group::Web Workers"
+  ],
+  [
+   "Resource group::Web front end::Web App",
+   "Resource group::Web Workers::API App"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Internet",
+   "Traffic Manager"
+  ],
+  [
+   "Resource group::Web front end",
+   "Traffic Manager"
+  ]
+ ],
+ "labels": {
+  "Azure Active Directory": "Azure Active Directory",
+  "Internet": "Internet",
+  "Azure DNS": "Azure DNS",
+  "Traffic Manager": "Traffic Manager",
+  "Resource group::Web front end::Autoscaling": "Autoscaling",
+  "Resource group::Web front end::Web App": "Web App",
+  "Resource group::Web Workers::Autoscaling": "Autoscaling",
+  "Resource group::Web Workers::API App": "API App",
+  "Resource group::Web Workers::API App #2": "API App",
+  "Resource group::Azure Functions": "Azure Functions",
+  "Resource group::[unlabelled boundary]::Logs": "Logs",
+  "Resource group::[unlabelled boundary]::Storage for logs": "Storage for logs",
+  "Resource group::[unlabelled boundary] #2::Backup containers": "Backup containers",
+  "Resource group::[unlabelled boundary] #2::Storage for backup": "Storage for backup",
+  "Resource group::Azure SQL Database": "Azure SQL Database",
+  "Resource group::Azure Key Vault": "Azure Key Vault",
+  "Resource group": "Resource group",
+  "Resource group::Web front end": "Web front end",
+  "Resource group::Web Workers": "Web Workers",
+  "Resource group::[unlabelled boundary]": "[unlabelled boundary]",
+  "Resource group::[unlabelled boundary] #2": "[unlabelled boundary]"
+ },
+ "notes": []
+}

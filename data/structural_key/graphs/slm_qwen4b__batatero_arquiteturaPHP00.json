@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "Business Layer::FactoryBusiness",
+  "Business Layer::Model Layer",
+  "Business Layer",
+  "Controller Layer",
+  "Persistence Layer",
+  "Presentation Layer",
+  "Support Layer",
+  "Persistence Layer::Database",
+  "Persistence Layer::FactoryDAO",
+  "Presentation Layer::View Layer",
+  "Support Layer::Libraries"
+ ],
+ "entity_nodes": [
+  "Business Layer::FactoryBusiness",
+  "Business Layer::Model Layer",
+  "Business Layer",
+  "Controller Layer",
+  "Persistence Layer",
+  "Presentation Layer",
+  "Support Layer",
+  "Persistence Layer::Database",
+  "Persistence Layer::FactoryDAO",
+  "Presentation Layer::View Layer",
+  "Support Layer::Libraries"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Business Layer::FactoryBusiness",
+   "Persistence Layer::FactoryDAO"
+  ],
+  [
+   "Business Layer::Model Layer",
+   "Persistence Layer::Database"
+  ],
+  [
+   "Business Layer::Model Layer",
+   "Presentation Layer::View Layer"
+  ],
+  [
+   "Controller Layer",
+   "Business Layer::FactoryBusiness"
+  ],
+  [
+   "Persistence Layer::Database",
+   "Support Layer::Libraries"
+  ],
+  [
+   "Persistence Layer::FactoryDAO",
+   "Business Layer::Model Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Business Layer::FactoryBusiness": "FactoryBusiness",
+  "Business Layer::Model Layer": "Model Layer",
+  "Business Layer": "Business Layer",
+  "Controller Layer": "Controller Layer",
+  "Persistence Layer": "Persistence Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Support Layer": "Support Layer",
+  "Persistence Layer::Database": "Database",
+  "Persistence Layer::FactoryDAO": "FactoryDAO",
+  "Presentation Layer::View Layer": "View Layer",
+  "Support Layer::Libraries": "Libraries"
+ },
+ "notes": []
+}

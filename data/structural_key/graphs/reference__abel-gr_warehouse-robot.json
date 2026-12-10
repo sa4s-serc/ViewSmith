@@ -1,0 +1,139 @@
+{
+ "nodes": [
+  "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+  "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+  "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.",
+  "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+  "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+  "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.",
+  "[unlabelled boundary]::CameraControl.cs: Camera movement to allow the simulation viewer to move around the warehouse comfortably.",
+  "[unlabelled boundary]::Robot_wheels.cs: Control of wheels, servo-motors and its speed.",
+  "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+  "[unlabelled boundary]::Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them.",
+  "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot.",
+  "[unlabelled boundary]::Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics.",
+  "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.",
+  "[unlabelled boundary]::Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot.",
+  "[unlabelled boundary]"
+ ],
+ "entity_nodes": [
+  "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+  "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+  "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.",
+  "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+  "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+  "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.",
+  "[unlabelled boundary]::CameraControl.cs: Camera movement to allow the simulation viewer to move around the warehouse comfortably.",
+  "[unlabelled boundary]::Robot_wheels.cs: Control of wheels, servo-motors and its speed.",
+  "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+  "[unlabelled boundary]::Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them.",
+  "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot.",
+  "[unlabelled boundary]::Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics.",
+  "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.",
+  "[unlabelled boundary]::Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot."
+ ],
+ "grouping_nodes": [
+  "[unlabelled boundary]"
+ ],
+ "edges": [
+  [
+   "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.",
+   "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis."
+  ],
+  [
+   "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.",
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures."
+  ],
+  [
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+   "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot."
+  ],
+  [
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+   "[unlabelled boundary]::Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics."
+  ],
+  [
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+   "[unlabelled boundary]::Robot_wheels.cs: Control of wheels, servo-motors and its speed."
+  ],
+  [
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way."
+  ],
+  [
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+   "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots."
+  ],
+  [
+   "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot.",
+   "[unlabelled boundary]::Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them."
+  ],
+  [
+   "[unlabelled boundary]::Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot.",
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+   "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+   "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+   "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+   "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+   "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+   "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+   "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+   "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis."
+  ],
+  [
+   "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.",
+   "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way."
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.": "Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+  "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.": "Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+  "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.": "NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.",
+  "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.": "Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+  "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.": "Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+  "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.": "OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.",
+  "[unlabelled boundary]::CameraControl.cs: Camera movement to allow the simulation viewer to move around the warehouse comfortably.": "CameraControl.cs: Camera movement to allow the simulation viewer to move around the warehouse comfortably.",
+  "[unlabelled boundary]::Robot_wheels.cs: Control of wheels, servo-motors and its speed.": "Robot_wheels.cs: Control of wheels, servo-motors and its speed.",
+  "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.": "Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+  "[unlabelled boundary]::Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them.": "Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them.",
+  "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot.": "Robot_actuator.cs: Control of the pneumatic actuator of the robot.",
+  "[unlabelled boundary]::Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics.": "Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics.",
+  "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.": "Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.",
+  "[unlabelled boundary]::Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot.": "Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot.",
+  "[unlabelled boundary]": "[unlabelled boundary]"
+ },
+ "notes": []
+}

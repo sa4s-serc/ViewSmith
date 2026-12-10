@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "API Layer",
+  "Storage Layer",
+  "Processing Layer",
+  "Message Layer",
+  "API Layer::Open Risk API",
+  "API Layer::Model Server",
+  "API Layer::Data Server",
+  "Storage Layer::Portfolio Data",
+  "Storage Layer::Cache",
+  "Storage Layer::Model Storage",
+  "Processing Layer::Risk Engine",
+  "Processing Layer::Analytics Functions",
+  "Processing Layer::Concentration Metrics",
+  "Message Layer::Event Queue"
+ ],
+ "entity_nodes": [
+  "API Layer::Open Risk API",
+  "API Layer::Model Server",
+  "API Layer::Data Server",
+  "Storage Layer::Portfolio Data",
+  "Storage Layer::Cache",
+  "Storage Layer::Model Storage",
+  "Processing Layer::Risk Engine",
+  "Processing Layer::Analytics Functions",
+  "Processing Layer::Concentration Metrics",
+  "Message Layer::Event Queue"
+ ],
+ "grouping_nodes": [
+  "API Layer",
+  "Storage Layer",
+  "Processing Layer",
+  "Message Layer"
+ ],
+ "edges": [
+  [
+   "API Layer::Data Server",
+   "Message Layer::Event Queue"
+  ],
+  [
+   "API Layer::Data Server",
+   "Storage Layer::Cache"
+  ],
+  [
+   "API Layer::Data Server",
+   "Storage Layer::Portfolio Data"
+  ],
+  [
+   "API Layer::Model Server",
+   "Message Layer::Event Queue"
+  ],
+  [
+   "API Layer::Model Server",
+   "Processing Layer::Risk Engine"
+  ],
+  [
+   "API Layer::Model Server",
+   "Storage Layer::Model Storage"
+  ],
+  [
+   "API Layer::Open Risk API",
+   "API Layer::Data Server"
+  ],
+  [
+   "API Layer::Open Risk API",
+   "API Layer::Model Server"
+  ],
+  [
+   "Message Layer::Event Queue",
+   "Processing Layer::Analytics Functions"
+  ],
+  [
+   "Processing Layer::Risk Engine",
+   "Processing Layer::Analytics Functions"
+  ],
+  [
+   "Processing Layer::Risk Engine",
+   "Processing Layer::Concentration Metrics"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Layer": "API Layer",
+  "Storage Layer": "Storage Layer",
+  "Processing Layer": "Processing Layer",
+  "Message Layer": "Message Layer",
+  "API Layer::Open Risk API": "Open Risk API",
+  "API Layer::Model Server": "Model Server",
+  "API Layer::Data Server": "Data Server",
+  "Storage Layer::Portfolio Data": "Portfolio Data",
+  "Storage Layer::Cache": "Cache",
+  "Storage Layer::Model Storage": "Model Storage",
+  "Processing Layer::Risk Engine": "Risk Engine",
+  "Processing Layer::Analytics Functions": "Analytics Functions",
+  "Processing Layer::Concentration Metrics": "Concentration Metrics",
+  "Message Layer::Event Queue": "Event Queue"
+ },
+ "notes": []
+}

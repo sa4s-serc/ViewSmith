@@ -1,0 +1,33 @@
+{
+ "summary": "# TypeScript CLI Tool: Automatic Compiler Flag Upgrades\n\n## Overview\n\nThis TypeScript CLI tool automatically upgrades TypeScript codebases to conform to strict compiler flags. It parses a project, detects violations, applies targeted fixes, and emits updated files.\n\n---\n\n## Key Functionalities\n\nThe tool supports four compiler flags:\n\n- **`--noImplicitReturns`**: Adds a missing `return undefined;` to code paths without returns.\n- **`--strictNullChecks`**: Adds definite assignment assertions (`!`) to variables possibly `null` or `undefined`, and expands types to include `null`/`undefined`.\n- **`--strictPropertyInitialization`**: Adds `!` to uninitialized class properties.\n- **`--noImplicitAny`**: Infers types for variables with implicit `any` by analyzing assignment and function call patterns.\n\nThe tool **skips test files** (ending in `_test.ts` or `.spec.ts`) for `noImplicitAny` to avoid unintended changes to Jasmine test files.\n\nUsers can run the tool with:\n\n```\nnpm run dev -- -p <path-to-tsconfig> [-i <path-to-input-dir>] [-f]\n```\n\n---\n\n## Architecture\n\nThe tool follows a **pipeline design** with the following components:\n\n1. **Runner** orchestrates parsing → manipulation → emitting.\n2. **Parser** extracts diagnostics using `ts-morph`.\n3. **ErrorDetector** filters and locates problematic nodes.\n4. **Manipulator** modifies the AST to fix errors.\n5. **Emitter** writes changes back.\n6. **Logger** provides output (console or stub).\n\nMultiple manipulators are executed in rotation to ensure all flags are checked in each run. The tool is designed to be **extensible** via abstract base classes.\n\n---\n\n## Key Files and Their Roles\n\n### Core Infrastructure\n\n| File | Role |\n|------|------|\n| `src/runner.ts` | Main orchestrator; parses args, creates the project, runs the manipulation/emit loop. Handles manipulator rotation and error detection. |\n| `src/types.ts` | Defines `ArgumentOptions`, default args, and `ErrorCodes` enum. |\n| `src/parser.ts` | Wraps `ts-morph` to retrieve pre-emit diagnostics. |\n| `src/error_detectors/` | Filters diagnostics by error codes and returns matching nodes. |\n| `src/manipulators/` | Each manipulator handles a specific flag. Base class `Manipulator.ts` defines `fixErrors()` and `hasErrors()`. |\n| `src/emitters/` | Abstract base class and implementations (in-place and out-of-place emission). |\n| `src/loggers/` | Abstract logger and implementations (`ConsoleLogger`, `StubLogger`). |\n| `src/util/` | Utilities for type conversion, comment range verification, and type filtering. |\n\n### Test Infrastructure\n\n- **`test/`** — Unit tests for manipulators and utility classes.\n- **`test/test_app/`** — Angular test app with components and test files for each flag.\n- **`test/test_files/`** — Input files and golden files for functional tests.\n- **`testing/source_file_matcher.ts`** — Custom Jasmine matcher to compare ASTs.\n\n---\n\n## Notable Design Patterns\n\n- **Strategy Pattern**: Each flag fix is implemented as a separate manipulator class.\n- **Dependency Injection**: The `Runner` constructor accepts injectable implementations for `Project`, `Parser`, `ErrorDetector`, `Manipulator[]`, `Emitter`, and `Logger`.\n- **Template Method Pattern**: Manipulator classes define a `fixErrors()` template that subclasses implement.\n- **Observer Pattern**: The tool emits a comment (`// typescript-flag-upgrade automated fix: --compilerFlag`) to mark applied fixes.\n- **Post-order DFS**: Node traversal uses DFS post-order to find matching diagnostic nodes.\n- **Topological Sort**: `NoImplicitAnyManipulator` uses topological sort to determine the order of type inference to handle dependencies correctly.\n- **Double-ended Processing**: For each manipulator, both `hasErrors()` and `fixErrors()` are called (though `fixErrors()` is called only once per iteration).",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 40586,
+ "completion_tokens": 2007,
+ "calls": 2,
+ "seconds": 4089.871,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

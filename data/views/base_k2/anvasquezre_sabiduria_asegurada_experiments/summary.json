@@ -1,0 +1,34 @@
+{
+ "summary": "# Policy Guru Insurance Chatbot — Complete Repository Analysis Report\n\n## Overview\n\nThis is a **microservice-based Retrieval-Augmented Generation (RAG) system** for an insurance company chatbot (Sabiduria Asegurada), built with LangChain, Chainlit, Qdrant vector database, and Docker Compose. The system answers questions about insurance policies by retrieving relevant documents from Qdrant and generating responses via OpenAI GPT. The architecture uses four Docker services with clear separation of concerns.\n\n---\n\n## Key Functionalities\n\n### 1. LLM-Powered Agent (`app/agent_utils.py`)\n- **`CustomOutputParser`**: Parses LLM outputs to extract `AgentAction`/`AgentFinish` objects, detecting \"Final Answer:\" markers\n- **`CustomPromptTemplate`**: Extends `StringPromptTemplate` to dynamically inject tools, tool names, and conversation scratchpad at each agent step\n- **`ChatBOT` class**: Maintains chat history and interacts with the agent via `chat()` (sync) and `achat()` (async) methods\n\n### 2. Agent Toolset\n- **Policy Search**: Retrieves policy documents from Qdrant using custom filter chains with multi-query retrieval\n- **Web Search**: Scrapes Google News results for current events\n- **Greeting**: Handles salutations\n\n### 3. Document Pipeline (`data_preloader`)\n- Downloads policy PDFs from AWS S3 (`get_filepaths`, `download_resources`)\n- Splits combined PDFs into per-policy chunks (`get_policies_index`, `split_by_index`)\n- Tokenizes chunks using `tiktoken` encoder (`create_splitter`)\n- Generates multilingual HuggingFace embeddings and loads them into Qdrant (`load_from_docs_qdrant`)\n\n### 4. Chat Interface (`app/app.py`)\n- Chainlit-based frontend with custom welcome message\n- Feedback mechanism via 👍/👎 reactions saved to `feedback/feedback.txt`\n- Auto-detection of policy numbers in responses with PDF display\n- Test endpoint `POST /test/` for validation\n\n---\n\n## Important Files & Roles\n\n| File | Role |\n|------|------|\n| `app/agent_utils.py` | Core agent logic, tools, prompt templates, ChatBOT class |\n| `app/app.py` | Chainlit chat UI, feedback handlers, test endpoint |\n| `app/config.py` | Environment-based configuration (Qdrant, OpenAI keys, model names) |\n| `app/data_utils.py` | Qdrant connections, embedding loading, feedback persistence |\n| `app/text_templates.py` | Spanish-language prompt templates for LLM interaction |\n| `data_preloader/main.py` | Orchestrates the data pipeline (download → chunk → embed → store) |\n| `data_preloader/document_utils.py` | Policy extraction, splitting, and Qdrant storage logic |\n| `data_preloader/text_preprocessing.py` | NLTK/Spacy-based text normalization utilities |\n| `docker-compose.yml` | Defines qdrant, healthcheck, data_preloader, and app services |\n| `env_template` | Template for environment variables (contains security risks — see below) |\n| `stress_test/locustfile.py` | Load testing script for `/test/` endpoint |\n\n---\n\n## Architecture\n\n**Microservice architecture** with four Docker services:\n\n- **`qdrant`**: Vector DB with persistent volume `qdrant_db/`\n- **`db_healthcheck`**: Gateway service that waits for Qdrant readiness before preloader starts, preventing initialization errors\n- **`data_preloader`**: Async initialization service (downloads, chunks, embeds, stores)\n- **`app`**: Chainlit frontend + agent runtime\n\n**Shared volume**: `./data_preloader/dataset` mounted into both preloader and app services, enabling data flow between stages.\n\n**Two Qdrant collections**:\n- **`chunks`**: Raw text chunks for deep retrieval (k=10 results, filtered by source)\n- **`summary`**: Metadata summaries (policy titles, token counts, article counts) for fast top-1 retrieval\n\n**Eventual consistency**: App depends on healthcheck completing and preloader finishing before serving.\n\n---\n\n## Design Patterns\n\n1. **Chain of Responsibility**: LLM alternates through `Thought → Action → Observation` cycles until reaching \"Final Answer:\"\n2. **Template Method / Strategy**: `CustomPromptTemplate.format()` dynamically injects tools and scratchpad at each agent step\n3. **Two-Collection RAG Strategy**: Separate `summary` (fast metadata) and `chunks` (deep context) collections serve different query stages\n4. **Dependency Inversion**: `config.py` handles all external service configuration via environment variables\n\n---\n\n## Security & Quality Concerns\n\n| Concern | Severity | Description |\n|---------|----------|-------------|\n| Hardcoded credentials in `env_template` | **Critical** | AWS access key, secret, and OpenAI API key committed in plaintext — should be removed immediately |\n| Deprecated LangChain imports | Medium | `from langchain.chat_models import ChatOpenAI` and `from langchain.agents import LLMSingleActionAgent` are removed in newer LangChain versions |\n| Brittle web scraping | Medium | Google News scraping depends on HTML class names that change frequently |\n| Branding inconsistency | Low | Greeting template says \"Soy PolicyGuru AI\" while other text says \"Policy Guru\" |\n| Weak error handling | Medium | `main.py` uses bare `except Exception` without specific error handling or recovery logic |\n\n---\n\n## Conclusion\n\nThe Policy Guru Insurance Chatbot is a well-structured RAG system with appropriate microservices separation and a sound two-collection retrieval strategy. The core agent loop, document pipeline, and chat interface are functionally sound. However, **immediate remediation is required for the committed hardcoded AWS and OpenAI credentials in `env_template`** — this represents a critical security exposure. Following that, the deprecated LangChain imports should be updated for version compatibility, and web scraping should be hardened against HTML structure changes.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 18091,
+ "completion_tokens": 2401,
+ "calls": 2,
+ "seconds": 28418.321,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

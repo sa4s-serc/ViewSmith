@@ -1,0 +1,34 @@
+{
+ "summary": "# Oracle Quickstart: Confluent Kafka on OCI — Repository Analysis Report\n\n## Overview\n\nThe `oracle-quickstart_oci-confluent` repository contains Terraform modules for deploying a complete Apache Kafka Confluent Platform ecosystem on Oracle Cloud Infrastructure (OCI). The deployment targets Confluent Platform 6.0.0 running on Oracle Linux 7.6 virtual machines, with two variants: **Community Edition** (6 core components) and **Enterprise Edition** (adds Confluent Control Center).\n\n## Architecture & Topology\n\nThe cluster spans multiple availability domains with a node-count-driven design:\n\n| Component | Community Nodes | Ports/Key Details |\n|-----------|----------------|-------------------|\n| ZooKeeper | 3 | Port 2181, cluster coordination |\n| Kafka Brokers | 3 | Port 9092, optional EBS RAID0 configuration |\n| Kafka Connect | 2 | Port 8083 |\n| Schema Registry | 1 | Port 8081 |\n| KSQL | 2 | Port 8088 |\n| REST Proxy | 2 | Port 8081-8082 |\n| Control Center | 1 (Enterprise only) | Port 9021, web UI |\n\nThe network tier defines a VCN with security rules covering ports 22, 2181, 2888, 9092, and 8081–8083, 8088, and 9021.\n\n## Key Architectural Patterns\n\n1. **Cloud-Init Bootstrap**: All node setup runs via OCI cloud-init scripts embedded in the instance `user_data`, enabling fully automated post-provisioning configuration without manual SSH intervention.\n\n2. **Dynamic Connection Strings**: `kafka_deploy_helper.sh` programmatically constructs ZooKeeper, broker, and Schema Registry connection strings from the node counts — no hardcoded IPs anywhere in the deployment.\n\n3. **Dependency-Aware Startup**: Scripts enforce a strict readiness order — ZooKeeper → Brokers → Schema Registry → Connect/REST/KSQL — using wait-loops (e.g., `wait_for_zk_quorum`, `wait_for_brokers`) with counters and condition checks.\n\n4. **DRY Terraform**: Node counts are parameterized (`var.component[\"node_count\"]`) and instances are instantiated via `count`, with `join()` used to assemble host lists for connection strings.\n\n5. **Idempotent Shell Operations**: `sed -i` in-place edits and conditional guards make scripts safely re-runnable.\n\n## Deployment & Integration Capabilities\n\nBeyond core Kafka services, the repository delivers two production-grade data export connectors:\n\n- **JDBC Sink to Autonomous Databases**: Complete wallet-based SSL authentication setup for ADW/ATP via Oracle Autonomous Database wallets.\n- **S3-Compatible Sink to OCI Object Storage**: Exports data to Oracle Object Storage using AWS credentials injected through systemd service environment variables (`Environment=AWS_ACCESS_KEY_ID=...`).\n\nAll components use Avro converters with Schema Registry integration (default compatibility: `NONE`).\n\n## Notable Observations\n\n- **Legacy coordination**: Uses ZooKeeper rather than KRaft mode — typical for the 2018–2019 Confluent Platform era this module targets.\n- **Pinned OCI-managed images**: VM images are pinned to specific OCIDs referencing Oracle Linux 7.6 images; these will not be portable across tenancies or all regions.\n- **Security gap**: The `firewall.sh` script disables the OS firewall entirely, meaning the declared VCN security rules are the only enforcement point.\n- **Minor inconsistencies**: Community broker output references `broker.*.public_ip` while Enterprise uses `connect_public_ip` (singular) — a naming discrepancy; the `images/object storage/` directory contains only a placeholder file.\n- Documentation includes example URLs (us-phoenix-1) with tenant names hardcoded, reducing generalizability.\n\n## Deployment Workflow\n\nThe README documents a straightforward flow: clone the repository → `terraform init` → `terraform plan` → `terraform apply`, with per-variant directories (`community/` vs. `enterprise/`) controlling which components are provisioned.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 19671,
+ "completion_tokens": 2054,
+ "calls": 2,
+ "seconds": 5324.179,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

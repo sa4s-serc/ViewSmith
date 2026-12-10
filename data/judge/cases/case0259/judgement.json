@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "AWS icons and descriptive labels with numbered flows make the diagram readable, but the vague 'Views' node and several crossing 'uses' edges (B5, C1) reduce clarity; the arrow from Student User does not clearly go through the frontend."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Cognito, Lambda, Elasticsearch, DynamoDB, ReactJS and the user are present, but the generated diagram omits AWS Amplify, AppSync, the second DynamoDB, Amazon S3, Parameter Store, CloudWatch time-based event, Step Functions, the external UBCO websites, the Progressive Web App and the AWS Cloud boundary. It adds a 'Views' node not in the ground truth, and the Step Functions scraping pipeline is entirely missing."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon and connector styles are uniform and the user-frontend-backend-storage chain partly matches the ground truth, but the structure differs: Lambda writes to Elasticsearch directly via a different path, and the ground truth's Amplify hub and Step Functions ingestion flow are not represented."
+  }
+}

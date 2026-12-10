@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "ETL Components",
+  "Client Components",
+  "Data Pipeline (ETL)",
+  "Scoring System",
+  "Map Tile Generation",
+  "Data Validation",
+  "Client-Side Application",
+  "Comparison Tool",
+  "S3 Data Lake",
+  "ETL Components::runner.py",
+  "ETL Components::base.py",
+  "ETL Components::datasource.py",
+  "Client Components::React Frontend",
+  "Client Components::MapLibre GL",
+  "Client Components::Internationalization"
+ ],
+ "entity_nodes": [
+  "Data Pipeline (ETL)",
+  "Scoring System",
+  "Map Tile Generation",
+  "Data Validation",
+  "Client-Side Application",
+  "Comparison Tool",
+  "S3 Data Lake",
+  "ETL Components::runner.py",
+  "ETL Components::base.py",
+  "ETL Components::datasource.py",
+  "Client Components::React Frontend",
+  "Client Components::MapLibre GL",
+  "Client Components::Internationalization"
+ ],
+ "grouping_nodes": [
+  "ETL Components",
+  "Client Components"
+ ],
+ "edges": [
+  [
+   "Client Components::Internationalization",
+   "Client Components::React Frontend"
+  ],
+  [
+   "Client Components::React Frontend",
+   "Client Components::MapLibre GL"
+  ],
+  [
+   "Data Pipeline (ETL)",
+   "S3 Data Lake"
+  ],
+  [
+   "ETL Components::base.py",
+   "ETL Components::runner.py"
+  ],
+  [
+   "ETL Components::datasource.py",
+   "ETL Components::base.py"
+  ],
+  [
+   "ETL Components::runner.py",
+   "Data Pipeline (ETL)"
+  ],
+  [
+   "Map Tile Generation",
+   "Client-Side Application"
+  ],
+  [
+   "S3 Data Lake",
+   "Comparison Tool"
+  ],
+  [
+   "S3 Data Lake",
+   "Data Validation"
+  ],
+  [
+   "S3 Data Lake",
+   "Scoring System"
+  ],
+  [
+   "Scoring System",
+   "Map Tile Generation"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ETL Components": "ETL Components",
+  "Client Components": "Client Components",
+  "Data Pipeline (ETL)": "Data Pipeline (ETL)",
+  "Scoring System": "Scoring System",
+  "Map Tile Generation": "Map Tile Generation",
+  "Data Validation": "Data Validation",
+  "Client-Side Application": "Client-Side Application",
+  "Comparison Tool": "Comparison Tool",
+  "S3 Data Lake": "S3 Data Lake",
+  "ETL Components::runner.py": "runner.py",
+  "ETL Components::base.py": "base.py",
+  "ETL Components::datasource.py": "datasource.py",
+  "Client Components::React Frontend": "React Frontend",
+  "Client Components::MapLibre GL": "MapLibre GL",
+  "Client Components::Internationalization": "Internationalization"
+ },
+ "notes": []
+}

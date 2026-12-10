@@ -1,0 +1,36 @@
+{
+ "summary": "# BTCPayServer Documentation Repository: Consolidated Analysis\n\n## Overview\n\nThe **btcpayserver-doc** repository is the source for **docs.btcpayserver.org**, a VuePress-based static documentation site for BTCPay Server — a self-hosted, non-custodial Bitcoin payment processor. The repository implements a **hub-and-spoke content architecture**: this repo serves as the \"hub\" that aggregates documentation from ~20 external repositories (BTCPayServer core, NBXplorer, Vault, Docker, plugins, and e-commerce platform integrations) via the `setup-deps.sh` build script, while also hosting original content (FAQ, deployment guides, development documentation).\n\n---\n\n## Core Architecture\n\n### Build Pipeline\n- **VuePress v2** with a custom theme, configured in `docs/.vuepress/`\n- **`setup-deps.sh`** (~350 lines): clones external repos into `deps/` (shallow, branch-pinned), copies Markdown into `docs/`, normalizes relative links (`./docs/` → `./`), injects YAML frontmatter (`externalRepo`, `editLink`), and merges Swagger/OpenAPI specs from plugin releases via `jq` deepmerge\n- **`create-redirects.js`**: generates ~100+ HTML redirect pages for legacy URLs (SEO-preserving, with canonical tags and meta refresh)\n- **CI/CD** (`build.yml`): Node 16 → `npm ci` → setup deps → tests → build → deploy via `peaceiris/actions-gh-pages` with CNAME `docs.btcpayserver.org`\n- **Preprocessing** (`preprocessMarkdown.js`): rewrites YouTube links to lazy iframes; converts repo-internal links to GitHub blob URLs when `externalRepo` is set; rewrites docs.btcpayserver.org links to internal paths\n- **Custom `slugify.js`** replicates GitHub's anchor generation so issue-link cross-references remain valid\n\n### Key Frontend Components\n| File | Role |\n|------|------|\n| `.vuepress/theme/index.js` | Theme entry, extends default VuePress theme |\n| `Navbar.vue` / `NavLinks.vue` | Header, dropdown navigation, social links |\n| `Sidebar.vue` / `Homepage.vue` | Documentation sidebar, landing page |\n| `enhanceApp.js` | Dark/light mode toggle (localStorage + `prefers-color-scheme`), YouTube lazy-loading |\n| `includes/supporters.html` | Sponsor logo include |\n\n**Design system**: CSS custom properties (`--btcpay-*`), Stylus preprocessing, Open Sans variable fonts, fork-and-extend pattern for theme components, responsive breakpoints, and accessibility patterns (semantic HTML, ARIA labels).\n\n---\n\n## Documentation Content Structure\n\n### Content Hierarchy\n- **Getting Started**: Guide, UseCase, TryItOut, RegisterAccount, CreateStore, WalletSetup, ConnectWallet, CreateWallet\n- **User Guide Features**: Wallet (transactions, PSBT signing, hardware wallets, pull payments, payouts, \"Don't create UTXO change\" privacy feature), Invoices, Payment Requests, Payjoin, Lightning Network, POS/Crowdfunding apps\n- **Integrations** (largest category): WooCommerce V2 (API key wizard, permission model, webhook mapping, `gap limit` troubleshooting), Shopify V1 (deprecated → V2), PrestaShop, Magento, Shopware, Drupal, OpenCart, VirtueMart/PhocaCart (community-maintained), Pretix, Odoo, BigCommerce\n- **Deployment**: Decision matrix (8+ paths: Docker, VPS on Azure/GCP/DigitalOcean, LunaNode, Raspberry Pi 4, manual builds), RaspberryPi4 guide, ManualDeployment (not for production), ReverseProxyToTor, ReverseSSHtunnel, ThirdPartyHosting\n- **Development**: Greenfield API (3 parallel examples: Node.js, PHP official client, curl/jq), webhook signature validation (HMAC-SHA256 + `timingSafeEqual`), API key permissions, plugin architecture, altcoin support\n- **FAQ**: Server Settings, Stores, Wallet, Synchronization (pruning, FastSync, gap limits)\n\n---\n\n## Notable Technical Patterns\n\n1. **Consistent integration bridge pattern**: BTCPay Server (processor) ↔ plugin (bridge) ↔ CMS, connected via **API key + webhook**, store-scoped, with explicit disclaimers for community-maintained plugins\n2. **Progressive payment abstractions**: Pull Payments as base → Refunds and Payouts as composable wrappers; full Greenfield API coverage\n3. **Security-first documentation**: Explicit warnings in `ThirdPartyHosting.md` (xpub replacement attacks, custodial risk), webhook HMAC validation with timing-safe comparison, Tor non-anonymity caveats\n4. **Environment-variable configuration**: `BTCPAYGEN_*` Docker variables standardize all deployment guides; systemd hardening (`ProtectSystem=full`, `PrivateTmp=true`) in extended deployments\n5. **Convention-over-configuration**: YAML frontmatter (`description`, `tags`, `externalRepo`, `editLink`) drives navigation, SEO, and link rewriting\n6. **Risk-aware guidance**: Manual builds marked \"not recommended for production\"; SQLite deprecated in favor of PostgreSQL; backup scripts flagged as untested\n\n---\n\n## Key Observations\n\n- **Content drift risk**: Deployment guides reference older versions (Bitcoin Core 0.19–0.20, LND 0.10.99-beta, Ubuntu 18.04/20.04); cross-part audit recommended\n- **Inconsistencies**: File naming varies (`GreenFieldExample-NodeJS.md` vs `GreenfieldExample.md`); path style inconsistencies (relative vs root-anchored links); broken references (e.g., `FAQ/readme.md` vs actual `README.md`)\n- **Documentation-as-code**: Jest snapshot tests (`preprocessMarkdown.spec.js`, `slugify.spec.js`) pin expected preprocessing behavior; FAQ docs use hierarchical progressive disclosure with numbered troubleshooting causes\n- **Automation**: `scripts/btcpayserver-rpi4-install.sh` provides automated RPi4 deployment with Docker, external storage, and Tor setup\n\n---\n\n**Summary**: The repository implements a sophisticated VuePress documentation platform combining external content aggregation, advanced build-time preprocessing, and production-quality theming — with content organized around the merchant lifecycle (setup → store → wallet → invoices → integrations) and consistent security/best-practice guidance throughout.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 7,
+ "adapted": [
+  "3 chunks of 50000 words split into 7 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 230487,
+ "completion_tokens": 10466,
+ "calls": 8,
+ "seconds": 28558.405,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

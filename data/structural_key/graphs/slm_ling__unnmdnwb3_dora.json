@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "api",
+  "api::trigger",
+  "data",
+  "api::trigger::gitlab_connector",
+  "api::trigger::prometheus",
+  "api::trigger::Metrics DAO",
+  "api::trigger::dataflow",
+  "api::trigger::Pipeline Runs Model",
+  "api::trigger::mongodb",
+  "api::trigger::test",
+  "api::trigger::gitlab",
+  "api::trigger::Daos",
+  "api::trigger::Models",
+  "data::dora"
+ ],
+ "entity_nodes": [
+  "api::trigger::gitlab_connector",
+  "api::trigger::prometheus",
+  "api::trigger::Metrics DAO",
+  "api::trigger::dataflow",
+  "api::trigger::Pipeline Runs Model",
+  "api::trigger::mongodb",
+  "api::trigger::test",
+  "api::trigger::gitlab",
+  "api::trigger::Daos",
+  "api::trigger::Models",
+  "data::dora"
+ ],
+ "grouping_nodes": [
+  "api",
+  "api::trigger",
+  "data"
+ ],
+ "edges": [
+  [
+   "api::trigger::Daos",
+   "api::trigger::Models"
+  ],
+  [
+   "api::trigger::Daos",
+   "api::trigger::mongodb"
+  ],
+  [
+   "api::trigger::Metrics DAO",
+   "api::trigger::Daos"
+  ],
+  [
+   "api::trigger::Metrics DAO",
+   "api::trigger::Models"
+  ],
+  [
+   "api::trigger::dataflow",
+   "api::trigger::Models"
+  ],
+  [
+   "api::trigger::dataflow",
+   "api::trigger::Pipeline Runs Model"
+  ],
+  [
+   "api::trigger::gitlab_connector",
+   "api::trigger::Daos"
+  ],
+  [
+   "api::trigger::gitlab_connector",
+   "api::trigger::Models"
+  ],
+  [
+   "api::trigger::gitlab_connector",
+   "api::trigger::gitlab"
+  ],
+  [
+   "api::trigger::gitlab_connector",
+   "api::trigger::mongodb"
+  ],
+  [
+   "api::trigger::gitlab_connector",
+   "api::trigger::prometheus"
+  ],
+  [
+   "data::dora",
+   "api::trigger::mongodb"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "api": "api",
+  "api::trigger": "trigger",
+  "data": "data",
+  "api::trigger::gitlab_connector": "gitlab_connector",
+  "api::trigger::prometheus": "prometheus",
+  "api::trigger::Metrics DAO": "Metrics DAO",
+  "api::trigger::dataflow": "dataflow",
+  "api::trigger::Pipeline Runs Model": "Pipeline Runs Model",
+  "api::trigger::mongodb": "mongodb",
+  "api::trigger::test": "test",
+  "api::trigger::gitlab": "gitlab",
+  "api::trigger::Daos": "Daos",
+  "api::trigger::Models": "Models",
+  "data::dora": "dora"
+ },
+ "notes": []
+}

@@ -1,0 +1,95 @@
+{
+ "nodes": [
+  "Test Framework",
+  "Test Framework::Test Cases",
+  "Test Framework::Framework Core",
+  "Test Framework::Framework Core::High Level Interface",
+  "Test Framework::Framework Core::Driver Layer",
+  "Test Framework::Framework Core::Data Structures",
+  "Test Framework::Storage Layer",
+  "Test Framework::Test Engineers",
+  "Test Framework::Test Cases::Test Cases (nosetests)",
+  "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)",
+  "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)",
+  "Test Framework::Framework Core::Driver Layer::C Library Container",
+  "Test Framework::Framework Core::Data Structures::DTOs (Command Structures)",
+  "Test Framework::Framework Core::Data Structures::Buffer Management",
+  "Test Framework::Storage Layer::NVMe SSD Device"
+ ],
+ "entity_nodes": [
+  "Test Framework::Test Engineers",
+  "Test Framework::Test Cases::Test Cases (nosetests)",
+  "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)",
+  "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)",
+  "Test Framework::Framework Core::Driver Layer::C Library Container",
+  "Test Framework::Framework Core::Data Structures::DTOs (Command Structures)",
+  "Test Framework::Framework Core::Data Structures::Buffer Management",
+  "Test Framework::Storage Layer::NVMe SSD Device"
+ ],
+ "grouping_nodes": [
+  "Test Framework",
+  "Test Framework::Test Cases",
+  "Test Framework::Framework Core",
+  "Test Framework::Framework Core::High Level Interface",
+  "Test Framework::Framework Core::Driver Layer",
+  "Test Framework::Framework Core::Data Structures",
+  "Test Framework::Storage Layer"
+ ],
+ "edges": [
+  [
+   "Test Framework::Framework Core::Data Structures::Buffer Management",
+   "Test Framework::Storage Layer::NVMe SSD Device"
+  ],
+  [
+   "Test Framework::Framework Core::Data Structures::DTOs (Command Structures)",
+   "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)"
+  ],
+  [
+   "Test Framework::Framework Core::Driver Layer::C Library Container",
+   "Test Framework::Storage Layer::NVMe SSD Device"
+  ],
+  [
+   "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)",
+   "Test Framework::Framework Core::Data Structures::Buffer Management"
+  ],
+  [
+   "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)",
+   "Test Framework::Framework Core::Driver Layer::C Library Container"
+  ],
+  [
+   "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)",
+   "Test Framework::Framework Core::Data Structures::DTOs (Command Structures)"
+  ],
+  [
+   "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)",
+   "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)"
+  ],
+  [
+   "Test Framework::Test Cases::Test Cases (nosetests)",
+   "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)"
+  ],
+  [
+   "Test Framework::Test Engineers",
+   "Test Framework::Test Cases::Test Cases (nosetests)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Test Framework": "Test Framework",
+  "Test Framework::Test Cases": "Test Cases",
+  "Test Framework::Framework Core": "Framework Core",
+  "Test Framework::Framework Core::High Level Interface": "High Level Interface",
+  "Test Framework::Framework Core::Driver Layer": "Driver Layer",
+  "Test Framework::Framework Core::Data Structures": "Data Structures",
+  "Test Framework::Storage Layer": "Storage Layer",
+  "Test Framework::Test Engineers": "Test Engineers",
+  "Test Framework::Test Cases::Test Cases (nosetests)": "Test Cases (nosetests)",
+  "Test Framework::Framework Core::High Level Interface::Logic Layer (Admin/IO Operations)": "Logic Layer (Admin/IO Operations)",
+  "Test Framework::Framework Core::Driver Layer::Python Driver (nvme.py)": "Python Driver (nvme.py)",
+  "Test Framework::Framework Core::Driver Layer::C Library Container": "C Library Container",
+  "Test Framework::Framework Core::Data Structures::DTOs (Command Structures)": "DTOs (Command Structures)",
+  "Test Framework::Framework Core::Data Structures::Buffer Management": "Buffer Management",
+  "Test Framework::Storage Layer::NVMe SSD Device": "NVMe SSD Device"
+ },
+ "notes": []
+}

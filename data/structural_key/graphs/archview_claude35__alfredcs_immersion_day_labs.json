@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "Data Layer",
+  "ML Training & Processing",
+  "ML Services",
+  "Orchestration",
+  "Data Layer::Data Storage",
+  "Data Layer::Metadata Store",
+  "ML Training & Processing::Development",
+  "ML Training & Processing::Training",
+  "ML Training & Processing::Model Hosting",
+  "ML Services::Computer Vision",
+  "ML Services::NLP",
+  "ML Services::Translation",
+  "Orchestration::Workflow",
+  "Orchestration::Processing",
+  "Authentication"
+ ],
+ "entity_nodes": [
+  "Data Layer::Data Storage",
+  "Data Layer::Metadata Store",
+  "ML Training & Processing::Development",
+  "ML Training & Processing::Training",
+  "ML Training & Processing::Model Hosting",
+  "ML Services::Computer Vision",
+  "ML Services::NLP",
+  "ML Services::Translation",
+  "Orchestration::Workflow",
+  "Orchestration::Processing",
+  "Authentication"
+ ],
+ "grouping_nodes": [
+  "Data Layer",
+  "ML Training & Processing",
+  "ML Services",
+  "Orchestration"
+ ],
+ "edges": [
+  [
+   "Authentication",
+   "ML Training & Processing::Development"
+  ],
+  [
+   "Authentication",
+   "Orchestration::Processing"
+  ],
+  [
+   "Data Layer::Data Storage",
+   "ML Training & Processing::Development"
+  ],
+  [
+   "ML Training & Processing::Development",
+   "ML Training & Processing::Training"
+  ],
+  [
+   "ML Training & Processing::Model Hosting",
+   "ML Services::Computer Vision"
+  ],
+  [
+   "ML Training & Processing::Model Hosting",
+   "ML Services::NLP"
+  ],
+  [
+   "ML Training & Processing::Model Hosting",
+   "ML Services::Translation"
+  ],
+  [
+   "ML Training & Processing::Training",
+   "ML Training & Processing::Model Hosting"
+  ],
+  [
+   "Orchestration::Processing",
+   "Data Layer::Metadata Store"
+  ],
+  [
+   "Orchestration::Workflow",
+   "Orchestration::Processing"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer": "Data Layer",
+  "ML Training & Processing": "ML Training & Processing",
+  "ML Services": "ML Services",
+  "Orchestration": "Orchestration",
+  "Data Layer::Data Storage": "Data Storage",
+  "Data Layer::Metadata Store": "Metadata Store",
+  "ML Training & Processing::Development": "Development",
+  "ML Training & Processing::Training": "Training",
+  "ML Training & Processing::Model Hosting": "Model Hosting",
+  "ML Services::Computer Vision": "Computer Vision",
+  "ML Services::NLP": "NLP",
+  "ML Services::Translation": "Translation",
+  "Orchestration::Workflow": "Workflow",
+  "Orchestration::Processing": "Processing",
+  "Authentication": "Authentication"
+ },
+ "notes": []
+}

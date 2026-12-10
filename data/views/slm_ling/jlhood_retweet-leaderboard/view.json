@@ -1,0 +1,195 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "GetLeaderboard",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "TweetProcessor",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "HTML UI",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "AWS Serverless Twitter Event Source",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Leaderboard DynamoDB Table",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Lambda Functions",
+   "kind": "server",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "periodically invokes",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "updates",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "updates",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "GET request",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "invokes",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "reads",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "updates",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "invokes",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 2,
+   "label": "periodically invokes"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "updates"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "updates"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "GET request"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "invokes"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "reads"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "updates"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "invokes"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "uses"
+  }
+ ]
+}

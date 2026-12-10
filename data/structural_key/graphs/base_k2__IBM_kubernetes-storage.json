@@ -1,0 +1,161 @@
+{
+ "nodes": [
+  "Lab1 hostPath + emptyDir",
+  "GuestbookApp NodeJS guestbook workload",
+  "Pod1 hostPath /var/data",
+  "emptyDir Pod-scoped ephemeral storage",
+  "hostPath",
+  "Lab2 IBM Cloud File Storage (NFS)",
+  "PVC_RWX StorageClass: ibmc-file-gold",
+  "CosFileSystem NFS RWX access",
+  "Lab3 IBM Cloud Block Storage",
+  "Helm Helm + Bitnami MongoDB",
+  "StatefulSet MongoDB StatefulSet",
+  "BlockPV Provisioned PVC",
+  "Lab5 COS via s3fs-fuse",
+  "COS IBM Cloud Object Storage",
+  "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+  "Secret_COS K8s Secret (credentials)",
+  "s3fsPlugin FlexVolume + dynamic provisioner",
+  "Lab7 External CloudantDB",
+  "Cloudant Managed IBM Cloudant service",
+  "GuestbookCloudant guestbook-deployment-cloudant.yaml",
+  "GuestbookService NodePort Service",
+  "External",
+  "Legend Storage hierarchy: Pod > NFS > Block > Object > Managed",
+  "Legend2 Pattern: Build → Push → Deploy → Inspect"
+ ],
+ "entity_nodes": [
+  "Lab1 hostPath + emptyDir",
+  "GuestbookApp NodeJS guestbook workload",
+  "Pod1 hostPath /var/data",
+  "emptyDir Pod-scoped ephemeral storage",
+  "hostPath",
+  "Lab2 IBM Cloud File Storage (NFS)",
+  "PVC_RWX StorageClass: ibmc-file-gold",
+  "CosFileSystem NFS RWX access",
+  "Lab3 IBM Cloud Block Storage",
+  "Helm Helm + Bitnami MongoDB",
+  "StatefulSet MongoDB StatefulSet",
+  "BlockPV Provisioned PVC",
+  "Lab5 COS via s3fs-fuse",
+  "COS IBM Cloud Object Storage",
+  "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+  "Secret_COS K8s Secret (credentials)",
+  "s3fsPlugin FlexVolume + dynamic provisioner",
+  "Lab7 External CloudantDB",
+  "Cloudant Managed IBM Cloudant service",
+  "GuestbookCloudant guestbook-deployment-cloudant.yaml",
+  "GuestbookService NodePort Service",
+  "External",
+  "Legend Storage hierarchy: Pod > NFS > Block > Object > Managed",
+  "Legend2 Pattern: Build → Push → Deploy → Inspect"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "BlockPV Provisioned PVC",
+   "CosFileSystem NFS RWX access"
+  ],
+  [
+   "Cloudant Managed IBM Cloudant service",
+   "GuestbookCloudant guestbook-deployment-cloudant.yaml"
+  ],
+  [
+   "GuestbookApp NodeJS guestbook workload",
+   "GuestbookService NodePort Service"
+  ],
+  [
+   "GuestbookApp NodeJS guestbook workload",
+   "Pod1 hostPath /var/data"
+  ],
+  [
+   "GuestbookService NodePort Service",
+   "External"
+  ],
+  [
+   "Helm Helm + Bitnami MongoDB",
+   "StatefulSet MongoDB StatefulSet"
+  ],
+  [
+   "Lab1 hostPath + emptyDir",
+   "GuestbookApp NodeJS guestbook workload"
+  ],
+  [
+   "Lab2 IBM Cloud File Storage (NFS)",
+   "PVC_RWX StorageClass: ibmc-file-gold"
+  ],
+  [
+   "Lab3 IBM Cloud Block Storage",
+   "Helm Helm + Bitnami MongoDB"
+  ],
+  [
+   "Lab5 COS via s3fs-fuse",
+   "PVC_S3 Dynamic PVC (ibm.io/bucket)"
+  ],
+  [
+   "Lab7 External CloudantDB",
+   "Cloudant Managed IBM Cloudant service"
+  ],
+  [
+   "PVC_RWX StorageClass: ibmc-file-gold",
+   "CosFileSystem NFS RWX access"
+  ],
+  [
+   "PVC_RWX StorageClass: ibmc-file-gold",
+   "GuestbookApp NodeJS guestbook workload"
+  ],
+  [
+   "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+   "COS IBM Cloud Object Storage"
+  ],
+  [
+   "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+   "Secret_COS K8s Secret (credentials)"
+  ],
+  [
+   "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+   "s3fsPlugin FlexVolume + dynamic provisioner"
+  ],
+  [
+   "Pod1 hostPath /var/data",
+   "emptyDir Pod-scoped ephemeral storage"
+  ],
+  [
+   "Pod1 hostPath /var/data",
+   "hostPath"
+  ],
+  [
+   "StatefulSet MongoDB StatefulSet",
+   "BlockPV Provisioned PVC"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Lab1 hostPath + emptyDir": "Lab1 hostPath + emptyDir",
+  "GuestbookApp NodeJS guestbook workload": "GuestbookApp NodeJS guestbook workload",
+  "Pod1 hostPath /var/data": "Pod1 hostPath /var/data",
+  "emptyDir Pod-scoped ephemeral storage": "emptyDir Pod-scoped ephemeral storage",
+  "hostPath": "hostPath",
+  "Lab2 IBM Cloud File Storage (NFS)": "Lab2 IBM Cloud File Storage (NFS)",
+  "PVC_RWX StorageClass: ibmc-file-gold": "PVC_RWX StorageClass: ibmc-file-gold",
+  "CosFileSystem NFS RWX access": "CosFileSystem NFS RWX access",
+  "Lab3 IBM Cloud Block Storage": "Lab3 IBM Cloud Block Storage",
+  "Helm Helm + Bitnami MongoDB": "Helm Helm + Bitnami MongoDB",
+  "StatefulSet MongoDB StatefulSet": "StatefulSet MongoDB StatefulSet",
+  "BlockPV Provisioned PVC": "BlockPV Provisioned PVC",
+  "Lab5 COS via s3fs-fuse": "Lab5 COS via s3fs-fuse",
+  "COS IBM Cloud Object Storage": "COS IBM Cloud Object Storage",
+  "PVC_S3 Dynamic PVC (ibm.io/bucket)": "PVC_S3 Dynamic PVC (ibm.io/bucket)",
+  "Secret_COS K8s Secret (credentials)": "Secret_COS K8s Secret (credentials)",
+  "s3fsPlugin FlexVolume + dynamic provisioner": "s3fsPlugin FlexVolume + dynamic provisioner",
+  "Lab7 External CloudantDB": "Lab7 External CloudantDB",
+  "Cloudant Managed IBM Cloudant service": "Cloudant Managed IBM Cloudant service",
+  "GuestbookCloudant guestbook-deployment-cloudant.yaml": "GuestbookCloudant guestbook-deployment-cloudant.yaml",
+  "GuestbookService NodePort Service": "GuestbookService NodePort Service",
+  "External": "External",
+  "Legend Storage hierarchy: Pod > NFS > Block > Object > Managed": "Legend Storage hierarchy: Pod > NFS > Block > Object > Managed",
+  "Legend2 Pattern: Build → Push → Deploy → Inspect": "Legend2 Pattern: Build → Push → Deploy → Inspect"
+ },
+ "notes": []
+}

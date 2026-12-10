@@ -1,0 +1,209 @@
+{
+ "nodes": [
+  "On-Premises Environment",
+  "Azure Cloud Environment",
+  "Azure Cloud Environment::Migration Hub",
+  "Azure Cloud Environment::Virtual Network",
+  "Azure Cloud Environment::Virtual Network::Compute Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics",
+  "Azure Cloud Environment::Security & Identity",
+  "On-Premises Environment::Hyper-V VM1",
+  "On-Premises Environment::Hyper-V VM2",
+  "On-Premises Environment::Active Directory",
+  "Azure Cloud Environment::Migration Hub::Azure Migrate",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Availability Sets",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Container Instances",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Kubernetes Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Cosmos DB",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Blob Storage",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Storage",
+  "Azure Cloud Environment::Security & Identity::Key Vault",
+  "Azure Cloud Environment::Security & Identity::Azure AD",
+  "Azure Cloud Environment::Security & Identity::Application Gateway",
+  "Azure Cloud Environment::API Management"
+ ],
+ "entity_nodes": [
+  "On-Premises Environment::Hyper-V VM1",
+  "On-Premises Environment::Hyper-V VM2",
+  "On-Premises Environment::Active Directory",
+  "Azure Cloud Environment::Migration Hub::Azure Migrate",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Availability Sets",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Container Instances",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Kubernetes Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Cosmos DB",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Blob Storage",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Storage",
+  "Azure Cloud Environment::Security & Identity::Key Vault",
+  "Azure Cloud Environment::Security & Identity::Azure AD",
+  "Azure Cloud Environment::Security & Identity::Application Gateway",
+  "Azure Cloud Environment::API Management"
+ ],
+ "grouping_nodes": [
+  "On-Premises Environment",
+  "Azure Cloud Environment",
+  "Azure Cloud Environment::Migration Hub",
+  "Azure Cloud Environment::Virtual Network",
+  "Azure Cloud Environment::Virtual Network::Compute Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics",
+  "Azure Cloud Environment::Security & Identity"
+ ],
+ "edges": [
+  [
+   "Azure Cloud Environment::API Management",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services"
+  ],
+  [
+   "Azure Cloud Environment::API Management",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions"
+  ],
+  [
+   "Azure Cloud Environment::Migration Hub::Azure Migrate",
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Application Gateway",
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Application Gateway",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Azure AD",
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Azure AD",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Azure AD",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Key Vault",
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Key Vault",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services"
+  ],
+  [
+   "Azure Cloud Environment::Security & Identity::Key Vault",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Analytics",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Storage"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Analytics"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+   "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Blob Storage"
+  ],
+  [
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions",
+   "Azure Cloud Environment::Virtual Network::Serverless Modernization::Cosmos DB"
+  ],
+  [
+   "On-Premises Environment::Active Directory",
+   "Azure Cloud Environment::Security & Identity::Azure AD"
+  ],
+  [
+   "On-Premises Environment::Hyper-V VM1",
+   "Azure Cloud Environment::Migration Hub::Azure Migrate"
+  ],
+  [
+   "On-Premises Environment::Hyper-V VM2",
+   "Azure Cloud Environment::Migration Hub::Azure Migrate"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "On-Premises Environment": "On-Premises Environment",
+  "Azure Cloud Environment": "Azure Cloud Environment",
+  "Azure Cloud Environment::Migration Hub": "Migration Hub",
+  "Azure Cloud Environment::Virtual Network": "Virtual Network",
+  "Azure Cloud Environment::Virtual Network::Compute Services": "Compute Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization": "Serverless Modernization",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics": "Monitoring & Analytics",
+  "Azure Cloud Environment::Security & Identity": "Security & Identity",
+  "On-Premises Environment::Hyper-V VM1": "Hyper-V VM1",
+  "On-Premises Environment::Hyper-V VM2": "Hyper-V VM2",
+  "On-Premises Environment::Active Directory": "Active Directory",
+  "Azure Cloud Environment::Migration Hub::Azure Migrate": "Azure Migrate",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Virtual Machines": "Virtual Machines",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Availability Sets": "Availability Sets",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Container Instances": "Container Instances",
+  "Azure Cloud Environment::Virtual Network::Compute Services::Kubernetes Services": "Kubernetes Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Azure Functions": "Azure Functions",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::App Services": "App Services",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Cosmos DB": "Cosmos DB",
+  "Azure Cloud Environment::Virtual Network::Serverless Modernization::Blob Storage": "Blob Storage",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Azure Monitor": "Azure Monitor",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Application Insights": "Application Insights",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Log Analytics": "Log Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Analytics": "Data Lake Analytics",
+  "Azure Cloud Environment::Virtual Network::Monitoring & Analytics::Data Lake Storage": "Data Lake Storage",
+  "Azure Cloud Environment::Security & Identity::Key Vault": "Key Vault",
+  "Azure Cloud Environment::Security & Identity::Azure AD": "Azure AD",
+  "Azure Cloud Environment::Security & Identity::Application Gateway": "Application Gateway",
+  "Azure Cloud Environment::API Management": "API Management"
+ },
+ "notes": []
+}

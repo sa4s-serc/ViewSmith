@@ -1,0 +1,257 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "LwM2M clients",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "AnomalyDetectionApp",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Ethereum Ropsten network with smart contracts",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "MainAppBackEnd",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "MainAppFrontEnd",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Users",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Leshan Bootstrap Server",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Evaluation system",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "register and report data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "interact with blockchain",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "request data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "fetch data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "kind": "uses",
+   "label": "receive client data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "write anomaly records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "view anomalies and client status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "kind": "uses",
+   "label": "interact with web management UI",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "test backend",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "test clients",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "test blockchain interactions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "test bootstrap server",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 7,
+   "label": "register and report data"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "interact with blockchain"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "request data"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "fetch data"
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "label": "receive client data"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "label": "write anomaly records"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "view anomalies and client status"
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "label": "interact with web management UI"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "test backend"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "test clients"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "test blockchain interactions"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "test bootstrap server"
+  }
+ ]
+}

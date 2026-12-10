@@ -1,0 +1,33 @@
+{
+ "summary": "# FastCGI Function Handler (ffunc) — Repository Analysis Report\n\n## Overview\n\nThe **ffunc** library is a FastCGI-based function handler that provides a C/C++ interface for implementing and managing dynamic functions within a FastCGI server. It is designed for use with web servers such as Nginx or Apache, enabling modular request processing through registered function handlers.\n\n---\n\n## Key Functionalities and Components\n\n### Core Library (`ffunc.c` / `ffunc.h`)\n- Implements FastCGI request handling, including parsing, body reading (with configurable size limits), and response generation.\n- Supports dynamic function loading via `dlopen`/`dlsym` (requires the `-rdynamic` linker flag on Linux).\n- Includes a request dispatcher that routes incoming requests to registered functions such as `getProfile`, `postError`, and `postProfile`.\n- Uses a memory pool (`ffunc_pool`) for allocation and deallocation with `_ffunc_alloc` and `ffunc_recreate_pool`.\n\n### Server Integration\n- Built-in FastCGI server with worker thread pool support.\n- Accepts incoming connections on configurable ports/sockets.\n- Supports multiple function mappings via the `ffunc_nmap_func` array.\n\n### Example Applications\n- **`profile_service.c/cpp`** — Implements `getProfile`, `postError`, `postProfile` functions.\n- **`service_with_spdlog.cpp`** — Integrates with `spdlog` for structured logging output.\n- **`profile_service_daemonize.c`** — Demonstrates daemonized background execution.\n\n### Build System\n- `CMakeLists.txt` handles compilation of static/shared libraries.\n- `Dockerfile_ngx_ngx_ffunc` provides a Docker image for production deployment.\n- `start_ffunc.sh` is the startup script for Nginx-based configurations.\n- `ffunc_profile` is an Nginx config template for the `/getProfile` and `/postProfile` endpoints.\n- `payload.txt` contains sample JSON payloads for testing POST requests.\n\n---\n\n## Architectural Insights\n\n1. **FastCGI-First Design**\n   - Built around the `FCGX_Request` API (from `fcgiapp.h`).\n   - Uses non-blocking I/O with `FCGX_Accept_r` and `FCGX_Finish_r`.\n   - Worker threads each accept and process requests in a loop.\n\n2. **Dynamic Function Loading**\n   - Functions are discovered via an array of function names and matched to handler callbacks.\n   - `FFUNC_EXECVE` (Linux) and `_spawnve` (Windows) enable embedding function executables.\n\n3. **Pool-Based Memory Management**\n   - Memory pool allocation with fallback reallocation for larger allocations.\n\n4. **Configurable Build Parameters**\n   - Platform detection (Linux, macOS, Windows) with conditional compilation.\n   - Debug vs Release builds supported via `CMAKE_BUILD_TYPE`.\n\n5. **Modular Architecture**\n   - Library can be compiled standalone for use with Nginx, Apache, or other FastCGI-compatible servers.\n   - Docker example enables easy, reproducible deployment.\n\n6. **Signal Handling**\n   - Graceful shutdown support via `SIGABRT`, `SIGFPE`, and other signals.\n   - Main process listens for user interrupts and gracefully terminates worker threads.\n\n7. **Cross-Platform Support**\n   - C and C++ builds with conditional compilation.\n   - Windows uses `GetProcAddress` and `_spawnve` for dynamic linking.\n\n---\n\n## Notable Design Patterns\n\n1. **Plugin-Based Function Dispatch** — Functions are discovered via an array and mapped to handler callbacks.\n2. **Pool Memory Allocation** — Memory pool allocation with fallback reallocation.\n3. **Thread Pool for FastCGI** — Worker threads handle each connection concurrently using `pthread_create`.\n4. **Event-Driven I/O** — `FCGX_Finish_r` frees request memory after processing, making the design asynchronous-friendly.\n5. **Containerized Deployment** — Docker integration simplifies production deployment.\n\n---\n\n## Summary\n\nThe ffunc library provides a complete, modular FastCGI function handler with support for dynamic function loading, a thread-pooled server, and a plugin-based dispatch architecture. It is well-suited for rapid prototyping, production services, and deployment in containerized environments. The next part of the analysis will cover testing procedures, the full build process, and deeper integration with Nginx/httpd.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 21734,
+ "completion_tokens": 2175,
+ "calls": 2,
+ "seconds": 277.159,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

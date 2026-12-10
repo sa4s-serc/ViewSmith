@@ -1,0 +1,368 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Athlete Availability Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "React Frontend",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Auth Service",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Schedule Athlete Test Service",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "View Test Results Service",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Account Service",
+   "kind": "service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "WADA",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Tester",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Admin",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Data Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "requests_results",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "kind": "uses",
+   "label": "retrieves_outcomes",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "validates_compliance",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "verifies_identity",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "fetches_user_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "schedules_tests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "kind": "uses",
+   "label": "reports_schedule",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "persists_profiles",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "syncs_compliance",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "conducts_test",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 3,
+   "kind": "uses",
+   "label": "manages_system",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "sets_availability",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "label": "orchestrates_deployment"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "orchestrates_deployment"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "orchestrates_deployment"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "orchestrates_deployment"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "orchestrates_deployment"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "requests_results"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "label": "retrieves_outcomes"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "validates_compliance"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "verifies_identity"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "fetches_user_data"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "schedules_tests"
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "label": "reports_schedule"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "persists_profiles"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "label": "syncs_compliance"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "conducts_test"
+  },
+  {
+   "from": 11,
+   "to": 3,
+   "label": "manages_system"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "sets_availability"
+  }
+ ]
+}

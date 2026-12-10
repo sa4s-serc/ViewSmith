@@ -1,0 +1,128 @@
+{
+ "nodes": [
+  "Display Subsystem",
+  "Network Subsystem",
+  "Clock Subsystem",
+  "Storage Subsystem",
+  "Sound Subsystem",
+  "ESP-32 Main",
+  "NTP Service",
+  "SD card",
+  "User",
+  "Potentiometers Subsystem",
+  "alarm_event_queue",
+  "screen_status_queue",
+  "pool.ntp.org"
+ ],
+ "entity_nodes": [
+  "Display Subsystem",
+  "Network Subsystem",
+  "Clock Subsystem",
+  "Storage Subsystem",
+  "Sound Subsystem",
+  "ESP-32 Main",
+  "NTP Service",
+  "SD card",
+  "User",
+  "Potentiometers Subsystem",
+  "alarm_event_queue",
+  "screen_status_queue",
+  "pool.ntp.org"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Clock Subsystem",
+   "Sound Subsystem"
+  ],
+  [
+   "Clock Subsystem",
+   "alarm_event_queue"
+  ],
+  [
+   "Clock Subsystem",
+   "screen_status_queue"
+  ],
+  [
+   "Display Subsystem",
+   "Clock Subsystem"
+  ],
+  [
+   "Display Subsystem",
+   "Network Subsystem"
+  ],
+  [
+   "Display Subsystem",
+   "Storage Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "Clock Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "Display Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "NTP Service"
+  ],
+  [
+   "Network Subsystem",
+   "Potentiometers Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "Sound Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "Storage Subsystem"
+  ],
+  [
+   "Network Subsystem",
+   "pool.ntp.org"
+  ],
+  [
+   "Potentiometers Subsystem",
+   "Clock Subsystem"
+  ],
+  [
+   "Sound Subsystem",
+   "SD card"
+  ],
+  [
+   "Storage Subsystem",
+   "SD card"
+  ],
+  [
+   "User",
+   "Potentiometers Subsystem"
+  ],
+  [
+   "alarm_event_queue",
+   "Display Subsystem"
+  ],
+  [
+   "screen_status_queue",
+   "Display Subsystem"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Display Subsystem": "Display Subsystem",
+  "Network Subsystem": "Network Subsystem",
+  "Clock Subsystem": "Clock Subsystem",
+  "Storage Subsystem": "Storage Subsystem",
+  "Sound Subsystem": "Sound Subsystem",
+  "ESP-32 Main": "ESP-32 Main",
+  "NTP Service": "NTP Service",
+  "SD card": "SD card",
+  "User": "User",
+  "Potentiometers Subsystem": "Potentiometers Subsystem",
+  "alarm_event_queue": "alarm_event_queue",
+  "screen_status_queue": "screen_status_queue",
+  "pool.ntp.org": "pool.ntp.org"
+ },
+ "notes": []
+}

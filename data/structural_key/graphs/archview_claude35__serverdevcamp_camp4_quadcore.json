@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "Frontend (React)",
+  "API Gateway (Spring Cloud Gateway)",
+  "Auth Server (Spring Boot)",
+  "User Activity (Spring Boot)",
+  "Data Pipeline (Kafka)",
+  "Data Processing (Spark)",
+  "Data Sending (Spring Boot)",
+  "Cassandra",
+  "Redis",
+  "Kafka"
+ ],
+ "entity_nodes": [
+  "Frontend (React)",
+  "API Gateway (Spring Cloud Gateway)",
+  "Auth Server (Spring Boot)",
+  "User Activity (Spring Boot)",
+  "Data Pipeline (Kafka)",
+  "Data Processing (Spark)",
+  "Data Sending (Spring Boot)",
+  "Cassandra",
+  "Redis",
+  "Kafka"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway (Spring Cloud Gateway)",
+   "Auth Server (Spring Boot)"
+  ],
+  [
+   "API Gateway (Spring Cloud Gateway)",
+   "Data Sending (Spring Boot)"
+  ],
+  [
+   "API Gateway (Spring Cloud Gateway)",
+   "User Activity (Spring Boot)"
+  ],
+  [
+   "Auth Server (Spring Boot)",
+   "Redis"
+  ],
+  [
+   "Data Pipeline (Kafka)",
+   "Kafka"
+  ],
+  [
+   "Data Processing (Spark)",
+   "Cassandra"
+  ],
+  [
+   "Data Sending (Spring Boot)",
+   "Cassandra"
+  ],
+  [
+   "Frontend (React)",
+   "API Gateway (Spring Cloud Gateway)"
+  ],
+  [
+   "Kafka",
+   "Data Processing (Spark)"
+  ],
+  [
+   "User Activity (Spring Boot)",
+   "Cassandra"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend (React)": "Frontend (React)",
+  "API Gateway (Spring Cloud Gateway)": "API Gateway (Spring Cloud Gateway)",
+  "Auth Server (Spring Boot)": "Auth Server (Spring Boot)",
+  "User Activity (Spring Boot)": "User Activity (Spring Boot)",
+  "Data Pipeline (Kafka)": "Data Pipeline (Kafka)",
+  "Data Processing (Spark)": "Data Processing (Spark)",
+  "Data Sending (Spring Boot)": "Data Sending (Spring Boot)",
+  "Cassandra": "Cassandra",
+  "Redis": "Redis",
+  "Kafka": "Kafka"
+ },
+ "notes": []
+}

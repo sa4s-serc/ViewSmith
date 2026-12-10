@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Event-Driven Pipeline: S3 Upload → Message Queue → Lambda Processing → DynamoDB → API Gateway",
+  "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)",
+  "SQS / Kinesis Message Queue (Decoupled buffering for async processing)",
+  "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store",
+  "DynamoDB Persistent Storage (BindB records)",
+  "API Gateway External Access (Lambda functions + custom auth authorizer)",
+  "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache"
+ ],
+ "entity_nodes": [
+  "Event-Driven Pipeline: S3 Upload → Message Queue → Lambda Processing → DynamoDB → API Gateway",
+  "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)",
+  "SQS / Kinesis Message Queue (Decoupled buffering for async processing)",
+  "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store",
+  "DynamoDB Persistent Storage (BindB records)",
+  "API Gateway External Access (Lambda functions + custom auth authorizer)",
+  "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache",
+   "API Gateway External Access (Lambda functions + custom auth authorizer)"
+  ],
+  [
+   "DynamoDB Persistent Storage (BindB records)",
+   "API Gateway External Access (Lambda functions + custom auth authorizer)"
+  ],
+  [
+   "DynamoDB Persistent Storage (BindB records)",
+   "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache"
+  ],
+  [
+   "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store",
+   "DynamoDB Persistent Storage (BindB records)"
+  ],
+  [
+   "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)",
+   "SQS / Kinesis Message Queue (Decoupled buffering for async processing)"
+  ],
+  [
+   "SQS / Kinesis Message Queue (Decoupled buffering for async processing)",
+   "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Event-Driven Pipeline: S3 Upload → Message Queue → Lambda Processing → DynamoDB → API Gateway": "Event-Driven Pipeline: S3 Upload → Message Queue → Lambda Processing → DynamoDB → API Gateway",
+  "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)": "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)",
+  "SQS / Kinesis Message Queue (Decoupled buffering for async processing)": "SQS / Kinesis Message Queue (Decoupled buffering for async processing)",
+  "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store": "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store",
+  "DynamoDB Persistent Storage (BindB records)": "DynamoDB Persistent Storage (BindB records)",
+  "API Gateway External Access (Lambda functions + custom auth authorizer)": "API Gateway External Access (Lambda functions + custom auth authorizer)",
+  "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache": "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache"
+ },
+ "notes": []
+}

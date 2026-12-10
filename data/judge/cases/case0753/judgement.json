@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The layout is clean with readable names, but everything sits inside a 'Client Interface' group even though most components are server-side. Edge labels are generic ('uses', 'imports'), and a two-way import between the API and Configuration is unexplained."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Roughly covers the app server (Server-side API), the wiki engine, the git filesystem, real-time feedback, the template engine, i18n and testing. Missing: the User; the specific technologies (ExpressJS, Jade, Bootstrap, Socket.io, gitfs.js, the Mocha/Zombie/Assert test stack); and the mailing, crypto, logger, flow control, Git tools, Disk, NPM and Jake components."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styles are uniform. However, the layered flow of the ground truth (User -> App Server -> Wiki System -> Git storage -> Disk) is not preserved. For example, the Wiki Engine is disconnected from the API and Git Filesystem points into the API, which inverts the ground truth's layering."
+  }
+}

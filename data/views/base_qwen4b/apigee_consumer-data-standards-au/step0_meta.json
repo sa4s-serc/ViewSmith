@@ -1,0 +1,71 @@
+{
+ "key": "apigee_consumer-data-standards-au",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 11,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 11 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 12,
+ "summary_seconds": 10803.078,
+ "summary_prompt_tokens": 374452,
+ "summary_completion_tokens": 21319,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2166.62,
+ "codegen_prompt_tokens": 63794,
+ "codegen_completion_tokens": 5400,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_1.py\", line 83\n    G.add((client_app, apigee_env, EdgeStyle(\"dot\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+   "prompt_tokens": 19969,
+   "completion_tokens": 1754,
+   "seconds": 634.758
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_2.py\", line 83\n    G.add((client_app, apigee_env, EdgeStyle(\"solid\"), label=\"REST/OAuth2\"))\n                                                       ^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+   "prompt_tokens": 21869,
+   "completion_tokens": 1833,
+   "seconds": 743.55
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_3.py\", line 79\n    G.add((client_app, apigee_env, EdgeStyle(\"solid\"), label=\"REST/OAuth2\"))\n                                                       ^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+   "prompt_tokens": 21956,
+   "completion_tokens": 1813,
+   "seconds": 788.312
+  }
+ ]
+}

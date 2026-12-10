@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "IBM Cloud Object Storage (COS)",
+  "Kubernetes Cluster (OpenShift)",
+  "PersistentVolumeClaim",
+  "Guestbook web app (Node.js)",
+  "Dynamic Storage Provisioner (CSI / FlexVolume)",
+  "s3fs / FUSE mount",
+  "MongoDB StatefulSet"
+ ],
+ "entity_nodes": [
+  "IBM Cloud Object Storage (COS)",
+  "Kubernetes Cluster (OpenShift)",
+  "PersistentVolumeClaim",
+  "Guestbook web app (Node.js)",
+  "Dynamic Storage Provisioner (CSI / FlexVolume)",
+  "s3fs / FUSE mount",
+  "MongoDB StatefulSet"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Dynamic Storage Provisioner (CSI / FlexVolume)",
+   "IBM Cloud Object Storage (COS)"
+  ],
+  [
+   "Guestbook web app (Node.js)",
+   "IBM Cloud Object Storage (COS)"
+  ],
+  [
+   "Guestbook web app (Node.js)",
+   "Kubernetes Cluster (OpenShift)"
+  ],
+  [
+   "MongoDB StatefulSet",
+   "Kubernetes Cluster (OpenShift)"
+  ],
+  [
+   "MongoDB StatefulSet",
+   "PersistentVolumeClaim"
+  ],
+  [
+   "PersistentVolumeClaim",
+   "Dynamic Storage Provisioner (CSI / FlexVolume)"
+  ],
+  [
+   "PersistentVolumeClaim",
+   "Kubernetes Cluster (OpenShift)"
+  ],
+  [
+   "s3fs / FUSE mount",
+   "IBM Cloud Object Storage (COS)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "IBM Cloud Object Storage (COS)": "IBM Cloud Object Storage (COS)",
+  "Kubernetes Cluster (OpenShift)": "Kubernetes Cluster (OpenShift)",
+  "PersistentVolumeClaim": "PersistentVolumeClaim",
+  "Guestbook web app (Node.js)": "Guestbook web app (Node.js)",
+  "Dynamic Storage Provisioner (CSI / FlexVolume)": "Dynamic Storage Provisioner (CSI / FlexVolume)",
+  "s3fs / FUSE mount": "s3fs / FUSE mount",
+  "MongoDB StatefulSet": "MongoDB StatefulSet"
+ },
+ "notes": []
+}

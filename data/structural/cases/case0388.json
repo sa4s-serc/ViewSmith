@@ -1,0 +1,35 @@
+{
+ "view_context": "Repository Name: vectranetworks/AWS-Traffic-Mirroring-Session-Manager; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: steps; Connectors Nature: control_flow; Architecture Scope: part; Architectural Styles: SOA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Not Provided::EC2 Instance",
+  "r2": "Not Provided::ENI",
+  "r3": "Not Provided::ENI #2",
+  "r4": "AWS Network Tapping Tool::Mirroring Session #A",
+  "r5": "AWS Network Tapping Tool::Mirroring Session Filters",
+  "r6": "AWS Network Tapping Tool::Mirroring Session #B",
+  "r7": "AWS Network Tapping Tool::Mirroring Session Target",
+  "r8": "AWS Network Tapping Tool::NLB",
+  "r9": "Not Provided #2::NLB Target",
+  "r10": "Not Provided #2::Cognito Sensor"
+ },
+ "generated_entities": {
+  "p1": "tap.py (Main Entry Point)",
+  "p2": "config_vpc.py (VPC Configuration)",
+  "p3": "ec2_api_client.py (EC2 API Abstraction)",
+  "p4": "spile_tapper.py (Instance Discovery & Session Management)",
+  "p5": "spile.py (Session Management)",
+  "p6": "tag_config.py (Tag Management)",
+  "p7": "nlb_factory.py (NLB Creation)",
+  "p8": "nlb_target_factory.py (Mirror Target Creation)",
+  "p9": "blacklist.py (Instance Blacklist)",
+  "p10": "whitelist.py (Instance Whitelist)",
+  "p11": "AWS VPC",
+  "p12": "EC2 Instances",
+  "p13": "AWS Tags",
+  "p14": "NLB/ENI Mirror Targets",
+  "p15": "Design Patterns::Facade Pattern (EC2ApiClient)",
+  "p16": "Design Patterns::Factory Pattern (NLB factories)",
+  "p17": "Design Patterns::Strategy Pattern (Enrollment modes)",
+  "p18": "Design Patterns::DTO Pattern (namedtuples)"
+ }
+}

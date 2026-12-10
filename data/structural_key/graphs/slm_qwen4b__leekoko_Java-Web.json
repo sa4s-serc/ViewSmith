@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "User Client",
+  "Data Store (MySQL)",
+  "Cache Store (Redis/Memcached)",
+  "Nginx",
+  "Application Server (Servlet Container)",
+  "RPC Broker (Dubbo)",
+  "Authentication Service",
+  "Adaptive Load Balancer",
+  "Application Server Cluster"
+ ],
+ "entity_nodes": [
+  "User Client",
+  "Data Store (MySQL)",
+  "Cache Store (Redis/Memcached)",
+  "Nginx",
+  "Application Server (Servlet Container)",
+  "RPC Broker (Dubbo)",
+  "Authentication Service",
+  "Adaptive Load Balancer",
+  "Application Server Cluster"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Adaptive Load Balancer",
+   "Application Server (Servlet Container)"
+  ],
+  [
+   "Adaptive Load Balancer",
+   "Application Server Cluster"
+  ],
+  [
+   "Adaptive Load Balancer",
+   "Cache Store (Redis/Memcached)"
+  ],
+  [
+   "Adaptive Load Balancer",
+   "Data Store (MySQL)"
+  ],
+  [
+   "Adaptive Load Balancer",
+   "Nginx"
+  ],
+  [
+   "Adaptive Load Balancer",
+   "RPC Broker (Dubbo)"
+  ],
+  [
+   "Application Server (Servlet Container)",
+   "Authentication Service"
+  ],
+  [
+   "Application Server Cluster",
+   "Application Server (Servlet Container)"
+  ],
+  [
+   "Application Server Cluster",
+   "Cache Store (Redis/Memcached)"
+  ],
+  [
+   "Application Server Cluster",
+   "Data Store (MySQL)"
+  ],
+  [
+   "Application Server Cluster",
+   "RPC Broker (Dubbo)"
+  ],
+  [
+   "Nginx",
+   "Application Server Cluster"
+  ],
+  [
+   "User Client",
+   "Nginx"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User Client": "User Client",
+  "Data Store (MySQL)": "Data Store (MySQL)",
+  "Cache Store (Redis/Memcached)": "Cache Store (Redis/Memcached)",
+  "Nginx": "Nginx",
+  "Application Server (Servlet Container)": "Application Server (Servlet Container)",
+  "RPC Broker (Dubbo)": "RPC Broker (Dubbo)",
+  "Authentication Service": "Authentication Service",
+  "Adaptive Load Balancer": "Adaptive Load Balancer",
+  "Application Server Cluster": "Application Server Cluster"
+ },
+ "notes": []
+}

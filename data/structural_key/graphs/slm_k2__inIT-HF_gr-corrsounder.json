@@ -1,0 +1,64 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Data Access Layer",
+  "Presentation Layer::grc",
+  "Data Access Layer::C++ Core Layer",
+  "External Dependencies",
+  "Signal Processing Layer"
+ ],
+ "entity_nodes": [
+  "Presentation Layer::grc",
+  "Data Access Layer::C++ Core Layer",
+  "External Dependencies",
+  "Signal Processing Layer"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Data Access Layer"
+ ],
+ "edges": [
+  [
+   "Data Access Layer",
+   "Presentation Layer"
+  ],
+  [
+   "Data Access Layer",
+   "Signal Processing Layer"
+  ],
+  [
+   "Data Access Layer::C++ Core Layer",
+   "Signal Processing Layer"
+  ],
+  [
+   "External Dependencies",
+   "Presentation Layer"
+  ],
+  [
+   "Presentation Layer",
+   "Data Access Layer"
+  ],
+  [
+   "Presentation Layer",
+   "External Dependencies"
+  ],
+  [
+   "Signal Processing Layer",
+   "Data Access Layer"
+  ],
+  [
+   "Signal Processing Layer",
+   "Data Access Layer::C++ Core Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Data Access Layer": "Data Access Layer",
+  "Presentation Layer::grc": "grc",
+  "Data Access Layer::C++ Core Layer": "C++ Core Layer",
+  "External Dependencies": "External Dependencies",
+  "Signal Processing Layer": "Signal Processing Layer"
+ },
+ "notes": []
+}

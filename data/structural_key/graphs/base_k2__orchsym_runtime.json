@@ -1,0 +1,418 @@
+{
+ "nodes": [
+  "OrchestrSym Layer",
+  "[unnamed]",
+  "[unnamed] #2",
+  "[unnamed] #3",
+  "[unnamed] #4",
+  "orchsym-udc (API + Manager)",
+  "orchsym-nars (packaging)",
+  "orchsym-ver (version)",
+  "orchsym-resources",
+  "Orchsym APIs (+ usage data)",
+  "OrchsymRuntime (extends RunNiFi)",
+  "Orchsym IAA providers (identity/auth)",
+  "FlowController (god object)",
+  "StandardProcessGroup",
+  "StandardFlowSynchronizer",
+  "StandardManagedAuthorizer (+ File providers)",
+  "WALI Write-Ahead Log",
+  "Repository Pattern (Content/FlowFile/Provenance)",
+  "StandardFlowFileQueue",
+  "StandardProcessSession",
+  "ServiceLoader SPI (state/content)",
+  "ProvenanceEventConsumer",
+  "Ambari Metrics (MetricBuilder)",
+  "nifi-mock (test runner)",
+  "nifi-maven-archetypes",
+  "Jenkinsfile (CI/CD)",
+  "AppVeyor",
+  "Travis (locale-aware)",
+  "nifi-toolkit-admin (Groovy CLI)",
+  "nifi-toolkit-encrypt-config (PBE→AES-GCM)",
+  "nifi-toolkit-tls (shared-HMAC)",
+  "nifi-toolkit-zookeeper-migrator",
+  "nifi-toolkit-flowanalyzer",
+  "nifi-toolkit-s2s",
+  "ThreadPoolRequestReplicator (OkHttp, 150-Continue)",
+  "ComponentEntityMerger",
+  "ZooKeeperStateServer (Curator leader election)",
+  "Leader lease (50×100ms)",
+  "ZooKeeper firewall (CIDR/hostname)",
+  "PopularVoteFlowElection",
+  "Site-to-Site (socket v1-6 / REST)",
+  "NIO thread pools (leaky bucket)",
+  "Two-phase commit (FINISH→CONFIRM)",
+  "Kafka bundle (0.8-1.0)",
+  "Hive bundle (1.x/3.x)",
+  "Elasticsearch bundle (5.x)",
+  "MongoDB bundle (service+processors)",
+  "Redis bundle (pool/JSON state)",
+  "HBase bundle (Get/Put/Delete)",
+  "HDFS+Hive (fetch/put records)",
+  "ConvertCSV/JSONToAvro (Record bridge)",
+  "ConvertExcelToCSV (xlsx only)",
+  "ExtractImageMetadata (EXIF/IPTC/XMP)",
+  "Fetch/Put Parquet (zstd/snappy)",
+  "LDAP IAA (START_TLS)",
+  "RangerNiFiAuthorizer (REST cache)",
+  "Kite dataset (store/convert)",
+  "[unnamed] #5",
+  "Orchsym layer (custom enterprise layer)",
+  "Core NiFi framework",
+  "NAR integration bundles",
+  "Orchestration & cluster layer",
+  "Tooling & CI/CD"
+ ],
+ "entity_nodes": [
+  "OrchestrSym Layer",
+  "[unnamed]",
+  "[unnamed] #2",
+  "[unnamed] #3",
+  "[unnamed] #4",
+  "orchsym-udc (API + Manager)",
+  "orchsym-nars (packaging)",
+  "orchsym-ver (version)",
+  "orchsym-resources",
+  "Orchsym APIs (+ usage data)",
+  "OrchsymRuntime (extends RunNiFi)",
+  "Orchsym IAA providers (identity/auth)",
+  "FlowController (god object)",
+  "StandardProcessGroup",
+  "StandardFlowSynchronizer",
+  "StandardManagedAuthorizer (+ File providers)",
+  "WALI Write-Ahead Log",
+  "Repository Pattern (Content/FlowFile/Provenance)",
+  "StandardFlowFileQueue",
+  "StandardProcessSession",
+  "ServiceLoader SPI (state/content)",
+  "ProvenanceEventConsumer",
+  "Ambari Metrics (MetricBuilder)",
+  "nifi-mock (test runner)",
+  "nifi-maven-archetypes",
+  "Jenkinsfile (CI/CD)",
+  "AppVeyor",
+  "Travis (locale-aware)",
+  "nifi-toolkit-admin (Groovy CLI)",
+  "nifi-toolkit-encrypt-config (PBE→AES-GCM)",
+  "nifi-toolkit-tls (shared-HMAC)",
+  "nifi-toolkit-zookeeper-migrator",
+  "nifi-toolkit-flowanalyzer",
+  "nifi-toolkit-s2s",
+  "ThreadPoolRequestReplicator (OkHttp, 150-Continue)",
+  "ComponentEntityMerger",
+  "ZooKeeperStateServer (Curator leader election)",
+  "Leader lease (50×100ms)",
+  "ZooKeeper firewall (CIDR/hostname)",
+  "PopularVoteFlowElection",
+  "Site-to-Site (socket v1-6 / REST)",
+  "NIO thread pools (leaky bucket)",
+  "Two-phase commit (FINISH→CONFIRM)",
+  "Kafka bundle (0.8-1.0)",
+  "Hive bundle (1.x/3.x)",
+  "Elasticsearch bundle (5.x)",
+  "MongoDB bundle (service+processors)",
+  "Redis bundle (pool/JSON state)",
+  "HBase bundle (Get/Put/Delete)",
+  "HDFS+Hive (fetch/put records)",
+  "ConvertCSV/JSONToAvro (Record bridge)",
+  "ConvertExcelToCSV (xlsx only)",
+  "ExtractImageMetadata (EXIF/IPTC/XMP)",
+  "Fetch/Put Parquet (zstd/snappy)",
+  "LDAP IAA (START_TLS)",
+  "RangerNiFiAuthorizer (REST cache)",
+  "Kite dataset (store/convert)",
+  "[unnamed] #5",
+  "Orchsym layer (custom enterprise layer)",
+  "Core NiFi framework",
+  "NAR integration bundles",
+  "Orchestration & cluster layer",
+  "Tooling & CI/CD"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Ambari Metrics (MetricBuilder)",
+   "FlowController (god object)"
+  ],
+  [
+   "ComponentEntityMerger",
+   "PopularVoteFlowElection"
+  ],
+  [
+   "ConvertCSV/JSONToAvro (Record bridge)",
+   "FlowController (god object)"
+  ],
+  [
+   "ConvertExcelToCSV (xlsx only)",
+   "FlowController (god object)"
+  ],
+  [
+   "Elasticsearch bundle (5.x)",
+   "FlowController (god object)"
+  ],
+  [
+   "ExtractImageMetadata (EXIF/IPTC/XMP)",
+   "FlowController (god object)"
+  ],
+  [
+   "Fetch/Put Parquet (zstd/snappy)",
+   "FlowController (god object)"
+  ],
+  [
+   "FlowController (god object)",
+   "Repository Pattern (Content/FlowFile/Provenance)"
+  ],
+  [
+   "FlowController (god object)",
+   "ServiceLoader SPI (state/content)"
+  ],
+  [
+   "FlowController (god object)",
+   "StandardFlowFileQueue"
+  ],
+  [
+   "FlowController (god object)",
+   "StandardFlowSynchronizer"
+  ],
+  [
+   "FlowController (god object)",
+   "StandardManagedAuthorizer (+ File providers)"
+  ],
+  [
+   "FlowController (god object)",
+   "StandardProcessGroup"
+  ],
+  [
+   "FlowController (god object)",
+   "StandardProcessSession"
+  ],
+  [
+   "FlowController (god object)",
+   "ThreadPoolRequestReplicator (OkHttp, 150-Continue)"
+  ],
+  [
+   "FlowController (god object)",
+   "WALI Write-Ahead Log"
+  ],
+  [
+   "HBase bundle (Get/Put/Delete)",
+   "FlowController (god object)"
+  ],
+  [
+   "HDFS+Hive (fetch/put records)",
+   "FlowController (god object)"
+  ],
+  [
+   "Hive bundle (1.x/3.x)",
+   "FlowController (god object)"
+  ],
+  [
+   "Jenkinsfile (CI/CD)",
+   "orchsym-resources"
+  ],
+  [
+   "Kafka bundle (0.8-1.0)",
+   "FlowController (god object)"
+  ],
+  [
+   "Kite dataset (store/convert)",
+   "FlowController (god object)"
+  ],
+  [
+   "LDAP IAA (START_TLS)",
+   "FlowController (god object)"
+  ],
+  [
+   "MongoDB bundle (service+processors)",
+   "FlowController (god object)"
+  ],
+  [
+   "NIO thread pools (leaky bucket)",
+   "Site-to-Site (socket v1-6 / REST)"
+  ],
+  [
+   "OrchestrSym Layer",
+   "OrchsymRuntime (extends RunNiFi)"
+  ],
+  [
+   "OrchestrSym Layer",
+   "orchsym-nars (packaging)"
+  ],
+  [
+   "OrchestrSym Layer",
+   "orchsym-resources"
+  ],
+  [
+   "OrchestrSym Layer",
+   "orchsym-udc (API + Manager)"
+  ],
+  [
+   "OrchestrSym Layer",
+   "orchsym-ver (version)"
+  ],
+  [
+   "Orchsym IAA providers (identity/auth)",
+   "StandardManagedAuthorizer (+ File providers)"
+  ],
+  [
+   "OrchsymRuntime (extends RunNiFi)",
+   "FlowController (god object)"
+  ],
+  [
+   "RangerNiFiAuthorizer (REST cache)",
+   "FlowController (god object)"
+  ],
+  [
+   "Redis bundle (pool/JSON state)",
+   "FlowController (god object)"
+  ],
+  [
+   "Repository Pattern (Content/FlowFile/Provenance)",
+   "ProvenanceEventConsumer"
+  ],
+  [
+   "Site-to-Site (socket v1-6 / REST)",
+   "Ambari Metrics (MetricBuilder)"
+  ],
+  [
+   "Site-to-Site (socket v1-6 / REST)",
+   "FlowController (god object)"
+  ],
+  [
+   "ThreadPoolRequestReplicator (OkHttp, 150-Continue)",
+   "ComponentEntityMerger"
+  ],
+  [
+   "Two-phase commit (FINISH→CONFIRM)",
+   "Site-to-Site (socket v1-6 / REST)"
+  ],
+  [
+   "WALI Write-Ahead Log",
+   "ProvenanceEventConsumer"
+  ],
+  [
+   "ZooKeeperStateServer (Curator leader election)",
+   "Leader lease (50×100ms)"
+  ],
+  [
+   "ZooKeeperStateServer (Curator leader election)",
+   "ZooKeeper firewall (CIDR/hostname)"
+  ],
+  [
+   "nifi-maven-archetypes",
+   "orchsym-nars (packaging)"
+  ],
+  [
+   "nifi-mock (test runner)",
+   "FlowController (god object)"
+  ],
+  [
+   "nifi-toolkit-admin (Groovy CLI)",
+   "orchsym-resources"
+  ],
+  [
+   "nifi-toolkit-encrypt-config (PBE→AES-GCM)",
+   "Repository Pattern (Content/FlowFile/Provenance)"
+  ],
+  [
+   "nifi-toolkit-flowanalyzer",
+   "FlowController (god object)"
+  ],
+  [
+   "nifi-toolkit-s2s",
+   "Site-to-Site (socket v1-6 / REST)"
+  ],
+  [
+   "nifi-toolkit-tls (shared-HMAC)",
+   "FlowController (god object)"
+  ],
+  [
+   "nifi-toolkit-zookeeper-migrator",
+   "ZooKeeperStateServer (Curator leader election)"
+  ],
+  [
+   "orchsym-resources",
+   "orchsym-nars (packaging)"
+  ],
+  [
+   "orchsym-udc (API + Manager)",
+   "FlowController (god object)"
+  ],
+  [
+   "orchsym-udc (API + Manager)",
+   "Orchsym APIs (+ usage data)"
+  ],
+  [
+   "orchsym-udc (API + Manager)",
+   "Orchsym IAA providers (identity/auth)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "OrchestrSym Layer": "OrchestrSym Layer",
+  "[unnamed]": "[unnamed]",
+  "[unnamed] #2": "[unnamed]",
+  "[unnamed] #3": "[unnamed]",
+  "[unnamed] #4": "[unnamed]",
+  "orchsym-udc (API + Manager)": "orchsym-udc (API + Manager)",
+  "orchsym-nars (packaging)": "orchsym-nars (packaging)",
+  "orchsym-ver (version)": "orchsym-ver (version)",
+  "orchsym-resources": "orchsym-resources",
+  "Orchsym APIs (+ usage data)": "Orchsym APIs (+ usage data)",
+  "OrchsymRuntime (extends RunNiFi)": "OrchsymRuntime (extends RunNiFi)",
+  "Orchsym IAA providers (identity/auth)": "Orchsym IAA providers (identity/auth)",
+  "FlowController (god object)": "FlowController (god object)",
+  "StandardProcessGroup": "StandardProcessGroup",
+  "StandardFlowSynchronizer": "StandardFlowSynchronizer",
+  "StandardManagedAuthorizer (+ File providers)": "StandardManagedAuthorizer (+ File providers)",
+  "WALI Write-Ahead Log": "WALI Write-Ahead Log",
+  "Repository Pattern (Content/FlowFile/Provenance)": "Repository Pattern (Content/FlowFile/Provenance)",
+  "StandardFlowFileQueue": "StandardFlowFileQueue",
+  "StandardProcessSession": "StandardProcessSession",
+  "ServiceLoader SPI (state/content)": "ServiceLoader SPI (state/content)",
+  "ProvenanceEventConsumer": "ProvenanceEventConsumer",
+  "Ambari Metrics (MetricBuilder)": "Ambari Metrics (MetricBuilder)",
+  "nifi-mock (test runner)": "nifi-mock (test runner)",
+  "nifi-maven-archetypes": "nifi-maven-archetypes",
+  "Jenkinsfile (CI/CD)": "Jenkinsfile (CI/CD)",
+  "AppVeyor": "AppVeyor",
+  "Travis (locale-aware)": "Travis (locale-aware)",
+  "nifi-toolkit-admin (Groovy CLI)": "nifi-toolkit-admin (Groovy CLI)",
+  "nifi-toolkit-encrypt-config (PBE→AES-GCM)": "nifi-toolkit-encrypt-config (PBE→AES-GCM)",
+  "nifi-toolkit-tls (shared-HMAC)": "nifi-toolkit-tls (shared-HMAC)",
+  "nifi-toolkit-zookeeper-migrator": "nifi-toolkit-zookeeper-migrator",
+  "nifi-toolkit-flowanalyzer": "nifi-toolkit-flowanalyzer",
+  "nifi-toolkit-s2s": "nifi-toolkit-s2s",
+  "ThreadPoolRequestReplicator (OkHttp, 150-Continue)": "ThreadPoolRequestReplicator (OkHttp, 150-Continue)",
+  "ComponentEntityMerger": "ComponentEntityMerger",
+  "ZooKeeperStateServer (Curator leader election)": "ZooKeeperStateServer (Curator leader election)",
+  "Leader lease (50×100ms)": "Leader lease (50×100ms)",
+  "ZooKeeper firewall (CIDR/hostname)": "ZooKeeper firewall (CIDR/hostname)",
+  "PopularVoteFlowElection": "PopularVoteFlowElection",
+  "Site-to-Site (socket v1-6 / REST)": "Site-to-Site (socket v1-6 / REST)",
+  "NIO thread pools (leaky bucket)": "NIO thread pools (leaky bucket)",
+  "Two-phase commit (FINISH→CONFIRM)": "Two-phase commit (FINISH→CONFIRM)",
+  "Kafka bundle (0.8-1.0)": "Kafka bundle (0.8-1.0)",
+  "Hive bundle (1.x/3.x)": "Hive bundle (1.x/3.x)",
+  "Elasticsearch bundle (5.x)": "Elasticsearch bundle (5.x)",
+  "MongoDB bundle (service+processors)": "MongoDB bundle (service+processors)",
+  "Redis bundle (pool/JSON state)": "Redis bundle (pool/JSON state)",
+  "HBase bundle (Get/Put/Delete)": "HBase bundle (Get/Put/Delete)",
+  "HDFS+Hive (fetch/put records)": "HDFS+Hive (fetch/put records)",
+  "ConvertCSV/JSONToAvro (Record bridge)": "ConvertCSV/JSONToAvro (Record bridge)",
+  "ConvertExcelToCSV (xlsx only)": "ConvertExcelToCSV (xlsx only)",
+  "ExtractImageMetadata (EXIF/IPTC/XMP)": "ExtractImageMetadata (EXIF/IPTC/XMP)",
+  "Fetch/Put Parquet (zstd/snappy)": "Fetch/Put Parquet (zstd/snappy)",
+  "LDAP IAA (START_TLS)": "LDAP IAA (START_TLS)",
+  "RangerNiFiAuthorizer (REST cache)": "RangerNiFiAuthorizer (REST cache)",
+  "Kite dataset (store/convert)": "Kite dataset (store/convert)",
+  "[unnamed] #5": "[unnamed]",
+  "Orchsym layer (custom enterprise layer)": "Orchsym layer (custom enterprise layer)",
+  "Core NiFi framework": "Core NiFi framework",
+  "NAR integration bundles": "NAR integration bundles",
+  "Orchestration & cluster layer": "Orchestration & cluster layer",
+  "Tooling & CI/CD": "Tooling & CI/CD"
+ },
+ "notes": []
+}

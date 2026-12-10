@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Configuration",
+  "depctl CLI",
+  "Deployer Service",
+  "Event Stream Logger",
+  "Kube Resource Fetcher",
+  "Kubernetes Infrastructure",
+  "Git Commander",
+  "Repository Fetcher",
+  "Deploy Server Creator",
+  "Config Loader",
+  "Base64 Encoder"
+ ],
+ "entity_nodes": [
+  "Configuration",
+  "depctl CLI",
+  "Deployer Service",
+  "Event Stream Logger",
+  "Kube Resource Fetcher",
+  "Kubernetes Infrastructure",
+  "Git Commander",
+  "Repository Fetcher",
+  "Deploy Server Creator",
+  "Config Loader",
+  "Base64 Encoder"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Config Loader",
+   "Event Stream Logger"
+  ],
+  [
+   "Configuration",
+   "Config Loader"
+  ],
+  [
+   "Deploy Server Creator",
+   "Configuration"
+  ],
+  [
+   "Deploy Server Creator",
+   "Event Stream Logger"
+  ],
+  [
+   "Deploy Server Creator",
+   "Kubernetes Infrastructure"
+  ],
+  [
+   "Deployer Service",
+   "Base64 Encoder"
+  ],
+  [
+   "Deployer Service",
+   "Event Stream Logger"
+  ],
+  [
+   "Deployer Service",
+   "Kube Resource Fetcher"
+  ],
+  [
+   "Deployer Service",
+   "Kubernetes Infrastructure"
+  ],
+  [
+   "Event Stream Logger",
+   "Deployer Service"
+  ],
+  [
+   "Git Commander",
+   "Kubernetes Infrastructure"
+  ],
+  [
+   "Git Commander",
+   "Repository Fetcher"
+  ],
+  [
+   "Kube Resource Fetcher",
+   "Event Stream Logger"
+  ],
+  [
+   "Kube Resource Fetcher",
+   "depctl CLI"
+  ],
+  [
+   "Repository Fetcher",
+   "Kubernetes Infrastructure"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Configuration": "Configuration",
+  "depctl CLI": "depctl CLI",
+  "Deployer Service": "Deployer Service",
+  "Event Stream Logger": "Event Stream Logger",
+  "Kube Resource Fetcher": "Kube Resource Fetcher",
+  "Kubernetes Infrastructure": "Kubernetes Infrastructure",
+  "Git Commander": "Git Commander",
+  "Repository Fetcher": "Repository Fetcher",
+  "Deploy Server Creator": "Deploy Server Creator",
+  "Config Loader": "Config Loader",
+  "Base64 Encoder": "Base64 Encoder"
+ },
+ "notes": []
+}

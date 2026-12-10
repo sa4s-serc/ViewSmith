@@ -1,0 +1,70 @@
+{
+ "key": "kaleidot725_Draft",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28467.201,
+ "summary_prompt_tokens": 53696,
+ "summary_completion_tokens": 2343,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18064.253,
+ "codegen_prompt_tokens": 63731,
+ "codegen_completion_tokens": 6861,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/kaleidot725_Draft/attempt_1.py\", line 5\n    - Clean architecture: App (UI/ViewModels/DI) → Domain (use cases) → Data (DAOs/Room)\n                                                 ^\nSyntaxError: invalid character '→' (U+2192)\n",
+   "prompt_tokens": 19338,
+   "completion_tokens": 4096,
+   "seconds": 9811.577
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/kaleidot725_Draft/attempt_2.py\", line 1\n    From `graphviz import Digraph`\n         ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23568,
+   "completion_tokens": 1381,
+   "seconds": 4678.104
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/kaleidot725_Draft/attempt_3.py\", line 10, in <module>\n    app.attr(label='App Layer — Compose UI · Orbit MVI ViewModels · Koin DI', style='rounded', color='#2c3e50', fontcolor='#2c3e50', fontname='Helvetica-Bold')\n    ^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'attr'\n",
+   "prompt_tokens": 20825,
+   "completion_tokens": 1384,
+   "seconds": 3574.572
+  }
+ ]
+}

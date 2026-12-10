@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  "User",
+  "Anubis Client (baictl)",
+  "BFF Service",
+  "Watcher",
+  "Prometheus",
+  "Elasticsearch",
+  "Fetcher Service",
+  "Executor Service",
+  "Kafka",
+  "Kubernetes (EKS)",
+  "CloudWatch"
+ ],
+ "entity_nodes": [
+  "User",
+  "Anubis Client (baictl)",
+  "BFF Service",
+  "Watcher",
+  "Prometheus",
+  "Elasticsearch",
+  "Fetcher Service",
+  "Executor Service",
+  "Kafka",
+  "Kubernetes (EKS)",
+  "CloudWatch"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Anubis Client (baictl)",
+   "BFF Service"
+  ],
+  [
+   "Anubis Client (baictl)",
+   "Elasticsearch"
+  ],
+  [
+   "Anubis Client (baictl)",
+   "Prometheus"
+  ],
+  [
+   "Anubis Client (baictl)",
+   "Watcher"
+  ],
+  [
+   "BFF Service",
+   "Fetcher Service"
+  ],
+  [
+   "Executor Service",
+   "CloudWatch"
+  ],
+  [
+   "Executor Service",
+   "Elasticsearch"
+  ],
+  [
+   "Executor Service",
+   "Kubernetes (EKS)"
+  ],
+  [
+   "Executor Service",
+   "Prometheus"
+  ],
+  [
+   "Fetcher Service",
+   "Executor Service"
+  ],
+  [
+   "Fetcher Service",
+   "Kafka"
+  ],
+  [
+   "Kafka",
+   "Anubis Client (baictl)"
+  ],
+  [
+   "User",
+   "Anubis Client (baictl)"
+  ],
+  [
+   "Watcher",
+   "CloudWatch"
+  ],
+  [
+   "Watcher",
+   "Executor Service"
+  ],
+  [
+   "Watcher",
+   "Kafka"
+  ],
+  [
+   "Watcher",
+   "Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Anubis Client (baictl)": "Anubis Client (baictl)",
+  "BFF Service": "BFF Service",
+  "Watcher": "Watcher",
+  "Prometheus": "Prometheus",
+  "Elasticsearch": "Elasticsearch",
+  "Fetcher Service": "Fetcher Service",
+  "Executor Service": "Executor Service",
+  "Kafka": "Kafka",
+  "Kubernetes (EKS)": "Kubernetes (EKS)",
+  "CloudWatch": "CloudWatch"
+ },
+ "notes": []
+}

@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "Host",
+  "Subsystem",
+  "External Service",
+  "User",
+  "Host::Web Server",
+  "Host::Download Queue",
+  "Host::Docker Container",
+  "Host::Metadata Store",
+  "Subsystem::Download Worker",
+  "External Service::YouTube Service"
+ ],
+ "entity_nodes": [
+  "User",
+  "Host::Web Server",
+  "Host::Download Queue",
+  "Host::Docker Container",
+  "Host::Metadata Store",
+  "Subsystem::Download Worker",
+  "External Service::YouTube Service"
+ ],
+ "grouping_nodes": [
+  "Host",
+  "Subsystem",
+  "External Service"
+ ],
+ "edges": [
+  [
+   "Host::Docker Container",
+   "Host::Web Server"
+  ],
+  [
+   "Host::Download Queue",
+   "Subsystem::Download Worker"
+  ],
+  [
+   "Host::Web Server",
+   "Host::Download Queue"
+  ],
+  [
+   "Subsystem::Download Worker",
+   "External Service::YouTube Service"
+  ],
+  [
+   "Subsystem::Download Worker",
+   "Host::Docker Container"
+  ],
+  [
+   "Subsystem::Download Worker",
+   "Host::Metadata Store"
+  ],
+  [
+   "User",
+   "Host::Web Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Subsystem": "Subsystem",
+  "External Service": "External Service",
+  "User": "User",
+  "Host::Web Server": "Web Server",
+  "Host::Download Queue": "Download Queue",
+  "Host::Docker Container": "Docker Container",
+  "Host::Metadata Store": "Metadata Store",
+  "Subsystem::Download Worker": "Download Worker",
+  "External Service::YouTube Service": "YouTube Service"
+ },
+ "notes": []
+}

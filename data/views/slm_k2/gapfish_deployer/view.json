@@ -1,0 +1,181 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Deployer service",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Docker registry",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "depctl CLI",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Kubernetes cluster",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Git repository",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "GitHub / GitLab",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "control deployment (deploy, canary, show",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "fetch source code",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "build and push image",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "deploy application",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "list tags",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "list/show deployments",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "list repositories",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "show repository info",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 1,
+   "label": "control deployment (deploy, canary, show"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "fetch source code"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "build and push image"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "deploy application"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "list tags"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "list/show deployments"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "list repositories"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "show repository info"
+  }
+ ]
+}

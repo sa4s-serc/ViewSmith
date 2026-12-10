@@ -1,0 +1,61 @@
+{
+ "key": "abel-gr_warehouse-robot",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 5.061,
+  "B": 0.0,
+  "C": 1813.098,
+  "D": 0.024,
+  "E_links": 0.021,
+  "E_model": 706.836,
+  "F": 0.0,
+  "G": 1.337,
+  "DEFG": 708.218,
+  "total_wall": 2796.877
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8790,
+  "think_completion_tokens": 1826,
+  "json_prompt_tokens": 10751,
+  "json_completion_tokens": 1762,
+  "prompt_tokens": 19541,
+  "completion_tokens": 3588,
+  "reasks": 0,
+  "step_a_seconds": 5.061,
+  "step_c_seconds": 1813.098,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1295,
+  "think_completion_tokens": 505,
+  "json_prompt_tokens": 1822,
+  "json_completion_tokens": 365,
+  "prompt_tokens": 3117,
+  "completion_tokens": 870,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 706.836,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 22658,
+ "total_view_completion_tokens": 4458
+}

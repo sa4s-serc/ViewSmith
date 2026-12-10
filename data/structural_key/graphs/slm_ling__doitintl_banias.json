@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  "host",
+  "cloud",
+  "host::Frontend",
+  "host::GKE Cluster",
+  "host::Ingress",
+  "host::Collector",
+  "host::Config",
+  "host::Pipeline",
+  "cloud::BigQuery",
+  "cloud::Google Pub/Sub",
+  "cloud::Prometheus",
+  "cloud::Google Cloud Storage"
+ ],
+ "entity_nodes": [
+  "host::Frontend",
+  "host::GKE Cluster",
+  "host::Ingress",
+  "host::Collector",
+  "host::Config",
+  "host::Pipeline",
+  "cloud::BigQuery",
+  "cloud::Google Pub/Sub",
+  "cloud::Prometheus",
+  "cloud::Google Cloud Storage"
+ ],
+ "grouping_nodes": [
+  "host",
+  "cloud"
+ ],
+ "edges": [
+  [
+   "cloud::Google Cloud Storage",
+   "cloud::BigQuery"
+  ],
+  [
+   "host::Collector",
+   "cloud::Google Pub/Sub"
+  ],
+  [
+   "host::Config",
+   "cloud::BigQuery"
+  ],
+  [
+   "host::Config",
+   "cloud::Google Cloud Storage"
+  ],
+  [
+   "host::Config",
+   "cloud::Google Pub/Sub"
+  ],
+  [
+   "host::Frontend",
+   "cloud::BigQuery"
+  ],
+  [
+   "host::Frontend",
+   "cloud::Google Cloud Storage"
+  ],
+  [
+   "host::Frontend",
+   "cloud::Google Pub/Sub"
+  ],
+  [
+   "host::Frontend",
+   "cloud::Prometheus"
+  ],
+  [
+   "host::Frontend",
+   "host::Ingress"
+  ],
+  [
+   "host::GKE Cluster",
+   "cloud::Prometheus"
+  ],
+  [
+   "host::GKE Cluster",
+   "host::Ingress"
+  ],
+  [
+   "host::Pipeline",
+   "cloud::BigQuery"
+  ],
+  [
+   "host::Pipeline",
+   "cloud::Google Cloud Storage"
+  ],
+  [
+   "host::Pipeline",
+   "cloud::Google Pub/Sub"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "cloud": "cloud",
+  "host::Frontend": "Frontend",
+  "host::GKE Cluster": "GKE Cluster",
+  "host::Ingress": "Ingress",
+  "host::Collector": "Collector",
+  "host::Config": "Config",
+  "host::Pipeline": "Pipeline",
+  "cloud::BigQuery": "BigQuery",
+  "cloud::Google Pub/Sub": "Google Pub/Sub",
+  "cloud::Prometheus": "Prometheus",
+  "cloud::Google Cloud Storage": "Google Cloud Storage"
+ },
+ "notes": []
+}

@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "client",
+  "server",
+  "infrastructure",
+  "external",
+  "client::Web app (Next.js)",
+  "client::User",
+  "server::AppSync API",
+  "server::Lambda: translateMessage",
+  "server::Lambda: publishToSNS",
+  "server::SNS topic",
+  "server::DynamoDB",
+  "server::Lambda: saveToDynamodb",
+  "infrastructure::CDK app",
+  "external::Vercel Platform"
+ ],
+ "entity_nodes": [
+  "client::Web app (Next.js)",
+  "client::User",
+  "server::AppSync API",
+  "server::Lambda: translateMessage",
+  "server::Lambda: publishToSNS",
+  "server::SNS topic",
+  "server::DynamoDB",
+  "server::Lambda: saveToDynamodb",
+  "infrastructure::CDK app",
+  "external::Vercel Platform"
+ ],
+ "grouping_nodes": [
+  "client",
+  "server",
+  "infrastructure",
+  "external"
+ ],
+ "edges": [
+  [
+   "client::User",
+   "client::Web app (Next.js)"
+  ],
+  [
+   "client::Web app (Next.js)",
+   "server::AppSync API"
+  ],
+  [
+   "infrastructure::CDK app",
+   "external::Vercel Platform"
+  ],
+  [
+   "infrastructure::CDK app",
+   "server::AppSync API"
+  ],
+  [
+   "infrastructure::CDK app",
+   "server::Lambda: translateMessage"
+  ],
+  [
+   "infrastructure::CDK app",
+   "server::SNS topic"
+  ],
+  [
+   "server::AppSync API",
+   "server::Lambda: publishToSNS"
+  ],
+  [
+   "server::AppSync API",
+   "server::Lambda: saveToDynamodb"
+  ],
+  [
+   "server::AppSync API",
+   "server::Lambda: translateMessage"
+  ],
+  [
+   "server::Lambda: publishToSNS",
+   "server::SNS topic"
+  ],
+  [
+   "server::Lambda: saveToDynamodb",
+   "server::DynamoDB"
+  ],
+  [
+   "server::Lambda: translateMessage",
+   "server::SNS topic"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "server": "server",
+  "infrastructure": "infrastructure",
+  "external": "external",
+  "client::Web app (Next.js)": "Web app (Next.js)",
+  "client::User": "User",
+  "server::AppSync API": "AppSync API",
+  "server::Lambda: translateMessage": "Lambda: translateMessage",
+  "server::Lambda: publishToSNS": "Lambda: publishToSNS",
+  "server::SNS topic": "SNS topic",
+  "server::DynamoDB": "DynamoDB",
+  "server::Lambda: saveToDynamodb": "Lambda: saveToDynamodb",
+  "infrastructure::CDK app": "CDK app",
+  "external::Vercel Platform": "Vercel Platform"
+ },
+ "notes": []
+}

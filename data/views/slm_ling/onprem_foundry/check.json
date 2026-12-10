@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 8,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Build Queue: no connections and no files",
+  "drop Logger: no connections and no files",
+  "drop External Systems: empty group"
+ ],
+ "tidy": [
+  "V2 budget (12 arrows for 8 nodes): dropped 'Furnace' -uploads-> 'Object Storage'",
+  "V2 budget (12 arrows for 8 nodes): dropped 'Store' -receives-> 'Object Storage'",
+  "V2 budget (12 arrows for 8 nodes): dropped 'Store' -updates-> 'Furnace'"
+ ]
+}

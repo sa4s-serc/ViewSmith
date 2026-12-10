@@ -1,0 +1,138 @@
+{
+ "nodes": [
+  "TIBC Protocol",
+  "TIBC Protocol::Client State",
+  "TIBC Protocol::Packet Routing",
+  "TIBC Protocol::Client State::Client Implementations",
+  "TIBC Protocol::Packet Processing",
+  "TIBC Protocol::Packet Verification",
+  "TIBC Protocol::Packet Encoding",
+  "TIBC Protocol::Packet Receipt",
+  "TIBC Protocol::Packet Validation",
+  "TIBC Protocol::Tendermint Client",
+  "TIBC Protocol::BSC Client",
+  "TIBC Protocol::Client Semantics",
+  "TIBC Protocol::Packet Storage",
+  "TIBC Protocol::Packet Handling",
+  "TIBC Protocol::Packet Committing",
+  "TIBC Protocol::Packet Writing"
+ ],
+ "entity_nodes": [
+  "TIBC Protocol::Packet Routing",
+  "TIBC Protocol::Client State::Client Implementations",
+  "TIBC Protocol::Packet Processing",
+  "TIBC Protocol::Packet Verification",
+  "TIBC Protocol::Packet Encoding",
+  "TIBC Protocol::Packet Receipt",
+  "TIBC Protocol::Packet Validation",
+  "TIBC Protocol::Tendermint Client",
+  "TIBC Protocol::BSC Client",
+  "TIBC Protocol::Client Semantics",
+  "TIBC Protocol::Packet Storage",
+  "TIBC Protocol::Packet Handling",
+  "TIBC Protocol::Packet Committing",
+  "TIBC Protocol::Packet Writing"
+ ],
+ "grouping_nodes": [
+  "TIBC Protocol",
+  "TIBC Protocol::Client State"
+ ],
+ "edges": [
+  [
+   "TIBC Protocol::Client State",
+   "TIBC Protocol::Client Semantics"
+  ],
+  [
+   "TIBC Protocol::Client State::Client Implementations",
+   "TIBC Protocol::Client Semantics"
+  ],
+  [
+   "TIBC Protocol::Packet Committing",
+   "TIBC Protocol::Packet Processing"
+  ],
+  [
+   "TIBC Protocol::Packet Committing",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Encoding",
+   "TIBC Protocol::Packet Processing"
+  ],
+  [
+   "TIBC Protocol::Packet Encoding",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Handling",
+   "TIBC Protocol::Packet Routing"
+  ],
+  [
+   "TIBC Protocol::Packet Handling",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Processing",
+   "TIBC Protocol::Packet Routing"
+  ],
+  [
+   "TIBC Protocol::Packet Receipt",
+   "TIBC Protocol::Packet Processing"
+  ],
+  [
+   "TIBC Protocol::Packet Receipt",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Routing",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Storage",
+   "TIBC Protocol::Packet Handling"
+  ],
+  [
+   "TIBC Protocol::Packet Validation",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Validation",
+   "TIBC Protocol::Packet Verification"
+  ],
+  [
+   "TIBC Protocol::Packet Verification",
+   "TIBC Protocol::Packet Processing"
+  ],
+  [
+   "TIBC Protocol::Packet Verification",
+   "TIBC Protocol::Packet Storage"
+  ],
+  [
+   "TIBC Protocol::Packet Writing",
+   "TIBC Protocol::Packet Handling"
+  ],
+  [
+   "TIBC Protocol::Packet Writing",
+   "TIBC Protocol::Packet Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "TIBC Protocol": "TIBC Protocol",
+  "TIBC Protocol::Client State": "Client State",
+  "TIBC Protocol::Packet Routing": "Packet Routing",
+  "TIBC Protocol::Client State::Client Implementations": "Client Implementations",
+  "TIBC Protocol::Packet Processing": "Packet Processing",
+  "TIBC Protocol::Packet Verification": "Packet Verification",
+  "TIBC Protocol::Packet Encoding": "Packet Encoding",
+  "TIBC Protocol::Packet Receipt": "Packet Receipt",
+  "TIBC Protocol::Packet Validation": "Packet Validation",
+  "TIBC Protocol::Tendermint Client": "Tendermint Client",
+  "TIBC Protocol::BSC Client": "BSC Client",
+  "TIBC Protocol::Client Semantics": "Client Semantics",
+  "TIBC Protocol::Packet Storage": "Packet Storage",
+  "TIBC Protocol::Packet Handling": "Packet Handling",
+  "TIBC Protocol::Packet Committing": "Packet Committing",
+  "TIBC Protocol::Packet Writing": "Packet Writing"
+ },
+ "notes": []
+}

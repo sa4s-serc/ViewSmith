@@ -1,0 +1,30 @@
+{
+ "view_context": "Repository Name: batatero/arquiteturaPHP00; Concern: general; Behavior: static; Granularity: low; Components Nature: packages, classes, functions; Connectors Nature: inheritance, dependencies; Architecture Scope: entire; Architectural Styles: MVC; Nested Components?: y",
+ "reference_entities": {
+  "r1": "View::SuaView",
+  "r2": "View::CalculadoraSariosFuncionarios",
+  "r3": "Controller::SuaController",
+  "r4": "Controller::UsuarioController",
+  "r5": "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float",
+  "r6": "Model::Facade::SuaFacade + seuMethod() : Void",
+  "r7": "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+  "r8": "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float",
+  "r9": "Model::Business::SuaBusiness + seuMethod() : void",
+  "r10": "Model::DAO::DAOFactory + getInstance(nome : String) : Business",
+  "r11": "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean",
+  "r12": "Model::DAO::implementDAO::UsuarioDAO",
+  "r13": "Model::DAO::implementDAO::SeuDAO + seuMethod() : void",
+  "r14": "Model::Entities::Usuario - salario : Float",
+  "r15": "Model::Entities::SuaEntities"
+ },
+ "generated_entities": {
+  "p1": "host",
+  "p2": "host::Business",
+  "p3": "host::Controller",
+  "p4": "host::DAO",
+  "p5": "host::Database",
+  "p6": "host::Factory",
+  "p7": "host::Libraries",
+  "p8": "host::Model"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "beston123_Tarzan",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 5,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 5 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 6,
+ "summary_seconds": 6814.514,
+ "summary_prompt_tokens": 156164,
+ "summary_completion_tokens": 11202,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1073.253,
+ "codegen_prompt_tokens": 61429,
+ "codegen_completion_tokens": 2904,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/beston123_Tarzan/attempt_1.py\", line 1, in <module>\n    from graphs import Graph\nModuleNotFoundError: No module named 'graphs'\n",
+   "prompt_tokens": 19738,
+   "completion_tokens": 691,
+   "seconds": 319.944
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/beston123_Tarzan/attempt_2.py\", line 55, in <module>\n    d.edge(producer, rpc_layer, label='PREPARE', style='dashed', dir='back', fontname='Arial')\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20560,
+   "completion_tokens": 1047,
+   "seconds": 313.754
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/beston123_Tarzan/attempt_3.py\", line 2, in <module>\n    from diagrams import Cloud\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21131,
+   "completion_tokens": 1166,
+   "seconds": 439.555
+  }
+ ]
+}

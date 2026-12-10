@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Back-end Server::Database",
+  "Internet",
+  "Wi-Fi Router",
+  "http://e-monitor.herokuapp.com/",
+  "EMonitor Device::Power Suply (MicroUSB 5V)",
+  "EMonitor Device::Temperature & Humidity Sensor",
+  "EMonitor Device::Barometric Pressure Sensor",
+  "EMonitor Device::LDR Sensor",
+  "EMonitor Device::ESP32 Microcontroller::Software Control",
+  "EMonitor Device::OLED Display",
+  "EMonitor Device",
+  "Back-end Server",
+  "EMonitor Device::ESP32 Microcontroller"
+ ],
+ "entity_nodes": [
+  "Back-end Server::Database",
+  "Internet",
+  "Wi-Fi Router",
+  "http://e-monitor.herokuapp.com/",
+  "EMonitor Device::Power Suply (MicroUSB 5V)",
+  "EMonitor Device::Temperature & Humidity Sensor",
+  "EMonitor Device::Barometric Pressure Sensor",
+  "EMonitor Device::LDR Sensor",
+  "EMonitor Device::ESP32 Microcontroller::Software Control",
+  "EMonitor Device::OLED Display"
+ ],
+ "grouping_nodes": [
+  "EMonitor Device",
+  "Back-end Server",
+  "EMonitor Device::ESP32 Microcontroller"
+ ],
+ "edges": [
+  [
+   "Back-end Server",
+   "Internet"
+  ],
+  [
+   "Back-end Server",
+   "http://e-monitor.herokuapp.com/"
+  ],
+  [
+   "EMonitor Device::Barometric Pressure Sensor",
+   "EMonitor Device::ESP32 Microcontroller"
+  ],
+  [
+   "EMonitor Device::ESP32 Microcontroller",
+   "EMonitor Device::OLED Display"
+  ],
+  [
+   "EMonitor Device::LDR Sensor",
+   "EMonitor Device::ESP32 Microcontroller"
+  ],
+  [
+   "EMonitor Device::Power Suply (MicroUSB 5V)",
+   "EMonitor Device::ESP32 Microcontroller"
+  ],
+  [
+   "EMonitor Device::Temperature & Humidity Sensor",
+   "EMonitor Device::ESP32 Microcontroller"
+  ],
+  [
+   "Internet",
+   "Back-end Server"
+  ],
+  [
+   "Internet",
+   "Wi-Fi Router"
+  ],
+  [
+   "Wi-Fi Router",
+   "Internet"
+  ],
+  [
+   "http://e-monitor.herokuapp.com/",
+   "Back-end Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Back-end Server::Database": "Database",
+  "Internet": "Internet",
+  "Wi-Fi Router": "Wi-Fi Router",
+  "http://e-monitor.herokuapp.com/": "http://e-monitor.herokuapp.com/",
+  "EMonitor Device::Power Suply (MicroUSB 5V)": "Power Suply (MicroUSB 5V)",
+  "EMonitor Device::Temperature & Humidity Sensor": "Temperature & Humidity Sensor",
+  "EMonitor Device::Barometric Pressure Sensor": "Barometric Pressure Sensor",
+  "EMonitor Device::LDR Sensor": "LDR Sensor",
+  "EMonitor Device::ESP32 Microcontroller::Software Control": "Software Control",
+  "EMonitor Device::OLED Display": "OLED Display",
+  "EMonitor Device": "EMonitor Device",
+  "Back-end Server": "Back-end Server",
+  "EMonitor Device::ESP32 Microcontroller": "ESP32 Microcontroller"
+ },
+ "notes": []
+}

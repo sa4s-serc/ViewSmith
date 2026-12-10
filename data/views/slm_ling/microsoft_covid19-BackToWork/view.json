@@ -1,0 +1,267 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Azure Functions",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Azure SQL Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Healthcare Bot",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Power BI",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "SendNotifications",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "SelfMonitoring",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "DbHelper",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "GetUserInfo",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "SecureConfig",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "user interaction",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "data persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "retrieves user info",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "configuration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "SQL connections",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "activity logging",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "monitoring",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "logging",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "notifications",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "data persistence",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "data visualization",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 1,
+   "label": "user interaction"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "data persistence"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "retrieves user info"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "label": "configuration"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "SQL connections"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "activity logging"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "data access"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "monitoring"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "logging"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "notifications"
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "label": "data persistence"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "data visualization"
+  }
+ ]
+}

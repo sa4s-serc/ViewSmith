@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Many long crossing edges converge on the same targets, which makes the flows very hard to trace. There are no AWS service icons, the user is disconnected, and one label is truncated ('ElastiCache Article Integration...')."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "It keeps Step Functions (LoadBlogs), the Publish to AppSync Lambda, the content serving function, ElastiCache integration, DynamoDB Blogs Table, S3 and EventBridge. It leaves out Content API (API Gateway), Data API (AppSync), Static Site Hosting (Amplify), the Articles Table, the ElastiCache cache, the Event Processor, Web Analytics (Pinpoint), Kinesis Firehose, the Event Bucket, the VPC, and the Process Blog / Process Article Image / Publish to ElastiCache Lambdas. It adds CloudFormation and a generic Content Store."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node styling is uniform, and the ingestion vs serving split roughly echoes the ground truth. However, the client-to-API serving path is absent, the flows are rearranged (Step Functions publishing to EventBridge, a CloudFormation hub), and the event-driven fan-out from EventBridge to the Lambdas is not represented."
+  }
+}

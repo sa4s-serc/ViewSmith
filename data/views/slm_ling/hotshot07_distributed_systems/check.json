@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 10,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": false
+ },
+ "fixes": [
+  "drop Database: no connections and no files",
+  "drop Client: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (15 arrows for 10 nodes): dropped 'Schedule Athlete Test Service' -uses-> 'Kubernetes Cluster'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Schedule Athlete Test Service' -imports-> 'Account Service'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Schedule Athlete Test Service' -imports-> 'Auth Service'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Schedule Athlete Test Service' -imports-> 'React Frontend'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'View Test Results Service' -uses-> 'DynamoDB Database'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Auth Service' -imports-> 'Account Service'"
+ ]
+}

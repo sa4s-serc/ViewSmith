@@ -1,0 +1,35 @@
+{
+ "summary": "# IoT Nuclear Radiation Sensor – Repository Analysis (Parts 1–4)\n\n---\n\n## 1. Project Overview\n\nThe `McOrts_taller-iot-sensor_radiactividad` repository implements a multi-part IoT radiation monitoring system for the ESP8266 (Wemos D1 Mini PRO) platform. It measures α, β, and γ radiation in CPM (counts per minute) and integrates into a broader IoT pipeline: **Hardware → Communication (MQTT) → Processing (Node-RED) → Visualization (GMC.MAP)**.\n\nThe system uses a **modular, event-driven architecture** with a clear separation between the embedded firmware, communication layer, data processing, and visualization layers.\n\n---\n\n## 2. Hardware Components\n\n| Component | Role |\n|---|---|\n| **Wemos D1 Mini PRO** (ESP8266) | Microcontroller with 11 digital GPIOs, analog inputs, 16MB Flash, TCP/IP stack, and external antenna support |\n| **Geiger-Müller Counter** | Measures radiation (α, β, γ) in CPM |\n| **DC-DC Converter** | Powers the sensor from 12V to 5V via micro-USB |\n| **IP68 Connectors** | Waterproof connectors for power and sensor interfaces |\n| **Variable Resistor (10kΩ)** | Tunes detector sensitivity |\n| **Impermeable Housing** | External enclosure with transparent ABS cover |\n\n---\n\n## 3. Firmware & Communication Stack\n\n### Main Arduino Sketch\n- **`IoT_nuclear_radiation_sensor.ino`**: Core sensor logic — reads radiation data, manages MQTT communication, and handles WiFi connectivity. Includes `loop()` and `setup()` structures.\n- **`settings.h`**: Central configuration file containing:\n  - WiFi credentials (SSID/password)\n  - MQTT broker URL, port, client ID\n  - MQTT topic subscriptions (healthcheck, IP, operation, CPM)\n  - Pin mappings (e.g., `pin_detector` = GPIO 14/D5)\n  - Sensor parameters and thresholds\n\n### MQTT Protocol\n- Used for all sensor data publishing and command receiving.\n- Key Topics:\n  - `/home/meteo/radiation_sensor/healthcheck`\n  - `/home/meteo/radiation_sensor/ip`\n  - `/home/meteo/radiation_sensor/operation`\n  - `/home/meteo/radiation_sensor/cpm`\n- **Broker**: `broker.hivemq.com` (HiveMQ) — used for initial testing.\n\n---\n\n## 4. Data Processing & Visualization\n\n### Node-RED\nThree Node-RED JSON configuration files define the data flow:\n\n| File | Purpose |\n|---|---|\n| `IoT_nuclear_radiation_sensor_Nodered_BASIC.json` | Basic real-time dashboard showing sensor values |\n| `IoT_nuclear_radiation_sensor_Nodered_GMC.json` | GMC.MAP integration with URL composition, API POST requests, and GIS mapping |\n| `IoT_nuclear_radiation_sensor_nodered_FULL.json` | Most comprehensive flow, includes all processing steps |\n\n### GMC.MAP\n- Platform for deploying and visualizing sensor data on a GIS map.\n- Integrates data using `UserAccountID`, `GeigerCounterID`, `nCPM`, `ACPM` (hourly average), and `nuSv` (micro-Sievert/hour).\n\n---\n\n## 5. Key Design Patterns\n\n1. **Event-Driven Data Pipeline**\n   - Sensor publishes → MQTT Broker → Node-RED Subscribes → Process → Display\n\n2. **Configuration-Driven Firmware**\n   - All sensor-specific parameters externalized to `settings.h`, enabling easy reconfiguration without modifying source code.\n\n3. **Modular Visualization**\n   - BASIC for quick monitoring; GMC for full geographic mapping and time-series calculations (hourly averages, dose rates).\n\n4. **Interrupt-Driven Event Handling**\n   - Hardware interrupt on the Geiger counter input pin (falling edge) increments a global `counts` counter in real time, avoiding CPU polling.\n\n5. **Dual-Function Architecture**\n   - A single codebase serves both **monitoring** (MQTT publishing) and **logging** (serial output) roles.\n\n---\n\n## 6. Supporting Components\n\n### `spi_rad_logger.ino`\n- Secondary Arduino sketch for low-level SPI communication with the sensor.\n- Handles raw sensor data capture, buffering, and potential transmission to the main project or external storage.\n- Useful for debugging and serial data capture.\n\n### Root-Level Files\n- **`README.md`** — Project documentation, hardware list, assembly instructions, setup guide, and integration description.\n- **`LICENSE`** — MIT License (standard open-source).\n- **`doc/`** — Documentation files (`.DS_Store`, system metadata).\n- **`img/`** — Image assets (icons, diagrams, screenshots).\n\n---\n\n## 7. Overall Architecture Summary\n\n| Layer | Component |\n|---|---|\n| **Hardware** | Wemos D1 Mini PRO + Geiger-Müller Counter + DC-DC Converter + IP68 Connectors |\n| **Firmware** | `IoT_nuclear_radiation_sensor.ino` + `settings.h` |\n| **Communication** | MQTT (publish-subscribe backbone) |\n| **Processing** | Node-RED dashboards (BASIC, GMC, FULL) |\n| **Visualization** | GMC.MAP GIS integration |\n| **Logging** | `spi_rad_logger.ino` (serial/SPI fallback) |\n\n---\n\n## 8. Key Takeaways\n\n- The system is a **complete IoT radiation monitoring platform** with a clean separation between hardware, communication, processing, and visualization.\n- **MQTT** serves as the central communication backbone across the entire pipeline.\n- The **Arduino + ESP8266** platform is well-suited for cost-sensitive, low-power, portable deployments.\n- The integration of **Node-RED** and **GMC.MAP** demonstrates mature IoT deployment and data visualization practices.\n- The project supports both **cloud-connected** (MQTT + Node-RED) and **standalone** (serial logger) modes.\n\n---\n\n## 9. Repository Structure Summary\n\n```\nMcOrts_taller-iot-sensor_radiactividad/\n├── src/\n│   ├── IoT_nuclear_radiation_sensor.ino        ← Main Arduino sketch\n│   ├── settings.h                               ← Configuration constants\n│   ├── spi_rad_logger.ino                      ← Secondary SPI logger\n│   ├── IoT_nuclear_radiation_sensor_Nodered_BASIC.json\n│   ├── IoT_nuclear_radiation_sensor_Nodered_GMC.json\n│   └── IoT_nuclear_radiation_sensor_nodered_FULL.json\n├── doc/\n│   └── (system metadata, README, etc.)\n├── img/\n│   └── (icons, diagrams, screenshots)\n├── LICENSE\n└── README.md\n```\n\nThe analysis covers the full architecture across four parts. Parts 1 and 2 likely covered initial hardware interfaces and system setup; Part 3 detailed the firmware structure; and Part 4 provided the complete architectural summary including design patterns and a cohesive overview.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 4,
+ "adapted": [
+  "1 chunks of 50000 words split into 4 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 157430,
+ "completion_tokens": 6525,
+ "calls": 5,
+ "seconds": 4661.566,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Sequence Generation (FZC/MLS)",
+  "Correlation Block",
+  "Error Correction",
+  "Moving Average",
+  "Sequence Gate",
+  "Ramdisk File Sink",
+  "IR SNR Detection"
+ ],
+ "entity_nodes": [
+  "Sequence Generation (FZC/MLS)",
+  "Correlation Block",
+  "Error Correction",
+  "Moving Average",
+  "Sequence Gate",
+  "Ramdisk File Sink",
+  "IR SNR Detection"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Correlation Block",
+   "Error Correction"
+  ],
+  [
+   "Error Correction",
+   "Moving Average"
+  ],
+  [
+   "Moving Average",
+   "Sequence Gate"
+  ],
+  [
+   "Ramdisk File Sink",
+   "IR SNR Detection"
+  ],
+  [
+   "Sequence Gate",
+   "Ramdisk File Sink"
+  ],
+  [
+   "Sequence Generation (FZC/MLS)",
+   "Correlation Block"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Sequence Generation (FZC/MLS)": "Sequence Generation (FZC/MLS)",
+  "Correlation Block": "Correlation Block",
+  "Error Correction": "Error Correction",
+  "Moving Average": "Moving Average",
+  "Sequence Gate": "Sequence Gate",
+  "Ramdisk File Sink": "Ramdisk File Sink",
+  "IR SNR Detection": "IR SNR Detection"
+ },
+ "notes": []
+}

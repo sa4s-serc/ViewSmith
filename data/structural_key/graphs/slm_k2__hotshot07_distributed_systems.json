@@ -1,0 +1,112 @@
+{
+ "nodes": [
+  "frontend",
+  "backend-services",
+  "external",
+  "infrastructure",
+  "frontend::React Frontend",
+  "frontend::API Gateway (nginx)",
+  "backend-services::auth-service",
+  "backend-services::account-service",
+  "backend-services::schedule-athlete-test-service",
+  "backend-services::view-test-results-service",
+  "external::athlete-availability-service",
+  "external::WADA",
+  "infrastructure::Kubernetes Cluster",
+  "infrastructure::DynamoDB"
+ ],
+ "entity_nodes": [
+  "frontend::React Frontend",
+  "frontend::API Gateway (nginx)",
+  "backend-services::auth-service",
+  "backend-services::account-service",
+  "backend-services::schedule-athlete-test-service",
+  "backend-services::view-test-results-service",
+  "external::athlete-availability-service",
+  "external::WADA",
+  "infrastructure::Kubernetes Cluster",
+  "infrastructure::DynamoDB"
+ ],
+ "grouping_nodes": [
+  "frontend",
+  "backend-services",
+  "external",
+  "infrastructure"
+ ],
+ "edges": [
+  [
+   "backend-services::account-service",
+   "external::WADA"
+  ],
+  [
+   "backend-services::account-service",
+   "infrastructure::DynamoDB"
+  ],
+  [
+   "backend-services::auth-service",
+   "external::WADA"
+  ],
+  [
+   "backend-services::auth-service",
+   "infrastructure::DynamoDB"
+  ],
+  [
+   "backend-services::schedule-athlete-test-service",
+   "backend-services::account-service"
+  ],
+  [
+   "backend-services::schedule-athlete-test-service",
+   "external::WADA"
+  ],
+  [
+   "backend-services::schedule-athlete-test-service",
+   "infrastructure::DynamoDB"
+  ],
+  [
+   "backend-services::view-test-results-service",
+   "backend-services::auth-service"
+  ],
+  [
+   "backend-services::view-test-results-service",
+   "backend-services::schedule-athlete-test-service"
+  ],
+  [
+   "backend-services::view-test-results-service",
+   "external::WADA"
+  ],
+  [
+   "backend-services::view-test-results-service",
+   "infrastructure::DynamoDB"
+  ],
+  [
+   "external::athlete-availability-service",
+   "frontend::React Frontend"
+  ],
+  [
+   "frontend::API Gateway (nginx)",
+   "infrastructure::Kubernetes Cluster"
+  ],
+  [
+   "frontend::React Frontend",
+   "frontend::API Gateway (nginx)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "frontend": "frontend",
+  "backend-services": "backend-services",
+  "external": "external",
+  "infrastructure": "infrastructure",
+  "frontend::React Frontend": "React Frontend",
+  "frontend::API Gateway (nginx)": "API Gateway (nginx)",
+  "backend-services::auth-service": "auth-service",
+  "backend-services::account-service": "account-service",
+  "backend-services::schedule-athlete-test-service": "schedule-athlete-test-service",
+  "backend-services::view-test-results-service": "view-test-results-service",
+  "external::athlete-availability-service": "athlete-availability-service",
+  "external::WADA": "WADA",
+  "infrastructure::Kubernetes Cluster": "Kubernetes Cluster",
+  "infrastructure::DynamoDB": "DynamoDB"
+ },
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "key": "kryptokrauts_ae-prediction-cards",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 14533.077,
+ "summary_prompt_tokens": 70154,
+ "summary_completion_tokens": 5455,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7767.61,
+ "codegen_prompt_tokens": 61292,
+ "codegen_completion_tokens": 3820,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_1.py\", line 79\n    frontend <--> blockchain\n               ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19482,
+   "completion_tokens": 1384,
+   "seconds": 3767.241
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_2.py\", line 81\n    frontend <--> blockchain[\"Aeternity Node\"]\n               ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20985,
+   "completion_tokens": 1218,
+   "seconds": 2151.829
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_3.py\", line 81\n    frontend <--> blockchain[\"Aeternity Node\"]\n               ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20825,
+   "completion_tokens": 1218,
+   "seconds": 1848.54
+  }
+ ]
+}

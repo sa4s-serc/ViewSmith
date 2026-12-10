@@ -1,0 +1,69 @@
+{
+ "key": "chrispiro_deploy_plotly_app_on_gcp",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 3021.632,
+ "summary_prompt_tokens": 8369,
+ "summary_completion_tokens": 3050,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1919.26,
+ "codegen_prompt_tokens": 59207,
+ "codegen_completion_tokens": 2462,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/chrispiro_deploy_plotly_app_on_gcp/attempt_1.py\", line 1, in <module>\n    from diagrams import Graph\nImportError: cannot import name 'Graph' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py). Did you mean: 'Digraph'?\n",
+   "prompt_tokens": 19118,
+   "completion_tokens": 628,
+   "seconds": 465.446
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/chrispiro_deploy_plotly_app_on_gcp/attempt_2.py\", line 24\n    with Cluster(\"Container Runtime (Linux)\":\n                                            ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19924,
+   "completion_tokens": 924,
+   "seconds": 733.874
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/chrispiro_deploy_plotly_app_on_gcp/attempt_3.py\", line 36\n    with Cluster(\"Container Runtime (Linux)\":\n                                            ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20165,
+   "completion_tokens": 910,
+   "seconds": 719.94
+  }
+ ]
+}

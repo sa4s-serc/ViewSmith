@@ -1,0 +1,30 @@
+{
+ "view_context": "Repository Name: beston123/Tarzan; Concern: control_flow; Behavior: static, dynamic; Granularity: high; Components Nature: sub-systems, servers, technologies, DBs; Connectors Nature: control_flow; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Registry",
+  "r2": "Tarzan Admin",
+  "r3": "Producer Group::Application1 (Tarzan Client)",
+  "r4": "Producer Group #2::Application2 (Tarzan Client)",
+  "r5": "Cluster/LB::Tarzan Server",
+  "r6": "Tarzan Store",
+  "r7": "MQ Group::RocketMQ",
+  "r8": "MQ Group #2::Other MQ"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::Client",
+  "p2": "Server Layer::Server",
+  "p3": "Server Layer::Config Manager",
+  "p4": "Server Layer::Scheduled Service Manager",
+  "p5": "Server Layer::Message Resend Service",
+  "p6": "Server Layer::Server Controller",
+  "p7": "Registry Layer::Zookeeper Registry",
+  "p8": "Message Queue Layer::RocketMQ",
+  "p9": "Message Queue Layer::RocketMQ Message Notifier",
+  "p10": "Message Queue Layer::RocketMQ Transaction Checker",
+  "p11": "Data Storage Layer::RocketMQ Store Service",
+  "p12": "Data Storage Layer::MySQL Database",
+  "p13": "Data Storage Layer::Redis",
+  "p14": "RPC Layer::RPC Client",
+  "p15": "RPC Layer::RPC Server"
+ }
+}

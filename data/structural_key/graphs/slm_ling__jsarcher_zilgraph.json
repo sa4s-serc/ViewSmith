@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "host",
+  "subsystem",
+  "host::Bokeh Server",
+  "host::Nginx Reverse Proxy",
+  "host::Zilcrawler",
+  "host::Elasticsearch",
+  "host::Zilliqa Seed Node",
+  "host::Zilswap Database",
+  "host::Zilgraph.io",
+  "host::MongoDB",
+  "host::Zilswap Dashboard",
+  "host::Kibana",
+  "subsystem::Zilswap Python Library"
+ ],
+ "entity_nodes": [
+  "host::Bokeh Server",
+  "host::Nginx Reverse Proxy",
+  "host::Zilcrawler",
+  "host::Elasticsearch",
+  "host::Zilliqa Seed Node",
+  "host::Zilswap Database",
+  "host::Zilgraph.io",
+  "host::MongoDB",
+  "host::Zilswap Dashboard",
+  "host::Kibana",
+  "subsystem::Zilswap Python Library"
+ ],
+ "grouping_nodes": [
+  "host",
+  "subsystem"
+ ],
+ "edges": [
+  [
+   "host::Kibana",
+   "host::Elasticsearch"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Bokeh Server"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Elasticsearch"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::MongoDB"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Nginx Reverse Proxy"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Zilgraph.io"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Zilliqa Seed Node"
+  ],
+  [
+   "host::Zilcrawler",
+   "host::Zilswap Database"
+  ],
+  [
+   "host::Zilcrawler",
+   "subsystem::Zilswap Python Library"
+  ],
+  [
+   "host::Zilgraph.io",
+   "host::Zilswap Dashboard"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::Bokeh Server"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::Elasticsearch"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::MongoDB"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::Zilgraph.io"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::Zilliqa Seed Node"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "host::Zilswap Database"
+  ],
+  [
+   "host::Zilswap Dashboard",
+   "subsystem::Zilswap Python Library"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "subsystem": "subsystem",
+  "host::Bokeh Server": "Bokeh Server",
+  "host::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "host::Zilcrawler": "Zilcrawler",
+  "host::Elasticsearch": "Elasticsearch",
+  "host::Zilliqa Seed Node": "Zilliqa Seed Node",
+  "host::Zilswap Database": "Zilswap Database",
+  "host::Zilgraph.io": "Zilgraph.io",
+  "host::MongoDB": "MongoDB",
+  "host::Zilswap Dashboard": "Zilswap Dashboard",
+  "host::Kibana": "Kibana",
+  "subsystem::Zilswap Python Library": "Zilswap Python Library"
+ },
+ "notes": []
+}

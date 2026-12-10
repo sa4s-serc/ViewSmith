@@ -1,0 +1,61 @@
+{
+ "key": "beston123_Tarzan",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.281,
+  "B": 0.0,
+  "C": 883.902,
+  "D": 0.057,
+  "E_links": 0.2,
+  "E_model": 644.374,
+  "F": 0.001,
+  "G": 1.457,
+  "DEFG": 646.089,
+  "total_wall": 1530.286
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8436,
+  "think_completion_tokens": 1951,
+  "json_prompt_tokens": 10522,
+  "json_completion_tokens": 1426,
+  "prompt_tokens": 18958,
+  "completion_tokens": 3377,
+  "reasks": 0,
+  "step_a_seconds": 0.281,
+  "step_c_seconds": 883.902,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1073,
+  "think_completion_tokens": 455,
+  "json_prompt_tokens": 1592,
+  "json_completion_tokens": 582,
+  "prompt_tokens": 2665,
+  "completion_tokens": 1037,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 644.374,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 21623,
+ "total_view_completion_tokens": 4414
+}

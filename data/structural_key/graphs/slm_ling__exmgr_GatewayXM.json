@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "host",
+  "cloud",
+  "host::GatewayXM Web UI",
+  "host::AssetService",
+  "host::ModBus Driver",
+  "host::Data Access Layer",
+  "host::Kura Web Interface",
+  "host::Channels",
+  "host::ESP8266/ESP32 sensor nodes",
+  "cloud::Thingsboard",
+  "cloud::Resin.io",
+  "cloud::Artemis MQTT broker",
+  "cloud::Eclipse Kura"
+ ],
+ "entity_nodes": [
+  "host::GatewayXM Web UI",
+  "host::AssetService",
+  "host::ModBus Driver",
+  "host::Data Access Layer",
+  "host::Kura Web Interface",
+  "host::Channels",
+  "host::ESP8266/ESP32 sensor nodes",
+  "cloud::Thingsboard",
+  "cloud::Resin.io",
+  "cloud::Artemis MQTT broker",
+  "cloud::Eclipse Kura"
+ ],
+ "grouping_nodes": [
+  "host",
+  "cloud"
+ ],
+ "edges": [
+  [
+   "cloud::Artemis MQTT broker",
+   "cloud::Thingsboard"
+  ],
+  [
+   "cloud::Eclipse Kura",
+   "cloud::Resin.io"
+  ],
+  [
+   "cloud::Eclipse Kura",
+   "host::Kura Web Interface"
+  ],
+  [
+   "cloud::Thingsboard",
+   "cloud::Artemis MQTT broker"
+  ],
+  [
+   "host::AssetService",
+   "cloud::Thingsboard"
+  ],
+  [
+   "host::AssetService",
+   "host::Data Access Layer"
+  ],
+  [
+   "host::Channels",
+   "host::AssetService"
+  ],
+  [
+   "host::Channels",
+   "host::Kura Web Interface"
+  ],
+  [
+   "host::ESP8266/ESP32 sensor nodes",
+   "cloud::Artemis MQTT broker"
+  ],
+  [
+   "host::ESP8266/ESP32 sensor nodes",
+   "cloud::Resin.io"
+  ],
+  [
+   "host::ESP8266/ESP32 sensor nodes",
+   "host::ModBus Driver"
+  ],
+  [
+   "host::GatewayXM Web UI",
+   "cloud::Resin.io"
+  ],
+  [
+   "host::GatewayXM Web UI",
+   "host::AssetService"
+  ],
+  [
+   "host::GatewayXM Web UI",
+   "host::Channels"
+  ],
+  [
+   "host::GatewayXM Web UI",
+   "host::Kura Web Interface"
+  ],
+  [
+   "host::GatewayXM Web UI",
+   "host::ModBus Driver"
+  ],
+  [
+   "host::ModBus Driver",
+   "cloud::Artemis MQTT broker"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "cloud": "cloud",
+  "host::GatewayXM Web UI": "GatewayXM Web UI",
+  "host::AssetService": "AssetService",
+  "host::ModBus Driver": "ModBus Driver",
+  "host::Data Access Layer": "Data Access Layer",
+  "host::Kura Web Interface": "Kura Web Interface",
+  "host::Channels": "Channels",
+  "host::ESP8266/ESP32 sensor nodes": "ESP8266/ESP32 sensor nodes",
+  "cloud::Thingsboard": "Thingsboard",
+  "cloud::Resin.io": "Resin.io",
+  "cloud::Artemis MQTT broker": "Artemis MQTT broker",
+  "cloud::Eclipse Kura": "Eclipse Kura"
+ },
+ "notes": []
+}

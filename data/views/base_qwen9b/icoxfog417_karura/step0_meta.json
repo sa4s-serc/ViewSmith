@@ -1,0 +1,69 @@
+{
+ "key": "icoxfog417_karura",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 3452.715,
+ "summary_prompt_tokens": 14719,
+ "summary_completion_tokens": 3562,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1749.09,
+ "codegen_prompt_tokens": 60308,
+ "codegen_completion_tokens": 2192,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/icoxfog417_karura/attempt_1.py\", line 58\n    HttpProtocol -- Firewall --> ServerApp\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19542,
+   "completion_tokens": 694,
+   "seconds": 622.85
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/icoxfog417_karura/attempt_2.py\", line 58\n    HttpProtocol -- Firewall --> ServerApp\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20357,
+   "completion_tokens": 746,
+   "seconds": 548.107
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/icoxfog417_karura/attempt_3.py\", line 59\n    HttpProtocol -- Firewall --> ServerApp\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20409,
+   "completion_tokens": 752,
+   "seconds": 578.133
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "key": "mendhak_gpslogger",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 9,
+ "summary_chunks": 70,
+ "summary_adapted": [
+  "9 chunks of 50000 words split into 70 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 73,
+ "summary_seconds": 48060.217,
+ "summary_prompt_tokens": 2679675,
+ "summary_completion_tokens": 80501,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5955.577,
+ "codegen_prompt_tokens": 63116,
+ "codegen_completion_tokens": 2224,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/mendhak_gpslogger/attempt_1.py\", line 16, in <module>\n    with diagrams.Layout(\"vertical\", dpi=(200, 200)) as diag:\n         ^^^^^^^^^^^^^^^\nAttributeError: module 'diagrams' has no attribute 'Layout'\n",
+   "prompt_tokens": 20431,
+   "completion_tokens": 771,
+   "seconds": 2406.215
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/mendhak_gpslogger/attempt_2.py\", line 17, in <module>\n    with diagrams.Layout(\"top\", dpi=(200, 200)) as diag:\n         ^^^^^^^^^^^^^^^\nAttributeError: module 'diagrams' has no attribute 'Layout'\n",
+   "prompt_tokens": 21341,
+   "completion_tokens": 774,
+   "seconds": 1489.415
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/mendhak_gpslogger/attempt_3.py\", line 2, in <module>\n    from diagrams import Edge, Graph\nImportError: cannot import name 'Graph' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py). Did you mean: 'Digraph'?\n",
+   "prompt_tokens": 21344,
+   "completion_tokens": 679,
+   "seconds": 2059.947
+  }
+ ]
+}

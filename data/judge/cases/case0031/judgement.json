@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are labeled with stereotypes and grouped in subsystems, but the layout has crossing dashed edges and several edges share the vague label 'uses protocol' (e.g., FastCGI→Nginx, getProfile→Nginx), making the flow hard to follow."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows an Nginx Server with two Location Directives, each configured by a fastcgi_param FN_HANDLER note (call_function_a / call_function_b), both calling a C/C++ Fcgi Function Executable Service defined by FFUNC call_function_a/b. The generated diagram has Nginx and an fcgi-function but omits the location directives, the configuration notes and the two 'Call Function' paths, and adds many extra elements (thread worker, ffunc_main, handle_request, getProfile, FastCGI layer)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform UML (components, one node, dashed dependencies), but structurally it is an internal subsystem decomposition rather than the ground truth's Nginx-to-function-service call view; only the Nginx→Fcgi service relation semantically aligns."
+  }
+}

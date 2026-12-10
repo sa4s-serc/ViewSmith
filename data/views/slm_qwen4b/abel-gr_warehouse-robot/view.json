@@ -1,0 +1,153 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Unity Simulation Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Robot Swarm Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Website Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "External Cloud Services Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Warehouse Topology Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Individual Robot Control Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Sensors & Perception Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Order Management Package",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "assigns tasks",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "dispatches orders",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "submits orders",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "provides perception data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true,
+   "both": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "feeds sensor data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses map structure",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "sends images for recognition",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  }
+ ],
+ "steps": []
+}

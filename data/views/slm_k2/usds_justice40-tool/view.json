@@ -1,0 +1,346 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Extract",
+   "kind": "function",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Federal data sources",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Tile generation pipeline",
+   "kind": "function",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "GeoJSON data store",
+   "kind": "database",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Transform",
+   "kind": "function",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Client (Gatsby/React)",
+   "kind": "client",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Load",
+   "kind": "function",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Score Service",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "CEJST interactive map",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Geoplatform Hosting",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "data_pipeline",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "data_store",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "client",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "external_systems",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "pull raw CSV/GeoJSON files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "hand off raw data for tiling",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "read source indicator data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "read tract-level scoring data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "compute justice40 scores",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "merge indicators",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "write normalized tract data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "write processed tract data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "fetch tract data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "direct indicator access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "re-import for data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "render tract layers",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "production hosting",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "pull raw CSV/GeoJSON files"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "hand off raw data for tiling"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "read source indicator data"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "read tract-level scoring data"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "compute justice40 scores"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "merge indicators"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "write normalized tract data"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "write processed tract data"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "fetch tract data"
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "label": "direct indicator access"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "re-import for data"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "render tract layers"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "production hosting"
+  }
+ ]
+}

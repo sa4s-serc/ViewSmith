@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+component "MVC Application" as E10 <<subsystem>> {
+  component "Business Layer" as E1 <<class>>
+  component "Controller Layer" as E2 <<subsystem>>
+  component "DAO Layer" as E3 <<class>>
+  component "View Layer" as E6 <<subsystem>>
+  component "Entity Layer" as E7 <<subsystem>>
+  component "Facade Layer" as E8 <<subsystem>>
+  component "Libraries" as E9 <<subsystem>>
+}
+component "Persistence Infrastructure" as E11 <<subsystem>> {
+  database "Database" as E4
+}
+component "Business Logic" as E12 <<subsystem>> {
+  component "ctusuario" as E5 <<class>>
+}
+E2 ..> E4 : <<use>>
+E1 ..> E3 : <<use>>
+E3 ..> E4 : <<use>>
+E9 ..> E4 : <<use>>
+E8 ..> E1 : <<use>>
+E3 ..> E7 : <<use>>
+@enduml

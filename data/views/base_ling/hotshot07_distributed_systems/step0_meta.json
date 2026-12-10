@@ -1,0 +1,71 @@
+{
+ "key": "hotshot07_distributed_systems",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 12,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 13,
+ "summary_seconds": 6562.652,
+ "summary_prompt_tokens": 437744,
+ "summary_completion_tokens": 30989,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2770.74,
+ "codegen_prompt_tokens": 77196,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\nSyntaxError: unterminated string literal (detected at line 37)\n",
+   "prompt_tokens": 21622,
+   "completion_tokens": 4096,
+   "seconds": 1354.936
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/hotshot07_distributed_systems/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 29738,
+   "completion_tokens": 4096,
+   "seconds": 947.718
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/hotshot07_distributed_systems/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 25836,
+   "completion_tokens": 4096,
+   "seconds": 468.086
+  }
+ ]
+}

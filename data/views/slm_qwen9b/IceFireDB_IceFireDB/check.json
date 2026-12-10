@@ -1,0 +1,20 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop External Backends: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (14 arrows for 9 nodes): dropped 'IceFireDB-PubSub' -uses P2P for distribution-> 'P2P Networking'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'IceFireDB-PubSub' -uses SQL Proxy for SQL sync-> 'IceFireDB-SQLProxy'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'P2P Networking' -uses SQLite for local state-> 'SQLite Engine'"
+ ]
+}

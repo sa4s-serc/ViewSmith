@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Dense, crossing polyline edges with many repeated labels ('uploads files', 'reads GPS data') and leader lines make the diagram hard to read; names like 'GPSMainActivity$Settings', 'Build' and 'Android' are code identifiers rather than descriptive components, and several nodes (Email Worker, OpenGTS Manager) float unconnected."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Event Bus, the main activity, location, a CSV logger, NMEA and uploaders (OpenStreetMap, Dropbox, SFTP, Google Drive, email) are represented, but the views (Simple/Detailed), the logger family (GPX, KML, URL, etc.) and Upload Jobs are missing; extras like Build, Android and PreferenceHelper are added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but the ground truth's central event-bus architecture, where activity, location listeners, loggers and uploaders all communicate via the bus, is lost: here the main activity directly calls uploaders and services, and only two components touch the Event Bus."
+  }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "inIT-HF_gr-corrsounder",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 6,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 6 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 7,
+ "summary_seconds": 6743.26,
+ "summary_prompt_tokens": 237758,
+ "summary_completion_tokens": 11066,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1968.598,
+ "codegen_prompt_tokens": 63374,
+ "codegen_completion_tokens": 4902,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/inIT-HF_gr-corrsounder/attempt_1.py\", line 1, in <module>\n    from diagrams import Cloud, Box, Node, Shape, Edge, EdgeStyle, Diagram\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19918,
+   "completion_tokens": 1836,
+   "seconds": 657.736
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/inIT-HF_gr-corrsounder/attempt_2.py\", line 1, in <module>\n    from diagrams import Box, Node, Edge, EdgeStyle, Diagram\nImportError: cannot import name 'Box' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21934,
+   "completion_tokens": 1428,
+   "seconds": 593.449
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/inIT-HF_gr-corrsounder/attempt_3.py\", line 1, in <module>\n    from diagrams import Cloud, Node, Edge, EdgeStyle, Diagram\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21522,
+   "completion_tokens": 1638,
+   "seconds": 717.413
+  }
+ ]
+}

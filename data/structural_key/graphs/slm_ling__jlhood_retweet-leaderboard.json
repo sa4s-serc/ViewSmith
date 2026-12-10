@@ -1,0 +1,56 @@
+{
+ "nodes": [
+  "AWS Serverless Twitter Event Source",
+  "HTML UI",
+  "AWS Serverless Twitter Event Source::GetLeaderboard",
+  "AWS Serverless Twitter Event Source::TweetProcessor",
+  "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table",
+  "AWS Serverless Twitter Event Source::Lambda Functions"
+ ],
+ "entity_nodes": [
+  "HTML UI",
+  "AWS Serverless Twitter Event Source::GetLeaderboard",
+  "AWS Serverless Twitter Event Source::TweetProcessor",
+  "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table",
+  "AWS Serverless Twitter Event Source::Lambda Functions"
+ ],
+ "grouping_nodes": [
+  "AWS Serverless Twitter Event Source"
+ ],
+ "edges": [
+  [
+   "AWS Serverless Twitter Event Source::GetLeaderboard",
+   "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table"
+  ],
+  [
+   "AWS Serverless Twitter Event Source::GetLeaderboard",
+   "AWS Serverless Twitter Event Source::TweetProcessor"
+  ],
+  [
+   "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table",
+   "AWS Serverless Twitter Event Source::GetLeaderboard"
+  ],
+  [
+   "AWS Serverless Twitter Event Source::TweetProcessor",
+   "AWS Serverless Twitter Event Source::Lambda Functions"
+  ],
+  [
+   "AWS Serverless Twitter Event Source::TweetProcessor",
+   "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table"
+  ],
+  [
+   "HTML UI",
+   "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Serverless Twitter Event Source": "AWS Serverless Twitter Event Source",
+  "HTML UI": "HTML UI",
+  "AWS Serverless Twitter Event Source::GetLeaderboard": "GetLeaderboard",
+  "AWS Serverless Twitter Event Source::TweetProcessor": "TweetProcessor",
+  "AWS Serverless Twitter Event Source::Leaderboard DynamoDB Table": "Leaderboard DynamoDB Table",
+  "AWS Serverless Twitter Event Source::Lambda Functions": "Lambda Functions"
+ },
+ "notes": []
+}

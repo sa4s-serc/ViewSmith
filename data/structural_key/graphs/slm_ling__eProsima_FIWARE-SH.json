@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  "FIWARE Context Broker",
+  "FIWARE Context Broker::Integration Service",
+  "FIWARE Context Broker::Integration Service::Socket",
+  "FIWARE Context Broker::Listener",
+  "FIWARE Context Broker::Message Threads",
+  "FIWARE Context Broker::Integration Service::Socket::cURL",
+  "FIWARE Context Broker::Integration Service::Socket::xTypes",
+  "FIWARE Context Broker::Integration Service::Socket::Configuration",
+  "FIWARE Context Broker::Integration Service::Logger",
+  "FIWARE Context Broker::Integration Service::Test",
+  "FIWARE Context Broker::Integration Service::JSON Message",
+  "FIWARE Context Broker::Integration Service::Subscription Callbacks"
+ ],
+ "entity_nodes": [
+  "FIWARE Context Broker::Listener",
+  "FIWARE Context Broker::Message Threads",
+  "FIWARE Context Broker::Integration Service::Socket::cURL",
+  "FIWARE Context Broker::Integration Service::Socket::xTypes",
+  "FIWARE Context Broker::Integration Service::Socket::Configuration",
+  "FIWARE Context Broker::Integration Service::Logger",
+  "FIWARE Context Broker::Integration Service::Test",
+  "FIWARE Context Broker::Integration Service::JSON Message",
+  "FIWARE Context Broker::Integration Service::Subscription Callbacks"
+ ],
+ "grouping_nodes": [
+  "FIWARE Context Broker",
+  "FIWARE Context Broker::Integration Service",
+  "FIWARE Context Broker::Integration Service::Socket"
+ ],
+ "edges": [
+  [
+   "FIWARE Context Broker::Integration Service",
+   "FIWARE Context Broker::Message Threads"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Logger",
+   "FIWARE Context Broker::Listener"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Logger",
+   "FIWARE Context Broker::Message Threads"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Socket",
+   "FIWARE Context Broker::Listener"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Socket",
+   "FIWARE Context Broker::Message Threads"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Test",
+   "FIWARE Context Broker::Integration Service::JSON Message"
+  ],
+  [
+   "FIWARE Context Broker::Integration Service::Test",
+   "FIWARE Context Broker::Integration Service::Subscription Callbacks"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "FIWARE Context Broker": "FIWARE Context Broker",
+  "FIWARE Context Broker::Integration Service": "Integration Service",
+  "FIWARE Context Broker::Integration Service::Socket": "Socket",
+  "FIWARE Context Broker::Listener": "Listener",
+  "FIWARE Context Broker::Message Threads": "Message Threads",
+  "FIWARE Context Broker::Integration Service::Socket::cURL": "cURL",
+  "FIWARE Context Broker::Integration Service::Socket::xTypes": "xTypes",
+  "FIWARE Context Broker::Integration Service::Socket::Configuration": "Configuration",
+  "FIWARE Context Broker::Integration Service::Logger": "Logger",
+  "FIWARE Context Broker::Integration Service::Test": "Test",
+  "FIWARE Context Broker::Integration Service::JSON Message": "JSON Message",
+  "FIWARE Context Broker::Integration Service::Subscription Callbacks": "Subscription Callbacks"
+ },
+ "notes": []
+}

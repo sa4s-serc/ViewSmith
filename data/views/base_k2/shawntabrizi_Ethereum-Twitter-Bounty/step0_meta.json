@@ -1,0 +1,63 @@
+{
+ "key": "shawntabrizi_Ethereum-Twitter-Bounty",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "ethereum-twitter-bounty_architecture.png",
+ "attempts_used": 2,
+ "summary_chunks_original": 3,
+ "summary_chunks": 13,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 13 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 14,
+ "summary_seconds": 28900.021,
+ "summary_prompt_tokens": 445113,
+ "summary_completion_tokens": 15701,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 12310.421,
+ "codegen_prompt_tokens": 40113,
+ "codegen_completion_tokens": 1770,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/shawntabrizi_Ethereum-Twitter-Bounty/attempt_1.py\", line 55\n    ```\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19777,
+   "completion_tokens": 1297,
+   "seconds": 8035.088
+  },
+  {
+   "attempt": 2,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "ethereum-twitter-bounty_architecture.png"
+   ],
+   "image": "ethereum-twitter-bounty_architecture.png",
+   "error": "",
+   "prompt_tokens": 20336,
+   "completion_tokens": 473,
+   "seconds": 4275.333
+  }
+ ]
+}

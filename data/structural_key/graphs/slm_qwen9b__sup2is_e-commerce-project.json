@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  "Product Service",
+  "API Gateway (Zuul)",
+  "Authentication Service",
+  "Order Service",
+  "MySQL Database",
+  "Redis Cache",
+  "Nginx Load Balancer",
+  "Member Service",
+  "Eureka Server",
+  "Zipkin Server",
+  "User"
+ ],
+ "entity_nodes": [
+  "Product Service",
+  "API Gateway (Zuul)",
+  "Authentication Service",
+  "Order Service",
+  "MySQL Database",
+  "Redis Cache",
+  "Nginx Load Balancer",
+  "Member Service",
+  "Eureka Server",
+  "Zipkin Server",
+  "User"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway (Zuul)",
+   "Eureka Server"
+  ],
+  [
+   "API Gateway (Zuul)",
+   "MySQL Database"
+  ],
+  [
+   "API Gateway (Zuul)",
+   "Redis Cache"
+  ],
+  [
+   "API Gateway (Zuul)",
+   "Zipkin Server"
+  ],
+  [
+   "Authentication Service",
+   "Redis Cache"
+  ],
+  [
+   "Member Service",
+   "Eureka Server"
+  ],
+  [
+   "Member Service",
+   "Redis Cache"
+  ],
+  [
+   "Nginx Load Balancer",
+   "API Gateway (Zuul)"
+  ],
+  [
+   "Order Service",
+   "Eureka Server"
+  ],
+  [
+   "Order Service",
+   "MySQL Database"
+  ],
+  [
+   "Order Service",
+   "Redis Cache"
+  ],
+  [
+   "Order Service",
+   "Zipkin Server"
+  ],
+  [
+   "Product Service",
+   "Eureka Server"
+  ],
+  [
+   "Product Service",
+   "MySQL Database"
+  ],
+  [
+   "Product Service",
+   "Nginx Load Balancer"
+  ],
+  [
+   "Product Service",
+   "Redis Cache"
+  ],
+  [
+   "Product Service",
+   "Zipkin Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Product Service": "Product Service",
+  "API Gateway (Zuul)": "API Gateway (Zuul)",
+  "Authentication Service": "Authentication Service",
+  "Order Service": "Order Service",
+  "MySQL Database": "MySQL Database",
+  "Redis Cache": "Redis Cache",
+  "Nginx Load Balancer": "Nginx Load Balancer",
+  "Member Service": "Member Service",
+  "Eureka Server": "Eureka Server",
+  "Zipkin Server": "Zipkin Server",
+  "User": "User"
+ },
+ "notes": []
+}

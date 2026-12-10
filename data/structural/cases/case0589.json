@@ -1,0 +1,31 @@
+{
+ "view_context": "Repository Name: serverdevcamp/camp4_quadcore; Concern: data_flow; Behavior: static, dynamic; Granularity: high; Components Nature: APIs, DBs, technologies; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Twitter Stream API",
+  "r2": "Kafka Producer :Twitter",
+  "r3": "Kafka Topics::tweets",
+  "r4": "Kafka Topics::retweets",
+  "r5": "Batch Processor::Kafka Consumer: Spark (Trend)",
+  "r6": "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+  "r7": "[unlabelled boundary]::Spark Master",
+  "r8": "[unlabelled boundary]::Spark Worker",
+  "r9": "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset",
+  "r10": "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset"
+ },
+ "generated_entities": {
+  "p1": "React Frontend",
+  "p2": "API Gateway Layer::APIGateway",
+  "p3": "API Gateway Layer::AuthFront",
+  "p4": "Authentication Service::AuthServer",
+  "p5": "Authentication Service::Redis",
+  "p6": "Data Pipeline::Kafka",
+  "p7": "Data Pipeline::DataPipeline",
+  "p8": "Data Processing::Spark",
+  "p9": "Data Processing::DataProcessing",
+  "p10": "Data Storage::Cassandra",
+  "p11": "Data Storage::DataSending",
+  "p12": "User Activity::UserActivity",
+  "p13": "User Activity::UserDB",
+  "p14": "Twitter API"
+ }
+}

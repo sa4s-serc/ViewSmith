@@ -1,0 +1,281 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Next.js Client",
+   "kind": "client",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "AppSync GraphQL API",
+   "kind": "server",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Voters (BR, CM)",
+   "kind": "actor",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Amazon SNS Topic",
+   "kind": "queue",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "CDK Infrastructure Stack",
+   "kind": "subsystem",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "ReinventDemoAPI Resolver",
+   "kind": "service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "AWS Account",
+   "kind": "external_service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "External Environment",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "Infrastructure Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "API Gateway Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Application Logic Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Data & Messaging Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Actors",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "Initiates request",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Sends GraphQL mutation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "Routes to resolver",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "Persists vote data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "Broadcasts vote event",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "Deploys resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "Provisions topic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "kind": "uses",
+   "label": "Deploys resolver",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "Provisions API",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 1,
+   "label": "Initiates request"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Sends GraphQL mutation"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "Routes to resolver"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "Persists vote data"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "Broadcasts vote event"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "Deploys resources"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "Provisions topic"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "label": "Deploys resolver"
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "label": "Provisions API"
+  }
+ ]
+}

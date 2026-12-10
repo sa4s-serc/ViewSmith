@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "Browser VM",
+  "sys-usb VM",
+  "Browser VM::Web Browser",
+  "Browser VM::CTAP Client",
+  "Browser VM::HID Emulation",
+  "sys-usb VM::CTAP Server",
+  "sys-usb VM::USB Stack",
+  "sys-usb VM::Physical CTAP Token",
+  "Qrexec Service (Secure IPC)"
+ ],
+ "entity_nodes": [
+  "Browser VM::Web Browser",
+  "Browser VM::CTAP Client",
+  "Browser VM::HID Emulation",
+  "sys-usb VM::CTAP Server",
+  "sys-usb VM::USB Stack",
+  "sys-usb VM::Physical CTAP Token",
+  "Qrexec Service (Secure IPC)"
+ ],
+ "grouping_nodes": [
+  "Browser VM",
+  "sys-usb VM"
+ ],
+ "edges": [
+  [
+   "Browser VM::CTAP Client",
+   "Browser VM::HID Emulation"
+  ],
+  [
+   "Browser VM::HID Emulation",
+   "Qrexec Service (Secure IPC)"
+  ],
+  [
+   "Browser VM::Web Browser",
+   "Browser VM::CTAP Client"
+  ],
+  [
+   "Qrexec Service (Secure IPC)",
+   "sys-usb VM::CTAP Server"
+  ],
+  [
+   "sys-usb VM::CTAP Server",
+   "sys-usb VM::USB Stack"
+  ],
+  [
+   "sys-usb VM::USB Stack",
+   "sys-usb VM::Physical CTAP Token"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Browser VM": "Browser VM",
+  "sys-usb VM": "sys-usb VM",
+  "Browser VM::Web Browser": "Web Browser",
+  "Browser VM::CTAP Client": "CTAP Client",
+  "Browser VM::HID Emulation": "HID Emulation",
+  "sys-usb VM::CTAP Server": "CTAP Server",
+  "sys-usb VM::USB Stack": "USB Stack",
+  "sys-usb VM::Physical CTAP Token": "Physical CTAP Token",
+  "Qrexec Service (Secure IPC)": "Qrexec Service (Secure IPC)"
+ },
+ "notes": []
+}

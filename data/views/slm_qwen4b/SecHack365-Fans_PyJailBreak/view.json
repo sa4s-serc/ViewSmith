@@ -1,0 +1,237 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Web Frontend",
+   "kind": "client",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "API Server",
+   "kind": "server",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Nginx",
+   "kind": "deployment_resource",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "User",
+   "kind": "actor",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Vulnerable Python Servers",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Vulnerable Target Servers",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "State Store",
+   "kind": "database",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "g8",
+   "name": "Client Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "Infrastructure Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "Application Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "Data Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "External Systems",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "Initiates scanning task",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "Retrieves session data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Sends payload configuration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "Routes traffic (Reverse Proxy)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "Executes vulnerability scan",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "Returns scan results",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "Configures attack based on target type",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 1,
+   "label": "Initiates scanning task"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Retrieves session data"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Updates scan history"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Sends payload configuration"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "Routes traffic (Reverse Proxy)"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "Executes vulnerability scan"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "Returns scan results"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "Configures attack based on target type"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "summary": "# Bunny Code Repository Analysis – Comprehensive Report\n\n---\n\n## 1. Overview\n\nBunny Code is a full-stack coding platform that merges collaborative coding with competitive programming. It provides workspace features for editing and replaying coding sessions alongside live battles for competitive programming, all backed by a well-architected microservices-style Node.js application.\n\n---\n\n## 2. Core Functionalities\n\n### 2.1 Workspace Features\n- Record and replay coding sessions with pause and speed control.\n- Preview project archives.\n- Run and execute code.\n- Create code versions with version control.\n- Compare coding processes across sessions.\n\n### 2.2 Battle Valley Features\n- Launch competitive coding battles with pre-defined questions.\n- Watch live battles in real time.\n- Run competitor code and compare expected vs. actual outputs.\n- Share winner archives.\n\n### 2.3 Sandbox Execution\n- All projects run in isolated Docker containers accessed via SSH.\n- CPU and memory monitoring with Out-of-Memory (OOM) detection.\n\n### 2.4 User Management\n- Registration, authentication, and project/project management.\n\n---\n\n## 3. Infrastructure\n\nThe platform uses a stack of standard backend services:\n\n| Component | Purpose |\n|---|---|\n| **MySQL** | Relational data storage |\n| **InfluxDB** | Time-series metrics |\n| **Redis** | Caching and battle state coordination |\n| **S3** | File storage |\n| **CloudFront** | Content delivery (CDN) |\n| **CloudWatch** | Monitoring and logging |\n\nDeployment is managed via Docker with a multi-container setup including web, database, Redis, and Nginx reverse proxy instances.\n\n---\n\n## 4. Architecture\n\n### 4.1 High-Level Architecture\n- **Microservices-style** within a single Node.js application (Express backend).\n- Clear separation of concerns: **Routes → Controllers → Models**.\n- **Real-time communication** via Socket.IO for battle coordination and editor synchronization.\n- **Event-driven** sandbox execution through SSH and shell scripts.\n\n### 4.2 Design Patterns\n- **Repository Pattern** – Models handle database queries via ORM (MySQL).\n- **Factory Pattern** – `SandboxFactory` creates the correct sandbox implementation (Workspace vs. BattleValley).\n- **Middleware Pattern** – Express middleware for auth, validation, and error handling.\n- **Cache Pattern** – Redis is used for battle state caching and project editing coordination.\n- **Strategy Pattern** – Different sandbox implementations (Workspace vs. BattleValley) share a common interface.\n\n### 4.3 The `compile()` Function\nThe `compile()` function is the core execution model:\n1. Selects a healthy host (CPU/Memory checks).\n2. Creates and runs a sandbox.\n3. Returns results or handles errors (OOM, timeout, etc.).\n\n---\n\n## 5. Key Components\n\n### 5.1 Backend Files\n| File | Role |\n|---|---|\n| **`app.js`** | Express entry point, middleware, routing, error handling |\n| **`server/services/service.js`** | Central orchestration: `compile()`, `fileUploader`, `runCommand`, sandbox management |\n| **`server/routes/`** | REST endpoints for users, compiler, project, and battle (CRUD and auth) |\n| **`server/controllers/`** | Business logic: `battle.js`, `compiler.js`, `project.js`, `user.js` |\n| **`server/models/`** | Database models: `battle.js`, `compiler.js`, `project.js`, `user.js`, `host.js` |\n| **`server/services/sandboxs/`** | Sandbox implementations: `Workspace.js`, `BattleValley.js`, `sandboxFactory.js` |\n| **`server/services/`** | Auth, cloud storage (S3), validation, shell scripts, exceptions |\n\n### 5.2 Infrastructure Files\n- **`Docker/docker-compose.yml`** – Multi-container deployment.\n- **`Docker/Cache/Dockerfile`** – Redis configuration.\n- **`Docker/DB/Dockerfile`** – MySQL initialization with schema.\n- **`Docker/ReverseProxy/Dockerfile`** – Nginx reverse proxy.\n\n---\n\n## 6. Security Considerations\n\n- **JWT-based authentication** for all API endpoints.\n- **Rate limiting** on battle invitations.\n- **Docker sandbox isolation** for code execution, ensuring secure and isolated environments.\n\n---\n\n## 7. Real-Time Communication (Socket.IO)\n\n- **Battle Flow**: Users invite → accept → prepare code → compile → compare results → win/lose.\n- **Editor Flow**: Project read → edit → save → version control.\n\n---\n\n## 8. Summary\n\nBunny Code delivers a robust, scalable platform combining collaborative and competitive coding. It is built on a clean Node.js/Express architecture with a well-defined microservices structure, strong isolation via Docker sandboxes, and real-time capabilities through Socket.IO. The infrastructure leverages standard cloud services (MySQL, Redis, S3, CloudFront, CloudWatch) for reliable and performant operations. The design is cohesive, with clear patterns and separation of concerns throughout the codebase.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 56786,
+ "completion_tokens": 2233,
+ "calls": 2,
+ "seconds": 4275.245,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

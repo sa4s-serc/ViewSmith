@@ -1,0 +1,35 @@
+{
+ "view_context": "Repository Name: domingo1021/Bunny-code; Concern: deployment; Behavior: dynamic; Granularity: high; Components Nature: DBs, technologies; Connectors Nature: control_flow; Architecture Scope: entire+; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "[developer icon]",
+  "r2": "Frontend Repo::Vue 3",
+  "r3": "Frontend Repo::[GitHub Actions icon]",
+  "r4": "Backend Repo::[Node.js logo]",
+  "r5": "Backend Repo::[GitHub Actions icon]",
+  "r6": "[unlabelled boundary: Storage and CDN]::S3 bucket",
+  "r7": "[unlabelled boundary: Storage and CDN]::CloudFront",
+  "r8": "End User",
+  "r9": "[unlabelled boundary: Reverse Proxy and Express]::Nginx",
+  "r10": "[unlabelled boundary: Reverse Proxy and Express]::Express",
+  "r11": "[unlabelled boundary: Reverse Proxy and Express]::Database::[Redis icon]",
+  "r12": "[unlabelled boundary: Reverse Proxy and Express]::Database::MySQL",
+  "r13": "[unlabelled boundary: Reverse Proxy and Express]::Database::influxdb",
+  "r14": "[unlabelled boundary: sandboxes]::Coding Sandbox::[Docker logo] + [Node.js logo]",
+  "r15": "[unlabelled boundary: sandboxes]::Coding Sandbox::Exporter",
+  "r16": "[unlabelled boundary: sandboxes]::Coding Sandbox #2::[Docker logo] + [Node.js logo]",
+  "r17": "[unlabelled boundary: sandboxes]::Coding Sandbox #2::Exporter"
+ },
+ "generated_entities": {
+  "p1": "Cloud Services::CDN",
+  "p2": "Cloud Services::S3 Storage",
+  "p3": "Cloud Services::CloudWatch",
+  "p4": "Backend Services::Load Balancer::Nginx",
+  "p5": "Backend Services::Application Layer::Node.js/Express",
+  "p6": "Backend Services::Application Layer::Socket.IO",
+  "p7": "Backend Services::Authentication::JWT Auth",
+  "p8": "Backend Services::Database Layer::MySQL",
+  "p9": "Backend Services::Database Layer::InfluxDB",
+  "p10": "Backend Services::Database Layer::Redis",
+  "p11": "Backend Services::Sandbox::Docker Sandbox"
+ }
+}

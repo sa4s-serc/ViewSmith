@@ -1,0 +1,126 @@
+{
+ "nodes": [
+  "API Gateway (Netflix Zuul) Handles routing, auth",
+  "Member Service Manages accounts Spring Data JPA + Redis",
+  "Order Service Manages orders Feign Client",
+  "Product Service Manages catalog Kafka + Redis",
+  "Authentication Service Handles JWT Issues Tokens",
+  "Eureka Server Service Discovery",
+  "Config Server Centralized Config",
+  "H2 Database (Dev)",
+  "MySQL Database (Int)",
+  "Redis Cache (Caching)",
+  "Kafka"
+ ],
+ "entity_nodes": [
+  "API Gateway (Netflix Zuul) Handles routing, auth",
+  "Member Service Manages accounts Spring Data JPA + Redis",
+  "Order Service Manages orders Feign Client",
+  "Product Service Manages catalog Kafka + Redis",
+  "Authentication Service Handles JWT Issues Tokens",
+  "Eureka Server Service Discovery",
+  "Config Server Centralized Config",
+  "H2 Database (Dev)",
+  "MySQL Database (Int)",
+  "Redis Cache (Caching)",
+  "Kafka"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway (Netflix Zuul) Handles routing, auth",
+   "Authentication Service Handles JWT Issues Tokens"
+  ],
+  [
+   "API Gateway (Netflix Zuul) Handles routing, auth",
+   "Member Service Manages accounts Spring Data JPA + Redis"
+  ],
+  [
+   "API Gateway (Netflix Zuul) Handles routing, auth",
+   "Order Service Manages orders Feign Client"
+  ],
+  [
+   "API Gateway (Netflix Zuul) Handles routing, auth",
+   "Product Service Manages catalog Kafka + Redis"
+  ],
+  [
+   "Authentication Service Handles JWT Issues Tokens",
+   "API Gateway (Netflix Zuul) Handles routing, auth"
+  ],
+  [
+   "Eureka Server Service Discovery",
+   "API Gateway (Netflix Zuul) Handles routing, auth"
+  ],
+  [
+   "Eureka Server Service Discovery",
+   "Authentication Service Handles JWT Issues Tokens"
+  ],
+  [
+   "Eureka Server Service Discovery",
+   "Member Service Manages accounts Spring Data JPA + Redis"
+  ],
+  [
+   "Eureka Server Service Discovery",
+   "Order Service Manages orders Feign Client"
+  ],
+  [
+   "Eureka Server Service Discovery",
+   "Product Service Manages catalog Kafka + Redis"
+  ],
+  [
+   "Member Service Manages accounts Spring Data JPA + Redis",
+   "H2 Database (Dev)"
+  ],
+  [
+   "Member Service Manages accounts Spring Data JPA + Redis",
+   "MySQL Database (Int)"
+  ],
+  [
+   "Member Service Manages accounts Spring Data JPA + Redis",
+   "Redis Cache (Caching)"
+  ],
+  [
+   "Order Service Manages orders Feign Client",
+   "H2 Database (Dev)"
+  ],
+  [
+   "Order Service Manages orders Feign Client",
+   "MySQL Database (Int)"
+  ],
+  [
+   "Order Service Manages orders Feign Client",
+   "Product Service Manages catalog Kafka + Redis"
+  ],
+  [
+   "Product Service Manages catalog Kafka + Redis",
+   "H2 Database (Dev)"
+  ],
+  [
+   "Product Service Manages catalog Kafka + Redis",
+   "Kafka"
+  ],
+  [
+   "Product Service Manages catalog Kafka + Redis",
+   "MySQL Database (Int)"
+  ],
+  [
+   "Product Service Manages catalog Kafka + Redis",
+   "Redis Cache (Caching)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Gateway (Netflix Zuul) Handles routing, auth": "API Gateway (Netflix Zuul) Handles routing, auth",
+  "Member Service Manages accounts Spring Data JPA + Redis": "Member Service Manages accounts Spring Data JPA + Redis",
+  "Order Service Manages orders Feign Client": "Order Service Manages orders Feign Client",
+  "Product Service Manages catalog Kafka + Redis": "Product Service Manages catalog Kafka + Redis",
+  "Authentication Service Handles JWT Issues Tokens": "Authentication Service Handles JWT Issues Tokens",
+  "Eureka Server Service Discovery": "Eureka Server Service Discovery",
+  "Config Server Centralized Config": "Config Server Centralized Config",
+  "H2 Database (Dev)": "H2 Database (Dev)",
+  "MySQL Database (Int)": "MySQL Database (Int)",
+  "Redis Cache (Caching)": "Redis Cache (Caching)",
+  "Kafka": "Kafka"
+ },
+ "notes": []
+}

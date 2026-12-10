@@ -1,0 +1,69 @@
+{
+ "key": "kpantos_Azure-How-To",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 3105.381,
+ "summary_prompt_tokens": 12895,
+ "summary_completion_tokens": 3119,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1693.604,
+ "codegen_prompt_tokens": 59348,
+ "codegen_completion_tokens": 2116,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kpantos_Azure-How-To/attempt_1.py\", line 2, in <module>\n    from diagrams.aws.compute import VM, EC2\nImportError: cannot import name 'VM' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py)\n",
+   "prompt_tokens": 19237,
+   "completion_tokens": 608,
+   "seconds": 457.216
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kpantos_Azure-How-To/attempt_2.py\", line 2, in <module>\n    from diagrams.aws.compute import VM\nImportError: cannot import name 'VM' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py)\n",
+   "prompt_tokens": 20019,
+   "completion_tokens": 684,
+   "seconds": 590.778
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/kpantos_Azure-How-To/attempt_3.py\", line 55\n    spn_config -> iis_server\n               ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20092,
+   "completion_tokens": 824,
+   "seconds": 645.61
+  }
+ ]
+}

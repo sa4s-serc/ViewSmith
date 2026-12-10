@@ -1,0 +1,371 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Auth Server",
+   "kind": "service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "BTSDeck (Frontend)",
+   "kind": "service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "API Gateway",
+   "kind": "service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Data Pipeline",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Redis",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Cassandra",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Twitter API",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Spark Processing",
+   "kind": "function",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "User",
+   "kind": "actor",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "Client Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Security & Access Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Data Ingestion Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Analytics Processing Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "External Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Data Storage Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 10,
+   "to": 2,
+   "kind": "uses",
+   "label": "initiates_session",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "authenticates_user",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "validates_credentials",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "manages_sessions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "consumes_realtime_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "fetches_raw_tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "ingests_stream",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "stores_trend_history",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "kind": "uses",
+   "label": "syncs_metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "reads_raw_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "kind": "uses",
+   "label": "reads_config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "caches_results",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "caches_config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "filters_auth",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 10,
+   "to": 2,
+   "label": "initiates_session"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "authenticates_user"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "validates_credentials"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "manages_sessions"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "consumes_realtime_data"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "fetches_raw_tweets"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "ingests_stream"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "stores_trend_history"
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "label": "syncs_metadata"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "reads_raw_data"
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "label": "reads_config"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "caches_results"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "caches_config"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "filters_auth"
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Analysis Server",
+   "kind": "function",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Event Channel",
+   "kind": "queue",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Hypervisor (Xen)",
+   "kind": "external_service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Virtual Machines",
+   "kind": "external_service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Reader Subsystem",
+   "kind": "subsystem",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Analyses Subsystem",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Hypervisor Time Handler",
+   "kind": "function",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Lost Records Handler",
+   "kind": "function",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "CpuTimes Database",
+   "kind": "database",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Queue State Database",
+   "kind": "database",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Blk Io Queues",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Xen Stats",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Host Environment",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Runtime Host",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Data Ingestion Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Analysis Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "Persistence Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "generates performance data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "provides raw log data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends parsed C-structures",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "delivers events to handlers",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "stores CPU utilization stats",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "kind": "uses",
+   "label": "stores I/O queue state",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "monitors hypervisor overhead",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "reports missing records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "reports hypervisor time",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 2,
+   "kind": "uses",
+   "label": "reports Xen event stats",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "reports disk I/O events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 3,
+   "label": "generates performance data"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "provides raw log data"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "sends parsed C-structures"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "delivers events to handlers"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "stores CPU utilization stats"
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "label": "stores I/O queue state"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "monitors hypervisor overhead"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "reports missing records"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "reports hypervisor time"
+  },
+  {
+   "from": 12,
+   "to": 2,
+   "label": "reports Xen event stats"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "label": "reports disk I/O events"
+  }
+ ]
+}

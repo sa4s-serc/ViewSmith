@@ -1,0 +1,177 @@
+{
+ "nodes": [
+  "Runner (Orchestrator)",
+  "Core Components",
+  "Manipulators (Strategy Pattern)",
+  "Error Detectors",
+  "Emitters",
+  "Loggers",
+  "Utilities",
+  "Tests",
+  "Runner (Orchestrator)::Runner",
+  "Core Components::index.ts CLI Entry Point",
+  "Core Components::runner.ts Orchestrator",
+  "Core Components::parser.ts Project Parser",
+  "Core Components::types.ts Shared Types",
+  "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_property_initialization_manipulator.ts",
+  "Manipulators (Strategy Pattern)::no_implicit_any_manipulator.ts",
+  "Error Detectors::error_detector.ts Base Class",
+  "Error Detectors::prod_error_detector.ts Production Detector",
+  "Emitters::in_place_emitter.ts",
+  "Emitters::out_of_place_emitter.ts",
+  "Loggers::console_logger.ts",
+  "Loggers::stub_logger.ts",
+  "Utilities::util/ Utility Functions",
+  "Tests::test/**/*_test.ts"
+ ],
+ "entity_nodes": [
+  "Runner (Orchestrator)::Runner",
+  "Core Components::index.ts CLI Entry Point",
+  "Core Components::runner.ts Orchestrator",
+  "Core Components::parser.ts Project Parser",
+  "Core Components::types.ts Shared Types",
+  "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_property_initialization_manipulator.ts",
+  "Manipulators (Strategy Pattern)::no_implicit_any_manipulator.ts",
+  "Error Detectors::error_detector.ts Base Class",
+  "Error Detectors::prod_error_detector.ts Production Detector",
+  "Emitters::in_place_emitter.ts",
+  "Emitters::out_of_place_emitter.ts",
+  "Loggers::console_logger.ts",
+  "Loggers::stub_logger.ts",
+  "Utilities::util/ Utility Functions",
+  "Tests::test/**/*_test.ts"
+ ],
+ "grouping_nodes": [
+  "Runner (Orchestrator)",
+  "Core Components",
+  "Manipulators (Strategy Pattern)",
+  "Error Detectors",
+  "Emitters",
+  "Loggers",
+  "Utilities",
+  "Tests"
+ ],
+ "edges": [
+  [
+   "Core Components::index.ts CLI Entry Point",
+   "Core Components::runner.ts Orchestrator"
+  ],
+  [
+   "Core Components::runner.ts Orchestrator",
+   "Core Components::parser.ts Project Parser"
+  ],
+  [
+   "Core Components::runner.ts Orchestrator",
+   "Emitters::in_place_emitter.ts"
+  ],
+  [
+   "Core Components::runner.ts Orchestrator",
+   "Error Detectors::error_detector.ts Base Class"
+  ],
+  [
+   "Core Components::runner.ts Orchestrator",
+   "Loggers::console_logger.ts"
+  ],
+  [
+   "Core Components::runner.ts Orchestrator",
+   "Utilities::util/ Utility Functions"
+  ],
+  [
+   "Emitters::in_place_emitter.ts",
+   "Loggers::console_logger.ts"
+  ],
+  [
+   "Emitters::out_of_place_emitter.ts",
+   "Loggers::console_logger.ts"
+  ],
+  [
+   "Error Detectors::error_detector.ts Base Class",
+   "Error Detectors::prod_error_detector.ts Production Detector"
+  ],
+  [
+   "Error Detectors::prod_error_detector.ts Production Detector",
+   "Manipulators (Strategy Pattern)::no_implicit_any_manipulator.ts"
+  ],
+  [
+   "Error Detectors::prod_error_detector.ts Production Detector",
+   "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts"
+  ],
+  [
+   "Error Detectors::prod_error_detector.ts Production Detector",
+   "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts"
+  ],
+  [
+   "Error Detectors::prod_error_detector.ts Production Detector",
+   "Manipulators (Strategy Pattern)::strict_property_initialization_manipulator.ts"
+  ],
+  [
+   "Manipulators (Strategy Pattern)::no_implicit_any_manipulator.ts",
+   "Emitters::in_place_emitter.ts"
+  ],
+  [
+   "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts",
+   "Emitters::in_place_emitter.ts"
+  ],
+  [
+   "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts",
+   "Emitters::in_place_emitter.ts"
+  ],
+  [
+   "Manipulators (Strategy Pattern)::strict_property_initialization_manipulator.ts",
+   "Emitters::in_place_emitter.ts"
+  ],
+  [
+   "Tests::test/**/*_test.ts",
+   "Core Components::parser.ts Project Parser"
+  ],
+  [
+   "Tests::test/**/*_test.ts",
+   "Core Components::runner.ts Orchestrator"
+  ],
+  [
+   "Tests::test/**/*_test.ts",
+   "Error Detectors::prod_error_detector.ts Production Detector"
+  ],
+  [
+   "Tests::test/**/*_test.ts",
+   "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts"
+  ],
+  [
+   "Tests::test/**/*_test.ts",
+   "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Runner (Orchestrator)": "Runner (Orchestrator)",
+  "Core Components": "Core Components",
+  "Manipulators (Strategy Pattern)": "Manipulators (Strategy Pattern)",
+  "Error Detectors": "Error Detectors",
+  "Emitters": "Emitters",
+  "Loggers": "Loggers",
+  "Utilities": "Utilities",
+  "Tests": "Tests",
+  "Runner (Orchestrator)::Runner": "Runner",
+  "Core Components::index.ts CLI Entry Point": "index.ts CLI Entry Point",
+  "Core Components::runner.ts Orchestrator": "runner.ts Orchestrator",
+  "Core Components::parser.ts Project Parser": "parser.ts Project Parser",
+  "Core Components::types.ts Shared Types": "types.ts Shared Types",
+  "Manipulators (Strategy Pattern)::no_implicit_returns_manipulator.ts": "no_implicit_returns_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_null_checks_manipulator.ts": "strict_null_checks_manipulator.ts",
+  "Manipulators (Strategy Pattern)::strict_property_initialization_manipulator.ts": "strict_property_initialization_manipulator.ts",
+  "Manipulators (Strategy Pattern)::no_implicit_any_manipulator.ts": "no_implicit_any_manipulator.ts",
+  "Error Detectors::error_detector.ts Base Class": "error_detector.ts Base Class",
+  "Error Detectors::prod_error_detector.ts Production Detector": "prod_error_detector.ts Production Detector",
+  "Emitters::in_place_emitter.ts": "in_place_emitter.ts",
+  "Emitters::out_of_place_emitter.ts": "out_of_place_emitter.ts",
+  "Loggers::console_logger.ts": "console_logger.ts",
+  "Loggers::stub_logger.ts": "stub_logger.ts",
+  "Utilities::util/ Utility Functions": "util/ Utility Functions",
+  "Tests::test/**/*_test.ts": "test/**/*_test.ts"
+ },
+ "notes": []
+}

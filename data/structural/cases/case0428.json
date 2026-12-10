@@ -1,0 +1,31 @@
+{
+ "view_context": "Repository Name: rackerlabs/scantron; Concern: performance, deployment; Behavior: static; Granularity: high; Components Nature: firewalls, DBs, servers, clients; Connectors Nature: communication, data_flow; Architecture Scope: entire+; Architectural Styles: client-server; Nested Components?: n",
+ "reference_entities": {
+  "r1": "[robot and login form screenshot]",
+  "r2": "/api",
+  "r3": "TCP 22/80/443",
+  "r4": "FIREWALL",
+  "r5": "NGINX",
+  "r6": "/static",
+  "r7": "Reverse web proxy",
+  "r8": "./scan_results ./target_files",
+  "r9": "uWSGI",
+  "r10": "django",
+  "r11": "PostgreSQL",
+  "r12": "SSH / SSL Tunnel",
+  "r13": "FIREWALL #2",
+  "r14": "engine.py",
+  "r15": "Target 1",
+  "r16": "Target 2"
+ },
+ "generated_entities": {
+  "p1": "Console (Web Front-End)",
+  "p2": "Engines (Scanning Nodes)",
+  "p3": "REST API (Scalability & Fault Tolerance)",
+  "p4": "NFS (Shared Storage)",
+  "p5": "Scan Scheduler",
+  "p6": "Scan Results Processing",
+  "p7": "Email Alerts",
+  "p8": "Ansible Automation"
+ }
+}

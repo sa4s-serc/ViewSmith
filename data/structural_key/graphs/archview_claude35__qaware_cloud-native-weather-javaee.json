@@ -1,0 +1,123 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Application Pods",
+  "Kubernetes Cluster::Components",
+  "Kubernetes Cluster::Infrastructure",
+  "Kubernetes Cluster::Control Plane",
+  "Kubernetes Cluster::Application Pods::Weather Service",
+  "Kubernetes Cluster::Application Pods::Health Check",
+  "Kubernetes Cluster::Application Pods::Metrics",
+  "Kubernetes Cluster::LoadBalancer",
+  "Kubernetes Cluster::Components::JavaEE App",
+  "Kubernetes Cluster::Components::Weather Data",
+  "Kubernetes Cluster::Components::Payara Micro",
+  "Kubernetes Cluster::Infrastructure::Container Runtime",
+  "Kubernetes Cluster::Infrastructure::Reverse Proxy",
+  "Kubernetes Cluster::Infrastructure::Host"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster::Control Plane",
+  "Kubernetes Cluster::Application Pods::Weather Service",
+  "Kubernetes Cluster::Application Pods::Health Check",
+  "Kubernetes Cluster::Application Pods::Metrics",
+  "Kubernetes Cluster::LoadBalancer",
+  "Kubernetes Cluster::Components::JavaEE App",
+  "Kubernetes Cluster::Components::Weather Data",
+  "Kubernetes Cluster::Components::Payara Micro",
+  "Kubernetes Cluster::Infrastructure::Container Runtime",
+  "Kubernetes Cluster::Infrastructure::Reverse Proxy",
+  "Kubernetes Cluster::Infrastructure::Host"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Application Pods",
+  "Kubernetes Cluster::Components",
+  "Kubernetes Cluster::Infrastructure"
+ ],
+ "edges": [
+  [
+   "Kubernetes Cluster::Application Pods::Health Check",
+   "Kubernetes Cluster::Components::JavaEE App"
+  ],
+  [
+   "Kubernetes Cluster::Application Pods::Metrics",
+   "Kubernetes Cluster::Components::JavaEE App"
+  ],
+  [
+   "Kubernetes Cluster::Application Pods::Weather Service",
+   "Kubernetes Cluster::Components::JavaEE App"
+  ],
+  [
+   "Kubernetes Cluster::Components::JavaEE App",
+   "Kubernetes Cluster::Components::Payara Micro"
+  ],
+  [
+   "Kubernetes Cluster::Components::JavaEE App",
+   "Kubernetes Cluster::Components::Weather Data"
+  ],
+  [
+   "Kubernetes Cluster::Control Plane",
+   "Kubernetes Cluster::Application Pods::Health Check"
+  ],
+  [
+   "Kubernetes Cluster::Control Plane",
+   "Kubernetes Cluster::Application Pods::Metrics"
+  ],
+  [
+   "Kubernetes Cluster::Control Plane",
+   "Kubernetes Cluster::Application Pods::Weather Service"
+  ],
+  [
+   "Kubernetes Cluster::Infrastructure::Container Runtime",
+   "Kubernetes Cluster::Application Pods::Health Check"
+  ],
+  [
+   "Kubernetes Cluster::Infrastructure::Container Runtime",
+   "Kubernetes Cluster::Application Pods::Metrics"
+  ],
+  [
+   "Kubernetes Cluster::Infrastructure::Container Runtime",
+   "Kubernetes Cluster::Application Pods::Weather Service"
+  ],
+  [
+   "Kubernetes Cluster::Infrastructure::Host",
+   "Kubernetes Cluster::Infrastructure::Container Runtime"
+  ],
+  [
+   "Kubernetes Cluster::Infrastructure::Reverse Proxy",
+   "Kubernetes Cluster::LoadBalancer"
+  ],
+  [
+   "Kubernetes Cluster::LoadBalancer",
+   "Kubernetes Cluster::Application Pods::Health Check"
+  ],
+  [
+   "Kubernetes Cluster::LoadBalancer",
+   "Kubernetes Cluster::Application Pods::Metrics"
+  ],
+  [
+   "Kubernetes Cluster::LoadBalancer",
+   "Kubernetes Cluster::Application Pods::Weather Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Application Pods": "Application Pods",
+  "Kubernetes Cluster::Components": "Components",
+  "Kubernetes Cluster::Infrastructure": "Infrastructure",
+  "Kubernetes Cluster::Control Plane": "Control Plane",
+  "Kubernetes Cluster::Application Pods::Weather Service": "Weather Service",
+  "Kubernetes Cluster::Application Pods::Health Check": "Health Check",
+  "Kubernetes Cluster::Application Pods::Metrics": "Metrics",
+  "Kubernetes Cluster::LoadBalancer": "LoadBalancer",
+  "Kubernetes Cluster::Components::JavaEE App": "JavaEE App",
+  "Kubernetes Cluster::Components::Weather Data": "Weather Data",
+  "Kubernetes Cluster::Components::Payara Micro": "Payara Micro",
+  "Kubernetes Cluster::Infrastructure::Container Runtime": "Container Runtime",
+  "Kubernetes Cluster::Infrastructure::Reverse Proxy": "Reverse Proxy",
+  "Kubernetes Cluster::Infrastructure::Host": "Host"
+ },
+ "notes": []
+}

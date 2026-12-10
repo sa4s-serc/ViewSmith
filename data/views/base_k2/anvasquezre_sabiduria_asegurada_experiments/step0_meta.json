@@ -1,0 +1,73 @@
+{
+ "key": "anvasquezre_sabiduria_asegurada_experiments",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "policy_guru_architecture.png",
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28418.321,
+ "summary_prompt_tokens": 18091,
+ "summary_completion_tokens": 2401,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18207.917,
+ "codegen_prompt_tokens": 62345,
+ "codegen_completion_tokens": 5942,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/anvasquezre_sabiduria_asegurada_experiments/attempt_1.py\", line 2, in <module>\n    from dot import Digraph\nModuleNotFoundError: No module named 'dot'\n",
+   "prompt_tokens": 19350,
+   "completion_tokens": 1928,
+   "seconds": 8895.4
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/anvasquezre_sabiduria_asegurada_experiments/attempt_2.py\", line 5, in <module>\n    dot.attr(\"fontsize\", \"14\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 270, in attr\n    raise ValueError('attr statement must target graph, node, or edge:'\nValueError: attr statement must target graph, node, or edge: 'fontsize'\n",
+   "prompt_tokens": 21404,
+   "completion_tokens": 2003,
+   "seconds": 5408.525
+  },
+  {
+   "attempt": 3,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "policy_guru_architecture",
+    "policy_guru_architecture.png"
+   ],
+   "image": "policy_guru_architecture.png",
+   "error": "",
+   "prompt_tokens": 21591,
+   "completion_tokens": 2011,
+   "seconds": 3903.992
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "summary": "# Chatbot 101 with AWS Lambda — Technical Analysis Report\n\n## Overview\n\nThis repository is a hands-on serverless chatbot lab built using **AWS Lambda**, **Webex Teams**, and **Python**. It demonstrates the end-to-end pipeline for creating, coding, packaging, and deploying an interactive serverless application that retrieves jokes from an external API and posts them to a Webex Teams room. The system is fully event-driven, with a REST API (API Gateway) serving as the primary trigger.\n\n---\n\n## Key Components & Functionality\n\n### 1. Joke Retrieval (`getJoke`)\n- Fetches a random joke from `icanhazdadjoke.com` via a single `requests.request(\"GET\", ...)` call with the `Accept: application/json` header.\n- Parses the JSON response and extracts the `\"joke\"` field.\n\n### 2. Joke Posting (`postJoke`)\n- Sends a `POST` request to the Webex Teams messages API endpoint.\n- Requires an `Authorization: Bearer <TOKEN>` header and a `Content-Type: application/json` header.\n- Payload includes `roomId` and the joke `text`.\n\n### 3. Main Execution Flow (`main`)\n- Orchestrates the two methods sequentially: `getJoke()` → stores joke → `postJoke(joke)`.\n- Returns a `statusCode=200` response with a JSON body confirming success.\n- Serves as the Lambda entry point (`chatbot.main`).\n\n### 4. Webex Teams Bot Integration\n- Uses a bot access token (Bearer token) obtained from the Cisco Webex Developer Portal.\n- A `roomId` targets the specific Webex Teams space where jokes are posted.\n- Webhooks configured via the Webex Developer Portal can trigger the Lambda function when a user `mentionedMe`.\n\n### 5. Webhook & API Gateway\n- **API Gateway** acts as the HTTP entry point with \"Lambda Proxy integration,\" forwarding incoming requests directly to the `main()` handler.\n- **Webhooks** establish the back-end notification channel, connecting the external event source to the Lambda function.\n\n---\n\n## Files & Their Roles\n\n| File | Role |\n|------|------|\n| `chatbot.py` | Single source of truth; contains the complete Python implementation with `getJoke()`, `postJoke()`, and `main()` functions. |\n| `README.md` | Step-by-step deployment guide covering prerequisites, bot/room setup, dependency management, packaging (`function.zip`), AWS Lambda deployment, API Gateway configuration, and Webhook setup. |\n| `LICENSE` | Permissive Cisco sample code license (MIT-style) with Section 4 (Limitation of Liability). Includes compliance requirements for US export laws and California law. |\n\n---\n\n## Architecture\n\n### Serverless Design\n- **AWS Lambda** serves as the compute layer, triggered by API Gateway.\n- **API Gateway** provides the HTTP entry point using Lambda Proxy integration.\n- **Webex Teams** is both the messaging channel (user-facing output) and the event source (via webhooks).\n\n### Event-Driven Pattern\n- **Webhook event** → triggers API Gateway → invokes `main()` → fetches a joke → posts it to Webex Teams.\n- The Lambda function is **stateless**, fetching a fresh joke on each invocation.\n\n### Design Patterns\n- **Modular functions** (`getJoke`, `postJoke`) for reusability and clarity.\n- **Handler-based entry point** (`main(event, context)`), the standard Lambda pattern.\n- **Configuration via constants** (`ROOMID`, `TOKEN`) for easy updates.\n- **Separation of concerns**: business logic in `chatbot.py`, deployment packaging handled separately, API configuration via AWS console.\n- **Dependency management**: the `requests` library is packaged separately via `pip install --target ./package` and bundled into `function.zip`.\n\n---\n\n## Key Design Considerations\n\n| Aspect | Detail |\n|--------|--------|\n| **Trigger** | API Gateway + Webhook |\n| **Runtime** | Python 3.8 |\n| **External Dependency** | `requests` library (packaged separately) |\n| **Provider** | Cisco Webex Teams API |\n| **Backend** | AWS Lambda |\n| **Deployment** | ZIP-based upload to Lambda |\n| **Security** | Bearer token for API calls; no public exposure |\n\n---\n\n## Summary\n\nThis repository provides a complete, well-documented tutorial for building a serverless chatbot using AWS Lambda and Webex Teams. It covers all critical stages — from **bot creation** through **code development**, **dependency packaging**, **Lambda deployment**, **API Gateway configuration**, and **Webhook setup**. The code is clean, modular, and follows widely adopted serverless design patterns. This serves as a strong reference for understanding how to build and deploy interactive serverless applications with Cisco Webex API integrations.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 6479,
+ "completion_tokens": 2622,
+ "calls": 2,
+ "seconds": 314.604,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

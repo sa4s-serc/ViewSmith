@@ -1,0 +1,553 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "evidently_service",
+   "kind": "service",
+   "parent": 21,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "prediction_service_stream/app.py",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "prediction_service_batch",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "docker_containers",
+   "kind": "deployment_resource",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "postgresql",
+   "kind": "database",
+   "parent": 22,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "mongodb",
+   "kind": "database",
+   "parent": 22,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "kaggle_api",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "prometheus",
+   "kind": "external_service",
+   "parent": 21,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "nginx",
+   "kind": "service",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "prefect_orchestrator",
+   "kind": "deployment_resource",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "grafana",
+   "kind": "external_service",
+   "parent": 21,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "mlflow_tracking",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "data_ingestion",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "model_training",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "mlflow_registry",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "c16",
+   "name": "s3_bucket",
+   "kind": "external_service",
+   "parent": 22,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "data_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "model_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 19,
+   "key": "g19",
+   "name": "orchestration_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 20,
+   "key": "g20",
+   "name": "deployment_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 21,
+   "key": "g21",
+   "name": "observability_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 22,
+   "key": "g22",
+   "name": "storage_layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 13,
+   "to": 7,
+   "kind": "uses",
+   "label": "downloads dataset",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "kind": "uses",
+   "label": "tracks experiments",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 15,
+   "kind": "uses",
+   "label": "registers models",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "kind": "uses",
+   "label": "orchestrates training",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "orchestrates batch",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "reverse proxy",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "reverse proxy",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "kind": "uses",
+   "label": "routes to containers",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "connects to DB",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "connects to DB",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "connects to metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "kind": "uses",
+   "label": "connects to viz",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "kind": "uses",
+   "label": "connects to tracking",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 15,
+   "kind": "uses",
+   "label": "connects to registry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 16,
+   "kind": "uses",
+   "label": "connects to artifacts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "reads metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "visualizes",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "monitors streaming",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "monitors batch",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "kind": "uses",
+   "label": "tracks batch",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 15,
+   "kind": "uses",
+   "label": "registers batch",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "stores metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 13,
+   "to": 7,
+   "label": "downloads dataset"
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "label": "tracks experiments"
+  },
+  {
+   "from": 14,
+   "to": 15,
+   "label": "registers models"
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "label": "orchestrates training"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "orchestrates batch"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "reverse proxy"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "reverse proxy"
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "label": "routes to containers"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "connects to DB"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "connects to DB"
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "label": "connects to metrics"
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "label": "connects to viz"
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "label": "connects to tracking"
+  },
+  {
+   "from": 9,
+   "to": 15,
+   "label": "connects to registry"
+  },
+  {
+   "from": 9,
+   "to": 16,
+   "label": "connects to artifacts"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "reads metrics"
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "label": "visualizes"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "monitors streaming"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "monitors batch"
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "label": "tracks batch"
+  },
+  {
+   "from": 3,
+   "to": 15,
+   "label": "registers batch"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "stores metadata"
+  },
+  {
+   "from": 13,
+   "to": 7,
+   "label": "downloads data"
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "label": "tracks experiments"
+  }
+ ]
+}

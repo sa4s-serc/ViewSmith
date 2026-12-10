@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+autonumber
+hide footbox
+participant "anubis client" as E6 <<client>>
+participant "BFF (backend-for-frontend) service" as E7 <<server>>
+participant "fetcher" as E1 <<service>>
+participant "executor" as E2 <<service>>
+participant "Kafka (MSK)" as E4 <<queue>>
+participant "watcher" as E3 <<service>>
+participant "Elasticsearch" as E5 <<database>>
+participant "CloudWatch" as E8 <<external service>>
+participant "Prometheus" as E9 <<external service>>
+E6 -> E7 : submit descriptor / monitor status / get
+E7 -> E1 : orchestrate dataset download
+E7 -> E2 : launch and manage benchmark job
+E1 -> E4 : publish job events
+E2 -> E4 : publish job events
+E3 -> E4 : consume job events for status updates
+E2 -> E5 : store and index benchmark run logs
+E1 -> E8 : export user-defined metrics
+E2 -> E8 : export user-defined metrics
+E3 -> E8 : monitor run metrics
+E2 -> E9 : operational metrics for dashboards and
+E3 -> E9 : alerting
+@enduml

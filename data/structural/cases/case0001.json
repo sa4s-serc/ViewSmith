@@ -1,0 +1,40 @@
+{
+ "view_context": "Repository Name: jkahn117/aws-news; Concern: general; Behavior: dynamic; Granularity: medium; Components Nature: technologies, DBs, steps; Connectors Nature: dependencies, communication; Architecture Scope: entire; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Static Site Hosting (Amplify Console)",
+  "r3": "Content API (API Gateway)",
+  "r4": "Content Serving (Lambda)",
+  "r5": "Content Bucket* (S3)",
+  "r6": "Blogs Table* (DynamoDB)",
+  "r7": "Articles Table* (DynamoDB)",
+  "r8": "Data API* (AWS AppSync)",
+  "r9": "VPC::ElastiCache Integration (Lambda)",
+  "r10": "VPC::Cache (ElastiCache)",
+  "r11": "VPC::Event Processor (Lambda)",
+  "r12": "Web Analytics* (Pinpoint)",
+  "r13": "Event Stream (Kinesis Firehose)",
+  "r14": "Event Bucket (S3)",
+  "r15": "AWS Step Functions workflow::Load Blogs (Lambda)",
+  "r16": "AWS Step Functions workflow::Process Blog (Lambda)",
+  "r17": "Process Article Image (Lambda)",
+  "r18": "Publish to AppSync (Lambda)",
+  "r19": "Publish to ElastiCache (Lambda)",
+  "r20": "Events (EventBridge)"
+ },
+ "generated_entities": {
+  "p1": "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+  "p2": "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+  "p3": "Ingestion Orchestrator::Ingestion Workers",
+  "p4": "Data Plane & Serving::Amazon DynamoDB (Blogs Table)",
+  "p5": "Data Plane & Serving::Amazon S3",
+  "p6": "Data Plane & Serving::Amazon EventBridge",
+  "p7": "Data Plane & Serving::Content Serving Function",
+  "p8": "Data Plane & Serving::ElastiCache Article Integration…",
+  "p9": "Data Plane & Serving::Content Store",
+  "p10": "Client & Analytics::Analytics Stream Processor Function",
+  "p11": "Client & Analytics::Next.js Frontend",
+  "p12": "Client & Analytics::User",
+  "p13": "Infrastructure Management::AWS CloudFormation"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "hyeonsangjeon_youtube-dl-nas",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 4567.921,
+ "summary_prompt_tokens": 72561,
+ "summary_completion_tokens": 4682,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4133.092,
+ "codegen_prompt_tokens": 74620,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22041,
+   "completion_tokens": 4096,
+   "seconds": 1912.91
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Node, Edge, Component\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 26258,
+   "completion_tokens": 4096,
+   "seconds": 1328.947
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_3.py\", line 390\n    from diagrams.aws.compute\n                             ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26321,
+   "completion_tokens": 4096,
+   "seconds": 891.235
+  }
+ ]
+}

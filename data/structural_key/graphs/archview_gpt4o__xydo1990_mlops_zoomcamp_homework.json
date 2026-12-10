@@ -1,0 +1,156 @@
+{
+ "nodes": [
+  "Data Exploration",
+  "Model Training",
+  "Experiment Tracking & Model Registry",
+  "Model Deployment",
+  "Workflow Orchestration",
+  "Model Monitoring",
+  "Batch and Stream Serving",
+  "Testing & CI/CD",
+  "Artifact Storage",
+  "Database",
+  "Data Exploration::Jupyter Notebooks",
+  "Model Training::get_data.py",
+  "Model Training::train_model.py",
+  "Model Training::MLflow",
+  "Experiment Tracking & Model Registry::Experiments",
+  "Experiment Tracking & Model Registry::Model Registry",
+  "Model Deployment::Docker",
+  "Model Deployment::ECR",
+  "Workflow Orchestration::Prefect",
+  "Model Monitoring::Evidently",
+  "Model Monitoring::Grafana",
+  "Batch and Stream Serving::Batch Prediction",
+  "Batch and Stream Serving::Streaming Prediction",
+  "Testing & CI/CD::GitHub Actions",
+  "Artifact Storage::AWS S3",
+  "Database::PostgreSQL"
+ ],
+ "entity_nodes": [
+  "Data Exploration::Jupyter Notebooks",
+  "Model Training::get_data.py",
+  "Model Training::train_model.py",
+  "Model Training::MLflow",
+  "Experiment Tracking & Model Registry::Experiments",
+  "Experiment Tracking & Model Registry::Model Registry",
+  "Model Deployment::Docker",
+  "Model Deployment::ECR",
+  "Workflow Orchestration::Prefect",
+  "Model Monitoring::Evidently",
+  "Model Monitoring::Grafana",
+  "Batch and Stream Serving::Batch Prediction",
+  "Batch and Stream Serving::Streaming Prediction",
+  "Testing & CI/CD::GitHub Actions",
+  "Artifact Storage::AWS S3",
+  "Database::PostgreSQL"
+ ],
+ "grouping_nodes": [
+  "Data Exploration",
+  "Model Training",
+  "Experiment Tracking & Model Registry",
+  "Model Deployment",
+  "Workflow Orchestration",
+  "Model Monitoring",
+  "Batch and Stream Serving",
+  "Testing & CI/CD",
+  "Artifact Storage",
+  "Database"
+ ],
+ "edges": [
+  [
+   "Artifact Storage::AWS S3",
+   "Database::PostgreSQL"
+  ],
+  [
+   "Batch and Stream Serving::Batch Prediction",
+   "Model Monitoring::Evidently"
+  ],
+  [
+   "Batch and Stream Serving::Streaming Prediction",
+   "Model Monitoring::Evidently"
+  ],
+  [
+   "Data Exploration::Jupyter Notebooks",
+   "Model Training::get_data.py"
+  ],
+  [
+   "Experiment Tracking & Model Registry::Experiments",
+   "Experiment Tracking & Model Registry::Model Registry"
+  ],
+  [
+   "Experiment Tracking & Model Registry::Model Registry",
+   "Model Deployment::Docker"
+  ],
+  [
+   "Model Deployment::Docker",
+   "Artifact Storage::AWS S3"
+  ],
+  [
+   "Model Deployment::Docker",
+   "Batch and Stream Serving::Batch Prediction"
+  ],
+  [
+   "Model Deployment::Docker",
+   "Batch and Stream Serving::Streaming Prediction"
+  ],
+  [
+   "Model Monitoring::Evidently",
+   "Model Monitoring::Grafana"
+  ],
+  [
+   "Model Training::MLflow",
+   "Experiment Tracking & Model Registry::Experiments"
+  ],
+  [
+   "Model Training::get_data.py",
+   "Model Training::train_model.py"
+  ],
+  [
+   "Model Training::train_model.py",
+   "Model Deployment::ECR"
+  ],
+  [
+   "Model Training::train_model.py",
+   "Model Training::MLflow"
+  ],
+  [
+   "Testing & CI/CD::GitHub Actions",
+   "Model Deployment::Docker"
+  ],
+  [
+   "Workflow Orchestration::Prefect",
+   "Batch and Stream Serving::Batch Prediction"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Exploration": "Data Exploration",
+  "Model Training": "Model Training",
+  "Experiment Tracking & Model Registry": "Experiment Tracking & Model Registry",
+  "Model Deployment": "Model Deployment",
+  "Workflow Orchestration": "Workflow Orchestration",
+  "Model Monitoring": "Model Monitoring",
+  "Batch and Stream Serving": "Batch and Stream Serving",
+  "Testing & CI/CD": "Testing & CI/CD",
+  "Artifact Storage": "Artifact Storage",
+  "Database": "Database",
+  "Data Exploration::Jupyter Notebooks": "Jupyter Notebooks",
+  "Model Training::get_data.py": "get_data.py",
+  "Model Training::train_model.py": "train_model.py",
+  "Model Training::MLflow": "MLflow",
+  "Experiment Tracking & Model Registry::Experiments": "Experiments",
+  "Experiment Tracking & Model Registry::Model Registry": "Model Registry",
+  "Model Deployment::Docker": "Docker",
+  "Model Deployment::ECR": "ECR",
+  "Workflow Orchestration::Prefect": "Prefect",
+  "Model Monitoring::Evidently": "Evidently",
+  "Model Monitoring::Grafana": "Grafana",
+  "Batch and Stream Serving::Batch Prediction": "Batch Prediction",
+  "Batch and Stream Serving::Streaming Prediction": "Streaming Prediction",
+  "Testing & CI/CD::GitHub Actions": "GitHub Actions",
+  "Artifact Storage::AWS S3": "AWS S3",
+  "Database::PostgreSQL": "PostgreSQL"
+ },
+ "notes": []
+}

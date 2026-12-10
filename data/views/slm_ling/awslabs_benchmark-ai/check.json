@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 14,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop prometheus: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (21 arrows for 14 nodes): dropped 'kafka-utils-service' -use-> 'aws'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'watcher-service' -use-> 'prometheus-kafka-topic-exporter'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'metrics-pusher-service' -use-> 'prometheus-kafka-topic-exporter'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'kafka-utils-service' -use-> 'CodePipeline'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'fetcher-service' -use-> 'aws'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'cloudwatch-exporter' -use-> 'aws'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'metrics-pusher-service' -use-> 'kubernetes'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'watcher-service' -use-> 'aws'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'cloudwatch-exporter' -use-> 'kubernetes'"
+ ]
+}

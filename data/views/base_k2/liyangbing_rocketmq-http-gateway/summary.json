@@ -1,0 +1,34 @@
+{
+ "summary": "# RocketMQ HTTP Gateway — Repository Analysis Report\n\n## Overview\n\n**Project:** `liyangbing/rocketmq-http-gateway` — a multi-module message gateway that centralizes RocketMQ connectivity behind an HTTP API, addressing the operational burden of managing many direct client connections (particularly the HTTP push model).\n\n**Technology:** Multi-module Maven project (`org.apache.rocketmq:rocketmq-gateway:1.0-SNAPSHOT`), Java 8, Spring 4.3, Netty 4.1, RocketMQ 4.6.1, Fastjson 1.2.58.\n\n**Design principle:** Clients talk only to the gateway over HTTP; the gateway owns the consumer groups (named by app) and forwards messages via configurable push callbacks or pull.\n\n---\n\n## Module Structure\n\n| Module | Role |\n|---|---|\n| `rocketmq-gateway-common` | Shared config (`GatewayConfig`), DTOs (`MessageEntity`, produce/consume request-response pairs), `Service` lifecycle base, `HttpClients` (pooled HTTP), `NamedThreadFactory`, serializable `URL` parser, `Subscription` model |\n| `rocketmq-gateway-transport` | Netty HTTP server (`NettyGatewayServer`), `RequestDecoder`/`ResponseEncoder` (FastJSON), `RequestValidator`, `RequestProcessor` interface |\n| `rocketmq-gateway-processor` | Business logic: `ProducerManager`, `ConsumerManager`, `HttpMessageListenerConcurrently` (push), `SubscriptionChangeWatcher`, `HttpExecutor` |\n| `rocketmq-gateway-server` | Spring entry point (`Launcher` + `spring.xml`), `gateway.properties`, `log4j.properties`, packaging (assembly → single bundle `rocketmq-gateway`), `launch.sh`/`start.sh`/`stop.sh` |\n| `rocketmq-gateway-benchmark` | Stub — only a `pom.xml` |\n\n---\n\n## Key Architectures\n\n**1. Request flow (production):** Client `POST /gateway` → Netty pipeline (`IdleStateHandler` → codec/aggregator → `RequestDecoder` → `ResponseEncoder` → `GatewayLoggingHandler` → `RequestValidator` → `NettyServerHandler`) → validated by a bounded `ThreadPoolExecutor` → `ProducerManager` → RocketMQ via `DefaultMQProducer`.\n\n- Headers: `App` (used as consumer group name), `Topic`, `Request-ID`, `One-Way`, `Orderly-Sharding-Key`; JSON body carries `key` + `body`.\n- Validation: POST-only; non-blank `App`/`Topic`/`Request-ID`.\n- Response echoes `App`/`Topic`/`Request-ID`; JSON has `Status` (`OK`, `BAD_REQUEST`, `EXCEPTION`, `TOO_MANY_REQ`) and `MsgId`.\n- **Overload protection:** `RejectedExecutionException` → HTTP 501 + `TOO_MANY_REQ`.\n\n**2. Consumption (push):** `ConsumerManager` creates one `DefaultMQPushConsumer` per app (nameserver from `gateway.properties`). On message receipt, `HttpMessageListenerConcurrently` POSTs the message as JSON to the subscriber's callback URL with headers (`App`, `Topic`, `Tag`, `Key`); callback responses are only logged.\n\n**3. Configuration:** `gateway.properties` (classpath: `conf/gateway.properties`) overrides `GatewayConfig` defaults — listen port 8081, pool sizes (900 connections, 300/route), timeouts, thread pools.\n\n**4. Lifecycle patterns:** `Service` base class (`start/stop/willStop`, state machine `WILL_START → STARTING → STARTED/START_FAILED`, thread-safe) used by `NettyGatewayServer`, `ProducerManager`, `InternalConsumer`. Spring (non-Boot) wires beans via `spring.xml` with `ClassPathXmlApplicationContext`; `Launcher` blocks on a `CountDownLatch`.\n\n---\n\n## Important Design Points\n\n- **`ProducerManager`** — per-app `DefaultMQProducer` with `ProducerWrapper` (tracks `lastActiveNanoTime`); per-app `ReentrantLock`; validates app/topic subscription before sending; `IdleProducerMonitorThread` closes producers idle > 1 day.\n- **`ConsumerManager`** — per-app `InternalConsumer`; subscription add/remove via diffs on `List<Subscription>`.\n- **`RequestProcessor`** interface decouples transport from business logic.\n- **Factory bean** (`httpClients` → `create()` → `httpClient`) for thread-safe pooled HTTP.\n- **Config + Spring placeholders** replace environment-variable handling.\n\n---\n\n## Notable Issues & Caveats\n\n1. **`SubscriptionChangeWatcher` is demo-only** — hardcoded sample subscriptions; no admin REST endpoint in this snapshot for production subscription management.\n2. **Mixed namespaces:** `NettyGatewayServer` references `com.alibaba.rocketmq.gateway.transport.util.TransportUtils` (from RocketMQ 4.x upstream) while the rest of the code uses `org.apache.rocketmq` — copy/paste residue from Alibaba's RocketMQ gateway.\n3. **Dependency hygiene (legacy):** RocketMQ 4.6.1, Netty 4.1.x, Spring 4.3, JDK 8 target, Fastjson **1.2.58** (old, has known serialization vulnerabilities — should be replaced with Jackson).\n4. **Operational fragility:** `start.sh` sleeps only 5s; `stop.sh` uses `ps -ef | grep` + `kill -9` (can kill unrelated processes); `launch.sh` hides errors with `>/dev/null 2>&1` + `nohup`.\n5. **Logging config ambiguity:** `log4j.properties` uses log4j 1.x `#`-comment format despite slf4j/log4j2 on the classpath — check runtime wiring.\n6. **Code-quality nits:** double `synchronized (this)` in `HttpClients.create()`; `MessageConsumerEntity.equals()` compares only `app`/`topic`; JSON parse exceptions in `RequestDecoder` still add the (possibly partial) request; `HttpMessageListenerConcurrently` builds a log object per message rather than per batch; `NettyConnectionManageHandler` is a mostly pass-through.\n\n**Bottom line:** a coherent, Netty-based single control plane with sensible lifecycle management and overload protection, but with demo-grade subscription management, mixed package names, legacy dependencies (notably vulnerable Fastjson), and fragile shell scripts.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 28369,
+ "completion_tokens": 5243,
+ "calls": 2,
+ "seconds": 6821.356,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

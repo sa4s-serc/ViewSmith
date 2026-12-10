@@ -1,0 +1,71 @@
+{
+ "key": "gapfish_deployer",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 44,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 44 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 45,
+ "summary_seconds": 5843.928,
+ "summary_prompt_tokens": 1858156,
+ "summary_completion_tokens": 57761,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3307.657,
+ "codegen_prompt_tokens": 74721,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/gapfish_deployer/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22093,
+   "completion_tokens": 4096,
+   "seconds": 1527.802
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/gapfish_deployer/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26325,
+   "completion_tokens": 4096,
+   "seconds": 1219.625
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/gapfish_deployer/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26303,
+   "completion_tokens": 4096,
+   "seconds": 560.23
+  }
+ ]
+}

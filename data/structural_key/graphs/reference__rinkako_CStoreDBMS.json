@@ -1,0 +1,225 @@
+{
+ "nodes": [
+  "DBInterface::DBController",
+  "DBInterface::DBConnectionPool",
+  "DBCompiler::IBridge",
+  "DBCompiler::CSDatabase",
+  "DBCompiler::ISyntaxParser",
+  "DBCompiler::Pile",
+  "DBCompiler::DBCProxy",
+  "DBCompiler::LL1SyntaxParser",
+  "DBCompiler::LL1SyntaxParserMap",
+  "DBCompiler::LexicalAnalyzer",
+  "DBCompiler::CandidateFunction",
+  "DBCompiler::TokenStream",
+  "DBCompiler::SyntaxTreeNode",
+  "DBCompiler::Token",
+  "DBCompiler::DBCBase",
+  "DBEngine::FileManager",
+  "DBEngine::DBTransaction",
+  "DBEngine::TableManager",
+  "DBEngine::DBAllocator",
+  "DBEngine::DBLock",
+  "DBEngine::DBTable",
+  "DBBase::DBBase",
+  "DBBase::DBCommonUtils",
+  "DBBase::DBObject",
+  "DBBase::StringBuilder",
+  "DBInterface",
+  "DBCompiler",
+  "DBEngine",
+  "DBBase"
+ ],
+ "entity_nodes": [
+  "DBInterface::DBController",
+  "DBInterface::DBConnectionPool",
+  "DBCompiler::IBridge",
+  "DBCompiler::CSDatabase",
+  "DBCompiler::ISyntaxParser",
+  "DBCompiler::Pile",
+  "DBCompiler::DBCProxy",
+  "DBCompiler::LL1SyntaxParser",
+  "DBCompiler::LL1SyntaxParserMap",
+  "DBCompiler::LexicalAnalyzer",
+  "DBCompiler::CandidateFunction",
+  "DBCompiler::TokenStream",
+  "DBCompiler::SyntaxTreeNode",
+  "DBCompiler::Token",
+  "DBCompiler::DBCBase",
+  "DBEngine::FileManager",
+  "DBEngine::DBTransaction",
+  "DBEngine::TableManager",
+  "DBEngine::DBAllocator",
+  "DBEngine::DBLock",
+  "DBEngine::DBTable",
+  "DBBase::DBBase",
+  "DBBase::DBCommonUtils",
+  "DBBase::DBObject",
+  "DBBase::StringBuilder"
+ ],
+ "grouping_nodes": [
+  "DBInterface",
+  "DBCompiler",
+  "DBEngine",
+  "DBBase"
+ ],
+ "edges": [
+  [
+   "DBBase::DBBase",
+   "DBBase::DBCommonUtils"
+  ],
+  [
+   "DBBase::DBBase",
+   "DBBase::DBObject"
+  ],
+  [
+   "DBBase::StringBuilder",
+   "DBBase::DBObject"
+  ],
+  [
+   "DBCompiler",
+   "DBBase"
+  ],
+  [
+   "DBCompiler::CSDatabase",
+   "DBCompiler::DBCProxy"
+  ],
+  [
+   "DBCompiler::CSDatabase",
+   "DBEngine::FileManager"
+  ],
+  [
+   "DBCompiler::CandidateFunction",
+   "DBCompiler::SyntaxTreeNode"
+  ],
+  [
+   "DBCompiler::CandidateFunction",
+   "DBCompiler::Token"
+  ],
+  [
+   "DBCompiler::IBridge",
+   "DBCompiler::CSDatabase"
+  ],
+  [
+   "DBCompiler::IBridge",
+   "DBCompiler::Pile"
+  ],
+  [
+   "DBCompiler::IBridge",
+   "DBEngine::DBTransaction"
+  ],
+  [
+   "DBCompiler::LL1SyntaxParser",
+   "DBCompiler::ISyntaxParser"
+  ],
+  [
+   "DBCompiler::LL1SyntaxParser",
+   "DBCompiler::LL1SyntaxParserMap"
+  ],
+  [
+   "DBCompiler::LL1SyntaxParser",
+   "DBCompiler::LexicalAnalyzer"
+  ],
+  [
+   "DBCompiler::LL1SyntaxParser",
+   "DBCompiler::TokenStream"
+  ],
+  [
+   "DBCompiler::LL1SyntaxParserMap",
+   "DBCompiler::CandidateFunction"
+  ],
+  [
+   "DBCompiler::LexicalAnalyzer",
+   "DBCompiler::Token"
+  ],
+  [
+   "DBCompiler::LexicalAnalyzer",
+   "DBCompiler::TokenStream"
+  ],
+  [
+   "DBCompiler::Pile",
+   "DBCompiler::DBCProxy"
+  ],
+  [
+   "DBCompiler::Pile",
+   "DBCompiler::LL1SyntaxParser"
+  ],
+  [
+   "DBCompiler::SyntaxTreeNode",
+   "DBCompiler::DBCBase"
+  ],
+  [
+   "DBCompiler::Token",
+   "DBCompiler::DBCBase"
+  ],
+  [
+   "DBCompiler::TokenStream",
+   "DBCompiler::Token"
+  ],
+  [
+   "DBEngine",
+   "DBBase"
+  ],
+  [
+   "DBEngine::FileManager",
+   "DBEngine::DBAllocator"
+  ],
+  [
+   "DBEngine::FileManager",
+   "DBEngine::TableManager"
+  ],
+  [
+   "DBEngine::TableManager",
+   "DBEngine::DBLock"
+  ],
+  [
+   "DBEngine::TableManager",
+   "DBEngine::DBTable"
+  ],
+  [
+   "DBInterface::DBConnectionPool",
+   "DBCompiler::IBridge"
+  ],
+  [
+   "DBInterface::DBConnectionPool",
+   "DBEngine::DBTransaction"
+  ],
+  [
+   "DBInterface::DBController",
+   "DBInterface::DBConnectionPool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBInterface::DBController": "DBController",
+  "DBInterface::DBConnectionPool": "DBConnectionPool",
+  "DBCompiler::IBridge": "IBridge",
+  "DBCompiler::CSDatabase": "CSDatabase",
+  "DBCompiler::ISyntaxParser": "ISyntaxParser",
+  "DBCompiler::Pile": "Pile",
+  "DBCompiler::DBCProxy": "DBCProxy",
+  "DBCompiler::LL1SyntaxParser": "LL1SyntaxParser",
+  "DBCompiler::LL1SyntaxParserMap": "LL1SyntaxParserMap",
+  "DBCompiler::LexicalAnalyzer": "LexicalAnalyzer",
+  "DBCompiler::CandidateFunction": "CandidateFunction",
+  "DBCompiler::TokenStream": "TokenStream",
+  "DBCompiler::SyntaxTreeNode": "SyntaxTreeNode",
+  "DBCompiler::Token": "Token",
+  "DBCompiler::DBCBase": "DBCBase",
+  "DBEngine::FileManager": "FileManager",
+  "DBEngine::DBTransaction": "DBTransaction",
+  "DBEngine::TableManager": "TableManager",
+  "DBEngine::DBAllocator": "DBAllocator",
+  "DBEngine::DBLock": "DBLock",
+  "DBEngine::DBTable": "DBTable",
+  "DBBase::DBBase": "DBBase",
+  "DBBase::DBCommonUtils": "DBCommonUtils",
+  "DBBase::DBObject": "DBObject",
+  "DBBase::StringBuilder": "StringBuilder",
+  "DBInterface": "DBInterface",
+  "DBCompiler": "DBCompiler",
+  "DBEngine": "DBEngine",
+  "DBBase": "DBBase"
+ },
+ "notes": []
+}

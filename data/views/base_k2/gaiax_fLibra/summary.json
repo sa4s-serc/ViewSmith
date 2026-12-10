@@ -1,0 +1,34 @@
+{
+ "summary": "# FLibra: Hybrid Flea Market dApp — Consolidated Architecture Report\n\n## Overview\n\nFLibra is a **flea market dApp** built by GAIaX that uniquely combines two blockchain ecosystems: **Libra (Move)** for payment escrow and **Ethereum (private Clique PoA chain)** for contract logic and item state management. User/item state is stored in **Firebase Firestore**, **Elasticsearch** provides search, and **IPFS** serves as content storage for item photos. The frontend is a **Nuxt.js (Vue 2)** application.\n\n---\n\n## Architecture: Why Two Chains?\n\nFLibra uses a deliberate **hybrid/multi-chain design**:\n\n- **Ethereum contracts** handle *logical state*: item lifecycle (post → selling → delivered), ownership transfer, and reviews\n- **Libra** handles *payments*: coins are escrowed to a contract address at purchase and released to the seller upon delivery\n\nThis separation lets the dApp avoid heavy asset logic on a single chain — Libra hosts funds, Ethereum tracks the item lifecycle. Libra also powers identity via HD wallet derivation (mnemonic → Ethereum private key through BIP39/BIP32 path `m/44'/60'/0'/0/0`), enabling single sign-on across chains.\n\n---\n\n## Core Components\n\n### Ethereum Contracts (Truffle)\n\n| Contract | Responsibility |\n|----------|----------------|\n| `FLibra.sol` | Main escrow contract: `postItem`, `purchaseItem`, `itemDelivered`, `writeReviewToSeller/Purchaser`. Tracks item states, seller/purchaser addresses, user info, reviews |\n| `ItemDetail.sol` | Stores item metadata (name, photo URI/CID, price, detail, category, condition); owner can edit/delete items via redeployment |\n| `Migrations.sol` | Standard Truffle migration scaffolding |\n\nA notable pattern: **each item deploys its own `ItemDetail` contract**, with photo URIs pointing to IPFS CIDs — decentralized content addressing as the data plane.\n\n### Libra Escrow Flow\n\n1. Buyer pays Libra coins → transferred to a **hardcoded escrow Libra address** (`cbab555b...`) upon purchase\n2. Item marked delivered → `itemDelivered()` on Ethereum triggers **simultaneous** Libra coin release to seller\n3. A Libra balance check with a **fallback dialog** guards against network issues\n\n---\n\n## Frontend (Nuxt.js + Vuex)\n\nKey pages and their roles:\n\n| Page | Function |\n|------|----------|\n| `index.vue` | Home: search bar, on-sale item list, \"Sell\" button |\n| `ItemPost.vue` | Upload photo to IPFS, deploy `ItemDetail` contract (bytecode fetched from IPFS), call `postItem` |\n| `itemDetail/_id.vue` | Purchase (Libra escrow transfer), edit (re-deploy contract), delete flows |\n| `PurchaseItemsList.vue` / `PostItemsList.vue` | View purchase history / manage own listings |\n| `myPage.vue` | Profile: Libra balance, posts, purchases, reviews |\n| `ReviewItem.vue` | Show seller/purchaser ratings with averages |\n| `category/_id.vue` | Category-filtered listing (direct Firestore read, bypasses ES) |\n| `search.vue` | Full-text search (see store-and-forward pattern below) |\n| `HeaderBar.vue` | Navigation: create wallet, sign in/out, my page |\n\nSupporting plugins: `web3.js` (initializes Web3 + FLibra contract), `ipfs.js` (Infura-based IPFS client), and `store/user.js` (session state: Libra address, mnemonic, Ethereum private key — persisted via `localStorage`).\n\n---\n\n## Data Layer: Firestore + Elasticsearch\n\n**Firestore is the authoritative state store** — item lists, purchase/delivery status, review flags, user docs, and search request/response docs. It drives all search infrastructure through `onSnapshot` listeners in the `Elasticsearch/` layer:\n\n- **`Registration.js`** — Indexes new items when `ES_STATE == 'Not yet'`\n- **`Search.js`** — Reads queries from a `search_request` collection, executes ES search, writes results to `search_response`\n- **`DeleteItem.js`** — Removes sold items from the ES index when `ES_STATE == 'Item sold'`\n\n**Store-and-forward search**: the client writes a query doc into Firestore, a background listener executes the ES search asynchronously, and results are polled — decoupling request creation from execution. `Elasticsearch/app.js` orchestrates this with a ping loop + listener initialization.\n\n---\n\n## Notable Design Patterns & Risks\n\n### Patterns\n- **Event-driven state sync**: Firestore pushes changes to Elasticsearch (Firestore = source of truth, ES = searchable replica)\n- **Runtime contract deployment**: `ItemPost.vue` fetches bytecode from IPFS and deploys per item\n- **Flag-heavy lifecycle tracking**: `selling`, `preparedForDelivery`, `delivered`, `sellerReview`, `purchaserReview` booleans track state; contract writes are mirrored to Firestore\n\n### Security & Operational Concerns\n- **Hardcoded Libra escrow address** in `itemDetail/_id.vue` — a single point of compromise would redirect all escrowed funds\n- **Sample secrets shipped in repo**: `.env.sample` files include hardcoded mnemonics and API keys (labeled as samples, but still a dangerous pattern)\n- **State duplication**: multiple flags across Ethereum, Firestore, and ES create consistency-surface risks, though the design uses Firestore as the single source of truth to mitigate drift\n\n---\n\n## Summary\n\nFLibra is a well-architected multi-chain marketplace: **Ethereum for logic, Libra for escrow payments, Firestore as source of truth, Elasticsearch as searchable replica, IPFS for item content**. Its event-driven sync pattern and store-and-forward search are the standout design elements, but the hardcoded escrow address and shipped sample secrets warrant remediation before production use.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 30977,
+ "completion_tokens": 2858,
+ "calls": 2,
+ "seconds": 28429.811,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

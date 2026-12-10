@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "Mobile & Firmware",
+  "Cloud Backend",
+  "Mobile & Firmware::iBeacon DA14531",
+  "Mobile & Firmware::Nodle Mobile App",
+  "Cloud Backend::API Gateway",
+  "Cloud Backend::Beacon Handler",
+  "Cloud Backend::Beacon Data Store",
+  "Cloud Backend::getBeaconInformation.py",
+  "Cloud Backend::Hardware Files"
+ ],
+ "entity_nodes": [
+  "Mobile & Firmware::iBeacon DA14531",
+  "Mobile & Firmware::Nodle Mobile App",
+  "Cloud Backend::API Gateway",
+  "Cloud Backend::Beacon Handler",
+  "Cloud Backend::Beacon Data Store",
+  "Cloud Backend::getBeaconInformation.py",
+  "Cloud Backend::Hardware Files"
+ ],
+ "grouping_nodes": [
+  "Mobile & Firmware",
+  "Cloud Backend"
+ ],
+ "edges": [
+  [
+   "Cloud Backend::API Gateway",
+   "Cloud Backend::Beacon Handler"
+  ],
+  [
+   "Cloud Backend::Beacon Data Store",
+   "Cloud Backend::getBeaconInformation.py"
+  ],
+  [
+   "Cloud Backend::Beacon Handler",
+   "Cloud Backend::Beacon Data Store"
+  ],
+  [
+   "Cloud Backend::Hardware Files",
+   "Mobile & Firmware::iBeacon DA14531"
+  ],
+  [
+   "Mobile & Firmware::Nodle Mobile App",
+   "Cloud Backend::API Gateway"
+  ],
+  [
+   "Mobile & Firmware::iBeacon DA14531",
+   "Mobile & Firmware::Nodle Mobile App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Mobile & Firmware": "Mobile & Firmware",
+  "Cloud Backend": "Cloud Backend",
+  "Mobile & Firmware::iBeacon DA14531": "iBeacon DA14531",
+  "Mobile & Firmware::Nodle Mobile App": "Nodle Mobile App",
+  "Cloud Backend::API Gateway": "API Gateway",
+  "Cloud Backend::Beacon Handler": "Beacon Handler",
+  "Cloud Backend::Beacon Data Store": "Beacon Data Store",
+  "Cloud Backend::getBeaconInformation.py": "getBeaconInformation.py",
+  "Cloud Backend::Hardware Files": "Hardware Files"
+ },
+ "notes": []
+}

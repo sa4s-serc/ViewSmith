@@ -1,0 +1,29 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 13,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Action Plugin: no connections and no files",
+  "break containment cycle at WBC Framework"
+ ],
+ "tidy": [
+  "V2 budget (20 arrows for 13 nodes): dropped 'Config Files' -stores parameters-> 'External Systems'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Safety Layers' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'State Estimator' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'DCM Controller' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'External Systems' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Safety Layers' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Joint Safety Checks' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Foot Contact Monitor' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Estimator Parameters' -uses parameters-> 'Config Files'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'DCM Controller' -communicates with robot hardware-> 'External Systems'"
+ ]
+}

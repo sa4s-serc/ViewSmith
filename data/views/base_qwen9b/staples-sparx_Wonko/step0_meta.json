@@ -1,0 +1,69 @@
+{
+ "key": "staples-sparx_Wonko",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 3355.584,
+ "summary_prompt_tokens": 35081,
+ "summary_completion_tokens": 3437,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2409.355,
+ "codegen_prompt_tokens": 59784,
+ "codegen_completion_tokens": 3482,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/staples-sparx_Wonko/attempt_1.py\", line 86\n    prometheus_endpoint <== management_api\n                          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19081,
+   "completion_tokens": 1112,
+   "seconds": 906.449
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/staples-sparx_Wonko/attempt_2.py\", line 90\n    prometheus_endpoint <== management_api\n                          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20312,
+   "completion_tokens": 1190,
+   "seconds": 888.441
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/staples-sparx_Wonko/attempt_3.py\", line 89\n    prometheus_endpoint <== management_api\n                          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20391,
+   "completion_tokens": 1180,
+   "seconds": 614.465
+  }
+ ]
+}

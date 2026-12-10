@@ -1,0 +1,28 @@
+{
+ "view_context": "Repository Name: alexprut/earth-defender; Concern: connectivity; Behavior: static; Granularity: high; Components Nature: servers, clients, network_components; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client (browser)",
+  "r2": "Client (browser) #2",
+  "r3": "Client (browser) #3",
+  "r4": "DNS",
+  "r5": "WebServer (game assets, html css, js, ...)",
+  "r6": "WebServer (game assets, html css, js, ...) #2",
+  "r7": "[unlabelled boundary]::Server Master (erlang)",
+  "r8": "[unlabelled boundary]::Server Slave (erlang)",
+  "r9": "[unlabelled boundary]::Server Slave (erlang) #2"
+ },
+ "generated_entities": {
+  "p1": "Client Side (Three.js)::Game (Core Game Loop)",
+  "p2": "Client Side (Three.js)::GameClient (WebSocket Communication)",
+  "p3": "Client Side (Three.js)::GameDOMHandler (UI Management)",
+  "p4": "Client Side (Three.js)::GameElements (Game Objects Factory)",
+  "p5": "Client Side (Three.js)::TextureLoader (Texture Cache)",
+  "p6": "Client Side (Three.js)::Game Objects (Earth, Ship, Meteorites)",
+  "p7": "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)",
+  "p8": "Server Side (Erlang/OTP)::player (Player State)",
+  "p9": "Server Side (Erlang/OTP)::room (Game Logic)",
+  "p10": "Server Side (Erlang/OTP)::local_rooms_state (Room Management)",
+  "p11": "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+  "p12": "Server Side (Erlang/OTP)::monitor_mesh (Node Monitoring)"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "summary": "# Repository Report: terraform-google-ai-platform-notification\n\n## Overview\n\nThis Terraform module implements an event-driven architecture that monitors Google Cloud AI Platform training job lifecycle changes and publishes structured JSON notifications to a Pub/Sub topic. The system captures AI Platform logs via a Logging Project Sink, processes them through a Python Cloud Function, infers job state (QUEUED, SUCCEEDED, FAILED, CANCELLED), and publishes notifications to downstream consumers.\n\n## Architecture\n\nThe system follows a **log-driven event pipeline**:\n\n```\nGCP Logging → Log Sink → Pub/Sub \"ai-platform-log\" → Cloud Function → Pub/Sub \"ai-platform-notification\"\n```\n\nKey components:\n\n- **GCS Bucket**: Archives Cloud Function source code, enabling Git-backed deployment via `source_archive_bucket`\n- **Pub/Sub Topics**: Two topics — one receives AI Platform log entries, the other receives structured JSON notifications\n- **Cloud Function**: Single Python function orchestrating event parsing, state inference, and notification publishing\n- **Logging Project Sink**: Bridges GCP Logging into Pub/Sub for event capture\n\n## Terraform Configuration\n\n| File | Responsibility |\n|------|----------------|\n| `main.tf` | Core infrastructure: GCS bucket, Cloud Function deployment (Python 3.8), Pub/Sub topics, Logging Sink |\n| `variables.tf` | Required: `project`, `region`. Optional: `log_topic`, `notification_topic` |\n| `outputs.tf` | Exposes topic resource references |\n| `versions.tf` | Terraform version constraints |\n\nThe module applies 12-Factor principles: runtime configuration via environment variables (`TARGET_TOPIC`) with a self-contained application.\n\n## Cloud Function Implementation\n\n**Entry point** (`functions/main.py`):\n- Decodes base64-encoded Pub/Sub events\n- Parses log messages using Pydantic-validated models (`data.py`)\n- Determines job state via `check_job_state()` — substring matching against textPayload phrases (e.g., \"completed successfully\") plus `jsonPayload` field inspection, defaulting to QUEUED\n- Publishes structured JSON notifications to the target topic\n\n**Supporting code**:\n- `_logging.py` replicates TensorFlow's logging handler pattern using `ContainerEngineHandler`\n- `test_messages.py` provides parameterized tests validating state detection against fixture log payloads in `data/`\n\n## Design Patterns\n\n- **Pydantic schema validation** — strict event models ensure only well-formed payloads are processed\n- **Functional separation** — distinct responsibilities for event parsing, state inference, and message publication\n- **Pattern-based log testing** — realistic fixture data for state detection\n\n## Supporting Resources\n\n- `docker-compose.yml` — runs terraform-docs for README generation\n- `bin/ai_platform.sh` — submits a sample training job for testing\n- `examples/` — complete usage example with Pub/Sub subscription resources\n- `.github/workflows/config.yml` — CI pipeline (Python 3.8, Black formatting, pytest, Terraform formatting, docs validation)\n\n## Caveats for Reviewers\n\n- **Python 3.8 runtime** is deprecated in Cloud Functions (as of 2024-05) — modern runtime migration recommended\n- **`ContainerEngineHandler`** references are deprecated in `google-cloud-logging`\n- **Substring matching** may produce false positives (any text containing \"failed\", etc.)\n- Type annotation in the `Event` model could be clearer — `data: str` is required but payloads arrive base64-encoded (decoding is handled at runtime)\n\n## Priority Recommendations\n\n1. Migrate Cloud Function runtime from deprecated Python 3.8 to a supported version\n2. Update deprecated `ContainerEngineHandler` logging utilities\n3. Consider more precise state inference methods (regex with word boundaries, or AI Platform API polling) to reduce false positives",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 4733,
+ "completion_tokens": 1574,
+ "calls": 2,
+ "seconds": 4945.962,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

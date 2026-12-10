@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "external_service",
+  "host",
+  "external_service::fastcgi_interface",
+  "external_service::profile_service",
+  "host::client",
+  "host::docker_container",
+  "host::ffunc_service",
+  "host::handle_request",
+  "host::logging_subsystem",
+  "host::nginx_server"
+ ],
+ "entity_nodes": [
+  "external_service",
+  "host",
+  "external_service::fastcgi_interface",
+  "external_service::profile_service",
+  "host::client",
+  "host::docker_container",
+  "host::ffunc_service",
+  "host::handle_request",
+  "host::logging_subsystem",
+  "host::nginx_server"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "host::client",
+   "external_service::profile_service"
+  ],
+  [
+   "host::ffunc_service",
+   "external_service::fastcgi_interface"
+  ],
+  [
+   "host::ffunc_service",
+   "external_service::profile_service"
+  ],
+  [
+   "host::ffunc_service",
+   "host::client"
+  ],
+  [
+   "host::ffunc_service",
+   "host::docker_container"
+  ],
+  [
+   "host::ffunc_service",
+   "host::logging_subsystem"
+  ],
+  [
+   "host::ffunc_service",
+   "host::nginx_server"
+  ],
+  [
+   "host::handle_request",
+   "host::ffunc_service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "external_service": "external_service",
+  "host": "host",
+  "external_service::fastcgi_interface": "fastcgi_interface",
+  "external_service::profile_service": "profile_service",
+  "host::client": "client",
+  "host::docker_container": "docker_container",
+  "host::ffunc_service": "ffunc_service",
+  "host::handle_request": "handle_request",
+  "host::logging_subsystem": "logging_subsystem",
+  "host::nginx_server": "nginx_server"
+ },
+ "notes": []
+}

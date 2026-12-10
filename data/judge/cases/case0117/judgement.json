@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are clearly named and edges carry numbered labels, but the scenario numbering (A1-A6, B1, C1-C2, D1, E1, F1, G1) is fragmented with no legend, the A4 edge cuts across the diagram, and several flows (e.g., Registry fetching prices from OracleAggregator) read oddly."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The central Core contract, OpiumPositionToken and Governance assigned actors are missing, along with key ground truth relations: Registry supplying addresses and params to Core, OpiumProxyFactory and TokenSpender; TokenSpender, OracleAggregator and SyntheticAggregator feeding Core; Core deploying/minting/burning via OpiumProxyFactory; and get position params. It adds User, OnChainPositionsLens, PayoutHelper, BalanceHelper, ProxyAdmin and Unit Tests not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Node styling is uniform, but the structure is not aligned: the ground truth is Core-centric with Registry configuration links (dashed) separate from operational calls (solid), while the generated diagram centers on a user and the OracleAggregator and has no such distinction."
+  }
+}

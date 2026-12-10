@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Browser VM",
+  "sys-usb VM",
+  "Browser VM::CTAPHID Emulation (HID Device Emulator)",
+  "Browser VM::Client Components (CTAP Protocol Handlers)",
+  "sys-usb VM::sys-usb Components (USB Device Communication)",
+  "sys-usb VM::Policy Enforcement",
+  "Qrexec Transport (Secure IPC)",
+  "Configuration Files (/etc/qubes, /usr/local/etc/qubes)",
+  "Udev Rules (Device Permissions)",
+  "Systemd Services (Daemon Management)"
+ ],
+ "entity_nodes": [
+  "Browser VM::CTAPHID Emulation (HID Device Emulator)",
+  "Browser VM::Client Components (CTAP Protocol Handlers)",
+  "sys-usb VM::sys-usb Components (USB Device Communication)",
+  "sys-usb VM::Policy Enforcement",
+  "Qrexec Transport (Secure IPC)",
+  "Configuration Files (/etc/qubes, /usr/local/etc/qubes)",
+  "Udev Rules (Device Permissions)",
+  "Systemd Services (Daemon Management)"
+ ],
+ "grouping_nodes": [
+  "Browser VM",
+  "sys-usb VM"
+ ],
+ "edges": [
+  [
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)",
+   "Browser VM::Client Components (CTAP Protocol Handlers)"
+  ],
+  [
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)",
+   "Qrexec Transport (Secure IPC)"
+  ],
+  [
+   "Browser VM::Client Components (CTAP Protocol Handlers)",
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)"
+  ],
+  [
+   "Configuration Files (/etc/qubes, /usr/local/etc/qubes)",
+   "Browser VM::Client Components (CTAP Protocol Handlers)"
+  ],
+  [
+   "Configuration Files (/etc/qubes, /usr/local/etc/qubes)",
+   "sys-usb VM::sys-usb Components (USB Device Communication)"
+  ],
+  [
+   "Qrexec Transport (Secure IPC)",
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)"
+  ],
+  [
+   "Qrexec Transport (Secure IPC)",
+   "sys-usb VM::sys-usb Components (USB Device Communication)"
+  ],
+  [
+   "Systemd Services (Daemon Management)",
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)"
+  ],
+  [
+   "Systemd Services (Daemon Management)",
+   "sys-usb VM::sys-usb Components (USB Device Communication)"
+  ],
+  [
+   "Udev Rules (Device Permissions)",
+   "Browser VM::CTAPHID Emulation (HID Device Emulator)"
+  ],
+  [
+   "sys-usb VM::Policy Enforcement",
+   "sys-usb VM::sys-usb Components (USB Device Communication)"
+  ],
+  [
+   "sys-usb VM::sys-usb Components (USB Device Communication)",
+   "Qrexec Transport (Secure IPC)"
+  ],
+  [
+   "sys-usb VM::sys-usb Components (USB Device Communication)",
+   "sys-usb VM::Policy Enforcement"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Browser VM": "Browser VM",
+  "sys-usb VM": "sys-usb VM",
+  "Browser VM::CTAPHID Emulation (HID Device Emulator)": "CTAPHID Emulation (HID Device Emulator)",
+  "Browser VM::Client Components (CTAP Protocol Handlers)": "Client Components (CTAP Protocol Handlers)",
+  "sys-usb VM::sys-usb Components (USB Device Communication)": "sys-usb Components (USB Device Communication)",
+  "sys-usb VM::Policy Enforcement": "Policy Enforcement",
+  "Qrexec Transport (Secure IPC)": "Qrexec Transport (Secure IPC)",
+  "Configuration Files (/etc/qubes, /usr/local/etc/qubes)": "Configuration Files (/etc/qubes, /usr/local/etc/qubes)",
+  "Udev Rules (Device Permissions)": "Udev Rules (Device Permissions)",
+  "Systemd Services (Daemon Management)": "Systemd Services (Daemon Management)"
+ },
+ "notes": []
+}

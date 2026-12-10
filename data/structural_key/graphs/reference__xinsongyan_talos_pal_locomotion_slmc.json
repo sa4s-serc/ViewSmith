@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Walking controller::State estimator",
+  "Walking controller::Biped Controller",
+  "Walking controller::Walking State machine::Walking Action",
+  "Walking controller::Walking State machine::Walking Action #2",
+  "Walking controller::Walking Action",
+  "Walking controller::Dynamic Whole Body Controller",
+  "Walking controller::Local Joint Control",
+  "Walking controller",
+  "Walking controller::Walking State machine"
+ ],
+ "entity_nodes": [
+  "Walking controller::State estimator",
+  "Walking controller::Biped Controller",
+  "Walking controller::Walking State machine::Walking Action",
+  "Walking controller::Walking State machine::Walking Action #2",
+  "Walking controller::Walking Action",
+  "Walking controller::Dynamic Whole Body Controller",
+  "Walking controller::Local Joint Control"
+ ],
+ "grouping_nodes": [
+  "Walking controller",
+  "Walking controller::Walking State machine"
+ ],
+ "edges": [
+  [
+   "Walking controller::Biped Controller",
+   "Walking controller::Dynamic Whole Body Controller"
+  ],
+  [
+   "Walking controller::Biped Controller",
+   "Walking controller::Walking Action"
+  ],
+  [
+   "Walking controller::Dynamic Whole Body Controller",
+   "Walking controller::Local Joint Control"
+  ],
+  [
+   "Walking controller::State estimator",
+   "Walking controller::Biped Controller"
+  ],
+  [
+   "Walking controller::Walking Action",
+   "Walking controller::Biped Controller"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Walking controller::Walking Action",
+   "Walking controller::Walking State machine::Walking Action"
+  ]
+ ],
+ "labels": {
+  "Walking controller::State estimator": "State estimator",
+  "Walking controller::Biped Controller": "Biped Controller",
+  "Walking controller::Walking State machine::Walking Action": "Walking Action",
+  "Walking controller::Walking State machine::Walking Action #2": "Walking Action",
+  "Walking controller::Walking Action": "Walking Action",
+  "Walking controller::Dynamic Whole Body Controller": "Dynamic Whole Body Controller",
+  "Walking controller::Local Joint Control": "Local Joint Control",
+  "Walking controller": "Walking controller",
+  "Walking controller::Walking State machine": "Walking State machine"
+ },
+ "notes": []
+}

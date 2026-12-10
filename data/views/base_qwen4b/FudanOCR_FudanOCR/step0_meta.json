@@ -1,0 +1,72 @@
+{
+ "key": "FudanOCR_FudanOCR",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 15,
+ "summary_chunks": 61,
+ "summary_adapted": [
+  "15 chunks of 50000 words split into 61 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 64,
+ "summary_seconds": 15093.334,
+ "summary_prompt_tokens": 2439440,
+ "summary_completion_tokens": 94475,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 342.938,
+ "codegen_prompt_tokens": 62514,
+ "codegen_completion_tokens": 2712,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_1.py\", line 57\n    diagram + (python_layer) -> (cython_layer)\n                             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20158,
+   "completion_tokens": 896,
+   "seconds": 108.017
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_2.py\", line 71\n    diagram + python_layer -> cython_layer\n                           ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21176,
+   "completion_tokens": 904,
+   "seconds": 126.008
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_3.py\", line 59\n    diagram + python_layer -> cython_nms\n                           ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21180,
+   "completion_tokens": 912,
+   "seconds": 108.913
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Layered Architecture",
+  "Layered Architecture::Driver Layer",
+  "Layered Architecture::Logic Layer",
+  "Layered Architecture::Common Library",
+  "Layered Architecture::Test Layer",
+  "NVMe IOCTL Library",
+  "Common Library",
+  "Test Cases",
+  "Driver",
+  "Dynamic Library",
+  "Logic Layer",
+  "Data Structures",
+  "Buffer Management"
+ ],
+ "entity_nodes": [
+  "NVMe IOCTL Library",
+  "Common Library",
+  "Test Cases",
+  "Driver",
+  "Dynamic Library",
+  "Logic Layer",
+  "Data Structures",
+  "Buffer Management"
+ ],
+ "grouping_nodes": [
+  "Layered Architecture",
+  "Layered Architecture::Driver Layer",
+  "Layered Architecture::Logic Layer",
+  "Layered Architecture::Common Library",
+  "Layered Architecture::Test Layer"
+ ],
+ "edges": [
+  [
+   "Common Library",
+   "Buffer Management"
+  ],
+  [
+   "Common Library",
+   "Test Cases"
+  ],
+  [
+   "Logic Layer",
+   "Common Library"
+  ],
+  [
+   "Logic Layer",
+   "Data Structures"
+  ],
+  [
+   "NVMe IOCTL Library",
+   "Dynamic Library"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Driver",
+   "Dynamic Library"
+  ],
+  [
+   "Driver",
+   "Logic Layer"
+  ]
+ ],
+ "labels": {
+  "Layered Architecture": "Layered Architecture",
+  "Layered Architecture::Driver Layer": "Driver Layer",
+  "Layered Architecture::Logic Layer": "Logic Layer",
+  "Layered Architecture::Common Library": "Common Library",
+  "Layered Architecture::Test Layer": "Test Layer",
+  "NVMe IOCTL Library": "NVMe IOCTL Library",
+  "Common Library": "Common Library",
+  "Test Cases": "Test Cases",
+  "Driver": "Driver",
+  "Dynamic Library": "Dynamic Library",
+  "Logic Layer": "Logic Layer",
+  "Data Structures": "Data Structures",
+  "Buffer Management": "Buffer Management"
+ },
+ "notes": []
+}

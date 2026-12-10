@@ -1,0 +1,61 @@
+{
+ "key": "CodisLabs_codis",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.841,
+  "B": 0.0,
+  "C": 482.627,
+  "D": 0.049,
+  "E_links": 0.083,
+  "E_model": 68.419,
+  "F": 0.0,
+  "G": 1.157,
+  "DEFG": 69.708,
+  "total_wall": 553.188
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8298,
+  "think_completion_tokens": 1558,
+  "json_prompt_tokens": 13265,
+  "json_completion_tokens": 5375,
+  "prompt_tokens": 21563,
+  "completion_tokens": 6933,
+  "reasks": 1,
+  "step_a_seconds": 0.841,
+  "step_c_seconds": 482.627,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1247,
+  "think_completion_tokens": 678,
+  "json_prompt_tokens": 1947,
+  "json_completion_tokens": 210,
+  "prompt_tokens": 3194,
+  "completion_tokens": 888,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 68.419,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 24757,
+ "total_view_completion_tokens": 7821
+}

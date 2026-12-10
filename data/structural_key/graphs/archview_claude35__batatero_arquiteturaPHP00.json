@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Controller",
+  "Facade",
+  "Business Logic",
+  "DAO",
+  "MySQL",
+  "MongoDB",
+  "Message Queue"
+ ],
+ "entity_nodes": [
+  "Controller",
+  "Facade",
+  "Business Logic",
+  "DAO",
+  "MySQL",
+  "MongoDB",
+  "Message Queue"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Business Logic",
+   "DAO"
+  ],
+  [
+   "Business Logic",
+   "Message Queue"
+  ],
+  [
+   "Controller",
+   "Facade"
+  ],
+  [
+   "DAO",
+   "MongoDB"
+  ],
+  [
+   "DAO",
+   "MySQL"
+  ],
+  [
+   "Facade",
+   "Business Logic"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Controller": "Controller",
+  "Facade": "Facade",
+  "Business Logic": "Business Logic",
+  "DAO": "DAO",
+  "MySQL": "MySQL",
+  "MongoDB": "MongoDB",
+  "Message Queue": "Message Queue"
+ },
+ "notes": []
+}

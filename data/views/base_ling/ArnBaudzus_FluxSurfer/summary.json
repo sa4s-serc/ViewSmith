@@ -1,0 +1,33 @@
+{
+ "summary": "# FluxSurfer Repository Overview\n\n## Introduction\n\nFluxSurfer is a C++ library for simulating quantum systems with finite energy states, built on modular C++ code and Python tooling for data handling and visualization. It is designed for research-level quantum dynamics simulations, focusing on time evolution of discrete quantum states using analytical and numerical solvers.\n\n---\n\n## Key Functionalities and Components\n\n### 1. Quantum System Simulation\nSimulates time evolution of quantum systems with discrete states using both analytical and numerical solvers. The library provides a comprehensive framework for modeling quantum dynamics, including state transitions and simulation snapshots.\n\n### 2. ODE Solvers\nImplements two adaptive stepwise solvers:\n- **Euler Forward** – a basic numerical integration method\n- **Richardson Extrapolation** – an enhanced solver supporting adaptive stepwidth using Richardson extrapolation error estimation\n\n### 3. Parallel Processing\nManages parallel simulation execution using worker threads and a shared queue. Thread-safe access to shared memory is ensured via `std::mutex`. The `Experiment` class coordinates simulation lifecycle (start/stop) and logs progress.\n\n### 4. Data Management\nSerializes simulation results to **GraphML**, **CSV**, and **JSON** metadata files. GraphML serves as the primary format for storing simulation state (nodes, edges, and occupation values), while CSV and JSON capture experiment parameters and time evolution data.\n\n### 5. Monte Carlo Wanderer Algorithm\nA stochastic exploration algorithm for quantum systems based on random state transitions. It uses random sampling with histogram-based occupation updates to model probabilistic state changes.\n\n### 6. Python Tooling\nProvides utilities for data loading, parsing, and visualization:\n- `binaryNumberUtility.py` – state ID conversion\n- `fileUtility.py` – GraphML parsing\n- `plotChargeCurve.py` – charge curve visualization\n- `quantities.py` – particle count and occupation analysis\n- `menu.py` – interactive terminal menu system\n\n---\n\n## Architecture and Design Patterns\n\n### Graph-Based Quantum System Representation\nThe core data model represents quantum systems as **directed graphs** where:\n- **Nodes** = quantum states (with occupation data)\n- **Edges** = transition probabilities between states\n- **Weights** = transition rates\n\n### Modular Design\n- The `QuantumSystem` class encapsulates all physics and simulation logic at a high level.\n- Solver classes are implemented as subclasses of abstract base classes (`Solver`/`SingleStepScheme`) enabling polymorphism.\n- Parallelization is achieved through thread-safe queues and mutex-protected shared memory.\n\n### Notable Design Patterns\n1. **Factory Pattern** – `QuantumSystem` instantiates states via the `State` constructor.\n2. **Strategy Pattern** – `SingleStepScheme` defines numerical integration algorithms, allowing interchangeable solvers.\n3. **Threading Pattern** – Worker threads with shared queue and mutex for parallel job processing.\n4. **Visitor Pattern** – `getProbabilities()` in `QuantumSystem` acts as a visitor for state transitions.\n\n### Supporting Libraries\n- **C++17** standard\n- **Armadillo** for linear algebra\n- **jsoncpp** for JSON I/O\n- **sparse matrix representation** (`arma::Mat`) for the master equation\n\n---\n\n## Key Files and Their Roles\n\n| File | Role |\n|------|------|\n| `code/quantum_system_code.cpp` | Core class: `QuantumSystem`, `Niveau`, `State`, `Edge`; manages state transitions, simulation snapshots, and `.graphml` generation |\n| `code/ode_solvers.cpp` | Defines `SingleStepScheme`, `EulerForward`, and `RichardsonSolver` for numerical integration |\n| `code/parallel_processing_code.cpp` | Defines `Experiment` class for parallel simulation jobs with thread-safe queue and logging |\n| `code/physicalFormulas.cpp` | Implements Fermi-Dirac distribution for temperature and chemical potential calculations |\n| `code/dataSet_and_Solver.cpp` | Provides abstract `Solver` base class for time evolution interface |\n| `code/wanderer_code.cpp` | Implements `MonteCarloWanderer` using random sampling and transition probabilities |\n\n---\n\n## Python Tooling Summary\n\n| File | Function |\n|------|----------|\n| `tools/binaryNumberUtility.py` | Converts decimal state IDs to binary and counts bits |\n| `tools/fileUtility.py` | Parses GraphML files to extract key frames, time values, and node/edge data |\n| `tools/plotChargeCurve.py` | Loads simulation data and plots charge curves for visualization |\n| `tools/quantities.py` | Computes total particle counts, level occupation, and weighted particle counts from GraphML |\n| `tools/menu.py` | Terminal-based interactive menu for user input and action selection |\n\n---\n\n## Notable Observations\n\n- The repository focuses on **quantum dynamics simulations** as a research-oriented library.\n- The `QuantumSystem` class uses **sparse matrix representation** (`arma::Mat`) for the master equation.\n- The Monte Carlo wanderer algorithm relies on **random sampling** with histogram-based occupation updates.\n- The project uses **C++17** with **Armadillo** and **jsoncpp** as core dependencies.\n\n---\n\n## Conclusion\n\nFluxSurfer provides a robust framework for simulating quantum systems with finite energy states. Its architecture combines modular C++ code for core simulation logic, a Python-based tooling layer for data processing and visualization, and a well-defined set of design patterns (Factory, Strategy, Threading, Visitor) to support extensibility and performance. The library is ideal for researchers working on quantum dynamics, offering both simulation fidelity and flexibility in data handling.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 46549,
+ "completion_tokens": 2501,
+ "calls": 2,
+ "seconds": 4351.942,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

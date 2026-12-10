@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 11,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop FunctionUtils: no connections and no files",
+  "drop StringUtils: no connections and no files",
+  "drop Utilities: empty group"
+ ],
+ "tidy": [
+  "V2 budget (17 arrows for 11 nodes): dropped 'ReportFormatter' -uses-> 'Connectors'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'ReportFormatter' -uses-> 'Resources'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'IOManager' -imports-> 'Configuration'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'IOManager' -uses-> 'Connectors'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'IOManager' -uses-> 'Data Stores'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Configuration' -uses-> 'Data Stores'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Configuration' -uses-> 'Resources'"
+ ]
+}

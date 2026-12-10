@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes and edges are labeled descriptively, but many long curved edges cross and overlap (e.g. 'serves' line from lite-server crossing frontend edges, 'compiled and migrated' and 'deployed and executed on' labels colliding), and MetaMask uses a computer icon, making the diagram cluttered."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes the frontend web app, TwitterOracle contract, Oraclize, Ethereum and Twitter; but omits the TwitterBounty.sol contract and its interaction with TwitterOracle, the Web3.js link, and the bounty's funds/posts/participants outputs and tweet data elements; adds many tooling nodes (lite-server, Truffle, OpenZeppelin, ethereum-bridge, MetaMask)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node styling is uniform, but the structure differs: the ground truth chains frontend -> TwitterBounty -> TwitterOracle -> Oraclize -> Twitter, whereas here the frontend connects directly to almost everything, including Twitter and the oracle service."
+  }
+}

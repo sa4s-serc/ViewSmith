@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "AWS CDK",
+  "AWS CDK::AWS Amplify Hosting",
+  "Vote Resolver Logic",
+  "AWS CDK::AppSync GraphQL API",
+  "AWS CDK::GraphQL Schema",
+  "AWS CDK::Lambda: publishToSNS",
+  "AWS CDK::AWS Amplify Hosting::Next.js Web Client",
+  "AWS CDK::Amazon SNS Topic",
+  "User"
+ ],
+ "entity_nodes": [
+  "Vote Resolver Logic",
+  "AWS CDK::AppSync GraphQL API",
+  "AWS CDK::GraphQL Schema",
+  "AWS CDK::Lambda: publishToSNS",
+  "AWS CDK::AWS Amplify Hosting::Next.js Web Client",
+  "AWS CDK::Amazon SNS Topic",
+  "User"
+ ],
+ "grouping_nodes": [
+  "AWS CDK",
+  "AWS CDK::AWS Amplify Hosting"
+ ],
+ "edges": [
+  [
+   "AWS CDK::AWS Amplify Hosting::Next.js Web Client",
+   "AWS CDK::AppSync GraphQL API"
+  ],
+  [
+   "AWS CDK::AppSync GraphQL API",
+   "Vote Resolver Logic"
+  ],
+  [
+   "AWS CDK::Lambda: publishToSNS",
+   "AWS CDK::Amazon SNS Topic"
+  ],
+  [
+   "AWS CDK::Lambda: publishToSNS",
+   "AWS CDK::GraphQL Schema"
+  ],
+  [
+   "User",
+   "AWS CDK::AWS Amplify Hosting::Next.js Web Client"
+  ],
+  [
+   "Vote Resolver Logic",
+   "AWS CDK::Amazon SNS Topic"
+  ],
+  [
+   "Vote Resolver Logic",
+   "AWS CDK::GraphQL Schema"
+  ],
+  [
+   "Vote Resolver Logic",
+   "AWS CDK::Lambda: publishToSNS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS CDK": "AWS CDK",
+  "AWS CDK::AWS Amplify Hosting": "AWS Amplify Hosting",
+  "Vote Resolver Logic": "Vote Resolver Logic",
+  "AWS CDK::AppSync GraphQL API": "AppSync GraphQL API",
+  "AWS CDK::GraphQL Schema": "GraphQL Schema",
+  "AWS CDK::Lambda: publishToSNS": "Lambda: publishToSNS",
+  "AWS CDK::AWS Amplify Hosting::Next.js Web Client": "Next.js Web Client",
+  "AWS CDK::Amazon SNS Topic": "Amazon SNS Topic",
+  "User": "User"
+ },
+ "notes": []
+}

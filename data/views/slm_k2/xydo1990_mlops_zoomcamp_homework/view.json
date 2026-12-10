@@ -1,0 +1,410 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Evidently monitoring service",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Batch prediction service",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "MLflow tracking server",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Streaming prediction service",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "MongoDB",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Grafana",
+   "kind": "external_service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Kaggle dataset",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "User (data scientist)",
+   "kind": "actor",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Training pipeline (train_model.py)",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Prefect orchestrator",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "PostgreSQL",
+   "kind": "database",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "S3 bucket",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "training",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "deployment",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "monitoring",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "selects best model, registers as 'tag as",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "kind": "uses",
+   "label": "loads training data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "logs runs, registers best model",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "kind": "uses",
+   "label": "stores artifacts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "kind": "uses",
+   "label": "tracking store",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "kind": "uses",
+   "label": "artifact storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "runs batch prediction flow",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "loads data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "writes predictions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "loads learner from registry",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "scores incoming images",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "writes predictions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "reads prediction results",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "depends on registry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "metrics collection",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "dashboard visualization",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "depends on metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 3,
+   "label": "selects best model, registers as 'tag as"
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "label": "loads training data"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "logs runs, registers best model"
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "label": "stores artifacts"
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "label": "tracking store"
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "label": "artifact storage"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "label": "runs batch prediction flow"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "loads data"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "writes predictions"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "label": "loads learner from registry"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "scores incoming images"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "writes predictions"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "reads prediction results"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "depends on registry"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "metrics collection"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "dashboard visualization"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "depends on metrics"
+  }
+ ]
+}

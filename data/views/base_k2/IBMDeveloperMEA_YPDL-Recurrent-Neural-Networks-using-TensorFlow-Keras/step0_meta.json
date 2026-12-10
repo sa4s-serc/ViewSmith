@@ -1,0 +1,63 @@
+{
+ "key": "IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "ycdl_out.png",
+ "attempts_used": 2,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 28347.778,
+ "summary_prompt_tokens": 74049,
+ "summary_completion_tokens": 2846,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 12933.813,
+ "codegen_prompt_tokens": 38752,
+ "codegen_completion_tokens": 866,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_1.py\", line 42, in <module>\n    from diagrams.graphviz import Subgraph\nModuleNotFoundError: No module named 'diagrams.graphviz'\n",
+   "prompt_tokens": 19073,
+   "completion_tokens": 468,
+   "seconds": 8238.318
+  },
+  {
+   "attempt": 2,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "ycdl_out.png"
+   ],
+   "image": "ycdl_out.png",
+   "error": "",
+   "prompt_tokens": 19679,
+   "completion_tokens": 398,
+   "seconds": 4695.495
+  }
+ ]
+}

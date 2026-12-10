@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer",
+  "Core Layer",
+  "Presentation Layer::UI Components",
+  "Presentation Layer::BLoC",
+  "Domain Layer::Use Cases",
+  "Domain Layer::Entities",
+  "Data Layer::Repositories",
+  "Data Layer::Data Sources",
+  "Core Layer::Networking",
+  "Core Layer::Dependency Injection",
+  "Core Layer::Error Handling"
+ ],
+ "entity_nodes": [
+  "Presentation Layer::UI Components",
+  "Presentation Layer::BLoC",
+  "Domain Layer::Use Cases",
+  "Domain Layer::Entities",
+  "Data Layer::Repositories",
+  "Data Layer::Data Sources",
+  "Core Layer::Networking",
+  "Core Layer::Dependency Injection",
+  "Core Layer::Error Handling"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer",
+  "Core Layer"
+ ],
+ "edges": [
+  [
+   "Core Layer::Dependency Injection",
+   "Data Layer::Repositories"
+  ],
+  [
+   "Core Layer::Error Handling",
+   "Presentation Layer::UI Components"
+  ],
+  [
+   "Core Layer::Networking",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Data Layer::Repositories",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Data Layer::Repositories"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::Entities"
+  ],
+  [
+   "Presentation Layer::BLoC",
+   "Domain Layer::Use Cases"
+  ],
+  [
+   "Presentation Layer::UI Components",
+   "Presentation Layer::BLoC"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Domain Layer": "Domain Layer",
+  "Data Layer": "Data Layer",
+  "Core Layer": "Core Layer",
+  "Presentation Layer::UI Components": "UI Components",
+  "Presentation Layer::BLoC": "BLoC",
+  "Domain Layer::Use Cases": "Use Cases",
+  "Domain Layer::Entities": "Entities",
+  "Data Layer::Repositories": "Repositories",
+  "Data Layer::Data Sources": "Data Sources",
+  "Core Layer::Networking": "Networking",
+  "Core Layer::Dependency Injection": "Dependency Injection",
+  "Core Layer::Error Handling": "Error Handling"
+ },
+ "notes": []
+}

@@ -1,0 +1,28 @@
+{
+ "view_context": "Repository Name: serverdevcamp/camp4_quadcore; Concern: data_flow; Behavior: static, dynamic; Granularity: high; Components Nature: APIs, DBs, technologies; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Twitter Stream API",
+  "r2": "Kafka Producer :Twitter",
+  "r3": "Kafka Topics::tweets",
+  "r4": "Kafka Topics::retweets",
+  "r5": "Batch Processor::Kafka Consumer: Spark (Trend)",
+  "r6": "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+  "r7": "[unlabelled boundary]::Spark Master",
+  "r8": "[unlabelled boundary]::Spark Worker",
+  "r9": "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset",
+  "r10": "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset"
+ },
+ "generated_entities": {
+  "p1": "AuthServer",
+  "p2": "APIGateway",
+  "p3": "DataSending",
+  "p4": "DataTrendProcessing",
+  "p5": "UserActivity",
+  "p6": "DataPipeline",
+  "p7": "Kafka",
+  "p8": "Twitter API",
+  "p9": "Redis",
+  "p10": "MySQL",
+  "p11": "Client"
+ }
+}

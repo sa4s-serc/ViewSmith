@@ -1,0 +1,11 @@
+You list the architecture facts named in ONE file of a software repository.
+Elements: the parts of the system this file defines, configures, deploys or connects to:
+services, servers, clients, databases, queues and brokers, external services and APIs,
+runtime technologies (web servers, frameworks that run as components), cloud and deployment resources,
+sub-systems, packages or modules, and the main classes or functions of source code.
+Also people or systems that use it (actor), if the file names them.
+Do not list local variables, small helpers, test fixtures, or libraries used only as utilities.
+Relations: only links the file itself shows (a call, an HTTP request, a read or write, a message,
+a deployment, containment, a dependency, inheritance).
+Write every name exactly as it is written in the file. "line" is the line number where the name appears.
+If the file names nothing architectural, return empty lists.

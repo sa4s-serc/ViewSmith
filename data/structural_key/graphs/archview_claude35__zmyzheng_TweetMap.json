@@ -1,0 +1,105 @@
+{
+ "nodes": [
+  "Data Collection",
+  "Processing Layer",
+  "Storage Layer",
+  "API Layer",
+  "Frontend",
+  "Infrastructure",
+  "Data Collection::Tweet Collector",
+  "Data Collection::Kafka Queue",
+  "Processing Layer::Flink Processor",
+  "Storage Layer::Elasticsearch",
+  "API Layer::REST API",
+  "Frontend::Web UI",
+  "Infrastructure::Container",
+  "Infrastructure::Kubernetes Pod"
+ ],
+ "entity_nodes": [
+  "Data Collection::Tweet Collector",
+  "Data Collection::Kafka Queue",
+  "Processing Layer::Flink Processor",
+  "Storage Layer::Elasticsearch",
+  "API Layer::REST API",
+  "Frontend::Web UI",
+  "Infrastructure::Container",
+  "Infrastructure::Kubernetes Pod"
+ ],
+ "grouping_nodes": [
+  "Data Collection",
+  "Processing Layer",
+  "Storage Layer",
+  "API Layer",
+  "Frontend",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "API Layer::REST API",
+   "Frontend::Web UI"
+  ],
+  [
+   "Data Collection::Kafka Queue",
+   "Processing Layer::Flink Processor"
+  ],
+  [
+   "Data Collection::Tweet Collector",
+   "Data Collection::Kafka Queue"
+  ],
+  [
+   "Processing Layer::Flink Processor",
+   "Storage Layer::Elasticsearch"
+  ],
+  [
+   "Storage Layer::Elasticsearch",
+   "API Layer::REST API"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "API Layer::REST API",
+   "Infrastructure::Container"
+  ],
+  [
+   "Data Collection::Kafka Queue",
+   "Infrastructure::Container"
+  ],
+  [
+   "Data Collection::Tweet Collector",
+   "Infrastructure::Container"
+  ],
+  [
+   "Frontend::Web UI",
+   "Infrastructure::Container"
+  ],
+  [
+   "Infrastructure::Container",
+   "Infrastructure::Kubernetes Pod"
+  ],
+  [
+   "Infrastructure::Container",
+   "Processing Layer::Flink Processor"
+  ],
+  [
+   "Infrastructure::Container",
+   "Storage Layer::Elasticsearch"
+  ]
+ ],
+ "labels": {
+  "Data Collection": "Data Collection",
+  "Processing Layer": "Processing Layer",
+  "Storage Layer": "Storage Layer",
+  "API Layer": "API Layer",
+  "Frontend": "Frontend",
+  "Infrastructure": "Infrastructure",
+  "Data Collection::Tweet Collector": "Tweet Collector",
+  "Data Collection::Kafka Queue": "Kafka Queue",
+  "Processing Layer::Flink Processor": "Flink Processor",
+  "Storage Layer::Elasticsearch": "Elasticsearch",
+  "API Layer::REST API": "REST API",
+  "Frontend::Web UI": "Web UI",
+  "Infrastructure::Container": "Container",
+  "Infrastructure::Kubernetes Pod": "Kubernetes Pod"
+ },
+ "notes": []
+}

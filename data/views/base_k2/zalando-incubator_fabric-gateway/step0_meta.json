@@ -1,0 +1,72 @@
+{
+ "key": "zalando-incubator_fabric-gateway",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 19,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 19 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 20,
+ "summary_seconds": 29125.644,
+ "summary_prompt_tokens": 595946,
+ "summary_completion_tokens": 27782,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 16619.634,
+ "codegen_prompt_tokens": 63590,
+ "codegen_completion_tokens": 4859,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_1.py\", line 34, in <module>\n    label_with_details(\"legend\", \"LEGEND\", \"Solid arrow = control flow / data flow\\nRed edge = reconciliation\\nBlue edge = K8s runtime\\nGreen fill = operator (Scala/Akka)\")\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_1.py\", line 31, in label_with_details\n    g.node(name, label=f\"{main}\\n{details}\", shape=\"box\", style=\"rounded,filled\", fillcolor=LEGEND_FILL)\n    ^\nNameError: name 'g' is not defined\n",
+   "prompt_tokens": 19919,
+   "completion_tokens": 1748,
+   "seconds": 8198.772
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_2.py\", line 35, in <module>\n    with graph.subgraph(name=\"cluster_k8s\", label=\"Kubernetes Cluster\", style=\"rounded\", color=\"#333333\", fontcolor=\"#333333\") as k8s:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: Dot.subgraph() got an unexpected keyword argument 'label'\n",
+   "prompt_tokens": 21923,
+   "completion_tokens": 1601,
+   "seconds": 4723.3
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_3.py\", line 36, in <module>\n    with graph.subgraph(name=\"cluster_k8s\", label=\"Kubernetes Cluster\", style=\"rounded\", color=\"#333333\", fontname=\"Helvetica\", fontsize=\"12\") as k8s:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: Dot.subgraph() got an unexpected keyword argument 'label'\n",
+   "prompt_tokens": 21748,
+   "completion_tokens": 1510,
+   "seconds": 3697.562
+  }
+ ]
+}

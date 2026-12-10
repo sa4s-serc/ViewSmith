@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "external_service",
+  "database",
+  "service",
+  "deployment_resource",
+  "external_service::Azure Portal",
+  "external_service::Storage Account",
+  "external_service::Security Gateway",
+  "database::Log Analytics",
+  "database::SQL Server",
+  "service::Grafana",
+  "service::Function App",
+  "deployment_resource::AKS"
+ ],
+ "entity_nodes": [
+  "external_service::Azure Portal",
+  "external_service::Storage Account",
+  "external_service::Security Gateway",
+  "database::Log Analytics",
+  "database::SQL Server",
+  "service::Grafana",
+  "service::Function App",
+  "deployment_resource::AKS"
+ ],
+ "grouping_nodes": [
+  "external_service",
+  "database",
+  "service",
+  "deployment_resource"
+ ],
+ "edges": [
+  [
+   "database::Log Analytics",
+   "service::Grafana"
+  ],
+  [
+   "database::SQL Server",
+   "deployment_resource::AKS"
+  ],
+  [
+   "deployment_resource::AKS",
+   "database::Log Analytics"
+  ],
+  [
+   "deployment_resource::AKS",
+   "database::SQL Server"
+  ],
+  [
+   "external_service::Azure Portal",
+   "external_service::Security Gateway"
+  ],
+  [
+   "external_service::Security Gateway",
+   "external_service::Azure Portal"
+  ],
+  [
+   "external_service::Storage Account",
+   "service::Function App"
+  ],
+  [
+   "service::Function App",
+   "external_service::Storage Account"
+  ],
+  [
+   "service::Grafana",
+   "database::Log Analytics"
+  ],
+  [
+   "service::Grafana",
+   "database::SQL Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "external_service": "external_service",
+  "database": "database",
+  "service": "service",
+  "deployment_resource": "deployment_resource",
+  "external_service::Azure Portal": "Azure Portal",
+  "external_service::Storage Account": "Storage Account",
+  "external_service::Security Gateway": "Security Gateway",
+  "database::Log Analytics": "Log Analytics",
+  "database::SQL Server": "SQL Server",
+  "service::Grafana": "Grafana",
+  "service::Function App": "Function App",
+  "deployment_resource::AKS": "AKS"
+ },
+ "notes": []
+}

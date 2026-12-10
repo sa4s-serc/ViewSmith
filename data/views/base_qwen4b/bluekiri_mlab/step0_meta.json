@@ -1,0 +1,71 @@
+{
+ "key": "bluekiri_mlab",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 28,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 28 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 29,
+ "summary_seconds": 15609.484,
+ "summary_prompt_tokens": 1084706,
+ "summary_completion_tokens": 40511,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1106.835,
+ "codegen_prompt_tokens": 61511,
+ "codegen_completion_tokens": 2992,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/bluekiri_mlab/attempt_1.py\", line 22, in <module>\n    worker_node = graphviz.Node(rank='last', label='Worker Node (Falcon API)', shape='box', style='rounded', fillcolor='lightblue')\n                  ^^^^^^^^^^^^^\nAttributeError: module 'graphviz' has no attribute 'Node'\n",
+   "prompt_tokens": 19673,
+   "completion_tokens": 1098,
+   "seconds": 430.189
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/bluekiri_mlab/attempt_2.py\", line 1, in <module>\n    from diagrams import Cluster, Cloud, Server, Database, Network, App\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20939,
+   "completion_tokens": 1052,
+   "seconds": 379.735
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/bluekiri_mlab/attempt_3.py\", line 2, in <module>\n    from diagrams.programming.framework import React, Redux, Vis\nImportError: cannot import name 'Redux' from 'diagrams.programming.framework' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/framework.py)\n",
+   "prompt_tokens": 20899,
+   "completion_tokens": 842,
+   "seconds": 296.911
+  }
+ ]
+}

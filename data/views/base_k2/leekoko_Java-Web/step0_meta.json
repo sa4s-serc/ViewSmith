@@ -1,0 +1,54 @@
+{
+ "key": "leekoko_Java-Web",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "leekoko_Java-Web_Architecture.png",
+ "attempts_used": 1,
+ "summary_chunks_original": 23,
+ "summary_chunks": 256,
+ "summary_adapted": [
+  "23 chunks of 50000 words split into 256 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 263,
+ "summary_seconds": 97059.679,
+ "summary_prompt_tokens": 8784804,
+ "summary_completion_tokens": 344103,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6697.241,
+ "codegen_prompt_tokens": 19708,
+ "codegen_completion_tokens": 982,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "leekoko_Java-Web_Architecture",
+    "leekoko_Java-Web_Architecture.png"
+   ],
+   "image": "leekoko_Java-Web_Architecture.png",
+   "error": "",
+   "prompt_tokens": 19708,
+   "completion_tokens": 982,
+   "seconds": 6697.241
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  "Dom 0::Xentrace",
+  "Dom 1::Domain events",
+  "Dom N::Domain events",
+  "XEN::Hypervisor events",
+  "Hardware",
+  "HDD::Xentrace logs",
+  "[unlabelled boundary]::Reader",
+  "[unlabelled boundary]::Analyze",
+  "Dom 0",
+  "Dom 1",
+  "Dom N",
+  "XEN",
+  "HDD",
+  "[unlabelled boundary]"
+ ],
+ "entity_nodes": [
+  "Dom 0::Xentrace",
+  "Dom 1::Domain events",
+  "Dom N::Domain events",
+  "XEN::Hypervisor events",
+  "Hardware",
+  "HDD::Xentrace logs",
+  "[unlabelled boundary]::Reader",
+  "[unlabelled boundary]::Analyze"
+ ],
+ "grouping_nodes": [
+  "Dom 0",
+  "Dom 1",
+  "Dom N",
+  "XEN",
+  "HDD",
+  "[unlabelled boundary]"
+ ],
+ "edges": [
+  [
+   "Dom 0::Xentrace",
+   "HDD::Xentrace logs"
+  ],
+  [
+   "Dom 1::Domain events",
+   "Dom 0::Xentrace"
+  ],
+  [
+   "Dom N::Domain events",
+   "Dom 0::Xentrace"
+  ],
+  [
+   "HDD",
+   "[unlabelled boundary]"
+  ],
+  [
+   "XEN::Hypervisor events",
+   "Dom 0::Xentrace"
+  ],
+  [
+   "[unlabelled boundary]::Reader",
+   "[unlabelled boundary]::Analyze"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Dom 0::Xentrace": "Xentrace",
+  "Dom 1::Domain events": "Domain events",
+  "Dom N::Domain events": "Domain events",
+  "XEN::Hypervisor events": "Hypervisor events",
+  "Hardware": "Hardware",
+  "HDD::Xentrace logs": "Xentrace logs",
+  "[unlabelled boundary]::Reader": "Reader",
+  "[unlabelled boundary]::Analyze": "Analyze",
+  "Dom 0": "Dom 0",
+  "Dom 1": "Dom 1",
+  "Dom N": "Dom N",
+  "XEN": "XEN",
+  "HDD": "HDD",
+  "[unlabelled boundary]": "[unlabelled boundary]"
+ },
+ "notes": []
+}

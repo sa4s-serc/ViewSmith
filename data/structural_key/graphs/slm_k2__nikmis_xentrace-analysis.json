@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Reader subsystem",
+  "Event queue (in-memory)",
+  "Event dispatch channel",
+  "Xen Hypervisor",
+  "Xen log files",
+  "Reader subsystem::cpu_wait server",
+  "Reader subsystem::blk_io_queues server",
+  "Reader subsystem::Lost records tracker",
+  "Reader subsystem::xen_dom_time_sharing Server",
+  "Reader subsystem::Xen Stats"
+ ],
+ "entity_nodes": [
+  "Event queue (in-memory)",
+  "Event dispatch channel",
+  "Xen Hypervisor",
+  "Xen log files",
+  "Reader subsystem::cpu_wait server",
+  "Reader subsystem::blk_io_queues server",
+  "Reader subsystem::Lost records tracker",
+  "Reader subsystem::xen_dom_time_sharing Server",
+  "Reader subsystem::Xen Stats"
+ ],
+ "grouping_nodes": [
+  "Reader subsystem"
+ ],
+ "edges": [
+  [
+   "Event dispatch channel",
+   "Reader subsystem::Xen Stats"
+  ],
+  [
+   "Event dispatch channel",
+   "Reader subsystem::blk_io_queues server"
+  ],
+  [
+   "Event dispatch channel",
+   "Reader subsystem::cpu_wait server"
+  ],
+  [
+   "Event queue (in-memory)",
+   "Event dispatch channel"
+  ],
+  [
+   "Event queue (in-memory)",
+   "Reader subsystem::Lost records tracker"
+  ],
+  [
+   "Reader subsystem",
+   "Event queue (in-memory)"
+  ],
+  [
+   "Reader subsystem::Xen Stats",
+   "Reader subsystem::blk_io_queues server"
+  ],
+  [
+   "Reader subsystem::blk_io_queues server",
+   "Reader subsystem::Xen Stats"
+  ],
+  [
+   "Reader subsystem::blk_io_queues server",
+   "Reader subsystem::cpu_wait server"
+  ],
+  [
+   "Reader subsystem::blk_io_queues server",
+   "Reader subsystem::xen_dom_time_sharing Server"
+  ],
+  [
+   "Reader subsystem::cpu_wait server",
+   "Reader subsystem::xen_dom_time_sharing Server"
+  ],
+  [
+   "Xen Hypervisor",
+   "Xen log files"
+  ],
+  [
+   "Xen log files",
+   "Reader subsystem"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Reader subsystem": "Reader subsystem",
+  "Event queue (in-memory)": "Event queue (in-memory)",
+  "Event dispatch channel": "Event dispatch channel",
+  "Xen Hypervisor": "Xen Hypervisor",
+  "Xen log files": "Xen log files",
+  "Reader subsystem::cpu_wait server": "cpu_wait server",
+  "Reader subsystem::blk_io_queues server": "blk_io_queues server",
+  "Reader subsystem::Lost records tracker": "Lost records tracker",
+  "Reader subsystem::xen_dom_time_sharing Server": "xen_dom_time_sharing Server",
+  "Reader subsystem::Xen Stats": "Xen Stats"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icons and layer groupings are recognizable, but several services share an identical generic server icon, connectors from the DevOps cluster are long unlabeled orthogonal lines that cross groups, and none of the edges explain their meaning."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth's deployment tooling is almost entirely missing: btcpayserver-docker, btcpay-setup/update/up/down scripts, Docker-Compose-Generator, .env and BTCPAYGEN variables, generated compose yml, docker fragments, extensibility and third-party plugins, nginx templates, Docker Hub, CircleCI and multi-arch ARM32v7/AMD64 images. It adds unrelated items such as Airflow, Terraform, Jenkins, Loki, Prometheus, Grafana, MongoDB and VuePress."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The styling is uniform within the diagram, but semantically it is a generic runtime and DevOps stack view, while the ground truth is a script and docker-compose generation flow. Its structure does not match the ground truth's color-coded script, setup-information and component flow."
+  }
+}

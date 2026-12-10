@@ -1,0 +1,34 @@
+{
+ "summary": "# karura Repository Analysis Report\n\n## Project Overview\n\n**karura** is a code-free machine learning platform integrated with **Kintone** (a Japanese business application platform). Users can train predictive models directly on Kintone data without programming and apply predictions within their business apps. The repository contains the **original implementation**, now archived in favor of a rebuild at `chakki-works/karura`.\n\n## System Architecture\n\nThe application follows a clean four-layer architecture:\n\n- **Presentation Layer**: Kintone client-side JavaScript (prediction button plugin, training master app)\n- **Application Layer**: Core domain logic modules (`FieldManager`, `FeatureBuilder`, `ModelBuilder`, `ModelManager`, `DataSet`) — pure logic, independently testable\n- **Service Layer**: Tornado web server endpoints plus `Environment` for Kintone API configuration\n- **Persistence Layer**: Trained models and field configurations serialized to disk in `store/model_for_app_<id>/` per-app directories\n\n## End-to-End Data Flow\n\n```\nKintone Record → [Prediction Button Plugin] → Tornado /predict\n→ ModelManager.load() → field_manager.format() → model.predict()\n→ target.restore() → written back to _prediction field\n```\n\nTraining flow: user configures fields in the master app UI → data extracted (max 500 records) → normalization → feature selection via F-test (SelectKBest) → GridSearchCV model training (SVM/ElasticNet) → results and quality report saved.\n\n## Key Components\n\n| Component | Role |\n|---|---|\n| `karura/environment.py` | Reads `env.json`/env vars for Kintone credentials; provides `get_kintone_service()` |\n| `karura/core/dataset.py` | `DataSet` class; loads data from Kintone (500-record limit); `evaluate()` validates sufficiency (≥50 records) |\n| `karura/core/field_manager.py` | `Field` class handles convert/normalize/categorize/restore; `FieldManager` transforms datasets and serializes config |\n| `karura/core/feature_builder.py` | Generates one-hot vs. multi-hot candidates per field; F-test selection; requires ≥50% features selected |\n| `karura/core/model_builder.py` | Builds SVC (linear/rbf) for classification, ElasticNet+SVR for regression; warns if accuracy < 0.7 |\n| `karura/core/evaluation.py` | Japanese-quality taxonomy (`Aspect`: dataset/feature/model/system) with praise/problem ratings |\n| `karura/core/model_manager.py` | Pipeline orchestrator (`build()`, `load()`); saves/loads per-app models |\n| `karura/server/app.py` | Tornado routes: `GET/POST /ping`, `POST /train`, `POST /predict` |\n| `karura-kintone/client-plugin/` | Adds \"予測する\" button; writes prediction to `_prediction` field |\n| `karura-kintone/master-app/` | Training UI: \"アプリ情報の読み込み\" and \"学習を開始する\" buttons |\n| `tests/` | Unit tests for all core modules |\n\n## Notable Design Patterns\n\n1. **Facade/Orchestration**: `ModelManager.build()` cleanly sequences the entire training pipeline\n2. **Strategy Selection**: Feature extraction scenarios (one-hot vs. multi-hot) evaluated combinatorially by total F-test score\n3. **Factory-like Model Selection**: Classification vs. regression chosen via `target.is_categorizable()`\n4. **Builder Pattern**: `FeatureBuilder`/`ModelBuilder` incrementally construct candidates and report warnings instead of failing hard\n5. **Pipeline Symmetry**: Train and predict pipelines share the same `Field`/`FieldManager` logic (transform vs. format/restore)\n6. **Adapter Pattern**: `DataSet.load_dataset()` abstracts the pykintone Kintone API behind a clean interface\n\n## Important Observations\n\n- **Hardcoded production host**: `KARURA_HOST = \"https://karura-server.herokuapp.com\"` in client and master JS — not configurable\n- **Data limits**: 500 records per training run (documented TODO in `dataset.py`); minimum 50 records required\n- **Security**: Falls back to a placeholder `SECRET_TOKEN` if `SECRET_COOKIE_SECRET` is unset\n- **Legacy stack**: Python 3.5.2, pykintone 0.3.9, sklearn `externals.joblib`, tornado 4.4.2\n- **Localization**: All user-facing strings in Japanese, matching the enterprise platform target\n- **Deployment**: Heroku entrypoints via `run.py` / `Procfile` (port 8888)",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 14784,
+ "completion_tokens": 2504,
+ "calls": 2,
+ "seconds": 5569.121,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend Services",
+  "Backend Services::SimCCT Service",
+  "Backend Services::Async Processing",
+  "Backend Services::Data Layer",
+  "Monitoring & Logging",
+  "End User",
+  "Frontend::React Client",
+  "Backend Services::SimCCT Service::Flask API",
+  "Backend Services::SimCCT Service::Auth Service",
+  "Backend Services::SimCCT Service::Simulation Service",
+  "Backend Services::SimCCT Service::User Management",
+  "Backend Services::Async Processing::Celery Worker",
+  "Backend Services::Async Processing::Redis Queue",
+  "Backend Services::Data Layer::MongoDB",
+  "Backend Services::Data Layer::Redis Cache",
+  "Monitoring & Logging::Fluentd",
+  "Monitoring & Logging::Elasticsearch",
+  "Monitoring & Logging::Kibana",
+  "Monitoring & Logging::Elastic APM",
+  "Monitoring & Logging::Grafana"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Frontend::React Client",
+  "Backend Services::SimCCT Service::Flask API",
+  "Backend Services::SimCCT Service::Auth Service",
+  "Backend Services::SimCCT Service::Simulation Service",
+  "Backend Services::SimCCT Service::User Management",
+  "Backend Services::Async Processing::Celery Worker",
+  "Backend Services::Async Processing::Redis Queue",
+  "Backend Services::Data Layer::MongoDB",
+  "Backend Services::Data Layer::Redis Cache",
+  "Monitoring & Logging::Fluentd",
+  "Monitoring & Logging::Elasticsearch",
+  "Monitoring & Logging::Kibana",
+  "Monitoring & Logging::Elastic APM",
+  "Monitoring & Logging::Grafana"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend Services",
+  "Backend Services::SimCCT Service",
+  "Backend Services::Async Processing",
+  "Backend Services::Data Layer",
+  "Monitoring & Logging"
+ ],
+ "edges": [
+  [
+   "Backend Services::Async Processing::Celery Worker",
+   "Backend Services::Async Processing::Redis Queue"
+  ],
+  [
+   "Backend Services::Async Processing::Celery Worker",
+   "Backend Services::Data Layer::MongoDB"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::Async Processing::Celery Worker"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::Data Layer::MongoDB"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::Data Layer::Redis Cache"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::SimCCT Service::Auth Service"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::SimCCT Service::Simulation Service"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Backend Services::SimCCT Service::User Management"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Monitoring & Logging::Elastic APM"
+  ],
+  [
+   "Backend Services::SimCCT Service::Flask API",
+   "Monitoring & Logging::Fluentd"
+  ],
+  [
+   "End User",
+   "Frontend::React Client"
+  ],
+  [
+   "Frontend::React Client",
+   "Backend Services::SimCCT Service::Flask API"
+  ],
+  [
+   "Monitoring & Logging::Elastic APM",
+   "Monitoring & Logging::Grafana"
+  ],
+  [
+   "Monitoring & Logging::Elasticsearch",
+   "Monitoring & Logging::Kibana"
+  ],
+  [
+   "Monitoring & Logging::Fluentd",
+   "Monitoring & Logging::Elasticsearch"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend Services": "Backend Services",
+  "Backend Services::SimCCT Service": "SimCCT Service",
+  "Backend Services::Async Processing": "Async Processing",
+  "Backend Services::Data Layer": "Data Layer",
+  "Monitoring & Logging": "Monitoring & Logging",
+  "End User": "End User",
+  "Frontend::React Client": "React Client",
+  "Backend Services::SimCCT Service::Flask API": "Flask API",
+  "Backend Services::SimCCT Service::Auth Service": "Auth Service",
+  "Backend Services::SimCCT Service::Simulation Service": "Simulation Service",
+  "Backend Services::SimCCT Service::User Management": "User Management",
+  "Backend Services::Async Processing::Celery Worker": "Celery Worker",
+  "Backend Services::Async Processing::Redis Queue": "Redis Queue",
+  "Backend Services::Data Layer::MongoDB": "MongoDB",
+  "Backend Services::Data Layer::Redis Cache": "Redis Cache",
+  "Monitoring & Logging::Fluentd": "Fluentd",
+  "Monitoring & Logging::Elasticsearch": "Elasticsearch",
+  "Monitoring & Logging::Kibana": "Kibana",
+  "Monitoring & Logging::Elastic APM": "Elastic APM",
+  "Monitoring & Logging::Grafana": "Grafana"
+ },
+ "notes": []
+}

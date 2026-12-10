@@ -1,0 +1,43 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Jam Model: no connections and no files",
+  "drop Standard List Request: no connections and no files",
+  "drop Data File: no connections and no files",
+  "drop Coordinate: no connections and no files",
+  "drop Alert: no connections and no files",
+  "drop API Gateway: no connections and no files",
+  "drop Jam Field Names: no connections and no files",
+  "drop Jam With Line: no connections and no files",
+  "drop Input Query String Parameters: no connections and no files",
+  "drop Point: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -uses queue-> 'Data Processing Queue'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -imports-> 'Query Builder'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data API' -imports-> 'Waze Data Process'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Functions' -uses async processing-> 'Event Queue'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Data Processing Queue' -uses-> 'Lambda Functions'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -uses-> 'Event Queue'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -uses-> 'Data Processing Queue'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -uses-> 'Database'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -imports-> 'Waze Data API'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -imports-> 'Query Builder'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Functions' -depends on-> 'Waze Data Process'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Functions' -uses-> 'Database'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Functions' -depends on-> 'Waze Data Process'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Functions' -uses-> 'Event Queue'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Data Processing Queue' -uses-> 'Lambda Functions'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Waze Data Process' -uses-> 'Event Queue'"
+ ]
+}

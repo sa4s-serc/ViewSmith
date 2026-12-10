@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Namespace: WeatherApp",
+  "Kubernetes Cluster::Namespace: Monitoring",
+  "CI/CD Pipeline",
+  "Client",
+  "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherDB",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherService",
+  "Kubernetes Cluster::Namespace: Monitoring::Health Checks",
+  "Kubernetes Cluster::Namespace: Monitoring::Metrics",
+  "CI/CD Pipeline::GitHub Actions",
+  "CI/CD Pipeline::Docker Image",
+  "CI/CD Pipeline::K8s Deployment",
+  "OpenWeatherMap API"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherDB",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherService",
+  "Kubernetes Cluster::Namespace: Monitoring::Health Checks",
+  "Kubernetes Cluster::Namespace: Monitoring::Metrics",
+  "CI/CD Pipeline::GitHub Actions",
+  "CI/CD Pipeline::Docker Image",
+  "CI/CD Pipeline::K8s Deployment",
+  "OpenWeatherMap API"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Namespace: WeatherApp",
+  "Kubernetes Cluster::Namespace: Monitoring",
+  "CI/CD Pipeline"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::Docker Image",
+   "CI/CD Pipeline::K8s Deployment"
+  ],
+  [
+   "CI/CD Pipeline::GitHub Actions",
+   "CI/CD Pipeline::Docker Image"
+  ],
+  [
+   "Client",
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherService"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService",
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherDB"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService",
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherService"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService",
+   "OpenWeatherMap API"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherService",
+   "Client"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherService",
+   "Kubernetes Cluster::Namespace: Monitoring::Health Checks"
+  ],
+  [
+   "Kubernetes Cluster::Namespace: WeatherApp::WeatherService",
+   "Kubernetes Cluster::Namespace: Monitoring::Metrics"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Namespace: WeatherApp": "Namespace: WeatherApp",
+  "Kubernetes Cluster::Namespace: Monitoring": "Namespace: Monitoring",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Client": "Client",
+  "Kubernetes Cluster::Namespace: WeatherApp::PayaraMicroWeatherService": "PayaraMicroWeatherService",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherDB": "WeatherDB",
+  "Kubernetes Cluster::Namespace: WeatherApp::WeatherService": "WeatherService",
+  "Kubernetes Cluster::Namespace: Monitoring::Health Checks": "Health Checks",
+  "Kubernetes Cluster::Namespace: Monitoring::Metrics": "Metrics",
+  "CI/CD Pipeline::GitHub Actions": "GitHub Actions",
+  "CI/CD Pipeline::Docker Image": "Docker Image",
+  "CI/CD Pipeline::K8s Deployment": "K8s Deployment",
+  "OpenWeatherMap API": "OpenWeatherMap API"
+ },
+ "notes": []
+}

@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Trust Network",
+  "Core Platform",
+  "Core Platform::Data Processing",
+  "Core Platform::Storage",
+  "Internet",
+  "Trust Network::Trusted Party 1",
+  "Trust Network::Trusted Party 2",
+  "Trust Network::Trusted Party 3",
+  "Core Platform::API Gateway",
+  "Core Platform::Authentication",
+  "Core Platform::Data Processing::Processing Function",
+  "Core Platform::Data Processing::Data Stream",
+  "Core Platform::Data Processing::Analysis",
+  "Core Platform::Storage::Private Data",
+  "Core Platform::Storage::Trust Metadata"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Trust Network::Trusted Party 1",
+  "Trust Network::Trusted Party 2",
+  "Trust Network::Trusted Party 3",
+  "Core Platform::API Gateway",
+  "Core Platform::Authentication",
+  "Core Platform::Data Processing::Processing Function",
+  "Core Platform::Data Processing::Data Stream",
+  "Core Platform::Data Processing::Analysis",
+  "Core Platform::Storage::Private Data",
+  "Core Platform::Storage::Trust Metadata"
+ ],
+ "grouping_nodes": [
+  "Trust Network",
+  "Core Platform",
+  "Core Platform::Data Processing",
+  "Core Platform::Storage"
+ ],
+ "edges": [
+  [
+   "Core Platform::API Gateway",
+   "Core Platform::Authentication"
+  ],
+  [
+   "Core Platform::Authentication",
+   "Core Platform::Data Processing::Processing Function"
+  ],
+  [
+   "Core Platform::Data Processing::Analysis",
+   "Core Platform::Storage::Private Data"
+  ],
+  [
+   "Core Platform::Data Processing::Data Stream",
+   "Core Platform::Data Processing::Analysis"
+  ],
+  [
+   "Core Platform::Data Processing::Processing Function",
+   "Core Platform::Data Processing::Data Stream"
+  ],
+  [
+   "Core Platform::Data Processing::Processing Function",
+   "Core Platform::Storage::Trust Metadata"
+  ],
+  [
+   "Core Platform::Storage::Trust Metadata",
+   "Core Platform::Data Processing::Processing Function"
+  ],
+  [
+   "Internet",
+   "Core Platform::API Gateway"
+  ],
+  [
+   "Trust Network::Trusted Party 1",
+   "Internet"
+  ],
+  [
+   "Trust Network::Trusted Party 2",
+   "Internet"
+  ],
+  [
+   "Trust Network::Trusted Party 3",
+   "Internet"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Trust Network": "Trust Network",
+  "Core Platform": "Core Platform",
+  "Core Platform::Data Processing": "Data Processing",
+  "Core Platform::Storage": "Storage",
+  "Internet": "Internet",
+  "Trust Network::Trusted Party 1": "Trusted Party 1",
+  "Trust Network::Trusted Party 2": "Trusted Party 2",
+  "Trust Network::Trusted Party 3": "Trusted Party 3",
+  "Core Platform::API Gateway": "API Gateway",
+  "Core Platform::Authentication": "Authentication",
+  "Core Platform::Data Processing::Processing Function": "Processing Function",
+  "Core Platform::Data Processing::Data Stream": "Data Stream",
+  "Core Platform::Data Processing::Analysis": "Analysis",
+  "Core Platform::Storage::Private Data": "Private Data",
+  "Core Platform::Storage::Trust Metadata": "Trust Metadata"
+ },
+ "notes": []
+}

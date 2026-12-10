@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "VS Code::Visual Fiha extension",
+  "VS Code::webview / controls",
+  "VS Code::http server",
+  "VS Code::socket server",
+  "display::worker::data",
+  "display::worker::worker setup",
+  "display::worker::worker animation",
+  "display::worker::cache",
+  "display::worker::layer 1 setup",
+  "display::worker::layer 1 animation",
+  "display::worker::cache #2",
+  "display::worker::layer 2 setup",
+  "display::worker::layer 2 animation",
+  "display::worker::cache #3",
+  "display::visible canvas / output",
+  "VS Code",
+  "display",
+  "display::worker"
+ ],
+ "entity_nodes": [
+  "VS Code::Visual Fiha extension",
+  "VS Code::webview / controls",
+  "VS Code::http server",
+  "VS Code::socket server",
+  "display::worker::data",
+  "display::worker::worker setup",
+  "display::worker::worker animation",
+  "display::worker::cache",
+  "display::worker::layer 1 setup",
+  "display::worker::layer 1 animation",
+  "display::worker::cache #2",
+  "display::worker::layer 2 setup",
+  "display::worker::layer 2 animation",
+  "display::worker::cache #3",
+  "display::visible canvas / output"
+ ],
+ "grouping_nodes": [
+  "VS Code",
+  "display",
+  "display::worker"
+ ],
+ "edges": [
+  [
+   "VS Code::http server",
+   "display"
+  ],
+  [
+   "VS Code::socket server",
+   "display::worker::data"
+  ],
+  [
+   "display",
+   "VS Code::http server"
+  ],
+  [
+   "display::worker::data",
+   "VS Code::socket server"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "VS Code::Visual Fiha extension",
+   "VS Code::http server"
+  ],
+  [
+   "VS Code::Visual Fiha extension",
+   "VS Code::webview / controls"
+  ],
+  [
+   "display::visible canvas / output",
+   "display::worker"
+  ]
+ ],
+ "labels": {
+  "VS Code::Visual Fiha extension": "Visual Fiha extension",
+  "VS Code::webview / controls": "webview / controls",
+  "VS Code::http server": "http server",
+  "VS Code::socket server": "socket server",
+  "display::worker::data": "data",
+  "display::worker::worker setup": "worker setup",
+  "display::worker::worker animation": "worker animation",
+  "display::worker::cache": "cache",
+  "display::worker::layer 1 setup": "layer 1 setup",
+  "display::worker::layer 1 animation": "layer 1 animation",
+  "display::worker::cache #2": "cache",
+  "display::worker::layer 2 setup": "layer 2 setup",
+  "display::worker::layer 2 animation": "layer 2 animation",
+  "display::worker::cache #3": "cache",
+  "display::visible canvas / output": "visible canvas / output",
+  "VS Code": "VS Code",
+  "display": "display",
+  "display::worker": "worker"
+ },
+ "notes": []
+}

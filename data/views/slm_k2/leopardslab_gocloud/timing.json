@@ -1,0 +1,61 @@
+{
+ "key": "leopardslab_gocloud",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 3.909,
+  "B": 0.0,
+  "C": 1396.541,
+  "D": 0.095,
+  "E_links": 0.384,
+  "E_model": 553.889,
+  "F": 0.0,
+  "G": 1.149,
+  "DEFG": 555.517,
+  "total_wall": 1955.981
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 11094,
+  "think_completion_tokens": 1784,
+  "json_prompt_tokens": 13013,
+  "json_completion_tokens": 1556,
+  "prompt_tokens": 24107,
+  "completion_tokens": 3340,
+  "reasks": 0,
+  "step_a_seconds": 3.909,
+  "step_c_seconds": 1396.541,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1948,
+  "think_completion_tokens": 303,
+  "json_prompt_tokens": 2311,
+  "json_completion_tokens": 555,
+  "prompt_tokens": 4259,
+  "completion_tokens": 858,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 553.889,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 28366,
+ "total_view_completion_tokens": 4198
+}

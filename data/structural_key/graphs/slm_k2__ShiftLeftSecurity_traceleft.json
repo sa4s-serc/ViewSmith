@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "host",
+  "Linux Kernel",
+  "host::Traced Application",
+  "host::Event Aggregator",
+  "host::traceleft CLI",
+  "host::Output (file / proto wire)",
+  "host::eBPF Kernel Subsystem",
+  "host::Local File Output",
+  "host::perf map"
+ ],
+ "entity_nodes": [
+  "Linux Kernel",
+  "host::Traced Application",
+  "host::Event Aggregator",
+  "host::traceleft CLI",
+  "host::Output (file / proto wire)",
+  "host::eBPF Kernel Subsystem",
+  "host::Local File Output",
+  "host::perf map"
+ ],
+ "grouping_nodes": [
+  "host"
+ ],
+ "edges": [
+  [
+   "host::Event Aggregator",
+   "host::Local File Output"
+  ],
+  [
+   "host::Event Aggregator",
+   "host::Output (file / proto wire)"
+  ],
+  [
+   "host::Traced Application",
+   "host::eBPF Kernel Subsystem"
+  ],
+  [
+   "host::eBPF Kernel Subsystem",
+   "Linux Kernel"
+  ],
+  [
+   "host::eBPF Kernel Subsystem",
+   "host::perf map"
+  ],
+  [
+   "host::traceleft CLI",
+   "host::Event Aggregator"
+  ],
+  [
+   "host::traceleft CLI",
+   "host::Local File Output"
+  ],
+  [
+   "host::traceleft CLI",
+   "host::Output (file / proto wire)"
+  ],
+  [
+   "host::traceleft CLI",
+   "host::eBPF Kernel Subsystem"
+  ],
+  [
+   "host::traceleft CLI",
+   "host::perf map"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "Linux Kernel": "Linux Kernel",
+  "host::Traced Application": "Traced Application",
+  "host::Event Aggregator": "Event Aggregator",
+  "host::traceleft CLI": "traceleft CLI",
+  "host::Output (file / proto wire)": "Output (file / proto wire)",
+  "host::eBPF Kernel Subsystem": "eBPF Kernel Subsystem",
+  "host::Local File Output": "Local File Output",
+  "host::perf map": "perf map"
+ },
+ "notes": []
+}

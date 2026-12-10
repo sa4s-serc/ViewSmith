@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "Host",
+  "Host::Model Server",
+  "Host::MongoDB",
+  "Host::API Explorer Client",
+  "Host::Data Server",
+  "Host::User",
+  "Host::Registry Service"
+ ],
+ "entity_nodes": [
+  "Host::Model Server",
+  "Host::MongoDB",
+  "Host::API Explorer Client",
+  "Host::Data Server",
+  "Host::User",
+  "Host::Registry Service"
+ ],
+ "grouping_nodes": [
+  "Host"
+ ],
+ "edges": [
+  [
+   "Host::API Explorer Client",
+   "Host::Data Server"
+  ],
+  [
+   "Host::API Explorer Client",
+   "Host::Model Server"
+  ],
+  [
+   "Host::API Explorer Client",
+   "Host::Registry Service"
+  ],
+  [
+   "Host::Data Server",
+   "Host::MongoDB"
+  ],
+  [
+   "Host::Model Server",
+   "Host::MongoDB"
+  ],
+  [
+   "Host::User",
+   "Host::API Explorer Client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Host::Model Server": "Model Server",
+  "Host::MongoDB": "MongoDB",
+  "Host::API Explorer Client": "API Explorer Client",
+  "Host::Data Server": "Data Server",
+  "Host::User": "User",
+  "Host::Registry Service": "Registry Service"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Simple, uncluttered layout with clearly named nodes and numbered, descriptive edge labels; easy to follow for any reader."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Web app, Ethereum (as Geth node), Firestore (as Firebase) and Elasticsearch are present, but the Libra testnet (log in/transaction), Node.js on GAE, Amazon Elasticsearch Service and the Ethereum-to-Firestore event log and Firestore-to-app item data flows are missing; Elasticsearch is reached directly from the client instead of via the backend."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform, but the ground truth's chain (Ethereum events to Firestore to Node/GAE to Elasticsearch, with bidirectional links) is flattened into a star from the frontend client, losing the structural relationships."
+  }
+}

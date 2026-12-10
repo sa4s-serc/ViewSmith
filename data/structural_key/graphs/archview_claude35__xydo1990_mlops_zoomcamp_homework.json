@@ -1,0 +1,134 @@
+{
+ "nodes": [
+  "Data & Training Pipeline",
+  "Model Serving",
+  "Model Serving::Batch Prediction",
+  "Model Serving::Stream Prediction",
+  "Monitoring & Operations",
+  "CI/CD",
+  "Data & Training Pipeline::Image Storage",
+  "Data & Training Pipeline::MLflow Tracking",
+  "Data & Training Pipeline::Classification Model",
+  "Model Serving::Batch Prediction::Job Queue",
+  "Model Serving::Batch Prediction::Batch Service",
+  "Model Serving::Batch Prediction::Results Store",
+  "Model Serving::Stream Prediction::API Gateway",
+  "Model Serving::Stream Prediction::Stream Service",
+  "Model Serving::Stream Prediction::Event Stream",
+  "Monitoring & Operations::Metrics",
+  "Monitoring & Operations::Dashboards",
+  "Monitoring & Operations::Alerts",
+  "Monitoring & Operations::Logs",
+  "CI/CD::Deployment Pipeline"
+ ],
+ "entity_nodes": [
+  "Data & Training Pipeline::Image Storage",
+  "Data & Training Pipeline::MLflow Tracking",
+  "Data & Training Pipeline::Classification Model",
+  "Model Serving::Batch Prediction::Job Queue",
+  "Model Serving::Batch Prediction::Batch Service",
+  "Model Serving::Batch Prediction::Results Store",
+  "Model Serving::Stream Prediction::API Gateway",
+  "Model Serving::Stream Prediction::Stream Service",
+  "Model Serving::Stream Prediction::Event Stream",
+  "Monitoring & Operations::Metrics",
+  "Monitoring & Operations::Dashboards",
+  "Monitoring & Operations::Alerts",
+  "Monitoring & Operations::Logs",
+  "CI/CD::Deployment Pipeline"
+ ],
+ "grouping_nodes": [
+  "Data & Training Pipeline",
+  "Model Serving",
+  "Model Serving::Batch Prediction",
+  "Model Serving::Stream Prediction",
+  "Monitoring & Operations",
+  "CI/CD"
+ ],
+ "edges": [
+  [
+   "CI/CD::Deployment Pipeline",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "CI/CD::Deployment Pipeline",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Data & Training Pipeline::Classification Model",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "Data & Training Pipeline::Classification Model",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Data & Training Pipeline::Image Storage",
+   "Data & Training Pipeline::MLflow Tracking"
+  ],
+  [
+   "Data & Training Pipeline::MLflow Tracking",
+   "Data & Training Pipeline::Classification Model"
+  ],
+  [
+   "Model Serving::Batch Prediction::Batch Service",
+   "Model Serving::Batch Prediction::Results Store"
+  ],
+  [
+   "Model Serving::Batch Prediction::Batch Service",
+   "Monitoring & Operations::Metrics"
+  ],
+  [
+   "Model Serving::Batch Prediction::Job Queue",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "Model Serving::Stream Prediction::API Gateway",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Model Serving::Stream Prediction::Stream Service",
+   "Model Serving::Stream Prediction::Event Stream"
+  ],
+  [
+   "Model Serving::Stream Prediction::Stream Service",
+   "Monitoring & Operations::Metrics"
+  ],
+  [
+   "Monitoring & Operations::Dashboards",
+   "Monitoring & Operations::Alerts"
+  ],
+  [
+   "Monitoring & Operations::Logs",
+   "Monitoring & Operations::Alerts"
+  ],
+  [
+   "Monitoring & Operations::Metrics",
+   "Monitoring & Operations::Dashboards"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data & Training Pipeline": "Data & Training Pipeline",
+  "Model Serving": "Model Serving",
+  "Model Serving::Batch Prediction": "Batch Prediction",
+  "Model Serving::Stream Prediction": "Stream Prediction",
+  "Monitoring & Operations": "Monitoring & Operations",
+  "CI/CD": "CI/CD",
+  "Data & Training Pipeline::Image Storage": "Image Storage",
+  "Data & Training Pipeline::MLflow Tracking": "MLflow Tracking",
+  "Data & Training Pipeline::Classification Model": "Classification Model",
+  "Model Serving::Batch Prediction::Job Queue": "Job Queue",
+  "Model Serving::Batch Prediction::Batch Service": "Batch Service",
+  "Model Serving::Batch Prediction::Results Store": "Results Store",
+  "Model Serving::Stream Prediction::API Gateway": "API Gateway",
+  "Model Serving::Stream Prediction::Stream Service": "Stream Service",
+  "Model Serving::Stream Prediction::Event Stream": "Event Stream",
+  "Monitoring & Operations::Metrics": "Metrics",
+  "Monitoring & Operations::Dashboards": "Dashboards",
+  "Monitoring & Operations::Alerts": "Alerts",
+  "Monitoring & Operations::Logs": "Logs",
+  "CI/CD::Deployment Pipeline": "Deployment Pipeline"
+ },
+ "notes": []
+}

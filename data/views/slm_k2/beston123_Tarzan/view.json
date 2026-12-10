@@ -1,0 +1,229 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Application Client (producer)",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Registry (ZooKeeper)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "RocketMQ",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "MySQL",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Tarzan Server",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Redis",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "RPC layer (Netty)",
+   "kind": "technology",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "User/Client Application",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "triggers transactional message sends",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "sends transaction messages to the Tarzan",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "registers with the registry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "accepts messages",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "proxies messages to the message queue",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "manages transaction state",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "stores message and transaction state",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "consumes messages from the queue",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "holds transaction state for reliable",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "stores message and transaction state",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 1,
+   "label": "triggers transactional message sends"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "sends transaction messages to the Tarzan"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "registers with the registry"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "accepts messages"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "proxies messages to the message queue"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "manages transaction state"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "stores message and transaction state"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "consumes messages from the queue"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "holds transaction state for reliable"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "stores message and transaction state"
+  }
+ ]
+}

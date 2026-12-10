@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "P2P Network",
+  "Wallet Client",
+  "LevelDB data store",
+  "ChainCache",
+  "bytomd node service",
+  "RPC/API Server",
+  "mainnet deployment",
+  "Tendermint consensus"
+ ],
+ "entity_nodes": [
+  "P2P Network",
+  "Wallet Client",
+  "LevelDB data store",
+  "ChainCache",
+  "bytomd node service",
+  "RPC/API Server",
+  "mainnet deployment",
+  "Tendermint consensus"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "RPC/API Server",
+   "bytomd node service"
+  ],
+  [
+   "Tendermint consensus",
+   "ChainCache"
+  ],
+  [
+   "Tendermint consensus",
+   "LevelDB data store"
+  ],
+  [
+   "Tendermint consensus",
+   "P2P Network"
+  ],
+  [
+   "Tendermint consensus",
+   "mainnet deployment"
+  ],
+  [
+   "Wallet Client",
+   "RPC/API Server"
+  ],
+  [
+   "bytomd node service",
+   "ChainCache"
+  ],
+  [
+   "bytomd node service",
+   "LevelDB data store"
+  ],
+  [
+   "bytomd node service",
+   "P2P Network"
+  ],
+  [
+   "bytomd node service",
+   "Tendermint consensus"
+  ],
+  [
+   "bytomd node service",
+   "mainnet deployment"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "P2P Network": "P2P Network",
+  "Wallet Client": "Wallet Client",
+  "LevelDB data store": "LevelDB data store",
+  "ChainCache": "ChainCache",
+  "bytomd node service": "bytomd node service",
+  "RPC/API Server": "RPC/API Server",
+  "mainnet deployment": "mainnet deployment",
+  "Tendermint consensus": "Tendermint consensus"
+ },
+ "notes": []
+}

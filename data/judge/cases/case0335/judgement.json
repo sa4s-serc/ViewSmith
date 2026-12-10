@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Many bidirectional, crossing 'uses' and 'imports' edges create a tangled layout. Labels are generic code/module names, and a computer icon is used for 'frontend'. The data flow (token to backend to frontend to browser) is not readable."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "sys_usb, backend, frontend, token and qrexec appear, but the work and personal qubes, the two Browser (CTAP client) nodes, the second token, the CTAPHID links and the qrexec policy box with its listed calls (ctap.GetInfo, ClientPin, u2f.Register/Authenticate) are missing. It adds protocol, qctap-proxy, syslog, qubes-rpc, python-fido2, ctap and a Qubesctap hub, which are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "It shows a module/import dependency view, not the ground truth's runtime domain view. sys_usb is a node rather than a container holding the tokens and backend, and the connections do not match the ground truth's token-backend-frontend-browser chain."
+  }
+}

@@ -1,0 +1,215 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Presentation Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Domain Layer",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Data Layer",
+   "kind": "subsystem",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "AppDatabase",
+   "kind": "database",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "CreateMemoUseCase",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "NotebookRepository",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Jetpack Compose",
+   "kind": "external_service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Koin",
+   "kind": "external_service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "UI Rendering",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "Dependency Injection",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Intent Dispatch",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "Data Access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "Use Case Injection",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "Repository Abstraction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "Logic Execution",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "Data Source",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 7,
+   "label": "UI Rendering"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "Dependency Injection"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Intent Dispatch"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "Data Access"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "Use Case Injection"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "Repository Abstraction"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "Persistence"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "Logic Execution"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "Data Source"
+  }
+ ]
+}

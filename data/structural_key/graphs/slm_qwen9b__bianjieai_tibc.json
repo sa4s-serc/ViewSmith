@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  "Relayer Layer (Orchestration)",
+  "Application Layer (Services)",
+  "Relayer Layer (Logic)",
+  "Client Subsystems",
+  "Core Infrastructure",
+  "Relayer Layer (Orchestration)::Packet Routing",
+  "Relayer Layer (Orchestration)::Relayer Algorithms",
+  "Application Layer (Services)::NFT Transfer",
+  "Application Layer (Services)::TIBC/APP",
+  "Relayer Layer (Logic)::Chain Subsystem",
+  "Client Subsystems::Tendermint Client",
+  "Client Subsystems::BSC Client",
+  "Client Subsystems::Ethereum Client",
+  "Core Infrastructure::Client Semantics",
+  "Core Infrastructure::Host Environments"
+ ],
+ "entity_nodes": [
+  "Relayer Layer (Orchestration)::Packet Routing",
+  "Relayer Layer (Orchestration)::Relayer Algorithms",
+  "Application Layer (Services)::NFT Transfer",
+  "Application Layer (Services)::TIBC/APP",
+  "Relayer Layer (Logic)::Chain Subsystem",
+  "Client Subsystems::Tendermint Client",
+  "Client Subsystems::BSC Client",
+  "Client Subsystems::Ethereum Client",
+  "Core Infrastructure::Client Semantics",
+  "Core Infrastructure::Host Environments"
+ ],
+ "grouping_nodes": [
+  "Relayer Layer (Orchestration)",
+  "Application Layer (Services)",
+  "Relayer Layer (Logic)",
+  "Client Subsystems",
+  "Core Infrastructure"
+ ],
+ "edges": [
+  [
+   "Application Layer (Services)::NFT Transfer",
+   "Application Layer (Services)::TIBC/APP"
+  ],
+  [
+   "Application Layer (Services)::NFT Transfer",
+   "Core Infrastructure::Client Semantics"
+  ],
+  [
+   "Application Layer (Services)::TIBC/APP",
+   "Relayer Layer (Logic)::Chain Subsystem"
+  ],
+  [
+   "Application Layer (Services)::TIBC/APP",
+   "Relayer Layer (Orchestration)::Packet Routing"
+  ],
+  [
+   "Client Subsystems::BSC Client",
+   "Core Infrastructure::Client Semantics"
+  ],
+  [
+   "Client Subsystems::Ethereum Client",
+   "Core Infrastructure::Client Semantics"
+  ],
+  [
+   "Client Subsystems::Tendermint Client",
+   "Core Infrastructure::Client Semantics"
+  ],
+  [
+   "Relayer Layer (Logic)",
+   "Relayer Layer (Orchestration)::Packet Routing"
+  ],
+  [
+   "Relayer Layer (Logic)",
+   "Relayer Layer (Orchestration)::Relayer Algorithms"
+  ],
+  [
+   "Relayer Layer (Orchestration)",
+   "Client Subsystems::BSC Client"
+  ],
+  [
+   "Relayer Layer (Orchestration)",
+   "Client Subsystems::Ethereum Client"
+  ],
+  [
+   "Relayer Layer (Orchestration)",
+   "Client Subsystems::Tendermint Client"
+  ],
+  [
+   "Relayer Layer (Orchestration)",
+   "Core Infrastructure::Host Environments"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Relayer Layer (Orchestration)": "Relayer Layer (Orchestration)",
+  "Application Layer (Services)": "Application Layer (Services)",
+  "Relayer Layer (Logic)": "Relayer Layer (Logic)",
+  "Client Subsystems": "Client Subsystems",
+  "Core Infrastructure": "Core Infrastructure",
+  "Relayer Layer (Orchestration)::Packet Routing": "Packet Routing",
+  "Relayer Layer (Orchestration)::Relayer Algorithms": "Relayer Algorithms",
+  "Application Layer (Services)::NFT Transfer": "NFT Transfer",
+  "Application Layer (Services)::TIBC/APP": "TIBC/APP",
+  "Relayer Layer (Logic)::Chain Subsystem": "Chain Subsystem",
+  "Client Subsystems::Tendermint Client": "Tendermint Client",
+  "Client Subsystems::BSC Client": "BSC Client",
+  "Client Subsystems::Ethereum Client": "Ethereum Client",
+  "Core Infrastructure::Client Semantics": "Client Semantics",
+  "Core Infrastructure::Host Environments": "Host Environments"
+ },
+ "notes": []
+}

@@ -1,0 +1,72 @@
+{
+ "key": "usds_justice40-tool",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 7,
+ "summary_chunks": 23,
+ "summary_adapted": [
+  "7 chunks of 50000 words split into 23 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 24,
+ "summary_seconds": 29139.658,
+ "summary_prompt_tokens": 867884,
+ "summary_completion_tokens": 34315,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 15222.367,
+ "codegen_prompt_tokens": 59913,
+ "codegen_completion_tokens": 972,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_1.py\", line 50, in <module>\n    main()\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_1.py\", line 32, in main\n    raw_sources = RawDataSources(\"Raw Data Sources\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: RawDataSources() takes no arguments\n",
+   "prompt_tokens": 19663,
+   "completion_tokens": 184,
+   "seconds": 7415.138
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_2.py\", line 67, in <module>\n    main()\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_2.py\", line 40, in main\n    raw_sources = RawDataSources(\"Raw Data Sources\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: RawDataSources() takes no arguments\n",
+   "prompt_tokens": 20035,
+   "completion_tokens": 363,
+   "seconds": 4323.968
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_3.py\", line 77, in <module>\n    main()\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_3.py\", line 47, in main\n    raw_sources = RawDataSources()\n                  ^^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/usds_justice40-tool/attempt_3.py\", line 13, in __init__\n    self.node = Blank(\"Raw Data Sources\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 308, in __init__\n    raise EnvironmentError(\"Global diagrams context not set up\")\nOSError: Global diagrams context not set up\n",
+   "prompt_tokens": 20215,
+   "completion_tokens": 425,
+   "seconds": 3483.261
+  }
+ ]
+}

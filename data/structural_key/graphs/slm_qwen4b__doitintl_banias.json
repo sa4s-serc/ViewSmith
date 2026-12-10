@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Ingestion Service",
+  "Event Broker",
+  "Processing Cluster",
+  "Data Storage",
+  "Observability",
+  "Client Layer::Web Apps",
+  "Client Layer::Mobile Apps",
+  "Ingestion Service::banias-frontend",
+  "Event Broker::Google Pub/Sub",
+  "Processing Cluster::Dataflow Cluster",
+  "Data Storage::BigQuery",
+  "Observability::Prometheus"
+ ],
+ "entity_nodes": [
+  "Client Layer::Web Apps",
+  "Client Layer::Mobile Apps",
+  "Ingestion Service::banias-frontend",
+  "Event Broker::Google Pub/Sub",
+  "Processing Cluster::Dataflow Cluster",
+  "Data Storage::BigQuery",
+  "Observability::Prometheus"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Ingestion Service",
+  "Event Broker",
+  "Processing Cluster",
+  "Data Storage",
+  "Observability"
+ ],
+ "edges": [
+  [
+   "Client Layer::Mobile Apps",
+   "Ingestion Service::banias-frontend"
+  ],
+  [
+   "Client Layer::Web Apps",
+   "Ingestion Service::banias-frontend"
+  ],
+  [
+   "Event Broker::Google Pub/Sub",
+   "Processing Cluster::Dataflow Cluster"
+  ],
+  [
+   "Ingestion Service::banias-frontend",
+   "Data Storage::BigQuery"
+  ],
+  [
+   "Ingestion Service::banias-frontend",
+   "Event Broker::Google Pub/Sub"
+  ],
+  [
+   "Ingestion Service::banias-frontend",
+   "Observability::Prometheus"
+  ],
+  [
+   "Processing Cluster::Dataflow Cluster",
+   "Data Storage::BigQuery"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Ingestion Service": "Ingestion Service",
+  "Event Broker": "Event Broker",
+  "Processing Cluster": "Processing Cluster",
+  "Data Storage": "Data Storage",
+  "Observability": "Observability",
+  "Client Layer::Web Apps": "Web Apps",
+  "Client Layer::Mobile Apps": "Mobile Apps",
+  "Ingestion Service::banias-frontend": "banias-frontend",
+  "Event Broker::Google Pub/Sub": "Google Pub/Sub",
+  "Processing Cluster::Dataflow Cluster": "Dataflow Cluster",
+  "Data Storage::BigQuery": "BigQuery",
+  "Observability::Prometheus": "Prometheus"
+ },
+ "notes": []
+}

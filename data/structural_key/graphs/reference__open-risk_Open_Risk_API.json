@@ -1,0 +1,47 @@
+{
+ "nodes": [
+  "Clients",
+  "PUBLIC CLOUD::Model Servers",
+  "PUBLIC CLOUD::Data Servers",
+  "PRIVATE CLOUD::Model Servers",
+  "PRIVATE CLOUD::Data Servers",
+  "PUBLIC CLOUD",
+  "PRIVATE CLOUD"
+ ],
+ "entity_nodes": [
+  "Clients",
+  "PUBLIC CLOUD::Model Servers",
+  "PUBLIC CLOUD::Data Servers",
+  "PRIVATE CLOUD::Model Servers",
+  "PRIVATE CLOUD::Data Servers"
+ ],
+ "grouping_nodes": [
+  "PUBLIC CLOUD",
+  "PRIVATE CLOUD"
+ ],
+ "edges": [
+  [
+   "Clients",
+   "PUBLIC CLOUD"
+  ],
+  [
+   "PUBLIC CLOUD",
+   "Clients"
+  ],
+  [
+   "PUBLIC CLOUD::Data Servers",
+   "PRIVATE CLOUD"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Clients": "Clients",
+  "PUBLIC CLOUD::Model Servers": "Model Servers",
+  "PUBLIC CLOUD::Data Servers": "Data Servers",
+  "PRIVATE CLOUD::Model Servers": "Model Servers",
+  "PRIVATE CLOUD::Data Servers": "Data Servers",
+  "PUBLIC CLOUD": "PUBLIC CLOUD",
+  "PRIVATE CLOUD": "PRIVATE CLOUD"
+ },
+ "notes": []
+}

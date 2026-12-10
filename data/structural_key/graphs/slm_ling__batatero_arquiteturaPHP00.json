@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "host",
+  "host::Business",
+  "host::Controller",
+  "host::DAO",
+  "host::Database",
+  "host::Factory",
+  "host::Libraries",
+  "host::Model"
+ ],
+ "entity_nodes": [
+  "host",
+  "host::Business",
+  "host::Controller",
+  "host::DAO",
+  "host::Database",
+  "host::Factory",
+  "host::Libraries",
+  "host::Model"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "host::Business",
+   "host::DAO"
+  ],
+  [
+   "host::Business",
+   "host::Model"
+  ],
+  [
+   "host::Controller",
+   "host::Business"
+  ],
+  [
+   "host::Controller",
+   "host::Factory"
+  ],
+  [
+   "host::Controller",
+   "host::Model"
+  ],
+  [
+   "host::DAO",
+   "host::Database"
+  ],
+  [
+   "host::Database",
+   "host::Factory"
+  ],
+  [
+   "host::Database",
+   "host::Libraries"
+  ],
+  [
+   "host::Factory",
+   "host::Database"
+  ],
+  [
+   "host::Libraries",
+   "host::Database"
+  ],
+  [
+   "host::Model",
+   "host::Business"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "host::Business": "Business",
+  "host::Controller": "Controller",
+  "host::DAO": "DAO",
+  "host::Database": "Database",
+  "host::Factory": "Factory",
+  "host::Libraries": "Libraries",
+  "host::Model": "Model"
+ },
+ "notes": []
+}

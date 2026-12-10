@@ -1,0 +1,113 @@
+{
+ "nodes": [
+  "core",
+  "ui",
+  "cloud",
+  "Location Providers",
+  "core::GPS Logging Service",
+  "core::Loggers",
+  "core::Event Bus",
+  "core::Upload Workers",
+  "ui::GPS Main Activity",
+  "cloud::OpenStreetMap",
+  "cloud::Google Drive",
+  "cloud::Email",
+  "cloud::Dropbox"
+ ],
+ "entity_nodes": [
+  "Location Providers",
+  "core::GPS Logging Service",
+  "core::Loggers",
+  "core::Event Bus",
+  "core::Upload Workers",
+  "ui::GPS Main Activity",
+  "cloud::OpenStreetMap",
+  "cloud::Google Drive",
+  "cloud::Email",
+  "cloud::Dropbox"
+ ],
+ "grouping_nodes": [
+  "core",
+  "ui",
+  "cloud"
+ ],
+ "edges": [
+  [
+   "core::GPS Logging Service",
+   "Location Providers"
+  ],
+  [
+   "core::GPS Logging Service",
+   "cloud::Email"
+  ],
+  [
+   "core::GPS Logging Service",
+   "cloud::Google Drive"
+  ],
+  [
+   "core::GPS Logging Service",
+   "core::Event Bus"
+  ],
+  [
+   "core::Loggers",
+   "Location Providers"
+  ],
+  [
+   "core::Loggers",
+   "cloud::OpenStreetMap"
+  ],
+  [
+   "core::Loggers",
+   "core::Event Bus"
+  ],
+  [
+   "core::Loggers",
+   "core::Upload Workers"
+  ],
+  [
+   "core::Upload Workers",
+   "Location Providers"
+  ],
+  [
+   "core::Upload Workers",
+   "cloud::Dropbox"
+  ],
+  [
+   "core::Upload Workers",
+   "cloud::Email"
+  ],
+  [
+   "core::Upload Workers",
+   "cloud::Google Drive"
+  ],
+  [
+   "core::Upload Workers",
+   "cloud::OpenStreetMap"
+  ],
+  [
+   "core::Upload Workers",
+   "core::Event Bus"
+  ],
+  [
+   "ui::GPS Main Activity",
+   "core::Event Bus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "core": "core",
+  "ui": "ui",
+  "cloud": "cloud",
+  "Location Providers": "Location Providers",
+  "core::GPS Logging Service": "GPS Logging Service",
+  "core::Loggers": "Loggers",
+  "core::Event Bus": "Event Bus",
+  "core::Upload Workers": "Upload Workers",
+  "ui::GPS Main Activity": "GPS Main Activity",
+  "cloud::OpenStreetMap": "OpenStreetMap",
+  "cloud::Google Drive": "Google Drive",
+  "cloud::Email": "Email",
+  "cloud::Dropbox": "Dropbox"
+ },
+ "notes": []
+}

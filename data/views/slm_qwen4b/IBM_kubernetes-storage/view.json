@@ -1,0 +1,249 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "IBM Cloud Object Storage",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Guestbook Application",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "PersistentVolumeClaim",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "StorageClass",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Kubelet",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "FUSE",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "s3fs",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Worker Node",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "API_calls: Provisioning configuration",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "data_flow: Binding rules",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "data_flow: Allocation binding",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "API_calls: Scheduling decision",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 6,
+   "kind": "uses",
+   "label": "data_flow: Mounting instructions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "data_flow: Filesystem driver invocation",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "API_calls: Interface binding",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "data_flow: Remote file translation",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "data_flow: Object read/write",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "API_calls: Pod execution context",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 5,
+   "label": "API_calls: Provisioning configuration"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "data_flow: Binding rules"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "data_flow: Allocation binding"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "API_calls: Scheduling decision"
+  },
+  {
+   "from": 10,
+   "to": 6,
+   "label": "data_flow: Mounting instructions"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "data_flow: Filesystem driver invocation"
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "label": "API_calls: Interface binding"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "data_flow: Remote file translation"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "data_flow: Object read/write"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "API_calls: Pod execution context"
+  }
+ ]
+}

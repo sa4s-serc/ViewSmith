@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "Core System Components",
+  "Robotics Control",
+  "Data Processing",
+  "Core System Components::Three.js Rendering Engine",
+  "Core System Components::Potree Point Cloud Renderer",
+  "Core System Components::Shader System",
+  "Robotics Control::ROS Integration",
+  "Robotics Control::Sensor Data Acquisition",
+  "Robotics Control::Robot Control",
+  "Data Processing::Point Cloud Processing",
+  "Data Processing::CZML Parser",
+  "Data Processing::ICP Algorithm",
+  "Plugin System",
+  "Event System"
+ ],
+ "entity_nodes": [
+  "Core System Components::Three.js Rendering Engine",
+  "Core System Components::Potree Point Cloud Renderer",
+  "Core System Components::Shader System",
+  "Robotics Control::ROS Integration",
+  "Robotics Control::Sensor Data Acquisition",
+  "Robotics Control::Robot Control",
+  "Data Processing::Point Cloud Processing",
+  "Data Processing::CZML Parser",
+  "Data Processing::ICP Algorithm",
+  "Plugin System",
+  "Event System"
+ ],
+ "grouping_nodes": [
+  "Core System Components",
+  "Robotics Control",
+  "Data Processing"
+ ],
+ "edges": [
+  [
+   "Core System Components::Potree Point Cloud Renderer",
+   "Core System Components::Three.js Rendering Engine"
+  ],
+  [
+   "Core System Components::Shader System",
+   "Core System Components::Three.js Rendering Engine"
+  ],
+  [
+   "Data Processing::CZML Parser",
+   "Core System Components::Three.js Rendering Engine"
+  ],
+  [
+   "Data Processing::Point Cloud Processing",
+   "Core System Components::Potree Point Cloud Renderer"
+  ],
+  [
+   "Data Processing::Point Cloud Processing",
+   "Data Processing::ICP Algorithm"
+  ],
+  [
+   "Event System",
+   "Core System Components::Three.js Rendering Engine"
+  ],
+  [
+   "Event System",
+   "Robotics Control::Robot Control"
+  ],
+  [
+   "Plugin System",
+   "Core System Components::Three.js Rendering Engine"
+  ],
+  [
+   "Robotics Control::ROS Integration",
+   "Robotics Control::Robot Control"
+  ],
+  [
+   "Robotics Control::Robot Control",
+   "Robotics Control::ROS Integration"
+  ],
+  [
+   "Robotics Control::Sensor Data Acquisition",
+   "Data Processing::Point Cloud Processing"
+  ],
+  [
+   "Robotics Control::Sensor Data Acquisition",
+   "Robotics Control::Robot Control"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core System Components": "Core System Components",
+  "Robotics Control": "Robotics Control",
+  "Data Processing": "Data Processing",
+  "Core System Components::Three.js Rendering Engine": "Three.js Rendering Engine",
+  "Core System Components::Potree Point Cloud Renderer": "Potree Point Cloud Renderer",
+  "Core System Components::Shader System": "Shader System",
+  "Robotics Control::ROS Integration": "ROS Integration",
+  "Robotics Control::Sensor Data Acquisition": "Sensor Data Acquisition",
+  "Robotics Control::Robot Control": "Robot Control",
+  "Data Processing::Point Cloud Processing": "Point Cloud Processing",
+  "Data Processing::CZML Parser": "CZML Parser",
+  "Data Processing::ICP Algorithm": "ICP Algorithm",
+  "Plugin System": "Plugin System",
+  "Event System": "Event System"
+ },
+ "notes": []
+}

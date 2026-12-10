@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "Chatbot App",
+  "Chatbot App::Chainlit framework",
+  "OpenAI API",
+  "Qdrant",
+  "Raw PDFs",
+  "Data Preloader",
+  "User",
+  "S3 Storage",
+  "Docker Compose",
+  "Processed Chunks"
+ ],
+ "entity_nodes": [
+  "Chatbot App::Chainlit framework",
+  "OpenAI API",
+  "Qdrant",
+  "Raw PDFs",
+  "Data Preloader",
+  "User",
+  "S3 Storage",
+  "Docker Compose",
+  "Processed Chunks"
+ ],
+ "grouping_nodes": [
+  "Chatbot App"
+ ],
+ "edges": [
+  [
+   "Chatbot App",
+   "OpenAI API"
+  ],
+  [
+   "Chatbot App",
+   "Qdrant"
+  ],
+  [
+   "Chatbot App",
+   "Raw PDFs"
+  ],
+  [
+   "Chatbot App",
+   "S3 Storage"
+  ],
+  [
+   "Data Preloader",
+   "OpenAI API"
+  ],
+  [
+   "Data Preloader",
+   "Processed Chunks"
+  ],
+  [
+   "Data Preloader",
+   "Qdrant"
+  ],
+  [
+   "Data Preloader",
+   "Raw PDFs"
+  ],
+  [
+   "Data Preloader",
+   "S3 Storage"
+  ],
+  [
+   "Docker Compose",
+   "Chatbot App"
+  ],
+  [
+   "Docker Compose",
+   "Data Preloader"
+  ],
+  [
+   "Docker Compose",
+   "Qdrant"
+  ],
+  [
+   "Docker Compose",
+   "Raw PDFs"
+  ],
+  [
+   "User",
+   "Chatbot App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Chatbot App": "Chatbot App",
+  "Chatbot App::Chainlit framework": "Chainlit framework",
+  "OpenAI API": "OpenAI API",
+  "Qdrant": "Qdrant",
+  "Raw PDFs": "Raw PDFs",
+  "Data Preloader": "Data Preloader",
+  "User": "User",
+  "S3 Storage": "S3 Storage",
+  "Docker Compose": "Docker Compose",
+  "Processed Chunks": "Processed Chunks"
+ },
+ "notes": []
+}

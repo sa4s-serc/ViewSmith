@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "CLI (src/index.ts)",
+  "Runner (src/runner.ts)",
+  "Parser (src/parser.ts)",
+  "Manipulator (src/manipulators/*.ts)",
+  "ErrorDetector (src/error_detectors/*.ts)",
+  "Emitter (src/emitters/*.ts)",
+  "Logger (src/loggers/*.ts)",
+  "Util (src/util/*.ts)",
+  "Tests (test/**/*_test.ts)"
+ ],
+ "entity_nodes": [
+  "CLI (src/index.ts)",
+  "Runner (src/runner.ts)",
+  "Parser (src/parser.ts)",
+  "Manipulator (src/manipulators/*.ts)",
+  "ErrorDetector (src/error_detectors/*.ts)",
+  "Emitter (src/emitters/*.ts)",
+  "Logger (src/loggers/*.ts)",
+  "Util (src/util/*.ts)",
+  "Tests (test/**/*_test.ts)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "CLI (src/index.ts)",
+   "Runner (src/runner.ts)"
+  ],
+  [
+   "ErrorDetector (src/error_detectors/*.ts)",
+   "Util (src/util/*.ts)"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts)",
+   "Util (src/util/*.ts)"
+  ],
+  [
+   "Runner (src/runner.ts)",
+   "Emitter (src/emitters/*.ts)"
+  ],
+  [
+   "Runner (src/runner.ts)",
+   "ErrorDetector (src/error_detectors/*.ts)"
+  ],
+  [
+   "Runner (src/runner.ts)",
+   "Logger (src/loggers/*.ts)"
+  ],
+  [
+   "Runner (src/runner.ts)",
+   "Manipulator (src/manipulators/*.ts)"
+  ],
+  [
+   "Runner (src/runner.ts)",
+   "Parser (src/parser.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "CLI (src/index.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "Emitter (src/emitters/*.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "ErrorDetector (src/error_detectors/*.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "Logger (src/loggers/*.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "Manipulator (src/manipulators/*.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "Parser (src/parser.ts)"
+  ],
+  [
+   "Tests (test/**/*_test.ts)",
+   "Runner (src/runner.ts)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CLI (src/index.ts)": "CLI (src/index.ts)",
+  "Runner (src/runner.ts)": "Runner (src/runner.ts)",
+  "Parser (src/parser.ts)": "Parser (src/parser.ts)",
+  "Manipulator (src/manipulators/*.ts)": "Manipulator (src/manipulators/*.ts)",
+  "ErrorDetector (src/error_detectors/*.ts)": "ErrorDetector (src/error_detectors/*.ts)",
+  "Emitter (src/emitters/*.ts)": "Emitter (src/emitters/*.ts)",
+  "Logger (src/loggers/*.ts)": "Logger (src/loggers/*.ts)",
+  "Util (src/util/*.ts)": "Util (src/util/*.ts)",
+  "Tests (test/**/*_test.ts)": "Tests (test/**/*_test.ts)"
+ },
+ "notes": []
+}

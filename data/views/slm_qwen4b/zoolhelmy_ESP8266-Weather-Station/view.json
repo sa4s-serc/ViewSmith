@@ -1,0 +1,167 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "OpenWRT Router",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "ESP8266 Weather Station Node",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "ThingSpeak Cloud",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Zool Johan",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Internal Network Segment",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "DHT22 Sensor",
+   "kind": "technology",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends_raw_data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "publishes_mqtt_stream",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "publishes_mqtt_stream",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "hosts_local_services",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "enables_adhoc_http",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "exposes_graphs",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "configures_firmware",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 6,
+   "to": 2,
+   "label": "sends_raw_data"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "publishes_mqtt_stream"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "publishes_mqtt_stream"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "hosts_local_services"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "enables_adhoc_http"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "exposes_graphs"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "configures_firmware"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "nodes": [
+  "Security & Identity",
+  "Deployment",
+  "Compute Services",
+  "Compute Services::Container Platform",
+  "Data Services",
+  "Security & Identity::Azure AD",
+  "Security & Identity::Key Vault",
+  "Deployment::Azure Pipelines",
+  "Compute Services::Load Balancer",
+  "Compute Services::Container Platform::AKS",
+  "Compute Services::Container Platform::Container Instances",
+  "Compute Services::App Services",
+  "Data Services::SQL Database",
+  "Data Services::Cosmos DB",
+  "Data Services::Blob Storage"
+ ],
+ "entity_nodes": [
+  "Security & Identity::Azure AD",
+  "Security & Identity::Key Vault",
+  "Deployment::Azure Pipelines",
+  "Compute Services::Load Balancer",
+  "Compute Services::Container Platform::AKS",
+  "Compute Services::Container Platform::Container Instances",
+  "Compute Services::App Services",
+  "Data Services::SQL Database",
+  "Data Services::Cosmos DB",
+  "Data Services::Blob Storage"
+ ],
+ "grouping_nodes": [
+  "Security & Identity",
+  "Deployment",
+  "Compute Services",
+  "Compute Services::Container Platform",
+  "Data Services"
+ ],
+ "edges": [
+  [
+   "Compute Services::App Services",
+   "Data Services::Blob Storage"
+  ],
+  [
+   "Compute Services::App Services",
+   "Data Services::Cosmos DB"
+  ],
+  [
+   "Compute Services::App Services",
+   "Data Services::SQL Database"
+  ],
+  [
+   "Compute Services::Container Platform::AKS",
+   "Data Services::Blob Storage"
+  ],
+  [
+   "Compute Services::Container Platform::AKS",
+   "Data Services::Cosmos DB"
+  ],
+  [
+   "Compute Services::Container Platform::AKS",
+   "Data Services::SQL Database"
+  ],
+  [
+   "Compute Services::Load Balancer",
+   "Compute Services::App Services"
+  ],
+  [
+   "Compute Services::Load Balancer",
+   "Compute Services::Container Platform::AKS"
+  ],
+  [
+   "Compute Services::Load Balancer",
+   "Compute Services::Container Platform::Container Instances"
+  ],
+  [
+   "Deployment::Azure Pipelines",
+   "Compute Services::App Services"
+  ],
+  [
+   "Deployment::Azure Pipelines",
+   "Compute Services::Container Platform::AKS"
+  ],
+  [
+   "Deployment::Azure Pipelines",
+   "Compute Services::Container Platform::Container Instances"
+  ],
+  [
+   "Security & Identity::Azure AD",
+   "Compute Services::App Services"
+  ],
+  [
+   "Security & Identity::Azure AD",
+   "Compute Services::Container Platform::AKS"
+  ],
+  [
+   "Security & Identity::Key Vault",
+   "Compute Services::App Services"
+  ],
+  [
+   "Security & Identity::Key Vault",
+   "Compute Services::Container Platform::AKS"
+  ],
+  [
+   "Security & Identity::Key Vault",
+   "Data Services::SQL Database"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Security & Identity": "Security & Identity",
+  "Deployment": "Deployment",
+  "Compute Services": "Compute Services",
+  "Compute Services::Container Platform": "Container Platform",
+  "Data Services": "Data Services",
+  "Security & Identity::Azure AD": "Azure AD",
+  "Security & Identity::Key Vault": "Key Vault",
+  "Deployment::Azure Pipelines": "Azure Pipelines",
+  "Compute Services::Load Balancer": "Load Balancer",
+  "Compute Services::Container Platform::AKS": "AKS",
+  "Compute Services::Container Platform::Container Instances": "Container Instances",
+  "Compute Services::App Services": "App Services",
+  "Data Services::SQL Database": "SQL Database",
+  "Data Services::Cosmos DB": "Cosmos DB",
+  "Data Services::Blob Storage": "Blob Storage"
+ },
+ "notes": []
+}

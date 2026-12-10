@@ -1,0 +1,30 @@
+{
+ "view_context": "Repository Name: awslabs/benchmark-ai; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: clients, technologies; Connectors Nature: data_flow; Architecture Scope: part; Architectural Styles: client-server; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "SageMaker",
+  "r3": "ECS",
+  "r4": "S3"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::BAI Client",
+  "p2": "Client Layer::BFF Service",
+  "p3": "Event Bus::Kafka",
+  "p4": "Orchestration Layer::Job Management::Executor",
+  "p5": "Orchestration Layer::Job Management::Watcher",
+  "p6": "Orchestration Layer::Job Management::SageMaker Executor",
+  "p7": "Orchestration Layer::Data Management::Fetcher Dispatcher",
+  "p8": "Orchestration Layer::Data Management::Fetcher",
+  "p9": "Infrastructure::AWS Resources::S3 Storage",
+  "p10": "Infrastructure::AWS Resources::DynamoDB",
+  "p11": "Infrastructure::AWS Resources::Kubernetes Cluster",
+  "p12": "Infrastructure::Monitoring::Prometheus",
+  "p13": "Infrastructure::Monitoring::Grafana",
+  "p14": "Infrastructure::Monitoring::CloudWatch",
+  "p15": "Execution Engines::Kubernetes Jobs",
+  "p16": "Execution Engines::SageMaker Jobs",
+  "p17": "Metrics Collection::Metrics Pusher",
+  "p18": "Metrics Collection::Metrics Extractor",
+  "p19": "Metrics Collection::Client Library"
+ }
+}

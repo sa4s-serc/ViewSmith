@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+component "Controller Layer" as E2 <<subsystem>>
+component "Business Layer" as E8 <<subsystem>> {
+  component "Model Layer" as E3 <<subsystem>>
+  component "FactoryBusiness" as E6 <<class>>
+}
+component "Persistence Layer" as E9 <<subsystem>> {
+  database "Database" as E1
+  component "FactoryDAO" as E4 <<class>>
+}
+component "Presentation Layer" as E10 <<subsystem>> {
+  component "View Layer" as E5 <<subsystem>>
+}
+component "Support Layer" as E11 <<subsystem>> {
+  component "Libraries" as E7 <<subsystem>>
+}
+E2 ..> E6 : <<use>>
+E6 ..> E4 : <<use>>
+E4 ..> E3 : <<instantiate>>
+E3 ..> E1 : <<use>>
+E3 ..> E5 : "sends data"
+E1 ..> E7 : <<use>>
+@enduml

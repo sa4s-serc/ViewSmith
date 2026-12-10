@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  "legend: kernel (C/eBPF) -> codegen -> userspace (Go) -> output",
+  "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+  "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)",
+  "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)",
+  "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)",
+  "generator/config.proto protobuf schema (source of truth)",
+  "metagenerator/ battery/handler.c.tpl (template metaprogramming)",
+  "generated C structs event-structs-generated.h (identical kernel-side types)",
+  "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go",
+  "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer",
+  "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+  "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking",
+  "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization",
+  "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json"
+ ],
+ "entity_nodes": [
+  "legend: kernel (C/eBPF) -> codegen -> userspace (Go) -> output",
+  "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+  "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)",
+  "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)",
+  "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)",
+  "generator/config.proto protobuf schema (source of truth)",
+  "metagenerator/ battery/handler.c.tpl (template metaprogramming)",
+  "generated C structs event-structs-generated.h (identical kernel-side types)",
+  "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go",
+  "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer",
+  "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+  "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking",
+  "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization",
+  "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)",
+   "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer"
+  ],
+  [
+   "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)",
+   "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)"
+  ],
+  [
+   "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)",
+   "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)"
+  ],
+  [
+   "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json",
+   "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking"
+  ],
+  [
+   "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+   "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)"
+  ],
+  [
+   "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+   "generated C structs event-structs-generated.h (identical kernel-side types)"
+  ],
+  [
+   "generator/config.proto protobuf schema (source of truth)",
+   "generated C structs event-structs-generated.h (identical kernel-side types)"
+  ],
+  [
+   "generator/config.proto protobuf schema (source of truth)",
+   "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go"
+  ],
+  [
+   "metagenerator/ battery/handler.c.tpl (template metaprogramming)",
+   "generated C structs event-structs-generated.h (identical kernel-side types)"
+  ],
+  [
+   "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking",
+   "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization"
+  ],
+  [
+   "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer",
+   "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately"
+  ],
+  [
+   "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+   "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json"
+  ],
+  [
+   "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+   "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go"
+  ],
+  [
+   "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+   "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "legend: kernel (C/eBPF) -> codegen -> userspace (Go) -> output": "legend: kernel (C/eBPF) -> codegen -> userspace (Go) -> output",
+  "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation": "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+  "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)": "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)",
+  "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)": "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)",
+  "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)": "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)",
+  "generator/config.proto protobuf schema (source of truth)": "generator/config.proto protobuf schema (source of truth)",
+  "metagenerator/ battery/handler.c.tpl (template metaprogramming)": "metagenerator/ battery/handler.c.tpl (template metaprogramming)",
+  "generated C structs event-structs-generated.h (identical kernel-side types)": "generated C structs event-structs-generated.h (identical kernel-side types)",
+  "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go": "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go",
+  "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer": "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer",
+  "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately": "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+  "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking": "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking",
+  "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization": "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization",
+  "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json": "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json"
+ },
+ "notes": []
+}

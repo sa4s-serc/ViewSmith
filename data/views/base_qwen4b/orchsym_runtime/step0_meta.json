@@ -1,0 +1,72 @@
+{
+ "key": "orchsym_runtime",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 89,
+ "summary_chunks": 655,
+ "summary_adapted": [
+  "89 chunks of 50000 words split into 655 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 673,
+ "summary_seconds": 62785.717,
+ "summary_prompt_tokens": 24084213,
+ "summary_completion_tokens": 1018116,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1686.891,
+ "codegen_prompt_tokens": 64271,
+ "codegen_completion_tokens": 5023,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/orchsym_runtime/attempt_1.py\", line 80\n    label='Legend'\n    ^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+   "prompt_tokens": 20225,
+   "completion_tokens": 1880,
+   "seconds": 824.675
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/orchsym_runtime/attempt_2.py\", line 16, in <module>\n    dot.node('nifi_core', 'Data Flow Orchestration Engine', fillcolor='lightgreen', label='Apache NiFi<br/>Copy-on-Write (COW)<br/>Distributed Caches')\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: Dot.node() got multiple values for argument 'label'\n",
+   "prompt_tokens": 22234,
+   "completion_tokens": 1358,
+   "seconds": 564.327
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/orchsym_runtime/attempt_3.py\", line 17, in <module>\n    dot.node('nifi_core', 'Data Flow Orchestration Engine', fillcolor='#C8E6C9', fontcolor='black', label='Apache NiFi<br/>Copy-on-Write (COW)<br/>Distributed Caches<br/>Expression Language (EL)')\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: Dot.node() got multiple values for argument 'label'\n",
+   "prompt_tokens": 21812,
+   "completion_tokens": 1785,
+   "seconds": 297.889
+  }
+ ]
+}

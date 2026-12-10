@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "Text Detection",
+  "Text Recognition",
+  "Super-Resolution",
+  "Data Handling",
+  "Model Training & Evaluation",
+  "Post-processing",
+  "Custom Operations"
+ ],
+ "entity_nodes": [
+  "Text Detection",
+  "Text Recognition",
+  "Super-Resolution",
+  "Data Handling",
+  "Model Training & Evaluation",
+  "Post-processing",
+  "Custom Operations"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Custom Operations",
+   "Model Training & Evaluation"
+  ],
+  [
+   "Custom Operations",
+   "Post-processing"
+  ],
+  [
+   "Data Handling",
+   "Super-Resolution"
+  ],
+  [
+   "Data Handling",
+   "Text Detection"
+  ],
+  [
+   "Data Handling",
+   "Text Recognition"
+  ],
+  [
+   "Text Detection",
+   "Text Recognition"
+  ],
+  [
+   "Text Recognition",
+   "Super-Resolution"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Model Training & Evaluation",
+   "Super-Resolution"
+  ],
+  [
+   "Model Training & Evaluation",
+   "Text Detection"
+  ],
+  [
+   "Model Training & Evaluation",
+   "Text Recognition"
+  ],
+  [
+   "Post-processing",
+   "Text Detection"
+  ],
+  [
+   "Post-processing",
+   "Text Recognition"
+  ]
+ ],
+ "labels": {
+  "Text Detection": "Text Detection",
+  "Text Recognition": "Text Recognition",
+  "Super-Resolution": "Super-Resolution",
+  "Data Handling": "Data Handling",
+  "Model Training & Evaluation": "Model Training & Evaluation",
+  "Post-processing": "Post-processing",
+  "Custom Operations": "Custom Operations"
+ },
+ "notes": []
+}

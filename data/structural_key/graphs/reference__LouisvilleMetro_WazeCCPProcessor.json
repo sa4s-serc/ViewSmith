@@ -1,0 +1,140 @@
+{
+ "nodes": [
+  "Cloudwatch Event",
+  "Lambda Function",
+  "Waze",
+  "S3 Bucket",
+  "SNS Topic",
+  "SQS Queue",
+  "SQS Queue #2",
+  "Cloudwatch Alarm",
+  "SNS Notifications",
+  "Cloudwatch Alarm #2",
+  "SNS Notifications #2",
+  "Cloudwatch Alarm #3",
+  "SNS Topic #2",
+  "Lambda Function #2",
+  "S3 Bucket #2",
+  "RDS",
+  "SNS Topic #3"
+ ],
+ "entity_nodes": [
+  "Cloudwatch Event",
+  "Lambda Function",
+  "Waze",
+  "S3 Bucket",
+  "SNS Topic",
+  "SQS Queue",
+  "SQS Queue #2",
+  "Cloudwatch Alarm",
+  "SNS Notifications",
+  "Cloudwatch Alarm #2",
+  "SNS Notifications #2",
+  "Cloudwatch Alarm #3",
+  "SNS Topic #2",
+  "Lambda Function #2",
+  "S3 Bucket #2",
+  "RDS",
+  "SNS Topic #3"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Cloudwatch Alarm",
+   "SNS Notifications"
+  ],
+  [
+   "Cloudwatch Alarm #2",
+   "SNS Notifications #2"
+  ],
+  [
+   "Cloudwatch Alarm #2",
+   "SQS Queue #2"
+  ],
+  [
+   "Cloudwatch Alarm #3",
+   "SNS Topic #2"
+  ],
+  [
+   "Cloudwatch Alarm #3",
+   "SQS Queue"
+  ],
+  [
+   "Cloudwatch Event",
+   "Lambda Function"
+  ],
+  [
+   "Lambda Function",
+   "S3 Bucket"
+  ],
+  [
+   "Lambda Function",
+   "Waze"
+  ],
+  [
+   "Lambda Function #2",
+   "RDS"
+  ],
+  [
+   "Lambda Function #2",
+   "S3 Bucket"
+  ],
+  [
+   "Lambda Function #2",
+   "S3 Bucket #2"
+  ],
+  [
+   "Lambda Function #2",
+   "SNS Topic #3"
+  ],
+  [
+   "Lambda Function #2",
+   "SQS Queue"
+  ],
+  [
+   "S3 Bucket",
+   "SNS Topic"
+  ],
+  [
+   "SNS Topic",
+   "Lambda Function #2"
+  ],
+  [
+   "SNS Topic",
+   "SQS Queue"
+  ],
+  [
+   "SNS Topic #2",
+   "Lambda Function #2"
+  ],
+  [
+   "SQS Queue",
+   "SQS Queue #2"
+  ],
+  [
+   "SQS Queue #2",
+   "Cloudwatch Alarm"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloudwatch Event": "Cloudwatch Event",
+  "Lambda Function": "Lambda Function",
+  "Waze": "Waze",
+  "S3 Bucket": "S3 Bucket",
+  "SNS Topic": "SNS Topic",
+  "SQS Queue": "SQS Queue",
+  "SQS Queue #2": "SQS Queue",
+  "Cloudwatch Alarm": "Cloudwatch Alarm",
+  "SNS Notifications": "SNS Notifications",
+  "Cloudwatch Alarm #2": "Cloudwatch Alarm",
+  "SNS Notifications #2": "SNS Notifications",
+  "Cloudwatch Alarm #3": "Cloudwatch Alarm",
+  "SNS Topic #2": "SNS Topic",
+  "Lambda Function #2": "Lambda Function",
+  "S3 Bucket #2": "S3 Bucket",
+  "RDS": "RDS",
+  "SNS Topic #3": "SNS Topic"
+ },
+ "notes": []
+}

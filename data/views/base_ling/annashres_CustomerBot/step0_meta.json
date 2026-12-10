@@ -1,0 +1,69 @@
+{
+ "key": "annashres_CustomerBot",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 482.115,
+ "summary_prompt_tokens": 23453,
+ "summary_completion_tokens": 2780,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 745.232,
+ "codegen_prompt_tokens": 71498,
+ "codegen_completion_tokens": 8469,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/annashres_CustomerBot/attempt_1.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Node, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21817,
+   "completion_tokens": 2915,
+   "seconds": 341.817
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/annashres_CustomerBot/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 24910,
+   "completion_tokens": 2777,
+   "seconds": 220.207
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/annashres_CustomerBot/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 24771,
+   "completion_tokens": 2777,
+   "seconds": 183.208
+  }
+ ]
+}

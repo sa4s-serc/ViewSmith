@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "Metrics Computation",
+  "external services",
+  "data store",
+  "deployment infrastructure",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service",
+  "Metrics Computation::Models",
+  "Metrics Computation::Daos",
+  "Trigger/ingest service",
+  "API client (user)",
+  "external services::GitLab",
+  "external services::Prometheus",
+  "data store::MongoDB",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service::API handlers/router"
+ ],
+ "entity_nodes": [
+  "Metrics Computation::Models",
+  "Metrics Computation::Daos",
+  "Trigger/ingest service",
+  "API client (user)",
+  "external services::GitLab",
+  "external services::Prometheus",
+  "data store::MongoDB",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service::API handlers/router"
+ ],
+ "grouping_nodes": [
+  "Metrics Computation",
+  "external services",
+  "data store",
+  "deployment infrastructure",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service"
+ ],
+ "edges": [
+  [
+   "API client (user)",
+   "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service"
+  ],
+  [
+   "Metrics Computation::Daos",
+   "data store::MongoDB"
+  ],
+  [
+   "Trigger/ingest service",
+   "data store::MongoDB"
+  ],
+  [
+   "Trigger/ingest service",
+   "external services::GitLab"
+  ],
+  [
+   "Trigger/ingest service",
+   "external services::Prometheus"
+  ],
+  [
+   "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service",
+   "Metrics Computation"
+  ],
+  [
+   "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service",
+   "data store::MongoDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Metrics Computation": "Metrics Computation",
+  "external services": "external services",
+  "data store": "data store",
+  "deployment infrastructure": "deployment infrastructure",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)": "Docker Compose / Kubernetes (kind cluster)",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service": "dora backend service",
+  "Metrics Computation::Models": "Models",
+  "Metrics Computation::Daos": "Daos",
+  "Trigger/ingest service": "Trigger/ingest service",
+  "API client (user)": "API client (user)",
+  "external services::GitLab": "GitLab",
+  "external services::Prometheus": "Prometheus",
+  "data store::MongoDB": "MongoDB",
+  "deployment infrastructure::Docker Compose / Kubernetes (kind cluster)::dora backend service::API handlers/router": "API handlers/router"
+ },
+ "notes": []
+}

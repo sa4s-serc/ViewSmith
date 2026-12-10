@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "Data Layer",
+  "Service Layer",
+  "Frontend (HTML/CSS/jQuery)",
+  "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+  "Data Layer::Redis Cache",
+  "Data Layer::MySQL Database",
+  "Service Layer::Dubbo Service Registry",
+  "Tomcat Server",
+  "Service Layer::Security Layer (Shiro/OAuth2)"
+ ],
+ "entity_nodes": [
+  "Frontend (HTML/CSS/jQuery)",
+  "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+  "Data Layer::Redis Cache",
+  "Data Layer::MySQL Database",
+  "Service Layer::Dubbo Service Registry",
+  "Tomcat Server",
+  "Service Layer::Security Layer (Shiro/OAuth2)"
+ ],
+ "grouping_nodes": [
+  "Data Layer",
+  "Service Layer"
+ ],
+ "edges": [
+  [
+   "Frontend (HTML/CSS/jQuery)",
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)"
+  ],
+  [
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+   "Data Layer::Redis Cache"
+  ],
+  [
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+   "Service Layer::Dubbo Service Registry"
+  ],
+  [
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)",
+   "Service Layer::Security Layer (Shiro/OAuth2)"
+  ],
+  [
+   "Tomcat Server",
+   "Service Layer::Application Layer (Java Servlets/Spring Boot)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer": "Data Layer",
+  "Service Layer": "Service Layer",
+  "Frontend (HTML/CSS/jQuery)": "Frontend (HTML/CSS/jQuery)",
+  "Service Layer::Application Layer (Java Servlets/Spring Boot)": "Application Layer (Java Servlets/Spring Boot)",
+  "Data Layer::Redis Cache": "Redis Cache",
+  "Data Layer::MySQL Database": "MySQL Database",
+  "Service Layer::Dubbo Service Registry": "Dubbo Service Registry",
+  "Tomcat Server": "Tomcat Server",
+  "Service Layer::Security Layer (Shiro/OAuth2)": "Security Layer (Shiro/OAuth2)"
+ },
+ "notes": []
+}

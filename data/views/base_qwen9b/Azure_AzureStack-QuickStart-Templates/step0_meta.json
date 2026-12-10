@@ -1,0 +1,71 @@
+{
+ "key": "Azure_AzureStack-QuickStart-Templates",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 4,
+ "summary_chunks": 21,
+ "summary_adapted": [
+  "4 chunks of 50000 words split into 21 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 22,
+ "summary_seconds": 14782.112,
+ "summary_prompt_tokens": 828575,
+ "summary_completion_tokens": 32419,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 8879.009,
+ "codegen_prompt_tokens": 64460,
+ "codegen_completion_tokens": 6749,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_1.py\", line 3, in <module>\n    from diagrams.aws.security import KeyVault\nImportError: cannot import name 'KeyVault' from 'diagrams.aws.security' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/security.py)\n",
+   "prompt_tokens": 19569,
+   "completion_tokens": 4096,
+   "seconds": 6165.751
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.iac import Terraform, CloudFormation\nImportError: cannot import name 'CloudFormation' from 'diagrams.onprem.iac' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/iac.py)\n",
+   "prompt_tokens": 23839,
+   "completion_tokens": 1300,
+   "seconds": 1789.158
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.iac import Terraform, CloudFormation, Pulumi\nImportError: cannot import name 'CloudFormation' from 'diagrams.onprem.iac' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/iac.py)\n",
+   "prompt_tokens": 21052,
+   "completion_tokens": 1353,
+   "seconds": 924.1
+  }
+ ]
+}

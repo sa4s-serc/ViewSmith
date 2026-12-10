@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "Host",
+  "Target Hardware",
+  "Host::Developer",
+  "Host::AmnisIO CLI",
+  "Host::Typewriter",
+  "Host::Rivulet",
+  "Host::PlatformIO",
+  "Host::Gyrus",
+  "Target Hardware::Arduino UNO"
+ ],
+ "entity_nodes": [
+  "Host::Developer",
+  "Host::AmnisIO CLI",
+  "Host::Typewriter",
+  "Host::Rivulet",
+  "Host::PlatformIO",
+  "Host::Gyrus",
+  "Target Hardware::Arduino UNO"
+ ],
+ "grouping_nodes": [
+  "Host",
+  "Target Hardware"
+ ],
+ "edges": [
+  [
+   "Host::AmnisIO CLI",
+   "Host::Typewriter"
+  ],
+  [
+   "Host::Developer",
+   "Host::AmnisIO CLI"
+  ],
+  [
+   "Host::PlatformIO",
+   "Target Hardware::Arduino UNO"
+  ],
+  [
+   "Host::Typewriter",
+   "Host::Gyrus"
+  ],
+  [
+   "Host::Typewriter",
+   "Host::PlatformIO"
+  ],
+  [
+   "Host::Typewriter",
+   "Host::Rivulet"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Target Hardware": "Target Hardware",
+  "Host::Developer": "Developer",
+  "Host::AmnisIO CLI": "AmnisIO CLI",
+  "Host::Typewriter": "Typewriter",
+  "Host::Rivulet": "Rivulet",
+  "Host::PlatformIO": "PlatformIO",
+  "Host::Gyrus": "Gyrus",
+  "Target Hardware::Arduino UNO": "Arduino UNO"
+ },
+ "notes": []
+}

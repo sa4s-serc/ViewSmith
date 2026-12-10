@@ -1,0 +1,184 @@
+{
+ "nodes": [
+  "Client",
+  "Static Site Hosting (Amplify Console)",
+  "Content API (API Gateway)",
+  "Content Serving (Lambda)",
+  "Content Bucket* (S3)",
+  "Blogs Table* (DynamoDB)",
+  "Articles Table* (DynamoDB)",
+  "Data API* (AWS AppSync)",
+  "VPC::ElastiCache Integration (Lambda)",
+  "VPC::Cache (ElastiCache)",
+  "VPC::Event Processor (Lambda)",
+  "Web Analytics* (Pinpoint)",
+  "Event Stream (Kinesis Firehose)",
+  "Event Bucket (S3)",
+  "AWS Step Functions workflow::Load Blogs (Lambda)",
+  "AWS Step Functions workflow::Process Blog (Lambda)",
+  "Process Article Image (Lambda)",
+  "Publish to AppSync (Lambda)",
+  "Publish to ElastiCache (Lambda)",
+  "Events (EventBridge)",
+  "VPC",
+  "AWS Step Functions workflow"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Static Site Hosting (Amplify Console)",
+  "Content API (API Gateway)",
+  "Content Serving (Lambda)",
+  "Content Bucket* (S3)",
+  "Blogs Table* (DynamoDB)",
+  "Articles Table* (DynamoDB)",
+  "Data API* (AWS AppSync)",
+  "VPC::ElastiCache Integration (Lambda)",
+  "VPC::Cache (ElastiCache)",
+  "VPC::Event Processor (Lambda)",
+  "Web Analytics* (Pinpoint)",
+  "Event Stream (Kinesis Firehose)",
+  "Event Bucket (S3)",
+  "AWS Step Functions workflow::Load Blogs (Lambda)",
+  "AWS Step Functions workflow::Process Blog (Lambda)",
+  "Process Article Image (Lambda)",
+  "Publish to AppSync (Lambda)",
+  "Publish to ElastiCache (Lambda)",
+  "Events (EventBridge)"
+ ],
+ "grouping_nodes": [
+  "VPC",
+  "AWS Step Functions workflow"
+ ],
+ "edges": [
+  [
+   "AWS Step Functions workflow::Load Blogs (Lambda)",
+   "AWS Step Functions workflow::Process Blog (Lambda)"
+  ],
+  [
+   "AWS Step Functions workflow::Load Blogs (Lambda)",
+   "Blogs Table* (DynamoDB)"
+  ],
+  [
+   "AWS Step Functions workflow::Process Blog (Lambda)",
+   "Articles Table* (DynamoDB)"
+  ],
+  [
+   "AWS Step Functions workflow::Process Blog (Lambda)",
+   "Events (EventBridge)"
+  ],
+  [
+   "Articles Table* (DynamoDB)",
+   "Data API* (AWS AppSync)"
+  ],
+  [
+   "Blogs Table* (DynamoDB)",
+   "Data API* (AWS AppSync)"
+  ],
+  [
+   "Client",
+   "Content API (API Gateway)"
+  ],
+  [
+   "Client",
+   "Data API* (AWS AppSync)"
+  ],
+  [
+   "Client",
+   "Web Analytics* (Pinpoint)"
+  ],
+  [
+   "Content Bucket* (S3)",
+   "Content Serving (Lambda)"
+  ],
+  [
+   "Content Serving (Lambda)",
+   "Content API (API Gateway)"
+  ],
+  [
+   "Data API* (AWS AppSync)",
+   "Client"
+  ],
+  [
+   "Event Bucket (S3)",
+   "VPC::Event Processor (Lambda)"
+  ],
+  [
+   "Event Stream (Kinesis Firehose)",
+   "Event Bucket (S3)"
+  ],
+  [
+   "Events (EventBridge)",
+   "Process Article Image (Lambda)"
+  ],
+  [
+   "Events (EventBridge)",
+   "Publish to AppSync (Lambda)"
+  ],
+  [
+   "Events (EventBridge)",
+   "Publish to ElastiCache (Lambda)"
+  ],
+  [
+   "Process Article Image (Lambda)",
+   "Content Bucket* (S3)"
+  ],
+  [
+   "Publish to AppSync (Lambda)",
+   "Data API* (AWS AppSync)"
+  ],
+  [
+   "Publish to ElastiCache (Lambda)",
+   "VPC::Cache (ElastiCache)"
+  ],
+  [
+   "Static Site Hosting (Amplify Console)",
+   "Client"
+  ],
+  [
+   "VPC::Cache (ElastiCache)",
+   "VPC::ElastiCache Integration (Lambda)"
+  ],
+  [
+   "VPC::ElastiCache Integration (Lambda)",
+   "Data API* (AWS AppSync)"
+  ],
+  [
+   "VPC::Event Processor (Lambda)",
+   "Event Bucket (S3)"
+  ],
+  [
+   "VPC::Event Processor (Lambda)",
+   "VPC::Cache (ElastiCache)"
+  ],
+  [
+   "Web Analytics* (Pinpoint)",
+   "Event Stream (Kinesis Firehose)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "Static Site Hosting (Amplify Console)": "Static Site Hosting (Amplify Console)",
+  "Content API (API Gateway)": "Content API (API Gateway)",
+  "Content Serving (Lambda)": "Content Serving (Lambda)",
+  "Content Bucket* (S3)": "Content Bucket* (S3)",
+  "Blogs Table* (DynamoDB)": "Blogs Table* (DynamoDB)",
+  "Articles Table* (DynamoDB)": "Articles Table* (DynamoDB)",
+  "Data API* (AWS AppSync)": "Data API* (AWS AppSync)",
+  "VPC::ElastiCache Integration (Lambda)": "ElastiCache Integration (Lambda)",
+  "VPC::Cache (ElastiCache)": "Cache (ElastiCache)",
+  "VPC::Event Processor (Lambda)": "Event Processor (Lambda)",
+  "Web Analytics* (Pinpoint)": "Web Analytics* (Pinpoint)",
+  "Event Stream (Kinesis Firehose)": "Event Stream (Kinesis Firehose)",
+  "Event Bucket (S3)": "Event Bucket (S3)",
+  "AWS Step Functions workflow::Load Blogs (Lambda)": "Load Blogs (Lambda)",
+  "AWS Step Functions workflow::Process Blog (Lambda)": "Process Blog (Lambda)",
+  "Process Article Image (Lambda)": "Process Article Image (Lambda)",
+  "Publish to AppSync (Lambda)": "Publish to AppSync (Lambda)",
+  "Publish to ElastiCache (Lambda)": "Publish to ElastiCache (Lambda)",
+  "Events (EventBridge)": "Events (EventBridge)",
+  "VPC": "VPC",
+  "AWS Step Functions workflow": "AWS Step Functions workflow"
+ },
+ "notes": []
+}

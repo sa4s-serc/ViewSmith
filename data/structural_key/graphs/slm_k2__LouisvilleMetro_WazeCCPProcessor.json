@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "waze-data-download Lambda",
+  "S3 Data Bucket",
+  "DataProcessingQueue",
+  "Waze CCP Data Feed",
+  "waze Database",
+  "Users / API Consumers"
+ ],
+ "entity_nodes": [
+  "waze-data-download Lambda",
+  "S3 Data Bucket",
+  "DataProcessingQueue",
+  "Waze CCP Data Feed",
+  "waze Database",
+  "Users / API Consumers"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "DataProcessingQueue",
+   "waze Database"
+  ],
+  [
+   "Waze CCP Data Feed",
+   "waze-data-download Lambda"
+  ],
+  [
+   "waze Database",
+   "Users / API Consumers"
+  ],
+  [
+   "waze-data-download Lambda",
+   "DataProcessingQueue"
+  ],
+  [
+   "waze-data-download Lambda",
+   "S3 Data Bucket"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "waze-data-download Lambda": "waze-data-download Lambda",
+  "S3 Data Bucket": "S3 Data Bucket",
+  "DataProcessingQueue": "DataProcessingQueue",
+  "Waze CCP Data Feed": "Waze CCP Data Feed",
+  "waze Database": "waze Database",
+  "Users / API Consumers": "Users / API Consumers"
+ },
+ "notes": []
+}

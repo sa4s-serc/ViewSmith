@@ -1,0 +1,72 @@
+{
+ "key": "abel-gr_warehouse-robot",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 14,
+ "summary_chunks": 378,
+ "summary_adapted": [
+  "14 chunks of 50000 words split into 378 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 387,
+ "summary_seconds": 10631.688,
+ "summary_prompt_tokens": 13976960,
+ "summary_completion_tokens": 486938,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 265.04,
+ "codegen_prompt_tokens": 61223,
+ "codegen_completion_tokens": 3322,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem.server import Server\nModuleNotFoundError: No module named 'diagrams.onprem.server'\n",
+   "prompt_tokens": 19593,
+   "completion_tokens": 1073,
+   "seconds": 86.705
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.virtualization import VirtualMachine, Container\nModuleNotFoundError: No module named 'diagrams.onprem.virtualization'\n",
+   "prompt_tokens": 20802,
+   "completion_tokens": 1094,
+   "seconds": 88.885
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.virtualization import VirtualMachine\nModuleNotFoundError: No module named 'diagrams.onprem.virtualization'\n",
+   "prompt_tokens": 20828,
+   "completion_tokens": 1155,
+   "seconds": 89.45
+  }
+ ]
+}

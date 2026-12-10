@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+autonumber
+hide footbox
+actor "Henry" as E3
+participant "Express Server" as E1 <<server>>
+participant "Business Logic Handler" as E2 <<function>>
+participant "Promise Resolution Process" as E5 <<function>>
+participant "Final Handler" as E4 <<function>>
+participant "Demo" as E6 <<subsystem>>
+E3 -> E1 : initiates request
+E1 -> E2 : routes to
+E2 -> E5 : delegates to
+E5 -> E4 : triggers
+E4 -> E1 : sends response
+E6 -> E1 : invokes
+@enduml

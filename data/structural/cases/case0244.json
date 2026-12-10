@@ -1,0 +1,39 @@
+{
+ "view_context": "Repository Name: batatero/arquiteturaPHP00; Concern: general; Behavior: static; Granularity: low; Components Nature: packages, classes, functions; Connectors Nature: inheritance, dependencies; Architecture Scope: entire; Architectural Styles: MVC; Nested Components?: y",
+ "reference_entities": {
+  "r1": "View::SuaView",
+  "r2": "View::CalculadoraSariosFuncionarios",
+  "r3": "Controller::SuaController",
+  "r4": "Controller::UsuarioController",
+  "r5": "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float",
+  "r6": "Model::Facade::SuaFacade + seuMethod() : Void",
+  "r7": "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+  "r8": "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float",
+  "r9": "Model::Business::SuaBusiness + seuMethod() : void",
+  "r10": "Model::DAO::DAOFactory + getInstance(nome : String) : Business",
+  "r11": "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean",
+  "r12": "Model::DAO::implementDAO::UsuarioDAO",
+  "r13": "Model::DAO::implementDAO::SeuDAO + seuMethod() : void",
+  "r14": "Model::Entities::Usuario - salario : Float",
+  "r15": "Model::Entities::SuaEntities"
+ },
+ "generated_entities": {
+  "p1": "Façade",
+  "p2": "MVC controller part",
+  "p3": "MVC model part",
+  "p4": "MVC view part",
+  "p5": "framework",
+  "p6": "persistence",
+  "p7": "MVC controller part::CI_Controller",
+  "p8": "MVC model part::FactoryBusiness",
+  "p9": "MVC model part::FactoryDAO",
+  "p10": "MVC model part::GenericDAO",
+  "p11": "MVC model part::Model layer",
+  "p12": "MVC model part::UsuarioDAO",
+  "p13": "MVC model part::usuarioBusiness",
+  "p14": "MVC view part::View",
+  "p15": "framework::CodeIgniter",
+  "p16": "persistence::Cubrid",
+  "p17": "persistence::Doctrine"
+ }
+}

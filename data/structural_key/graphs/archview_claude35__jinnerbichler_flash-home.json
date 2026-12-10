@@ -1,0 +1,174 @@
+{
+ "nodes": [
+  "Docker Environment",
+  "Docker Environment::Home Assistant",
+  "Docker Environment::Coffee Machine Client",
+  "Docker Environment::Flash Servers",
+  "Docker Environment::IOTA Private Testnet",
+  "Docker Environment::Monitoring",
+  "Docker Environment::MQTT Broker",
+  "Docker Environment::Home Assistant::Home Assistant",
+  "Docker Environment::Home Assistant::Config",
+  "Docker Environment::Home Assistant::Scripts",
+  "Docker Environment::Home Assistant::Custom Components",
+  "Docker Environment::Coffee Machine Client::Coffee Client",
+  "Docker Environment::Coffee Machine Client::Config",
+  "Docker Environment::Flash Servers::Coffee Flash Server",
+  "Docker Environment::Flash Servers::Provider Flash Server",
+  "Docker Environment::Flash Servers::Coffee MongoDB",
+  "Docker Environment::Flash Servers::Provider MongoDB",
+  "Docker Environment::IOTA Private Testnet::IRI Node",
+  "Docker Environment::IOTA Private Testnet::Coordinator",
+  "Docker Environment::IOTA Private Testnet::Spammer",
+  "Docker Environment::IOTA Private Testnet::Explorer",
+  "Docker Environment::Monitoring::Load Balancer",
+  "Docker Environment::Monitoring::Monitoring",
+  "Docker Environment::Monitoring::Cache"
+ ],
+ "entity_nodes": [
+  "Docker Environment::MQTT Broker",
+  "Docker Environment::Home Assistant::Home Assistant",
+  "Docker Environment::Home Assistant::Config",
+  "Docker Environment::Home Assistant::Scripts",
+  "Docker Environment::Home Assistant::Custom Components",
+  "Docker Environment::Coffee Machine Client::Coffee Client",
+  "Docker Environment::Coffee Machine Client::Config",
+  "Docker Environment::Flash Servers::Coffee Flash Server",
+  "Docker Environment::Flash Servers::Provider Flash Server",
+  "Docker Environment::Flash Servers::Coffee MongoDB",
+  "Docker Environment::Flash Servers::Provider MongoDB",
+  "Docker Environment::IOTA Private Testnet::IRI Node",
+  "Docker Environment::IOTA Private Testnet::Coordinator",
+  "Docker Environment::IOTA Private Testnet::Spammer",
+  "Docker Environment::IOTA Private Testnet::Explorer",
+  "Docker Environment::Monitoring::Load Balancer",
+  "Docker Environment::Monitoring::Monitoring",
+  "Docker Environment::Monitoring::Cache"
+ ],
+ "grouping_nodes": [
+  "Docker Environment",
+  "Docker Environment::Home Assistant",
+  "Docker Environment::Coffee Machine Client",
+  "Docker Environment::Flash Servers",
+  "Docker Environment::IOTA Private Testnet",
+  "Docker Environment::Monitoring"
+ ],
+ "edges": [
+  [
+   "Docker Environment::Coffee Machine Client::Coffee Client",
+   "Docker Environment::Coffee Machine Client::Config"
+  ],
+  [
+   "Docker Environment::Coffee Machine Client::Coffee Client",
+   "Docker Environment::Flash Servers::Coffee Flash Server"
+  ],
+  [
+   "Docker Environment::Coffee Machine Client::Coffee Client",
+   "Docker Environment::Flash Servers::Provider Flash Server"
+  ],
+  [
+   "Docker Environment::Coffee Machine Client::Coffee Client",
+   "Docker Environment::Monitoring::Load Balancer"
+  ],
+  [
+   "Docker Environment::Flash Servers::Coffee Flash Server",
+   "Docker Environment::Flash Servers::Coffee MongoDB"
+  ],
+  [
+   "Docker Environment::Flash Servers::Coffee Flash Server",
+   "Docker Environment::IOTA Private Testnet::IRI Node"
+  ],
+  [
+   "Docker Environment::Flash Servers::Coffee Flash Server",
+   "Docker Environment::Monitoring::Load Balancer"
+  ],
+  [
+   "Docker Environment::Flash Servers::Provider Flash Server",
+   "Docker Environment::Flash Servers::Provider MongoDB"
+  ],
+  [
+   "Docker Environment::Flash Servers::Provider Flash Server",
+   "Docker Environment::IOTA Private Testnet::IRI Node"
+  ],
+  [
+   "Docker Environment::Flash Servers::Provider Flash Server",
+   "Docker Environment::Monitoring::Load Balancer"
+  ],
+  [
+   "Docker Environment::Home Assistant::Home Assistant",
+   "Docker Environment::Coffee Machine Client::Coffee Client"
+  ],
+  [
+   "Docker Environment::Home Assistant::Home Assistant",
+   "Docker Environment::Home Assistant::Config"
+  ],
+  [
+   "Docker Environment::Home Assistant::Home Assistant",
+   "Docker Environment::Home Assistant::Custom Components"
+  ],
+  [
+   "Docker Environment::Home Assistant::Home Assistant",
+   "Docker Environment::Home Assistant::Scripts"
+  ],
+  [
+   "Docker Environment::Home Assistant::Home Assistant",
+   "Docker Environment::Monitoring::Load Balancer"
+  ],
+  [
+   "Docker Environment::IOTA Private Testnet::IRI Node",
+   "Docker Environment::IOTA Private Testnet::Coordinator"
+  ],
+  [
+   "Docker Environment::IOTA Private Testnet::IRI Node",
+   "Docker Environment::IOTA Private Testnet::Explorer"
+  ],
+  [
+   "Docker Environment::IOTA Private Testnet::IRI Node",
+   "Docker Environment::IOTA Private Testnet::Spammer"
+  ],
+  [
+   "Docker Environment::IOTA Private Testnet::IRI Node",
+   "Docker Environment::Monitoring::Load Balancer"
+  ],
+  [
+   "Docker Environment::MQTT Broker",
+   "Docker Environment::Home Assistant::Home Assistant"
+  ],
+  [
+   "Docker Environment::Monitoring::Load Balancer",
+   "Docker Environment::Monitoring::Monitoring"
+  ],
+  [
+   "Docker Environment::Monitoring::Monitoring",
+   "Docker Environment::Monitoring::Cache"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Docker Environment": "Docker Environment",
+  "Docker Environment::Home Assistant": "Home Assistant",
+  "Docker Environment::Coffee Machine Client": "Coffee Machine Client",
+  "Docker Environment::Flash Servers": "Flash Servers",
+  "Docker Environment::IOTA Private Testnet": "IOTA Private Testnet",
+  "Docker Environment::Monitoring": "Monitoring",
+  "Docker Environment::MQTT Broker": "MQTT Broker",
+  "Docker Environment::Home Assistant::Home Assistant": "Home Assistant",
+  "Docker Environment::Home Assistant::Config": "Config",
+  "Docker Environment::Home Assistant::Scripts": "Scripts",
+  "Docker Environment::Home Assistant::Custom Components": "Custom Components",
+  "Docker Environment::Coffee Machine Client::Coffee Client": "Coffee Client",
+  "Docker Environment::Coffee Machine Client::Config": "Config",
+  "Docker Environment::Flash Servers::Coffee Flash Server": "Coffee Flash Server",
+  "Docker Environment::Flash Servers::Provider Flash Server": "Provider Flash Server",
+  "Docker Environment::Flash Servers::Coffee MongoDB": "Coffee MongoDB",
+  "Docker Environment::Flash Servers::Provider MongoDB": "Provider MongoDB",
+  "Docker Environment::IOTA Private Testnet::IRI Node": "IRI Node",
+  "Docker Environment::IOTA Private Testnet::Coordinator": "Coordinator",
+  "Docker Environment::IOTA Private Testnet::Spammer": "Spammer",
+  "Docker Environment::IOTA Private Testnet::Explorer": "Explorer",
+  "Docker Environment::Monitoring::Load Balancer": "Load Balancer",
+  "Docker Environment::Monitoring::Monitoring": "Monitoring",
+  "Docker Environment::Monitoring::Cache": "Cache"
+ },
+ "notes": []
+}

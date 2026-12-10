@@ -1,0 +1,29 @@
+{
+ "view_context": "Repository Name: ShiftLeftSecurity/traceleft; Concern: deployment, control_flow; Behavior: dynamic; Granularity: low; Components Nature: technologies, functions; Connectors Nature: function_calls; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Main eBPF Program::Kprobe",
+  "r2": "Main eBPF Program::Kretprobe",
+  "r3": "Main eBPF Program::K{ret}probe",
+  "r4": "Main eBPF Program::Prog Map (pid -> fd)",
+  "r5": "Main eBPF Program::Ret Prog Map (pid -> fd)",
+  "r6": "Main eBPF Program::Prog Maps",
+  "r7": "Prog ID Map (pid -> id)",
+  "r8": "handle_syscall_write",
+  "r9": "Perf Event Map",
+  "r10": "TraceLeft",
+  "r11": "sys_write()",
+  "r12": "sys_open()",
+  "r13": "inet_csk_accept()"
+ },
+ "generated_entities": {
+  "p1": "Kernel Space::Event Queue (perf map)",
+  "p2": "User Space::TraceLeft CLI",
+  "p3": "User Space::Event Aggregator",
+  "p4": "User Space::Handler Battery",
+  "p5": "User Space::Config Generator",
+  "p6": "User Space::Network Monitor",
+  "p7": "User Space::Build Environment",
+  "p8": "User Space::Syscall Monitor",
+  "p9": "External::Target Application"
+ }
+}

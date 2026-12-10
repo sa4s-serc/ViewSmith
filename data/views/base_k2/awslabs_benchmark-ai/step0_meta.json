@@ -1,0 +1,72 @@
+{
+ "key": "awslabs_benchmark-ai",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 4,
+ "summary_chunks": 12,
+ "summary_adapted": [
+  "4 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 13,
+ "summary_seconds": 28851.34,
+ "summary_prompt_tokens": 438698,
+ "summary_completion_tokens": 22468,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 17020.177,
+ "codegen_prompt_tokens": 64942,
+ "codegen_completion_tokens": 6852,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_1.py\", line 293\n    from diagrams.aws.compute.\n                              ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19745,
+   "completion_tokens": 4096,
+   "seconds": 9445.342
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_2.py\", line 150, in <module>\n    plantuml = PlantUML()\n               ^^^^^^^^^^\nTypeError: PlantUML.__init__() missing 1 required positional argument: 'url'\n",
+   "prompt_tokens": 23951,
+   "completion_tokens": 1372,
+   "seconds": 4094.955
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/awslabs_benchmark-ai/attempt_3.py\", line 148, in <module>\n    result = plantuml.build(artifact)\n             ^^^^^^^^^^^^^^\nAttributeError: 'PlantUML' object has no attribute 'build'\n",
+   "prompt_tokens": 21246,
+   "completion_tokens": 1384,
+   "seconds": 3479.88
+  }
+ ]
+}

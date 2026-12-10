@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  "Data Sources",
+  "Application Components",
+  "Application Components::Core App",
+  "Deployment",
+  "Data Sources::Cloud Storage",
+  "Data Sources::BigQuery",
+  "Application Components::Core App::Python Backend",
+  "Deployment::App Engine"
+ ],
+ "entity_nodes": [
+  "Data Sources::Cloud Storage",
+  "Data Sources::BigQuery",
+  "Application Components::Core App::Python Backend",
+  "Deployment::App Engine"
+ ],
+ "grouping_nodes": [
+  "Data Sources",
+  "Application Components",
+  "Application Components::Core App",
+  "Deployment"
+ ],
+ "edges": [
+  [
+   "Application Components::Core App::Python Backend",
+   "Deployment::App Engine"
+  ],
+  [
+   "Data Sources::BigQuery",
+   "Application Components::Core App::Python Backend"
+  ],
+  [
+   "Data Sources::Cloud Storage",
+   "Application Components::Core App::Python Backend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Sources": "Data Sources",
+  "Application Components": "Application Components",
+  "Application Components::Core App": "Core App",
+  "Deployment": "Deployment",
+  "Data Sources::Cloud Storage": "Cloud Storage",
+  "Data Sources::BigQuery": "BigQuery",
+  "Application Components::Core App::Python Backend": "Python Backend",
+  "Deployment::App Engine": "App Engine"
+ },
+ "notes": []
+}

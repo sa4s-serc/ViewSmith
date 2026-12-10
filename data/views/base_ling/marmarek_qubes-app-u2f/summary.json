@@ -1,0 +1,35 @@
+{
+ "summary": "# Qubes OS CTAP Proxy Repository Analysis\n\n## Overview\n\nThe `qubes-app-u2f` repository implements a **Qubes OS CTAP (Web Authentication) proxy stack** — a secure mediator between Web browsers (frontend) and hardware USB tokens (backend) that performs FIDO2 authentication with HID encapsulation. This ensures that browsers and USB stacks never directly interact, maintaining the security boundaries enforced by the Qubes hypervisor.\n\n---\n\n## Core Components\n\n### 1. `qubesctap/` — Main Library\n\n| File | Role |\n|------|------|\n| `ctap1.py` | Implements CTAP1/U2F protocol (Register, Authenticate, Version, CommandAPDU) |\n| `ctap2.py` | Implements CTAP2 protocol (GetInfo, MakeCredential, GetAssertion, ClientPIN) |\n| `protocol.py` | Wraps `fido2` library and custom CTAP command classes; provides `RequestWrapper`, `ApduRequestWrapper`, `CborRequestWrapper`, `ApduResponseWrapper`, `CborResponseWrapper` |\n| `client/` | Hardware-specific device interaction (`uhid.py`, `hidemu.py`, `hid_data.py`, `qctap_proxy.py`) |\n| `sys_usb/` | System-USB layer (`mux.py`, `qctap_client_pin.py`, `qctap_get_assertion.py`, `qctap_get_info.py`, `qctap_make_credential.py`, `qctap_dump.py`) |\n| `const.py` | Constants (timeouts, HID frame sizes, CBOR protocol IDs) |\n\n### 2. RPC and Policy Layer\n\nThe `qubes-rpc` module provides RPC call stubs (`ctap.ClientPin`, `ctap.GetInfo`, `u2f.Authenticate`, `u2f.Register`) that map to specific tools. The `qubes-rpc-policy` module enforces access control (e.g., `@anyvm sys-usb allow,user=root`) to restrict which VMs can access tokens.\n\n### 3. Tools\n\nEach CTAP operation has a dedicated qrexec tool:\n- `qctap-client-pin` — PIN-based authentication\n- `qctap-get-assertion` — Authenticate\n- `qctap-get-info` — GetInfo\n- `qctap-make-credential` — Register\n- `qctap-proxy` — Main daemon emulating HID devices and forwarding CTAP requests\n\n### 4. Infrastructure\n\n- **Build**: RPM (Dom0/host), Debian, and custom builds via `.qubesbuilder`\n- **CI/CD**: GitLab CI with linting, testing, and coverage checks\n- **Service Management**: systemd manages the proxy service; `post-install.d/30-qubes-ctap.sh` enables services on install\n- **Device Permissions**: `udev/60-qctap-hidraw.rules`\n\n---\n\n## Architectural Insights\n\n### qrexec Integration\nAll CTAP operations run via **qrexec** within a dedicated \"proxy VM,\" ensuring that hardware tokens never expose USB stacks to untrusted domains. The qrexec system passes commands to specific services via environment variables (`QREXEC_CLIENT`, `QREXEC_REMOTE_DOMAIN`).\n\n### Request/Response Abstraction\nThe codebase uses a unified `RequestWrapper` interface. `ApduRequestWrapper` handles CTAP1 (APDU) and `CborRequestWrapper` handles CTAP2 (CBOR). The dispatcher (`RequestWrapper.from_bytes()`) selects the right parser and wrapper based on protocol version.\n\n### Device Abstraction\nThe `CTAPHIDDevice` class (in `hidemu.py`) abstracts underlying HID devices and provides handlers for different CTAPHID commands.\n\n### Security Design\n- **HID Encapsulation**: The `qctap-proxy` emulates HID devices to present tokens as software HID devices to browsers.\n- **U2F to FIDO2 Migration**: The project has migrated from U2F to FIDO2 while maintaining backward compatibility for legacy policies and credentials.\n- **VM Isolation**: CTAP operations run in a VM via qrexec, enforcing the Qubes security model.\n\n### Multi-Architecture Support\nThe project supports RPM (dom0/host), Debian, and custom builds, with separate packaging targets for different OS distributions.\n\n### Key Functionalities\n- **U2F (CTAP1)**: Authentication and registration using the U2F hardware key protocol\n- **FIDO2 (CTAP2)**: Authentication and registration via the FIDO2/CTAP2 protocol\n- **Qubes OS Integration**: The system is designed for Qubes OS, allowing CTAP operations to be performed across different VM isolation boundaries\n\n---\n\n## Testing\n\nThe test suite (`qubesctap/tests/`) covers:\n- **`test_mux.py`** — Multi-device mux, CTAP1/CTAP2 handling, timeout handling\n- **`test_protocol.py`** — `RequestWrapper`, `ApduResponseWrapper`, `CborResponseWrapper` conversion\n- **`test_qctap_proxy.py`** — Handler functions (GetInfo, GetAssertion, MakeCredential, ClientPIN)\n- **`test_qctap_get_assertion.py`** — Key handle matching/mismatch for GetAssertion and Authenticate\n- **`test_qctap_make_credential.py`** — Key handle for MakeCredential\n- **`conftest.py`** — Mocks for stdin/stdout and test fixtures\n\n---\n\n## Notable Design Patterns\n\n1. **Service-based Architecture**: Tools are called as qrexec services, enabling dynamic execution across VMs.\n2. **Policy Enforcement**: `qubes-rpc-policy` files define granular access controls.\n3. **Protocol Abstraction**: `qubesctap/protocol.py` wraps both `fido2` and custom implementations, providing a unified interface.\n4. **Extensible Command Classes**: Each CTAP command is represented as an `APDU` subclass using a metaclass to register and resolve command types.\n5. **Async I/O**: All device communication is asynchronous (`asyncio`), with the `mux` function as the core dispatcher.\n6. **Dependency Injection**: The qrexec system passes commands to specific services via environment variables.\n\n---\n\n## Summary\n\nThis repository provides a comprehensive, secure, and modular solution for FIDO2/WebAuthn authentication in the Qubes hypervisor. Its architecture ensures that browser and hardware token interactions are always mediated through a secure proxy VM, with comprehensive RPC, policy, and logging infrastructure supporting both legacy U2F and modern FIDO2 operations.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 70717,
+ "completion_tokens": 4495,
+ "calls": 3,
+ "seconds": 5015.852,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,437 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Virtual Machine",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Log Analytics",
+   "kind": "external_service",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "AKS Cluster",
+   "kind": "deployment_resource",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Function App",
+   "kind": "function",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "SQL Server",
+   "kind": "database",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Subscription",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Application Insights",
+   "kind": "service",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Action Group",
+   "kind": "service",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Azure Portal",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Azure Machine Learning Designer",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Administrator",
+   "kind": "actor",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Cloud Shell",
+   "kind": "server",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Alert Rule",
+   "kind": "service",
+   "parent": 20,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Azure Migrate",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "CosmosDB",
+   "kind": "database",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "c16",
+   "name": "Storage Account",
+   "kind": "database",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "Management Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Migration & Integration Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 19,
+   "key": "g19",
+   "name": "Compute & Data Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 20,
+   "key": "g20",
+   "name": "Observability & Security Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "manages",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "kind": "uses",
+   "label": "executes",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "configures policies",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 14,
+   "kind": "uses",
+   "label": "runs assessment",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "kind": "uses",
+   "label": "scans compatibility",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 10,
+   "kind": "uses",
+   "label": "integrates models",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "deploys via UI",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "kind": "uses",
+   "label": "scripts deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "orchestrates events",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "writes data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 15,
+   "kind": "uses",
+   "label": "writes NoSQL data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 16,
+   "kind": "uses",
+   "label": "saves artifacts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "kind": "uses",
+   "label": "monitors conditions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 8,
+   "kind": "uses",
+   "label": "triggers response",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends logs",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "receives telemetry",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 11,
+   "to": 9,
+   "label": "manages"
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "label": "executes"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "configures policies"
+  },
+  {
+   "from": 12,
+   "to": 14,
+   "label": "runs assessment"
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "label": "scans compatibility"
+  },
+  {
+   "from": 14,
+   "to": 10,
+   "label": "integrates models"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "deploys via UI"
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "label": "scripts deployment"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "orchestrates events"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "writes data"
+  },
+  {
+   "from": 4,
+   "to": 15,
+   "label": "writes NoSQL data"
+  },
+  {
+   "from": 4,
+   "to": 16,
+   "label": "saves artifacts"
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "label": "monitors conditions"
+  },
+  {
+   "from": 13,
+   "to": 8,
+   "label": "triggers response"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "sends logs"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "receives telemetry"
+  }
+ ]
+}

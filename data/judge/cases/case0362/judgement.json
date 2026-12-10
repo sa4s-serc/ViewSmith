@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are clearly labeled with AWS icons and grouped into Frontend, Authentication, API Layer, Backend Services and Data Storage, but the dense bundle of overlapping arrows between the API layer, Lambdas and Data Storage makes individual connections hard to trace."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes User, ReactJS, Cognito, GraphQL API (AppSync), DynamoDB, S3 (Data Lake), Lambda, Elasticsearch and CloudWatch Events, but omits AWS Amplify, Step Functions, Parameter Store, the AWS Cloud boundary and the external UBCO websites source; adds SAML integration, Redis Cache and multiple extra Lambdas not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon and grouping styles are uniform, but flows diverge from the ground truth: CloudWatch is placed in the API layer instead of triggering Step Functions, scraping from external sites is absent, and Lambdas write to many stores rather than the ground truth's Lambda-to-Elasticsearch path."
+  }
+}

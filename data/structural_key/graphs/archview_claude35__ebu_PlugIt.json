@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "API Client",
+  "Quota Monitor",
+  "Gemini API",
+  "Retry Handler",
+  "Token Counter",
+  "Cache",
+  "Error Handler"
+ ],
+ "entity_nodes": [
+  "API Client",
+  "Quota Monitor",
+  "Gemini API",
+  "Retry Handler",
+  "Token Counter",
+  "Cache",
+  "Error Handler"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Client",
+   "Quota Monitor"
+  ],
+  [
+   "Cache",
+   "Quota Monitor"
+  ],
+  [
+   "Error Handler",
+   "Retry Handler"
+  ],
+  [
+   "Gemini API",
+   "Error Handler"
+  ],
+  [
+   "Gemini API",
+   "Token Counter"
+  ],
+  [
+   "Quota Monitor",
+   "Gemini API"
+  ],
+  [
+   "Retry Handler",
+   "Cache"
+  ],
+  [
+   "Token Counter",
+   "Quota Monitor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Client": "API Client",
+  "Quota Monitor": "Quota Monitor",
+  "Gemini API": "Gemini API",
+  "Retry Handler": "Retry Handler",
+  "Token Counter": "Token Counter",
+  "Cache": "Cache",
+  "Error Handler": "Error Handler"
+ },
+ "notes": []
+}

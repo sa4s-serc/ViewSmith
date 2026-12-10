@@ -1,0 +1,61 @@
+{
+ "nodes": [
+  "Host Platform",
+  "Microservice Layer",
+  "External Systems",
+  "EBU Users",
+  "Host Platform::PlugIt Proxy Server",
+  "Microservice Layer::Simple Service",
+  "Microservice Layer::Service Data Store",
+  "Microservice Layer::Message Broker",
+  "External Systems::EBU.io Platform"
+ ],
+ "entity_nodes": [
+  "EBU Users",
+  "Host Platform::PlugIt Proxy Server",
+  "Microservice Layer::Simple Service",
+  "Microservice Layer::Service Data Store",
+  "Microservice Layer::Message Broker",
+  "External Systems::EBU.io Platform"
+ ],
+ "grouping_nodes": [
+  "Host Platform",
+  "Microservice Layer",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "EBU Users",
+   "Host Platform::PlugIt Proxy Server"
+  ],
+  [
+   "Host Platform::PlugIt Proxy Server",
+   "Microservice Layer::Simple Service"
+  ],
+  [
+   "Microservice Layer::Simple Service",
+   "External Systems::EBU.io Platform"
+  ],
+  [
+   "Microservice Layer::Simple Service",
+   "Microservice Layer::Message Broker"
+  ],
+  [
+   "Microservice Layer::Simple Service",
+   "Microservice Layer::Service Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host Platform": "Host Platform",
+  "Microservice Layer": "Microservice Layer",
+  "External Systems": "External Systems",
+  "EBU Users": "EBU Users",
+  "Host Platform::PlugIt Proxy Server": "PlugIt Proxy Server",
+  "Microservice Layer::Simple Service": "Simple Service",
+  "Microservice Layer::Service Data Store": "Service Data Store",
+  "Microservice Layer::Message Broker": "Message Broker",
+  "External Systems::EBU.io Platform": "EBU.io Platform"
+ },
+ "notes": []
+}

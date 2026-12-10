@@ -1,0 +1,70 @@
+{
+ "key": "exmgr_GatewayXM",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5156.078,
+ "summary_prompt_tokens": 7799,
+ "summary_completion_tokens": 1927,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5074.043,
+ "codegen_prompt_tokens": 59348,
+ "codegen_completion_tokens": 6206,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/exmgr_GatewayXM/attempt_1.py\", line 25\n    linux --> docker\n           ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19012,
+   "completion_tokens": 1042,
+   "seconds": 2006.304
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/exmgr_GatewayXM/attempt_2.py\", line 23\n    linux --> docker\n           ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20155,
+   "completion_tokens": 1068,
+   "seconds": 2042.276
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/exmgr_GatewayXM/attempt_3.py\", line 1\n    Error: `linux --> docker` is invalid because `linux` is a `Linux` node instance and `docker` is a `Docker` node instance. The `-->` operator is only valid between two `Node` objects, not between a `Linux` and a `Docker` instance. To fix, use `linux.clickable = True` and `docker.clickable = True` and connect them with `linux.clickable --> docker`... Actually, the real fix is to use `+` or `connect` with `Node` objects. The correct syntax in this library is to use `node1.clickable = True` then `node1.clickable --> node2.clickable`? No. The proper way: `from diagrams import Diagram, Node` and use `linux.clickable = True; docker.clickable = True; linux.clickable --> docker.clickable`? That's still invalid. The actual fix: use `linux.connect(docker)`? Not available. The correct pattern: make both nodes `clickable = True` and then `linux.clickable --> docker` still fails. The real, valid approach in this library is to use `linux.clickable = True` and `docker.clickable = True`, then `linux.clickable --> docker.clickable`? No.\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\nSyntaxError: unterminated string literal (detected at line 1)\n",
+   "prompt_tokens": 20181,
+   "completion_tokens": 4096,
+   "seconds": 1025.463
+  }
+ ]
+}

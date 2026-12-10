@@ -1,0 +1,23 @@
+{
+ "view_context": "Repository Name: abel-gr/warehouse-robot; Concern: general; Behavior: static; Granularity: medium; Components Nature: packages; Connectors Nature: dependencies; Architecture Scope: entire; Architectural Styles: NA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "[unlabelled boundary]::Warehouse_shelf.cs: Representation of the data of each shelf in the warehouse and of the orders.",
+  "r2": "[unlabelled boundary]::Warehouse_node.cs: Information of each node, its edges and its direction of circulation allowed in X and Z axis.",
+  "r3": "[unlabelled boundary]::NodesRow.cs: Edges of nodes information, to automatically generate allowed connections between the warehouse nodes without need to specify them manually.",
+  "r4": "[unlabelled boundary]::Warehouse.cs: Initialization of the robots and the nodes of the warehouse.",
+  "r5": "[unlabelled boundary]::Warehouse_orders.cs: Assignment of tasks to each robot in a coordinated way.",
+  "r6": "[unlabelled boundary]::OptimalRoute.cs: Backtracking algorithm for calculating the optimal path between nodes.",
+  "r7": "[unlabelled boundary]::CameraControl.cs: Camera movement to allow the simulation viewer to move around the warehouse comfortably.",
+  "r8": "[unlabelled boundary]::Robot_wheels.cs: Control of wheels, servo-motors and its speed.",
+  "r9": "[unlabelled boundary]::Robot.cs: Robot control with kinematics functions, trajectory following systems, collision avoidance strategy, variables about the state of the robot and picking up and unloading of boxes procedures.",
+  "r10": "[unlabelled boundary]::Warehouse_box.cs: Control of the gravity of the boxes to be able to pick up them.",
+  "r11": "[unlabelled boundary]::Robot_actuator.cs: Control of the pneumatic actuator of the robot.",
+  "r12": "[unlabelled boundary]::Robot_arm.cs: Scalable script to control the joints of the robotic arm and its kinematics.",
+  "r13": "[unlabelled boundary]::Warehouse_training.cs: Automatic training to modify the weights of the robot assignment formula to their optimal values that reduce total processing time between all robots.",
+  "r14": "[unlabelled boundary]::Robot_rightSensor.cs: Proximity sensor simulation capable of detecting objects in front of and to the right of the robot."
+ },
+ "generated_entities": {
+  "p1": "Unity Environment",
+  "p2": "CoppeliaSim"
+ }
+}

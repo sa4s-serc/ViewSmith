@@ -1,0 +1,95 @@
+{
+ "nodes": [
+  "sys-usb::CTAP HID token (CTAP authenticator)",
+  "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "sys-usb::backend",
+  "work::frontend (HID emulation)",
+  "work::Browser (CTAP client)",
+  "personal::frontend (HID emulation)",
+  "personal::Browser (CTAP client)",
+  "qrexec policy enforcement in dom0",
+  "sys-usb",
+  "work",
+  "personal"
+ ],
+ "entity_nodes": [
+  "sys-usb::CTAP HID token (CTAP authenticator)",
+  "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "sys-usb::backend",
+  "work::frontend (HID emulation)",
+  "work::Browser (CTAP client)",
+  "personal::frontend (HID emulation)",
+  "personal::Browser (CTAP client)",
+  "qrexec policy enforcement in dom0"
+ ],
+ "grouping_nodes": [
+  "sys-usb",
+  "work",
+  "personal"
+ ],
+ "edges": [
+  [
+   "personal::Browser (CTAP client)",
+   "personal::frontend (HID emulation)"
+  ],
+  [
+   "personal::frontend (HID emulation)",
+   "personal::Browser (CTAP client)"
+  ],
+  [
+   "personal::frontend (HID emulation)",
+   "sys-usb::backend"
+  ],
+  [
+   "sys-usb::CTAP HID token (CTAP authenticator)",
+   "sys-usb::backend"
+  ],
+  [
+   "sys-usb::CTAP HID token (CTAP authenticator) #2",
+   "sys-usb::backend"
+  ],
+  [
+   "sys-usb::backend",
+   "personal::frontend (HID emulation)"
+  ],
+  [
+   "sys-usb::backend",
+   "sys-usb::CTAP HID token (CTAP authenticator)"
+  ],
+  [
+   "sys-usb::backend",
+   "sys-usb::CTAP HID token (CTAP authenticator) #2"
+  ],
+  [
+   "sys-usb::backend",
+   "work::frontend (HID emulation)"
+  ],
+  [
+   "work::Browser (CTAP client)",
+   "work::frontend (HID emulation)"
+  ],
+  [
+   "work::frontend (HID emulation)",
+   "sys-usb::backend"
+  ],
+  [
+   "work::frontend (HID emulation)",
+   "work::Browser (CTAP client)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "sys-usb::CTAP HID token (CTAP authenticator)": "CTAP HID token (CTAP authenticator)",
+  "sys-usb::CTAP HID token (CTAP authenticator) #2": "CTAP HID token (CTAP authenticator)",
+  "sys-usb::backend": "backend",
+  "work::frontend (HID emulation)": "frontend (HID emulation)",
+  "work::Browser (CTAP client)": "Browser (CTAP client)",
+  "personal::frontend (HID emulation)": "frontend (HID emulation)",
+  "personal::Browser (CTAP client)": "Browser (CTAP client)",
+  "qrexec policy enforcement in dom0": "qrexec policy enforcement in dom0",
+  "sys-usb": "sys-usb",
+  "work": "work",
+  "personal": "personal"
+ },
+ "notes": []
+}

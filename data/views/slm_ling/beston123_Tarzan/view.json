@@ -1,0 +1,312 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Admin",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Client",
+   "kind": "client",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Store",
+   "kind": "database",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "RPC",
+   "kind": "technology",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "User",
+   "kind": "actor",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Registry",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Server",
+   "kind": "server",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "RocketMQ",
+   "kind": "database",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "ZooKeeper",
+   "kind": "database",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Cluster",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "host",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "initiates transaction messages",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "sends transaction messages",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "persists transaction state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "kind": "uses",
+   "label": "manages transaction state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses registration and auto-discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses registration and auto-discovery",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses service and message monitoring",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses remote communication framework",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses message queue system",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses distributed coordination service",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses data persistence store",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "monitors services and messages",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses service and message monitoring",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 5,
+   "to": 2,
+   "label": "initiates transaction messages"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "sends transaction messages"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "persists transaction state"
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "label": "manages transaction state"
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "label": "uses registration and auto-discovery"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "uses registration and auto-discovery"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "uses service and message monitoring"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "uses remote communication framework"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "uses message queue system"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "uses distributed coordination service"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "uses data persistence store"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "monitors services and messages"
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "label": "uses service and message monitoring"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "persists message data"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "integrates to application"
+  }
+ ]
+}

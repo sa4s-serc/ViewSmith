@@ -1,0 +1,71 @@
+{
+ "key": "gapfish_deployer",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 44,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 44 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 45,
+ "summary_seconds": 18762.016,
+ "summary_prompt_tokens": 1850468,
+ "summary_completion_tokens": 58434,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1097.606,
+ "codegen_prompt_tokens": 60568,
+ "codegen_completion_tokens": 2977,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/gapfish_deployer/attempt_1.py\", line 34\n    git_repo -> git_commander\n             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19475,
+   "completion_tokens": 857,
+   "seconds": 363.142
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/gapfish_deployer/attempt_2.py\", line 42\n    git_repo -> git_commander\n             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20447,
+   "completion_tokens": 1056,
+   "seconds": 313.454
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/gapfish_deployer/attempt_3.py\", line 43\n    git_repo -> git_commander\n             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20646,
+   "completion_tokens": 1064,
+   "seconds": 421.01
+  }
+ ]
+}

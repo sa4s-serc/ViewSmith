@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "wonko-client",
+  "kafka",
+  "prometheus",
+  "pager-duty",
+  "web-server",
+  "wonko.kafka.consume",
+  "wonko.export.prometheus.create",
+  "counter",
+  "gauge",
+  "summary",
+  "admin",
+  "stream"
+ ],
+ "entity_nodes": [
+  "wonko-client",
+  "kafka",
+  "prometheus",
+  "pager-duty",
+  "web-server",
+  "wonko.kafka.consume",
+  "wonko.export.prometheus.create",
+  "counter",
+  "gauge",
+  "summary",
+  "admin",
+  "stream"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "admin",
+   "kafka"
+  ],
+  [
+   "counter",
+   "wonko-client"
+  ],
+  [
+   "gauge",
+   "wonko-client"
+  ],
+  [
+   "kafka",
+   "wonko.kafka.consume"
+  ],
+  [
+   "stream",
+   "wonko-client"
+  ],
+  [
+   "summary",
+   "wonko-client"
+  ],
+  [
+   "web-server",
+   "prometheus"
+  ],
+  [
+   "wonko-client",
+   "kafka"
+  ],
+  [
+   "wonko.kafka.consume",
+   "pager-duty"
+  ],
+  [
+   "wonko.kafka.consume",
+   "wonko.export.prometheus.create"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "wonko-client": "wonko-client",
+  "kafka": "kafka",
+  "prometheus": "prometheus",
+  "pager-duty": "pager-duty",
+  "web-server": "web-server",
+  "wonko.kafka.consume": "wonko.kafka.consume",
+  "wonko.export.prometheus.create": "wonko.export.prometheus.create",
+  "counter": "counter",
+  "gauge": "gauge",
+  "summary": "summary",
+  "admin": "admin",
+  "stream": "stream"
+ },
+ "notes": []
+}

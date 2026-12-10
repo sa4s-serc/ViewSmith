@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  "AWS Amplify Console",
+  "AWS Amplify Console::Amazon Pinpoint",
+  "AWS Amplify Console::Amazon ElastiCache (Redis)",
+  "AWS Amplify Console::Next.js Frontend",
+  "AWS Amplify Console::Amazon EventBridge",
+  "AWS Amplify Console::AWS Step Functions (Orchestrator)",
+  "AWS Amplify Console::AWS AppSync",
+  "AWS Amplify Console::AWS Lambda",
+  "AWS Amplify Console::Amazon DynamoDB",
+  "Kinesis Data Firehose",
+  "Load Blogs Function",
+  "Process Article Function",
+  "Publish to AppSync Function",
+  "Ingestion Lambda Functions",
+  "Publish to ElastiCache Function"
+ ],
+ "entity_nodes": [
+  "AWS Amplify Console::Amazon Pinpoint",
+  "AWS Amplify Console::Amazon ElastiCache (Redis)",
+  "AWS Amplify Console::Next.js Frontend",
+  "AWS Amplify Console::Amazon EventBridge",
+  "AWS Amplify Console::AWS Step Functions (Orchestrator)",
+  "AWS Amplify Console::AWS AppSync",
+  "AWS Amplify Console::AWS Lambda",
+  "AWS Amplify Console::Amazon DynamoDB",
+  "Kinesis Data Firehose",
+  "Load Blogs Function",
+  "Process Article Function",
+  "Publish to AppSync Function",
+  "Ingestion Lambda Functions",
+  "Publish to ElastiCache Function"
+ ],
+ "grouping_nodes": [
+  "AWS Amplify Console"
+ ],
+ "edges": [
+  [
+   "AWS Amplify Console::AWS Step Functions (Orchestrator)",
+   "Ingestion Lambda Functions"
+  ],
+  [
+   "AWS Amplify Console::Amazon EventBridge",
+   "Publish to AppSync Function"
+  ],
+  [
+   "AWS Amplify Console::Amazon EventBridge",
+   "Publish to ElastiCache Function"
+  ],
+  [
+   "AWS Amplify Console::Amazon Pinpoint",
+   "Kinesis Data Firehose"
+  ],
+  [
+   "AWS Amplify Console::Next.js Frontend",
+   "AWS Amplify Console::AWS AppSync"
+  ],
+  [
+   "AWS Amplify Console::Next.js Frontend",
+   "AWS Amplify Console::Amazon Pinpoint"
+  ],
+  [
+   "Ingestion Lambda Functions",
+   "AWS Amplify Console::Amazon DynamoDB"
+  ],
+  [
+   "Ingestion Lambda Functions",
+   "AWS Amplify Console::Amazon ElastiCache (Redis)"
+  ],
+  [
+   "Ingestion Lambda Functions",
+   "AWS Amplify Console::Amazon EventBridge"
+  ],
+  [
+   "Publish to AppSync Function",
+   "AWS Amplify Console::AWS AppSync"
+  ],
+  [
+   "Publish to AppSync Function",
+   "AWS Amplify Console::Amazon DynamoDB"
+  ],
+  [
+   "Publish to AppSync Function",
+   "AWS Amplify Console::Amazon ElastiCache (Redis)"
+  ],
+  [
+   "Publish to ElastiCache Function",
+   "AWS Amplify Console::Amazon ElastiCache (Redis)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Amplify Console": "AWS Amplify Console",
+  "AWS Amplify Console::Amazon Pinpoint": "Amazon Pinpoint",
+  "AWS Amplify Console::Amazon ElastiCache (Redis)": "Amazon ElastiCache (Redis)",
+  "AWS Amplify Console::Next.js Frontend": "Next.js Frontend",
+  "AWS Amplify Console::Amazon EventBridge": "Amazon EventBridge",
+  "AWS Amplify Console::AWS Step Functions (Orchestrator)": "AWS Step Functions (Orchestrator)",
+  "AWS Amplify Console::AWS AppSync": "AWS AppSync",
+  "AWS Amplify Console::AWS Lambda": "AWS Lambda",
+  "AWS Amplify Console::Amazon DynamoDB": "Amazon DynamoDB",
+  "Kinesis Data Firehose": "Kinesis Data Firehose",
+  "Load Blogs Function": "Load Blogs Function",
+  "Process Article Function": "Process Article Function",
+  "Publish to AppSync Function": "Publish to AppSync Function",
+  "Ingestion Lambda Functions": "Ingestion Lambda Functions",
+  "Publish to ElastiCache Function": "Publish to ElastiCache Function"
+ },
+ "notes": []
+}

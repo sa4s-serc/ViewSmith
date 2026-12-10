@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "Angular Frontend",
+  "Tweet Collector Service",
+  "Apache Flink Processor",
+  "REST API Server",
+  "Twitter Streaming API",
+  "Kubernetes Cluster",
+  "User",
+  "Kafka Cluster",
+  "Elasticsearch",
+  "Kibana"
+ ],
+ "entity_nodes": [
+  "Angular Frontend",
+  "Tweet Collector Service",
+  "Apache Flink Processor",
+  "REST API Server",
+  "Twitter Streaming API",
+  "Kubernetes Cluster",
+  "User",
+  "Kafka Cluster",
+  "Elasticsearch",
+  "Kibana"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Apache Flink Processor",
+   "Elasticsearch"
+  ],
+  [
+   "Apache Flink Processor",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Elasticsearch",
+   "REST API Server"
+  ],
+  [
+   "Kafka Cluster",
+   "Apache Flink Processor"
+  ],
+  [
+   "REST API Server",
+   "Angular Frontend"
+  ],
+  [
+   "REST API Server",
+   "Kibana"
+  ],
+  [
+   "REST API Server",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Tweet Collector Service",
+   "Kafka Cluster"
+  ],
+  [
+   "Tweet Collector Service",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Twitter Streaming API",
+   "Tweet Collector Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Angular Frontend": "Angular Frontend",
+  "Tweet Collector Service": "Tweet Collector Service",
+  "Apache Flink Processor": "Apache Flink Processor",
+  "REST API Server": "REST API Server",
+  "Twitter Streaming API": "Twitter Streaming API",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "User": "User",
+  "Kafka Cluster": "Kafka Cluster",
+  "Elasticsearch": "Elasticsearch",
+  "Kibana": "Kibana"
+ },
+ "notes": []
+}

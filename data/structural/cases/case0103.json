@@ -1,0 +1,23 @@
+{
+ "view_context": "Repository Name: liyangbing/rocketmq-http-gateway; Concern: connectivity; Behavior: static; Granularity: medium; Components Nature: servers, technologies, sub-systems; Connectors Nature: communication; Architecture Scope: entire+; Architectural Styles: client-server, publish-subscribe; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Gateway::Netty Producer Server",
+  "r3": "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "r4": "Gateway::Subscription Watcher",
+  "r5": "Gateway::ZK/Nacos/Etcd",
+  "r6": "Gateway::Consumer Processor",
+  "r7": "Client #2",
+  "r8": "RocketMQ"
+ },
+ "generated_entities": {
+  "p1": "Transport Layer",
+  "p2": "Consumer Subsystem",
+  "p3": "Subscription Store",
+  "p4": "Common Protocol Module",
+  "p5": "Gateway Server",
+  "p6": "RocketMQ Broker",
+  "p7": "Producer Subsystem",
+  "p8": "Src"
+ }
+}

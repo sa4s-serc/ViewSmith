@@ -1,0 +1,91 @@
+{
+ "nodes": [
+  "Console Server",
+  "Engine Servers",
+  "PostgreSQL Database",
+  "Redis Queue",
+  "Postfix",
+  "NFS Share",
+  "Nmap/Masscan",
+  "Users/Operators",
+  "Scantron API Client",
+  "User/Admin"
+ ],
+ "entity_nodes": [
+  "Console Server",
+  "Engine Servers",
+  "PostgreSQL Database",
+  "Redis Queue",
+  "Postfix",
+  "NFS Share",
+  "Nmap/Masscan",
+  "Users/Operators",
+  "Scantron API Client",
+  "User/Admin"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Console Server",
+   "Postfix"
+  ],
+  [
+   "Console Server",
+   "PostgreSQL Database"
+  ],
+  [
+   "Console Server",
+   "Redis Queue"
+  ],
+  [
+   "Engine Servers",
+   "NFS Share"
+  ],
+  [
+   "Engine Servers",
+   "Nmap/Masscan"
+  ],
+  [
+   "Engine Servers",
+   "Redis Queue"
+  ],
+  [
+   "Scantron API Client",
+   "Console Server"
+  ],
+  [
+   "Scantron API Client",
+   "Engine Servers"
+  ],
+  [
+   "Scantron API Client",
+   "Nmap/Masscan"
+  ],
+  [
+   "Scantron API Client",
+   "PostgreSQL Database"
+  ],
+  [
+   "Scantron API Client",
+   "Redis Queue"
+  ],
+  [
+   "Users/Operators",
+   "Console Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Console Server": "Console Server",
+  "Engine Servers": "Engine Servers",
+  "PostgreSQL Database": "PostgreSQL Database",
+  "Redis Queue": "Redis Queue",
+  "Postfix": "Postfix",
+  "NFS Share": "NFS Share",
+  "Nmap/Masscan": "Nmap/Masscan",
+  "Users/Operators": "Users/Operators",
+  "Scantron API Client": "Scantron API Client",
+  "User/Admin": "User/Admin"
+ },
+ "notes": []
+}

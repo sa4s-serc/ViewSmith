@@ -1,0 +1,287 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "ERC20 position tokens",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "OpiumProxyFactory",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Registry",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "TokenSpender",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "OracleAggregator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Deploy script",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Core (Derivative)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Test suite",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Ethereum network (Arbitrum)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "SyntheticAggregator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "creates derivative contracts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "deploys new Core contracts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "registers deployed contract addresses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "holds LONG/SHORT position tokens",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "calls price feeds for settlement",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "kind": "uses",
+   "label": "pays out via AMM",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "whitelists TokenSpenders / enforces on-t",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "exercises options at expiry / redeems",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "invokes Core to verify behavior",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "invokes Registry to verify addresses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "deploys contracts on-chain",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "runs against network",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 2,
+   "label": "creates derivative contracts"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "deploys new Core contracts"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "registers deployed contract addresses"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "holds LONG/SHORT position tokens"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "calls price feeds for settlement"
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "label": "pays out via AMM"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "whitelists TokenSpenders / enforces on-t"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "exercises options at expiry / redeems"
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "label": "invokes Core to verify behavior"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "invokes Registry to verify addresses"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "deploys contracts on-chain"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "runs against network"
+  }
+ ]
+}

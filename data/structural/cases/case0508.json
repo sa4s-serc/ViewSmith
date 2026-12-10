@@ -1,0 +1,43 @@
+{
+ "view_context": "Repository Name: xydo1990/mlops_zoomcamp_homework; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: technologies, DBs, containers; Connectors Nature: control_flow; Architecture Scope: entire+; Architectural Styles: event-driven, SOA, layered; Nested Components?: y",
+ "reference_entities": {
+  "r1": "images of minifigures",
+  "r2": "get_data",
+  "r3": "data_feeling",
+  "r4": "train_model (using train dataset)",
+  "r5": "get_model_from_registry",
+  "r6": "Amazon EC2::batch_prefect_flow_deployment",
+  "r7": "Amazon EC2::streaming_send_data",
+  "r8": "Amazon EC2::Flask",
+  "r9": "Amazon EC2::NGINX",
+  "r10": "Amazon EC2::mlflow",
+  "r11": "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts",
+  "r12": "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store",
+  "r13": "Amazon EC2::PREFECT",
+  "r14": "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+  "r15": "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+  "r16": "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet",
+  "r17": "Amazon EC2::prediction_service_stream::prediction_service",
+  "r18": "Amazon EC2::mongoDB",
+  "r19": "Amazon EC2::EVIDENTLY AI",
+  "r20": "Amazon EC2::html report",
+  "r21": "Amazon EC2::monitoring service::Prometheus",
+  "r22": "Amazon EC2::monitoring service::Grafana"
+ },
+ "generated_entities": {
+  "p1": "Data & Training Pipeline::Image Storage",
+  "p2": "Data & Training Pipeline::MLflow Tracking",
+  "p3": "Data & Training Pipeline::Classification Model",
+  "p4": "Model Serving::Batch Prediction::Job Queue",
+  "p5": "Model Serving::Batch Prediction::Batch Service",
+  "p6": "Model Serving::Batch Prediction::Results Store",
+  "p7": "Model Serving::Stream Prediction::API Gateway",
+  "p8": "Model Serving::Stream Prediction::Stream Service",
+  "p9": "Model Serving::Stream Prediction::Event Stream",
+  "p10": "Monitoring & Operations::Metrics",
+  "p11": "Monitoring & Operations::Dashboards",
+  "p12": "Monitoring & Operations::Alerts",
+  "p13": "Monitoring & Operations::Logs",
+  "p14": "CI/CD::Deployment Pipeline"
+ }
+}

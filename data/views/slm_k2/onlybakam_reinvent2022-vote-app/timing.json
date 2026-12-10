@@ -1,0 +1,61 @@
+{
+ "key": "onlybakam_reinvent2022-vote-app",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.014,
+  "B": 0.0,
+  "C": 2687.917,
+  "D": 0.007,
+  "E_links": 0.018,
+  "E_model": 551.788,
+  "F": 0.002,
+  "G": 1.433,
+  "DEFG": 553.248,
+  "total_wall": 4581.272
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 4410,
+  "think_completion_tokens": 1725,
+  "json_prompt_tokens": 6270,
+  "json_completion_tokens": 1628,
+  "prompt_tokens": 10680,
+  "completion_tokens": 3353,
+  "reasks": 0,
+  "step_a_seconds": 0.014,
+  "step_c_seconds": 2687.917,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 715,
+  "think_completion_tokens": 284,
+  "json_prompt_tokens": 1063,
+  "json_completion_tokens": 473,
+  "prompt_tokens": 1778,
+  "completion_tokens": 757,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 551.788,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 12458,
+ "total_view_completion_tokens": 4110
+}

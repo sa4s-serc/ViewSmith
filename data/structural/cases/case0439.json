@@ -1,0 +1,25 @@
+{
+ "view_context": "Repository Name: Bytom-Community/Bytom-Server; Concern: performance, deployment; Behavior: dynamic; Granularity: high; Components Nature: DBs, network_components; Connectors Nature: communication, composition; Architecture Scope: part; Architectural Styles: NA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Load balancer",
+  "r2": "http api",
+  "r3": "http api #2",
+  "r4": "http api #3",
+  "r5": "db",
+  "r6": "sync from block chain"
+ },
+ "generated_entities": {
+  "p1": "Core Blockchain::Protocol (bc, types, validation)",
+  "p2": "Core Blockchain::Transaction Pool",
+  "p3": "Core Blockchain::Consensus",
+  "p4": "Core Blockchain::Mining (Tensority)",
+  "p5": "Networking::P2P Network",
+  "p6": "Networking::Block Sync",
+  "p7": "Networking::gRPC API",
+  "p8": "Storage::Database (LevelDB)",
+  "p9": "Storage::State Management",
+  "p10": "Security::Access Token",
+  "p11": "Security::Cryptography",
+  "p12": "Security::Pseudohsm"
+ }
+}

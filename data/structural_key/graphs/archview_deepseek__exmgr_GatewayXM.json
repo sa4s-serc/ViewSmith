@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  "Sensor Nodes",
+  "GatewayXM",
+  "IoT Core",
+  "Kinesis Stream",
+  "SageMaker",
+  "RDS",
+  "S3",
+  "CloudFront",
+  "IAM",
+  "CloudWatch"
+ ],
+ "entity_nodes": [
+  "Sensor Nodes",
+  "GatewayXM",
+  "IoT Core",
+  "Kinesis Stream",
+  "SageMaker",
+  "RDS",
+  "S3",
+  "CloudFront",
+  "IAM",
+  "CloudWatch"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "GatewayXM",
+   "IoT Core"
+  ],
+  [
+   "IoT Core",
+   "Kinesis Stream"
+  ],
+  [
+   "Kinesis Stream",
+   "SageMaker"
+  ],
+  [
+   "S3",
+   "CloudFront"
+  ],
+  [
+   "SageMaker",
+   "RDS"
+  ],
+  [
+   "SageMaker",
+   "S3"
+  ],
+  [
+   "Sensor Nodes",
+   "GatewayXM"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "CloudWatch",
+   "GatewayXM"
+  ],
+  [
+   "GatewayXM",
+   "IAM"
+  ]
+ ],
+ "labels": {
+  "Sensor Nodes": "Sensor Nodes",
+  "GatewayXM": "GatewayXM",
+  "IoT Core": "IoT Core",
+  "Kinesis Stream": "Kinesis Stream",
+  "SageMaker": "SageMaker",
+  "RDS": "RDS",
+  "S3": "S3",
+  "CloudFront": "CloudFront",
+  "IAM": "IAM",
+  "CloudWatch": "CloudWatch"
+ },
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "key": "hyeonsangjeon_youtube-dl-nas",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 14401.459,
+ "summary_prompt_tokens": 70346,
+ "summary_completion_tokens": 5147,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5980.994,
+ "codegen_prompt_tokens": 59496,
+ "codegen_completion_tokens": 1809,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_1.py\", line 16\n    Nginx <<> Flask(\"Frontend Logic\")\n            ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19377,
+   "completion_tokens": 412,
+   "seconds": 2853.482
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_2.py\", line 53\n    Nginx(\"Reverse Proxy / WS Gateway\") <<> User(\"NAS User Browser\")\n                                          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19916,
+   "completion_tokens": 692,
+   "seconds": 1769.687
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_3.py\", line 51\n    Nginx(\"Reverse Proxy / WS Gateway\") <<> User(\"NAS User Browser\")\n                                          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20203,
+   "completion_tokens": 705,
+   "seconds": 1357.825
+  }
+ ]
+}

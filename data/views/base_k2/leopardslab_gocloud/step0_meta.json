@@ -1,0 +1,72 @@
+{
+ "key": "leopardslab_gocloud",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 8,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 8 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 9,
+ "summary_seconds": 28408.646,
+ "summary_prompt_tokens": 284693,
+ "summary_completion_tokens": 12385,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18167.86,
+ "codegen_prompt_tokens": 61731,
+ "codegen_completion_tokens": 6353,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/leopardslab_gocloud/attempt_1.py\", line 298\n    dot.edge(cred_ali, ali_auth, color=\"#bf8f\n                                       ^\nSyntaxError: unterminated string literal (detected at line 298)\n",
+   "prompt_tokens": 19120,
+   "completion_tokens": 4096,
+   "seconds": 9917.1
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/leopardslab_gocloud/attempt_2.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23343,
+   "completion_tokens": 46,
+   "seconds": 3945.936
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/leopardslab_gocloud/attempt_3.py\", line 4, in <module>\n    graph = Digraph(\n            ^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: BaseGraph.__init__() got an unexpected keyword argument 'description'\n",
+   "prompt_tokens": 19268,
+   "completion_tokens": 2211,
+   "seconds": 4304.824
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "key": "leekoko_Java-Web",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 23,
+ "summary_chunks": 290,
+ "summary_adapted": [
+  "23 chunks of 50000 words split into 290 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 298,
+ "summary_seconds": 16338.786,
+ "summary_prompt_tokens": 9916171,
+ "summary_completion_tokens": 432955,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3971.452,
+ "codegen_prompt_tokens": 72554,
+ "codegen_completion_tokens": 8985,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/leekoko_Java-Web/attempt_1.py\", line 9, in <module>\n    from diagrams.k8s.controlplane import K8S\nImportError: cannot import name 'K8S' from 'diagrams.k8s.controlplane' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/k8s/controlplane.py). Did you mean: '_K8S'?\n",
+   "prompt_tokens": 22449,
+   "completion_tokens": 793,
+   "seconds": 405.266
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/leekoko_Java-Web/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23441,
+   "completion_tokens": 4096,
+   "seconds": 1750.123
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/leekoko_Java-Web/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26664,
+   "completion_tokens": 4096,
+   "seconds": 1816.063
+  }
+ ]
+}

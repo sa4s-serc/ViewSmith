@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Readable hub-and-spoke layout with a legend, but edge labels like 'Microkernel', 'Component-Based' and 'Event-Driven' describe architectural styles rather than relationships, making connector meaning ambiguous; the legend largely repeats node names."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is a CI workflow: cFS Bundle triggering CodeQL Analysis, Static Analysis and Format Check, which feed cFS Reuse and Submodules Reuse, with Format Check looping back to the bundle. None of CodeQL, Static Analysis, Format Check, cFS Reuse or Submodules Reuse appear; instead unrelated cFS runtime components (cFE, OSAL, PSP, Applications, Tools, Event Services) are shown."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Node colors vary arbitrarily per component with no meaning, and the diagram is semantically and structurally unrelated to the ground truth's analysis/reuse workflow graph."
+  }
+}

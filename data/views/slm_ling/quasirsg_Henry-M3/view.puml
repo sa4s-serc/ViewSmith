@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+autonumber
+hide footbox
+actor "User" as E4
+participant "Client" as E5 <<client>>
+participant "server" as E3 <<server>>
+participant "Promise Modules" as E1 <<service>>
+participant "Demo" as E6 <<subsystem>>
+participant "Express Server" as E2 <<server>>
+E4 -> E5 : initiates HTTP request
+E5 -> E3 : sends request
+E3 -> E1 : delegates to async ops
+E1 -> E6 : provides functionality
+@enduml

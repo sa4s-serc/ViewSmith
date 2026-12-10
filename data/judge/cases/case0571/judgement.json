@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icons and labels are readable and the left-to-right flow (End User -> User Auth -> React PWA -> Data Aggregation) is easy to follow, but Elasticsearch is drawn four times as separate nodes, and several crossing orthogonal edges around Data Aggregation make the connections hard to trace."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "AppSync, Step Functions, Parameter Store, CloudWatch time-based event, the second DynamoDB and the external UBCO websites source are all missing, as is the AWS Cloud boundary. It adds elements the ground truth does not have (Kibana, DynamoDB Streams, several Lambdas). Edges are wrong too: in the ground truth Amplify feeds AppSync, DynamoDB and Lambda, and Lambda feeds Elasticsearch."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icon styling is uniform, but the structure differs from the ground truth: React feeds Amplify rather than Amplify sitting at the centre, Cognito sits in line before React, and the Step Functions scraping pipeline is replaced by a Lambda fan-out."
+  }
+}

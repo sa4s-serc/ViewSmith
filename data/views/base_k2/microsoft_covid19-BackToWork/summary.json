@@ -1,0 +1,36 @@
+{
+ "summary": "# COVID-19 Back to Work Solution — Repository Analysis\n\n## Overview\n\nThis is the **Microsoft COVID-19 Back to Work** solution accelerator — a complete reference implementation of a workplace health screening system combining a Healthcare Bot-powered chatbot, Azure Functions API layer, Azure SQL Database persistence, Power BI dashboards, and Microsoft Teams notifications. The solution targets organizations in healthcare, education, retail, manufacturing, and financial services, with support for both standard SQL and FHIR-based persistence modes.\n\n## Architecture\n\nThe system follows a **three-tier architecture**:\n\n```\nHealthcare Bot (conversation UI & orchestration)\n        │ Data Connection calls (REST API)\nAzure Functions (CRUD + notifications)\n        │ SQL execution\nAzure SQL Database (system of record)\n```\n\nThis backend-for-frontend pattern ensures the bot UI never touches the database directly, enabling clean separation, independent scaling, and simplified bot logic.\n\n## Key Components\n\n### 1. Bot Channel & Conversation Logic\n- **Healthcare Bot scenario**: Defined in `Scripts/COVID19 Back To Work SQL.json`, imported into the bot without renaming\n- **Localization**: Multilingual support via `Scripts/Localization - Custom strings for SQL Back to Work.xlsx`\n- **Webchat channel**: Deployed via containerized sample from GitHub, with `triggered_scenario: { trigger:\"covid19_backToWork_sql\"}` in `public/index.js` enabling the scenario\n- **Secrets**: `APP_SECRET` and `WEBCHAT_SECRET` copied from the Health Bot admin portal for integration with Azure Functions\n\n### 2. Azure Functions Codebase\nLocated in `AzureFunctionsCodebase/SelfMonitoring/` (C#, .NET Core 3.1, Functions v3):\n\n| File | Role |\n|------|------|\n| `Get*.cs` (5 files) | HTTP-triggered reads (`GetUserInfo`, `GetSymptomsInfo`, etc.) |\n| `Post*.cs` (5 files) | HTTP-triggered writes (`PostUserInfo`, `PostSymptomsInfo`, etc.) |\n| `PostSymptomsInfo.cs` | **Core business logic**: evaluation, QR code generation, SendGrid summary email |\n| `TriggerNotification.cs` | Disabled timer function — daily reminder emails with assessment links |\n| `TriggerTeamsNotification.cs` | Disabled timer function — Teams ping to quarantine users |\n| `Helper/DbHelper.cs` | Data access layer; stored-proc calls with reflection-based dynamic parameter mapping |\n| `Helper/NotificationHelper.cs` | SendGrid email + QR code generation (QRCoder) |\n| `Helper/ProgrammaticTrigger.cs` | JWT building for Health Bot API; Teams notification posting |\n| `Model/*.cs` | POCOs: `UserInfo`, `LabTestInfo`, `SymptomsInfo`, `RequestStatus`, `TeamsAddressQuarantineInfo` |\n\n### 3. Database Layer\n- `Scripts/BackToWork-Tables&StoredProcedures.sql` — schema + stored procedures\n- `Scripts/COVID19 Back To Work SQL.json` — SQL deployment in ARM/CLI format\n- `Scripts/COVID19 Back To Work SQL with AAD.json` — Azure AD-authenticated variant\n- `Scripts/BackToWorkTables.bacpac` — pre-built database package (ARM deployment path)\n- `FHIRpersistence/` — FHIR (JSON document) alternative persistence mode\n\n### 4. Power BI & Analytics\n- `Scripts/Back_To_Work_PBI_Template.pbix` — dashboard template for screening trends\n- Direct connection to Azure SQL Database\n\n### 5. Deployment & Automation\n- `ARM/BackToWork.ps1` — orchestrating PowerShell runbook (prompts for subscription/credentials, deploys SQL via bacpac, deploys Functions, sets appsettings)\n- `ARM/DeployBackToWorkAssets.json` / `DeployBackToWorkAzureFunctions.json` — ARM templates\n- `WebchatChannel/` documentation — 7-file structured deployment guide (manual steps 1–5 + ARM alternative)\n\n## Key Functionalities\n\n1. **User onboarding**: Collects demographics, lab test info, request status, symptom/health assessments\n2. **Screening evaluation**: Determines \"cleared to work today\" status from symptoms, exposure, quarantine period\n3. **QR code generation**: Cleared employees can scan at facility entrance\n4. **Email notifications**: SendGrid-based with assessment summaries\n5. **Teams notifications**: Ping quarantine contacts via Health Bot programmatic trigger\n6. **Periodic reminders**: 8:00 AM timer-triggered functions (currently disabled)\n7. **Power BI analytics**: Visual dashboard for organizational health trends\n\n## Configuration & Security\n\n- **Config via environment variables**: `SqlConnectionString`, `SendGridAPIKey`, `SrcEmail`, `AuthorName` (no hardcoded secrets in code)\n- **Credential exposure (risk)**: Publish profiles contain real Azure resource IDs and site URLs (`backtoworkfunctions.azurewebsites.net`) — sample/placeholder credentials from Microsoft's internal environment that should be sanitized before public distribution\n- **Least privilege**: Database users granted via `db_datareader`/`db_datawriter`/`db_execproc` via `ExecuteStoredProc-SQLUserTemplate.md`\n- **API protection**: Function-level authorization via `?code=` query parameters\n- **Transport security**: HTTPS-only with TLS 1.2 minimum; no wildcard CORS — explicit domain allowlisting recommended\n- **PHI/PII**: Solution captures contact details and symptom data — production deployments require compliance controls (audit trails, access controls, regulatory adherence)\n\n## Design Patterns\n\n1. **CRUD pattern**: Consistent Get/Post function pairs with operation constants (`Constants.cs`)\n2. **Reflection-based parameter mapping** in `DbHelper` — enables reuse across entity types\n3. **Strategy-like evaluation** in `NotificationHelper.SendSummaryEmailWithQRCode`\n4. **Event-driven notifications** via timer triggers\n5. **Backend-for-frontend pattern** between bot, functions, and database\n6. **Template-driven deployment**: Multiple paths (raw SQL, ARM with AAD, bacpac, manual steps)\n7. **Scenario import/export**: Pre-built scenario JSONs switch login/auth configurations (SQL vs AAD)\n\n## Extension Points\n\n- **Scenario JSON**: Conversation flow changes\n- **SQL stored procedures**: Data access layer modifications\n- **C# code**: Model/helper classes, notification logic\n- **Power BI template**: Custom dashboards and visualizations\n\n## Summary\n\nThis is a **complete reference implementation** for COVID-19 workplace health assessment, emphasizing operational repeatability through extensive documentation, infrastructure-as-code deployment, pre-built templates (SQL scripts, Power BI, scenario JSONs), and clearly defined extension points. The three-tier design (Bot → Functions → SQL) with backend-for-frontend separation makes it a solid foundation for organizations adapting the workflow to their own health screening requirements.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 4,
+ "adapted": [
+  "1 chunks of 50000 words split into 4 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 125905,
+ "completion_tokens": 5196,
+ "calls": 5,
+ "seconds": 28599.222,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

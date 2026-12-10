@@ -1,0 +1,26 @@
+{
+ "view_context": "Repository Name: gaiax/fLibra; Concern: control_flow; Behavior: dynamic; Granularity: high; Components Nature: technologies, clients; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: NA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Web App",
+  "r2": "Ethereum PoA Privatechain",
+  "r3": "libra Testnet",
+  "r4": "Firestore",
+  "r5": "[Node.js logo]",
+  "r6": "GAE",
+  "r7": "[Elasticsearch logo]",
+  "r8": "AES"
+ },
+ "generated_entities": {
+  "p1": "Nuxt.js Frontend (Vue 2) index.vue (home/search) ItemPost.vue itemDetail/_id.vue PurchaseItemsList.vue / PostItemsList.vue myPage.vue ReviewItem.vue search.vue HeaderBar.vue plugins: web3.js, ipfs.js, store/user.js",
+  "p2": "Ethereum (Truffle) FLibra.sol postItem, purchaseItem, itemDelivered, writeReviewToSeller/Purchaser item lifecycle, ownership, reviews",
+  "p3": "Ethereum ItemDetail.sol per-item metadata contract name, photo URI/CID, price, detail, category, condition",
+  "p4": "Ethereum Migrations.sol Truffle scaffolding",
+  "p5": "Libra HD wallet: mnemonic -> BIP39/BIP32 m/44'/60'/0'/0/0 escrow address: cbab555b...",
+  "p6": "Firebase Firestore source of truth item lists, purchase/delivery, review flags, user docs search_request / search_response",
+  "p7": "Elasticsearch searchable replica indexes via Firestore onSnapshot store-and-forward search",
+  "p8": "IPFS item photo content storage CID content addressing",
+  "p9": "Buyer",
+  "p10": "Seller",
+  "p11": "End Users / Browser"
+ }
+}

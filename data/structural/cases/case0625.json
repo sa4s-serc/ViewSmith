@@ -1,0 +1,40 @@
+{
+ "view_context": "Repository Name: jkahn117/aws-news; Concern: general; Behavior: dynamic; Granularity: medium; Components Nature: technologies, DBs, steps; Connectors Nature: dependencies, communication; Architecture Scope: entire; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Static Site Hosting (Amplify Console)",
+  "r3": "Content API (API Gateway)",
+  "r4": "Content Serving (Lambda)",
+  "r5": "Content Bucket* (S3)",
+  "r6": "Blogs Table* (DynamoDB)",
+  "r7": "Articles Table* (DynamoDB)",
+  "r8": "Data API* (AWS AppSync)",
+  "r9": "VPC::ElastiCache Integration (Lambda)",
+  "r10": "VPC::Cache (ElastiCache)",
+  "r11": "VPC::Event Processor (Lambda)",
+  "r12": "Web Analytics* (Pinpoint)",
+  "r13": "Event Stream (Kinesis Firehose)",
+  "r14": "Event Bucket (S3)",
+  "r15": "AWS Step Functions workflow::Load Blogs (Lambda)",
+  "r16": "AWS Step Functions workflow::Process Blog (Lambda)",
+  "r17": "Process Article Image (Lambda)",
+  "r18": "Publish to AppSync (Lambda)",
+  "r19": "Publish to ElastiCache (Lambda)",
+  "r20": "Events (EventBridge)"
+ },
+ "generated_entities": {
+  "p1": "Frontend::Next.js",
+  "p2": "Elasticache Article Integration",
+  "p3": "Analytics Stream Processor",
+  "p4": "AWS Amplify",
+  "p5": "Image Processing",
+  "p6": "Load Blogs State Machine",
+  "p7": "Lambda Functions",
+  "p8": "Kinesis Data Firehose",
+  "p9": "Cloud Hosting::Amplify Console",
+  "p10": "Data Cache::ElastiCache for Redis",
+  "p11": "Database::DynamoDB",
+  "p12": "Event Bus::EventBridge",
+  "p13": "API Service::AppSync API"
+ }
+}

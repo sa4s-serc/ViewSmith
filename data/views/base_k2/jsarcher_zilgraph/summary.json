@@ -1,0 +1,36 @@
+{
+ "summary": "# Zilgraph Repository Analysis: Final Merged Report\n\n## Overview\n\n**Zilgraph** is an open-source dashboard for visualizing **Zilswap** — a decentralized token swap mechanism on the **Zilliqa blockchain**. It provides real-time charts of token liquidity distribution, trading volume, swap activity, and market data. The architecture implements a multi-stage ETL pipeline (orchestrator → blockchain scrapers → storage → visualization) deployed with Docker-style 12-factor conventions across separate services.\n\n## Core Architecture\n\n```\n┌──────────────┐     ┌──────────────┐     ┌──────────────┐\n│ crawler.py   │────▶│ zilcrawl.py  │────▶ ES zilcrawl │───→ Kibana (raw txns)\n│ orchestrator │     │ (block scrape│\n└──────────┬───┘     │  + index)    └──────────────┘\n           │          └──────┬──────┘\n           │                 │\n           ▼                 ▼\n┌────────────────┐    ┌────────────────┐\n│ zillog.py      │───▶│ zilswap.py     │─────→ ES zilswap\n│ (market state) │    │ (swap analytics│      + Mongo\n└───────┬────────┘    │  + APY rates)  └───────┘\n        │             └────────────────┘\n        ▼                  │\n┌───────────────────────────┴──────────┐\n│ Bokeh server (main.py) + Kibana      │\n│ nginx reverse proxy (TLS)            │\n└──────────────────────────────────────┘\n```\n\n## Key Components\n\n### 1. Orchestrator — `zilswap/crawler.py`\nRuns three services concurrently every 60 seconds in a single loop, sharing one Elasticsearch password (used for ES auth and contract signing). Components: logging, block crawling, swap processing.\n\n### 2. Data Sources & Storage\n- **Zilliqa Seed Node API** (local, port 4201) — the transaction source of truth. The original ViewblockAPI + MongoDB design was deliberately replaced with a local seed node + Elasticsearch pipeline.\n- **Elasticsearch** (`etc/elasticsearch/elasticsearch.yml`) — hot storage for raw transaction data (`zilcrawl` index) and aggregated swap analytics (`zilswap` index), plus market snapshots (`zillog`).\n- **MongoDB** — persists per-token liquidity/rate snapshots (`zilcrawl` DB, collections keyed by token) for fast dashboard queries; legacy fallback dictionaries (`_liq`, `_rate`) exist in code marked \"to be replaced.\"\n- **Kibana** (port 5601) — embedded analytics dashboard, embedded in the main page via iframes.\n\n### 3. Analytics Pipeline\n- **`zilcrawl.py`**: scrapes Zilliqa blocks (PyZil `MainNet`), walks from the last processed block, serializes event logs/transitions (Swap, Mint, Burnt, TransferSuccess, AddFunds), writes to ES with `ignore=[409]` idempotency on creates.\n- **`zilswap.py`**: parses swap events (`SwapExactZILForTokens`, `SwapZILForExactTokens`, `AddLiquidity`, `RemoveLiquidity`), computes token rates, liquidity balances, and **APY at a 0.3% fee**; buckets volume into hourly/daily OHLCV with green/red momentum coloring based on open-vs-close.\n- **`zillog.py`**: queries contract state, aggregates 30-day volume, computes APY (`12 * volume * fees / (2 * liq_zil)`), stores snapshots to both Mongo and ES.\n- **`misc/ziltx.py`**: test utility funding liquidity contracts via PyZil batch transfers; loads private keys from local `zilkey.txt` files.\n\n### 4. Visualization\n- **`zilswap/main.py`** — Bokeh server (\"Zilgraph - A Zilswap Dashboard\"), served on port 3001; iframe of Kibana dashboards + token overview charts.\n- **`pie/main.py`** — annular (ring donut) chart of liquidity distribution using `annular_wedge` + Category20 palette; template `extends base` with `{% block contents %}`.\n- **`table/main.py`** — sorted token table (Price [ZIL], Liquidity [ZIL]), pandas-sorted descending, Bokeh DataTable formatters.\n- `templates/index.html` / `pie/` + `table/` share a **vendored Bootstrap 3.3.7 / FontAwesome theme** (`static/css/custom.min.css`, duplicated verbatim between `pie/` and `table/` — noted bloat).\n\n## Notable Design Patterns\n- **ETL / pipeline pattern** with three cooperating services sharing the password.\n- **Event sourcing**: full serialized transition logs before aggregation.\n- **Idempotency**: `ignore=[409]` on ES creates; `ignore=[400,404]` on index deletion.\n- **Bokeh `curdoc()`** server apps with `ColumnDataSource` bridging pandas → visuals.\n- **Hardcoded config**: contract `zil1hgg7k77vpgpwj3av7q7vv5dl4uvunmqqjzpv2w`, wallet, `localhost:4201` / `localhost:27017`, start block 811030, token list from `zilgraph.json`.\n\n## Security Concerns\n- **Plaintext Kibana credentials hardcoded** in `etc/nginx/conf.d/zilgraph.io.conf`: `Authorization \"Basic emlsZ3JhcGg6emlsZ3JhcGg=\"` (= `ZillZ3JhcGg:ZillZ3JhcGg`) on port 3000, embedded in a public repo.\n- **Private key files** (`zilkey.txt`) used by the funding utility.\n- Commented-out password placeholder `.cryptoZIL2021!` in `kibana.yml`.\n\n## Open Issues (from README)\n- [ ] Full-featured Python zilswap library\n- [ ] Visualization of historic liquidity depth\n- [ ] Visualization of other Zilliqa contracts (Staking, Unstoppable Domains)\n- [ ] Planned: replace Mongo fallback dicts with consolidated storage; deduplicate `pie/` ↔ `table/` code and CSS\n\n## Production Deployment Stack\nZilliqa seed node → crawler → Elasticsearch (raw + aggregated tiers) → Kibana + Bokeh dashboards → nginx TLS reverse proxy (5006 for Bokeh, 5601 for Kibana, 3000 auth-guarded Kibana).",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 3,
+ "adapted": [
+  "1 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 79781,
+ "completion_tokens": 4755,
+ "calls": 4,
+ "seconds": 28580.553,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

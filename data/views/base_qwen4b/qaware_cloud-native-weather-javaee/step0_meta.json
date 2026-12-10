@@ -1,0 +1,69 @@
+{
+ "key": "qaware_cloud-native-weather-javaee",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 1599.295,
+ "summary_prompt_tokens": 20439,
+ "summary_completion_tokens": 2954,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2169.438,
+ "codegen_prompt_tokens": 63568,
+ "codegen_completion_tokens": 7948,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/qaware_cloud-native-weather-javaee/attempt_1.py\", line 1, in <module>\n    from diagrams import Cluster, Cloud, Server, Database, Box, Shape\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19065,
+   "completion_tokens": 4096,
+   "seconds": 1503.983
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/qaware_cloud-native-weather-javaee/attempt_2.py\", line 1, in <module>\n    from diagrams import Cloud, Server, Database, Shape\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 23339,
+   "completion_tokens": 1926,
+   "seconds": 356.858
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/qaware_cloud-native-weather-javaee/attempt_3.py\", line 1, in <module>\n    from diagrams import Cloud, Server, Database, Shape\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21164,
+   "completion_tokens": 1926,
+   "seconds": 308.597
+  }
+ ]
+}

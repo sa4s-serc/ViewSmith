@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Codis Server",
+  "Kubernetes",
+  "ZooKeeper",
+  "Redis Sentinel",
+  "External Services",
+  "Deployment Infrastructure",
+  "Etcd",
+  "Proxy Components",
+  "HA Manager",
+  "Redis Cluster"
+ ],
+ "entity_nodes": [
+  "Codis Server",
+  "Kubernetes",
+  "ZooKeeper",
+  "Redis Sentinel",
+  "External Services",
+  "Deployment Infrastructure",
+  "Etcd",
+  "Proxy Components",
+  "HA Manager",
+  "Redis Cluster"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Codis Server",
+   "Etcd"
+  ],
+  [
+   "Codis Server",
+   "External Services"
+  ],
+  [
+   "Codis Server",
+   "Proxy Components"
+  ],
+  [
+   "Codis Server",
+   "Redis Cluster"
+  ],
+  [
+   "Codis Server",
+   "Redis Sentinel"
+  ],
+  [
+   "Codis Server",
+   "ZooKeeper"
+  ],
+  [
+   "HA Manager",
+   "Codis Server"
+  ],
+  [
+   "HA Manager",
+   "Kubernetes"
+  ],
+  [
+   "Kubernetes",
+   "Deployment Infrastructure"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Codis Server": "Codis Server",
+  "Kubernetes": "Kubernetes",
+  "ZooKeeper": "ZooKeeper",
+  "Redis Sentinel": "Redis Sentinel",
+  "External Services": "External Services",
+  "Deployment Infrastructure": "Deployment Infrastructure",
+  "Etcd": "Etcd",
+  "Proxy Components": "Proxy Components",
+  "HA Manager": "HA Manager",
+  "Redis Cluster": "Redis Cluster"
+ },
+ "notes": []
+}

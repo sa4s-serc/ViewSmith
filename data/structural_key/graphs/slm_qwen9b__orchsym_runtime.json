@@ -1,0 +1,91 @@
+{
+ "nodes": [
+  "Cloud Connectivity Bundle",
+  "Orchestration Layer",
+  "Orchestration Layer::Orchsym Runtime Core",
+  "MySQL Database",
+  "Cloud Connectivity Bundle::Azure Blob Storage",
+  "Cloud Connectivity Bundle::Elasticsearch Cluster",
+  "Cloud Connectivity Bundle::Azure Event Hubs",
+  "Cloud Connectivity Bundle::Google Cloud Pub/Sub",
+  "Orchestration Layer::Orchsym Runtime Core::Orchsym Toolkit",
+  "Orchestration Layer::ZooKeeper Service",
+  "Orchestration Layer::Hadoop Ecosystem"
+ ],
+ "entity_nodes": [
+  "MySQL Database",
+  "Cloud Connectivity Bundle::Azure Blob Storage",
+  "Cloud Connectivity Bundle::Elasticsearch Cluster",
+  "Cloud Connectivity Bundle::Azure Event Hubs",
+  "Cloud Connectivity Bundle::Google Cloud Pub/Sub",
+  "Orchestration Layer::Orchsym Runtime Core::Orchsym Toolkit",
+  "Orchestration Layer::ZooKeeper Service",
+  "Orchestration Layer::Hadoop Ecosystem"
+ ],
+ "grouping_nodes": [
+  "Cloud Connectivity Bundle",
+  "Orchestration Layer",
+  "Orchestration Layer::Orchsym Runtime Core"
+ ],
+ "edges": [
+  [
+   "Cloud Connectivity Bundle",
+   "MySQL Database"
+  ],
+  [
+   "Orchestration Layer::Hadoop Ecosystem",
+   "Cloud Connectivity Bundle::Azure Event Hubs"
+  ],
+  [
+   "Orchestration Layer::Orchsym Runtime Core",
+   "Cloud Connectivity Bundle::Azure Blob Storage"
+  ],
+  [
+   "Orchestration Layer::Orchsym Runtime Core",
+   "Cloud Connectivity Bundle::Azure Event Hubs"
+  ],
+  [
+   "Orchestration Layer::Orchsym Runtime Core",
+   "Cloud Connectivity Bundle::Google Cloud Pub/Sub"
+  ],
+  [
+   "Orchestration Layer::Orchsym Runtime Core",
+   "MySQL Database"
+  ],
+  [
+   "Orchestration Layer::Orchsym Runtime Core::Orchsym Toolkit",
+   "MySQL Database"
+  ],
+  [
+   "Orchestration Layer::ZooKeeper Service",
+   "Cloud Connectivity Bundle"
+  ],
+  [
+   "Orchestration Layer::ZooKeeper Service",
+   "Cloud Connectivity Bundle::Azure Blob Storage"
+  ],
+  [
+   "Orchestration Layer::ZooKeeper Service",
+   "Cloud Connectivity Bundle::Azure Event Hubs"
+  ],
+  [
+   "Orchestration Layer::ZooKeeper Service",
+   "Cloud Connectivity Bundle::Elasticsearch Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Connectivity Bundle": "Cloud Connectivity Bundle",
+  "Orchestration Layer": "Orchestration Layer",
+  "Orchestration Layer::Orchsym Runtime Core": "Orchsym Runtime Core",
+  "MySQL Database": "MySQL Database",
+  "Cloud Connectivity Bundle::Azure Blob Storage": "Azure Blob Storage",
+  "Cloud Connectivity Bundle::Elasticsearch Cluster": "Elasticsearch Cluster",
+  "Cloud Connectivity Bundle::Azure Event Hubs": "Azure Event Hubs",
+  "Cloud Connectivity Bundle::Google Cloud Pub/Sub": "Google Cloud Pub/Sub",
+  "Orchestration Layer::Orchsym Runtime Core::Orchsym Toolkit": "Orchsym Toolkit",
+  "Orchestration Layer::ZooKeeper Service": "ZooKeeper Service",
+  "Orchestration Layer::Hadoop Ecosystem": "Hadoop Ecosystem"
+ },
+ "notes": []
+}

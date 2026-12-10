@@ -1,0 +1,71 @@
+{
+ "key": "argrecsys_argael",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 7,
+ "summary_chunks": 13,
+ "summary_adapted": [
+  "7 chunks of 50000 words split into 13 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 14,
+ "summary_seconds": 10522.607,
+ "summary_prompt_tokens": 539855,
+ "summary_completion_tokens": 20377,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1112.48,
+ "codegen_prompt_tokens": 62996,
+ "codegen_completion_tokens": 3009,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/argrecsys_argael/attempt_1.py\", line 1, in <module>\n    from diagrams import Clusters, Cloud, Database, Code, Rectangle, EdgeStyle\nImportError: cannot import name 'Clusters' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py). Did you mean: 'Cluster'?\n",
+   "prompt_tokens": 20201,
+   "completion_tokens": 1025,
+   "seconds": 406.177
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/argrecsys_argael/attempt_2.py\", line 1, in <module>\n    from diagrams import Cloud, Database, Code, Rectangle, EdgeStyle, Box, BoxEdge\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21410,
+   "completion_tokens": 1005,
+   "seconds": 343.023
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/argrecsys_argael/attempt_3.py\", line 1, in <module>\n    from diagrams import Cloud, Database, Code, Rectangle, EdgeStyle, Clusters, Box\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21385,
+   "completion_tokens": 979,
+   "seconds": 363.28
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "key": "Taymindis_fcgi-function",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 3092.26,
+ "summary_prompt_tokens": 21261,
+ "summary_completion_tokens": 3113,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1671.812,
+ "codegen_prompt_tokens": 58786,
+ "codegen_completion_tokens": 2075,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_1.py\", line 18\n    WebZone -> AppZone[label=\"FCGI Socket / IPC\"]\n            ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19127,
+   "completion_tokens": 356,
+   "seconds": 267.263
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_2.py\", line 23\n    external_clients >> web_servers[label=\"HTTP Request\"]\n                                    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+   "prompt_tokens": 19607,
+   "completion_tokens": 785,
+   "seconds": 673.085
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_3.py\", line 39\n    external_clients >> web_servers[label=\"HTTP Request / URL Mapping\"]\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+   "prompt_tokens": 20052,
+   "completion_tokens": 934,
+   "seconds": 731.464
+  }
+ ]
+}

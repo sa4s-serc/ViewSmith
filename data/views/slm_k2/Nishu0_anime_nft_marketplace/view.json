@@ -1,0 +1,297 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Frontend (React/Next.js client)",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Express Backend Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "NFTMarketplace smart contract",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "MetaMask Wallet",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Hardhat local EVM testnet",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "MongoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "IPFS",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "User (wallet holder)",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "NFTContext (Web3 context provider)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "User (browser with Metamask wallet)",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Web3.js library",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Pages",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 10,
+   "to": 1,
+   "kind": "uses",
+   "label": "initiates mint/offer/buy/cancel",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "communicates with contracts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "signs and submits transactions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "orchestrates contract calls",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "createToken, createMarketSale, resell, f",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "executes and confirms transactions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "stores NFT metadata, generates hash",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "hash recorded on-chain",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "stores backend data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "page structure imports UI",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "kind": "uses",
+   "label": "wallet integration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "kind": "uses",
+   "label": "metadata access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 10,
+   "to": 1,
+   "label": "initiates mint/offer/buy/cancel"
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "label": "communicates with contracts"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "signs and submits transactions"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "orchestrates contract calls"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "createToken, createMarketSale, resell, f"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "executes and confirms transactions"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "stores NFT metadata, generates hash"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "hash recorded on-chain"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "stores backend data"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "page structure imports UI"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "wallet integration"
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "label": "metadata access"
+  }
+ ]
+}

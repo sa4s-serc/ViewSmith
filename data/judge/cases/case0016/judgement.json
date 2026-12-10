@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are clearly labeled and grouped into named layers with numbered flows, but the long curving B-series deployment edges cross the canvas and the Next.js client icon sits awkwardly inside the 'Application Logic Layer' with the resolver, making the layout somewhat cluttered."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Captures the mobile/client app, AppSync GraphQL API, SNS and DynamoDB, but omits Amazon Translate, the pipeline resolver structure (request()/response() functions f1..fn), the GraphQL Request/Response stages, and the subscription update back to the app. It adds elements not in the ground truth (CDK Infrastructure Stack, AWS Account, voters actor, deployment edges)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling of boxes, layer containers and connectors is uniform, but the diagram is semantically shifted from a runtime pipeline-resolver flow to a deployment/infrastructure view, so structural alignment with the ground truth is weak."
+  }
+}

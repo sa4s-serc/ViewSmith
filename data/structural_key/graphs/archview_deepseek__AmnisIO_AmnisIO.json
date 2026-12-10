@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Developer Layer",
+  "Transpilation Layer",
+  "Platform Layer",
+  "Hardware Layer",
+  "Developer Layer::TypeScript Code",
+  "Developer Layer::AmnisIO CLI",
+  "Developer Layer::Configuration Files",
+  "Transpilation Layer::TypeWriter Transpiler",
+  "Transpilation Layer::Rivulet Stream Library",
+  "Platform Layer::PlatformIO",
+  "Platform Layer::Gyrus Board Abstraction",
+  "Hardware Layer::Arduino UNO",
+  "Hardware Layer::Hardware Peripherals"
+ ],
+ "entity_nodes": [
+  "Developer Layer::TypeScript Code",
+  "Developer Layer::AmnisIO CLI",
+  "Developer Layer::Configuration Files",
+  "Transpilation Layer::TypeWriter Transpiler",
+  "Transpilation Layer::Rivulet Stream Library",
+  "Platform Layer::PlatformIO",
+  "Platform Layer::Gyrus Board Abstraction",
+  "Hardware Layer::Arduino UNO",
+  "Hardware Layer::Hardware Peripherals"
+ ],
+ "grouping_nodes": [
+  "Developer Layer",
+  "Transpilation Layer",
+  "Platform Layer",
+  "Hardware Layer"
+ ],
+ "edges": [
+  [
+   "Developer Layer::AmnisIO CLI",
+   "Platform Layer::PlatformIO"
+  ],
+  [
+   "Developer Layer::AmnisIO CLI",
+   "Transpilation Layer::TypeWriter Transpiler"
+  ],
+  [
+   "Developer Layer::Configuration Files",
+   "Developer Layer::AmnisIO CLI"
+  ],
+  [
+   "Developer Layer::Configuration Files",
+   "Platform Layer::Gyrus Board Abstraction"
+  ],
+  [
+   "Developer Layer::TypeScript Code",
+   "Developer Layer::AmnisIO CLI"
+  ],
+  [
+   "Hardware Layer::Arduino UNO",
+   "Hardware Layer::Hardware Peripherals"
+  ],
+  [
+   "Platform Layer::Gyrus Board Abstraction",
+   "Hardware Layer::Arduino UNO"
+  ],
+  [
+   "Platform Layer::PlatformIO",
+   "Platform Layer::Gyrus Board Abstraction"
+  ],
+  [
+   "Transpilation Layer::TypeWriter Transpiler",
+   "Transpilation Layer::Rivulet Stream Library"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Developer Layer": "Developer Layer",
+  "Transpilation Layer": "Transpilation Layer",
+  "Platform Layer": "Platform Layer",
+  "Hardware Layer": "Hardware Layer",
+  "Developer Layer::TypeScript Code": "TypeScript Code",
+  "Developer Layer::AmnisIO CLI": "AmnisIO CLI",
+  "Developer Layer::Configuration Files": "Configuration Files",
+  "Transpilation Layer::TypeWriter Transpiler": "TypeWriter Transpiler",
+  "Transpilation Layer::Rivulet Stream Library": "Rivulet Stream Library",
+  "Platform Layer::PlatformIO": "PlatformIO",
+  "Platform Layer::Gyrus Board Abstraction": "Gyrus Board Abstraction",
+  "Hardware Layer::Arduino UNO": "Arduino UNO",
+  "Hardware Layer::Hardware Peripherals": "Hardware Peripherals"
+ },
+ "notes": []
+}

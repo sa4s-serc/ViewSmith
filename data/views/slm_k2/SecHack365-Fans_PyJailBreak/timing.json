@@ -1,0 +1,61 @@
+{
+ "key": "SecHack365-Fans_PyJailBreak",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.016,
+  "B": 0.0,
+  "C": 3336.327,
+  "D": 0.006,
+  "E_links": 0.008,
+  "E_model": 474.691,
+  "F": 0.001,
+  "G": 1.151,
+  "DEFG": 475.857,
+  "total_wall": 5063.627
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 5259,
+  "think_completion_tokens": 3655,
+  "json_prompt_tokens": 9048,
+  "json_completion_tokens": 1287,
+  "prompt_tokens": 14307,
+  "completion_tokens": 4942,
+  "reasks": 0,
+  "step_a_seconds": 0.016,
+  "step_c_seconds": 3336.327,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 729,
+  "think_completion_tokens": 321,
+  "json_prompt_tokens": 1114,
+  "json_completion_tokens": 343,
+  "prompt_tokens": 1843,
+  "completion_tokens": 664,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 474.691,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 16150,
+ "total_view_completion_tokens": 5606
+}

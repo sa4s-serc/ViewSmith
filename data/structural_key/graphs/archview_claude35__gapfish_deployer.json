@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "CI/CD Pipeline",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Deployment Components",
+  "Infrastructure",
+  "CI/CD Pipeline::GitHub Repo",
+  "CI/CD Pipeline::GitHub Actions",
+  "Kubernetes Cluster::Deployment Components::Deployment",
+  "Kubernetes Cluster::Deployment Components::Pod 1",
+  "Kubernetes Cluster::Deployment Components::Pod 2",
+  "Kubernetes Cluster::Deployment Components::Service",
+  "Kubernetes Cluster::Deployment Components::ConfigMap/Secrets",
+  "Infrastructure::DNS",
+  "Infrastructure::Load Balancer",
+  "Infrastructure::Database"
+ ],
+ "entity_nodes": [
+  "CI/CD Pipeline::GitHub Repo",
+  "CI/CD Pipeline::GitHub Actions",
+  "Kubernetes Cluster::Deployment Components::Deployment",
+  "Kubernetes Cluster::Deployment Components::Pod 1",
+  "Kubernetes Cluster::Deployment Components::Pod 2",
+  "Kubernetes Cluster::Deployment Components::Service",
+  "Kubernetes Cluster::Deployment Components::ConfigMap/Secrets",
+  "Infrastructure::DNS",
+  "Infrastructure::Load Balancer",
+  "Infrastructure::Database"
+ ],
+ "grouping_nodes": [
+  "CI/CD Pipeline",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Deployment Components",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::GitHub Actions",
+   "Kubernetes Cluster::Deployment Components::Deployment"
+  ],
+  [
+   "CI/CD Pipeline::GitHub Repo",
+   "CI/CD Pipeline::GitHub Actions"
+  ],
+  [
+   "Infrastructure::DNS",
+   "Infrastructure::Load Balancer"
+  ],
+  [
+   "Infrastructure::Load Balancer",
+   "Kubernetes Cluster::Deployment Components::Service"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::ConfigMap/Secrets",
+   "Kubernetes Cluster::Deployment Components::Pod 1"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::ConfigMap/Secrets",
+   "Kubernetes Cluster::Deployment Components::Pod 2"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Deployment",
+   "Kubernetes Cluster::Deployment Components::Pod 1"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Deployment",
+   "Kubernetes Cluster::Deployment Components::Pod 2"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Pod 1",
+   "Infrastructure::Database"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Pod 1",
+   "Kubernetes Cluster::Deployment Components::Service"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Pod 2",
+   "Infrastructure::Database"
+  ],
+  [
+   "Kubernetes Cluster::Deployment Components::Pod 2",
+   "Kubernetes Cluster::Deployment Components::Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Deployment Components": "Deployment Components",
+  "Infrastructure": "Infrastructure",
+  "CI/CD Pipeline::GitHub Repo": "GitHub Repo",
+  "CI/CD Pipeline::GitHub Actions": "GitHub Actions",
+  "Kubernetes Cluster::Deployment Components::Deployment": "Deployment",
+  "Kubernetes Cluster::Deployment Components::Pod 1": "Pod 1",
+  "Kubernetes Cluster::Deployment Components::Pod 2": "Pod 2",
+  "Kubernetes Cluster::Deployment Components::Service": "Service",
+  "Kubernetes Cluster::Deployment Components::ConfigMap/Secrets": "ConfigMap/Secrets",
+  "Infrastructure::DNS": "DNS",
+  "Infrastructure::Load Balancer": "Load Balancer",
+  "Infrastructure::Database": "Database"
+ },
+ "notes": []
+}

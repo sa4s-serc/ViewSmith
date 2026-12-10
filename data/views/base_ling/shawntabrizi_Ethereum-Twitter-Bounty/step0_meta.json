@@ -1,0 +1,71 @@
+{
+ "key": "shawntabrizi_Ethereum-Twitter-Bounty",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 13,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 13 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 14,
+ "summary_seconds": 7114.406,
+ "summary_prompt_tokens": 490746,
+ "summary_completion_tokens": 24897,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2328.906,
+ "codegen_prompt_tokens": 77528,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/shawntabrizi_Ethereum-Twitter-Bounty/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23032,
+   "completion_tokens": 4096,
+   "seconds": 1242.297
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/shawntabrizi_Ethereum-Twitter-Bounty/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 27248,
+   "completion_tokens": 4096,
+   "seconds": 671.663
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/shawntabrizi_Ethereum-Twitter-Bounty/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 27248,
+   "completion_tokens": 4096,
+   "seconds": 414.946
+  }
+ ]
+}

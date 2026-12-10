@@ -1,0 +1,48 @@
+{
+ "nodes": [
+  "Serverless Application",
+  "Client",
+  "Serverless Application::TweetProcessor",
+  "Serverless Application::GetLeaderboard",
+  "Serverless Application::API Gateway",
+  "Serverless Application::Leaderboard"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Serverless Application::TweetProcessor",
+  "Serverless Application::GetLeaderboard",
+  "Serverless Application::API Gateway",
+  "Serverless Application::Leaderboard"
+ ],
+ "grouping_nodes": [
+  "Serverless Application"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Serverless Application::API Gateway"
+  ],
+  [
+   "Serverless Application::API Gateway",
+   "Serverless Application::GetLeaderboard"
+  ],
+  [
+   "Serverless Application::GetLeaderboard",
+   "Serverless Application::Leaderboard"
+  ],
+  [
+   "Serverless Application::TweetProcessor",
+   "Serverless Application::Leaderboard"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Serverless Application": "Serverless Application",
+  "Client": "Client",
+  "Serverless Application::TweetProcessor": "TweetProcessor",
+  "Serverless Application::GetLeaderboard": "GetLeaderboard",
+  "Serverless Application::API Gateway": "API Gateway",
+  "Serverless Application::Leaderboard": "Leaderboard"
+ },
+ "notes": []
+}

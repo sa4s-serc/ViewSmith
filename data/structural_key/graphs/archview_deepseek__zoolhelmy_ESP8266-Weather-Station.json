@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "Sensors",
+  "IoT Core",
+  "Kinesis Data Streams",
+  "Lambda Function",
+  "DynamoDB",
+  "S3 Bucket",
+  "CloudFront",
+  "API Gateway",
+  "End User"
+ ],
+ "entity_nodes": [
+  "Sensors",
+  "IoT Core",
+  "Kinesis Data Streams",
+  "Lambda Function",
+  "DynamoDB",
+  "S3 Bucket",
+  "CloudFront",
+  "API Gateway",
+  "End User"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "Lambda Function"
+  ],
+  [
+   "CloudFront",
+   "API Gateway"
+  ],
+  [
+   "End User",
+   "CloudFront"
+  ],
+  [
+   "IoT Core",
+   "Kinesis Data Streams"
+  ],
+  [
+   "Kinesis Data Streams",
+   "Lambda Function"
+  ],
+  [
+   "Lambda Function",
+   "DynamoDB"
+  ],
+  [
+   "Lambda Function",
+   "S3 Bucket"
+  ],
+  [
+   "Sensors",
+   "IoT Core"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Sensors": "Sensors",
+  "IoT Core": "IoT Core",
+  "Kinesis Data Streams": "Kinesis Data Streams",
+  "Lambda Function": "Lambda Function",
+  "DynamoDB": "DynamoDB",
+  "S3 Bucket": "S3 Bucket",
+  "CloudFront": "CloudFront",
+  "API Gateway": "API Gateway",
+  "End User": "End User"
+ },
+ "notes": []
+}

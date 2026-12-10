@@ -1,0 +1,72 @@
+{
+ "key": "davidlandry93_glo4001",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 11,
+ "summary_chunks": 130,
+ "summary_adapted": [
+  "11 chunks of 50000 words split into 130 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 134,
+ "summary_seconds": 26166.433,
+ "summary_prompt_tokens": 4171261,
+ "summary_completion_tokens": 188600,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 973.003,
+ "codegen_prompt_tokens": 62327,
+ "codegen_completion_tokens": 3334,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/davidlandry93_glo4001/attempt_1.py\", line 25\n    web_viewer ~>> viz_engine\n               ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19956,
+   "completion_tokens": 1098,
+   "seconds": 521.023
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/davidlandry93_glo4001/attempt_2.py\", line 27\n    web_viewer ~>> viz_engine\n               ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21174,
+   "completion_tokens": 1119,
+   "seconds": 304.016
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/davidlandry93_glo4001/attempt_3.py\", line 43\n    wasm_runtime <<-> compute_kernel\n                   ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21197,
+   "completion_tokens": 1117,
+   "seconds": 147.964
+  }
+ ]
+}

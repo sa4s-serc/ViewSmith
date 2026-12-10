@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Simple, readable star layout with clear labels, but edge labels are generic ('uses', 'triggers') and a Smart Contracts node floats unconnected, so the actual data flows are not explained."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Web app (frontend), Ethereum (Geth node), Firestore and Elasticsearch are present, but Libra Testnet, the Node.js/GAE service and AWS Elasticsearch hosting are missing, as are the log-in/transaction, event log and item data flows. Adds IPFS, a User and Smart Contracts not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but the structure differs: the ground truth is a pipeline (Ethereum event log -> Firestore <-> Node/GAE <-> Elasticsearch, Firestore item data -> web app, web app <-> Libra and Ethereum) with bidirectional links, whereas the generated diagram has the frontend directly calling every service one-way."
+  }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 3151.015,
+ "summary_prompt_tokens": 108008,
+ "summary_completion_tokens": 4920,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 727.418,
+ "codegen_prompt_tokens": 61238,
+ "codegen_completion_tokens": 1926,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_1.py\", line 1, in <module>\n    from diagrams import CLD, Cloud\nImportError: cannot import name 'CLD' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19885,
+   "completion_tokens": 350,
+   "seconds": 238.723
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_2.py\", line 1, in <module>\n    from diagrams import CLD\nImportError: cannot import name 'CLD' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20419,
+   "completion_tokens": 867,
+   "seconds": 246.049
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_3.py\", line 1, in <module>\n    from diagrams import CLD\nImportError: cannot import name 'CLD' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20934,
+   "completion_tokens": 709,
+   "seconds": 242.646
+  }
+ ]
+}

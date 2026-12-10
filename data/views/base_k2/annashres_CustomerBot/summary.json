@@ -1,0 +1,34 @@
+{
+ "summary": "# MAAV-1 Customer Bot — Comprehensive Repository Analysis\n\n## Overview\n\nThe MAAV-1 Customer Bot is a Microsoft Bot Framework-based conversational bot designed to record customer feedback for Microsoft employees. It supports both interactive (chat-based) and email-based conversation capture, with deployment via Azure Functions.\n\n## Core Capabilities\n\n### Multi-Channel Support\n- **Chat channels**: Teams, Web Chat, and Bot Emulator\n- **Email channel**: Enables batch conversation entry via forwarded email chains, requiring 6-digit PIN authentication\n- **Adaptive Cards**: Rich rendering for chat interfaces with markdown fallback for email output\n\n### Conversation Capture Modes\n\n**Interactive Entry Mode** — Guided step-by-step capture with product selection via buttons or text:\n- Products: SQL VM, SQL DB, SQL DW, Elastic pool, On-prem, Other\n- Uses waterfall dialog pattern with cascading dialogs\n\n**Batch Entry Mode** — Parses email threads or conversation templates to extract structured conversation details\n\n### Supporting Features\n- **Konami code easter egg**: Triggered by typing \"UUDDLRLRBA\"\n- **Custom auth dialog**: `/auth` endpoint for email channel PIN verification\n- **Conversation archive**: Stored in SQL Server with GUID-linked customer references\n- **Dashboard integration**: External PowerBI conversation dashboard links\n- **Fuzzy company matching**: Uses Fuse.js against `WeeklyCustomerExperienceReportv13` customer database\n- **Markdown conversion**: Email chains are converted to readable markdown format\n\n## Key Implementation Patterns\n\n| Pattern | Implementation |\n|---------|---------------|\n| **Dialog waterfall** | `/` root → `/selectAction` → `/auth` → `/interactiveDataEntry` or `/batchParser` |\n| **ForwardInput routing** | Button clicks use `session.dialogData` with WaterfallStep objects |\n| **Factory pattern** | `getConversationTemplate()` and `getCompanyMatches()` for reusable logic |\n| **Template validation** | Regex-based `isValidTemplate()` checks required fields before parsing |\n\n## File Architecture\n\n| File | Role |\n|------|------|\n| `bot.js` | Core logic (~1200 lines): dialogs, email parsing, SQL operations |\n| `botdisplay.js` | Rendering layer (5 exported render functions) |\n| `index.js` | Entry point with environment-based deployment configuration |\n| `package.json` | Dependencies: botbuilder, sequelize, fuse.js, seriate, dotenv, restify |\n| `host.json` / `function.json` | Azure Functions configuration |\n| `.env.defaults` | Environment variable template |\n\n## Technical Architecture\n\n**Deployment Model:**\n```\nAzure Bot Service + SQL Database + Azure Function App + PowerBI Dashboard\n        ↓\n   [Teams/WebChat] or [Outlook Email] → Connector → Bot\n                                          ↓\n                    Interactive/Batch entry → Validation → Company Match → Save to DB\n                                          ↓\n                            Confirmation → Dashboard link\n```\n\n**Key Design Decisions:**\n- **Separate connection pooling**: Two distinct database connections (main + feedbackDb) — one for conversations, one for customer metadata\n- **Bitmask product encoding**: Service IDs as flags (DB=1, DW=2, VM=4, pool=8, on-prem=16, Other=32)\n- **Stored procedure abstraction**: `usp_insert_conversation_from_bot` handles inserts with bit flags\n- **Environment-based routing**: `index.js` selects listener based on `useEmulator` flag for local vs. production\n\n## Security Observations\n\n- ⚠️ **SQL injection risk**: Queries use template string concatenation — mitigated only partially by regex input validation\n- Credentials passed via environment variables with encryption enabled\n- Email authentication relies on Microsoft alias + 6-digit PIN against `app_authcodes` table\n- GUID validation chain: customer email domain → WeeklyCustomerExperienceReportv13 → GUID verification\n\n## Additional Observations\n\n- Hardcoded values: customerauthbot URL, database table names, and web dashboard link format\n- Post-deployment `runGulp.cmd` references `..\\wwwroot\\*` paths — suggesting copy artifacts from an ASP.NET host\n- Inconsistent error handling: some paths log errors silently, others notify users\n- Conversation data stored as JSON strings in SQL (authors, contacts, tags) — enables flexible schema evolution\n\n## Recommended Follow-Up Analysis\n\nTo strengthen the integration story, subsequent analysis should cover:\n1. SQL schema details (feedbackDb tables, stored procedure definitions)\n2. The `customerauthbot` authentication service\n3. PowerBI dashboard connection and query structures",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 22618,
+ "completion_tokens": 2082,
+ "calls": 2,
+ "seconds": 5523.885,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

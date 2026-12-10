@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Dense web of crossing polyline edges with labels that are hard to associate to their edges; several nodes (dask-worker, apm-server, kibana, Fluentd) float or are weakly connected, and infrastructure items (kubernetes, nginx, gce-ingress) are placed as peers of services, so the layout is hard to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Mentions GCE ingress, SimCCT and Arclytics services, Redis, MongoDB, Kibana, APM server, Elasticsearch and Fluentd, but omits users/devices, Cloud DNS, external IPs and Cloud Load Balancing, the four domain routes and their svc objects, Client and Web microservices, Celery, Firebase, replicasets/pods/statefulsets/PVCs, the Fluentd DaemonSet and the Compute Engine zones with disks and nodes. Adds Swagger UI, nginx, a generic kubernetes node and Users Service."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Mixed icon and box notation without the uniform Kubernetes resource icons of the ground truth. Structurally it does not reflect the ground truth's networking -> ingress -> services -> microservices -> datastores flow, EFK logging stack, or the compute engine zone layer."
+  }
+}

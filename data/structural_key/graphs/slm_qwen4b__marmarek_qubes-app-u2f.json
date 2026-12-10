@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Sys-USB VM",
+  "Dom0",
+  "Work VM",
+  "Sys-USB VM::CTAP HID Token",
+  "Dom0::qubes-rpc",
+  "Dom0::u2f.Authenticate Policy",
+  "Work VM::Web Browser",
+  "Work VM::Qubes CTAP Proxy",
+  "Work VM::Qubesctap",
+  "Work VM::Sys Usb",
+  "Work VM::Client"
+ ],
+ "entity_nodes": [
+  "Sys-USB VM::CTAP HID Token",
+  "Dom0::qubes-rpc",
+  "Dom0::u2f.Authenticate Policy",
+  "Work VM::Web Browser",
+  "Work VM::Qubes CTAP Proxy",
+  "Work VM::Qubesctap",
+  "Work VM::Sys Usb",
+  "Work VM::Client"
+ ],
+ "grouping_nodes": [
+  "Sys-USB VM",
+  "Dom0",
+  "Work VM"
+ ],
+ "edges": [
+  [
+   "Dom0::qubes-rpc",
+   "Dom0::u2f.Authenticate Policy"
+  ],
+  [
+   "Dom0::u2f.Authenticate Policy",
+   "Dom0::qubes-rpc"
+  ],
+  [
+   "Dom0::u2f.Authenticate Policy",
+   "Work VM::Qubesctap"
+  ],
+  [
+   "Sys-USB VM",
+   "Work VM::Qubes CTAP Proxy"
+  ],
+  [
+   "Work VM::Client",
+   "Work VM::Qubesctap"
+  ],
+  [
+   "Work VM::Client",
+   "Work VM::Sys Usb"
+  ],
+  [
+   "Work VM::Qubes CTAP Proxy",
+   "Sys-USB VM"
+  ],
+  [
+   "Work VM::Qubes CTAP Proxy",
+   "Work VM::Web Browser"
+  ],
+  [
+   "Work VM::Qubesctap",
+   "Dom0::u2f.Authenticate Policy"
+  ],
+  [
+   "Work VM::Qubesctap",
+   "Work VM::Client"
+  ],
+  [
+   "Work VM::Qubesctap",
+   "Work VM::Sys Usb"
+  ],
+  [
+   "Work VM::Sys Usb",
+   "Work VM::Client"
+  ],
+  [
+   "Work VM::Sys Usb",
+   "Work VM::Qubesctap"
+  ],
+  [
+   "Work VM::Web Browser",
+   "Work VM::Qubes CTAP Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Sys-USB VM": "Sys-USB VM",
+  "Dom0": "Dom0",
+  "Work VM": "Work VM",
+  "Sys-USB VM::CTAP HID Token": "CTAP HID Token",
+  "Dom0::qubes-rpc": "qubes-rpc",
+  "Dom0::u2f.Authenticate Policy": "u2f.Authenticate Policy",
+  "Work VM::Web Browser": "Web Browser",
+  "Work VM::Qubes CTAP Proxy": "Qubes CTAP Proxy",
+  "Work VM::Qubesctap": "Qubesctap",
+  "Work VM::Sys Usb": "Sys Usb",
+  "Work VM::Client": "Client"
+ },
+ "notes": []
+}

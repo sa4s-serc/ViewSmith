@@ -1,0 +1,287 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Amazon DynamoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Elasticsearch Interest Index",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Student Client",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Lambda Data Fetchers",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "External Data Sources",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Amazon Cognito",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "React PWA Client",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Authentication Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Content Fetching Lambdas",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Data Aggregation Orchestrator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Views",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "Initiate Login/Auth",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "Manage Identity",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "Store User Profile",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "Store Interest Tags",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "Trigger Data Workflow",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "Invoke Fetchers",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "Retrieve Raw Data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "Persist Aggregated Content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "Update Interest Index",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "kind": "uses",
+   "label": "Import Data Logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "kind": "uses",
+   "label": "Query General Content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "Query Personalized Content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 8,
+   "label": "Initiate Login/Auth"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "Manage Identity"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "Store User Profile"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "Store Interest Tags"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "Trigger Data Workflow"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "Invoke Fetchers"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "Retrieve Raw Data"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "Persist Aggregated Content"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "Update Interest Index"
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "label": "Import Data Logic"
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "label": "Query General Content"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "label": "Query Personalized Content"
+  }
+ ]
+}

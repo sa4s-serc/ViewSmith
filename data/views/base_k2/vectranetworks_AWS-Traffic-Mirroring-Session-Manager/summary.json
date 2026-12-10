@@ -1,0 +1,34 @@
+{
+ "summary": "# AWS Traffic Mirroring Session Manager — Consolidated Report\n\n## Overview\n\nThis tool is a **tag-driven, stateless management system** for creating and maintaining VPC Traffic Mirroring Sessions on Nitro-based EC2 instances. It enables network traffic auditing (e.g., forwarding all traffic to a Vectra Cognito Detect target) through automation that \"heals\" itself to the intended state on re-runs.\n\n## Architecture\n\n- **Layered design**: Top-level console scripts (`tap.py`, `config_vpc.py`, `blacklist.py`, `whitelist.py`) orchestrate, while the `aws_network_tap.models` package encapsulates AWS API interactions, discovery logic, and per-asset lifecycle management.\n- **Tag-based state**: All configuration (VPC tap targets, enrollment modes, blacklist/whitelist membership) persists as AWS resource tags, enabling re-runnable idempotent operation.\n- **Boto3 wrapper layer**: `ec2_api_client.py` caches clients per class, discovers VPCs/subnets/instances/Traffic Mirror Targets, and handles region detection.\n- **Factory patterns**: `SapFilter.install()`, `NlbFactory.find_or_create()`, and `NlbTargetFactory.find_or_create()` implement filter-or-create semantics for idempotent provisioning.\n- **Lazy API usage** with synchronous waits (e.g., NLB creation blocks until ACTIVE).\n\n## Core Functionality\n\n- **Tap management**: Creates/removes Traffic Mirror Sessions on Nitro EC2 instances; auto-heals after instance launches/removals (only taps running instances; un-taps when stopped).\n- **Enrollment modes**: \n  - **Auto mode**: taps all running instances except blacklisted ones\n  - **Whitelist mode**: taps only explicitly whitelisted instances (blacklist ignored; mutual exclusivity enforced by `tag_config.py`)\n- **Infrastructure provisioning**: Creates per-VPC AWS NLBs and Traffic Mirror Targets automatically.\n- **Traffic filtering**: Vectra-specific filter copies all traffic including DNS via the `amazon-dns` network service.\n\n## Key Components\n\n| Component | Responsibility |\n|---|---|\n| `tap.py` | Orchestration entry point; iterates VPCs, reads config, delegates to SpileTapper |\n| `config_vpc.py` | Interactive VPC mirroring configuration (targets, enrollment mode) |\n| `blacklist.py` / `whitelist.py` | Interactive per-instance tap opt-out/in |\n| `ec2_api_client.py` | Boto3 wrapper, discovery, region detection, central tagging |\n| `tag_config.py` | AWS tag business-logic models (mutual exclusivity enforcement) |\n| `spile.py` | Session management per ENI; Creator-tag convention (`Vectra:Tap`) to distinguish tool-managed sessions |\n| `spile_tapper.py` | Discovery (finds Nitro instances via `FOREST_SPECIES` — C5, M5, R5, T3, etc.) and tapping decisions |\n| `sap_filter.py` | Vectra \"Full Traffic + DNS\" filter creation |\n| `nlb_factory.py` / `nlb_target_factory.py` | NLB and Traffic Mirror Target provisioning |\n| `aws_tag.py` | Tag serialization helpers (`to_dict`/`to_tags`); sentinel-based handling of set-to-false vs. unset |\n\n## Design Patterns\n\n- **Creator tag convention**: Sessions carry `Vectra:Tap` Creator tag; the tool checks this before modifying sessions, leaving externally managed sessions untouched.\n- **Guard conditions with defensive defaults**: Tag getters distinguish `AWSTag.Delete`/sentinel (\"set to false\") from unset values.\n\n## Notable Issues\n\n1. **Region fallback failure in CI**: `get_region()` raises `RuntimeError('region not available')` unless `AWS_DEFAULT_REGION`/`AWS_REGION` is set; the GitHub Actions workflow does not set it — the tool cannot run in CI as configured.\n2. **Import inconsistency**: `sap_filter.py` uses absolute import (`from .ec2_api_client import VENDOR`) while `spile.py` uses fully-qualified path import (`from aws_network_tap.models.ec2_api_client import ...`).\n3. **Typo in logging**: `logging.info('faied to get status')` in `nlb_factory.py`.\n4. **Stale dependencies**: Pinned 2019 requirements; `ec2_metadata` usage predates modern EC2 IMDSv2 endpoints.\n\n## Supporting Artifacts\n\n- `setup.py` exposes console scripts; package includes `aws_network_tap` and `aws_network_tap.models`.\n- `requirements.txt` / `requirements-frozen.txt` (boto3, PyYAML, ec2-metadata; late 2019 pins).\n- CI: GitHub Actions runs flake8 (E9/F63/F7/F82) on Python 3.6–3.8 and pytest.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 16167,
+ "completion_tokens": 2568,
+ "calls": 2,
+ "seconds": 5434.586,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

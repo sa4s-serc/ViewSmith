@@ -1,0 +1,36 @@
+{
+ "summary": "# Kryptokrauts AE Prediction Cards — Repository Analysis Report\n\n## Overview\n\nThe **ae-prediction-cards** repository implements a decentralized prediction market on the Aeternity blockchain, combining NFT art ownership with financial prediction markets. Users rent outcome NFTs for specific assets; the longest-renter at prediction end wins ownership and claim rights to reward payouts distributed pro-rata based on accumulated hodl time. The system supports binary outcomes (\"higher\" vs. \"lower_or_equal\") on asset prices (AE, BTC, MTL, XPR, DOGE).\n\n## Architecture: Four Layered Stack\n\nThe system is built as a **contract-first, layered architecture**:\n\n1. **Smart Contract Layer** (`contract/PredictionCards.aes`) — The single source of truth, implementing the complete state machine (`CREATED → ACTIVE → CLOSED → ORACLE_PROCESSED`) with all rent, deposit, and claim logic\n2. **Oracle Layer** (`oracle-service/`) — Quarkus service fetching prices via CoinGecko API and responding to Aeternity oracle queries\n3. **Processing Layer** (`process-predicition-service/`) — Spring Boot service managing contract deployment, oracle queries, and resolution\n4. **Client Layer** (`frontend/`) — React/TypeScript SPA with wallet integration\n\n### Configuration Pattern\n\nBoth backend services use identical `.env`-style property names (`base_url`, `compiler_url`, `network`, `target_vm`, `abi_version`), enabling shared deployment configs. Local development is supported via Lima with pinned Aeternity `node-v5.10.1` and Sophia compiler `v4.2.0`.\n\n## Smart Contract Components\n\n**Core entrypoints:**\n- `create_prediction` — Creates a prediction with asset, target price, timestamps, rent parameters, and NFT metadata (IPFS/Pinata)\n- `rent_nft` / `deposit_to_nft` — Rent outcome NFTs priced per millisecond\n- `ask_for_winning_option` / `process_oracle_response` — Oracle resolution workflow\n- `claim` — Distributes rewards based on hodl time accumulation\n- `transfer` / `owner_of` / `current_renter` — Ownership management\n- Read-only APIs (`all_predictions`, `get_prediction_state`, `get_pot_size`, `get_rent_limits`) for frontend queries\n\n**Key design patterns:**\n- Map-centric storage for per-renter balances, hodl time, collected funds\n- Optional-heavy typing (`option(int)`, `option(address)`) for null safety\n- Functional constructs: `switch` expressions, `List.foldl`, immutable record updates\n- Event-based architecture (`Mint`, `Transfer`) for off-chain indexing\n- AENS contract pointer (`predictioncards.chain`) enables discovery and redeployment\n\n## Backend Services\n\n### Oracle Service (Quarkus)\n- **`ChainInteraction.java`** — Blockchain operations: oracle registration/extension, query responses, transaction mining verification\n- Scheduled queries every `oracle_query_interval`; determines \"higher\" vs \"lower_or_equal\", falling back to price from the day before the prediction date when CoinGecko data is stale\n- Uses `aepp-sdk-java` 3.0.0-SNAPSHOT; uses `scheduler.oracle_query_interval` configuration\n\n### Process Prediction Service (Spring Boot)\n- Deploys the contract locally or resolves address via AENS pointer on startup\n- **`askOracle()`** — Queries closed predictions lacking oracle responses via `ask_for_winning_option`\n- **`processOracleResponse()`** — Processes oracle results, awards prizes to longest-hodlers\n- Manages AENS registration, claiming, extension (`clientTtl=50`, configurable name TTL)\n- Quartz scheduler for periodic queries\n\n**Facade pattern** — `ChainInteraction` abstracts blockchain ops behind `askOracle()`/`processOracleResponse()`; **circuit-breaker/retry** with `num_trials_default=60` against async blockchain calls.\n\n## Frontend (React/TypeScript)\n\n- **Wallet integration** via `@aeternity/aepp-sdk` Superhero Wallet extension\n- `EventDashboard.tsx` — Active events with pot sizes; creation and refresh\n- `EventDetails.tsx` — HIGHER/LOWER NFT images with rent/deposit amounts\n- `PredictionDetails.tsx` — Rent NFT, deposit AE, claim winnings (post-resolution) or withdraw\n- `NewEventForm.tsx` — Event creation with date range, target price, IPFS image selection\n- styled-components UI toolkit (Card, Box, Modal, Button, Spinner, Heading, Text, Input, Logo); React Portals for Modal rendering\n- Redux + Context state management; utility conversions (`toAettosPerMillisecond`, `toAePerDay`) via bignumber.js\n\n## Contract-to-Client Binding\n\n- **Java**: `contraect-maven-plugin` generates type-safe bindings from the `.aes` interface\n- **TypeScript**: aepp-sdk-generated clients for runtime API consumption\n- Contract is the single source of truth; frontends communicate via read-only entrypoints\n\n## Notable Observations\n\n- **Payout logic concern**: `get_win_deposit` uses integer division of pot/hodl-time — truncation risk and `claim_amount` payout-share computation merit verification against intended share math\n- **Codegen artifact**: Generated Java interface shows incomplete `@notice` doc comments after `@return` statements\n- **Security**: Private keys (`oracle_private_key`, `beneficiary_private_key`, `private_key`) passed as config properties — environment-variable management required in production\n- **Test infrastructure**: Hardcoded private keys in `contract-test` harness (Benficiary/Oracle) for local simulation; docker-compose local test nodes with funded accounts (1 AE oracle, 10 AE service, 100 AE per user)\n- **Frontend config**: Testnet-only (`REACT_APP_NODE_URL=https://testnet.aeternity.io`) — local dev needs override\n- **NFT metadata**: Placeholder values (`0x00`/`0x01`) in tests; real metadata flows via IPFS/Pinata\n\n## Roadmap (from README)\n\nPlanned features: \"My Cards\" section, leaderboards, NFT transfer marketplace, human-crowdsourced generic oracles, and generic outcome resolution via NFT ID rather than binary higher/lower.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 69168,
+ "completion_tokens": 3906,
+ "calls": 3,
+ "seconds": 28533.018,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "Data Storage Layer",
+  "Presentation Layer",
+  "Zilcrawler (Data Acquisition)",
+  "Data Storage Layer::Elasticsearch (Raw Data Storage)",
+  "Data Storage Layer::MongoDB (Aggregated Data)",
+  "Presentation Layer::Frontend (Bokeh + Kibana)",
+  "Zilswap Interface",
+  "Zilgraph Oracle (Early Stage)"
+ ],
+ "entity_nodes": [
+  "Zilcrawler (Data Acquisition)",
+  "Data Storage Layer::Elasticsearch (Raw Data Storage)",
+  "Data Storage Layer::MongoDB (Aggregated Data)",
+  "Presentation Layer::Frontend (Bokeh + Kibana)",
+  "Zilswap Interface",
+  "Zilgraph Oracle (Early Stage)"
+ ],
+ "grouping_nodes": [
+  "Data Storage Layer",
+  "Presentation Layer"
+ ],
+ "edges": [
+  [
+   "Data Storage Layer::Elasticsearch (Raw Data Storage)",
+   "Data Storage Layer::MongoDB (Aggregated Data)"
+  ],
+  [
+   "Data Storage Layer::MongoDB (Aggregated Data)",
+   "Presentation Layer::Frontend (Bokeh + Kibana)"
+  ],
+  [
+   "Data Storage Layer::MongoDB (Aggregated Data)",
+   "Zilgraph Oracle (Early Stage)"
+  ],
+  [
+   "Zilcrawler (Data Acquisition)",
+   "Data Storage Layer::Elasticsearch (Raw Data Storage)"
+  ],
+  [
+   "Zilgraph Oracle (Early Stage)",
+   "Zilswap Interface"
+  ],
+  [
+   "Zilswap Interface",
+   "Zilcrawler (Data Acquisition)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Storage Layer": "Data Storage Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Zilcrawler (Data Acquisition)": "Zilcrawler (Data Acquisition)",
+  "Data Storage Layer::Elasticsearch (Raw Data Storage)": "Elasticsearch (Raw Data Storage)",
+  "Data Storage Layer::MongoDB (Aggregated Data)": "MongoDB (Aggregated Data)",
+  "Presentation Layer::Frontend (Bokeh + Kibana)": "Frontend (Bokeh + Kibana)",
+  "Zilswap Interface": "Zilswap Interface",
+  "Zilgraph Oracle (Early Stage)": "Zilgraph Oracle (Early Stage)"
+ },
+ "notes": []
+}

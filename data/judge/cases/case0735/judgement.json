@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "A very wide layout with many long, tangled, crossing edges and overlapping labels (e.g. 'HTTP API requests' overlapping another label). Edge directions are confusing (the client points into the ingress, the APM server points into SimCCT), so the request flow is hard to read."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "It keeps the SimCCT and Arclytics services, the Celery worker, MongoDB, Redis, Elasticsearch, Kibana, the APM server, Fluentd and the GKE ingress. It leaves out the Client and Web microservices, the Cloud DNS / external IP / load balancing networking, the per-domain k8s services, replicasets and pods, the Fluentd DaemonSet nodes, the Compute Engine zones, disks and nodes, the developers, and the multiple user devices. It adds an nginx API Gateway and Swagger-UI."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Its node styling is uniform, and the grouping into app services, data stores, ingress and observability loosely matches the ground truth's Kubernetes, EFK and datastore sections. However, the Kubernetes-specific notation (svc/rs/pod/sts/pvc) and GCP structure are missing, and the traffic flow is not routed through the ingress to the services as in the ground truth."
+  }
+}

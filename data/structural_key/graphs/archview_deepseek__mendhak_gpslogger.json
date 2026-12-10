@@ -1,0 +1,316 @@
+{
+ "nodes": [
+  "Mobile Layer",
+  "Mobile Layer::UI Components",
+  "Mobile Layer::Background Services",
+  "Application Layer",
+  "Application Layer::Business Logic",
+  "Application Layer::Data Processing",
+  "Application Layer::Data Processing::File Loggers",
+  "Application Layer::Upload Services",
+  "Application Layer::Upload Services::Upload Managers",
+  "Application Layer::Upload Services::Workers",
+  "Data Layer",
+  "External Services",
+  "Infrastructure",
+  "Infrastructure::CI/CD",
+  "Infrastructure::Monitoring",
+  "Infrastructure::Documentation",
+  "End User",
+  "Mobile Layer::GPSLogger App",
+  "Mobile Layer::UI Components::Main Activity",
+  "Mobile Layer::UI Components::Settings Activity",
+  "Mobile Layer::UI Components::Big View Mode",
+  "Mobile Layer::Background Services::GPS Logging Service",
+  "Mobile Layer::Background Services::Location Listener",
+  "Mobile Layer::Background Services::Notification Service",
+  "Application Layer::Business Logic::Preference Helper",
+  "Application Layer::Business Logic::App Settings",
+  "Application Layer::Business Logic::Session Manager",
+  "Application Layer::Business Logic::Event Bus",
+  "Application Layer::Data Processing::File Logger Factory",
+  "Application Layer::Data Processing::File Loggers::GPX Logger",
+  "Application Layer::Data Processing::File Loggers::KML Logger",
+  "Application Layer::Data Processing::File Loggers::CSV Logger",
+  "Application Layer::Upload Services::Upload Managers::Google Drive Manager",
+  "Application Layer::Upload Services::Upload Managers::Dropbox Manager",
+  "Application Layer::Upload Services::Upload Managers::SFTP Manager",
+  "Application Layer::Upload Services::Upload Managers::OSM Manager",
+  "Application Layer::Upload Services::Workers::Google Drive Worker",
+  "Application Layer::Upload Services::Workers::Dropbox Worker",
+  "Application Layer::Upload Services::Workers::SFTP Worker",
+  "Data Layer::Local File Storage",
+  "Data Layer::Preferences Cache",
+  "Data Layer::Configuration DB",
+  "External Services::Google Drive",
+  "External Services::Dropbox",
+  "External Services::OpenStreetMap",
+  "External Services::SFTP Server",
+  "External Services::Tasker Integration",
+  "Infrastructure::CI/CD::GitHub Actions",
+  "Infrastructure::CI/CD::Fastlane",
+  "Infrastructure::Monitoring::Prometheus",
+  "Infrastructure::Monitoring::Grafana",
+  "Infrastructure::Monitoring::FluentBit",
+  "Infrastructure::Documentation::Eleventy Docs",
+  "Infrastructure::Documentation::Test Harness"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Mobile Layer::GPSLogger App",
+  "Mobile Layer::UI Components::Main Activity",
+  "Mobile Layer::UI Components::Settings Activity",
+  "Mobile Layer::UI Components::Big View Mode",
+  "Mobile Layer::Background Services::GPS Logging Service",
+  "Mobile Layer::Background Services::Location Listener",
+  "Mobile Layer::Background Services::Notification Service",
+  "Application Layer::Business Logic::Preference Helper",
+  "Application Layer::Business Logic::App Settings",
+  "Application Layer::Business Logic::Session Manager",
+  "Application Layer::Business Logic::Event Bus",
+  "Application Layer::Data Processing::File Logger Factory",
+  "Application Layer::Data Processing::File Loggers::GPX Logger",
+  "Application Layer::Data Processing::File Loggers::KML Logger",
+  "Application Layer::Data Processing::File Loggers::CSV Logger",
+  "Application Layer::Upload Services::Upload Managers::Google Drive Manager",
+  "Application Layer::Upload Services::Upload Managers::Dropbox Manager",
+  "Application Layer::Upload Services::Upload Managers::SFTP Manager",
+  "Application Layer::Upload Services::Upload Managers::OSM Manager",
+  "Application Layer::Upload Services::Workers::Google Drive Worker",
+  "Application Layer::Upload Services::Workers::Dropbox Worker",
+  "Application Layer::Upload Services::Workers::SFTP Worker",
+  "Data Layer::Local File Storage",
+  "Data Layer::Preferences Cache",
+  "Data Layer::Configuration DB",
+  "External Services::Google Drive",
+  "External Services::Dropbox",
+  "External Services::OpenStreetMap",
+  "External Services::SFTP Server",
+  "External Services::Tasker Integration",
+  "Infrastructure::CI/CD::GitHub Actions",
+  "Infrastructure::CI/CD::Fastlane",
+  "Infrastructure::Monitoring::Prometheus",
+  "Infrastructure::Monitoring::Grafana",
+  "Infrastructure::Monitoring::FluentBit",
+  "Infrastructure::Documentation::Eleventy Docs",
+  "Infrastructure::Documentation::Test Harness"
+ ],
+ "grouping_nodes": [
+  "Mobile Layer",
+  "Mobile Layer::UI Components",
+  "Mobile Layer::Background Services",
+  "Application Layer",
+  "Application Layer::Business Logic",
+  "Application Layer::Data Processing",
+  "Application Layer::Data Processing::File Loggers",
+  "Application Layer::Upload Services",
+  "Application Layer::Upload Services::Upload Managers",
+  "Application Layer::Upload Services::Workers",
+  "Data Layer",
+  "External Services",
+  "Infrastructure",
+  "Infrastructure::CI/CD",
+  "Infrastructure::Monitoring",
+  "Infrastructure::Documentation"
+ ],
+ "edges": [
+  [
+   "Application Layer::Business Logic::App Settings",
+   "Application Layer::Business Logic::Session Manager"
+  ],
+  [
+   "Application Layer::Business Logic::App Settings",
+   "Data Layer::Configuration DB"
+  ],
+  [
+   "Application Layer::Business Logic::Event Bus",
+   "Application Layer::Upload Services::Upload Managers::Dropbox Manager"
+  ],
+  [
+   "Application Layer::Business Logic::Event Bus",
+   "Application Layer::Upload Services::Upload Managers::Google Drive Manager"
+  ],
+  [
+   "Application Layer::Business Logic::Event Bus",
+   "Application Layer::Upload Services::Upload Managers::OSM Manager"
+  ],
+  [
+   "Application Layer::Business Logic::Event Bus",
+   "Application Layer::Upload Services::Upload Managers::SFTP Manager"
+  ],
+  [
+   "Application Layer::Business Logic::Preference Helper",
+   "Application Layer::Business Logic::App Settings"
+  ],
+  [
+   "Application Layer::Business Logic::Preference Helper",
+   "Data Layer::Preferences Cache"
+  ],
+  [
+   "Application Layer::Data Processing::File Logger Factory",
+   "Application Layer::Data Processing::File Loggers::CSV Logger"
+  ],
+  [
+   "Application Layer::Data Processing::File Logger Factory",
+   "Application Layer::Data Processing::File Loggers::GPX Logger"
+  ],
+  [
+   "Application Layer::Data Processing::File Logger Factory",
+   "Application Layer::Data Processing::File Loggers::KML Logger"
+  ],
+  [
+   "Application Layer::Data Processing::File Loggers::CSV Logger",
+   "Data Layer::Local File Storage"
+  ],
+  [
+   "Application Layer::Data Processing::File Loggers::GPX Logger",
+   "Data Layer::Local File Storage"
+  ],
+  [
+   "Application Layer::Data Processing::File Loggers::KML Logger",
+   "Data Layer::Local File Storage"
+  ],
+  [
+   "Application Layer::Upload Services::Upload Managers::Dropbox Manager",
+   "Application Layer::Upload Services::Workers::Dropbox Worker"
+  ],
+  [
+   "Application Layer::Upload Services::Upload Managers::Google Drive Manager",
+   "Application Layer::Upload Services::Workers::Google Drive Worker"
+  ],
+  [
+   "Application Layer::Upload Services::Upload Managers::OSM Manager",
+   "External Services::OpenStreetMap"
+  ],
+  [
+   "Application Layer::Upload Services::Upload Managers::SFTP Manager",
+   "Application Layer::Upload Services::Workers::SFTP Worker"
+  ],
+  [
+   "Application Layer::Upload Services::Workers::Dropbox Worker",
+   "External Services::Dropbox"
+  ],
+  [
+   "Application Layer::Upload Services::Workers::Google Drive Worker",
+   "External Services::Google Drive"
+  ],
+  [
+   "Application Layer::Upload Services::Workers::SFTP Worker",
+   "External Services::SFTP Server"
+  ],
+  [
+   "End User",
+   "Mobile Layer::GPSLogger App"
+  ],
+  [
+   "Infrastructure::CI/CD::GitHub Actions",
+   "Infrastructure::CI/CD::Fastlane"
+  ],
+  [
+   "Mobile Layer::Background Services::GPS Logging Service",
+   "Application Layer::Data Processing::File Logger Factory"
+  ],
+  [
+   "Mobile Layer::Background Services::GPS Logging Service",
+   "Infrastructure::Monitoring::Prometheus"
+  ],
+  [
+   "Mobile Layer::Background Services::GPS Logging Service",
+   "Mobile Layer::Background Services::Location Listener"
+  ],
+  [
+   "Mobile Layer::Background Services::Location Listener",
+   "Application Layer::Business Logic::Event Bus"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "External Services::Tasker Integration"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "Mobile Layer::Background Services::GPS Logging Service"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "Mobile Layer::Background Services::Notification Service"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "Mobile Layer::UI Components::Big View Mode"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "Mobile Layer::UI Components::Main Activity"
+  ],
+  [
+   "Mobile Layer::GPSLogger App",
+   "Mobile Layer::UI Components::Settings Activity"
+  ],
+  [
+   "Mobile Layer::UI Components::Main Activity",
+   "Application Layer::Business Logic::Preference Helper"
+  ],
+  [
+   "Mobile Layer::UI Components::Settings Activity",
+   "Application Layer::Business Logic::Preference Helper"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Mobile Layer": "Mobile Layer",
+  "Mobile Layer::UI Components": "UI Components",
+  "Mobile Layer::Background Services": "Background Services",
+  "Application Layer": "Application Layer",
+  "Application Layer::Business Logic": "Business Logic",
+  "Application Layer::Data Processing": "Data Processing",
+  "Application Layer::Data Processing::File Loggers": "File Loggers",
+  "Application Layer::Upload Services": "Upload Services",
+  "Application Layer::Upload Services::Upload Managers": "Upload Managers",
+  "Application Layer::Upload Services::Workers": "Workers",
+  "Data Layer": "Data Layer",
+  "External Services": "External Services",
+  "Infrastructure": "Infrastructure",
+  "Infrastructure::CI/CD": "CI/CD",
+  "Infrastructure::Monitoring": "Monitoring",
+  "Infrastructure::Documentation": "Documentation",
+  "End User": "End User",
+  "Mobile Layer::GPSLogger App": "GPSLogger App",
+  "Mobile Layer::UI Components::Main Activity": "Main Activity",
+  "Mobile Layer::UI Components::Settings Activity": "Settings Activity",
+  "Mobile Layer::UI Components::Big View Mode": "Big View Mode",
+  "Mobile Layer::Background Services::GPS Logging Service": "GPS Logging Service",
+  "Mobile Layer::Background Services::Location Listener": "Location Listener",
+  "Mobile Layer::Background Services::Notification Service": "Notification Service",
+  "Application Layer::Business Logic::Preference Helper": "Preference Helper",
+  "Application Layer::Business Logic::App Settings": "App Settings",
+  "Application Layer::Business Logic::Session Manager": "Session Manager",
+  "Application Layer::Business Logic::Event Bus": "Event Bus",
+  "Application Layer::Data Processing::File Logger Factory": "File Logger Factory",
+  "Application Layer::Data Processing::File Loggers::GPX Logger": "GPX Logger",
+  "Application Layer::Data Processing::File Loggers::KML Logger": "KML Logger",
+  "Application Layer::Data Processing::File Loggers::CSV Logger": "CSV Logger",
+  "Application Layer::Upload Services::Upload Managers::Google Drive Manager": "Google Drive Manager",
+  "Application Layer::Upload Services::Upload Managers::Dropbox Manager": "Dropbox Manager",
+  "Application Layer::Upload Services::Upload Managers::SFTP Manager": "SFTP Manager",
+  "Application Layer::Upload Services::Upload Managers::OSM Manager": "OSM Manager",
+  "Application Layer::Upload Services::Workers::Google Drive Worker": "Google Drive Worker",
+  "Application Layer::Upload Services::Workers::Dropbox Worker": "Dropbox Worker",
+  "Application Layer::Upload Services::Workers::SFTP Worker": "SFTP Worker",
+  "Data Layer::Local File Storage": "Local File Storage",
+  "Data Layer::Preferences Cache": "Preferences Cache",
+  "Data Layer::Configuration DB": "Configuration DB",
+  "External Services::Google Drive": "Google Drive",
+  "External Services::Dropbox": "Dropbox",
+  "External Services::OpenStreetMap": "OpenStreetMap",
+  "External Services::SFTP Server": "SFTP Server",
+  "External Services::Tasker Integration": "Tasker Integration",
+  "Infrastructure::CI/CD::GitHub Actions": "GitHub Actions",
+  "Infrastructure::CI/CD::Fastlane": "Fastlane",
+  "Infrastructure::Monitoring::Prometheus": "Prometheus",
+  "Infrastructure::Monitoring::Grafana": "Grafana",
+  "Infrastructure::Monitoring::FluentBit": "FluentBit",
+  "Infrastructure::Documentation::Eleventy Docs": "Eleventy Docs",
+  "Infrastructure::Documentation::Test Harness": "Test Harness"
+ },
+ "notes": []
+}

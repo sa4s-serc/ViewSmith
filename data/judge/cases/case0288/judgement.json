@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clear left-to-right pipeline (Tweet Collector -> Kafka Queue -> Flink Processor -> Elasticsearch -> REST API -> Web UI) with labeled layers and recognizable icons; the undirected infrastructure lines to Container are a bit cluttered but readable."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Most ground truth components are present (collector, Kafka, Flink, Elasticsearch, Spring Boot API, Angular, Kubernetes), but the Twitter streaming source and Kibana geographical heat map are missing, edge labels (Streaming, Tweet, query, Parse/Filter/Transform) are absent, the collector is shown as Python rather than Java, and Docker container is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styles are uniform and the main data flow matches the ground truth, but the ground truth's bidirectional Angular<->REST and REST<->Elasticsearch query links become one-way arrows, and Kubernetes is shown as a separate infrastructure block rather than hosting the collector and Spring Boot service."
+  }
+}

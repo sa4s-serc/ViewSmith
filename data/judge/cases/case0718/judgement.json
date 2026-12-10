@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes and edges carry descriptive labels and are grouped (data_pipeline, services, external_systems), but many long edges cross each other, some point in confusing directions (e.g., Transform to Federal data sources labeled 'merge indicators'), and the jumbled A-F step numbering hurts readability."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The ground truth's labels are not legible, so only structure can be compared. It has a single-node source group, a three-node group feeding a long linear processing chain inside a nested container, a two-node sub-container, and a two-node target group fed from three points in the chain. The generated diagram has a client, pipeline, services and external groups, but does not reproduce the linear chain of roughly six stages, the nested sub-container, or the convergence of three edges onto one target node."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and group styling is uniform, but the topology differs from the ground truth: the ground truth flows strictly left to right through nested containers, while the generated diagram is a hub-like graph with many cross-group edges and a back-edge (E1)."
+  }
+}

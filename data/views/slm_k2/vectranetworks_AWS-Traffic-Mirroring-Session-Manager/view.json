@@ -1,0 +1,390 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "AWS EC2 API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "session_mirror_tap",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "session_mirror_config_vpc",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "ENI (Elastic Network Interface)",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Vectra Cognito Detect",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "NLB",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "ec2-metadata",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Auto Enrollment Mode",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Traffic Mirroring Filters",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Vectra Sensor/Brain",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Operator",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "runs CLI to tag VPCs",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "runs CLI to create/remove sessions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "sets enrollment mode (default Auto)",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "tags VPC with NLB mirror target",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "queries instances, ENIs, VPCs, tags",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "discovers Nitro instances",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "creates/removes sessions on each ENI",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses NLB as mirror target",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "kind": "uses",
+   "label": "creates filters (copy all traffic incl. ",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "creates filters for Vectra",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 12,
+   "kind": "uses",
+   "label": "blacklists instances",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "session target",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "manages ENI",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "reads instance metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "manages NLB",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "reads instance metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "NLB attached to ENI",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "kind": "uses",
+   "label": "sends mirrored traffic to Vectra",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "NLB created by tap service",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 3,
+   "label": "runs CLI to tag VPCs"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "runs CLI to create/remove sessions"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "sets enrollment mode (default Auto)"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "tags VPC with NLB mirror target"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "queries instances, ENIs, VPCs, tags"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "discovers Nitro instances"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "creates/removes sessions on each ENI"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "uses NLB as mirror target"
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "label": "creates filters (copy all traffic incl. "
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "creates filters for Vectra"
+  },
+  {
+   "from": 2,
+   "to": 12,
+   "label": "blacklists instances"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "session target"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "manages ENI"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "reads instance metadata"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "manages NLB"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "reads instance metadata"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "NLB attached to ENI"
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "label": "sends mirrored traffic to Vectra"
+  }
+ ]
+}

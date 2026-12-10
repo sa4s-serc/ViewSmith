@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Simple hub layout with a central Bot Service, clearly named nodes and labeled connectors ('queries for data', 'pulls code updates'); easy to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows Bot Service (bot channels, Microsoft App Id & password, bot code) connected to two distinct databases: Customer Experience DB (feedback) and Customer Login Pin DB. Generated collapses these into one generic SQL Database, omits the bot service's contents (channels, app id/password), and adds User, Azure Function App and GitHub repository not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform (rounded boxes, undirected labeled links). Structure partially aligns (central bot service linked to data stores), but the two-database separation and Bot Framework resources grouping are not reflected, and extra components shift the semantics."
+  }
+}

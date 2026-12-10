@@ -1,0 +1,61 @@
+{
+ "key": "kryptokrauts_ae-prediction-cards",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.088,
+  "B": 0.0,
+  "C": 1546.827,
+  "D": 0.014,
+  "E_links": 0.023,
+  "E_model": 674.387,
+  "F": 0.001,
+  "G": 1.182,
+  "DEFG": 675.607,
+  "total_wall": 2375.08
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 9066,
+  "think_completion_tokens": 1859,
+  "json_prompt_tokens": 11059,
+  "json_completion_tokens": 1411,
+  "prompt_tokens": 20125,
+  "completion_tokens": 3270,
+  "reasks": 0,
+  "step_a_seconds": 0.088,
+  "step_c_seconds": 1546.827,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1406,
+  "think_completion_tokens": 351,
+  "json_prompt_tokens": 1821,
+  "json_completion_tokens": 429,
+  "prompt_tokens": 3227,
+  "completion_tokens": 780,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 674.387,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 23352,
+ "total_view_completion_tokens": 4050
+}

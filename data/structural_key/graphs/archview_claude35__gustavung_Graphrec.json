@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  "Android Components",
+  "Server Components",
+  "Android Client (Mobile App)",
+  "Flask Server (Backend)",
+  "CNN Model (TensorFlow)",
+  "Android Components::MainActivity",
+  "Android Components::CameraActivity",
+  "Android Components::ResultActivity",
+  "Android Components::ImageUploadTask",
+  "Android Components::CameraPreview",
+  "Android Components::SurfaceOverlay",
+  "Server Components::server.py",
+  "Server Components::graph_classifier.py",
+  "Server Components::graph_images.py",
+  "Server Components::generate_data.py"
+ ],
+ "entity_nodes": [
+  "Android Client (Mobile App)",
+  "Flask Server (Backend)",
+  "CNN Model (TensorFlow)",
+  "Android Components::MainActivity",
+  "Android Components::CameraActivity",
+  "Android Components::ResultActivity",
+  "Android Components::ImageUploadTask",
+  "Android Components::CameraPreview",
+  "Android Components::SurfaceOverlay",
+  "Server Components::server.py",
+  "Server Components::graph_classifier.py",
+  "Server Components::graph_images.py",
+  "Server Components::generate_data.py"
+ ],
+ "grouping_nodes": [
+  "Android Components",
+  "Server Components"
+ ],
+ "edges": [
+  [
+   "Android Client (Mobile App)",
+   "Flask Server (Backend)"
+  ],
+  [
+   "Android Components::CameraActivity",
+   "Android Components::CameraPreview"
+  ],
+  [
+   "Android Components::CameraActivity",
+   "Android Components::ResultActivity"
+  ],
+  [
+   "Android Components::CameraActivity",
+   "Android Components::SurfaceOverlay"
+  ],
+  [
+   "Android Components::ImageUploadTask",
+   "Android Client (Mobile App)"
+  ],
+  [
+   "Android Components::MainActivity",
+   "Android Components::CameraActivity"
+  ],
+  [
+   "Android Components::ResultActivity",
+   "Android Components::ImageUploadTask"
+  ],
+  [
+   "CNN Model (TensorFlow)",
+   "Flask Server (Backend)"
+  ],
+  [
+   "Flask Server (Backend)",
+   "Android Client (Mobile App)"
+  ],
+  [
+   "Flask Server (Backend)",
+   "CNN Model (TensorFlow)"
+  ],
+  [
+   "Server Components::generate_data.py",
+   "Server Components::graph_images.py"
+  ],
+  [
+   "Server Components::graph_classifier.py",
+   "Server Components::graph_images.py"
+  ],
+  [
+   "Server Components::server.py",
+   "Server Components::graph_classifier.py"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Android Components": "Android Components",
+  "Server Components": "Server Components",
+  "Android Client (Mobile App)": "Android Client (Mobile App)",
+  "Flask Server (Backend)": "Flask Server (Backend)",
+  "CNN Model (TensorFlow)": "CNN Model (TensorFlow)",
+  "Android Components::MainActivity": "MainActivity",
+  "Android Components::CameraActivity": "CameraActivity",
+  "Android Components::ResultActivity": "ResultActivity",
+  "Android Components::ImageUploadTask": "ImageUploadTask",
+  "Android Components::CameraPreview": "CameraPreview",
+  "Android Components::SurfaceOverlay": "SurfaceOverlay",
+  "Server Components::server.py": "server.py",
+  "Server Components::graph_classifier.py": "graph_classifier.py",
+  "Server Components::graph_images.py": "graph_images.py",
+  "Server Components::generate_data.py": "generate_data.py"
+ },
+ "notes": []
+}

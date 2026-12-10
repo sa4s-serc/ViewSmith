@@ -1,0 +1,34 @@
+{
+ "summary": "# TweetMap Repository Analysis — Consolidated Report\n\n## Project Overview\n\n**TweetMap** is a real-time Twitter analytics platform built on a streaming microservices architecture. It collects tweets from Twitter's Streaming API, processes them through Kafka and Apache Flink, stores them in Elasticsearch, serves them via a Spring Boot REST API, and visualizes them with an Angular frontend featuring Google Maps integration.\n\n## Functional Capabilities\n\nThe pipeline delivers five core capabilities:\n\n1. **Real-time Tweet Collection** — Twitter Streaming API via the Hosebird client, publishing raw tweets to Kafka.\n2. **Stream Processing** — Apache Flink parses tweet JSON, filters for hashtags and geo-coordinates, and indexes results into Elasticsearch with exactly-once semantics.\n3. **RESTful API** — Spring Boot endpoints supporting geo- and time-based tweet queries, hashtag term statistics, and trend aggregation.\n4. **Analytics** — On-demand aggregations via Elasticsearch (topic terms, date-histogram trends, hot topics with nested sub-term analysis) — no separate analytics store required.\n5. **Visualization** — Angular SPA with Google Maps and route-based dashboard pages.\n\n## Microservice Architecture\n\n| Service | Tech Stack | Role |\n|---|---|---|\n| **tweet-collector** | Java / Kafka | Ingests tweets from Twitter API, pushes to Kafka via a pluggable `Sinkable` interface |\n| **flink-processor** | Java / Flink | Defines the streaming pipeline; base class (`KafkaEsProcessor`) handles sources/sinks; subclass (`TweetKafkaEsProcessor`) implements tweet parsing and filtering |\n| **rest-api-server** | Java / Spring Boot | REST endpoints; `EsOperationRepository` implements complex ES queries (term/filter aggregations), layered with MapStruct mappers |\n| **tweet-map-frontend** | Angular | SPA with routing (ng-bootstrap header, lazy-loaded MapModule) |\n\n### Key Design Patterns\n\n- **Strategy/Factory** — `SocialMediaCollector<T>` and `Sinkable<T>` allow interchangeable data sources and sinks (README advertises extensibility to other social media platforms and queues).\n- **Template Method** — `KafkaEsProcessor` fixes pipeline structure (Kafka source, ES sink, checkpointing); subclasses implement only processing logic.\n- **MVC / Layered REST** — Controllers → MapStruct mappers → services → domain models; DTO conversion kept in the API layer to decouple internal fields.\n- **Repository Pattern** — `EsOperationRepository` for bespoke ES queries alongside `TweetRepository` (Spring Data Elasticsearch).\n\n## Configuration & Operations\n\n- Externalized checkpointing (retained on cancellation), fixed-delay restart (3 attempts, 10s), exactly-once checkpointing every 5s with 60s timeout.\n- `application.properties` referenced via system properties with defaults — noted issue: fallback literals could silently misconfigure rather than fail.\n- **DevOps** — Kubernetes deployment YAML for the collector (uses deprecated `spec.template` structure), plus a Dockerfile based on OpenJDK 16 Alpine with a snappy library for Kafka connectivity.\n\n## Frontend Highlights\n\n- **`visualization.component.ts`** — Google Maps with reactive form filters (date, hashtags, map center/radius); JS API loaded via `HttpClient.jsonp` with a hardcoded `YOUR_API_KEY` placeholder.\n- **Header navigation** — highlights the active route via RxJS filtering on `NavigationEnd` events.\n- **Scaffold placeholders** — `TopicListComponent` and `TrendComponent` contain only template text; real dashboard logic is incomplete.\n\n## Notable Issues\n\n| Issue | Impact |\n|---|---|\n| Flink `Application.java` falls back to literal config strings | Silent misconfiguration risk |\n| `TweetKafkaEsProcessor.map()` returns `null` on parse errors | Relies on downstream filtering to drop |\n| ES sink drops docs on `ElasticsearchParseException` | Silent data loss |\n| Google Maps `YOUR_API_KEY` placeholder hardcoded | Map will not render as-is |\n| `TopicList` / `Trend` are stub components | Dashboard functionality incomplete |\n| `.DS_Store` present in `rest-api-server/src/main/` | Housekeeping artifact |",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 25425,
+ "completion_tokens": 2091,
+ "calls": 2,
+ "seconds": 28245.806,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

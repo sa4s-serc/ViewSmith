@@ -1,0 +1,167 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Node.js Application",
+  "Backend::Node.js Application::Application Modules",
+  "Backend::Node.js Application::Core Libraries",
+  "Data Storage",
+  "Testing",
+  "Client",
+  "Frontend::Browser",
+  "Frontend::jQuery",
+  "Frontend::Bootstrap",
+  "Frontend::CodeMirror",
+  "Backend::Node.js Application::Application Modules::wikiApp.coffee",
+  "Backend::Node.js Application::app.coffee",
+  "Backend::Node.js Application::Application Modules::userApp.coffee",
+  "Backend::Node.js Application::Application Modules::fileApp.coffee",
+  "Backend::Node.js Application::Application Modules::adminApp.coffee",
+  "Backend::Node.js Application::Core Libraries::gitfs.js",
+  "Backend::Node.js Application::Core Libraries::users.js",
+  "Backend::Node.js Application::Core Libraries::renderer.js",
+  "Backend::Node.js Application::Core Libraries::i18n.js",
+  "Backend::Nginx",
+  "Backend::Node.js Application::Socket.IO",
+  "Data Storage::Git Repository",
+  "Data Storage::Redis",
+  "Testing::Mocha Tests",
+  "Testing::Travis CI"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Frontend::Browser",
+  "Frontend::jQuery",
+  "Frontend::Bootstrap",
+  "Frontend::CodeMirror",
+  "Backend::Node.js Application::Application Modules::wikiApp.coffee",
+  "Backend::Node.js Application::app.coffee",
+  "Backend::Node.js Application::Application Modules::userApp.coffee",
+  "Backend::Node.js Application::Application Modules::fileApp.coffee",
+  "Backend::Node.js Application::Application Modules::adminApp.coffee",
+  "Backend::Node.js Application::Core Libraries::gitfs.js",
+  "Backend::Node.js Application::Core Libraries::users.js",
+  "Backend::Node.js Application::Core Libraries::renderer.js",
+  "Backend::Node.js Application::Core Libraries::i18n.js",
+  "Backend::Nginx",
+  "Backend::Node.js Application::Socket.IO",
+  "Data Storage::Git Repository",
+  "Data Storage::Redis",
+  "Testing::Mocha Tests",
+  "Testing::Travis CI"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Node.js Application",
+  "Backend::Node.js Application::Application Modules",
+  "Backend::Node.js Application::Core Libraries",
+  "Data Storage",
+  "Testing"
+ ],
+ "edges": [
+  [
+   "Backend::Nginx",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Application Modules::adminApp.coffee",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Application Modules::fileApp.coffee",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Application Modules::userApp.coffee",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Application Modules::wikiApp.coffee",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Core Libraries::gitfs.js",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Core Libraries::i18n.js",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Core Libraries::renderer.js",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::Core Libraries::users.js",
+   "Backend::Node.js Application::app.coffee"
+  ],
+  [
+   "Backend::Node.js Application::app.coffee",
+   "Backend::Node.js Application::Socket.IO"
+  ],
+  [
+   "Backend::Node.js Application::app.coffee",
+   "Data Storage::Git Repository"
+  ],
+  [
+   "Backend::Node.js Application::app.coffee",
+   "Data Storage::Redis"
+  ],
+  [
+   "Backend::Node.js Application::app.coffee",
+   "Testing::Mocha Tests"
+  ],
+  [
+   "Client",
+   "Backend::Nginx"
+  ],
+  [
+   "Frontend::Browser",
+   "Frontend::Bootstrap"
+  ],
+  [
+   "Frontend::Browser",
+   "Frontend::CodeMirror"
+  ],
+  [
+   "Frontend::Browser",
+   "Frontend::jQuery"
+  ],
+  [
+   "Testing::Mocha Tests",
+   "Testing::Travis CI"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend": "Backend",
+  "Backend::Node.js Application": "Node.js Application",
+  "Backend::Node.js Application::Application Modules": "Application Modules",
+  "Backend::Node.js Application::Core Libraries": "Core Libraries",
+  "Data Storage": "Data Storage",
+  "Testing": "Testing",
+  "Client": "Client",
+  "Frontend::Browser": "Browser",
+  "Frontend::jQuery": "jQuery",
+  "Frontend::Bootstrap": "Bootstrap",
+  "Frontend::CodeMirror": "CodeMirror",
+  "Backend::Node.js Application::Application Modules::wikiApp.coffee": "wikiApp.coffee",
+  "Backend::Node.js Application::app.coffee": "app.coffee",
+  "Backend::Node.js Application::Application Modules::userApp.coffee": "userApp.coffee",
+  "Backend::Node.js Application::Application Modules::fileApp.coffee": "fileApp.coffee",
+  "Backend::Node.js Application::Application Modules::adminApp.coffee": "adminApp.coffee",
+  "Backend::Node.js Application::Core Libraries::gitfs.js": "gitfs.js",
+  "Backend::Node.js Application::Core Libraries::users.js": "users.js",
+  "Backend::Node.js Application::Core Libraries::renderer.js": "renderer.js",
+  "Backend::Node.js Application::Core Libraries::i18n.js": "i18n.js",
+  "Backend::Nginx": "Nginx",
+  "Backend::Node.js Application::Socket.IO": "Socket.IO",
+  "Data Storage::Git Repository": "Git Repository",
+  "Data Storage::Redis": "Redis",
+  "Testing::Mocha Tests": "Mocha Tests",
+  "Testing::Travis CI": "Travis CI"
+ },
+ "notes": []
+}

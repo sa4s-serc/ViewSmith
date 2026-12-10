@@ -1,0 +1,95 @@
+{
+ "nodes": [
+  "Client Environment",
+  "Onboard System",
+  "Robot Platform",
+  "Client Environment::Jupyter Notebook",
+  "Client Environment::Student",
+  "Client Environment::WebSocket Gateway",
+  "Onboard System::Kangaroo",
+  "Onboard System::ROS (Robot Operating System)",
+  "Robot Platform::Kobuki Robot",
+  "Robot Platform::Point Cloud Viewer",
+  "Robot Platform::Kinect/LiDAR Sensors"
+ ],
+ "entity_nodes": [
+  "Client Environment::Jupyter Notebook",
+  "Client Environment::Student",
+  "Client Environment::WebSocket Gateway",
+  "Onboard System::Kangaroo",
+  "Onboard System::ROS (Robot Operating System)",
+  "Robot Platform::Kobuki Robot",
+  "Robot Platform::Point Cloud Viewer",
+  "Robot Platform::Kinect/LiDAR Sensors"
+ ],
+ "grouping_nodes": [
+  "Client Environment",
+  "Onboard System",
+  "Robot Platform"
+ ],
+ "edges": [
+  [
+   "Client Environment::Jupyter Notebook",
+   "Client Environment::Student"
+  ],
+  [
+   "Client Environment::Jupyter Notebook",
+   "Client Environment::WebSocket Gateway"
+  ],
+  [
+   "Client Environment::Student",
+   "Client Environment::Jupyter Notebook"
+  ],
+  [
+   "Client Environment::WebSocket Gateway",
+   "Client Environment::Jupyter Notebook"
+  ],
+  [
+   "Client Environment::WebSocket Gateway",
+   "Onboard System::Kangaroo"
+  ],
+  [
+   "Onboard System::Kangaroo",
+   "Client Environment::WebSocket Gateway"
+  ],
+  [
+   "Onboard System::Kangaroo",
+   "Onboard System::ROS (Robot Operating System)"
+  ],
+  [
+   "Onboard System::ROS (Robot Operating System)",
+   "Onboard System::Kangaroo"
+  ],
+  [
+   "Onboard System::ROS (Robot Operating System)",
+   "Robot Platform::Kobuki Robot"
+  ],
+  [
+   "Robot Platform::Kinect/LiDAR Sensors",
+   "Robot Platform::Point Cloud Viewer"
+  ],
+  [
+   "Robot Platform::Kobuki Robot",
+   "Onboard System::ROS (Robot Operating System)"
+  ],
+  [
+   "Robot Platform::Point Cloud Viewer",
+   "Robot Platform::Kinect/LiDAR Sensors"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Environment": "Client Environment",
+  "Onboard System": "Onboard System",
+  "Robot Platform": "Robot Platform",
+  "Client Environment::Jupyter Notebook": "Jupyter Notebook",
+  "Client Environment::Student": "Student",
+  "Client Environment::WebSocket Gateway": "WebSocket Gateway",
+  "Onboard System::Kangaroo": "Kangaroo",
+  "Onboard System::ROS (Robot Operating System)": "ROS (Robot Operating System)",
+  "Robot Platform::Kobuki Robot": "Kobuki Robot",
+  "Robot Platform::Point Cloud Viewer": "Point Cloud Viewer",
+  "Robot Platform::Kinect/LiDAR Sensors": "Kinect/LiDAR Sensors"
+ },
+ "notes": []
+}

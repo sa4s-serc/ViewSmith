@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean layout with descriptive node names (ESP8266 Weather Station Node, OpenWRT Router, ThingSpeak Cloud, DHT22 Sensor) and numbered, labeled edges that explain each interaction; easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures the ESP8266 publishing MQTT to ThingSpeak and to the OpenWRT router, plus adhoc HTTP. Missing GitHub as the host of static daily/weekly/yearly graphs (HTTP upload from the router), the collectd/RRDTool detail, the mobile phone client for adhoc readings, and ThingSpeak's real-time graphs. Adds an Internal Network Segment and a user configuring firmware, which the ground truth does not show."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styling is uniform. The core hub (ESP8266 with MQTT to ThingSpeak and the router) matches the ground truth, but the adhoc HTTP path goes through an invented network segment instead of to a phone, and the router exposes graphs directly to a user rather than pushing them to GitHub."
+  }
+}

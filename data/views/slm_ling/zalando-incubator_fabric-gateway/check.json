@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 15,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop OpenAPI: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (23 arrows for 15 nodes): dropped 'Kubernetes Deployment' -manages operator deployment and health-> 'Metacontroller'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'CRD Schema Validation'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'Admission Controller'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'Feature Flags'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'StackSet'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'Test Application'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Gateway Operator Service' -exposes endpoints for-> 'Fabric Gateway CRD'"
+ ]
+}

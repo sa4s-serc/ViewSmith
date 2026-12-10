@@ -1,0 +1,309 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Prometheus",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "wonko-client",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "wonko-alerts topic",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "PagerDuty",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Staples SparX services",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Central Kafka cluster",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Consumer",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Producer",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Alert subsystem",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Zookeeper",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "krikkit",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "clj-http.client",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "sends metrics to",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "publishes metrics to",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "sends topics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "consumes",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "depends on (coordination)",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "sends alerts to",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "kind": "uses",
+   "label": "sends pager-duty alerts to",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "carries alert events for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "creates metric objects for",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "exposes endpoints via",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses as producer library",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 5,
+   "to": 2,
+   "label": "uses"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "sends metrics to"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "publishes metrics to"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "sends topics",
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "consumes"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "consumes"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "depends on (coordination)"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "sends alerts to"
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "label": "sends pager-duty alerts to"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "carries alert events for"
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "label": "creates metric objects for"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "exposes endpoints via"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "exposes per-service endpoints for"
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "label": "uses as producer library"
+  }
+ ]
+}

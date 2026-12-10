@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Core Runtime",
+  "Infrastructure",
+  "Core Runtime::Node.js Runtime",
+  "Core Runtime::Async JavaScript (Promises)",
+  "Infrastructure::Reverse Proxy",
+  "Infrastructure::Database",
+  "Infrastructure::Message Queue"
+ ],
+ "entity_nodes": [
+  "Core Runtime::Node.js Runtime",
+  "Core Runtime::Async JavaScript (Promises)",
+  "Infrastructure::Reverse Proxy",
+  "Infrastructure::Database",
+  "Infrastructure::Message Queue"
+ ],
+ "grouping_nodes": [
+  "Core Runtime",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Core Runtime::Node.js Runtime",
+   "Core Runtime::Async JavaScript (Promises)"
+  ],
+  [
+   "Core Runtime::Node.js Runtime",
+   "Infrastructure::Database"
+  ],
+  [
+   "Core Runtime::Node.js Runtime",
+   "Infrastructure::Message Queue"
+  ],
+  [
+   "Infrastructure::Database",
+   "Infrastructure::Message Queue"
+  ],
+  [
+   "Infrastructure::Reverse Proxy",
+   "Core Runtime::Node.js Runtime"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Runtime": "Core Runtime",
+  "Infrastructure": "Infrastructure",
+  "Core Runtime::Node.js Runtime": "Node.js Runtime",
+  "Core Runtime::Async JavaScript (Promises)": "Async JavaScript (Promises)",
+  "Infrastructure::Reverse Proxy": "Reverse Proxy",
+  "Infrastructure::Database": "Database",
+  "Infrastructure::Message Queue": "Message Queue"
+ },
+ "notes": []
+}

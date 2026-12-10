@@ -1,0 +1,36 @@
+{
+ "summary": "# Repository Analysis: `gapfish_deployer` — Consolidated Report\n\n## Overview\n\n**`gapfish_deployer`** is a Ruby deployment automation tool that orchestrates containerized application deployments across Git, Docker registries (Docker Hub and Quay.io), and Kubernetes. It exposes a **Sinatra/Puma REST API** (`config.ru`) and a **CLI** (`depctl/`) for triggering deployments, and manages secrets, configuration, and event-driven observability.\n\n**Tech stack (2019-era, Ruby 2.x/3.x):** Sinatra 3.0.4, Puma 5.6.4, Rack 2.2.6.3, rack-protection 3.0.4, docker_registry2 1.8.0, RSpec 3.5.0, WebMock 3.7.1, Timecop, dotenv, SafeYAML, and vendored gems (~33–44 `.gem` files in `vendor/cache/` for offline/reproducible builds).\n\n**CI/CD:** CodeShip (legacy). **Runtime:** Docker (multi-stage Dockerfile, docker-compose.yml) + Kubernetes (deploy/svc manifests). **Secrets:** `dockercfg.codeship.encrypted` (encrypted Docker Hub credentials) and `known_hosts` committed to the repo — a security anti-pattern worth flagging.\n\n---\n\n## Architecture\n\nThe system follows a **layered, service-oriented design** with four clear layers:\n\n1. **Configuration layer** — layered YAMLe/env-based loading\n2. **Service layer** (`lib/`) — deployment orchestration and adapters\n3. **Web/CLI layer** — Sinatra API and `depctl` CLI\n4. **Infrastructure** — Dockerfiles, K8s manifests, CI configs\n\n### Configuration\n\n- **`config/config.rb`**, **`config/all.rb`** — aggregation/base loaders\n- **`lib/config_loader.rb`** — central loader with graceful fallbacks; validates settings\n- **`config/load_env.rb`** (Dotenv), **`config/load_path.rb`**, **`config/load_plugins.rb`** — env-var injection, load-path setup, plugin discovery\n- **`config.sample.yml`** — template config (repositories, tokens, registry settings)\n- Registry configs: **`config/d_registry.rb`** (Docker Hub), **`config/q_registry.rb`** (Quay)\n- Git: **`config/git.rb`**; logging: **`config/log.rb`**; event log: **`config/event_log.rb`**\n\n### Core Deployment Logic (`lib/`)\n\n| Component | Responsibility |\n|---|---|\n| **`deployer.rb`** | **Main orchestrator** — coordinates the full pipeline (Git → build → push → deploy) and applies tag-based or canary deployments |\n| **`deploy_server_creator.rb`** | Provisions/creates Kubernetes deploy server configurations |\n| **`command.rb`** | Command object / CLI command definitions |\n| **`git_commander.rb`** | Git clone/fetch/checkout/push (with commit extraction, \"nothing to commit\" suppression) |\n| **`repo_fetcher.rb`** | Clones/fetches external source repositories |\n| **`kube_resource_fetcher.rb`** | Fetches Kubernetes resources (Deployments, Services, CronJobs) |\n| **`resource_modifier.rb`** | Mutates manifests before apply (tag images, scale replicas, inject env, labels) |\n| **`quay_registry.rb`**, **`d_registry.rb`** | Registry clients (Quay.io / Docker Hub), plus a shared `Registry` abstraction |\n| **`tags.rb`**, **`lib/shared/version.rb`** | Git tag/version management |\n| **`event_stream_logger.rb`** (+ `lib/event_log.rb`) | Time-keyed event streams with subscribers; formatted logs |\n| **`lib/config/configured_sinatra.rb`** | Sinatra app bootstrap (web facade) |\n| **`plugins/bugsnag.rb`** + **`plugins.rb`** | Pluggable error-monitoring (Bugsnag) via plugin loader |\n\n**Deployment flow (inferred, confirmed across multiple chunks):**\n`Web/API request → Deployer → Git ops (clone/tag/commit) → Docker image build/push to registry → fetch K8s resources → modify (tag/canary/replicas) → kubectl apply → event stream logging → response`.\n\n**Canary support:** `deployer` accepts a `canary: true` flag — applies a `deployer-canary` name with 1 replica, `TRACK=canary` env var, then scales and deletes the canary (`errors_during_canary_deletion` handling).\n\n---\n\n## Web & CLI Interfaces\n\n- **Sinatra API (`config.ru`, `config/configured_sinatra.rb`, `config/puma.rb`)** — Puma binds port 8080; routes for listing deployments, version checks, triggering deploys. Basic-auth using a shared `auth_token`. Server-sent events via `event_stream_logger.rb` stream live deployment status.\n- **`depctl/` sub-tool** — standalone CLI (`bin/depctl`, Trollop arg parsing) for dependency/management operations, with its own Dockerfile.\n- **Plugins** — extensible hook system (bugsnag is the example).\n\n---\n\n## Testing\n\n- **RSpec** suite (~12–18 spec files) — 1:1 coverage for each major `lib/` class (deployer, command, deploy_server_creator, git_commander, kube_resource_fetcher, resource_modifier, etc.)\n- **WebMock** for HTTP mocking (Kubernetes/registries), **Timecop** for clock control, **diff-lcs** for YAML diffs.\n- Heavy use of doubles/mocks and class-method hooks (`KubeCtl.apply/delete`, `ImageTags.find`) for testability.\n\n---\n\n## Notable Observations\n\n- **Vendoring strategy:** all gems committed to `vendor/cache/` → `bundle install --local`; critical for CI/immutable deployment (also reflected in Dockerfile and Codeship pipeline).\n- **Layered but legacy CI:** CodeShip configs + encrypted dockercfg indicate a 2019-era pipeline.\n- **Code duplication:** `config/` and `lib/config/` mirror several files (`d_registry.rb`, `q_registry.rb`, `git.rb`, `log.rb`) — likely transitional/refactoring state.\n- **Security note:** encrypted Docker credentials committed to the repository (`dockercfg.codeship.encrypted`) — should be removed from git history and injected at build time.\n- **Testability emphasis:** small single-responsibility classes, injected dependencies, mocked external interfaces.\n\n---\n\n## Cross-Parts Merge Integrity\n\nThe 44 parts align consistently: all describe the same repo, filenames, and component responsibilities with no contradictory findings. Binary chunks (vendor/cache gems, Code Climate/C++ fragments) were correctly excluded from functional conclusions; no source-level code chunks were actually provided beyond the file inventory. This consolidated view integrates all parts without repetition.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 44,
+ "adapted": [
+  "3 chunks of 50000 words split into 44 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 1628588,
+ "completion_tokens": 47239,
+ "calls": 45,
+ "seconds": 39148.437,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

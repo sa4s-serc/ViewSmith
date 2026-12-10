@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "HTTP Gateway",
+  "Message Produce Request",
+  "ProduceMessageProcessor",
+  "ProducerManager",
+  "RocketMQ Producer",
+  "ConsumerManager",
+  "HttpMessageListenerConcurrently",
+  "HTTP Callback",
+  "SubscriptionChangeWatcher",
+  "Configuration",
+  "Subscription"
+ ],
+ "entity_nodes": [
+  "HTTP Gateway",
+  "Message Produce Request",
+  "ProduceMessageProcessor",
+  "ProducerManager",
+  "RocketMQ Producer",
+  "ConsumerManager",
+  "HttpMessageListenerConcurrently",
+  "HTTP Callback",
+  "SubscriptionChangeWatcher",
+  "Configuration",
+  "Subscription"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Configuration",
+   "Subscription"
+  ],
+  [
+   "ConsumerManager",
+   "HttpMessageListenerConcurrently"
+  ],
+  [
+   "HTTP Gateway",
+   "Message Produce Request"
+  ],
+  [
+   "HttpMessageListenerConcurrently",
+   "HTTP Callback"
+  ],
+  [
+   "Message Produce Request",
+   "ProduceMessageProcessor"
+  ],
+  [
+   "ProduceMessageProcessor",
+   "ProducerManager"
+  ],
+  [
+   "ProducerManager",
+   "RocketMQ Producer"
+  ],
+  [
+   "RocketMQ Producer",
+   "ConsumerManager"
+  ],
+  [
+   "SubscriptionChangeWatcher",
+   "Configuration"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "HTTP Gateway": "HTTP Gateway",
+  "Message Produce Request": "Message Produce Request",
+  "ProduceMessageProcessor": "ProduceMessageProcessor",
+  "ProducerManager": "ProducerManager",
+  "RocketMQ Producer": "RocketMQ Producer",
+  "ConsumerManager": "ConsumerManager",
+  "HttpMessageListenerConcurrently": "HttpMessageListenerConcurrently",
+  "HTTP Callback": "HTTP Callback",
+  "SubscriptionChangeWatcher": "SubscriptionChangeWatcher",
+  "Configuration": "Configuration",
+  "Subscription": "Subscription"
+ },
+ "notes": []
+}

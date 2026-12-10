@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "External Access Layer",
+  "Application Layer",
+  "Identity & Security",
+  "On-Premises",
+  "On-Premises::Network",
+  "External Access Layer::Application Gateway",
+  "External Access Layer::WAF",
+  "Application Layer::Bot Service",
+  "Application Layer::API Management",
+  "Identity & Security::Azure AD",
+  "Identity & Security::AD Connect",
+  "On-Premises::Network::Virtual Network",
+  "On-Premises::Network::Kerberos API"
+ ],
+ "entity_nodes": [
+  "External Access Layer::Application Gateway",
+  "External Access Layer::WAF",
+  "Application Layer::Bot Service",
+  "Application Layer::API Management",
+  "Identity & Security::Azure AD",
+  "Identity & Security::AD Connect",
+  "On-Premises::Network::Virtual Network",
+  "On-Premises::Network::Kerberos API"
+ ],
+ "grouping_nodes": [
+  "External Access Layer",
+  "Application Layer",
+  "Identity & Security",
+  "On-Premises",
+  "On-Premises::Network"
+ ],
+ "edges": [
+  [
+   "Application Layer::API Management",
+   "On-Premises::Network::Kerberos API"
+  ],
+  [
+   "External Access Layer::Application Gateway",
+   "External Access Layer::WAF"
+  ],
+  [
+   "External Access Layer::WAF",
+   "Application Layer::API Management"
+  ],
+  [
+   "External Access Layer::WAF",
+   "Application Layer::Bot Service"
+  ],
+  [
+   "Identity & Security::AD Connect",
+   "On-Premises::Network::Kerberos API"
+  ],
+  [
+   "Identity & Security::Azure AD",
+   "Identity & Security::AD Connect"
+  ],
+  [
+   "On-Premises::Network::Kerberos API",
+   "On-Premises::Network::Virtual Network"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Access Layer": "External Access Layer",
+  "Application Layer": "Application Layer",
+  "Identity & Security": "Identity & Security",
+  "On-Premises": "On-Premises",
+  "On-Premises::Network": "Network",
+  "External Access Layer::Application Gateway": "Application Gateway",
+  "External Access Layer::WAF": "WAF",
+  "Application Layer::Bot Service": "Bot Service",
+  "Application Layer::API Management": "API Management",
+  "Identity & Security::Azure AD": "Azure AD",
+  "Identity & Security::AD Connect": "AD Connect",
+  "On-Premises::Network::Virtual Network": "Virtual Network",
+  "On-Premises::Network::Kerberos API": "Kerberos API"
+ },
+ "notes": []
+}

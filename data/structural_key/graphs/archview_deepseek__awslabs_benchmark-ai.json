@@ -1,0 +1,185 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Event Bus",
+  "Orchestration Layer",
+  "Orchestration Layer::Job Management",
+  "Orchestration Layer::Data Management",
+  "Infrastructure",
+  "Infrastructure::AWS Resources",
+  "Infrastructure::Monitoring",
+  "Execution Engines",
+  "Metrics Collection",
+  "Client Layer::BAI Client",
+  "Client Layer::BFF Service",
+  "Event Bus::Kafka",
+  "Orchestration Layer::Job Management::Executor",
+  "Orchestration Layer::Job Management::Watcher",
+  "Orchestration Layer::Job Management::SageMaker Executor",
+  "Orchestration Layer::Data Management::Fetcher Dispatcher",
+  "Orchestration Layer::Data Management::Fetcher",
+  "Infrastructure::AWS Resources::S3 Storage",
+  "Infrastructure::AWS Resources::DynamoDB",
+  "Infrastructure::AWS Resources::Kubernetes Cluster",
+  "Infrastructure::Monitoring::Prometheus",
+  "Infrastructure::Monitoring::Grafana",
+  "Infrastructure::Monitoring::CloudWatch",
+  "Execution Engines::Kubernetes Jobs",
+  "Execution Engines::SageMaker Jobs",
+  "Metrics Collection::Metrics Pusher",
+  "Metrics Collection::Metrics Extractor",
+  "Metrics Collection::Client Library"
+ ],
+ "entity_nodes": [
+  "Client Layer::BAI Client",
+  "Client Layer::BFF Service",
+  "Event Bus::Kafka",
+  "Orchestration Layer::Job Management::Executor",
+  "Orchestration Layer::Job Management::Watcher",
+  "Orchestration Layer::Job Management::SageMaker Executor",
+  "Orchestration Layer::Data Management::Fetcher Dispatcher",
+  "Orchestration Layer::Data Management::Fetcher",
+  "Infrastructure::AWS Resources::S3 Storage",
+  "Infrastructure::AWS Resources::DynamoDB",
+  "Infrastructure::AWS Resources::Kubernetes Cluster",
+  "Infrastructure::Monitoring::Prometheus",
+  "Infrastructure::Monitoring::Grafana",
+  "Infrastructure::Monitoring::CloudWatch",
+  "Execution Engines::Kubernetes Jobs",
+  "Execution Engines::SageMaker Jobs",
+  "Metrics Collection::Metrics Pusher",
+  "Metrics Collection::Metrics Extractor",
+  "Metrics Collection::Client Library"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Event Bus",
+  "Orchestration Layer",
+  "Orchestration Layer::Job Management",
+  "Orchestration Layer::Data Management",
+  "Infrastructure",
+  "Infrastructure::AWS Resources",
+  "Infrastructure::Monitoring",
+  "Execution Engines",
+  "Metrics Collection"
+ ],
+ "edges": [
+  [
+   "Client Layer::BAI Client",
+   "Client Layer::BFF Service"
+  ],
+  [
+   "Client Layer::BFF Service",
+   "Event Bus::Kafka"
+  ],
+  [
+   "Event Bus::Kafka",
+   "Metrics Collection::Metrics Extractor"
+  ],
+  [
+   "Event Bus::Kafka",
+   "Orchestration Layer::Data Management::Fetcher Dispatcher"
+  ],
+  [
+   "Event Bus::Kafka",
+   "Orchestration Layer::Job Management::Executor"
+  ],
+  [
+   "Event Bus::Kafka",
+   "Orchestration Layer::Job Management::SageMaker Executor"
+  ],
+  [
+   "Event Bus::Kafka",
+   "Orchestration Layer::Job Management::Watcher"
+  ],
+  [
+   "Execution Engines::Kubernetes Jobs",
+   "Infrastructure::Monitoring::Prometheus"
+  ],
+  [
+   "Execution Engines::Kubernetes Jobs",
+   "Metrics Collection::Metrics Pusher"
+  ],
+  [
+   "Execution Engines::SageMaker Jobs",
+   "Infrastructure::Monitoring::CloudWatch"
+  ],
+  [
+   "Execution Engines::SageMaker Jobs",
+   "Metrics Collection::Metrics Pusher"
+  ],
+  [
+   "Infrastructure::Monitoring::CloudWatch",
+   "Infrastructure::Monitoring::Grafana"
+  ],
+  [
+   "Infrastructure::Monitoring::Prometheus",
+   "Infrastructure::Monitoring::Grafana"
+  ],
+  [
+   "Metrics Collection::Client Library",
+   "Metrics Collection::Metrics Pusher"
+  ],
+  [
+   "Metrics Collection::Metrics Extractor",
+   "Infrastructure::AWS Resources::DynamoDB"
+  ],
+  [
+   "Metrics Collection::Metrics Pusher",
+   "Event Bus::Kafka"
+  ],
+  [
+   "Orchestration Layer::Data Management::Fetcher",
+   "Infrastructure::AWS Resources::S3 Storage"
+  ],
+  [
+   "Orchestration Layer::Data Management::Fetcher Dispatcher",
+   "Orchestration Layer::Data Management::Fetcher"
+  ],
+  [
+   "Orchestration Layer::Job Management::Executor",
+   "Execution Engines::Kubernetes Jobs"
+  ],
+  [
+   "Orchestration Layer::Job Management::SageMaker Executor",
+   "Execution Engines::SageMaker Jobs"
+  ],
+  [
+   "Orchestration Layer::Job Management::Watcher",
+   "Event Bus::Kafka"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Event Bus": "Event Bus",
+  "Orchestration Layer": "Orchestration Layer",
+  "Orchestration Layer::Job Management": "Job Management",
+  "Orchestration Layer::Data Management": "Data Management",
+  "Infrastructure": "Infrastructure",
+  "Infrastructure::AWS Resources": "AWS Resources",
+  "Infrastructure::Monitoring": "Monitoring",
+  "Execution Engines": "Execution Engines",
+  "Metrics Collection": "Metrics Collection",
+  "Client Layer::BAI Client": "BAI Client",
+  "Client Layer::BFF Service": "BFF Service",
+  "Event Bus::Kafka": "Kafka",
+  "Orchestration Layer::Job Management::Executor": "Executor",
+  "Orchestration Layer::Job Management::Watcher": "Watcher",
+  "Orchestration Layer::Job Management::SageMaker Executor": "SageMaker Executor",
+  "Orchestration Layer::Data Management::Fetcher Dispatcher": "Fetcher Dispatcher",
+  "Orchestration Layer::Data Management::Fetcher": "Fetcher",
+  "Infrastructure::AWS Resources::S3 Storage": "S3 Storage",
+  "Infrastructure::AWS Resources::DynamoDB": "DynamoDB",
+  "Infrastructure::AWS Resources::Kubernetes Cluster": "Kubernetes Cluster",
+  "Infrastructure::Monitoring::Prometheus": "Prometheus",
+  "Infrastructure::Monitoring::Grafana": "Grafana",
+  "Infrastructure::Monitoring::CloudWatch": "CloudWatch",
+  "Execution Engines::Kubernetes Jobs": "Kubernetes Jobs",
+  "Execution Engines::SageMaker Jobs": "SageMaker Jobs",
+  "Metrics Collection::Metrics Pusher": "Metrics Pusher",
+  "Metrics Collection::Metrics Extractor": "Metrics Extractor",
+  "Metrics Collection::Client Library": "Client Library"
+ },
+ "notes": []
+}

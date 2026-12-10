@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "AWS Cloud",
+  "External Services",
+  "User",
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Lambda Function",
+  "External Services::icanhazdadjoke.com",
+  "External Services::Webex Teams API"
+ ],
+ "entity_nodes": [
+  "User",
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Lambda Function",
+  "External Services::icanhazdadjoke.com",
+  "External Services::Webex Teams API"
+ ],
+ "grouping_nodes": [
+  "AWS Cloud",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "AWS Cloud::API Gateway",
+   "AWS Cloud::Lambda Function"
+  ],
+  [
+   "AWS Cloud::Lambda Function",
+   "External Services::Webex Teams API"
+  ],
+  [
+   "AWS Cloud::Lambda Function",
+   "External Services::icanhazdadjoke.com"
+  ],
+  [
+   "External Services::Webex Teams API",
+   "AWS Cloud::API Gateway"
+  ],
+  [
+   "User",
+   "External Services::Webex Teams API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Cloud": "AWS Cloud",
+  "External Services": "External Services",
+  "User": "User",
+  "AWS Cloud::API Gateway": "API Gateway",
+  "AWS Cloud::Lambda Function": "Lambda Function",
+  "External Services::icanhazdadjoke.com": "icanhazdadjoke.com",
+  "External Services::Webex Teams API": "Webex Teams API"
+ },
+ "notes": []
+}

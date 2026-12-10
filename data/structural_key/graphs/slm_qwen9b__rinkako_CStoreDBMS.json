@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "DBCompiler",
+  "DBEngine",
+  "DBInterface",
+  "table.dbconf",
+  "DBCompiler::SyntaxParser",
+  "DBEngine::FileManager",
+  "DBEngine::DBAllocator",
+  "Cstoreengine",
+  "DBInterface::DBConnectionPool"
+ ],
+ "entity_nodes": [
+  "table.dbconf",
+  "DBCompiler::SyntaxParser",
+  "DBEngine::FileManager",
+  "DBEngine::DBAllocator",
+  "Cstoreengine",
+  "DBInterface::DBConnectionPool"
+ ],
+ "grouping_nodes": [
+  "DBCompiler",
+  "DBEngine",
+  "DBInterface"
+ ],
+ "edges": [
+  [
+   "Cstoreengine",
+   "DBCompiler::SyntaxParser"
+  ],
+  [
+   "Cstoreengine",
+   "DBEngine::FileManager"
+  ],
+  [
+   "Cstoreengine",
+   "DBInterface::DBConnectionPool"
+  ],
+  [
+   "Cstoreengine",
+   "table.dbconf"
+  ],
+  [
+   "DBCompiler",
+   "Cstoreengine"
+  ],
+  [
+   "DBCompiler::SyntaxParser",
+   "Cstoreengine"
+  ],
+  [
+   "DBEngine::DBAllocator",
+   "Cstoreengine"
+  ],
+  [
+   "DBEngine::FileManager",
+   "Cstoreengine"
+  ],
+  [
+   "DBEngine::FileManager",
+   "table.dbconf"
+  ],
+  [
+   "DBInterface::DBConnectionPool",
+   "Cstoreengine"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBCompiler": "DBCompiler",
+  "DBEngine": "DBEngine",
+  "DBInterface": "DBInterface",
+  "table.dbconf": "table.dbconf",
+  "DBCompiler::SyntaxParser": "SyntaxParser",
+  "DBEngine::FileManager": "FileManager",
+  "DBEngine::DBAllocator": "DBAllocator",
+  "Cstoreengine": "Cstoreengine",
+  "DBInterface::DBConnectionPool": "DBConnectionPool"
+ },
+ "notes": []
+}

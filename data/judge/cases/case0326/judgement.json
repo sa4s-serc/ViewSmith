@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are clearly named, but the large client-side group is mostly empty with several unconnected nodes (i18n, Ember.js, Underscore.js, Real-time Collaboration), and long routed edges such as the two 'imports' lines and 'server-side rendering' cross the canvas confusingly."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the User, ExpressJS app.coffee with its route module, the wiki.js renderer (preview, syntax highlighting, diff), Socket.io, flow control (step/async), nodemailer, jshashes, winston, Disk, the Git tools and the automation test/NPM/Jake tooling. Adds Ember.js and Underscore.js, which the ground truth does not show."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node styling is uniform, but the structure diverges: the ground truth's App Server -> Wiki System -> gitfs storage stack is recast as a client/server split, and Template Engine, i18n and Markdown rendering, which are server-side in the ground truth, are placed on the client."
+  }
+}

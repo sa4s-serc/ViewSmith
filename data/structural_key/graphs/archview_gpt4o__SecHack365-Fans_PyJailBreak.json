@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend",
+  "Core Functionality",
+  "Decision Points",
+  "User",
+  "Frontend::Nginx",
+  "Backend::Backend Server",
+  "Backend::ActiveMQ",
+  "Core Functionality::Scan Configuration UI",
+  "Core Functionality::Payload Management",
+  "Core Functionality::Scan Execution",
+  "Core Functionality::Emulation Mode",
+  "Core Functionality::Configuration",
+  "Core Functionality::API Documentation",
+  "Decision Points::Choose Mode"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend::Nginx",
+  "Backend::Backend Server",
+  "Backend::ActiveMQ",
+  "Core Functionality::Scan Configuration UI",
+  "Core Functionality::Payload Management",
+  "Core Functionality::Scan Execution",
+  "Core Functionality::Emulation Mode",
+  "Core Functionality::Configuration",
+  "Core Functionality::API Documentation",
+  "Decision Points::Choose Mode"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend",
+  "Core Functionality",
+  "Decision Points"
+ ],
+ "edges": [
+  [
+   "Backend::Backend Server",
+   "Backend::ActiveMQ"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::API Documentation"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::Configuration"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::Emulation Mode"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::Payload Management"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::Scan Configuration UI"
+  ],
+  [
+   "Backend::Backend Server",
+   "Core Functionality::Scan Execution"
+  ],
+  [
+   "Core Functionality::Emulation Mode",
+   "Decision Points::Choose Mode"
+  ],
+  [
+   "Decision Points::Choose Mode",
+   "Core Functionality::Scan Execution"
+  ],
+  [
+   "Frontend::Nginx",
+   "Backend::Backend Server"
+  ],
+  [
+   "User",
+   "Frontend::Nginx"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend": "Backend",
+  "Core Functionality": "Core Functionality",
+  "Decision Points": "Decision Points",
+  "User": "User",
+  "Frontend::Nginx": "Nginx",
+  "Backend::Backend Server": "Backend Server",
+  "Backend::ActiveMQ": "ActiveMQ",
+  "Core Functionality::Scan Configuration UI": "Scan Configuration UI",
+  "Core Functionality::Payload Management": "Payload Management",
+  "Core Functionality::Scan Execution": "Scan Execution",
+  "Core Functionality::Emulation Mode": "Emulation Mode",
+  "Core Functionality::Configuration": "Configuration",
+  "Core Functionality::API Documentation": "API Documentation",
+  "Decision Points::Choose Mode": "Choose Mode"
+ },
+ "notes": []
+}

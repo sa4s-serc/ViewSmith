@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "Analysis Modules",
+  "Xentrace Data Capture",
+  "Reader Event Parsing & Sorting",
+  "Event Handler Event Distribution",
+  "Analysis Modules::CPU Time Sharing",
+  "Analysis Modules::CPU Wait Scheduling",
+  "Analysis Modules::Xen Domain Time",
+  "Analysis Modules::Block I/O Queues",
+  "Analysis Modules::Xen Event Stats",
+  "Analysis Modules::Trap Counting"
+ ],
+ "entity_nodes": [
+  "Xentrace Data Capture",
+  "Reader Event Parsing & Sorting",
+  "Event Handler Event Distribution",
+  "Analysis Modules::CPU Time Sharing",
+  "Analysis Modules::CPU Wait Scheduling",
+  "Analysis Modules::Xen Domain Time",
+  "Analysis Modules::Block I/O Queues",
+  "Analysis Modules::Xen Event Stats",
+  "Analysis Modules::Trap Counting"
+ ],
+ "grouping_nodes": [
+  "Analysis Modules"
+ ],
+ "edges": [
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::Block I/O Queues"
+  ],
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::CPU Time Sharing"
+  ],
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::CPU Wait Scheduling"
+  ],
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::Trap Counting"
+  ],
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::Xen Domain Time"
+  ],
+  [
+   "Event Handler Event Distribution",
+   "Analysis Modules::Xen Event Stats"
+  ],
+  [
+   "Reader Event Parsing & Sorting",
+   "Event Handler Event Distribution"
+  ],
+  [
+   "Xentrace Data Capture",
+   "Reader Event Parsing & Sorting"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Analysis Modules": "Analysis Modules",
+  "Xentrace Data Capture": "Xentrace Data Capture",
+  "Reader Event Parsing & Sorting": "Reader Event Parsing & Sorting",
+  "Event Handler Event Distribution": "Event Handler Event Distribution",
+  "Analysis Modules::CPU Time Sharing": "CPU Time Sharing",
+  "Analysis Modules::CPU Wait Scheduling": "CPU Wait Scheduling",
+  "Analysis Modules::Xen Domain Time": "Xen Domain Time",
+  "Analysis Modules::Block I/O Queues": "Block I/O Queues",
+  "Analysis Modules::Xen Event Stats": "Xen Event Stats",
+  "Analysis Modules::Trap Counting": "Trap Counting"
+ },
+ "notes": []
+}

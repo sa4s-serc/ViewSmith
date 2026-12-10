@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are labeled and grouped into Frontend, Backend and Infrastructure subsystems, but it is a hub-and-spoke dependency list with many repeated 'uses' labels, crossing lines (Git Repository to jQuery/Async.js) and an unconnected Node.js Runtime, so the runtime architecture is not conveyed."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Mentions Express, Jade, Bootstrap, i18n-node, Async and Git, but lacks the User, the App Server/Wiki System/Storage layering, wiki.js renderer, gitfs.js, Disk, Socket.io, nodemailer, step, jshashes, winston, the Mocha/Zombie/Expresso/Assert test stack, NPM and Jake; adds Ember.js, jQuery, Handlebars, Travis CI, JSDoc not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Box styles are uniform, but the structure is a technology dependency graph rather than the ground truth's layered request flow (User -> ExpressJS -> wiki.js -> gitfs.js -> Disk); relations like Git Repository using jQuery are semantically incorrect."
+  }
+}

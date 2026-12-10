@@ -1,0 +1,71 @@
+{
+ "key": "SpektraSystems_CloudLabs-Azure",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 14777.971,
+ "summary_prompt_tokens": 74319,
+ "summary_completion_tokens": 5931,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 8322.479,
+ "codegen_prompt_tokens": 62898,
+ "codegen_completion_tokens": 5197,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/SpektraSystems_CloudLabs-Azure/attempt_1.py\", line 155\n    FunctionApp --> ManagedIdentity\n                 ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19706,
+   "completion_tokens": 1746,
+   "seconds": 3989.006
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/SpektraSystems_CloudLabs-Azure/attempt_2.py\", line 3, in <module>\n    from diagrams.aws.database import CosmosDB\nImportError: cannot import name 'CosmosDB' from 'diagrams.aws.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/database.py)\n",
+   "prompt_tokens": 21572,
+   "completion_tokens": 1739,
+   "seconds": 2339.631
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/SpektraSystems_CloudLabs-Azure/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.network import VPC, Internet, Firewall\nImportError: cannot import name 'VPC' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 21620,
+   "completion_tokens": 1712,
+   "seconds": 1993.842
+  }
+ ]
+}

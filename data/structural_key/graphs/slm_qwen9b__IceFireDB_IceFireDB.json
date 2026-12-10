@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Storage Layer",
+  "Protocol Layer",
+  "Network Layer",
+  "Storage Layer::CRDT Engine",
+  "Storage Layer::SQLite Engine",
+  "Protocol Layer::IceFireDB-SQLProxy",
+  "Protocol Layer::IceFireDB-Redis-Proxy",
+  "Network Layer::IceFireDB-PubSub",
+  "Network Layer::P2P Networking"
+ ],
+ "entity_nodes": [
+  "Storage Layer::CRDT Engine",
+  "Storage Layer::SQLite Engine",
+  "Protocol Layer::IceFireDB-SQLProxy",
+  "Protocol Layer::IceFireDB-Redis-Proxy",
+  "Network Layer::IceFireDB-PubSub",
+  "Network Layer::P2P Networking"
+ ],
+ "grouping_nodes": [
+  "Storage Layer",
+  "Protocol Layer",
+  "Network Layer"
+ ],
+ "edges": [
+  [
+   "Protocol Layer::IceFireDB-Redis-Proxy",
+   "Network Layer::IceFireDB-PubSub"
+  ],
+  [
+   "Protocol Layer::IceFireDB-Redis-Proxy",
+   "Network Layer::P2P Networking"
+  ],
+  [
+   "Protocol Layer::IceFireDB-Redis-Proxy",
+   "Storage Layer::SQLite Engine"
+  ],
+  [
+   "Protocol Layer::IceFireDB-SQLProxy",
+   "Network Layer::IceFireDB-PubSub"
+  ],
+  [
+   "Protocol Layer::IceFireDB-SQLProxy",
+   "Network Layer::P2P Networking"
+  ],
+  [
+   "Protocol Layer::IceFireDB-SQLProxy",
+   "Protocol Layer::IceFireDB-Redis-Proxy"
+  ],
+  [
+   "Protocol Layer::IceFireDB-SQLProxy",
+   "Storage Layer::SQLite Engine"
+  ],
+  [
+   "Storage Layer",
+   "Network Layer::IceFireDB-PubSub"
+  ],
+  [
+   "Storage Layer",
+   "Protocol Layer::IceFireDB-Redis-Proxy"
+  ],
+  [
+   "Storage Layer",
+   "Protocol Layer::IceFireDB-SQLProxy"
+  ],
+  [
+   "Storage Layer::CRDT Engine",
+   "Network Layer::IceFireDB-PubSub"
+  ],
+  [
+   "Storage Layer::CRDT Engine",
+   "Protocol Layer::IceFireDB-Redis-Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Storage Layer": "Storage Layer",
+  "Protocol Layer": "Protocol Layer",
+  "Network Layer": "Network Layer",
+  "Storage Layer::CRDT Engine": "CRDT Engine",
+  "Storage Layer::SQLite Engine": "SQLite Engine",
+  "Protocol Layer::IceFireDB-SQLProxy": "IceFireDB-SQLProxy",
+  "Protocol Layer::IceFireDB-Redis-Proxy": "IceFireDB-Redis-Proxy",
+  "Network Layer::IceFireDB-PubSub": "IceFireDB-PubSub",
+  "Network Layer::P2P Networking": "P2P Networking"
+ },
+ "notes": []
+}

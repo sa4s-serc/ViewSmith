@@ -1,0 +1,94 @@
+{
+ "nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Compute Services",
+  "Azure Cloud::Data Services",
+  "Azure Cloud::Azure AD",
+  "Azure Cloud::API Gateway",
+  "Azure Cloud::Compute Services::AKS",
+  "Azure Cloud::Compute Services::App Services",
+  "Azure Cloud::Compute Services::Container Registry",
+  "Azure Cloud::Data Services::Cosmos DB",
+  "Azure Cloud::Data Services::Blob Storage",
+  "Azure Cloud::App Insights",
+  "Azure Cloud::Azure Artifacts"
+ ],
+ "entity_nodes": [
+  "Azure Cloud::Azure AD",
+  "Azure Cloud::API Gateway",
+  "Azure Cloud::Compute Services::AKS",
+  "Azure Cloud::Compute Services::App Services",
+  "Azure Cloud::Compute Services::Container Registry",
+  "Azure Cloud::Data Services::Cosmos DB",
+  "Azure Cloud::Data Services::Blob Storage",
+  "Azure Cloud::App Insights",
+  "Azure Cloud::Azure Artifacts"
+ ],
+ "grouping_nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Compute Services",
+  "Azure Cloud::Data Services"
+ ],
+ "edges": [
+  [
+   "Azure Cloud::API Gateway",
+   "Azure Cloud::Compute Services::AKS"
+  ],
+  [
+   "Azure Cloud::API Gateway",
+   "Azure Cloud::Compute Services::App Services"
+  ],
+  [
+   "Azure Cloud::Azure AD",
+   "Azure Cloud::API Gateway"
+  ],
+  [
+   "Azure Cloud::Azure Artifacts",
+   "Azure Cloud::Compute Services::AKS"
+  ],
+  [
+   "Azure Cloud::Azure Artifacts",
+   "Azure Cloud::Compute Services::App Services"
+  ],
+  [
+   "Azure Cloud::Compute Services::AKS",
+   "Azure Cloud::App Insights"
+  ],
+  [
+   "Azure Cloud::Compute Services::AKS",
+   "Azure Cloud::Data Services::Cosmos DB"
+  ],
+  [
+   "Azure Cloud::Compute Services::App Services",
+   "Azure Cloud::App Insights"
+  ],
+  [
+   "Azure Cloud::Compute Services::App Services",
+   "Azure Cloud::Data Services::Blob Storage"
+  ],
+  [
+   "Azure Cloud::Compute Services::App Services",
+   "Azure Cloud::Data Services::Cosmos DB"
+  ],
+  [
+   "Azure Cloud::Compute Services::Container Registry",
+   "Azure Cloud::Compute Services::AKS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure Cloud": "Azure Cloud",
+  "Azure Cloud::Compute Services": "Compute Services",
+  "Azure Cloud::Data Services": "Data Services",
+  "Azure Cloud::Azure AD": "Azure AD",
+  "Azure Cloud::API Gateway": "API Gateway",
+  "Azure Cloud::Compute Services::AKS": "AKS",
+  "Azure Cloud::Compute Services::App Services": "App Services",
+  "Azure Cloud::Compute Services::Container Registry": "Container Registry",
+  "Azure Cloud::Data Services::Cosmos DB": "Cosmos DB",
+  "Azure Cloud::Data Services::Blob Storage": "Blob Storage",
+  "Azure Cloud::App Insights": "App Insights",
+  "Azure Cloud::Azure Artifacts": "Azure Artifacts"
+ },
+ "notes": []
+}

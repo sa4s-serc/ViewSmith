@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "Web Tier",
+  "Database Tier",
+  "Storage Tier",
+  "Load Balancer",
+  "Web Tier::Web Server 1",
+  "Web Tier::Web Server 2",
+  "Web Tier::Web Server 3",
+  "Database Tier::Primary DB",
+  "Database Tier::Read Replica 1",
+  "Database Tier::Read Replica 2",
+  "Storage Tier::Object Storage"
+ ],
+ "entity_nodes": [
+  "Load Balancer",
+  "Web Tier::Web Server 1",
+  "Web Tier::Web Server 2",
+  "Web Tier::Web Server 3",
+  "Database Tier::Primary DB",
+  "Database Tier::Read Replica 1",
+  "Database Tier::Read Replica 2",
+  "Storage Tier::Object Storage"
+ ],
+ "grouping_nodes": [
+  "Web Tier",
+  "Database Tier",
+  "Storage Tier"
+ ],
+ "edges": [
+  [
+   "Load Balancer",
+   "Web Tier::Web Server 1"
+  ],
+  [
+   "Load Balancer",
+   "Web Tier::Web Server 2"
+  ],
+  [
+   "Load Balancer",
+   "Web Tier::Web Server 3"
+  ],
+  [
+   "Web Tier::Web Server 1",
+   "Database Tier::Primary DB"
+  ],
+  [
+   "Web Tier::Web Server 1",
+   "Storage Tier::Object Storage"
+  ],
+  [
+   "Web Tier::Web Server 2",
+   "Database Tier::Primary DB"
+  ],
+  [
+   "Web Tier::Web Server 2",
+   "Storage Tier::Object Storage"
+  ],
+  [
+   "Web Tier::Web Server 3",
+   "Database Tier::Primary DB"
+  ],
+  [
+   "Web Tier::Web Server 3",
+   "Storage Tier::Object Storage"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Database Tier::Primary DB",
+   "Database Tier::Read Replica 1"
+  ],
+  [
+   "Database Tier::Primary DB",
+   "Database Tier::Read Replica 2"
+  ]
+ ],
+ "labels": {
+  "Web Tier": "Web Tier",
+  "Database Tier": "Database Tier",
+  "Storage Tier": "Storage Tier",
+  "Load Balancer": "Load Balancer",
+  "Web Tier::Web Server 1": "Web Server 1",
+  "Web Tier::Web Server 2": "Web Server 2",
+  "Web Tier::Web Server 3": "Web Server 3",
+  "Database Tier::Primary DB": "Primary DB",
+  "Database Tier::Read Replica 1": "Read Replica 1",
+  "Database Tier::Read Replica 2": "Read Replica 2",
+  "Storage Tier::Object Storage": "Object Storage"
+ },
+ "notes": []
+}

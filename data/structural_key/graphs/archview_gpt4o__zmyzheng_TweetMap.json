@@ -1,0 +1,67 @@
+{
+ "nodes": [
+  "Kafka Cluster",
+  "Tweet Collector",
+  "Flink Processor",
+  "Elasticsearch",
+  "REST API Server",
+  "Frontend Visualization",
+  "Kubernetes"
+ ],
+ "entity_nodes": [
+  "Kafka Cluster",
+  "Tweet Collector",
+  "Flink Processor",
+  "Elasticsearch",
+  "REST API Server",
+  "Frontend Visualization",
+  "Kubernetes"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Elasticsearch",
+   "REST API Server"
+  ],
+  [
+   "Flink Processor",
+   "Elasticsearch"
+  ],
+  [
+   "Kafka Cluster",
+   "Flink Processor"
+  ],
+  [
+   "REST API Server",
+   "Frontend Visualization"
+  ],
+  [
+   "Tweet Collector",
+   "Kafka Cluster"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Flink Processor",
+   "Kubernetes"
+  ],
+  [
+   "Kubernetes",
+   "REST API Server"
+  ],
+  [
+   "Kubernetes",
+   "Tweet Collector"
+  ]
+ ],
+ "labels": {
+  "Kafka Cluster": "Kafka Cluster",
+  "Tweet Collector": "Tweet Collector",
+  "Flink Processor": "Flink Processor",
+  "Elasticsearch": "Elasticsearch",
+  "REST API Server": "REST API Server",
+  "Frontend Visualization": "Frontend Visualization",
+  "Kubernetes": "Kubernetes"
+ },
+ "notes": []
+}

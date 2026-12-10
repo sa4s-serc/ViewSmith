@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Core Blockchain",
+  "Networking",
+  "Storage",
+  "Security",
+  "Core Blockchain::Protocol (bc, types, validation)",
+  "Core Blockchain::Transaction Pool",
+  "Core Blockchain::Consensus",
+  "Core Blockchain::Mining (Tensority)",
+  "Networking::P2P Network",
+  "Networking::Block Sync",
+  "Networking::gRPC API",
+  "Storage::Database (LevelDB)",
+  "Storage::State Management",
+  "Security::Access Token",
+  "Security::Cryptography",
+  "Security::Pseudohsm"
+ ],
+ "entity_nodes": [
+  "Core Blockchain::Protocol (bc, types, validation)",
+  "Core Blockchain::Transaction Pool",
+  "Core Blockchain::Consensus",
+  "Core Blockchain::Mining (Tensority)",
+  "Networking::P2P Network",
+  "Networking::Block Sync",
+  "Networking::gRPC API",
+  "Storage::Database (LevelDB)",
+  "Storage::State Management",
+  "Security::Access Token",
+  "Security::Cryptography",
+  "Security::Pseudohsm"
+ ],
+ "grouping_nodes": [
+  "Core Blockchain",
+  "Networking",
+  "Storage",
+  "Security"
+ ],
+ "edges": [
+  [
+   "Core Blockchain::Mining (Tensority)",
+   "Security::Cryptography"
+  ],
+  [
+   "Core Blockchain::Protocol (bc, types, validation)",
+   "Core Blockchain::Transaction Pool"
+  ],
+  [
+   "Core Blockchain::Protocol (bc, types, validation)",
+   "Storage::Database (LevelDB)"
+  ],
+  [
+   "Core Blockchain::Protocol (bc, types, validation)",
+   "Storage::State Management"
+  ],
+  [
+   "Core Blockchain::Transaction Pool",
+   "Core Blockchain::Mining (Tensority)"
+  ],
+  [
+   "Networking::Block Sync",
+   "Core Blockchain::Protocol (bc, types, validation)"
+  ],
+  [
+   "Networking::P2P Network",
+   "Networking::Block Sync"
+  ],
+  [
+   "Networking::gRPC API",
+   "Core Blockchain::Protocol (bc, types, validation)"
+  ],
+  [
+   "Networking::gRPC API",
+   "Security::Access Token"
+  ],
+  [
+   "Security::Pseudohsm",
+   "Security::Cryptography"
+  ],
+  [
+   "Storage::State Management",
+   "Storage::Database (LevelDB)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Blockchain": "Core Blockchain",
+  "Networking": "Networking",
+  "Storage": "Storage",
+  "Security": "Security",
+  "Core Blockchain::Protocol (bc, types, validation)": "Protocol (bc, types, validation)",
+  "Core Blockchain::Transaction Pool": "Transaction Pool",
+  "Core Blockchain::Consensus": "Consensus",
+  "Core Blockchain::Mining (Tensority)": "Mining (Tensority)",
+  "Networking::P2P Network": "P2P Network",
+  "Networking::Block Sync": "Block Sync",
+  "Networking::gRPC API": "gRPC API",
+  "Storage::Database (LevelDB)": "Database (LevelDB)",
+  "Storage::State Management": "State Management",
+  "Security::Access Token": "Access Token",
+  "Security::Cryptography": "Cryptography",
+  "Security::Pseudohsm": "Pseudohsm"
+ },
+ "notes": []
+}

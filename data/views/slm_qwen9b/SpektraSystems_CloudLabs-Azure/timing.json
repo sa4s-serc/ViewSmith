@@ -1,0 +1,60 @@
+{
+ "key": "SpektraSystems_CloudLabs-Azure",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 1.448,
+  "B": 0.0,
+  "C": 1762.304,
+  "D": 0.056,
+  "E_links": 0.002,
+  "E_model": 725.45,
+  "F": 0.001,
+  "G": 1.486,
+  "DEFG": 726.995,
+  "total_wall": 3242.133
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 7893,
+  "think_completion_tokens": 1127,
+  "json_prompt_tokens": 9155,
+  "json_completion_tokens": 2960,
+  "prompt_tokens": 17048,
+  "completion_tokens": 4087,
+  "reasks": 0,
+  "step_a_seconds": 1.448,
+  "step_c_seconds": 1762.304,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 639,
+  "think_completion_tokens": 511,
+  "json_prompt_tokens": 1213,
+  "json_completion_tokens": 898,
+  "prompt_tokens": 1852,
+  "completion_tokens": 1409,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 725.45,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 18900,
+ "total_view_completion_tokens": 5496
+}

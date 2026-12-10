@@ -1,0 +1,33 @@
+{
+ "summary": "# Waze WARP: Cloud-Based Data Processing Platform for Louisville Metro\n\n## Overview\n\nWaze WARP is a cloud-native data processing solution for Louisville Metro's Waze Cell Phone Project (CCP) data feed. It ingests, processes, and stores Waze CCP data in a scalable, resilient, and observable architecture built on AWS Lambda, Terraform, and a PostgreSQL RDS Aurora database.\n\n---\n\n## Core Functionality\n\n### Data Processing Pipeline\nThe system operates as a **multi-stage Lambda-based pipeline**:\n1. **Ingest** — Waze CCP data is fetched from a configurable HTTP URL.\n2. **Store** — Raw JSON files are stored in an S3 bucket (`waze_data_incoming_bucket`).\n3. **Process** — Data is loaded into a relational database (`waze_data` database in Amazon RDS Aurora PostgreSQL).\n4. **Notify** — SNS topics provide notifications for file retrieval, processing status, dead-letter queue (DLQ) alerts, and queue status.\n\n### Data Flow Architecture\n```\nWaze CCP HTTP Feed → S3 (incoming) → SQS (work queue) → Lambda Processors → RDS Aurora PostgreSQL\n         ↓\n     SNS (notifications)\n         ↓\n    S3 (processed)\n```\n\nThe pipeline includes:\n- `waze-data-download` Lambda: fetches and stores data in S3.\n- `waze-data-process` Lambda: pulls messages from SQS, reads JSON files, and dispatches to specialized processors (alerts, jams, irregularities) and the DB updater.\n- `waze-db-initialize` Lambda: sets up the database schema and database roles.\n- API Lambdas: expose query capabilities via API Gateway (`jams-list-api` and `jams-snapshot-api`).\n\n### Database Components\n- **Tables**: `waze.data_files`, `waze.jams`, `waze.alerts`, `waze.irregularities`, `waze.coordinates`.\n- **SQL Management Files**: `foreign-keys.sql`, `indexes.sql`, and `sql/update-2.0.1-2.1.sql`.\n- **Data Integrity**: JSON files are identified by a hash (`json_hash`) to prevent re-processing duplicates.\n\n---\n\n## Architecture\n\n### Asynchronous, Event-Driven Design\nThe system is event-driven, processing data via SQS and SNS. Lambdas are triggered by:\n- CloudWatch events (every 2 minutes for scheduled retrieval).\n- SQS message arrival (for new data).\n- SNS triggers (for processing completion and DLQ notifications).\n\n### Data Integrity and Deduplication\nJSON files are hashed and stored in a `data_files` table to ensure no re-processing of identical files. File IDs and metadata are tracked for updates.\n\n### Error Handling and Resilience\n- **Dead Letter Queue (DLQ)**: Messages stuck in SQS for too long are routed to a DLQ for inspection.\n- **CloudWatch Alarms**: Monitor SQS queue sizes and DLQ message counts for alerts.\n- **Custom Error Classes**: `customHttpError` provides structured error handling for API responses.\n\n### Scalability Considerations\n- **Lambda Concurrency**: The processing Lambda limits concurrency via `reserved_concurrent_executions = 50`.\n- **Database Throttling**: A PostgreSQL connection pool (default 20 connections) prevents database overload.\n\n---\n\n## Key Components and Code Organization\n\n### Infrastructure as Code (IaC)\n- **Terraform** (`infrastructure/terraform/`): Core infrastructure — VPC, RDS, S3, SQS, SNS, IAM, API Gateway.\n- **CloudFormation** (`infrastructure/cloudformation/`): CloudFormation stack alternative.\n- **Environment-specific modules** (`env-dev`, `env-prod`): Provide environment-specific configurations.\n- **Global variables**: Shared constants (region, default values).\n\n### Lambda Functions\n- **`waze-data-api/`**: API Gateway endpoints — `getJamsList` and `getJamSnapshot` — handling queries, models, and error handling.\n- **`waze-data-process/`**: Orchestrator Lambda — `processDataFile` (SQS message handler), `processDataAlerts`, `processDataJams`, `processDataIrregularities`.\n- **`waze-db-initialize/`**: Database schema setup and role management.\n- **`data-processing/`**: SQS listener that triggers processing workflows.\n\n### Shared Utility Library (`shared-lib/`)\n- **`connectionPool.ts`**: PostgreSQL connection pool management.\n- **`consolePatch.ts`**: Enhanced console logging with prefixed output.\n- **`entities.ts`**: Data model classes (DataFile, Alert, Jam, Irregularity, Coordinate, Timeframe).\n- **`waze-types.ts`**: TypeScript type interfaces for Waze data structures.\n- **`serializationHelpers.ts`**: Deserialization utilities for API parameters.\n\n### Data Handling\n- **S3 Buckets**: `waze_data_incoming_bucket` (raw JSON) and `waze_data_processed_bucket` (processed JSON).\n- **SQS Queues**: `data_processing_queue` (work queue) and `data_processing_dead_letter_queue` (error handling).\n- **SNS Topics**: Notifications for file retrieval, processing, queue status, and DLQ events.\n\n---\n\n## Design Patterns\n\n### 1. Model-View-Controller (MVC) Equivalent\n- **Model Layer**: TypeScript entities in `shared-lib/src/entities.ts` and `waze-types.ts`.\n- **Controller Layer**: Lambda handlers (`processDataFile`, etc.) orchestrating processing.\n- **View Layer**: HTML map display and API responses.\n\n### 2. Repository Pattern\nData retrieval and query logic is centralized in `db/queries.ts` and `db/` submodules (e.g., `getJamsListQueryBuilder.ts`, `getJamSnapshotQueryBuilder.ts`).\n\n### 3. Configuration-Driven\nLambda environment variables inject configuration (S3 buckets, SQS URLs, database credentials, API endpoints).\n\n### 4. Modular Architecture\n- `code/lambda-functions/` — Lambda functions\n- `code/basic-map/` — Frontend map (Leaflet.js)\n- `code/sql/` — Database schema definitions\n- `infrastructure/` — IaC (Terraform/CloudFormation)\n\n---\n\n## Summary\n\nWaze WARP is a comprehensive, cloud-native data processing platform that ingests, processes, and stores Waze CCP data with a focus on scalability, resilience, and observability. Key architectural elements include an S3-based storage layer, SQS/SNS messaging, Lambda-based processing stages, and a PostgreSQL database for querying. The codebase is well-organized with clear separation of concerns between data ingestion, processing, and API access.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 46488,
+ "completion_tokens": 3275,
+ "calls": 2,
+ "seconds": 4553.533,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

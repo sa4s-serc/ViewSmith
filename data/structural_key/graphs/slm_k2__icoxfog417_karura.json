@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  "Client App (kintone app with karura plugin)",
+  "User",
+  "kintone",
+  "PredictionHandler",
+  "TrainingHandler",
+  "Model Storage (joblib)"
+ ],
+ "entity_nodes": [
+  "Client App (kintone app with karura plugin)",
+  "User",
+  "kintone",
+  "PredictionHandler",
+  "TrainingHandler",
+  "Model Storage (joblib)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client App (kintone app with karura plugin)",
+   "Model Storage (joblib)"
+  ],
+  [
+   "Client App (kintone app with karura plugin)",
+   "PredictionHandler"
+  ],
+  [
+   "Client App (kintone app with karura plugin)",
+   "TrainingHandler"
+  ],
+  [
+   "Client App (kintone app with karura plugin)",
+   "kintone"
+  ],
+  [
+   "PredictionHandler",
+   "Model Storage (joblib)"
+  ],
+  [
+   "PredictionHandler",
+   "kintone"
+  ],
+  [
+   "TrainingHandler",
+   "Model Storage (joblib)"
+  ],
+  [
+   "User",
+   "Client App (kintone app with karura plugin)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client App (kintone app with karura plugin)": "Client App (kintone app with karura plugin)",
+  "User": "User",
+  "kintone": "kintone",
+  "PredictionHandler": "PredictionHandler",
+  "TrainingHandler": "TrainingHandler",
+  "Model Storage (joblib)": "Model Storage (joblib)"
+ },
+ "notes": []
+}

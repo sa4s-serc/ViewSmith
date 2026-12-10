@@ -1,0 +1,34 @@
+{
+ "summary": "# TypeScript Flag Upgrade Tool — Consolidated Repository Analysis\n\n## Overview\n\n**typescript-flag-upgrade** is a command-line utility that automatically migrates TypeScript codebases to strict compiler flag compliance. It parses, analyzes, and re-emits source files using `ts-morph` and the TypeScript compiler API, minimizing destructive changes while applying surgical fixes.\n\n**Usage:** Parses CLI args (`-p` tsconfig path, `-i` input directory override, `-f` formatting) and invokes the `Runner` pipeline.\n\n---\n\n## Automated Flag Coverage and Fixes\n\n| Flag | Error Codes | Automated Fix |\n|------|------------|----------------|\n| `noImplicitReturns` | 7030 | Appends `return undefined` to code paths lacking a return value |\n| `strictNullChecks` | 2531/2532/2533, 2322, 2345, 2769 | Adds definite-assignment `!` assertions, expands variable types to include `null`/`undefined`, resolves unassignable types |\n| `strictPropertyInitialization` | 2564 | Inserts `!` on uninitialized property declarations |\n| `noImplicitAny` | 7005/7006/7010/7053 | Infers implicit `any` types via dependency-graph analysis of assignments and function calls |\n\n---\n\n## Architecture\n\n### Pipeline Layers\n\n1. **`Runner`** (`src/runner.ts`) — orchestrates the workflow: project creation, initial compilation check, fix loop, and result emission.\n2. **`Parser`** (`src/parser.ts`) — retrieves pre-emit compiler diagnostics.\n3. **`ErrorDetector`** (`src/error_detectors/`) — abstract base with `ProdErrorDetector` filtering diagnostics by error codes and mapping them to AST nodes.\n4. **`Manipulator`** (`src/manipulators/`) — base class plus four concrete manipulators (one per flag), each owning transformation logic.\n5. **`Emitter`** (`src/emitters/`) — abstract base, `InPlaceEmitter` (writes to source files), `OutOfPlaceEmitter` (copies to output directory).\n6. **`Logger`** (`src/loggers/`) — abstract base with `ConsoleLogger` and `StubLogger` (test).\n\n**Utility modules:** `collections_util.ts` (generic Map helpers), `manipulator_util.ts` (type-string utilities — `isValidType` rejects `any`/`never` pollution, `typeToString`, `verifyCommentRange`, `filterUnnecessaryTypes`).\n\n### Key Architectural Patterns\n\n- **Template Method Pattern** — abstract base classes (`Emitter`, `Logger`, `ErrorDetector`, `Manipulator`) with defined `emit()`, `log()`, `fixErrors()` interfaces, extended by concrete implementations.\n- **Strategy Pattern** — each compiler flag is a manipulator with its own error-code set and node-kind filtering.\n- **Command/Query Separation** — manipulation methods are isolated from dependency-graph traversal via private helpers (`calculateDeclarationTypes`, `calculateDescendants`).\n- **MVC-like Separation** — Runner retrieves source files (view), Parser/ErrorDetector analyzes them (controller), Manipulators transform (model).\n\n---\n\n## Core Algorithms\n\n### Rotational Fix Loop\n\nThe `Runner.run()` method applies manipulators in a round-robin fashion, rotating the array after each pass via `rotateArrayLeft`, until no progress is made (`!_.isEqual(errors, prevErrors)`). This cascades fixes — enabling `strictNullChecks` may introduce type errors that `noImplicitAny` can subsequently resolve.\n\n### Edit-Marker Pattern\n\nEvery modification inserts a comment: `// typescript-flag-upgrade automated fix: --noImplicitReturns`. `ManipulatorUtil.verifyCommentRange()` detects these markers and prevents duplicate edits across loop iterations.\n\n### Type Inference via Dependency Graph (`noImplicitAny`)\n\nThe manipulator builds a directed graph with edges `predecessor → successor` (\"successor's type depends on predecessor's\"). TypeScript's assignment `foo = bar` and call `foo(baz)` edges populate the graph, and **topological sorting** computes inferred types in dependency order. Cycles are handled by returning vertices in an order minimizing dependency violations. Any type that becomes `any` is skipped and logged, preventing `any` from propagating through the codebase.\n\n---\n\n## Testing Strategy\n\n- **Unit tests** (`test/*_test.ts`): test manipulator utility methods; golden-file comparisons via a custom `SourceFileComparer` using AST-based matching (`toHaveSameASTAs`).\n- **Functional tests**: run the full `Runner` pipeline on anti-pattern inputs in `test/test_files/` and compare against golden files containing the automated-fix comments.\n- An Angular **test_app** (`test/test_app/`) demonstrates end-to-end fixing on realistic Angular components but appears to be scaffolding leftover, unused by tests.\n\n---\n\n## Notable Strengths\n\n- **Extensibility**: clear seams between detection, manipulation, and emission make adding new flags straightforward.\n- **Idempotency**: edit markers and the fixed-point loop prevent drift and duplicate work.\n- **Conservative edits**: minimal AST mutations, with `any`-pollution guards for `noImplicitAny`.\n- **Defensive compilation verification**: Runner validates initial compilation before fixing and continues until a stable error set is reached.\n\n## Areas for Attention\n\n- The Angular `test_app` appears to be dead scaffolding and could be removed to reduce repository weight.\n- No mention of `noUnusedLocals`/`noUnusedParameters` or `exactOptionalPropertyTypes` support — potential expansion areas.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 39784,
+ "completion_tokens": 2295,
+ "calls": 2,
+ "seconds": 28378.233,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

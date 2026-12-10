@@ -1,0 +1,61 @@
+{
+ "nodes": [
+  "Edge Device Subsystem",
+  "Cloud Infrastructure",
+  "Visualization Layer",
+  "Edge Device Subsystem::Radiation Sensor Node",
+  "Edge Device Subsystem::Impermeable Housing",
+  "Cloud Infrastructure::MQTT Broker",
+  "Cloud Infrastructure::Node-RED Server",
+  "Visualization Layer::System Operator",
+  "Visualization Layer::GMC Visualization System"
+ ],
+ "entity_nodes": [
+  "Edge Device Subsystem::Radiation Sensor Node",
+  "Edge Device Subsystem::Impermeable Housing",
+  "Cloud Infrastructure::MQTT Broker",
+  "Cloud Infrastructure::Node-RED Server",
+  "Visualization Layer::System Operator",
+  "Visualization Layer::GMC Visualization System"
+ ],
+ "grouping_nodes": [
+  "Edge Device Subsystem",
+  "Cloud Infrastructure",
+  "Visualization Layer"
+ ],
+ "edges": [
+  [
+   "Cloud Infrastructure::MQTT Broker",
+   "Cloud Infrastructure::Node-RED Server"
+  ],
+  [
+   "Cloud Infrastructure::Node-RED Server",
+   "Visualization Layer::GMC Visualization System"
+  ],
+  [
+   "Edge Device Subsystem::Radiation Sensor Node",
+   "Cloud Infrastructure::MQTT Broker"
+  ],
+  [
+   "Edge Device Subsystem::Radiation Sensor Node",
+   "Edge Device Subsystem::Impermeable Housing"
+  ],
+  [
+   "Visualization Layer::GMC Visualization System",
+   "Visualization Layer::System Operator"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Edge Device Subsystem": "Edge Device Subsystem",
+  "Cloud Infrastructure": "Cloud Infrastructure",
+  "Visualization Layer": "Visualization Layer",
+  "Edge Device Subsystem::Radiation Sensor Node": "Radiation Sensor Node",
+  "Edge Device Subsystem::Impermeable Housing": "Impermeable Housing",
+  "Cloud Infrastructure::MQTT Broker": "MQTT Broker",
+  "Cloud Infrastructure::Node-RED Server": "Node-RED Server",
+  "Visualization Layer::System Operator": "System Operator",
+  "Visualization Layer::GMC Visualization System": "GMC Visualization System"
+ },
+ "notes": []
+}

@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Gateway device (host)",
+  "Sensor network (external)",
+  "Gateway device (host)::AssetService",
+  "Gateway device (host)::Kura ModBus driver",
+  "Gateway device (host)::Kura Thingsboard Gateway bundle",
+  "Gateway device (host)::ResinOS",
+  "Gateway device (host)::Agile-stack",
+  "Gateway device (host)::Eclipse Kura",
+  "Gateway device (host)::ChannelRecord",
+  "Gateway device (host)::OPC UA Driver",
+  "Sensor network (external)::ESP8266/ESP32 sensor nodes"
+ ],
+ "entity_nodes": [
+  "Gateway device (host)::AssetService",
+  "Gateway device (host)::Kura ModBus driver",
+  "Gateway device (host)::Kura Thingsboard Gateway bundle",
+  "Gateway device (host)::ResinOS",
+  "Gateway device (host)::Agile-stack",
+  "Gateway device (host)::Eclipse Kura",
+  "Gateway device (host)::ChannelRecord",
+  "Gateway device (host)::OPC UA Driver",
+  "Sensor network (external)::ESP8266/ESP32 sensor nodes"
+ ],
+ "grouping_nodes": [
+  "Gateway device (host)",
+  "Sensor network (external)"
+ ],
+ "edges": [
+  [
+   "Gateway device (host)::Agile-stack",
+   "Gateway device (host)::Eclipse Kura"
+  ],
+  [
+   "Gateway device (host)::AssetService",
+   "Gateway device (host)::Kura Thingsboard Gateway bundle"
+  ],
+  [
+   "Gateway device (host)::Kura Thingsboard Gateway bundle",
+   "Gateway device (host)::Kura ModBus driver"
+  ],
+  [
+   "Gateway device (host)::Kura Thingsboard Gateway bundle",
+   "Gateway device (host)::OPC UA Driver"
+  ],
+  [
+   "Gateway device (host)::Kura Thingsboard Gateway bundle",
+   "Sensor network (external)::ESP8266/ESP32 sensor nodes"
+  ],
+  [
+   "Gateway device (host)::ResinOS",
+   "Gateway device (host)::Agile-stack"
+  ],
+  [
+   "Gateway device (host)::ResinOS",
+   "Sensor network (external)::ESP8266/ESP32 sensor nodes"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Gateway device (host)": "Gateway device (host)",
+  "Sensor network (external)": "Sensor network (external)",
+  "Gateway device (host)::AssetService": "AssetService",
+  "Gateway device (host)::Kura ModBus driver": "Kura ModBus driver",
+  "Gateway device (host)::Kura Thingsboard Gateway bundle": "Kura Thingsboard Gateway bundle",
+  "Gateway device (host)::ResinOS": "ResinOS",
+  "Gateway device (host)::Agile-stack": "Agile-stack",
+  "Gateway device (host)::Eclipse Kura": "Eclipse Kura",
+  "Gateway device (host)::ChannelRecord": "ChannelRecord",
+  "Gateway device (host)::OPC UA Driver": "OPC UA Driver",
+  "Sensor network (external)::ESP8266/ESP32 sensor nodes": "ESP8266/ESP32 sensor nodes"
+ },
+ "notes": []
+}

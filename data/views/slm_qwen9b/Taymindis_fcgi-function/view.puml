@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+hide empty members
+class "ffunc_main" as E1 <<function>>
+class "postProfile" as E2 <<function>>
+class "ffunc_thread_worker" as E5 <<function>>
+class "handle_request" as E6 <<function>>
+class "ffunc_write_out" as E7 <<function>>
+class "ffunc_parse_function" as E8 <<function>>
+class "getProfile" as E9 <<function>>
+class "postError" as E10 <<function>>
+E2 ..> E5 : <<use>>
+E2 ..> E1 : <<use>>
+E6 ..> E2 : dispatches
+E6 ..> E9 : dispatches
+E6 ..> E10 : dispatches
+E6 ..> E7 : <<call>>
+E1 ..> E8 : <<call>>
+@enduml

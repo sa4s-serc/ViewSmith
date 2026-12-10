@@ -1,0 +1,72 @@
+{
+ "key": "leekoko_Java-Web",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 23,
+ "summary_chunks": 286,
+ "summary_adapted": [
+  "23 chunks of 50000 words split into 286 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 294,
+ "summary_seconds": 46711.519,
+ "summary_prompt_tokens": 9745884,
+ "summary_completion_tokens": 411169,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 8526.213,
+ "codegen_prompt_tokens": 62150,
+ "codegen_completion_tokens": 4188,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/leekoko_Java-Web/attempt_1.py\", line 31\n    with Cluster(\"Web Container Cluster (Tomcat 8.0.30)\")\n                                                         ^\nSyntaxError: expected ':'\n",
+   "prompt_tokens": 19761,
+   "completion_tokens": 1062,
+   "seconds": 2698.29
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/leekoko_Java-Web/attempt_2.py\", line 57\n    TomcatNode1 <--> ShiroInstance\n                  ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20952,
+   "completion_tokens": 1553,
+   "seconds": 2885.138
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/leekoko_Java-Web/attempt_3.py\", line 59\n    TomcatNode1 <--> ShiroInstance\n                  ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21437,
+   "completion_tokens": 1573,
+   "seconds": 2942.785
+  }
+ ]
+}

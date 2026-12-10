@@ -1,0 +1,71 @@
+{
+ "key": "jsarcher_zilgraph",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 3,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 4,
+ "summary_seconds": 14711.245,
+ "summary_prompt_tokens": 86816,
+ "summary_completion_tokens": 6345,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6261.884,
+ "codegen_prompt_tokens": 60769,
+ "codegen_completion_tokens": 2301,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jsarcher_zilgraph/attempt_1.py\", line 3, in <module>\n    from diagrams.onprem.database import Elasticsearch, MongoDB, MySQL\nImportError: cannot import name 'Elasticsearch' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 19633,
+   "completion_tokens": 757,
+   "seconds": 3165.172
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jsarcher_zilgraph/attempt_2.py\", line 3, in <module>\n    from diagrams.onprem.database import Elasticsearch, MongoDB\nImportError: cannot import name 'Elasticsearch' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 20567,
+   "completion_tokens": 761,
+   "seconds": 1781.686
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jsarcher_zilgraph/attempt_3.py\", line 3, in <module>\n    from diagrams.onprem.database import Database, DocumentStore\nImportError: cannot import name 'Database' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py). Did you mean: '_Database'?\n",
+   "prompt_tokens": 20569,
+   "completion_tokens": 783,
+   "seconds": 1315.026
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes and edges are labeled and readable, but the nesting is confusing (Client Application and Web Client sit inside Data Serving inside Map Visualization inside the ETL Pipeline), edges leave from group borders rather than specific nodes, and Comparison Tool and Web Client are unconnected."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth (whose labels are not rendered) shows about fourteen nodes in a left-to-right pipeline: a source group feeding a three-node group, a long chain of five or six nodes in a nested group, a two-node sub-group, and a separate two-node group receiving three edges. The generated diagram has only eight nodes and a different set of connections, so most nodes and the sequential chain are missing."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Node styles are mixed (person icons beside rounded boxes) and the structure does not match the ground truth: there is no linear multi-stage chain or separate output group, and the group nesting and edge topology differ substantially."
+  }
+}

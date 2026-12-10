@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  "Control Plane",
+  "Data Plane",
+  "Policy Enforcement",
+  "Control Plane::FabricGateway CRD Core Configuration",
+  "Control Plane::Gateway Operator",
+  "Control Plane::Validation Webhooks",
+  "Control Plane::StackSets",
+  "Data Plane::Ingress Resources",
+  "Data Plane::Skipper Routes",
+  "Data Plane::Zalando IAM",
+  "Policy Enforcement::Authentication",
+  "Policy Enforcement::Authorization",
+  "Policy Enforcement::Rate Limiting",
+  "Policy Enforcement::CORS",
+  "E2E Tests",
+  "Documentation (MkDocs)"
+ ],
+ "entity_nodes": [
+  "Control Plane::FabricGateway CRD Core Configuration",
+  "Control Plane::Gateway Operator",
+  "Control Plane::Validation Webhooks",
+  "Control Plane::StackSets",
+  "Data Plane::Ingress Resources",
+  "Data Plane::Skipper Routes",
+  "Data Plane::Zalando IAM",
+  "Policy Enforcement::Authentication",
+  "Policy Enforcement::Authorization",
+  "Policy Enforcement::Rate Limiting",
+  "Policy Enforcement::CORS",
+  "E2E Tests",
+  "Documentation (MkDocs)"
+ ],
+ "grouping_nodes": [
+  "Control Plane",
+  "Data Plane",
+  "Policy Enforcement"
+ ],
+ "edges": [
+  [
+   "Control Plane::FabricGateway CRD Core Configuration",
+   "Control Plane::Gateway Operator"
+  ],
+  [
+   "Control Plane::Gateway Operator",
+   "Data Plane::Ingress Resources"
+  ],
+  [
+   "Control Plane::Gateway Operator",
+   "Data Plane::Skipper Routes"
+  ],
+  [
+   "Control Plane::StackSets",
+   "Control Plane::Gateway Operator"
+  ],
+  [
+   "Control Plane::Validation Webhooks",
+   "Control Plane::FabricGateway CRD Core Configuration"
+  ],
+  [
+   "Data Plane::Ingress Resources",
+   "Data Plane::Skipper Routes"
+  ],
+  [
+   "Data Plane::Skipper Routes",
+   "Data Plane::Zalando IAM"
+  ],
+  [
+   "Data Plane::Skipper Routes",
+   "Policy Enforcement::Authentication"
+  ],
+  [
+   "E2E Tests",
+   "Control Plane::FabricGateway CRD Core Configuration"
+  ],
+  [
+   "E2E Tests",
+   "Data Plane::Skipper Routes"
+  ],
+  [
+   "Policy Enforcement::Authentication",
+   "Policy Enforcement::Authorization"
+  ],
+  [
+   "Policy Enforcement::Authorization",
+   "Policy Enforcement::Rate Limiting"
+  ],
+  [
+   "Policy Enforcement::Rate Limiting",
+   "Policy Enforcement::CORS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Control Plane": "Control Plane",
+  "Data Plane": "Data Plane",
+  "Policy Enforcement": "Policy Enforcement",
+  "Control Plane::FabricGateway CRD Core Configuration": "FabricGateway CRD Core Configuration",
+  "Control Plane::Gateway Operator": "Gateway Operator",
+  "Control Plane::Validation Webhooks": "Validation Webhooks",
+  "Control Plane::StackSets": "StackSets",
+  "Data Plane::Ingress Resources": "Ingress Resources",
+  "Data Plane::Skipper Routes": "Skipper Routes",
+  "Data Plane::Zalando IAM": "Zalando IAM",
+  "Policy Enforcement::Authentication": "Authentication",
+  "Policy Enforcement::Authorization": "Authorization",
+  "Policy Enforcement::Rate Limiting": "Rate Limiting",
+  "Policy Enforcement::CORS": "CORS",
+  "E2E Tests": "E2E Tests",
+  "Documentation (MkDocs)": "Documentation (MkDocs)"
+ },
+ "notes": []
+}

@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "CSV Reader Lambda",
+  "SQS",
+  "DynamoDB",
+  "API Gateway",
+  "Custom Auth Lambda",
+  "BinDB Consumer Lambda",
+  "User/Client"
+ ],
+ "entity_nodes": [
+  "CSV Reader Lambda",
+  "SQS",
+  "DynamoDB",
+  "API Gateway",
+  "Custom Auth Lambda",
+  "BinDB Consumer Lambda",
+  "User/Client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "Custom Auth Lambda"
+  ],
+  [
+   "BinDB Consumer Lambda",
+   "DynamoDB"
+  ],
+  [
+   "CSV Reader Lambda",
+   "SQS"
+  ],
+  [
+   "Custom Auth Lambda",
+   "CSV Reader Lambda"
+  ],
+  [
+   "SQS",
+   "BinDB Consumer Lambda"
+  ],
+  [
+   "User/Client",
+   "API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CSV Reader Lambda": "CSV Reader Lambda",
+  "SQS": "SQS",
+  "DynamoDB": "DynamoDB",
+  "API Gateway": "API Gateway",
+  "Custom Auth Lambda": "Custom Auth Lambda",
+  "BinDB Consumer Lambda": "BinDB Consumer Lambda",
+  "User/Client": "User/Client"
+ },
+ "notes": []
+}

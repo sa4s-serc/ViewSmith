@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "PlugIt framework",
+  "External platform",
+  "Actors",
+  "PlugIt framework::PlugIt Proxy (API Gateway)",
+  "PlugIt framework::PlugIt Service",
+  "PlugIt framework::Service Data Store (SQLite)",
+  "PlugIt framework::Proxy Data Store (PostgreSQL)",
+  "External platform::EBU.io Platform",
+  "External platform::Email Notifications",
+  "Actors::Users"
+ ],
+ "entity_nodes": [
+  "PlugIt framework::PlugIt Proxy (API Gateway)",
+  "PlugIt framework::PlugIt Service",
+  "PlugIt framework::Service Data Store (SQLite)",
+  "PlugIt framework::Proxy Data Store (PostgreSQL)",
+  "External platform::EBU.io Platform",
+  "External platform::Email Notifications",
+  "Actors::Users"
+ ],
+ "grouping_nodes": [
+  "PlugIt framework",
+  "External platform",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "Actors::Users",
+   "PlugIt framework::PlugIt Proxy (API Gateway)"
+  ],
+  [
+   "PlugIt framework::PlugIt Proxy (API Gateway)",
+   "External platform::EBU.io Platform"
+  ],
+  [
+   "PlugIt framework::PlugIt Proxy (API Gateway)",
+   "External platform::Email Notifications"
+  ],
+  [
+   "PlugIt framework::PlugIt Proxy (API Gateway)",
+   "PlugIt framework::Proxy Data Store (PostgreSQL)"
+  ],
+  [
+   "PlugIt framework::PlugIt Proxy (API Gateway)",
+   "PlugIt framework::Service Data Store (SQLite)"
+  ],
+  [
+   "PlugIt framework::PlugIt Service",
+   "External platform::EBU.io Platform"
+  ],
+  [
+   "PlugIt framework::PlugIt Service",
+   "External platform::Email Notifications"
+  ],
+  [
+   "PlugIt framework::PlugIt Service",
+   "PlugIt framework::PlugIt Proxy (API Gateway)"
+  ],
+  [
+   "PlugIt framework::PlugIt Service",
+   "PlugIt framework::Proxy Data Store (PostgreSQL)"
+  ],
+  [
+   "PlugIt framework::PlugIt Service",
+   "PlugIt framework::Service Data Store (SQLite)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "PlugIt framework": "PlugIt framework",
+  "External platform": "External platform",
+  "Actors": "Actors",
+  "PlugIt framework::PlugIt Proxy (API Gateway)": "PlugIt Proxy (API Gateway)",
+  "PlugIt framework::PlugIt Service": "PlugIt Service",
+  "PlugIt framework::Service Data Store (SQLite)": "Service Data Store (SQLite)",
+  "PlugIt framework::Proxy Data Store (PostgreSQL)": "Proxy Data Store (PostgreSQL)",
+  "External platform::EBU.io Platform": "EBU.io Platform",
+  "External platform::Email Notifications": "Email Notifications",
+  "Actors::Users": "Users"
+ },
+ "notes": []
+}

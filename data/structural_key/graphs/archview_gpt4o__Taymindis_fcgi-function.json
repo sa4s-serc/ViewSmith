@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "FastCGI Middleware",
+  "Application Logic",
+  "Deployment",
+  "Nginx",
+  "Apache",
+  "FastCGI Middleware::FastCGI",
+  "FastCGI Middleware::Function Mapping (ffunc_config_t)",
+  "FastCGI Middleware::Multi-threading",
+  "Application Logic::C Function Handlers",
+  "Application Logic::C++ Function Handlers",
+  "Deployment::Docker",
+  "Deployment::CMake",
+  "README.md",
+  "DockerExample/*"
+ ],
+ "entity_nodes": [
+  "Nginx",
+  "Apache",
+  "FastCGI Middleware::FastCGI",
+  "FastCGI Middleware::Function Mapping (ffunc_config_t)",
+  "FastCGI Middleware::Multi-threading",
+  "Application Logic::C Function Handlers",
+  "Application Logic::C++ Function Handlers",
+  "Deployment::Docker",
+  "Deployment::CMake",
+  "README.md",
+  "DockerExample/*"
+ ],
+ "grouping_nodes": [
+  "FastCGI Middleware",
+  "Application Logic",
+  "Deployment"
+ ],
+ "edges": [
+  [
+   "Apache",
+   "FastCGI Middleware::FastCGI"
+  ],
+  [
+   "Deployment::CMake",
+   "Application Logic::C Function Handlers"
+  ],
+  [
+   "Deployment::CMake",
+   "Application Logic::C++ Function Handlers"
+  ],
+  [
+   "Deployment::Docker",
+   "FastCGI Middleware::FastCGI"
+  ],
+  [
+   "FastCGI Middleware::FastCGI",
+   "Application Logic::C Function Handlers"
+  ],
+  [
+   "FastCGI Middleware::FastCGI",
+   "Application Logic::C++ Function Handlers"
+  ],
+  [
+   "FastCGI Middleware::FastCGI",
+   "FastCGI Middleware::Function Mapping (ffunc_config_t)"
+  ],
+  [
+   "FastCGI Middleware::FastCGI",
+   "FastCGI Middleware::Multi-threading"
+  ],
+  [
+   "Nginx",
+   "FastCGI Middleware::FastCGI"
+  ],
+  [
+   "README.md",
+   "DockerExample/*"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "FastCGI Middleware": "FastCGI Middleware",
+  "Application Logic": "Application Logic",
+  "Deployment": "Deployment",
+  "Nginx": "Nginx",
+  "Apache": "Apache",
+  "FastCGI Middleware::FastCGI": "FastCGI",
+  "FastCGI Middleware::Function Mapping (ffunc_config_t)": "Function Mapping (ffunc_config_t)",
+  "FastCGI Middleware::Multi-threading": "Multi-threading",
+  "Application Logic::C Function Handlers": "C Function Handlers",
+  "Application Logic::C++ Function Handlers": "C++ Function Handlers",
+  "Deployment::Docker": "Docker",
+  "Deployment::CMake": "CMake",
+  "README.md": "README.md",
+  "DockerExample/*": "DockerExample/*"
+ },
+ "notes": []
+}

@@ -1,0 +1,102 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Account Service",
+  "Kubernetes Cluster::Athlete",
+  "Kubernetes Cluster::View Test Results Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service",
+  "Kubernetes Cluster::API Gateway (Nginx)",
+  "Kubernetes Cluster::Auth Service",
+  "Kubernetes Cluster::React Frontend",
+  "Tester",
+  "Admin",
+  "DynamoDB (Schedules)",
+  "WADA"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster::Account Service",
+  "Kubernetes Cluster::Athlete",
+  "Kubernetes Cluster::View Test Results Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service",
+  "Kubernetes Cluster::API Gateway (Nginx)",
+  "Kubernetes Cluster::Auth Service",
+  "Kubernetes Cluster::React Frontend",
+  "Tester",
+  "Admin",
+  "DynamoDB (Schedules)",
+  "WADA"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster"
+ ],
+ "edges": [
+  [
+   "Kubernetes Cluster::API Gateway (Nginx)",
+   "Kubernetes Cluster::Auth Service"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway (Nginx)",
+   "Kubernetes Cluster::Schedule Athlete Test Service"
+  ],
+  [
+   "Kubernetes Cluster::Account Service",
+   "DynamoDB (Schedules)"
+  ],
+  [
+   "Kubernetes Cluster::Account Service",
+   "WADA"
+  ],
+  [
+   "Kubernetes Cluster::Athlete",
+   "Kubernetes Cluster::Account Service"
+  ],
+  [
+   "Kubernetes Cluster::Auth Service",
+   "WADA"
+  ],
+  [
+   "Kubernetes Cluster::React Frontend",
+   "Kubernetes Cluster::API Gateway (Nginx)"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "DynamoDB (Schedules)"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "Kubernetes Cluster::Account Service"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "Kubernetes Cluster::Athlete"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "WADA"
+  ],
+  [
+   "Kubernetes Cluster::View Test Results Service",
+   "WADA"
+  ],
+  [
+   "Tester",
+   "Kubernetes Cluster::React Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Account Service": "Account Service",
+  "Kubernetes Cluster::Athlete": "Athlete",
+  "Kubernetes Cluster::View Test Results Service": "View Test Results Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service": "Schedule Athlete Test Service",
+  "Kubernetes Cluster::API Gateway (Nginx)": "API Gateway (Nginx)",
+  "Kubernetes Cluster::Auth Service": "Auth Service",
+  "Kubernetes Cluster::React Frontend": "React Frontend",
+  "Tester": "Tester",
+  "Admin": "Admin",
+  "DynamoDB (Schedules)": "DynamoDB (Schedules)",
+  "WADA": "WADA"
+ },
+ "notes": []
+}

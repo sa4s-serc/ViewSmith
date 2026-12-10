@@ -1,0 +1,70 @@
+{
+ "key": "AmnisIO_AmnisIO",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5212.846,
+ "summary_prompt_tokens": 5506,
+ "summary_completion_tokens": 1790,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4748.308,
+ "codegen_prompt_tokens": 59867,
+ "codegen_completion_tokens": 3706,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/AmnisIO_AmnisIO/attempt_1.py\", line 3, in <module>\n    graph = Digraph(\n            ^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: BaseGraph.__init__() got an unexpected keyword argument 'description'\n",
+   "prompt_tokens": 19020,
+   "completion_tokens": 1128,
+   "seconds": 2026.897
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/AmnisIO_AmnisIO/attempt_2.py\", line 132, in <module>\n    graph.edge(dev, rivulet, label=\"imports\", color=\"#2E86C1\", style=\"solid\", arrowhead=\"vee\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20327,
+   "completion_tokens": 1195,
+   "seconds": 2090.807
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/AmnisIO_AmnisIO/attempt_3.py\", line 144, in <module>\n    graph.edge(dev, rivulet, label=\"imports\", color=\"#2E86C1\", style=\"solid\", arrowhead=\"vee\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20520,
+   "completion_tokens": 1383,
+   "seconds": 630.604
+  }
+ ]
+}

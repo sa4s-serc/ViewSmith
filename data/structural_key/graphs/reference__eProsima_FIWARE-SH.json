@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "User Application (pub/sub pattern)::publisher",
+  "User Application (pub/sub pattern)::subscriber",
+  "System Handle (pub/sub)::subscriber",
+  "System Handle (pub/sub)::publisher",
+  "User Application (services pattern)::client",
+  "User Application (services pattern)::server",
+  "System Handle (services)::server",
+  "System Handle (services)::client",
+  "Integration Service Core::XTYPES",
+  "User Application (pub/sub pattern)",
+  "System Handle (pub/sub)",
+  "User Application (services pattern)",
+  "System Handle (services)",
+  "Integration Service Core"
+ ],
+ "entity_nodes": [
+  "User Application (pub/sub pattern)::publisher",
+  "User Application (pub/sub pattern)::subscriber",
+  "System Handle (pub/sub)::subscriber",
+  "System Handle (pub/sub)::publisher",
+  "User Application (services pattern)::client",
+  "User Application (services pattern)::server",
+  "System Handle (services)::server",
+  "System Handle (services)::client",
+  "Integration Service Core::XTYPES"
+ ],
+ "grouping_nodes": [
+  "User Application (pub/sub pattern)",
+  "System Handle (pub/sub)",
+  "User Application (services pattern)",
+  "System Handle (services)",
+  "Integration Service Core"
+ ],
+ "edges": [
+  [
+   "Integration Service Core",
+   "System Handle (pub/sub)::publisher"
+  ],
+  [
+   "Integration Service Core",
+   "System Handle (services)::client"
+  ],
+  [
+   "Integration Service Core",
+   "System Handle (services)::server"
+  ],
+  [
+   "System Handle (pub/sub)::publisher",
+   "User Application (pub/sub pattern)::subscriber"
+  ],
+  [
+   "System Handle (pub/sub)::subscriber",
+   "Integration Service Core"
+  ],
+  [
+   "System Handle (services)::client",
+   "Integration Service Core"
+  ],
+  [
+   "System Handle (services)::client",
+   "User Application (services pattern)::server"
+  ],
+  [
+   "System Handle (services)::server",
+   "Integration Service Core"
+  ],
+  [
+   "System Handle (services)::server",
+   "User Application (services pattern)::client"
+  ],
+  [
+   "User Application (pub/sub pattern)::publisher",
+   "System Handle (pub/sub)::subscriber"
+  ],
+  [
+   "User Application (services pattern)::client",
+   "System Handle (services)::server"
+  ],
+  [
+   "User Application (services pattern)::server",
+   "System Handle (services)::client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User Application (pub/sub pattern)::publisher": "publisher",
+  "User Application (pub/sub pattern)::subscriber": "subscriber",
+  "System Handle (pub/sub)::subscriber": "subscriber",
+  "System Handle (pub/sub)::publisher": "publisher",
+  "User Application (services pattern)::client": "client",
+  "User Application (services pattern)::server": "server",
+  "System Handle (services)::server": "server",
+  "System Handle (services)::client": "client",
+  "Integration Service Core::XTYPES": "XTYPES",
+  "User Application (pub/sub pattern)": "User Application (pub/sub pattern)",
+  "System Handle (pub/sub)": "System Handle (pub/sub)",
+  "User Application (services pattern)": "User Application (services pattern)",
+  "System Handle (services)": "System Handle (services)",
+  "Integration Service Core": "Integration Service Core"
+ },
+ "notes": []
+}

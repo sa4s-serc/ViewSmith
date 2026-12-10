@@ -1,0 +1,149 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Core Services",
+  "Application Layer::Database Layer",
+  "Development & Operations",
+  "Development & Operations::CI/CD",
+  "Development & Operations::Monitoring",
+  "Development & Operations::Infrastructure",
+  "User",
+  "Frontend Layer::Nginx",
+  "Frontend Layer::VuePress",
+  "Application Layer::Core Services::BTCPay Server",
+  "Application Layer::Core Services::NBXplorer",
+  "Application Layer::Core Services::Bitcoin Core",
+  "Application Layer::Core Services::LND",
+  "Application Layer::Database Layer::PostgreSQL",
+  "Application Layer::Database Layer::MongoDB",
+  "Development & Operations::CI/CD::Jenkins",
+  "Development & Operations::CI/CD::Git",
+  "Development & Operations::Monitoring::Prometheus",
+  "Development & Operations::Monitoring::Grafana",
+  "Development & Operations::Monitoring::Loki",
+  "Development & Operations::Infrastructure::Docker",
+  "Development & Operations::Infrastructure::Terraform",
+  "Development & Operations::Infrastructure::Airflow"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend Layer::Nginx",
+  "Frontend Layer::VuePress",
+  "Application Layer::Core Services::BTCPay Server",
+  "Application Layer::Core Services::NBXplorer",
+  "Application Layer::Core Services::Bitcoin Core",
+  "Application Layer::Core Services::LND",
+  "Application Layer::Database Layer::PostgreSQL",
+  "Application Layer::Database Layer::MongoDB",
+  "Development & Operations::CI/CD::Jenkins",
+  "Development & Operations::CI/CD::Git",
+  "Development & Operations::Monitoring::Prometheus",
+  "Development & Operations::Monitoring::Grafana",
+  "Development & Operations::Monitoring::Loki",
+  "Development & Operations::Infrastructure::Docker",
+  "Development & Operations::Infrastructure::Terraform",
+  "Development & Operations::Infrastructure::Airflow"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Core Services",
+  "Application Layer::Database Layer",
+  "Development & Operations",
+  "Development & Operations::CI/CD",
+  "Development & Operations::Monitoring",
+  "Development & Operations::Infrastructure"
+ ],
+ "edges": [
+  [
+   "Application Layer::Core Services::BTCPay Server",
+   "Application Layer::Core Services::LND"
+  ],
+  [
+   "Application Layer::Core Services::BTCPay Server",
+   "Application Layer::Core Services::NBXplorer"
+  ],
+  [
+   "Application Layer::Core Services::BTCPay Server",
+   "Application Layer::Database Layer::MongoDB"
+  ],
+  [
+   "Application Layer::Core Services::BTCPay Server",
+   "Application Layer::Database Layer::PostgreSQL"
+  ],
+  [
+   "Application Layer::Core Services::NBXplorer",
+   "Application Layer::Core Services::Bitcoin Core"
+  ],
+  [
+   "Development & Operations::CI/CD::Jenkins",
+   "Development & Operations::CI/CD::Git"
+  ],
+  [
+   "Development & Operations::CI/CD::Jenkins",
+   "Development & Operations::Infrastructure::Docker"
+  ],
+  [
+   "Development & Operations::Infrastructure::Airflow",
+   "Application Layer::Core Services::BTCPay Server"
+  ],
+  [
+   "Development & Operations::Infrastructure::Terraform",
+   "Development & Operations::Infrastructure::Docker"
+  ],
+  [
+   "Development & Operations::Monitoring::Loki",
+   "Application Layer::Core Services::BTCPay Server"
+  ],
+  [
+   "Development & Operations::Monitoring::Prometheus",
+   "Application Layer::Core Services::BTCPay Server"
+  ],
+  [
+   "Development & Operations::Monitoring::Prometheus",
+   "Development & Operations::Monitoring::Grafana"
+  ],
+  [
+   "Frontend Layer::Nginx",
+   "Frontend Layer::VuePress"
+  ],
+  [
+   "Frontend Layer::VuePress",
+   "Application Layer::Core Services::BTCPay Server"
+  ],
+  [
+   "User",
+   "Frontend Layer::Nginx"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Application Layer": "Application Layer",
+  "Application Layer::Core Services": "Core Services",
+  "Application Layer::Database Layer": "Database Layer",
+  "Development & Operations": "Development & Operations",
+  "Development & Operations::CI/CD": "CI/CD",
+  "Development & Operations::Monitoring": "Monitoring",
+  "Development & Operations::Infrastructure": "Infrastructure",
+  "User": "User",
+  "Frontend Layer::Nginx": "Nginx",
+  "Frontend Layer::VuePress": "VuePress",
+  "Application Layer::Core Services::BTCPay Server": "BTCPay Server",
+  "Application Layer::Core Services::NBXplorer": "NBXplorer",
+  "Application Layer::Core Services::Bitcoin Core": "Bitcoin Core",
+  "Application Layer::Core Services::LND": "LND",
+  "Application Layer::Database Layer::PostgreSQL": "PostgreSQL",
+  "Application Layer::Database Layer::MongoDB": "MongoDB",
+  "Development & Operations::CI/CD::Jenkins": "Jenkins",
+  "Development & Operations::CI/CD::Git": "Git",
+  "Development & Operations::Monitoring::Prometheus": "Prometheus",
+  "Development & Operations::Monitoring::Grafana": "Grafana",
+  "Development & Operations::Monitoring::Loki": "Loki",
+  "Development & Operations::Infrastructure::Docker": "Docker",
+  "Development & Operations::Infrastructure::Terraform": "Terraform",
+  "Development & Operations::Infrastructure::Airflow": "Airflow"
+ },
+ "notes": []
+}

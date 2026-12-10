@@ -1,0 +1,72 @@
+{
+ "key": "leekoko_Java-Web",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 23,
+ "summary_chunks": 286,
+ "summary_adapted": [
+  "23 chunks of 50000 words split into 286 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 294,
+ "summary_seconds": 40677.186,
+ "summary_prompt_tokens": 9763282,
+ "summary_completion_tokens": 428812,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6051.256,
+ "codegen_prompt_tokens": 62021,
+ "codegen_completion_tokens": 3498,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leekoko_Java-Web/attempt_1.py\", line 72\n    diagram += Client(\"Browser\") -> app_cluster\n                                 ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19983,
+   "completion_tokens": 706,
+   "seconds": 1646.694
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leekoko_Java-Web/attempt_2.py\", line 58\n    external_lb -> nginx\n                ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20803,
+   "completion_tokens": 1136,
+   "seconds": 1957.354
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leekoko_Java-Web/attempt_3.py\", line 71\n    browser -> external_lb\n            ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21235,
+   "completion_tokens": 1656,
+   "seconds": 2447.208
+  }
+ ]
+}

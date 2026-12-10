@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  "nginx-lb",
+  "redis",
+  "mysql",
+  "eureka-server",
+  "authentication-service",
+  "api-gateway",
+  "kafka"
+ ],
+ "entity_nodes": [
+  "nginx-lb",
+  "redis",
+  "mysql",
+  "eureka-server",
+  "authentication-service",
+  "api-gateway",
+  "kafka"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "api-gateway",
+   "authentication-service"
+  ],
+  [
+   "api-gateway",
+   "kafka"
+  ],
+  [
+   "api-gateway",
+   "redis"
+  ],
+  [
+   "authentication-service",
+   "api-gateway"
+  ],
+  [
+   "authentication-service",
+   "redis"
+  ],
+  [
+   "eureka-server",
+   "authentication-service"
+  ],
+  [
+   "kafka",
+   "api-gateway"
+  ],
+  [
+   "kafka",
+   "authentication-service"
+  ],
+  [
+   "mysql",
+   "authentication-service"
+  ],
+  [
+   "nginx-lb",
+   "api-gateway"
+  ],
+  [
+   "redis",
+   "authentication-service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "nginx-lb": "nginx-lb",
+  "redis": "redis",
+  "mysql": "mysql",
+  "eureka-server": "eureka-server",
+  "authentication-service": "authentication-service",
+  "api-gateway": "api-gateway",
+  "kafka": "kafka"
+ },
+ "notes": []
+}

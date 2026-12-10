@@ -1,0 +1,72 @@
+{
+ "key": "serverdevcamp_camp4_quadcore",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 6,
+ "summary_chunks": 92,
+ "summary_adapted": [
+  "6 chunks of 50000 words split into 92 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 95,
+ "summary_seconds": 8767.883,
+ "summary_prompt_tokens": 2705806,
+ "summary_completion_tokens": 120411,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1046.386,
+ "codegen_prompt_tokens": 73785,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21758,
+   "completion_tokens": 4096,
+   "seconds": 504.097
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_2.py\", line 2, in <module>\n    from diagrams.aws.compute import EC2, ELB, EC2ContainerService, EKS, Lambda\nImportError: cannot import name 'ELB' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py). Did you mean: 'EB'?\n",
+   "prompt_tokens": 25972,
+   "completion_tokens": 4096,
+   "seconds": 308.816
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26055,
+   "completion_tokens": 4096,
+   "seconds": 233.473
+  }
+ ]
+}

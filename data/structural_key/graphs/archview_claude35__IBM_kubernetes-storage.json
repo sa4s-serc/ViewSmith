@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "Documentation Layer",
+  "Application Layer",
+  "Storage Layer",
+  "CI/CD Layer",
+  "Documentation Layer::MkDocs Site Configuration & Content",
+  "Documentation Layer::Lab Guides (Lab 0-7)",
+  "Documentation Layer::Admin Guide",
+  "Application Layer::Guestbook App (Node.js)",
+  "Application Layer::Deployment YAMLs",
+  "Storage Layer::IBM Cloud Block Storage",
+  "Storage Layer::IBM Cloud File Storage",
+  "Storage Layer::IBM Cloud Object Storage",
+  "Storage Layer::Portworx SDS",
+  "CI/CD Layer::Travis CI (Markdown Lint)",
+  "CI/CD Layer::GitHub Actions (Build & Deploy)"
+ ],
+ "entity_nodes": [
+  "Documentation Layer::MkDocs Site Configuration & Content",
+  "Documentation Layer::Lab Guides (Lab 0-7)",
+  "Documentation Layer::Admin Guide",
+  "Application Layer::Guestbook App (Node.js)",
+  "Application Layer::Deployment YAMLs",
+  "Storage Layer::IBM Cloud Block Storage",
+  "Storage Layer::IBM Cloud File Storage",
+  "Storage Layer::IBM Cloud Object Storage",
+  "Storage Layer::Portworx SDS",
+  "CI/CD Layer::Travis CI (Markdown Lint)",
+  "CI/CD Layer::GitHub Actions (Build & Deploy)"
+ ],
+ "grouping_nodes": [
+  "Documentation Layer",
+  "Application Layer",
+  "Storage Layer",
+  "CI/CD Layer"
+ ],
+ "edges": [
+  [
+   "Application Layer::Deployment YAMLs",
+   "Application Layer::Guestbook App (Node.js)"
+  ],
+  [
+   "Application Layer::Guestbook App (Node.js)",
+   "Storage Layer::IBM Cloud Block Storage"
+  ],
+  [
+   "Application Layer::Guestbook App (Node.js)",
+   "Storage Layer::IBM Cloud File Storage"
+  ],
+  [
+   "Application Layer::Guestbook App (Node.js)",
+   "Storage Layer::IBM Cloud Object Storage"
+  ],
+  [
+   "Application Layer::Guestbook App (Node.js)",
+   "Storage Layer::Portworx SDS"
+  ],
+  [
+   "CI/CD Layer::GitHub Actions (Build & Deploy)",
+   "Documentation Layer::MkDocs Site Configuration & Content"
+  ],
+  [
+   "CI/CD Layer::Travis CI (Markdown Lint)",
+   "Documentation Layer::MkDocs Site Configuration & Content"
+  ],
+  [
+   "Documentation Layer::Lab Guides (Lab 0-7)",
+   "Application Layer::Guestbook App (Node.js)"
+  ],
+  [
+   "Documentation Layer::MkDocs Site Configuration & Content",
+   "Documentation Layer::Admin Guide"
+  ],
+  [
+   "Documentation Layer::MkDocs Site Configuration & Content",
+   "Documentation Layer::Lab Guides (Lab 0-7)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Documentation Layer": "Documentation Layer",
+  "Application Layer": "Application Layer",
+  "Storage Layer": "Storage Layer",
+  "CI/CD Layer": "CI/CD Layer",
+  "Documentation Layer::MkDocs Site Configuration & Content": "MkDocs Site Configuration & Content",
+  "Documentation Layer::Lab Guides (Lab 0-7)": "Lab Guides (Lab 0-7)",
+  "Documentation Layer::Admin Guide": "Admin Guide",
+  "Application Layer::Guestbook App (Node.js)": "Guestbook App (Node.js)",
+  "Application Layer::Deployment YAMLs": "Deployment YAMLs",
+  "Storage Layer::IBM Cloud Block Storage": "IBM Cloud Block Storage",
+  "Storage Layer::IBM Cloud File Storage": "IBM Cloud File Storage",
+  "Storage Layer::IBM Cloud Object Storage": "IBM Cloud Object Storage",
+  "Storage Layer::Portworx SDS": "Portworx SDS",
+  "CI/CD Layer::Travis CI (Markdown Lint)": "Travis CI (Markdown Lint)",
+  "CI/CD Layer::GitHub Actions (Build & Deploy)": "GitHub Actions (Build & Deploy)"
+ },
+ "notes": []
+}

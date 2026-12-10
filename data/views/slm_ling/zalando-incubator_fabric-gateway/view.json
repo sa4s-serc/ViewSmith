@@ -1,0 +1,537 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Kubernetes Deployment",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "CRD Schema Validation",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Metacontroller",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Feature Flags",
+   "kind": "technology",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Gateway Operator Service",
+   "kind": "server",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Fabric Gateway CRD",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Skipper Router",
+   "kind": "server",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Admission Controller",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Test Application",
+   "kind": "server",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "StackSet",
+   "kind": "external_service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Rate Limiting",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Authentication",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Authorization",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Service Whitelisting",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "c16",
+   "name": "Plaintext Request Rejection",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "control_flow",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "manages",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "derives list of ingress resources to",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "controls TLS, keystore, and other",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "validates ingress resources against",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "handles validation and admission control",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "defines the custom resource for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "routes HTTP requests to backend services",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "deployment stack for testing the",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "kind": "uses",
+   "label": "generates version-specific hosts for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 14,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "kind": "uses",
+   "label": "handles authentication for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "kind": "uses",
+   "label": "handles authorization for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 15,
+   "to": 12,
+   "kind": "uses",
+   "label": "allows whitelisting of services in",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 16,
+   "to": 12,
+   "kind": "uses",
+   "label": "rejects plaintext requests on",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "kind": "uses",
+   "label": "exposes endpoints for",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 5,
+   "label": "manages"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "exposes endpoints for"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "derives list of ingress resources to"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "controls TLS, keystore, and other"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "validates ingress resources against"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "handles validation and admission control"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "defines the custom resource for"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "routes HTTP requests to backend services"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "deployment stack for testing the"
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "label": "generates version-specific hosts for"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 6,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 10,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 14,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 15,
+   "label": "uses"
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "label": "uses"
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "label": "handles authentication for"
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "label": "handles authorization for"
+  },
+  {
+   "from": 15,
+   "to": 12,
+   "label": "allows whitelisting of services in"
+  },
+  {
+   "from": 16,
+   "to": 12,
+   "label": "rejects plaintext requests on"
+  }
+ ]
+}

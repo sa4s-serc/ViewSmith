@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "S3 (CSV Storage)",
+  "Kinesis/SQS",
+  "Ingest Lambda",
+  "Process Lambda",
+  "DynamoDB",
+  "API Gateway"
+ ],
+ "entity_nodes": [
+  "S3 (CSV Storage)",
+  "Kinesis/SQS",
+  "Ingest Lambda",
+  "Process Lambda",
+  "DynamoDB",
+  "API Gateway"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "DynamoDB"
+  ],
+  [
+   "Ingest Lambda",
+   "Process Lambda"
+  ],
+  [
+   "Kinesis/SQS",
+   "Ingest Lambda"
+  ],
+  [
+   "Process Lambda",
+   "DynamoDB"
+  ],
+  [
+   "S3 (CSV Storage)",
+   "Kinesis/SQS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "S3 (CSV Storage)": "S3 (CSV Storage)",
+  "Kinesis/SQS": "Kinesis/SQS",
+  "Ingest Lambda": "Ingest Lambda",
+  "Process Lambda": "Process Lambda",
+  "DynamoDB": "DynamoDB",
+  "API Gateway": "API Gateway"
+ },
+ "notes": []
+}

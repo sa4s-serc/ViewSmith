@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components have readable, descriptive names and labeled edges, but the 'Processes results into CSV' edge loops awkwardly across the diagram with a detached label, and several crossing lines reduce readability."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Captures Console, Engines, REST API and NFS share, but omits the ground truth's Nginx/TCP ports, firewalls, SSH/SSL tunnel, /static, reverse web proxy, uWSGI, Django, PostgreSQL, engine.py and targets; adds elements not in the ground truth (Scan Scheduler, Ansible, Email Alerts, Scan Results Processing)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform (boxes with labeled arrows, one dashed box for the API), but the structure diverges from the ground truth's Console/Engine split separated by firewalls and a tunnel; it presents a functional workflow rather than the deployment layout."
+  }
+}

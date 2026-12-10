@@ -1,0 +1,316 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Account Service",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Athlete",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "View Test Results Service",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Schedule Athlete Test Service",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "API Gateway (Nginx)",
+   "kind": "server",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Tester",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Admin",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Auth Service",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "DynamoDB (Schedules)",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "React Frontend",
+   "kind": "client",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "WADA",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 11,
+   "kind": "uses",
+   "label": "initiates session",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "kind": "uses",
+   "label": "routes traffic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "validates token",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "kind": "uses",
+   "label": "checks compliance",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "kind": "uses",
+   "label": "routes to scheduler",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "verifies user identity",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "checks availability",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "resolves athlete ID",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "validates account status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "stores user profile",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "stores test slot",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 12,
+   "kind": "uses",
+   "label": "submits test request",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "kind": "uses",
+   "label": "retrieves result data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 11,
+   "label": "initiates session"
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "label": "admin configuration"
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "label": "routes traffic"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "validates token"
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "label": "checks compliance"
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "label": "routes to scheduler"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "verifies user identity"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "checks availability"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "resolves athlete ID"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "validates account status"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "label": "stores user profile"
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "label": "stores test slot"
+  },
+  {
+   "from": 5,
+   "to": 12,
+   "label": "submits test request"
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "label": "retrieves result data"
+  }
+ ]
+}

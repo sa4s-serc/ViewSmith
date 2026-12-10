@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Labels are readable and grouped into Mobile Application, External Services and CI/CD clusters, but icons are misleading (NGINX logos used for OpenStreetMap, Google Drive, Dropbox, SFTP, etc.; phone icons for Event Bus and WorkManager) and the many overlapping 'uploads' edges from GPSLoggingService are tangled."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth centres on an Event Bus connecting Main Activity (Simple/Detailed views), Location Listeners, Loggers (GPX, NMEA, KML, CSV, URL) and Uploaders feeding Upload Jobs. The generated diagram lacks the logger formats, the view types, Location Listeners and Upload Jobs, and adds unrelated CI/CD, Terraform and Application Server elements."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Structurally misaligned: the Event Bus is a leaf node fed by the app rather than the shared bus all components communicate through; a hub-and-spoke from 'GPSLogger App' replaces the bus architecture. Icon usage is also semantically inconsistent (same NGINX icon for unrelated services)."
+  }
+}

@@ -1,0 +1,178 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Gateway Operator",
+  "Kubernetes Cluster::API Gateway",
+  "Kubernetes Cluster::Backend Services",
+  "Kubernetes Cluster::StackSets",
+  "External Services",
+  "Policy Enforcement",
+  "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+  "Kubernetes Cluster::Gateway Operator::FabricGateway CRD",
+  "Kubernetes Cluster::Gateway Operator::Webhook Server",
+  "Kubernetes Cluster::Gateway Operator::IngressDerivationChain",
+  "Kubernetes Cluster::Gateway Operator::StackSetOperations",
+  "Kubernetes Cluster::API Gateway::Skipper",
+  "Kubernetes Cluster::API Gateway::Ingress",
+  "Kubernetes Cluster::Backend Services::Service 1",
+  "Kubernetes Cluster::Backend Services::Service 2",
+  "Kubernetes Cluster::Backend Services::Service 3",
+  "Kubernetes Cluster::StackSets::StackSet 1",
+  "Kubernetes Cluster::StackSets::StackSet 2",
+  "External Services::IAM Service",
+  "External Services::E2E Tests",
+  "External Services::Documentation",
+  "External Services::Search Worker",
+  "External Services::License Management",
+  "Policy Enforcement::Authentication",
+  "Policy Enforcement::Authorization",
+  "Policy Enforcement::Rate Limiting",
+  "Policy Enforcement::CORS"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+  "Kubernetes Cluster::Gateway Operator::FabricGateway CRD",
+  "Kubernetes Cluster::Gateway Operator::Webhook Server",
+  "Kubernetes Cluster::Gateway Operator::IngressDerivationChain",
+  "Kubernetes Cluster::Gateway Operator::StackSetOperations",
+  "Kubernetes Cluster::API Gateway::Skipper",
+  "Kubernetes Cluster::API Gateway::Ingress",
+  "Kubernetes Cluster::Backend Services::Service 1",
+  "Kubernetes Cluster::Backend Services::Service 2",
+  "Kubernetes Cluster::Backend Services::Service 3",
+  "Kubernetes Cluster::StackSets::StackSet 1",
+  "Kubernetes Cluster::StackSets::StackSet 2",
+  "External Services::IAM Service",
+  "External Services::E2E Tests",
+  "External Services::Documentation",
+  "External Services::Search Worker",
+  "External Services::License Management",
+  "Policy Enforcement::Authentication",
+  "Policy Enforcement::Authorization",
+  "Policy Enforcement::Rate Limiting",
+  "Policy Enforcement::CORS"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Gateway Operator",
+  "Kubernetes Cluster::API Gateway",
+  "Kubernetes Cluster::Backend Services",
+  "Kubernetes Cluster::StackSets",
+  "External Services",
+  "Policy Enforcement"
+ ],
+ "edges": [
+  [
+   "Kubernetes Cluster::API Gateway::Ingress",
+   "Kubernetes Cluster::Backend Services::Service 1"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway::Ingress",
+   "Kubernetes Cluster::Backend Services::Service 2"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway::Ingress",
+   "Kubernetes Cluster::Backend Services::Service 3"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway::Skipper",
+   "External Services::IAM Service"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway::Skipper",
+   "Kubernetes Cluster::API Gateway::Ingress"
+  ],
+  [
+   "Kubernetes Cluster::API Gateway::Skipper",
+   "Policy Enforcement::Authentication"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::FabricGateway CRD",
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "External Services::Documentation"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "External Services::E2E Tests"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "External Services::License Management"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "External Services::Search Worker"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "Kubernetes Cluster::Gateway Operator::IngressDerivationChain"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "Kubernetes Cluster::Gateway Operator::StackSetOperations"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::Gateway Operator",
+   "Kubernetes Cluster::Gateway Operator::Webhook Server"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::IngressDerivationChain",
+   "Kubernetes Cluster::API Gateway::Skipper"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::StackSetOperations",
+   "Kubernetes Cluster::StackSets::StackSet 1"
+  ],
+  [
+   "Kubernetes Cluster::Gateway Operator::StackSetOperations",
+   "Kubernetes Cluster::StackSets::StackSet 2"
+  ],
+  [
+   "Policy Enforcement::Authentication",
+   "Policy Enforcement::Authorization"
+  ],
+  [
+   "Policy Enforcement::Authorization",
+   "Policy Enforcement::Rate Limiting"
+  ],
+  [
+   "Policy Enforcement::Rate Limiting",
+   "Policy Enforcement::CORS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Gateway Operator": "Gateway Operator",
+  "Kubernetes Cluster::API Gateway": "API Gateway",
+  "Kubernetes Cluster::Backend Services": "Backend Services",
+  "Kubernetes Cluster::StackSets": "StackSets",
+  "External Services": "External Services",
+  "Policy Enforcement": "Policy Enforcement",
+  "Kubernetes Cluster::Gateway Operator::Gateway Operator": "Gateway Operator",
+  "Kubernetes Cluster::Gateway Operator::FabricGateway CRD": "FabricGateway CRD",
+  "Kubernetes Cluster::Gateway Operator::Webhook Server": "Webhook Server",
+  "Kubernetes Cluster::Gateway Operator::IngressDerivationChain": "IngressDerivationChain",
+  "Kubernetes Cluster::Gateway Operator::StackSetOperations": "StackSetOperations",
+  "Kubernetes Cluster::API Gateway::Skipper": "Skipper",
+  "Kubernetes Cluster::API Gateway::Ingress": "Ingress",
+  "Kubernetes Cluster::Backend Services::Service 1": "Service 1",
+  "Kubernetes Cluster::Backend Services::Service 2": "Service 2",
+  "Kubernetes Cluster::Backend Services::Service 3": "Service 3",
+  "Kubernetes Cluster::StackSets::StackSet 1": "StackSet 1",
+  "Kubernetes Cluster::StackSets::StackSet 2": "StackSet 2",
+  "External Services::IAM Service": "IAM Service",
+  "External Services::E2E Tests": "E2E Tests",
+  "External Services::Documentation": "Documentation",
+  "External Services::Search Worker": "Search Worker",
+  "External Services::License Management": "License Management",
+  "Policy Enforcement::Authentication": "Authentication",
+  "Policy Enforcement::Authorization": "Authorization",
+  "Policy Enforcement::Rate Limiting": "Rate Limiting",
+  "Policy Enforcement::CORS": "CORS"
+ },
+ "notes": []
+}

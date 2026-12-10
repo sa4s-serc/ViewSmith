@@ -1,0 +1,120 @@
+{
+ "nodes": [
+  "Frontend",
+  "API Layer",
+  "Processing",
+  "Storage",
+  "Analytics",
+  "Frontend::CDN",
+  "Frontend::Authentication",
+  "API Layer::GraphQL API",
+  "API Layer::REST API",
+  "Processing::Event Bus",
+  "Processing::RSS Ingestion",
+  "Processing::Image Processing",
+  "Processing::Content Service",
+  "Storage::Article Content",
+  "Storage::Article Metadata",
+  "Storage::Redis Cache",
+  "Analytics::Analytics Stream",
+  "Analytics::Monitoring"
+ ],
+ "entity_nodes": [
+  "Frontend::CDN",
+  "Frontend::Authentication",
+  "API Layer::GraphQL API",
+  "API Layer::REST API",
+  "Processing::Event Bus",
+  "Processing::RSS Ingestion",
+  "Processing::Image Processing",
+  "Processing::Content Service",
+  "Storage::Article Content",
+  "Storage::Article Metadata",
+  "Storage::Redis Cache",
+  "Analytics::Analytics Stream",
+  "Analytics::Monitoring"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "API Layer",
+  "Processing",
+  "Storage",
+  "Analytics"
+ ],
+ "edges": [
+  [
+   "API Layer::GraphQL API",
+   "Processing::Content Service"
+  ],
+  [
+   "API Layer::REST API",
+   "Processing::Content Service"
+  ],
+  [
+   "Analytics::Analytics Stream",
+   "Analytics::Monitoring"
+  ],
+  [
+   "Frontend::Authentication",
+   "API Layer::GraphQL API"
+  ],
+  [
+   "Frontend::CDN",
+   "API Layer::GraphQL API"
+  ],
+  [
+   "Processing::Content Service",
+   "Analytics::Analytics Stream"
+  ],
+  [
+   "Processing::Content Service",
+   "Storage::Article Content"
+  ],
+  [
+   "Processing::Content Service",
+   "Storage::Article Metadata"
+  ],
+  [
+   "Processing::Content Service",
+   "Storage::Redis Cache"
+  ],
+  [
+   "Processing::Event Bus",
+   "Processing::Image Processing"
+  ],
+  [
+   "Processing::Image Processing",
+   "Storage::Article Content"
+  ],
+  [
+   "Processing::Image Processing",
+   "Storage::Article Metadata"
+  ],
+  [
+   "Processing::RSS Ingestion",
+   "Processing::Event Bus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "API Layer": "API Layer",
+  "Processing": "Processing",
+  "Storage": "Storage",
+  "Analytics": "Analytics",
+  "Frontend::CDN": "CDN",
+  "Frontend::Authentication": "Authentication",
+  "API Layer::GraphQL API": "GraphQL API",
+  "API Layer::REST API": "REST API",
+  "Processing::Event Bus": "Event Bus",
+  "Processing::RSS Ingestion": "RSS Ingestion",
+  "Processing::Image Processing": "Image Processing",
+  "Processing::Content Service": "Content Service",
+  "Storage::Article Content": "Article Content",
+  "Storage::Article Metadata": "Article Metadata",
+  "Storage::Redis Cache": "Redis Cache",
+  "Analytics::Analytics Stream": "Analytics Stream",
+  "Analytics::Monitoring": "Monitoring"
+ },
+ "notes": []
+}

@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "banias-frontend",
+  "event_pipeline",
+  "banias-frontend::Producers (web apps, mobile app, backend servers)",
+  "banias-frontend::banias-ingress",
+  "banias-frontend::Prometheus",
+  "event_pipeline::Apache Beam / Google Cloud Dataflow",
+  "event_pipeline::Google Pub/Sub",
+  "event_pipeline::BigQuery",
+  "event_pipeline::Google Cloud Storage"
+ ],
+ "entity_nodes": [
+  "banias-frontend::Producers (web apps, mobile app, backend servers)",
+  "banias-frontend::banias-ingress",
+  "banias-frontend::Prometheus",
+  "event_pipeline::Apache Beam / Google Cloud Dataflow",
+  "event_pipeline::Google Pub/Sub",
+  "event_pipeline::BigQuery",
+  "event_pipeline::Google Cloud Storage"
+ ],
+ "grouping_nodes": [
+  "banias-frontend",
+  "event_pipeline"
+ ],
+ "edges": [
+  [
+   "banias-frontend",
+   "event_pipeline::BigQuery"
+  ],
+  [
+   "banias-frontend",
+   "event_pipeline::Google Cloud Storage"
+  ],
+  [
+   "banias-frontend",
+   "event_pipeline::Google Pub/Sub"
+  ],
+  [
+   "event_pipeline::Apache Beam / Google Cloud Dataflow",
+   "event_pipeline::BigQuery"
+  ],
+  [
+   "event_pipeline::Apache Beam / Google Cloud Dataflow",
+   "event_pipeline::Google Cloud Storage"
+  ],
+  [
+   "event_pipeline::Google Pub/Sub",
+   "event_pipeline::Apache Beam / Google Cloud Dataflow"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "banias-frontend": "banias-frontend",
+  "event_pipeline": "event_pipeline",
+  "banias-frontend::Producers (web apps, mobile app, backend servers)": "Producers (web apps, mobile app, backend servers)",
+  "banias-frontend::banias-ingress": "banias-ingress",
+  "banias-frontend::Prometheus": "Prometheus",
+  "event_pipeline::Apache Beam / Google Cloud Dataflow": "Apache Beam / Google Cloud Dataflow",
+  "event_pipeline::Google Pub/Sub": "Google Pub/Sub",
+  "event_pipeline::BigQuery": "BigQuery",
+  "event_pipeline::Google Cloud Storage": "Google Cloud Storage"
+ },
+ "notes": []
+}

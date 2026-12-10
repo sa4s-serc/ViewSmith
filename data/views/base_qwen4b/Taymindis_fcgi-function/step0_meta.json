@@ -1,0 +1,69 @@
+{
+ "key": "Taymindis_fcgi-function",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 1766.994,
+ "summary_prompt_tokens": 21249,
+ "summary_completion_tokens": 3247,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1227.562,
+ "codegen_prompt_tokens": 60168,
+ "codegen_completion_tokens": 3093,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_1.py\", line 1, in <module>\n    from diagrams import CLS, Cloud\nImportError: cannot import name 'CLS' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19274,
+   "completion_tokens": 1057,
+   "seconds": 491.72
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_2.py\", line 1, in <module>\n    from diagrams import Cloud, Device\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20500,
+   "completion_tokens": 952,
+   "seconds": 398.654
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_3.py\", line 42\n    self.diagram.add(InputOutput(\"Nginx/Apache\").to(Handler Dispatcher(\"Handler Dispatcher\")))\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+   "prompt_tokens": 20394,
+   "completion_tokens": 1084,
+   "seconds": 337.188
+  }
+ ]
+}

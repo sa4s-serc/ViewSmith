@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Boxes and edge labels are legible and the layout is tidy, but names like 'Network Components' and 'External API' are generic, and the diagram lacks the icons and the left-to-right request flow from user to bot."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the user, Bot Service with its Skype/Teams/web chat channels, the HTTPS endpoint with certificate, Application Gateway in the AGW subnet, Virtual Network container, DNS, and BOT-AppService; adds unrelated elements (Azure AD, Windows AD Connect, Virtual Machines, Azure AD Application Proxy)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but structurally and semantically the diagram does not match the ground truth's user -> Bot Service -> Application Gateway -> App Service flow inside a virtual network; it depicts a different VM/Azure AD-centric architecture."
+  }
+}

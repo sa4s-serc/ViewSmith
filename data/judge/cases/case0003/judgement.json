@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Components are clearly named, edges carry numbered descriptive labels, and the layout around the central Wonko Service is readable."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Wonko, Kafka, Prometheus and PagerDuty are present, but the Eccentrica and Krikkit producers with Wonko-Client, the wonko-events/wonko-alerts topics, and Email/Slack channels are missing; adds Web Server, Collector Registry, Thread Pool and ZooKeeper not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, but the flow differs: ground truth is a left-to-right pipeline (clients -> Kafka -> Wonko -> outputs) with Wonko-Prometheus bidirectional, whereas the generated centers on Wonko with internal components and Prometheus polling a web server."
+  }
+}

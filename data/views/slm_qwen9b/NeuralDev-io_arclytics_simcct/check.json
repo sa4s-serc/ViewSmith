@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 15,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop celery-worker: no connections and no files",
+  "drop dask-scheduler: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (23 arrows for 15 nodes): dropped 'Arclytics API Service' -caching-> 'redis'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Arclytics API Service' -logs-> 'elasticsearch'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Arclytics API Service' -routing-> 'nginx'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Arclytics API Service' -entry point-> 'gce-ingress'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'Arclytics API Service' -orchestration-> 'kubernetes'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'dask-worker' -data-> 'mongodb'",
+  "V2 budget (23 arrows for 15 nodes): dropped 'dask-worker' -coordination-> 'redis'"
+ ]
+}

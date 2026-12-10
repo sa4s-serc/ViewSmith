@@ -1,0 +1,179 @@
+{
+ "nodes": [
+  "Application Layer",
+  "Application Layer::Microservices",
+  "Data Layer",
+  "Data Layer::Primary Database",
+  "Data Layer::Cache",
+  "Data Layer::Message Queue",
+  "Monitoring",
+  "Load Balancer",
+  "Application Layer::API Gateway",
+  "Application Layer::Microservices::User Service",
+  "Application Layer::Microservices::Order Service",
+  "Application Layer::Microservices::Payment Service",
+  "Application Layer::Microservices::Inventory Service",
+  "Data Layer::Primary Database::MySQL",
+  "Data Layer::Cache::Redis",
+  "Data Layer::Message Queue::RabbitMQ",
+  "Monitoring::Prometheus",
+  "Monitoring::Loki",
+  "Monitoring::Jaeger"
+ ],
+ "entity_nodes": [
+  "Load Balancer",
+  "Application Layer::API Gateway",
+  "Application Layer::Microservices::User Service",
+  "Application Layer::Microservices::Order Service",
+  "Application Layer::Microservices::Payment Service",
+  "Application Layer::Microservices::Inventory Service",
+  "Data Layer::Primary Database::MySQL",
+  "Data Layer::Cache::Redis",
+  "Data Layer::Message Queue::RabbitMQ",
+  "Monitoring::Prometheus",
+  "Monitoring::Loki",
+  "Monitoring::Jaeger"
+ ],
+ "grouping_nodes": [
+  "Application Layer",
+  "Application Layer::Microservices",
+  "Data Layer",
+  "Data Layer::Primary Database",
+  "Data Layer::Cache",
+  "Data Layer::Message Queue",
+  "Monitoring"
+ ],
+ "edges": [
+  [
+   "Application Layer::API Gateway",
+   "Application Layer::Microservices::Inventory Service"
+  ],
+  [
+   "Application Layer::API Gateway",
+   "Application Layer::Microservices::Order Service"
+  ],
+  [
+   "Application Layer::API Gateway",
+   "Application Layer::Microservices::Payment Service"
+  ],
+  [
+   "Application Layer::API Gateway",
+   "Application Layer::Microservices::User Service"
+  ],
+  [
+   "Application Layer::Microservices::Inventory Service",
+   "Data Layer::Cache::Redis"
+  ],
+  [
+   "Application Layer::Microservices::Inventory Service",
+   "Data Layer::Primary Database::MySQL"
+  ],
+  [
+   "Application Layer::Microservices::Inventory Service",
+   "Monitoring::Jaeger"
+  ],
+  [
+   "Application Layer::Microservices::Inventory Service",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::Microservices::Inventory Service",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Data Layer::Cache::Redis"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Data Layer::Message Queue::RabbitMQ"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Data Layer::Primary Database::MySQL"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Monitoring::Jaeger"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::Microservices::Order Service",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Data Layer::Cache::Redis"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Data Layer::Message Queue::RabbitMQ"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Data Layer::Primary Database::MySQL"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Monitoring::Jaeger"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::Microservices::Payment Service",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Application Layer::Microservices::User Service",
+   "Data Layer::Cache::Redis"
+  ],
+  [
+   "Application Layer::Microservices::User Service",
+   "Data Layer::Primary Database::MySQL"
+  ],
+  [
+   "Application Layer::Microservices::User Service",
+   "Monitoring::Jaeger"
+  ],
+  [
+   "Application Layer::Microservices::User Service",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::Microservices::User Service",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Load Balancer",
+   "Application Layer::API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Layer": "Application Layer",
+  "Application Layer::Microservices": "Microservices",
+  "Data Layer": "Data Layer",
+  "Data Layer::Primary Database": "Primary Database",
+  "Data Layer::Cache": "Cache",
+  "Data Layer::Message Queue": "Message Queue",
+  "Monitoring": "Monitoring",
+  "Load Balancer": "Load Balancer",
+  "Application Layer::API Gateway": "API Gateway",
+  "Application Layer::Microservices::User Service": "User Service",
+  "Application Layer::Microservices::Order Service": "Order Service",
+  "Application Layer::Microservices::Payment Service": "Payment Service",
+  "Application Layer::Microservices::Inventory Service": "Inventory Service",
+  "Data Layer::Primary Database::MySQL": "MySQL",
+  "Data Layer::Cache::Redis": "Redis",
+  "Data Layer::Message Queue::RabbitMQ": "RabbitMQ",
+  "Monitoring::Prometheus": "Prometheus",
+  "Monitoring::Loki": "Loki",
+  "Monitoring::Jaeger": "Jaeger"
+ },
+ "notes": []
+}

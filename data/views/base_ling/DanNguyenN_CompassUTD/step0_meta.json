@@ -1,0 +1,69 @@
+{
+ "key": "DanNguyenN_CompassUTD",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 332.803,
+ "summary_prompt_tokens": 15370,
+ "summary_completion_tokens": 2736,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 443.377,
+ "codegen_prompt_tokens": 69932,
+ "codegen_completion_tokens": 5709,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/DanNguyenN_CompassUTD/attempt_1.py\", line 3, in <module>\n    from diagrams.aws.compute import EC2, ELB, EKS\nImportError: cannot import name 'ELB' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py). Did you mean: 'EB'?\n",
+   "prompt_tokens": 21866,
+   "completion_tokens": 1979,
+   "seconds": 182.551
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/DanNguyenN_CompassUTD/attempt_2.py\", line 4, in <module>\n    from diagrams.aws.database import DynamoDB, RDS, MongoDB\nImportError: cannot import name 'DynamoDB' from 'diagrams.aws.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/database.py). Did you mean: 'Dynamodb'?\n",
+   "prompt_tokens": 24040,
+   "completion_tokens": 1965,
+   "seconds": 143.369
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/DanNguyenN_CompassUTD/attempt_3.py\", line 4, in <module>\n    from diagrams.aws.database import DynamoDB, RDS, MongoDB\nImportError: cannot import name 'DynamoDB' from 'diagrams.aws.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/database.py). Did you mean: 'Dynamodb'?\n",
+   "prompt_tokens": 24026,
+   "completion_tokens": 1765,
+   "seconds": 117.457
+  }
+ ]
+}

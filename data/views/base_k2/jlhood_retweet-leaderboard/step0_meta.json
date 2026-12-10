@@ -1,0 +1,70 @@
+{
+ "key": "jlhood_retweet-leaderboard",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5149.662,
+ "summary_prompt_tokens": 7803,
+ "summary_completion_tokens": 1847,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3906.57,
+ "codegen_prompt_tokens": 58000,
+ "codegen_completion_tokens": 525,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_1.py\", line 11, in <module>\n    from diagrams.aws.database import DynamoDB, DynamoDBTable\nImportError: cannot import name 'DynamoDB' from 'diagrams.aws.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/database.py). Did you mean: 'Dynamodb'?\n",
+   "prompt_tokens": 19084,
+   "completion_tokens": 419,
+   "seconds": 1699.082
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_2.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19676,
+   "completion_tokens": 53,
+   "seconds": 1587.274
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_3.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19240,
+   "completion_tokens": 53,
+   "seconds": 620.214
+  }
+ ]
+}

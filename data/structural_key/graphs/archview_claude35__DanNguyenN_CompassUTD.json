@@ -1,0 +1,101 @@
+{
+ "nodes": [
+  "External Services",
+  "Tool Layer",
+  "CompassUTD Application",
+  "External Services::Google PaLM 2 (Vertex AI)",
+  "External Services::MongoDB (Chat History)",
+  "Tool Layer::Course Search",
+  "Tool Layer::Degree Search",
+  "Tool Layer::General UTD Info",
+  "Tool Layer::RateMyProfessor",
+  "Tool Layer::Definition Lookup",
+  "CompassUTD Application::API Layer (FastAPI)",
+  "CompassUTD Application::Inference Layer (CompassInference)",
+  "CompassUTD Application::Web Scraping Layer"
+ ],
+ "entity_nodes": [
+  "External Services::Google PaLM 2 (Vertex AI)",
+  "External Services::MongoDB (Chat History)",
+  "Tool Layer::Course Search",
+  "Tool Layer::Degree Search",
+  "Tool Layer::General UTD Info",
+  "Tool Layer::RateMyProfessor",
+  "Tool Layer::Definition Lookup",
+  "CompassUTD Application::API Layer (FastAPI)",
+  "CompassUTD Application::Inference Layer (CompassInference)",
+  "CompassUTD Application::Web Scraping Layer"
+ ],
+ "grouping_nodes": [
+  "External Services",
+  "Tool Layer",
+  "CompassUTD Application"
+ ],
+ "edges": [
+  [
+   "CompassUTD Application::API Layer (FastAPI)",
+   "CompassUTD Application::Inference Layer (CompassInference)"
+  ],
+  [
+   "CompassUTD Application::API Layer (FastAPI)",
+   "External Services::MongoDB (Chat History)"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "External Services::Google PaLM 2 (Vertex AI)"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "Tool Layer::Course Search"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "Tool Layer::Definition Lookup"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "Tool Layer::Degree Search"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "Tool Layer::General UTD Info"
+  ],
+  [
+   "CompassUTD Application::Inference Layer (CompassInference)",
+   "Tool Layer::RateMyProfessor"
+  ],
+  [
+   "Tool Layer::Course Search",
+   "CompassUTD Application::Web Scraping Layer"
+  ],
+  [
+   "Tool Layer::Degree Search",
+   "CompassUTD Application::Web Scraping Layer"
+  ],
+  [
+   "Tool Layer::General UTD Info",
+   "CompassUTD Application::Web Scraping Layer"
+  ],
+  [
+   "Tool Layer::RateMyProfessor",
+   "CompassUTD Application::Web Scraping Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Services": "External Services",
+  "Tool Layer": "Tool Layer",
+  "CompassUTD Application": "CompassUTD Application",
+  "External Services::Google PaLM 2 (Vertex AI)": "Google PaLM 2 (Vertex AI)",
+  "External Services::MongoDB (Chat History)": "MongoDB (Chat History)",
+  "Tool Layer::Course Search": "Course Search",
+  "Tool Layer::Degree Search": "Degree Search",
+  "Tool Layer::General UTD Info": "General UTD Info",
+  "Tool Layer::RateMyProfessor": "RateMyProfessor",
+  "Tool Layer::Definition Lookup": "Definition Lookup",
+  "CompassUTD Application::API Layer (FastAPI)": "API Layer (FastAPI)",
+  "CompassUTD Application::Inference Layer (CompassInference)": "Inference Layer (CompassInference)",
+  "CompassUTD Application::Web Scraping Layer": "Web Scraping Layer"
+ },
+ "notes": []
+}

@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Network Infrastructure",
+  "Game Server Cluster",
+  "Client Layer::Client Application",
+  "Network Infrastructure::Nginx Web Server",
+  "Network Infrastructure::DNS Service",
+  "Game Server Cluster::Game Server",
+  "Game Server Cluster::Global Room State",
+  "Game Server Cluster::Player State"
+ ],
+ "entity_nodes": [
+  "Client Layer::Client Application",
+  "Network Infrastructure::Nginx Web Server",
+  "Network Infrastructure::DNS Service",
+  "Game Server Cluster::Game Server",
+  "Game Server Cluster::Global Room State",
+  "Game Server Cluster::Player State"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Network Infrastructure",
+  "Game Server Cluster"
+ ],
+ "edges": [
+  [
+   "Client Layer::Client Application",
+   "Game Server Cluster::Game Server"
+  ],
+  [
+   "Client Layer::Client Application",
+   "Game Server Cluster::Global Room State"
+  ],
+  [
+   "Client Layer::Client Application",
+   "Network Infrastructure::DNS Service"
+  ],
+  [
+   "Client Layer::Client Application",
+   "Network Infrastructure::Nginx Web Server"
+  ],
+  [
+   "Game Server Cluster::Game Server",
+   "Client Layer::Client Application"
+  ],
+  [
+   "Game Server Cluster::Game Server",
+   "Game Server Cluster::Player State"
+  ],
+  [
+   "Game Server Cluster::Global Room State",
+   "Client Layer::Client Application"
+  ],
+  [
+   "Game Server Cluster::Player State",
+   "Game Server Cluster::Game Server"
+  ],
+  [
+   "Network Infrastructure::DNS Service",
+   "Client Layer::Client Application"
+  ],
+  [
+   "Network Infrastructure::Nginx Web Server",
+   "Client Layer::Client Application"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Network Infrastructure": "Network Infrastructure",
+  "Game Server Cluster": "Game Server Cluster",
+  "Client Layer::Client Application": "Client Application",
+  "Network Infrastructure::Nginx Web Server": "Nginx Web Server",
+  "Network Infrastructure::DNS Service": "DNS Service",
+  "Game Server Cluster::Game Server": "Game Server",
+  "Game Server Cluster::Global Room State": "Global Room State",
+  "Game Server Cluster::Player State": "Player State"
+ },
+ "notes": []
+}

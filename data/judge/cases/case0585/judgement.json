@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Edge labels overlap into unreadable text ('A1/A2 access control', 'E1/B1 data operations/persistence' printed on top of each other), cluster names are raw identifiers (external_service, deployment_resource), and the large empty regions and long crossing edges make the flow hard to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Captures only AKS, SQL Server, Storage Account and Log Analytics workspace; misses the users with HTTP/RDP access, the web scale set with load balancer and autoscaling, the Visual Studio VM, the eShop databases, the VNet with FE/aks/DB subnets and NSGs, Key Vault and the resource group/subscription, and the SQL 1433 connections; adds Grafana, Function App, Azure Portal and Security Gateway."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and cylinder styles are used uniformly, but the structure does not reflect the ground truth's subscription/VNet/subnet nesting and user-to-frontend-to-database flow; components are grouped by type rather than by network placement."
+  }
+}

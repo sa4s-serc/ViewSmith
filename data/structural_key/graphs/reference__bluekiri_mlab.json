@@ -1,0 +1,86 @@
+{
+ "nodes": [
+  "Model trainer component",
+  "Application Consumer",
+  "Application Consumer #2",
+  "[unlabelled boundary]::Orchestator::API-REST",
+  "[unlabelled boundary]::Orchestator::Dashboard",
+  "[unlabelled boundary]::Worker::Model loader",
+  "[unlabelled boundary]::Worker #2::Model loader",
+  "[unlabelled boundary]::Worker #3::Model loader",
+  "[unlabelled boundary] #2::Zookeeper",
+  "[unlabelled boundary] #2::Mongodb",
+  "[unlabelled boundary]",
+  "[unlabelled boundary]::Orchestator",
+  "[unlabelled boundary]::Worker",
+  "[unlabelled boundary]::Worker #2",
+  "[unlabelled boundary]::Worker #3",
+  "[unlabelled boundary] #2"
+ ],
+ "entity_nodes": [
+  "Model trainer component",
+  "Application Consumer",
+  "Application Consumer #2",
+  "[unlabelled boundary]::Orchestator::API-REST",
+  "[unlabelled boundary]::Orchestator::Dashboard",
+  "[unlabelled boundary]::Worker::Model loader",
+  "[unlabelled boundary]::Worker #2::Model loader",
+  "[unlabelled boundary]::Worker #3::Model loader",
+  "[unlabelled boundary] #2::Zookeeper",
+  "[unlabelled boundary] #2::Mongodb"
+ ],
+ "grouping_nodes": [
+  "[unlabelled boundary]",
+  "[unlabelled boundary]::Orchestator",
+  "[unlabelled boundary]::Worker",
+  "[unlabelled boundary]::Worker #2",
+  "[unlabelled boundary]::Worker #3",
+  "[unlabelled boundary] #2"
+ ],
+ "edges": [
+  [
+   "Application Consumer",
+   "Application Consumer #2"
+  ],
+  [
+   "Model trainer component",
+   "[unlabelled boundary]::Orchestator"
+  ],
+  [
+   "[unlabelled boundary]::Orchestator",
+   "[unlabelled boundary] #2"
+  ],
+  [
+   "[unlabelled boundary]::Worker",
+   "[unlabelled boundary] #2"
+  ],
+  [
+   "[unlabelled boundary]::Worker #2",
+   "[unlabelled boundary] #2"
+  ],
+  [
+   "[unlabelled boundary]::Worker #3",
+   "[unlabelled boundary] #2"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Model trainer component": "Model trainer component",
+  "Application Consumer": "Application Consumer",
+  "Application Consumer #2": "Application Consumer",
+  "[unlabelled boundary]::Orchestator::API-REST": "API-REST",
+  "[unlabelled boundary]::Orchestator::Dashboard": "Dashboard",
+  "[unlabelled boundary]::Worker::Model loader": "Model loader",
+  "[unlabelled boundary]::Worker #2::Model loader": "Model loader",
+  "[unlabelled boundary]::Worker #3::Model loader": "Model loader",
+  "[unlabelled boundary] #2::Zookeeper": "Zookeeper",
+  "[unlabelled boundary] #2::Mongodb": "Mongodb",
+  "[unlabelled boundary]": "[unlabelled boundary]",
+  "[unlabelled boundary]::Orchestator": "Orchestator",
+  "[unlabelled boundary]::Worker": "Worker",
+  "[unlabelled boundary]::Worker #2": "Worker",
+  "[unlabelled boundary]::Worker #3": "Worker",
+  "[unlabelled boundary] #2": "[unlabelled boundary]"
+ },
+ "notes": []
+}

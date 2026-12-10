@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "Azure AD",
+  "Azure AD::Windows AD Connect",
+  "Virtual Machines",
+  "External API",
+  "Let's Encrypt",
+  "Network Components",
+  "WAF-Protected Bot",
+  "Azure AD Application Proxy"
+ ],
+ "entity_nodes": [
+  "Azure AD::Windows AD Connect",
+  "Virtual Machines",
+  "External API",
+  "Let's Encrypt",
+  "Network Components",
+  "WAF-Protected Bot",
+  "Azure AD Application Proxy"
+ ],
+ "grouping_nodes": [
+  "Azure AD"
+ ],
+ "edges": [
+  [
+   "Azure AD",
+   "Virtual Machines"
+  ],
+  [
+   "Azure AD Application Proxy",
+   "Virtual Machines"
+  ],
+  [
+   "External API",
+   "Network Components"
+  ],
+  [
+   "Network Components",
+   "Virtual Machines"
+  ],
+  [
+   "Virtual Machines",
+   "External API"
+  ],
+  [
+   "Virtual Machines",
+   "WAF-Protected Bot"
+  ],
+  [
+   "WAF-Protected Bot",
+   "Azure AD Application Proxy"
+  ],
+  [
+   "WAF-Protected Bot",
+   "Let's Encrypt"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure AD": "Azure AD",
+  "Azure AD::Windows AD Connect": "Windows AD Connect",
+  "Virtual Machines": "Virtual Machines",
+  "External API": "External API",
+  "Let's Encrypt": "Let's Encrypt",
+  "Network Components": "Network Components",
+  "WAF-Protected Bot": "WAF-Protected Bot",
+  "Azure AD Application Proxy": "Azure AD Application Proxy"
+ },
+ "notes": []
+}

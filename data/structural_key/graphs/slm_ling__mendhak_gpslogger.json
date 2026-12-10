@@ -1,0 +1,170 @@
+{
+ "nodes": [
+  "core",
+  "services",
+  "clients",
+  "external_services",
+  "core::GPSLoggingService",
+  "core::GPSMainActivity$Settings",
+  "core::PreferenceHelper",
+  "core::Event Bus",
+  "core::Location",
+  "core::OpenGTS Manager",
+  "core::Android",
+  "core::Build",
+  "services::Email Worker",
+  "services::Custom URL Manager",
+  "clients::CSVFileLogger",
+  "external_services::Dropbox",
+  "external_services::OpenStreetMap",
+  "external_services::Google Drive",
+  "external_services::SFTP Server",
+  "external_services::NMEA"
+ ],
+ "entity_nodes": [
+  "core::GPSLoggingService",
+  "core::GPSMainActivity$Settings",
+  "core::PreferenceHelper",
+  "core::Event Bus",
+  "core::Location",
+  "core::OpenGTS Manager",
+  "core::Android",
+  "core::Build",
+  "services::Email Worker",
+  "services::Custom URL Manager",
+  "clients::CSVFileLogger",
+  "external_services::Dropbox",
+  "external_services::OpenStreetMap",
+  "external_services::Google Drive",
+  "external_services::SFTP Server",
+  "external_services::NMEA"
+ ],
+ "grouping_nodes": [
+  "core",
+  "services",
+  "clients",
+  "external_services"
+ ],
+ "edges": [
+  [
+   "core::GPSLoggingService",
+   "core::Build"
+  ],
+  [
+   "core::GPSLoggingService",
+   "core::Event Bus"
+  ],
+  [
+   "core::GPSLoggingService",
+   "core::Location"
+  ],
+  [
+   "core::GPSLoggingService",
+   "external_services::Dropbox"
+  ],
+  [
+   "core::GPSLoggingService",
+   "external_services::Google Drive"
+  ],
+  [
+   "core::GPSLoggingService",
+   "external_services::NMEA"
+  ],
+  [
+   "core::GPSLoggingService",
+   "external_services::OpenStreetMap"
+  ],
+  [
+   "core::GPSLoggingService",
+   "external_services::SFTP Server"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "clients::CSVFileLogger"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::Android"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::Build"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::Event Bus"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::GPSLoggingService"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::Location"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "core::PreferenceHelper"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "external_services::Dropbox"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "external_services::Google Drive"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "external_services::OpenStreetMap"
+  ],
+  [
+   "core::GPSMainActivity$Settings",
+   "external_services::SFTP Server"
+  ],
+  [
+   "core::PreferenceHelper",
+   "core::Location"
+  ],
+  [
+   "core::PreferenceHelper",
+   "external_services::Dropbox"
+  ],
+  [
+   "core::PreferenceHelper",
+   "external_services::Google Drive"
+  ],
+  [
+   "core::PreferenceHelper",
+   "external_services::OpenStreetMap"
+  ],
+  [
+   "services::Custom URL Manager",
+   "core::Location"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "core": "core",
+  "services": "services",
+  "clients": "clients",
+  "external_services": "external_services",
+  "core::GPSLoggingService": "GPSLoggingService",
+  "core::GPSMainActivity$Settings": "GPSMainActivity$Settings",
+  "core::PreferenceHelper": "PreferenceHelper",
+  "core::Event Bus": "Event Bus",
+  "core::Location": "Location",
+  "core::OpenGTS Manager": "OpenGTS Manager",
+  "core::Android": "Android",
+  "core::Build": "Build",
+  "services::Email Worker": "Email Worker",
+  "services::Custom URL Manager": "Custom URL Manager",
+  "clients::CSVFileLogger": "CSVFileLogger",
+  "external_services::Dropbox": "Dropbox",
+  "external_services::OpenStreetMap": "OpenStreetMap",
+  "external_services::Google Drive": "Google Drive",
+  "external_services::SFTP Server": "SFTP Server",
+  "external_services::NMEA": "NMEA"
+ },
+ "notes": []
+}

@@ -1,0 +1,72 @@
+{
+ "key": "McOrts_taller-iot-sensor_radiactividad",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 3,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 4,
+ "summary_seconds": 28456.551,
+ "summary_prompt_tokens": 115096,
+ "summary_completion_tokens": 3786,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18791.965,
+ "codegen_prompt_tokens": 66248,
+ "codegen_completion_tokens": 8886,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19259,
+   "completion_tokens": 4096,
+   "seconds": 9895.903
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_2.py\", line 3, in <module>\n    from diagrams.onprem.security import Boundary\nImportError: cannot import name 'Boundary' from 'diagrams.onprem.security' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/security.py)\n",
+   "prompt_tokens": 23466,
+   "completion_tokens": 4096,
+   "seconds": 5991.782
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/McOrts_taller-iot-sensor_radiactividad/attempt_3.py\", line 7, in <module>\n    from diagrams.onprem.network import Router\nImportError: cannot import name 'Router' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 23523,
+   "completion_tokens": 694,
+   "seconds": 2904.28
+  }
+ ]
+}

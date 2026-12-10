@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "Core Components",
+  "Integration Service",
+  "FIWARE System Handle",
+  "FIWARE Context Broker (NGSIv2)",
+  "Core Components::NGSIV2Connector",
+  "Core Components::Listener (ASIO)",
+  "Core Components::Publisher",
+  "Core Components::Subscriber",
+  "Core Components::Data Conversion (xtypes ↔ JSON)"
+ ],
+ "entity_nodes": [
+  "Integration Service",
+  "FIWARE System Handle",
+  "FIWARE Context Broker (NGSIv2)",
+  "Core Components::NGSIV2Connector",
+  "Core Components::Listener (ASIO)",
+  "Core Components::Publisher",
+  "Core Components::Subscriber",
+  "Core Components::Data Conversion (xtypes ↔ JSON)"
+ ],
+ "grouping_nodes": [
+  "Core Components"
+ ],
+ "edges": [
+  [
+   "Core Components::Data Conversion (xtypes ↔ JSON)",
+   "Core Components::NGSIV2Connector"
+  ],
+  [
+   "Core Components::Listener (ASIO)",
+   "Core Components::NGSIV2Connector"
+  ],
+  [
+   "Core Components::NGSIV2Connector",
+   "FIWARE Context Broker (NGSIv2)"
+  ],
+  [
+   "Core Components::Publisher",
+   "Core Components::Data Conversion (xtypes ↔ JSON)"
+  ],
+  [
+   "Core Components::Subscriber",
+   "Core Components::Data Conversion (xtypes ↔ JSON)"
+  ],
+  [
+   "FIWARE System Handle",
+   "Core Components::Listener (ASIO)"
+  ],
+  [
+   "FIWARE System Handle",
+   "Core Components::NGSIV2Connector"
+  ],
+  [
+   "FIWARE System Handle",
+   "Core Components::Publisher"
+  ],
+  [
+   "FIWARE System Handle",
+   "Core Components::Subscriber"
+  ],
+  [
+   "Integration Service",
+   "FIWARE System Handle"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Components": "Core Components",
+  "Integration Service": "Integration Service",
+  "FIWARE System Handle": "FIWARE System Handle",
+  "FIWARE Context Broker (NGSIv2)": "FIWARE Context Broker (NGSIv2)",
+  "Core Components::NGSIV2Connector": "NGSIV2Connector",
+  "Core Components::Listener (ASIO)": "Listener (ASIO)",
+  "Core Components::Publisher": "Publisher",
+  "Core Components::Subscriber": "Subscriber",
+  "Core Components::Data Conversion (xtypes ↔ JSON)": "Data Conversion (xtypes ↔ JSON)"
+ },
+ "notes": []
+}

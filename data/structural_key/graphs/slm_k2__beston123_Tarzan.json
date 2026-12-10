@@ -1,0 +1,74 @@
+{
+ "nodes": [
+  "Tarzan Server",
+  "Application Client (producer)",
+  "Registry (ZooKeeper)",
+  "RocketMQ",
+  "MySQL",
+  "Tarzan Server::RPC layer (Netty)",
+  "Redis",
+  "User/Client Application"
+ ],
+ "entity_nodes": [
+  "Application Client (producer)",
+  "Registry (ZooKeeper)",
+  "RocketMQ",
+  "MySQL",
+  "Tarzan Server::RPC layer (Netty)",
+  "Redis",
+  "User/Client Application"
+ ],
+ "grouping_nodes": [
+  "Tarzan Server"
+ ],
+ "edges": [
+  [
+   "Application Client (producer)",
+   "MySQL"
+  ],
+  [
+   "Application Client (producer)",
+   "Redis"
+  ],
+  [
+   "Application Client (producer)",
+   "Registry (ZooKeeper)"
+  ],
+  [
+   "Application Client (producer)",
+   "RocketMQ"
+  ],
+  [
+   "Application Client (producer)",
+   "Tarzan Server::RPC layer (Netty)"
+  ],
+  [
+   "Tarzan Server",
+   "MySQL"
+  ],
+  [
+   "Tarzan Server",
+   "Redis"
+  ],
+  [
+   "Tarzan Server",
+   "RocketMQ"
+  ],
+  [
+   "User/Client Application",
+   "Application Client (producer)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Tarzan Server": "Tarzan Server",
+  "Application Client (producer)": "Application Client (producer)",
+  "Registry (ZooKeeper)": "Registry (ZooKeeper)",
+  "RocketMQ": "RocketMQ",
+  "MySQL": "MySQL",
+  "Tarzan Server::RPC layer (Netty)": "RPC layer (Netty)",
+  "Redis": "Redis",
+  "User/Client Application": "User/Client Application"
+ },
+ "notes": []
+}

@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "Server - Manages configurations - Schedules tasks",
+  "Client - Sends messages - Handles transactions",
+  "Registry - Zookeeper based - Service discovery",
+  "Message Broker - RocketMQ",
+  "Tarzan MQ - RocketMQ integration",
+  "Tarzan Registry - Service registration",
+  "Tarzan Server - Core server module",
+  "Tarzan RPC - Netty based RPC",
+  "Tarzan Common - Common utilities",
+  "Tarzan Store - Data storage and management",
+  "Tarzan Cluster - Clustering strategies",
+  "Tarzan Example - Client library usage",
+  "Database - MySQL",
+  "Redis - Distributed locks"
+ ],
+ "entity_nodes": [
+  "Server - Manages configurations - Schedules tasks",
+  "Client - Sends messages - Handles transactions",
+  "Registry - Zookeeper based - Service discovery",
+  "Message Broker - RocketMQ",
+  "Tarzan MQ - RocketMQ integration",
+  "Tarzan Registry - Service registration",
+  "Tarzan Server - Core server module",
+  "Tarzan RPC - Netty based RPC",
+  "Tarzan Common - Common utilities",
+  "Tarzan Store - Data storage and management",
+  "Tarzan Cluster - Clustering strategies",
+  "Tarzan Example - Client library usage",
+  "Database - MySQL",
+  "Redis - Distributed locks"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client - Sends messages - Handles transactions",
+   "Server - Manages configurations - Schedules tasks"
+  ],
+  [
+   "Server - Manages configurations - Schedules tasks",
+   "Message Broker - RocketMQ"
+  ],
+  [
+   "Server - Manages configurations - Schedules tasks",
+   "Registry - Zookeeper based - Service discovery"
+  ],
+  [
+   "Server - Manages configurations - Schedules tasks",
+   "Tarzan Store - Data storage and management"
+  ],
+  [
+   "Tarzan Cluster - Clustering strategies",
+   "Tarzan Server - Core server module"
+  ],
+  [
+   "Tarzan MQ - RocketMQ integration",
+   "Message Broker - RocketMQ"
+  ],
+  [
+   "Tarzan RPC - Netty based RPC",
+   "Tarzan Server - Core server module"
+  ],
+  [
+   "Tarzan Registry - Service registration",
+   "Registry - Zookeeper based - Service discovery"
+  ],
+  [
+   "Tarzan Server - Core server module",
+   "Tarzan Common - Common utilities"
+  ],
+  [
+   "Tarzan Store - Data storage and management",
+   "Database - MySQL"
+  ],
+  [
+   "Tarzan Store - Data storage and management",
+   "Redis - Distributed locks"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Server - Manages configurations - Schedules tasks": "Server - Manages configurations - Schedules tasks",
+  "Client - Sends messages - Handles transactions": "Client - Sends messages - Handles transactions",
+  "Registry - Zookeeper based - Service discovery": "Registry - Zookeeper based - Service discovery",
+  "Message Broker - RocketMQ": "Message Broker - RocketMQ",
+  "Tarzan MQ - RocketMQ integration": "Tarzan MQ - RocketMQ integration",
+  "Tarzan Registry - Service registration": "Tarzan Registry - Service registration",
+  "Tarzan Server - Core server module": "Tarzan Server - Core server module",
+  "Tarzan RPC - Netty based RPC": "Tarzan RPC - Netty based RPC",
+  "Tarzan Common - Common utilities": "Tarzan Common - Common utilities",
+  "Tarzan Store - Data storage and management": "Tarzan Store - Data storage and management",
+  "Tarzan Cluster - Clustering strategies": "Tarzan Cluster - Clustering strategies",
+  "Tarzan Example - Client library usage": "Tarzan Example - Client library usage",
+  "Database - MySQL": "Database - MySQL",
+  "Redis - Distributed locks": "Redis - Distributed locks"
+ },
+ "notes": []
+}

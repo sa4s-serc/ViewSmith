@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "Staples SparX Microservices",
+  "Wonko Service",
+  "Wonko Service::Core Components",
+  "Wonko Service::Kafka Integration",
+  "Wonko Service::Prometheus Integration",
+  "Staples SparX Microservices::Krikkit",
+  "Staples SparX Microservices::Eccentrica",
+  "Staples SparX Microservices::Other Services",
+  "Wonko Service::Core Components::core.clj",
+  "Wonko Service::Core Components::web_server.clj",
+  "Wonko Service::Core Components::alert.clj",
+  "Wonko Service::Core Components::config.clj",
+  "Wonko Service::Kafka Integration::kafka/admin.clj",
+  "Wonko Service::Kafka Integration::kafka/consume.clj",
+  "Wonko Service::Kafka Integration::kafka/produce.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/create.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/register.clj",
+  "Kafka",
+  "Prometheus",
+  "PagerDuty"
+ ],
+ "entity_nodes": [
+  "Staples SparX Microservices::Krikkit",
+  "Staples SparX Microservices::Eccentrica",
+  "Staples SparX Microservices::Other Services",
+  "Wonko Service::Core Components::core.clj",
+  "Wonko Service::Core Components::web_server.clj",
+  "Wonko Service::Core Components::alert.clj",
+  "Wonko Service::Core Components::config.clj",
+  "Wonko Service::Kafka Integration::kafka/admin.clj",
+  "Wonko Service::Kafka Integration::kafka/consume.clj",
+  "Wonko Service::Kafka Integration::kafka/produce.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/create.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/register.clj",
+  "Kafka",
+  "Prometheus",
+  "PagerDuty"
+ ],
+ "grouping_nodes": [
+  "Staples SparX Microservices",
+  "Wonko Service",
+  "Wonko Service::Core Components",
+  "Wonko Service::Kafka Integration",
+  "Wonko Service::Prometheus Integration"
+ ],
+ "edges": [
+  [
+   "Kafka",
+   "Wonko Service::Kafka Integration::kafka/consume.clj"
+  ],
+  [
+   "Staples SparX Microservices::Eccentrica",
+   "Kafka"
+  ],
+  [
+   "Staples SparX Microservices::Krikkit",
+   "Kafka"
+  ],
+  [
+   "Staples SparX Microservices::Other Services",
+   "Kafka"
+  ],
+  [
+   "Wonko Service::Core Components::alert.clj",
+   "PagerDuty"
+  ],
+  [
+   "Wonko Service::Core Components::core.clj",
+   "Wonko Service::Core Components::alert.clj"
+  ],
+  [
+   "Wonko Service::Core Components::web_server.clj",
+   "Prometheus"
+  ],
+  [
+   "Wonko Service::Kafka Integration::kafka/consume.clj",
+   "Wonko Service::Core Components::core.clj"
+  ],
+  [
+   "Wonko Service::Prometheus Integration::export/prometheus.clj",
+   "Wonko Service::Core Components::web_server.clj"
+  ],
+  [
+   "Wonko Service::Prometheus Integration::export/prometheus/create.clj",
+   "Wonko Service::Prometheus Integration::export/prometheus/register.clj"
+  ],
+  [
+   "Wonko Service::Prometheus Integration::export/prometheus/register.clj",
+   "Wonko Service::Prometheus Integration::export/prometheus.clj"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Staples SparX Microservices": "Staples SparX Microservices",
+  "Wonko Service": "Wonko Service",
+  "Wonko Service::Core Components": "Core Components",
+  "Wonko Service::Kafka Integration": "Kafka Integration",
+  "Wonko Service::Prometheus Integration": "Prometheus Integration",
+  "Staples SparX Microservices::Krikkit": "Krikkit",
+  "Staples SparX Microservices::Eccentrica": "Eccentrica",
+  "Staples SparX Microservices::Other Services": "Other Services",
+  "Wonko Service::Core Components::core.clj": "core.clj",
+  "Wonko Service::Core Components::web_server.clj": "web_server.clj",
+  "Wonko Service::Core Components::alert.clj": "alert.clj",
+  "Wonko Service::Core Components::config.clj": "config.clj",
+  "Wonko Service::Kafka Integration::kafka/admin.clj": "kafka/admin.clj",
+  "Wonko Service::Kafka Integration::kafka/consume.clj": "kafka/consume.clj",
+  "Wonko Service::Kafka Integration::kafka/produce.clj": "kafka/produce.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus.clj": "export/prometheus.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/create.clj": "export/prometheus/create.clj",
+  "Wonko Service::Prometheus Integration::export/prometheus/register.clj": "export/prometheus/register.clj",
+  "Kafka": "Kafka",
+  "Prometheus": "Prometheus",
+  "PagerDuty": "PagerDuty"
+ },
+ "notes": []
+}

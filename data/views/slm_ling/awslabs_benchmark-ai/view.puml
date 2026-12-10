@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+autonumber
+hide footbox
+actor "User" as E13
+participant "anubis-client" as E9 <<client>>
+participant "executor-service" as E2 <<service>>
+participant "kafka-utils-service" as E1 <<service>>
+participant "kubernetes" as E3 <<external service>>
+participant "aws" as E8 <<external service>>
+participant "prometheus-kafka-topic-exporter" as E12 <<external service>>
+participant "CodePipeline" as E15 <<external service>>
+participant "cloudwatch-exporter" as E7 <<service>>
+participant "fetcher-service" as E6 <<service>>
+participant "watcher-service" as E4 <<service>>
+participant "metrics-pusher-service" as E5 <<service>>
+participant "elasticsearch" as E10 <<database>>
+participant "Terraform" as E14 <<external service>>
+E13 -> E9 : CLI submission
+E9 -> E2 : submit benchmark
+E2 -> E1 : import
+E2 -> E3 : use
+E2 -> E8 : use
+E2 -> E12 : use
+E2 -> E15 : use
+E1 -> E12 : use
+E2 -> E12 : use
+E2 -> E15 : use
+E7 -> E12 : import
+E6 -> E3 : use
+E4 -> E1 : import
+E4 -> E3 : use
+E6 -> E12 : use
+E5 -> E1 : import
+E2 -> E4 : import
+E1 -> E3 : use
+E7 -> E1 : import
+E5 -> E10 : use
+E2 -> E14 : use
+@enduml

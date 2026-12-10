@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "OpenWRT Router",
+  "ESP8266 Weather Station Node",
+  "ThingSpeak Cloud",
+  "Zool Johan",
+  "Internal Network Segment",
+  "DHT22 Sensor"
+ ],
+ "entity_nodes": [
+  "OpenWRT Router",
+  "ESP8266 Weather Station Node",
+  "ThingSpeak Cloud",
+  "Zool Johan",
+  "Internal Network Segment",
+  "DHT22 Sensor"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "DHT22 Sensor",
+   "ESP8266 Weather Station Node"
+  ],
+  [
+   "ESP8266 Weather Station Node",
+   "OpenWRT Router"
+  ],
+  [
+   "ESP8266 Weather Station Node",
+   "ThingSpeak Cloud"
+  ],
+  [
+   "Internal Network Segment",
+   "ESP8266 Weather Station Node"
+  ],
+  [
+   "OpenWRT Router",
+   "Internal Network Segment"
+  ],
+  [
+   "OpenWRT Router",
+   "Zool Johan"
+  ],
+  [
+   "Zool Johan",
+   "ESP8266 Weather Station Node"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "OpenWRT Router": "OpenWRT Router",
+  "ESP8266 Weather Station Node": "ESP8266 Weather Station Node",
+  "ThingSpeak Cloud": "ThingSpeak Cloud",
+  "Zool Johan": "Zool Johan",
+  "Internal Network Segment": "Internal Network Segment",
+  "DHT22 Sensor": "DHT22 Sensor"
+ },
+ "notes": []
+}

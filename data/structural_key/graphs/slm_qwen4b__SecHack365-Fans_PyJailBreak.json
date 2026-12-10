@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Infrastructure Layer",
+  "Application Layer",
+  "Data Layer",
+  "External Systems",
+  "Client Layer::Web Frontend",
+  "Client Layer::User",
+  "Infrastructure Layer::Nginx",
+  "Application Layer::API Server",
+  "Data Layer::State Store",
+  "External Systems::Vulnerable Python Servers",
+  "External Systems::Vulnerable Target Servers"
+ ],
+ "entity_nodes": [
+  "Client Layer::Web Frontend",
+  "Client Layer::User",
+  "Infrastructure Layer::Nginx",
+  "Application Layer::API Server",
+  "Data Layer::State Store",
+  "External Systems::Vulnerable Python Servers",
+  "External Systems::Vulnerable Target Servers"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Infrastructure Layer",
+  "Application Layer",
+  "Data Layer",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Application Layer::API Server",
+   "Client Layer::Web Frontend"
+  ],
+  [
+   "Application Layer::API Server",
+   "External Systems::Vulnerable Target Servers"
+  ],
+  [
+   "Client Layer::User",
+   "Client Layer::Web Frontend"
+  ],
+  [
+   "Client Layer::Web Frontend",
+   "Application Layer::API Server"
+  ],
+  [
+   "Client Layer::Web Frontend",
+   "Data Layer::State Store"
+  ],
+  [
+   "Client Layer::Web Frontend",
+   "External Systems::Vulnerable Python Servers"
+  ],
+  [
+   "Infrastructure Layer::Nginx",
+   "Application Layer::API Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Application Layer": "Application Layer",
+  "Data Layer": "Data Layer",
+  "External Systems": "External Systems",
+  "Client Layer::Web Frontend": "Web Frontend",
+  "Client Layer::User": "User",
+  "Infrastructure Layer::Nginx": "Nginx",
+  "Application Layer::API Server": "API Server",
+  "Data Layer::State Store": "State Store",
+  "External Systems::Vulnerable Python Servers": "Vulnerable Python Servers",
+  "External Systems::Vulnerable Target Servers": "Vulnerable Target Servers"
+ },
+ "notes": []
+}

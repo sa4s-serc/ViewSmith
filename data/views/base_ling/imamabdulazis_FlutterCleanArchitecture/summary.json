@@ -1,0 +1,33 @@
+{
+ "summary": "# Flutter Clean Architecture Repository: Analysis Report\n\n## 1. Repository Overview\n\nThis repository implements **Clean Architecture** for a Flutter application (Facebook clone), demonstrating a well-structured, modular approach to software design. It separates concerns into distinct layers, enabling independent testing, maintainability, and scalability. The project is designed with a strong emphasis on **reactive programming** and **dependency management**.\n\n---\n\n## 2. Architecture Overview\n\nThe architecture follows a classic Clean Architecture pattern with four distinct layers:\n\n| Layer | Role |\n|-------|------|\n| **Domain Layer** | Business logic, entities, use cases, repositories — no platform dependencies |\n| **Data Layer** | Data sources, bindings, models — external storage, API calls, local storage |\n| **Presentation Layer** | BLoCs, screens, widgets — UI and state management |\n| **Core Layer** | Network, error handling, device, environment — platform-agnostic utilities |\n\nThe **Repository → UseCase → BLoC** chain is the primary data flow mechanism, connecting domain logic to presentation.\n\n---\n\n## 3. Key Components and Functionalities\n\n### Authentication Flow\n- **Splash → Login → Home Screen** with bottom navigation\n- Splash screen monitors initialization state via `InitialBloc`\n- Login screen handles user authentication\n\n### State Management\n- **BLoC Pattern** using `flutter_bloc` for managing state\n- Key BLoCs: `LanguageBloc` (language switching), `InitialBloc` (splash screen status)\n- All BLoCs use `Stream<Either<Failure, T>>` for reactive state handling\n\n### Local Storage & Network\n- **Shared Preferences**: Theme and language preference persistence\n- **Secure Storage**: Flutter secure storage for sensitive data\n- **Dio HTTP Client**: Configured with interceptors for logging and retry on connectivity changes\n- **Retry Logic**: `RetryOnConnectionChangeInterceptor` automatically retries failed requests when connectivity is restored\n\n### Localization\n- **i18n support** for English and Indonesian (planned for additional languages)\n\n### Key Files\n| File | Role |\n|------|------|\n| `lib/main.dart` | Entry point; DI initialization, flavor settings, app lifecycle |\n| `lib/routes.dart` | Navigation routes (Splash → Login → BottomNav) |\n| `lib/app.dart` | Root widget; provides BLoC providers and localization |\n| `lib/core/network/http_client.dart` | Dio client with interceptors |\n| `lib/core/network/http_retrier.dart` | Retry on connectivity change interceptor |\n| `lib/core/usecases/usecase.dart` | Base UseCase abstract class |\n| `lib/features/di/InjectionContainer.dart` | DI setup via GetIt |\n| `lib/features/data/datasource/binding/cache/shared_pref.dart` | Shared preferences wrapper |\n| `lib/features/data/datasource/binding/cache/secure_storage.dart` | Secure storage wrapper |\n| `lib/features/domain/repositories/UserRepository.dart` | Domain-level user repository |\n| `lib/features/domain/entities/user/UserModelEntity.dart` | User data model |\n| `lib/features/presentation/screens/navigation/bottom_navigation.dart` | Custom bottom navigation |\n| `lib/features/presentation/screens/home/local_widget/stories_widget.dart` | Story feed UI |\n\n### Notable Design Patterns\n- **Repository Pattern** — abstracts data sources\n- **BLoC Pattern** — reactive state management\n- **Dependency Injection** — via GetIt\n- **Singleton Pattern** — for SharedPreferences and HttpClient\n- **Factory Pattern** — for creating binding implementations\n- **Strategy Pattern** — for network binding (Local vs Remote)\n\n---\n\n## 4. Testing and Quality\n\n- **Widget Tests** are provided for UI components\n- All repositories return `Stream<Either<Failure, T>>`, providing a consistent, testable pattern\n- The codebase uses **null safety** throughout\n\n---\n\n## 5. Design Issues\n\n| Issue | Description |\n|-------|-------------|\n| **Security** | `SentryException` captures device info and sends to Sentry, but requires a valid DIO key and a dependency override in `pubspec.yaml` |\n| **Null Safety** | The codebase is null-safe, but `UnimplementedError` calls remain in `BindingLocal` and `BindingRemote` stubs |\n| **Hardcoded Language** | `Languages.languages` is hardcoded in the domain layer, limiting flexibility |\n| **Memory Leaks** | `SplashBloc` uses `BehaviorSubject` that is never closed (though `dispose()` is implemented) |\n| **Dependency Overrides** | `dependency_overrides` in `pubspec.yaml` is used for hardcoded Flutter and Sentry Flutter versions |\n| **Security** | `keyAccessToken` is stored in `shared_preferences` (plain text), though `SecureStorage` is available for sensitive data |\n\n---\n\n## 6. Summary\n\nThis repository demonstrates a mature implementation of Clean Architecture in Flutter, with clear separation of concerns, reactive state management, and robust local/network handling. The architecture is well-organized, with clear layer boundaries and consistent patterns. Areas for improvement include resolving `UnimplementedError` stubs, securing the access token storage, and managing the `BehaviorSubject` lifecycle in `SplashBloc`.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 42383,
+ "completion_tokens": 2449,
+ "calls": 2,
+ "seconds": 4298.933,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "summary": "<ifm|tool_calls>\n<ifm|tool_call>bash\n<ifm|arg_key>command</ifm|arg_key>\n<ifm|arg_value>wc -l console/django_scantron/api/views.py console/django_scantron/models.py console/scan_scheduler.py engine/engine.py scantron_api_client.py 2>/dev/null | sed 's|/.*||'\necho '--- ansible roles ---'\nls ansible-playbooks/roles 2>/dev/null\necho '--- static dirs ---'\nls console/static 2>/dev/null | head\necho '--- root files ---'\nls -1 | head -40</ifm|arg_value>\n</ifm|tool_call>\n</ifm|tool_calls>",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 11,
+ "adapted": [
+  "3 chunks of 50000 words split into 11 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 435014,
+ "completion_tokens": 10325,
+ "calls": 12,
+ "seconds": 28090.42,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

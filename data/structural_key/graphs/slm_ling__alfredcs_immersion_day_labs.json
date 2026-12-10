@@ -1,0 +1,77 @@
+{
+ "nodes": [
+  "Amazon SageMaker",
+  "Inference Endpoint",
+  "CloudWatch",
+  "Time Series Forecasting Pipeline",
+  "Data Wrangler",
+  "Inference Autoscaling",
+  "Model Package Group",
+  "GenAI Application"
+ ],
+ "entity_nodes": [
+  "Amazon SageMaker",
+  "Inference Endpoint",
+  "CloudWatch",
+  "Time Series Forecasting Pipeline",
+  "Data Wrangler",
+  "Inference Autoscaling",
+  "Model Package Group",
+  "GenAI Application"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Amazon SageMaker",
+   "Inference Endpoint"
+  ],
+  [
+   "Data Wrangler",
+   "GenAI Application"
+  ],
+  [
+   "Data Wrangler",
+   "Time Series Forecasting Pipeline"
+  ],
+  [
+   "Inference Autoscaling",
+   "CloudWatch"
+  ],
+  [
+   "Inference Autoscaling",
+   "Inference Endpoint"
+  ],
+  [
+   "Inference Autoscaling",
+   "Model Package Group"
+  ],
+  [
+   "Model Package Group",
+   "Inference Endpoint"
+  ],
+  [
+   "Time Series Forecasting Pipeline",
+   "GenAI Application"
+  ],
+  [
+   "Time Series Forecasting Pipeline",
+   "Inference Endpoint"
+  ],
+  [
+   "Time Series Forecasting Pipeline",
+   "Model Package Group"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Amazon SageMaker": "Amazon SageMaker",
+  "Inference Endpoint": "Inference Endpoint",
+  "CloudWatch": "CloudWatch",
+  "Time Series Forecasting Pipeline": "Time Series Forecasting Pipeline",
+  "Data Wrangler": "Data Wrangler",
+  "Inference Autoscaling": "Inference Autoscaling",
+  "Model Package Group": "Model Package Group",
+  "GenAI Application": "GenAI Application"
+ },
+ "notes": []
+}

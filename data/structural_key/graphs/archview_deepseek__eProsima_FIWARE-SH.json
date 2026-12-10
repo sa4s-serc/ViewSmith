@@ -1,0 +1,181 @@
+{
+ "nodes": [
+  "Web Tier",
+  "Web Tier::Application Servers",
+  "Data Tier",
+  "Data Tier::Database Cluster",
+  "Monitoring",
+  "CI/CD",
+  "End User",
+  "Web Tier::Load Balancer",
+  "Web Tier::Application Servers::App Server 1",
+  "Web Tier::Application Servers::App Server 2",
+  "Web Tier::Application Servers::App Server 3",
+  "Data Tier::Database Cluster::Primary DB",
+  "Data Tier::Database Cluster::Replica DB",
+  "Data Tier::Cache",
+  "Data Tier::Message Queue",
+  "Monitoring::Metrics",
+  "Monitoring::Logs",
+  "Monitoring::Dashboard",
+  "CI/CD::CI Server",
+  "CI/CD::Version Control",
+  "CI/CD::Container Registry"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Web Tier::Load Balancer",
+  "Web Tier::Application Servers::App Server 1",
+  "Web Tier::Application Servers::App Server 2",
+  "Web Tier::Application Servers::App Server 3",
+  "Data Tier::Database Cluster::Primary DB",
+  "Data Tier::Database Cluster::Replica DB",
+  "Data Tier::Cache",
+  "Data Tier::Message Queue",
+  "Monitoring::Metrics",
+  "Monitoring::Logs",
+  "Monitoring::Dashboard",
+  "CI/CD::CI Server",
+  "CI/CD::Version Control",
+  "CI/CD::Container Registry"
+ ],
+ "grouping_nodes": [
+  "Web Tier",
+  "Web Tier::Application Servers",
+  "Data Tier",
+  "Data Tier::Database Cluster",
+  "Monitoring",
+  "CI/CD"
+ ],
+ "edges": [
+  [
+   "CI/CD::CI Server",
+   "CI/CD::Container Registry"
+  ],
+  [
+   "CI/CD::Version Control",
+   "CI/CD::CI Server"
+  ],
+  [
+   "End User",
+   "Web Tier::Load Balancer"
+  ],
+  [
+   "Monitoring::Logs",
+   "Monitoring::Dashboard"
+  ],
+  [
+   "Monitoring::Metrics",
+   "Monitoring::Dashboard"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Data Tier::Cache"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Data Tier::Database Cluster::Primary DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Data Tier::Database Cluster::Replica DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Data Tier::Message Queue"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Monitoring::Logs"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 1",
+   "Monitoring::Metrics"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Data Tier::Cache"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Data Tier::Database Cluster::Primary DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Data Tier::Database Cluster::Replica DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Data Tier::Message Queue"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Monitoring::Logs"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 2",
+   "Monitoring::Metrics"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Data Tier::Cache"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Data Tier::Database Cluster::Primary DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Data Tier::Database Cluster::Replica DB"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Data Tier::Message Queue"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Monitoring::Logs"
+  ],
+  [
+   "Web Tier::Application Servers::App Server 3",
+   "Monitoring::Metrics"
+  ],
+  [
+   "Web Tier::Load Balancer",
+   "Web Tier::Application Servers::App Server 1"
+  ],
+  [
+   "Web Tier::Load Balancer",
+   "Web Tier::Application Servers::App Server 2"
+  ],
+  [
+   "Web Tier::Load Balancer",
+   "Web Tier::Application Servers::App Server 3"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Web Tier": "Web Tier",
+  "Web Tier::Application Servers": "Application Servers",
+  "Data Tier": "Data Tier",
+  "Data Tier::Database Cluster": "Database Cluster",
+  "Monitoring": "Monitoring",
+  "CI/CD": "CI/CD",
+  "End User": "End User",
+  "Web Tier::Load Balancer": "Load Balancer",
+  "Web Tier::Application Servers::App Server 1": "App Server 1",
+  "Web Tier::Application Servers::App Server 2": "App Server 2",
+  "Web Tier::Application Servers::App Server 3": "App Server 3",
+  "Data Tier::Database Cluster::Primary DB": "Primary DB",
+  "Data Tier::Database Cluster::Replica DB": "Replica DB",
+  "Data Tier::Cache": "Cache",
+  "Data Tier::Message Queue": "Message Queue",
+  "Monitoring::Metrics": "Metrics",
+  "Monitoring::Logs": "Logs",
+  "Monitoring::Dashboard": "Dashboard",
+  "CI/CD::CI Server": "CI Server",
+  "CI/CD::Version Control": "Version Control",
+  "CI/CD::Container Registry": "Container Registry"
+ },
+ "notes": []
+}

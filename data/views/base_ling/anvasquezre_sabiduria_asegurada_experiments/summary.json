@@ -1,0 +1,33 @@
+{
+ "summary": "# PolicyGuru Insurance Chatbot — Repository Analysis Summary\n\n## Project Overview\n\nThe PolicyGuru Insurance Chatbot is a full-stack AI application that provides policy-aware customer interaction through a chat interface. It is built using **Chainlit** as the UI framework and **LangChain** for LLM orchestration, with **Qdrant** as the vector database. The project follows a **microservices architecture**, consisting of three main services communicating via Docker Compose.\n\n---\n\n## Core Chatbot Agent\n\nThe chatbot agent leverages **ChatOpenAI** with streaming support and implements a custom `AgentOutputParser` and `CustomPromptTemplate` to handle agent interactions, tool calls, and structured responses. The agent follows a **LangChain LLMSingleActionAgent** pattern with a **tool execution loop** (`Thought → Action → Action Input → Observation`), enabling dynamic tool loading and execution.\n\n---\n\n## Data Architecture\n\n- **Qdrant** is used as the vector database for semantic search and document retrieval.\n- It stores **raw PDFs**, **processed chunks**, and **summary indexes** (metadata, token counts, article counts).\n- Supports both **synchronous** (`connect_db`) and **asynchronous** (`aconnect_db`) database connections.\n- The document processing pipeline follows a well-defined pipeline:\n  1. Download from S3\n  2. Extract PDFs\n  3. Split into chunks\n  4. Embed and store in Qdrant\n  5. Build summary index\n\nThe search strategy uses **cosine similarity** by default, supporting both **chunk-level retrieval** (`COLLECTION_CHUNKS`) and **summary-level retrieval** (`COLLECTION_SUMMARY`).\n\n---\n\n## Tools and Actions\n\nThree custom tools are implemented:\n\n| Tool | Purpose |\n|------|---------|\n| **Web Search Tool** | Retrieves current news using Google NWS search |\n| **Policy Search Tool** | Retrieves policy information from Qdrant using filtering by source |\n| **Greeting Tool** | Returns personalized greetings |\n\n---\n\n## Feedback System\n\nUsers can provide positive or negative feedback. Feedback is stored in `feedback/feedback.txt` for tracking and analysis.\n\n---\n\n## Application Files and Responsibilities\n\n| File | Role |\n|------|------|\n| **app/app.py** | Main Chainlit frontend — chat start, message handling, feedback, and policy number extraction |\n| **app/agent_utils.py** | Core agent logic — creates the Agent, ChatBOT, tools, and prompt templates |\n| **app/config.py** | Environment variable management for Qdrant, OpenAI, embeddings, etc. |\n| **app/data_utils.py** | Database connections, feedback saving, and embeddings loading |\n| **app/text_templates.py** | Prompt templates for the agent, including custom instructions and response formats |\n| **app/chainlit.md** | Markdown documentation for the Chainlit app |\n\n---\n\n## Data Preloader Service\n\nThe `data_preloader` service handles all data ingestion:\n- **Entry point**: `data_preloader/main.py`\n- **PDF processing**: `data_preloader/document_utils.py`\n- **Health checks**: `data_preloader/health_check.py` (ensures Qdrant is ready before allowing queries)\n- This service is responsible for downloading, processing, and indexing PDFs into Qdrant.\n\n---\n\n## Testing\n\nA `/test/` endpoint is provided for mock testing purposes.\n\n---\n\n## Notable Design Patterns\n\n- **Chainlit Framework**: Enables quick integration of chat-like interactions.\n- **Config Management**: Environment variables managed via `config.py`.\n- **Async Operations**: Both `aconnect_db` and async agent methods (`aget_related_docs`, `achat`) are used for non-blocking database queries.\n- **Tool-based Agent Architecture**: Dynamic tool loading and execution.\n- **Modular Code**: Each concern (data, agent, UI, preprocessing) is in separate modules with clear responsibilities.\n\n---\n\n## Architecture Summary\n\n| Layer | Service |\n|-------|---------|\n| **Frontend / UI** | `app` — Chainlit-based chatbot |\n| **Data Ingestion** | `data_preloader` — PDF processing and Qdrant indexing |\n| **Health Monitoring** | `db_healthcheck` — Qdrant availability |\n\nThe `app` service handles user interaction with the chatbot, while the `data_preloader` is a separate service responsible for populating the vector database with raw PDFs. The `app` service is the heart of the user-facing layer, with `agent_utils.py` serving as the core logic engine. The entire stack is orchestrated through a Docker Compose setup, with all three services running together.\n\n---\n\nThis analysis covers the **frontend and core application layer** of the PolicyGuru Insurance Chatbot project, establishing the user-facing layer and data ingestion pipeline. The repository includes a Docker Compose stack with Qdrant, data preloader, and app microservices.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 19314,
+ "completion_tokens": 2239,
+ "calls": 2,
+ "seconds": 4222.164,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

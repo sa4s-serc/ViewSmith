@@ -1,0 +1,34 @@
+{
+ "summary": "# eProsima Integration Service FIWARE-SH — Repository Analysis Report\n\n## Overview\n\nThe **FIWARE-SH** repository contains the **eProsima Integration Service (IS)** SystemHandle plugin that bridges eProsima's DDS/xTypes-based messaging with FIWARE middleware. The plugin communicates with a FIWARE Context Broker via the **NGSIv2 REST API**, translating between xTypes dynamic data structures and FIWARE entity JSON. The project is **Apache-2.0 licensed**, targets **ROS 2 (foxy/galactic/humble)** with **C++17**, and is built as the shared library `is-fiware`.\n\n---\n\n## Core Architecture\n\nThe plugin implements the `is::TopicSystem` interface for the Integration Service, using a **dual-connection model**: an HTTP client connection for request/response operations (CRUD on entities, type discovery) plus an independent TCP listener for asynchronous inbound HTTP notifications from the Context Broker.\n\n### Main Components\n\n| Component | Role |\n|-----------|------|\n| `NGSIV2Connector` | Core HTTP client managing all REST API interactions with the Context Broker (entity CRUD, subscriptions, type discovery); stores subscription callbacks thread-safely under a mutex |\n| `Listener` | Asio-based asynchronous TCP server that accepts HTTP POST notifications from the Context Broker and spawns a reader thread per connection, invoking callbacks without blocking the main IO service |\n| `Publisher` | Translates xTypes `DynamicData` messages into NGSIv2 JSON via `json_xtypes::convert()` and POSTs them to the Context Broker (entity creation/update); attempts entity creation at publish time |\n| `Subscriber` | Recursively normalizes incoming FIWARE JSON into xTypes-friendly structures, invokes the Integration Service callback with the translated data |\n| `SystemHandle` | Plugin entry point via `IS_REGISTER_SYSTEM`; parses configuration (host/port), auto-detects local IP, performs runtime type discovery, and wires publishers/subscribers through `configure`/`advertise`/`subscribe`/`spin_once` |\n| `conversion.hpp` | Static type-mapping layer between NGSIv2 type names (string, boolean, int, uint, float, double, long) and xTypes primitives, used during runtime type registration |\n\n---\n\n## Key Architectural Decisions\n\n1. **Runtime type discovery**: Rather than compiling xTypes definitions statically, the SystemHandle queries the Context Broker at startup for registered entity types and builds xTypes `StructType` definitions dynamically — consistent with Integration Service philosophy of runtime configurability.\n\n2. **Entity-driven data flow**: FIWARE entities are the unit of data exchange; topics are mapped to FIWARE entities via `remap` configuration.\n\n3. **Clean separation of concerns**: Communication (connector/HTTP), translation (conversion layer + `json_xtypes`), threading (listener), and plugin glue (SystemHandle) are isolated into distinct files.\n\n4. **Factory/lazy patterns**: Publishers are returned as `std::shared_ptr<TopicPublisher>` from `advertise()`; subscribers are created lazily; the Listener server starts only upon the first subscription registration.\n\n---\n\n## Build, Dependencies & Testing\n\n**Build configuration** (`src/CMakeLists.txt`): C++17 with strict warnings (`-Werror -Wall -Wextra -Wpedantic`), SOVERSION-managed shared library, and dependencies on **Asio**, **curlpp/cURL**, **xtypes**, and **is-core**.\n\n**Integration testing** (`test/integration/roundtrip.cpp`): gtest-based end-to-end tests that configure mock and FIWARE systems with routes, pre-create/delete entities via curl, publish messages, and verify round-trip fidelity through FIWARE — covering both basic string data and complex multi-field structures.\n\n**CI** (`.github/workflows/ci.yml`): Ubuntu 20.04/22.04 across ROS 2 foxy/galactic/humble, with containerized MongoDB (4.4) and Orion Context Broker (4.4). Tests are gated behind `BUILD_FIWARE_TESTS=ON`.\n\n**Known code-quality observations** (informational, not blocking):\n- Minor include-ordering issues (e.g., `asio.hpp` after other headers in `SystemHandle.cpp`)\n- Slightly garbled-looking header guard names (e.g., `_IS_SH_FIWARE__INTERNAL__...`)\n- `utils::Logger` usage in some paths before full declaration\n- BOM character at start of `NGSIV2Connector.cpp`\n- `request()` error handling returns an empty string without distinguishing HTTP error codes from connection failures\n\n---\n\n## Summary\n\nFIWARE-SH is a cleanly architected, C++17 IS SystemHandle plugin that delivers robust NGSIv2 interoperability through runtime type discovery, thread-safe subscription management, and careful separation of HTTP communication, JSON translation, and asynchronous delivery. Its well-scoped components and comprehensive integration test coverage make it a solid example of FIWARE-Eclipse IoT integration patterns within the eProsima ecosystem.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 17238,
+ "completion_tokens": 2665,
+ "calls": 2,
+ "seconds": 5590.19,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "key": "LouisvilleMetro_WazeCCPProcessor",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.18,
+  "B": 0.0,
+  "C": 3035.04,
+  "D": 0.062,
+  "E_links": 0.058,
+  "E_model": 486.98,
+  "F": 0.002,
+  "G": 1.307,
+  "DEFG": 488.409,
+  "total_wall": 5784.933
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 10671,
+  "think_completion_tokens": 934,
+  "json_prompt_tokens": 11740,
+  "json_completion_tokens": 1580,
+  "prompt_tokens": 22411,
+  "completion_tokens": 2514,
+  "reasks": 0,
+  "step_a_seconds": 0.18,
+  "step_c_seconds": 3035.04,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1776,
+  "think_completion_tokens": 487,
+  "json_prompt_tokens": 2288,
+  "json_completion_tokens": 385,
+  "prompt_tokens": 4064,
+  "completion_tokens": 872,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 486.98,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 26475,
+ "total_view_completion_tokens": 3386
+}

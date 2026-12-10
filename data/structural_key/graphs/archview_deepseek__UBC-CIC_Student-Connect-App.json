@@ -1,0 +1,197 @@
+{
+ "nodes": [
+  "Frontend",
+  "Authentication",
+  "Data Sources",
+  "Data Processing",
+  "Data Processing::Data Aggregation",
+  "Data Processing::Data Synchronization",
+  "Data Storage",
+  "API Layer",
+  "Orchestration",
+  "Admin Console",
+  "End User",
+  "Frontend::React PWA",
+  "Frontend::AWS Amplify",
+  "Authentication::AWS Cognito",
+  "Data Processing::Data Aggregation::get_events_data",
+  "Data Processing::Data Aggregation::get_news_data",
+  "Data Processing::Data Aggregation::get_blogs_data",
+  "Data Processing::Data Aggregation::get_athletics_data",
+  "Data Processing::Data Aggregation::get_clubs_data",
+  "Data Processing::Data Synchronization::document_stream_handler",
+  "Data Processing::Data Synchronization::es_hasher",
+  "Data Storage::DynamoDB",
+  "Data Storage::Elasticsearch",
+  "Data Storage::Data Lake",
+  "API Layer::GraphQL API",
+  "API Layer::get_es_documents",
+  "Orchestration::Step Functions",
+  "Orchestration::CloudWatch Events",
+  "Admin Console::Kibana"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Frontend::React PWA",
+  "Frontend::AWS Amplify",
+  "Authentication::AWS Cognito",
+  "Data Processing::Data Aggregation::get_events_data",
+  "Data Processing::Data Aggregation::get_news_data",
+  "Data Processing::Data Aggregation::get_blogs_data",
+  "Data Processing::Data Aggregation::get_athletics_data",
+  "Data Processing::Data Aggregation::get_clubs_data",
+  "Data Processing::Data Synchronization::document_stream_handler",
+  "Data Processing::Data Synchronization::es_hasher",
+  "Data Storage::DynamoDB",
+  "Data Storage::Elasticsearch",
+  "Data Storage::Data Lake",
+  "API Layer::GraphQL API",
+  "API Layer::get_es_documents",
+  "Orchestration::Step Functions",
+  "Orchestration::CloudWatch Events",
+  "Admin Console::Kibana"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Authentication",
+  "Data Sources",
+  "Data Processing",
+  "Data Processing::Data Aggregation",
+  "Data Processing::Data Synchronization",
+  "Data Storage",
+  "API Layer",
+  "Orchestration",
+  "Admin Console"
+ ],
+ "edges": [
+  [
+   "API Layer::GraphQL API",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "API Layer::get_es_documents",
+   "Data Storage::Elasticsearch"
+  ],
+  [
+   "Authentication::AWS Cognito",
+   "Frontend::React PWA"
+  ],
+  [
+   "Data Processing::Data Aggregation::get_athletics_data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Data Processing::Data Aggregation::get_blogs_data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Data Processing::Data Aggregation::get_clubs_data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Data Processing::Data Aggregation::get_events_data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Data Processing::Data Aggregation::get_news_data",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Data Processing::Data Synchronization::document_stream_handler",
+   "Data Storage::Elasticsearch"
+  ],
+  [
+   "Data Processing::Data Synchronization::es_hasher",
+   "Data Storage::Elasticsearch"
+  ],
+  [
+   "Data Storage::DynamoDB",
+   "Data Processing::Data Synchronization::document_stream_handler"
+  ],
+  [
+   "Data Storage::DynamoDB",
+   "Data Processing::Data Synchronization::es_hasher"
+  ],
+  [
+   "Data Storage::DynamoDB",
+   "Data Storage::Data Lake"
+  ],
+  [
+   "Data Storage::Elasticsearch",
+   "Admin Console::Kibana"
+  ],
+  [
+   "End User",
+   "Frontend::React PWA"
+  ],
+  [
+   "Frontend::React PWA",
+   "API Layer::GraphQL API"
+  ],
+  [
+   "Frontend::React PWA",
+   "API Layer::get_es_documents"
+  ],
+  [
+   "Frontend::React PWA",
+   "Authentication::AWS Cognito"
+  ],
+  [
+   "Frontend::React PWA",
+   "Frontend::AWS Amplify"
+  ],
+  [
+   "Orchestration::CloudWatch Events",
+   "Data Processing::Data Aggregation::get_athletics_data"
+  ],
+  [
+   "Orchestration::CloudWatch Events",
+   "Data Processing::Data Aggregation::get_blogs_data"
+  ],
+  [
+   "Orchestration::CloudWatch Events",
+   "Data Processing::Data Aggregation::get_clubs_data"
+  ],
+  [
+   "Orchestration::CloudWatch Events",
+   "Data Processing::Data Aggregation::get_events_data"
+  ],
+  [
+   "Orchestration::CloudWatch Events",
+   "Data Processing::Data Aggregation::get_news_data"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Authentication": "Authentication",
+  "Data Sources": "Data Sources",
+  "Data Processing": "Data Processing",
+  "Data Processing::Data Aggregation": "Data Aggregation",
+  "Data Processing::Data Synchronization": "Data Synchronization",
+  "Data Storage": "Data Storage",
+  "API Layer": "API Layer",
+  "Orchestration": "Orchestration",
+  "Admin Console": "Admin Console",
+  "End User": "End User",
+  "Frontend::React PWA": "React PWA",
+  "Frontend::AWS Amplify": "AWS Amplify",
+  "Authentication::AWS Cognito": "AWS Cognito",
+  "Data Processing::Data Aggregation::get_events_data": "get_events_data",
+  "Data Processing::Data Aggregation::get_news_data": "get_news_data",
+  "Data Processing::Data Aggregation::get_blogs_data": "get_blogs_data",
+  "Data Processing::Data Aggregation::get_athletics_data": "get_athletics_data",
+  "Data Processing::Data Aggregation::get_clubs_data": "get_clubs_data",
+  "Data Processing::Data Synchronization::document_stream_handler": "document_stream_handler",
+  "Data Processing::Data Synchronization::es_hasher": "es_hasher",
+  "Data Storage::DynamoDB": "DynamoDB",
+  "Data Storage::Elasticsearch": "Elasticsearch",
+  "Data Storage::Data Lake": "Data Lake",
+  "API Layer::GraphQL API": "GraphQL API",
+  "API Layer::get_es_documents": "get_es_documents",
+  "Orchestration::Step Functions": "Step Functions",
+  "Orchestration::CloudWatch Events": "CloudWatch Events",
+  "Admin Console::Kibana": "Kibana"
+ },
+ "notes": []
+}

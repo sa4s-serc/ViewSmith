@@ -1,0 +1,33 @@
+{
+ "summary": "# PyJailBreak Repository Analysis Report\n\n## 1. Overview\n\nPyJailBreak is a black-box automated vulnerability scanning tool for Python servers, featuring a web-based interface for testing server endpoints against common vulnerabilities such as RCE, injection, and more. It supports multi-target configuration, payload management, and both real-time attack execution and emulation modes.\n\n---\n\n## 2. Key Functionalities\n\n- **Web Dashboard:** Interactive UI for configuring target servers (domain, port, protocol) and inputting payloads.\n- **Payload Management:** Supports multiple payloads per target with `plain`, `eval`, and `regex` scanning modes.\n- **Unexpected Output Detection:** Configurable detection of payloads that indicate successful exploitation.\n- **Execution Engine:** Sends payloads to target servers via HTTP or Socket protocols, validates responses, and determines severity levels.\n- **Emulation Mode:** Simulates attacks without sending actual requests, enabling safe testing.\n- **Data Grid Interface:** Visual display of payloads, unexpected outputs, and scan results with row-level selection.\n- **Payload Import/Export:** Supports file-based import and download of payload data (JSON format).\n- **Swagger API Documentation:** Auto-generated API documentation for backend endpoints.\n\n---\n\n## 3. Core Components\n\n### Backend (Flask)\n- `api/app/app.py` – Main Flask application; contains attack functions (`http_attack`, `socket_attack`), scan route, and `response_check()` utility for detecting unexpected outputs.\n- `api/app/requirements.txt` – Dependencies: Flask, Flask-Cors, pwntools, uwsgi.\n- `api/app/uwsgi.ini` – WSGI configuration (4 workers).\n- `api/docker-compose.yml` – Docker stack (uwsgi + nginx).\n- `api/nginx/nginx.conf` – Reverse proxy configuration.\n\n### Frontend (Next.js)\n- `website/` – Full Next.js application.\n  - `pages/` – Route handlers (home, API docs).\n  - `components/` – UI components (RequestForm, DialogEditor, ExecuteAttack, DataGridFooters, statusChip, etc.).\n  - `models/` – Redux state slices (`payloadsSlice`, `endPointsSlice`, `dialogSlice`, `emulateSlice`, `store.ts`).\n\n### Examples\n- `examples/` – Vulnerable server applications (calculators, printtext, etc.) with `examples/docker-compose.yml` and `examples/run.sh`.\n\n---\n\n## 4. Architecture\n\n### Layered Architecture\n**Frontend (Next.js) → Backend (Flask) → Attack Engine (pwntools/py)**\n\nUI components interact with Redux store → API endpoints → actual attack execution.\n\n### State Management (Redux)\n- **`payloadsSlice`** – Payload storage and selection.\n- **`endPointsSlice`** – Target server configuration.\n- **`dialogSlice`** – Dialog state (payloads, options, row selection).\n- **`emulateSlice`** – Emulation mode.\n- **`store.ts`** – Redux store configuration.\n\n### Scanning Pipeline\n1. **Data Collection:** User configuration (endpoint, payloads, options) → stored in Redux.\n2. **Execution:** `http_attack()` or `socket_attack()` in `app.py`.\n3. **Validation:** `response_check()` function evaluates payloads against server response.\n4. **Reporting:** Severity determination (safe/warning/critical/unknown).\n\n---\n\n## 5. Design Patterns\n\n- **Factory Pattern:** `response_check()` handles different verification strategies based on `payload_option` and `unexpected_option`.\n- **Component-Based UI:** Each UI feature is a separate component with its own logic.\n- **Modular State Management:** Redux slices for modular state handling.\n\n---\n\n## 6. Notable Design Decisions\n\n- **Dual Execution Modes:** `payload_option` and `unexpected_option` support both plain string matching and regex/eval-based detection.\n- **Emulation Mode:** Allows safe testing without actual server communication.\n- **Data Grid Interface:** For visual management of payloads and scan results.\n- **Webhook Support:** Swagger API documentation for backend automation.\n- **External Payload Storage:** `payloads.json` for user-contributed payloads.\n\n---\n\n## 7. Notable Vulnerabilities in Examples\n\nThe `examples/` directory intentionally contains vulnerable applications demonstrating common Python server vulnerabilities:\n- **example_01/02:** Calculator with eval-based input.\n- **example_03:** printtext with eval.\n- **example_04:** SECCON CTF hitchhike with eval and dict access.\n- **example_05:** Simple Flask app with template injection.\n\nThese serve as test cases for PyJailBreak's detection capabilities.\n\n---\n\n## 8. Summary\n\nPyJailBreak is a full-stack web application for automated vulnerability scanning of Python servers. The frontend is a Next.js application with a data grid interface for managing payloads, server configuration, and scan results. The backend is a Flask server that executes payloads against target servers and validates responses. The application uses Redux for state management and supports both HTTP/Socket-based attacks. Key design patterns include component-based UI, Redux slices for modular state, and a factory pattern for the scan validation logic. The examples directory provides intentional vulnerable server applications for testing detection capabilities.\n\n---",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 22197,
+ "completion_tokens": 2664,
+ "calls": 2,
+ "seconds": 4342.424,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

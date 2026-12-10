@@ -1,0 +1,49 @@
+{
+ "nodes": [
+  "Client",
+  "SageMaker",
+  "ECS",
+  "S3"
+ ],
+ "entity_nodes": [
+  "Client",
+  "SageMaker",
+  "ECS",
+  "S3"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client",
+   "S3"
+  ],
+  [
+   "Client",
+   "SageMaker"
+  ],
+  [
+   "S3",
+   "Client"
+  ],
+  [
+   "S3",
+   "SageMaker"
+  ],
+  [
+   "SageMaker",
+   "ECS"
+  ],
+  [
+   "SageMaker",
+   "S3"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "SageMaker": "SageMaker",
+  "ECS": "ECS",
+  "S3": "S3"
+ },
+ "notes": []
+}

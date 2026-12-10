@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "on-chain",
+  "oracle",
+  "off-chain",
+  "on-chain::Smart Contract",
+  "on-chain::Aeternity Chain",
+  "oracle::Oracle Service",
+  "oracle::CoinGecko",
+  "off-chain::Frontend",
+  "off-chain::Process Prediction Service",
+  "off-chain::User",
+  "off-chain::Superhero Wallet"
+ ],
+ "entity_nodes": [
+  "on-chain::Smart Contract",
+  "on-chain::Aeternity Chain",
+  "oracle::Oracle Service",
+  "oracle::CoinGecko",
+  "off-chain::Frontend",
+  "off-chain::Process Prediction Service",
+  "off-chain::User",
+  "off-chain::Superhero Wallet"
+ ],
+ "grouping_nodes": [
+  "on-chain",
+  "oracle",
+  "off-chain"
+ ],
+ "edges": [
+  [
+   "off-chain::Frontend",
+   "off-chain::Superhero Wallet"
+  ],
+  [
+   "off-chain::Frontend",
+   "on-chain::Smart Contract"
+  ],
+  [
+   "off-chain::Process Prediction Service",
+   "on-chain::Aeternity Chain"
+  ],
+  [
+   "off-chain::User",
+   "off-chain::Frontend"
+  ],
+  [
+   "on-chain::Smart Contract",
+   "oracle::CoinGecko"
+  ],
+  [
+   "oracle::Oracle Service",
+   "on-chain::Aeternity Chain"
+  ],
+  [
+   "oracle::Oracle Service",
+   "oracle::CoinGecko"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "on-chain": "on-chain",
+  "oracle": "oracle",
+  "off-chain": "off-chain",
+  "on-chain::Smart Contract": "Smart Contract",
+  "on-chain::Aeternity Chain": "Aeternity Chain",
+  "oracle::Oracle Service": "Oracle Service",
+  "oracle::CoinGecko": "CoinGecko",
+  "off-chain::Frontend": "Frontend",
+  "off-chain::Process Prediction Service": "Process Prediction Service",
+  "off-chain::User": "User",
+  "off-chain::Superhero Wallet": "Superhero Wallet"
+ },
+ "notes": []
+}

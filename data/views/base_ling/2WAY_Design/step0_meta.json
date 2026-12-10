@@ -1,0 +1,69 @@
+{
+ "key": "2WAY_Design",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 133.556,
+ "summary_prompt_tokens": 1366,
+ "summary_completion_tokens": 1280,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 588.248,
+ "codegen_prompt_tokens": 68395,
+ "codegen_completion_tokens": 6690,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/2WAY_Design/attempt_1.py\", line 3, in <module>\n    from diagrams.aws.compute import EC2, ELB, EKS\nImportError: cannot import name 'ELB' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py). Did you mean: 'EB'?\n",
+   "prompt_tokens": 21171,
+   "completion_tokens": 2118,
+   "seconds": 257.175
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/2WAY_Design/attempt_2.py\", line 101\n    lambda = Node(\"Lambda\", fillcolor=\"#8E44AD\", color=\"#FFFFFF\")\n           ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23478,
+   "completion_tokens": 2447,
+   "seconds": 187.353
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/2WAY_Design/attempt_3.py\", line 75\n    lambda = Node(\"Lambda\", fillcolor=\"#8E44AD\", color=\"#FFFFFF\")\n           ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23746,
+   "completion_tokens": 2125,
+   "seconds": 143.72
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer",
+  "User",
+  "Presentation Layer::Android App (Jetpack Compose)",
+  "Presentation Layer::Navigation Compose",
+  "Presentation Layer::TextEditor Component",
+  "Domain Layer::Use Cases",
+  "Domain Layer::ViewModels (MVI Pattern)",
+  "Data Layer::Repositories",
+  "Data Layer::Room Database"
+ ],
+ "entity_nodes": [
+  "User",
+  "Presentation Layer::Android App (Jetpack Compose)",
+  "Presentation Layer::Navigation Compose",
+  "Presentation Layer::TextEditor Component",
+  "Domain Layer::Use Cases",
+  "Domain Layer::ViewModels (MVI Pattern)",
+  "Data Layer::Repositories",
+  "Data Layer::Room Database"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "Data Layer::Repositories",
+   "Data Layer::Room Database"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Data Layer::Repositories"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::ViewModels (MVI Pattern)"
+  ],
+  [
+   "Domain Layer::ViewModels (MVI Pattern)",
+   "Data Layer::Repositories"
+  ],
+  [
+   "Presentation Layer::Android App (Jetpack Compose)",
+   "Domain Layer::ViewModels (MVI Pattern)"
+  ],
+  [
+   "Presentation Layer::Android App (Jetpack Compose)",
+   "Presentation Layer::Navigation Compose"
+  ],
+  [
+   "Presentation Layer::Android App (Jetpack Compose)",
+   "Presentation Layer::TextEditor Component"
+  ],
+  [
+   "User",
+   "Presentation Layer::Android App (Jetpack Compose)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Domain Layer": "Domain Layer",
+  "Data Layer": "Data Layer",
+  "User": "User",
+  "Presentation Layer::Android App (Jetpack Compose)": "Android App (Jetpack Compose)",
+  "Presentation Layer::Navigation Compose": "Navigation Compose",
+  "Presentation Layer::TextEditor Component": "TextEditor Component",
+  "Domain Layer::Use Cases": "Use Cases",
+  "Domain Layer::ViewModels (MVI Pattern)": "ViewModels (MVI Pattern)",
+  "Data Layer::Repositories": "Repositories",
+  "Data Layer::Room Database": "Room Database"
+ },
+ "notes": []
+}

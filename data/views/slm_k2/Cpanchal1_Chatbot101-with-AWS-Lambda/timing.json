@@ -1,0 +1,61 @@
+{
+ "key": "Cpanchal1_Chatbot101-with-AWS-Lambda",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.004,
+  "B": 0.0,
+  "C": 2246.811,
+  "D": 0.002,
+  "E_links": 0.0,
+  "E_model": 517.566,
+  "F": 0.0,
+  "G": 1.216,
+  "DEFG": 518.784,
+  "total_wall": 3284.568
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 6690,
+  "think_completion_tokens": 1863,
+  "json_prompt_tokens": 8688,
+  "json_completion_tokens": 1049,
+  "prompt_tokens": 15378,
+  "completion_tokens": 2912,
+  "reasks": 0,
+  "step_a_seconds": 0.004,
+  "step_c_seconds": 2246.811,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1270,
+  "think_completion_tokens": 455,
+  "json_prompt_tokens": 1751,
+  "json_completion_tokens": 239,
+  "prompt_tokens": 3021,
+  "completion_tokens": 694,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 517.566,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 18399,
+ "total_view_completion_tokens": 3606
+}

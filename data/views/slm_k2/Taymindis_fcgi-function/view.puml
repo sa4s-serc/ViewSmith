@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam monochrome true
+component "ffunc" as E1 <<subsystem>> {
+  component "getProfile" as E2 <<function>>
+  component "postError" as E4 <<function>>
+  component "ffunc.c" as E5 <<function>>
+  component "postProfile" as E9 <<function>>
+}
+component "nginx" as E3 <<external service>>
+component "Apache httpd" as E6 <<external service>>
+component "FFCGI" as E7 <<external service>>
+actor "User" as E8
+component "pthread" as E10 <<external service>>
+E1 <.. E3 : "forwards requests via FastCGI, sets FN H"
+E1 <.. E6 : "proxies via fcgi://, sets FN HANDLER"
+E8 ..> E3 : "issues GET/POST requests"
+E8 ..> E6 : "issues GET/POST requests"
+E8 ..> E1 : "issues requests to endpoints"
+E5 ..> E7 : "builds on FastCGI, uses socket"
+E2 ..> E10 : "uses thread pool"
+E2 ..> E3 : "uses nginx config"
+@enduml

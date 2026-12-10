@@ -1,0 +1,35 @@
+{
+ "summary": "# Azure Cloud Labs Repository: Comprehensive Analysis\n\n## Overview\n\nThis repository is a **CloudLabs** project designed for Azure training and governance, containing multiple sub-repositories covering Azure Governance, Azure Migrate, Azure Machine Learning (AML), Azure Monitoring, Virtual Machines & Compute, Azure Synapse Analytics, and Modernize .NET Apps.\n\n---\n\n## Key Functionalities and Components\n\n### 1. Azure Monitoring (This Part)\n\nThis section focuses on **observability, alerting, and performance analysis** for Azure resources, particularly AKS containers, VMs, and Application Insights.\n\n**Components:**\n- **Instructions & Solutions:** Contains hands-on lab instructions for setting up alerts, monitoring, and querying logs.\n- **Solutions:** Core content for each challenge, providing step-by-step implementation guidance.\n- **Images & Documentation:** Reference images, images, and documentation links.\n\n**Key Functionalities:**\n- **Performance Monitoring:** Setting up dashboards, time charts, and metric queries for CPU, memory, disk, and network usage.\n- **Log Analytics Queries:** Writing Kusto (KQL) queries to analyze data across Web Servers and SQL Servers.\n- **Alert Rules:** Creating automated alerting rules for performance thresholds (e.g., active transactions, CPU usage).\n- **Workbooks:** Building visualizations (Bar charts, heatmaps, threshold graphs) for Application Insights data.\n- **Container Insights:** Deploying and monitoring containerized applications on AKS.\n\n### 2. Other Repository Sections\n\n- **Virtual Machines & Compute:** Covers deployment of VMs, availability sets, data disks, and IIS setup.\n- **Azure Synapse Analytics:** Includes setup scripts for storage accounts and data lakes.\n- **Modernize .NET Apps:** Demonstrates serverless architecture using Azure Functions, Blazor, and CosmosDB.\n\n---\n\n## Important Files and Their Roles\n\n1. **`azure-monitoring/Instructions/Solutions/Solution 6a Workbooks.md`** — Instructions for creating an Application Insights Workbook, using Kusto queries for browser statistics, request failures, and disk usage.\n\n2. **`azure-monitoring/Instructions/Solutions/Challenge 1 Monitoring and Alert Rule.md`** — Comprehensive guide for setting up monitoring, alerting, and load testing for a SQL Server, covering VM extensions, HammerDB load testing, and custom dashboard creation.\n\n3. **`azure-monitoring/Instructions/Solutions/Challenge 2 Monitoring and Alert Rule Automation.md`** — Automation of alert rules using JSON templates, showing how to deploy `GenerateAlertRules.json` templates and configure alerts for disk I/O.\n\n4. **`azure-monitoring/Instructions/Solutions/Challenge 3 Azure Monitor for Containers.md`** — Instructions for deploying and monitoring an eShoponWeb application on AKS, focusing on Azure Dev Spaces and container logs.\n\n5. **`azure-monitoring/Instructions/Solutions/Challenge 4 Application Insights.md`** — Steps to set up and monitor Application Insights telemetry, covering SDK installation and exception handling.\n\n6. **`azure-monitoring/Instructions/Solutions/Challenge 5 Log Analytics Query.md`** — Performance and monitoring queries for AKS clusters and Web/SQL Servers, including time chart and heartbeat queries.\n\n7. **`azure-monitoring/Instructions/Solutions/Challenge 6 Dashboard and Analytics.md`** — Setting up Grafana dashboards for Azure Monitor, demonstrating interactive dashboards with variables and annotations.\n\n---\n\n## Architectural Insights\n\n1. **Modular Design:** The repository is organized into subdirectories (`azure-monitoring`, `azure-virtual-machine-and-compute`, etc.), allowing for separate handling of different lab scenarios.\n2. **Hands-On Learning:** The structure strongly supports a \"learn-by-doing\" approach, with clear instructions, solutions, and reference files.\n3. **Integration with Azure Services:** The monitoring lab heavily integrates **Azure Monitor**, **Azure Log Analytics**, **Application Insights**, and **Grafana**, showcasing a comprehensive observability pipeline.\n\n---\n\n## Notable Design Patterns\n\n1. **Use of Kusto Queries:** The monitoring scripts use **Kusto** (KQL) to query and visualize data across different resource types.\n2. **Template-Driven Automation:** Alert rule creation and deployment use JSON templates (`GenerateAlertRules.json`) to standardize and automate the setup process.\n3. **Azure CLI and PowerShell:** The scripts utilize both **Azure CLI** and **PowerShell** for resource management and automation.\n\n---\n\n## Summary\n\nThis repository is a well-structured, practical guide for mastering Azure monitoring, alerting, and observability. It combines theoretical concepts with hands-on implementation, making it an effective learning tool for cloud administrators and developers. The modular architecture ensures each lab scenario is self-contained, while the integration with Azure services provides a realistic, comprehensive observability pipeline.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 73191,
+ "completion_tokens": 3149,
+ "calls": 3,
+ "seconds": 4193.747,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

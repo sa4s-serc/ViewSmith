@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Docker Container",
+  "Docker Container::Users",
+  "Docker Container::Reverse Proxy",
+  "Docker Container::Web Server",
+  "Docker Container::Auth Service",
+  "Docker Container::Queue",
+  "Docker Container::Download Worker",
+  "Docker Container::NAS Storage"
+ ],
+ "entity_nodes": [
+  "Docker Container::Users",
+  "Docker Container::Reverse Proxy",
+  "Docker Container::Web Server",
+  "Docker Container::Auth Service",
+  "Docker Container::Queue",
+  "Docker Container::Download Worker",
+  "Docker Container::NAS Storage"
+ ],
+ "grouping_nodes": [
+  "Docker Container"
+ ],
+ "edges": [
+  [
+   "Docker Container::Download Worker",
+   "Docker Container::NAS Storage"
+  ],
+  [
+   "Docker Container::Download Worker",
+   "Docker Container::Web Server"
+  ],
+  [
+   "Docker Container::Queue",
+   "Docker Container::Download Worker"
+  ],
+  [
+   "Docker Container::Reverse Proxy",
+   "Docker Container::Web Server"
+  ],
+  [
+   "Docker Container::Users",
+   "Docker Container::Reverse Proxy"
+  ],
+  [
+   "Docker Container::Web Server",
+   "Docker Container::Auth Service"
+  ],
+  [
+   "Docker Container::Web Server",
+   "Docker Container::Queue"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Docker Container": "Docker Container",
+  "Docker Container::Users": "Users",
+  "Docker Container::Reverse Proxy": "Reverse Proxy",
+  "Docker Container::Web Server": "Web Server",
+  "Docker Container::Auth Service": "Auth Service",
+  "Docker Container::Queue": "Queue",
+  "Docker Container::Download Worker": "Download Worker",
+  "Docker Container::NAS Storage": "NAS Storage"
+ },
+ "notes": []
+}

@@ -1,0 +1,69 @@
+{
+ "key": "sfujiwara_terraform-google-ai-platform-notification",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2734.018,
+ "summary_prompt_tokens": 5273,
+ "summary_completion_tokens": 2860,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1450.152,
+ "codegen_prompt_tokens": 58275,
+ "codegen_completion_tokens": 1827,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/sfujiwara_terraform-google-ai-platform-notification/attempt_1.py\", line 36\n    function >> decision = Decision(\"State Detection?\")\n    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 18976,
+   "completion_tokens": 428,
+   "seconds": 307.404
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/sfujiwara_terraform-google-ai-platform-notification/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Container, Cloud, Application, Microservice, Service\nImportError: cannot import name 'Container' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19549,
+   "completion_tokens": 592,
+   "seconds": 537.699
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/sfujiwara_terraform-google-ai-platform-notification/attempt_3.py\", line 2, in <module>\n    from diagrams.gcp.compute import CloudFunctions\nImportError: cannot import name 'CloudFunctions' from 'diagrams.gcp.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/gcp/compute.py)\n",
+   "prompt_tokens": 19750,
+   "completion_tokens": 807,
+   "seconds": 605.049
+  }
+ ]
+}

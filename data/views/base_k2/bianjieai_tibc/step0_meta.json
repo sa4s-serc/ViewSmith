@@ -1,0 +1,70 @@
+{
+ "key": "bianjieai_tibc",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28624.289,
+ "summary_prompt_tokens": 51707,
+ "summary_completion_tokens": 3277,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 16857.084,
+ "codegen_prompt_tokens": 61442,
+ "codegen_completion_tokens": 3368,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Script ran successfully but generated no output file.",
+   "prompt_tokens": 19729,
+   "completion_tokens": 954,
+   "seconds": 8215.501
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Script ran successfully but generated no output file.",
+   "prompt_tokens": 20730,
+   "completion_tokens": 1207,
+   "seconds": 4869.684
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Script ran successfully but generated no output file.",
+   "prompt_tokens": 20983,
+   "completion_tokens": 1207,
+   "seconds": 3771.899
+  }
+ ]
+}

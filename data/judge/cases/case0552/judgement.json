@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Labels are readable, but there are many edges with coded labels, and the icons are misleading: krikkit is drawn as a person, wonko-client as a desktop. The Wonko server is never named; it appears only as 'Consumer'. The layout spreads out and is harder to follow than the ground truth's left-to-right flow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "It includes wonko-client, krikkit, a Kafka cluster, the wonko-alerts topic, Prometheus and PagerDuty. Missing: Eccentrica, the wonko-events topic, Email and Slack, and a clear Wonko node. Krikkit is not shown sending through Kafka. It adds Zookeeper, Producer, clj-http.client and the SparX services."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node styles are mixed (person/desktop icons alongside boxes and tags). The overall flow (clients -> Kafka -> consumer -> Prometheus/PagerDuty) partly matches the ground truth, but the topics are split from the Kafka cluster and the roles are restructured."
+  }
+}

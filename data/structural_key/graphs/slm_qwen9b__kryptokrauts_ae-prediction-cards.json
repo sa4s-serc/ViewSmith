@@ -1,0 +1,93 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Application Services",
+  "Blockchain Layer",
+  "External Infrastructure",
+  "Client Layer::Frontend",
+  "Client Layer::User",
+  "Client Layer::Superhero Wallet",
+  "Application Services::Oracle Service",
+  "Application Services::Process Prediction Service",
+  "Blockchain Layer::Smart Contract",
+  "Blockchain Layer::Aeternity Blockchain",
+  "External Infrastructure::IPFS (Pinata)",
+  "External Infrastructure::Coingecko API"
+ ],
+ "entity_nodes": [
+  "Client Layer::Frontend",
+  "Client Layer::User",
+  "Client Layer::Superhero Wallet",
+  "Application Services::Oracle Service",
+  "Application Services::Process Prediction Service",
+  "Blockchain Layer::Smart Contract",
+  "Blockchain Layer::Aeternity Blockchain",
+  "External Infrastructure::IPFS (Pinata)",
+  "External Infrastructure::Coingecko API"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Application Services",
+  "Blockchain Layer",
+  "External Infrastructure"
+ ],
+ "edges": [
+  [
+   "Application Services::Oracle Service",
+   "Blockchain Layer::Aeternity Blockchain"
+  ],
+  [
+   "Application Services::Oracle Service",
+   "External Infrastructure::Coingecko API"
+  ],
+  [
+   "Application Services::Process Prediction Service",
+   "Application Services::Oracle Service"
+  ],
+  [
+   "Application Services::Process Prediction Service",
+   "Blockchain Layer::Aeternity Blockchain"
+  ],
+  [
+   "Application Services::Process Prediction Service",
+   "Blockchain Layer::Smart Contract"
+  ],
+  [
+   "Blockchain Layer::Smart Contract",
+   "Blockchain Layer::Aeternity Blockchain"
+  ],
+  [
+   "Client Layer::Frontend",
+   "Blockchain Layer::Aeternity Blockchain"
+  ],
+  [
+   "Client Layer::Frontend",
+   "Client Layer::Superhero Wallet"
+  ],
+  [
+   "Client Layer::Frontend",
+   "External Infrastructure::IPFS (Pinata)"
+  ],
+  [
+   "Client Layer::User",
+   "Client Layer::Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Application Services": "Application Services",
+  "Blockchain Layer": "Blockchain Layer",
+  "External Infrastructure": "External Infrastructure",
+  "Client Layer::Frontend": "Frontend",
+  "Client Layer::User": "User",
+  "Client Layer::Superhero Wallet": "Superhero Wallet",
+  "Application Services::Oracle Service": "Oracle Service",
+  "Application Services::Process Prediction Service": "Process Prediction Service",
+  "Blockchain Layer::Smart Contract": "Smart Contract",
+  "Blockchain Layer::Aeternity Blockchain": "Aeternity Blockchain",
+  "External Infrastructure::IPFS (Pinata)": "IPFS (Pinata)",
+  "External Infrastructure::Coingecko API": "Coingecko API"
+ },
+ "notes": []
+}

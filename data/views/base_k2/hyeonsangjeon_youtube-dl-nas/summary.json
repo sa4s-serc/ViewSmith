@@ -1,0 +1,36 @@
+{
+ "summary": "# Repository Analysis Report: `youtube-dl-nas`\n\n## Overview\n\n**youtube-dl-nas** is a Python-based web server application providing YouTube/yt-dlp media downloading with queue-based architecture, designed for NAS (Network Attached Storage) deployments via Docker. The project offers a web UI for downloading videos in multiple resolutions (144p–4K), audio-only formats (MP3, M4A), and subtitles (SRT/VTT) with 100+ language options. Version 25.0706 (July 2025) indicates active maintenance.\n\n---\n\n## Architecture\n\n### Backend Stack\n- **Main framework**: Flask application (`youtube-dl-server.py`)\n- **WebSocket extension**: Vendored `bottle_websocket/` library wrapping gevent-websocket for real-time communication\n- **Download engine**: `yt-dlp` (yt-dlp is used at runtime; youtube-dl also declared in dependencies)\n- **Scheduling**: APScheduler-based hourly updater that automatically upgrades yt-dlp\n- **Deployment**: Docker container (`python:3.10-slim`) with ffmpeg, v4l-utils, and dos2unix\n\n### Frontend Stack\n- jQuery + Bootstrap 3.3.5 (CDN) with custom styling\n- `static/logical_js/logic.js` — core client-side logic (~700 lines): WebSocket handling, history management, download requests, localStorage persistence\n- IE compatibility fallbacks retained via Bootstrap 3.x legacy scripts\n\n### Key Architectural Patterns\n1. **Template Pattern**: Server-side Flask templates (`index.tpl`, `login.tpl`, `terms.tpl`) provide UI structure; all dynamic behavior handled client-side in JavaScript\n2. **Observer Pattern**: Clients subscribe to broadcasts; server maintains connected client set for real-time progress updates\n3. **Facade Pattern**: `bottle_websocket` library provides Bottle-compatible interface to gevent-websocket\n4. **Singleton Pattern**: Global download manager maintains shared state (history, active download, client list)\n5. **Command Pattern**: yt-dlp CLI commands constructed dynamically based on requested format\n\n---\n\n## Core Functionality\n\n### Download Engine\n- **Queue system**: Thread-safe `Queue` with single-threaded worker processing one download at a time\n- **Quality options**: `best`, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, 2160p\n- **Audio formats**: `audio`, `audio-m4a`, `audio-mp3`\n- **Subtitles**: SRT/VTT with optional language selection (100+ languages: ko, en, ja, zh-Hans, zh-Hant, etc.)\n- **Auto-retry**: `--retry-sleep 1`; proxy support via configuration\n- **Post-processing**: Filenames sanitized for filesystem safety; files merged to MP4\n\n### Real-Time Communication\nWebSocket protocol using comma-separated message format:\n- **Commands**: `[REQUEST_HISTORY]`, `[RESTORE_HISTORY]`, `[MSG]`\n- **Status messages**: `[COMPLETE]`, `[PROGRESS]`, `[TITLE]`, `[CHANNEL]`, `[THUMBNAIL]`\n- **Reconnection logic**: Exponential backoff (1s → max 10s), up to 5 attempts before error display\n\n### Download Management\n- **Server-side history**: JSON metadata persisted to `metadata/download_history.json`, max 100 items, UUID-identified entries\n- **Client-side persistence**: `localStorage` backup with 24-hour TTL for state restoration across page refreshes\n- **Deletion**: Per-UUID file deletion via `/youtube-dl/history/delete/<uuid>` endpoint with client-side confirmation modal\n- **Display**: History table shows quality, channel, title; latest downloads prepended to top\n\n### Security Features\n- Account-based authentication: ID/password from `Auth.json` (configurable MY_ID/MY_PW, TERMS_ACCEPTED, SECRET_KEY)\n- **Terms of Service**: Checkbox-based acceptance required before main UI access\n- **Cryptographic session signing**: 32-character alphanumeric session secret key; cookies signed for session integrity\n- Download URLs constructed as `/static/downfolder/${uuid}` — security note: pseudo-random UUIDs should be validated server-side\n\n---\n\n## Important Files\n\n| File | Role |\n|------|------|\n| `youtube-dl-server.py` | Main Flask application entry point — all core functionality |\n| `bottle_websocket/` | Vendored WebSocket library (server.py, plugin.py) |\n| `Auth.json` | Config: credentials, proxy settings, port, terms acceptance, secret key |\n| `metadata/download_history.json` | Server-side download history persistence |\n| `static/template/index.tpl` | Main download page template |\n| `static/template/login.tpl` | Authentication page |\n| `static/template/terms.tpl` | Terms of Service acceptance page |\n| `static/logical_js/logic.js` | Core client logic: WebSocket, history, downloads, localStorage |\n| `static/css/style.css`, `signin.css` | Custom styling and login page styles |\n| `requirements.txt` | Dependencies: bottle, gevent, gevent-websocket, yt-dlp, youtube-dl, apscheduler, nlptutti |\n| `Dockerfile`, `run.sh` | Container build and startup script (subber templating, pip upgrade, scheduler, server) |\n\n---\n\n## Strengths & Observations\n- Clean separation of server/client logic with well-documented `logic.js` (`@fileOverview` JSDoc header)\n- Robust WebSocket reconnection with exponential backoff and graceful degradation\n- Rich subtitle language support; responsive design with comprehensive breakpoints\n- Dual storage strategy (server JSON + client localStorage with TTL validation)\n- Active maintenance (2025 updates); extensive Korean developer comments\n\n## Known Concerns\n- **Security**: Download URLs use pseudo-random UUIDs — potential predictability risk; server-side validation of UUIDs recommended\n- Large monolithic `logic.js` (~700 lines) though well-documented\n- Custom WebSocket protocol lacks versioning for potential future enhancements\n- Legacy IE compatibility code retained (Bootstrap 3.x)\n\n## Compliance Notice\nPer the repository's own disclaimer, the tool is intended for **personal use only**. Users must comply with YouTube's Terms of Service and applicable copyright law when downloading content.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 65326,
+ "completion_tokens": 3782,
+ "calls": 3,
+ "seconds": 28541.96,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

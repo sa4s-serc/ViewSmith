@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  "Application Service::fcgi-function",
+  "Concurrency Subsystem::ffunc_thread_worker",
+  "Application Service",
+  "Concurrency Subsystem",
+  "Initialization Subsystem",
+  "Layer 7 Gateway",
+  "Protocol Layer",
+  "Request Processing Subsystem",
+  "Initialization Subsystem::ffunc_main",
+  "Layer 7 Gateway::Nginx",
+  "Protocol Layer::FastCGI",
+  "Request Processing Subsystem::getProfile",
+  "Request Processing Subsystem::handle_request"
+ ],
+ "entity_nodes": [
+  "Application Service::fcgi-function",
+  "Concurrency Subsystem::ffunc_thread_worker",
+  "Application Service",
+  "Concurrency Subsystem",
+  "Initialization Subsystem",
+  "Layer 7 Gateway",
+  "Protocol Layer",
+  "Request Processing Subsystem",
+  "Initialization Subsystem::ffunc_main",
+  "Layer 7 Gateway::Nginx",
+  "Protocol Layer::FastCGI",
+  "Request Processing Subsystem::getProfile",
+  "Request Processing Subsystem::handle_request"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Application Service::fcgi-function",
+   "Initialization Subsystem::ffunc_main"
+  ],
+  [
+   "Application Service::fcgi-function",
+   "Layer 7 Gateway::Nginx"
+  ],
+  [
+   "Concurrency Subsystem::ffunc_thread_worker",
+   "Layer 7 Gateway::Nginx"
+  ],
+  [
+   "Concurrency Subsystem::ffunc_thread_worker",
+   "Protocol Layer::FastCGI"
+  ],
+  [
+   "Concurrency Subsystem::ffunc_thread_worker",
+   "Request Processing Subsystem::handle_request"
+  ],
+  [
+   "Initialization Subsystem::ffunc_main",
+   "Concurrency Subsystem::ffunc_thread_worker"
+  ],
+  [
+   "Layer 7 Gateway::Nginx",
+   "Application Service::fcgi-function"
+  ],
+  [
+   "Request Processing Subsystem::getProfile",
+   "Layer 7 Gateway::Nginx"
+  ],
+  [
+   "Request Processing Subsystem::handle_request",
+   "Request Processing Subsystem::getProfile"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Service::fcgi-function": "fcgi-function",
+  "Concurrency Subsystem::ffunc_thread_worker": "ffunc_thread_worker",
+  "Application Service": "Application Service",
+  "Concurrency Subsystem": "Concurrency Subsystem",
+  "Initialization Subsystem": "Initialization Subsystem",
+  "Layer 7 Gateway": "Layer 7 Gateway",
+  "Protocol Layer": "Protocol Layer",
+  "Request Processing Subsystem": "Request Processing Subsystem",
+  "Initialization Subsystem::ffunc_main": "ffunc_main",
+  "Layer 7 Gateway::Nginx": "Nginx",
+  "Protocol Layer::FastCGI": "FastCGI",
+  "Request Processing Subsystem::getProfile": "getProfile",
+  "Request Processing Subsystem::handle_request": "handle_request"
+ },
+ "notes": []
+}

@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Security Layer",
+  "Data Layer",
+  "Security Layer::Trust Network System",
+  "Security Layer::Authorization & Authentication",
+  "Data Layer::Secure Data Exchange Layer",
+  "Data Layer::Private Data Storage",
+  "Identifi Base Platform"
+ ],
+ "entity_nodes": [
+  "Security Layer::Trust Network System",
+  "Security Layer::Authorization & Authentication",
+  "Data Layer::Secure Data Exchange Layer",
+  "Data Layer::Private Data Storage",
+  "Identifi Base Platform"
+ ],
+ "grouping_nodes": [
+  "Security Layer",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "Data Layer::Secure Data Exchange Layer",
+   "Data Layer::Private Data Storage"
+  ],
+  [
+   "Identifi Base Platform",
+   "Data Layer::Secure Data Exchange Layer"
+  ],
+  [
+   "Identifi Base Platform",
+   "Security Layer::Authorization & Authentication"
+  ],
+  [
+   "Security Layer::Authorization & Authentication",
+   "Data Layer::Secure Data Exchange Layer"
+  ],
+  [
+   "Security Layer::Trust Network System",
+   "Security Layer::Authorization & Authentication"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Security Layer": "Security Layer",
+  "Data Layer": "Data Layer",
+  "Security Layer::Trust Network System": "Trust Network System",
+  "Security Layer::Authorization & Authentication": "Authorization & Authentication",
+  "Data Layer::Secure Data Exchange Layer": "Secure Data Exchange Layer",
+  "Data Layer::Private Data Storage": "Private Data Storage",
+  "Identifi Base Platform": "Identifi Base Platform"
+ },
+ "notes": []
+}

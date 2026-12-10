@@ -1,0 +1,71 @@
+{
+ "key": "apigee_consumer-data-standards-au",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 11,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 11 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 12,
+ "summary_seconds": 5748.545,
+ "summary_prompt_tokens": 388204,
+ "summary_completion_tokens": 28928,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3376.797,
+ "codegen_prompt_tokens": 78092,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_1.py\", line 363\n    from diagrams.programming.flowchart import\n                                              ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23218,
+   "completion_tokens": 4096,
+   "seconds": 1525.273
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 27441,
+   "completion_tokens": 4096,
+   "seconds": 1258.249
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 27433,
+   "completion_tokens": 4096,
+   "seconds": 593.275
+  }
+ ]
+}

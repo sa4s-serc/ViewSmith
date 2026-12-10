@@ -1,0 +1,30 @@
+{
+ "view_context": "Repository Name: nikmis/xentrace-analysis; Concern: deployment, data_flow; Behavior: static, dynamic; Granularity: medium; Components Nature: steps, DBs, hardware_components, sub-systems; Connectors Nature: data_flow; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Dom 0::Xentrace",
+  "r2": "Dom 1::Domain events",
+  "r3": "Dom N::Domain events",
+  "r4": "XEN::Hypervisor events",
+  "r5": "Hardware",
+  "r6": "HDD::Xentrace logs",
+  "r7": "[unlabelled boundary]::Reader",
+  "r8": "[unlabelled boundary]::Analyze"
+ },
+ "generated_entities": {
+  "p1": "host::Event Channel",
+  "p2": "host::Reader",
+  "p3": "host::DataStore",
+  "p4": "host::EventProducer",
+  "p5": "host::EventConsumer",
+  "p6": "host::ExternalService",
+  "p7": "host::Analyses",
+  "p8": "host::CpuList",
+  "p9": "host::CpuTimes",
+  "p10": "host::BackRequestQueue",
+  "p11": "host::LogSource",
+  "p12": "host::LostRecords",
+  "p13": "host::FrontRQueue",
+  "p14": "subsystem::BlkIoQueues",
+  "p15": "subsystem::Xen Stats"
+ }
+}

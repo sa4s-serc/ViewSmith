@@ -1,0 +1,56 @@
+{
+ "nodes": [
+  "fastcgi_param FN_HANDLER call_function_a;",
+  "fastcgi_param FN_HANDLER call_function_b;",
+  "Nginx Server::Location Directive",
+  "Nginx Server::Location Directive #2",
+  "C/C++ Fcgi Function Executable Service",
+  "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }",
+  "Nginx Server"
+ ],
+ "entity_nodes": [
+  "fastcgi_param FN_HANDLER call_function_a;",
+  "fastcgi_param FN_HANDLER call_function_b;",
+  "Nginx Server::Location Directive",
+  "Nginx Server::Location Directive #2",
+  "C/C++ Fcgi Function Executable Service",
+  "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }"
+ ],
+ "grouping_nodes": [
+  "Nginx Server"
+ ],
+ "edges": [
+  [
+   "Nginx Server::Location Directive",
+   "C/C++ Fcgi Function Executable Service"
+  ],
+  [
+   "Nginx Server::Location Directive #2",
+   "C/C++ Fcgi Function Executable Service"
+  ],
+  [
+   "fastcgi_param FN_HANDLER call_function_a;",
+   "Nginx Server::Location Directive"
+  ],
+  [
+   "fastcgi_param FN_HANDLER call_function_b;",
+   "Nginx Server::Location Directive #2"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "C/C++ Fcgi Function Executable Service",
+   "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }"
+  ]
+ ],
+ "labels": {
+  "fastcgi_param FN_HANDLER call_function_a;": "fastcgi_param FN_HANDLER call_function_a;",
+  "fastcgi_param FN_HANDLER call_function_b;": "fastcgi_param FN_HANDLER call_function_b;",
+  "Nginx Server::Location Directive": "Location Directive",
+  "Nginx Server::Location Directive #2": "Location Directive",
+  "C/C++ Fcgi Function Executable Service": "C/C++ Fcgi Function Executable Service",
+  "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }": "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }",
+  "Nginx Server": "Nginx Server"
+ },
+ "notes": []
+}

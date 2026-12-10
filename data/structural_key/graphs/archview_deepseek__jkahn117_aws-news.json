@@ -1,0 +1,124 @@
+{
+ "nodes": [
+  "Backend Services",
+  "Backend Services::Ingestion Layer",
+  "Backend Services::Services Layer",
+  "Backend Services::Analytics Layer",
+  "Next.js Frontend",
+  "CloudFront CDN",
+  "Backend Services::GraphQL API",
+  "Backend Services::Ingestion Layer::EventBridge",
+  "Backend Services::Ingestion Layer::Step Functions",
+  "Backend Services::Ingestion Layer::RSS Parser",
+  "Backend Services::Ingestion Layer::Image Processor",
+  "Backend Services::Services Layer::Content Service",
+  "Backend Services::Services Layer::Redis Cache",
+  "Backend Services::Analytics Layer::User Analytics",
+  "Backend Services::Analytics Layer::Kinesis Firehose",
+  "Backend Services::Analytics Layer::Analytics Data",
+  "Article Storage",
+  "Article Metadata"
+ ],
+ "entity_nodes": [
+  "Next.js Frontend",
+  "CloudFront CDN",
+  "Backend Services::GraphQL API",
+  "Backend Services::Ingestion Layer::EventBridge",
+  "Backend Services::Ingestion Layer::Step Functions",
+  "Backend Services::Ingestion Layer::RSS Parser",
+  "Backend Services::Ingestion Layer::Image Processor",
+  "Backend Services::Services Layer::Content Service",
+  "Backend Services::Services Layer::Redis Cache",
+  "Backend Services::Analytics Layer::User Analytics",
+  "Backend Services::Analytics Layer::Kinesis Firehose",
+  "Backend Services::Analytics Layer::Analytics Data",
+  "Article Storage",
+  "Article Metadata"
+ ],
+ "grouping_nodes": [
+  "Backend Services",
+  "Backend Services::Ingestion Layer",
+  "Backend Services::Services Layer",
+  "Backend Services::Analytics Layer"
+ ],
+ "edges": [
+  [
+   "Backend Services::Analytics Layer::Kinesis Firehose",
+   "Backend Services::Analytics Layer::Analytics Data"
+  ],
+  [
+   "Backend Services::Analytics Layer::User Analytics",
+   "Backend Services::Analytics Layer::Kinesis Firehose"
+  ],
+  [
+   "Backend Services::GraphQL API",
+   "Backend Services::Services Layer::Content Service"
+  ],
+  [
+   "Backend Services::Ingestion Layer::EventBridge",
+   "Backend Services::Ingestion Layer::Image Processor"
+  ],
+  [
+   "Backend Services::Ingestion Layer::Image Processor",
+   "Article Metadata"
+  ],
+  [
+   "Backend Services::Ingestion Layer::Image Processor",
+   "Article Storage"
+  ],
+  [
+   "Backend Services::Ingestion Layer::RSS Parser",
+   "Article Metadata"
+  ],
+  [
+   "Backend Services::Ingestion Layer::RSS Parser",
+   "Article Storage"
+  ],
+  [
+   "Backend Services::Ingestion Layer::RSS Parser",
+   "Backend Services::Ingestion Layer::EventBridge"
+  ],
+  [
+   "Backend Services::Services Layer::Content Service",
+   "Article Metadata"
+  ],
+  [
+   "Backend Services::Services Layer::Content Service",
+   "Backend Services::Services Layer::Redis Cache"
+  ],
+  [
+   "CloudFront CDN",
+   "Backend Services::GraphQL API"
+  ],
+  [
+   "Next.js Frontend",
+   "Backend Services::Analytics Layer::User Analytics"
+  ],
+  [
+   "Next.js Frontend",
+   "CloudFront CDN"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Backend Services": "Backend Services",
+  "Backend Services::Ingestion Layer": "Ingestion Layer",
+  "Backend Services::Services Layer": "Services Layer",
+  "Backend Services::Analytics Layer": "Analytics Layer",
+  "Next.js Frontend": "Next.js Frontend",
+  "CloudFront CDN": "CloudFront CDN",
+  "Backend Services::GraphQL API": "GraphQL API",
+  "Backend Services::Ingestion Layer::EventBridge": "EventBridge",
+  "Backend Services::Ingestion Layer::Step Functions": "Step Functions",
+  "Backend Services::Ingestion Layer::RSS Parser": "RSS Parser",
+  "Backend Services::Ingestion Layer::Image Processor": "Image Processor",
+  "Backend Services::Services Layer::Content Service": "Content Service",
+  "Backend Services::Services Layer::Redis Cache": "Redis Cache",
+  "Backend Services::Analytics Layer::User Analytics": "User Analytics",
+  "Backend Services::Analytics Layer::Kinesis Firehose": "Kinesis Firehose",
+  "Backend Services::Analytics Layer::Analytics Data": "Analytics Data",
+  "Article Storage": "Article Storage",
+  "Article Metadata": "Article Metadata"
+ },
+ "notes": []
+}

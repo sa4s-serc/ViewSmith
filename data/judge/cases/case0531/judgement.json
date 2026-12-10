@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "External components (Krikkit, Eccentrica, Kafka, Prometheus, PagerDuty) are recognizable, but inner Wonko nodes are bare file names (kafka/consume.clj, core.clj, alert.clj) with no icons, leaving large empty boxes; the layout has lots of whitespace and file-level labels are not meaningful to non-technical readers."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Main flow Krikkit/Eccentrica -> Kafka -> Wonko -> Prometheus and PagerDuty is present, but the Wonko-Client libraries, the wonko-events and wonko-alerts topics, and Email/Slack alert channels are missing; the Prometheus link is one-way instead of bidirectional; extra 'Other Services' and many internal source files are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Overall left-to-right producer->Kafka->Wonko->outputs structure aligns with the ground truth, but notation is mixed: some nodes have icons while internal ones are text-only, and the diagram drops into code-module granularity that is not aligned with the ground truth's service-level view."
+  }
+}

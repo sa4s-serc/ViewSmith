@@ -1,0 +1,34 @@
+{
+ "summary": "# Repository Analysis Report — xydo1990_mlops_zoomcamp_homework\n\n## Overview\n\nThis is a **complete MLOps project** for the DataTalksClub mlops-zoomcamp course, implementing a production ML pipeline that classifies LEGO minifigures by image. It demonstrates the full intended course arc: data ingestion → experiment tracking → model registry → deployment → monitoring.\n\nThe repository is marked \"incomplete\" — with known gaps in Prefect-based batch deployments (failing per TODOs) and unpopulated monitoring artifacts.\n\n---\n\n## Core Architecture\n\n### 1. Experiment Tracking & Model Registry (MLflow)\n- `src/train_model.py` trains a ResNet50 model via FastAI's `learn.fit_one_cycle()`, using `mlflow.fastai.autolog()` for zero-code run logging\n- Random seeds are set; params and metrics are automatically tracked\n- The best model is registered via `SaveModelCallback`\n- `get_model_from_registry.ipynb` selects the best run by accuracy, registers it in the MLflow Model Registry, and transitions the stage to Production\n- **Caveat:** Deployments reference hardcoded default run IDs (e.g., `runs:/5e8554e66b.../model`) with `.env` overrides (template in `sample.env`), embedding values in source\n\n### 2. Model Deployment\n\n**Batch Inference** (`prediction_service_batch/`)\n- Containerized batch inference via Docker\n- Orchestrated through Prefect 2.0 beta: `src/batch_prefect_flow.py` composes tasks (`get_data` → `get_learner` → `make_predictions` → `store_predictions`) into a sequential flow\n- `src/batch_prefect_deployment.py` sets up an IntervalSchedule (every 5 minutes) deployment with a work queue and agent, tagged `ml`\n- **Known gap:** Prefect batch deployments are failing per the author's TODOs\n\n**Streaming Inference** (`prediction_service_stream/`)\n- Flask + Gunicorn serving real-time predictions via `POST /predict` (`app.py`)\n- Client script `streaming_send_data.py` sends one image per second\n- Records are persisted to MongoDB and forwarded to the Evidently monitoring service\n\n### 3. Monitoring (Evidently → Prometheus → Grafana)\n- `05-monitoring/evidently_service/app.py` is a Flask-based monitoring engine that:\n  - Loads a reference dataset (parquet)\n  - Runs Evidently data drift monitors on a sliding window\n  - Exposes Prometheus-compatible `/metrics`\n- Configured via `config.yaml` (reference file, monitors, window size of 5, 2-second calc period)\n- **Copy-paste artifact:** the evidently config references Uber taxi columns — the service is not yet adapted for image data\n\n### 4. Orchestration & Infrastructure\n- **Docker Compose** (`docker-compose.yml`): multi-network topology (frontend/backend) orchestrating mlflow, nginx, mongo, evidently, prometheus, grafana, and both prediction services\n- **CI/CD**: `.github/workflows/.ci-tests.yml` runs unit tests + pylint on PRs to `develop`\n- `makefile` wraps common tasks\n- Local training environment (`docker-compose-train.yml`) offers PostgreSQL + MinIO S3 options for MLflow backends\n\n### 5. Data Ingestion\n- `src/get_data.py` uses the Kaggle API to download the LEGO minifigure dataset\n\n---\n\n## Key Files\n\n| File | Role |\n|---|---|\n| `src/train_model.py` | ResNet50 FastAI training + MLflow autologging |\n| `src/batch_prefect_flow.py` | Prefect 2.x batch prediction flow |\n| `src/batch_prefect_deployment.py` | Prefect deployment spec with IntervalSchedule |\n| `src/get_data.py` | Kaggle dataset download |\n| `prediction_service_stream/app.py` | Real-time Flask prediction endpoint (MongoDB + Evidently) |\n| `prediction_service_stream/streaming_send_data.py` | Streaming client (one image/second) |\n| `05-monitoring/evidently_service/app.py` | Drift/performance monitoring engine with Prometheus metrics |\n| `05-monitoring/evidently_service/config.yaml` | Monitoring configuration |\n| `docker-compose.yml` | Full-stack container orchestration |\n| `tests/unittests.py` | Unit tests for batch preprocessing/store |\n| `tests/integration_test.py` | S3-stored prediction verification (disabled in CI) |\n| `get_model_from_registry.ipynb` | Model registry promotion notebook |\n\n---\n\n## Notable Design Patterns\n\n- **Pipeline pattern (Prefect)**: idiomatic task composition for the Prefect 2.0 beta API (`prefect==2.0b5`)\n- **Decorator/config pattern (MLflow autolog)**: zero-code fastai run logging\n- **Container-native design**: full stack deployable via Docker Compose\n- **DRY violation**: `preprocess_data` and `make_predictions` logic is nearly duplicated between `batch_docker.py` and `batch_prefect_flow.py`; `make_single_prediction` contains debug-printing\n- **Hardcoded paths**: `/home/ubuntu/mlops_zoomcamp_homework/...` baked into Dockerfiles; `sample.env` provides credential templates with `.env` gitignored\n- **Security**: credentials flow from `.env`/GitHub secrets into CI — acceptable for course work\n\n---\n\n## Maturity Assessment & Caveats\n\n**Strengths**\n- Covers the full MLOps lifecycle arc intended by the course\n- Well-structured multi-component architecture with clear separation of concerns\n- Production-quality container orchestration and monitoring stack\n\n**Gaps (per author's TODOs and review)**\n1. Prefect batch deployments failing (known)\n2. No automated model version comparison/promotion logic — promotion is manual (notebook-based)\n3. No CD/CD stage beyond model registry transition\n4. Evidently service not adapted for image data — config uses stale Uber taxi tabular columns\n5. Unpopulated artifacts: `tmp_test_predictions.parquet`, `datasets/do_not_delete`\n6. Shallow unit tests (string-based dataframe asserts); integration test disabled in CI and depends on external S3\n\n**Overall:** A strong course-project demonstration of MLOps architecture — the production pipeline skeleton is complete, but operational gaps in orchestration, automation, and monitoring configuration remain as expected for coursework.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 24452,
+ "completion_tokens": 2501,
+ "calls": 2,
+ "seconds": 28463.429,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

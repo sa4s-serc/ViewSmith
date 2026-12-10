@@ -1,0 +1,72 @@
+{
+ "key": "orchsym_runtime",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 89,
+ "summary_chunks": 679,
+ "summary_adapted": [
+  "89 chunks of 50000 words split into 679 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 696,
+ "summary_seconds": 22918.052,
+ "summary_prompt_tokens": 24926897,
+ "summary_completion_tokens": 996117,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 623.076,
+ "codegen_prompt_tokens": 75763,
+ "codegen_completion_tokens": 12049,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/orchsym_runtime/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22448,
+   "completion_tokens": 4096,
+   "seconds": 463.837
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/orchsym_runtime/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26658,
+   "completion_tokens": 4096,
+   "seconds": 92.972
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/orchsym_runtime/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Node, Connection, Group\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 26657,
+   "completion_tokens": 3857,
+   "seconds": 66.267
+  }
+ ]
+}

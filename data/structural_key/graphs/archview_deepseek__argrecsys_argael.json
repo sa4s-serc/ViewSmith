@@ -1,0 +1,140 @@
+{
+ "nodes": [
+  "GUI Layer",
+  "Data Management Layer",
+  "IO Layer",
+  "Configuration",
+  "Data Storage",
+  "Templates",
+  "User",
+  "GUI Layer::ArgaelForm",
+  "Data Management Layer::DataManager",
+  "Data Management Layer::ArgumentModel",
+  "Data Management Layer::TreeNode",
+  "Data Management Layer::SelectedItems",
+  "IO Layer::IOManager",
+  "IO Layer::FileUtils",
+  "IO Layer::StringUtils",
+  "IO Layer::ReportFormatter",
+  "IO Layer::InitParams",
+  "Configuration::params.json",
+  "Configuration::users.txt",
+  "Data Storage::Proposals",
+  "Data Storage::Comments",
+  "Templates::HTML Templates"
+ ],
+ "entity_nodes": [
+  "User",
+  "GUI Layer::ArgaelForm",
+  "Data Management Layer::DataManager",
+  "Data Management Layer::ArgumentModel",
+  "Data Management Layer::TreeNode",
+  "Data Management Layer::SelectedItems",
+  "IO Layer::IOManager",
+  "IO Layer::FileUtils",
+  "IO Layer::StringUtils",
+  "IO Layer::ReportFormatter",
+  "IO Layer::InitParams",
+  "Configuration::params.json",
+  "Configuration::users.txt",
+  "Data Storage::Proposals",
+  "Data Storage::Comments",
+  "Templates::HTML Templates"
+ ],
+ "grouping_nodes": [
+  "GUI Layer",
+  "Data Management Layer",
+  "IO Layer",
+  "Configuration",
+  "Data Storage",
+  "Templates"
+ ],
+ "edges": [
+  [
+   "Data Management Layer::DataManager",
+   "Configuration::users.txt"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::ArgumentModel"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::SelectedItems"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::TreeNode"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Storage::Comments"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Storage::Proposals"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "Data Management Layer::DataManager"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "IO Layer::IOManager"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::FileUtils"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::InitParams"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::ReportFormatter"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::StringUtils"
+  ],
+  [
+   "IO Layer::InitParams",
+   "Configuration::params.json"
+  ],
+  [
+   "IO Layer::ReportFormatter",
+   "Templates::HTML Templates"
+  ],
+  [
+   "User",
+   "GUI Layer::ArgaelForm"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "GUI Layer": "GUI Layer",
+  "Data Management Layer": "Data Management Layer",
+  "IO Layer": "IO Layer",
+  "Configuration": "Configuration",
+  "Data Storage": "Data Storage",
+  "Templates": "Templates",
+  "User": "User",
+  "GUI Layer::ArgaelForm": "ArgaelForm",
+  "Data Management Layer::DataManager": "DataManager",
+  "Data Management Layer::ArgumentModel": "ArgumentModel",
+  "Data Management Layer::TreeNode": "TreeNode",
+  "Data Management Layer::SelectedItems": "SelectedItems",
+  "IO Layer::IOManager": "IOManager",
+  "IO Layer::FileUtils": "FileUtils",
+  "IO Layer::StringUtils": "StringUtils",
+  "IO Layer::ReportFormatter": "ReportFormatter",
+  "IO Layer::InitParams": "InitParams",
+  "Configuration::params.json": "params.json",
+  "Configuration::users.txt": "users.txt",
+  "Data Storage::Proposals": "Proposals",
+  "Data Storage::Comments": "Comments",
+  "Templates::HTML Templates": "HTML Templates"
+ },
+ "notes": []
+}

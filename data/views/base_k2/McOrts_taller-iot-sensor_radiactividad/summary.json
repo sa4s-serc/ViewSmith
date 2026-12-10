@@ -1,0 +1,36 @@
+{
+ "summary": "# Repository Analysis: McOrts_taller-iot-sensor_radiactividad\n\n## Overview\nAn IoT-based nuclear radiation monitoring system built around an ESP8266 (Wemos D1 Mini Pro) Geiger counter, designed for a university workshop (\"Taller IoT de radiactividad\"). The project combines hardware sensing, MQTT cloud communication, Node-RED local dashboards, and remote data storage via the GMC.MAP web platform.\n\n**License:** MIT (Copyright 2022 Carlos Orts) — open-source educational project.\n\n---\n\n## 1. Hardware Architecture\n\n| Component | Role |\n|-----------|------|\n| Wemos D1 Mini Pro (ESP8266EX) | Main microcontroller: Wi-Fi + sensor interface |\n| Geiger-Müller tube (assembled) | Radiation detection (beta/gamma); operates at 380V |\n| ABS enclosure (125×125 mm) | Transparent protective housing (note: **does NOT shield against alpha radiation** — tube must be mounted outdoors) |\n| SPI-based logger setup | Secondary data logging option (SD card storage) |\n\n**Safety note:** The Geiger tube runs at 380V — README includes warnings about fuses and insulation.\n\n---\n\n## 2. Software Pipeline (Layered Architecture)\n\n```\nGeiger tube → ESP8266 (counting + MQTT) → MQTT broker (HiveMQ)\n                     → Node-RED (orchestration)\n                     → GMC.MAP (cloud storage/visualization) + local dashboard\n```\n\n**Data model for GMC.MAP API:**\n- `nCPM` — counts per minute\n- `ACPM` — 1-hour average CPM\n- `nuSv` — micro-Sievert/hour = `CMP × 0.0065`\n\n---\n\n## 3. Core Firmware Components\n\n### 3.1 `IoT_nuclear_radiation_sensor.ino` (ESP8266 Main Firmware)\n- **Interrupt-driven pulse counting**: Uses `ICACHE_RAM_ATTR` handlers for non-blocking operation\n- **MQTT publishing** via PubSubClient: publishes CPM readings, device IP (healthcheck topic), and operational state\n- **Wi-Fi management**: `setup_wifi()` + `reconnect()` helper with exponential backoff (5s delay on failure)\n- **LED heartbeat pattern**: LED pulses during counting; LED changes indicate logging cycles\n- **Time-based logic**: `millis()`-based state tracking (no blocking `delay()`); logging period configurable (default 60s, recommended 15–60s)\n- **CPM normalization**: `multiplier = MAX_PERIOD / LOG_PERIOD` scales counts to per-minute rate\n- Topic hierarchy: `/canamunt/meteo/radiation_sensor/{healthcheck,ip,cpm}` — project namespace \"canamunt\" suggests a distributed sensor network\n\n### 3.2 `settings.h`\nCentralized configuration: Wi-Fi credentials, MQTT broker address, MQTT port, GPIO pin assignments, timing constants.\n\n### 3.3 `spi_rad_logger.ino` (Secondary Logger)\n- Benchtop/Uno diagnostic firmware for PC-side serial logging (\"Radiation Logger\" software)\n- Includes commented-out SPI functionality (for kit v2.01+)\n- GPIO pin 14 (D5 on ESP8266) used consistently across both sketches\n\n### 3.4 `IoT_nuclear_radiation_sensor.fzz`\nPlatformIO project configuration (project definition file).\n\n---\n\n## 4. Node-RED Integration (Three Tiers)\n\n| Flow | Configuration | Purpose |\n|------|--------------|---------|\n| `Nodered_BASIC.json` | Basic | Dashboard graphs of CPM and IP values |\n| `Nodered_GMC.json` | Intermediate | Composes GMC.MAP API URL (UserAccountID, GeigerCounterID, nCPM, ACPM, nuSv), POSTs data, returns `OK.ERR0` on success |\n| `Nodered_FULL.json` | Extended | Full web dashboard at `http://radiacion.mooo.com:48059/ui` with hourly and minute-level statistics |\n\n**Design pattern:** Decoupled data flow — the sensor only publishes to MQTT; Node-RED acts as an intermediary transforming/routing data (compose URL → HTTP POST), enabling flexibility. Both cloud (GMC.MAP) and local (Node-RED dashboard) visualization paths are supported.\n\n---\n\n## 5. Deployment & Configuration Notes\n\n- **MQTT broker**: Public HiveMQ broker used for ease of testing\n- **GMC.MAP registration**: Email-based user registration at gmcmap.com; device registration with GPS location pinning; unique Geiger Counter ID obtained for API calls\n- **Security**: Wi-Fi credentials and MQTT settings appear as placeholders (`ssid = \"¿?\"`, `password = \"¿?\"`) in the committed source — production-hardened practice\n- **Multi-platform support**: Both ESP8266 production firmware and Uno-based benchtop logging support\n- **Progressive enhancement**: Three Node-RED tiers allow easy feature activation\n\n---\n\n## Summary\n\nThe repository implements a complete IoT radiation monitoring pipeline: **interrupt-driven Geiger counting on an ESP8266 → MQTT pub/sub over Wi-Fi → Node-RED orchestration → GMC.MAP cloud storage and local dashboards**. Clean separation of concerns across hardware firmware (`.ino`), centralized configuration (`settings.h`), and three-tiered Node-RED flows enables both educational use and deployment in a distributed sensor network (project namespace: `canamunt`). Security-conscious placeholder credentials and explicit high-voltage safety warnings are appropriately documented.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 3,
+ "adapted": [
+  "1 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 115096,
+ "completion_tokens": 3786,
+ "calls": 4,
+ "seconds": 28456.551,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "NGSIV2 Connector",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Asio",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "FIWARE System Handle",
+   "kind": "subsystem",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "FIWARE Context Broker",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "xTypes Protocol",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "ROS 2 System Handle",
+   "kind": "subsystem",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "YAML configuration file",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Integration Service Core",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "cURLpp / cURL",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "ROS 2 Middleware",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Publisher",
+   "kind": "service",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 10,
+   "to": 6,
+   "kind": "uses",
+   "label": "DDS-based middleware infrastructure",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports NGSI v2 request/response and sub",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "HTTP client for NGSI v2 requests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "NGSI v2 request/response toward broker",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "kind": "uses",
+   "label": "publishes xTypes messages to topics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 7,
+   "kind": "uses",
+   "label": "runtime configuration of middlewares, ",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "runtime configuration of FIWARE system",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "TCP connections and low-level I/O",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 10,
+   "to": 6,
+   "label": "DDS-based middleware infrastructure"
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "label": "imports NGSI v2 request/response and sub"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "HTTP client for NGSI v2 requests"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "NGSI v2 request/response toward broker"
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "label": "publishes xTypes messages to topics"
+  },
+  {
+   "from": 11,
+   "to": 7,
+   "label": "runtime configuration of middlewares, "
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "runtime configuration of FIWARE system"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "label": "TCP connections and low-level I/O"
+  }
+ ]
+}

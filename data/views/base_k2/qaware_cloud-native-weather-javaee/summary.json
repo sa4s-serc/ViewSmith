@@ -1,0 +1,34 @@
+{
+ "summary": "# Repository Analysis: qaware_cloud-native-weather-javaee\n\n## Overview\n\nThis repository implements a cloud-native weather REST service built with Payara Micro (JavaEE 8), MicroProfile, PostgreSQL, and Kubernetes-based deployment. It functions primarily as a **workshop/teaching artifact** demonstrating a full cloud-native Java application lifecycle, from multi-stage Docker builds through Flux GitOps-managed deployments.\n\n## Architecture and Key Components\n\n### Core Application\n- **Weather API** (`/api/weather?city=...`): Returns current weather data with resilience via MicroProfile Fault Tolerance (`@Timeout`, `@Retry`, `@Fallback`), degrading gracefully to hard-coded \"Unknown\" values when the external service fails.\n- **OpenWeatherMap Integration**: REST client via MicroProfile `@RegisterRestClient` with circuit breaker/fallback patterns.\n- **Health & Metrics**: Liveness/readiness endpoints (`/health/live`, `/health/ready`) and MicroProfile metrics on `/metrics`.\n- **Persistence**: JPA entity with cache-aside pattern—stores weather data plus `next_update` timestamp with 1-hour TTL offset; PostgreSQL via Payara JTA datasource. Repository → service → connector (external API) → persistence layering.\n\n### Configuration Strategy\n12-factor compliant: environment variables override hard-coded defaults (`POSTGRES_HOST`, `weather.appid`, etc.) via `microprofile-config.properties` and web.xml ENV placeholders.\n\n### Containerization\n- Multi-stage Dockerfile: OpenJDK 11 builder → distroless Java 11 runtime with Payara Micro 5.2022.3\n- JVM optimizations: class data sharing (`-Xshare:on`), pre-warmed JAR and shared class dump for rapid pod startup, container-aware GC\n- **Security issue**: Runtime runs as root (no `USER` directive)\n\n## Cloud-Native Deployment\n\n### Kubernetes & GitOps\n- **Kustomize** structure (`base/` + `dev/`/`prod/` overlays): Deployment with probes, Service, ConfigMap/Secret generators. Dev overlay adds PostgreSQL 11.16 + Hoverfly API gateway; prod overlay scales to 2 replicas via strategic merge patch and LoadBalancer via JSON6902 patch.\n- **Flux GitOps**: GitRepository, Kustomization, ImageRepository, and ImagePolicy with SemVer range `1.0.x` for auto-rolled updates\n  - **Gap**: pom version is `1.1.1`, so SemVer policy blocks newer releases\n\n### CI/CD and Development Tools\n- **GitHub Actions**: Maven build (push/PR) + Docker publish workflow to GHCR on tags/PRs with buildx; cosign signing configured but commented out\n- **DevEx**: Tilt and Skaffold configs enable continuous development with port-forwarding (8080→18080)\n\n### Testing\n- k6 load tests (`src/test/k6/payara-weather.js`) with thresholds for HTML, REST, and admin endpoints\n\n## Security Observations (Notable Issues)\n\n| # | Issue | Severity |\n|---|-------|----------|\n| 1 | Hardcoded credentials in `OpenWeatherMapConfiguration.java` (OWM API key `5b3f51e527ba4ee2ba87940ce9705cb5`) and `microprofile-config.properties`; plaintext PostgreSQL password (`1qay2wsx`) in k8s generators | **Critical** |\n| 2 | Secret literals in prod overlay; base kustomization uses non-empty POSTGRES_PASSWORD/USER literals | **Critical** |\n| 3 | Docker container runs as root | **High** |\n| 4 | Image policy SemVer `1.0.x` mismatches pom version `1.1.1` | **Medium** |\n| 5 | Liveness/readiness probes bypass circuit breaking | **Medium** |\n| 6 | CodeQL `schedule` YAML bug: cron `'38 16 * * 4'` has only 5 fields (should be `4 16 * * 4`) | **Low** |\n\n## Important Files\n| File | Role |\n|------|------|\n| `Dockerfile` | Multi-stage build (WAR + distroless runtime with class data sharing) |\n| `pom.xml` | Maven: Java 11, Payara Micro plugin, JDBC/PostgreSQL |\n| `src/main/java/.../PayaraMicroWeather*.java` | JPA entity, repository, service, resource, health checks, connector |\n| `k8s/base/*.yaml` | Base manifests (Deployment, Service, ConfigMap/Secret generators) |\n| `k8s/flux/*` | GitOps manifests for auto-updates |\n| `.github/workflows/*` | CI (Maven) + CD (GHCR publish + cosign) |\n| `src/test/k6/payara-weather.js` | k6 load tests |\n\n## Architectural Insights\nThis is a **reference architecture example** modernizing JavaEE with MicroProfile—distinct from Spring/Jakarta alternatives—featuring container-first design (distroless runtime, JVM container-awareness) and GitOps-native immutable infrastructure. As a workshop artifact (`docs/README.md` contains extensive lab instructions), it intentionally contains TODOs and is not production-hardened. The cache-aside TTL pattern, fallback/degradation, and 12-factor configuration exemplify recommended patterns, but the hardcoded secrets and root runtime must be remediated before production use.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 20458,
+ "completion_tokens": 2687,
+ "calls": 2,
+ "seconds": 6836.278,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

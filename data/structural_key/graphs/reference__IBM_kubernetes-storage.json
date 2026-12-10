@@ -1,0 +1,131 @@
+{
+ "nodes": [
+  "Create Secret",
+  "Create PVC",
+  "Create POD With PVC",
+  "Kubernetes::Kube API",
+  "Kubernetes::Secrets",
+  "Kubernetes::Stoarge Class",
+  "Kubernetes::PVC",
+  "Kubernetes::Object Storage Bucket Provisioner",
+  "Kubernetes::Kube FlexDriver",
+  "Kubernetes::S3FS Fuse Module",
+  "Kubernetes::Container",
+  "Kubernetes::Volume",
+  "Kubernetes::Kube Scheduler",
+  "Kubernetes::Kubelet",
+  "Cloud Object Storage",
+  "Kubernetes"
+ ],
+ "entity_nodes": [
+  "Create Secret",
+  "Create PVC",
+  "Create POD With PVC",
+  "Kubernetes::Kube API",
+  "Kubernetes::Secrets",
+  "Kubernetes::Stoarge Class",
+  "Kubernetes::PVC",
+  "Kubernetes::Object Storage Bucket Provisioner",
+  "Kubernetes::Kube FlexDriver",
+  "Kubernetes::S3FS Fuse Module",
+  "Kubernetes::Container",
+  "Kubernetes::Volume",
+  "Kubernetes::Kube Scheduler",
+  "Kubernetes::Kubelet",
+  "Cloud Object Storage"
+ ],
+ "grouping_nodes": [
+  "Kubernetes"
+ ],
+ "edges": [
+  [
+   "Cloud Object Storage",
+   "Kubernetes::S3FS Fuse Module"
+  ],
+  [
+   "Create POD With PVC",
+   "Kubernetes::Kube API"
+  ],
+  [
+   "Create PVC",
+   "Kubernetes::Kube API"
+  ],
+  [
+   "Create Secret",
+   "Kubernetes::Kube API"
+  ],
+  [
+   "Kubernetes::Container",
+   "Kubernetes::Volume"
+  ],
+  [
+   "Kubernetes::Kube API",
+   "Kubernetes::Kube Scheduler"
+  ],
+  [
+   "Kubernetes::Kube API",
+   "Kubernetes::Object Storage Bucket Provisioner"
+  ],
+  [
+   "Kubernetes::Kube FlexDriver",
+   "Kubernetes::S3FS Fuse Module"
+  ],
+  [
+   "Kubernetes::Kube Scheduler",
+   "Kubernetes::Kubelet"
+  ],
+  [
+   "Kubernetes::Kubelet",
+   "Kubernetes::Kube FlexDriver"
+  ],
+  [
+   "Kubernetes::Object Storage Bucket Provisioner",
+   "Cloud Object Storage"
+  ],
+  [
+   "Kubernetes::S3FS Fuse Module",
+   "Cloud Object Storage"
+  ],
+  [
+   "Kubernetes::Volume",
+   "Kubernetes::Container"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Kubernetes::Kube FlexDriver",
+   "Kubernetes::PVC"
+  ],
+  [
+   "Kubernetes::Object Storage Bucket Provisioner",
+   "Kubernetes::PVC"
+  ],
+  [
+   "Kubernetes::Object Storage Bucket Provisioner",
+   "Kubernetes::Secrets"
+  ],
+  [
+   "Kubernetes::Object Storage Bucket Provisioner",
+   "Kubernetes::Stoarge Class"
+  ]
+ ],
+ "labels": {
+  "Create Secret": "Create Secret",
+  "Create PVC": "Create PVC",
+  "Create POD With PVC": "Create POD With PVC",
+  "Kubernetes::Kube API": "Kube API",
+  "Kubernetes::Secrets": "Secrets",
+  "Kubernetes::Stoarge Class": "Stoarge Class",
+  "Kubernetes::PVC": "PVC",
+  "Kubernetes::Object Storage Bucket Provisioner": "Object Storage Bucket Provisioner",
+  "Kubernetes::Kube FlexDriver": "Kube FlexDriver",
+  "Kubernetes::S3FS Fuse Module": "S3FS Fuse Module",
+  "Kubernetes::Container": "Container",
+  "Kubernetes::Volume": "Volume",
+  "Kubernetes::Kube Scheduler": "Kube Scheduler",
+  "Kubernetes::Kubelet": "Kubelet",
+  "Cloud Object Storage": "Cloud Object Storage",
+  "Kubernetes": "Kubernetes"
+ },
+ "notes": []
+}

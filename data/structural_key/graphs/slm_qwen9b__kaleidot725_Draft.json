@@ -1,0 +1,54 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Presentation Layer::Domain Layer",
+  "Presentation Layer::Domain Layer::CreateMemoUseCase",
+  "Presentation Layer::Domain Layer::NotebookRepository",
+  "Presentation Layer::Data Layer",
+  "Presentation Layer::AppDatabase",
+  "Presentation Layer::Jetpack Compose",
+  "Presentation Layer::Koin"
+ ],
+ "entity_nodes": [
+  "Presentation Layer::Domain Layer::CreateMemoUseCase",
+  "Presentation Layer::Domain Layer::NotebookRepository",
+  "Presentation Layer::Data Layer",
+  "Presentation Layer::AppDatabase",
+  "Presentation Layer::Jetpack Compose",
+  "Presentation Layer::Koin"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Presentation Layer::Domain Layer"
+ ],
+ "edges": [
+  [
+   "Presentation Layer::Data Layer",
+   "Presentation Layer::AppDatabase"
+  ],
+  [
+   "Presentation Layer::Domain Layer",
+   "Presentation Layer::Data Layer"
+  ],
+  [
+   "Presentation Layer::Domain Layer",
+   "Presentation Layer::Koin"
+  ],
+  [
+   "Presentation Layer::Domain Layer::NotebookRepository",
+   "Presentation Layer::Data Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Presentation Layer::Domain Layer": "Domain Layer",
+  "Presentation Layer::Domain Layer::CreateMemoUseCase": "CreateMemoUseCase",
+  "Presentation Layer::Domain Layer::NotebookRepository": "NotebookRepository",
+  "Presentation Layer::Data Layer": "Data Layer",
+  "Presentation Layer::AppDatabase": "AppDatabase",
+  "Presentation Layer::Jetpack Compose": "Jetpack Compose",
+  "Presentation Layer::Koin": "Koin"
+ },
+ "notes": []
+}

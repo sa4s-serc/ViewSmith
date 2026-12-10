@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "Kernel Subsystem",
+  "User-Space Services",
+  "Kernel Subsystem::Tracer Daemon",
+  "Kernel Subsystem::Perf Map",
+  "Kernel Subsystem::Target Application",
+  "Kernel Subsystem::Battery",
+  "User-Space Services::Event Aggregator",
+  "User-Space Services::Configuration Driver",
+  "User-Space Services::Output Store"
+ ],
+ "entity_nodes": [
+  "Kernel Subsystem::Tracer Daemon",
+  "Kernel Subsystem::Perf Map",
+  "Kernel Subsystem::Target Application",
+  "Kernel Subsystem::Battery",
+  "User-Space Services::Event Aggregator",
+  "User-Space Services::Configuration Driver",
+  "User-Space Services::Output Store"
+ ],
+ "grouping_nodes": [
+  "Kernel Subsystem",
+  "User-Space Services"
+ ],
+ "edges": [
+  [
+   "Kernel Subsystem::Battery",
+   "Kernel Subsystem::Perf Map"
+  ],
+  [
+   "Kernel Subsystem::Perf Map",
+   "User-Space Services::Event Aggregator"
+  ],
+  [
+   "Kernel Subsystem::Tracer Daemon",
+   "Kernel Subsystem::Battery"
+  ],
+  [
+   "Kernel Subsystem::Tracer Daemon",
+   "Kernel Subsystem::Target Application"
+  ],
+  [
+   "User-Space Services::Configuration Driver",
+   "Kernel Subsystem::Tracer Daemon"
+  ],
+  [
+   "User-Space Services::Configuration Driver",
+   "User-Space Services::Output Store"
+  ],
+  [
+   "User-Space Services::Event Aggregator",
+   "User-Space Services::Output Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kernel Subsystem": "Kernel Subsystem",
+  "User-Space Services": "User-Space Services",
+  "Kernel Subsystem::Tracer Daemon": "Tracer Daemon",
+  "Kernel Subsystem::Perf Map": "Perf Map",
+  "Kernel Subsystem::Target Application": "Target Application",
+  "Kernel Subsystem::Battery": "Battery",
+  "User-Space Services::Event Aggregator": "Event Aggregator",
+  "User-Space Services::Configuration Driver": "Configuration Driver",
+  "User-Space Services::Output Store": "Output Store"
+ },
+ "notes": []
+}

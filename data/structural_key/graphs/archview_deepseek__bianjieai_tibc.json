@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "TIBC Core Protocol",
+  "Client Implementations",
+  "Applications",
+  "Infrastructure",
+  "TIBC Core Protocol::Client Semantics (TICS-002)",
+  "TIBC Core Protocol::Port & Packet Semantics (TICS-004)",
+  "TIBC Core Protocol::Host Environments (TICS-024)",
+  "TIBC Core Protocol::Packet Routing (TICS-026)",
+  "Client Implementations::Tendermint Client (TICS-007)",
+  "Client Implementations::BSC Client (TICS-008)",
+  "Client Implementations::Ethereum Client (TICS-009)",
+  "Applications::NFT Transfer (TICS-030)",
+  "Infrastructure::Relayer Algorithms",
+  "Infrastructure::Routing Module"
+ ],
+ "entity_nodes": [
+  "TIBC Core Protocol::Client Semantics (TICS-002)",
+  "TIBC Core Protocol::Port & Packet Semantics (TICS-004)",
+  "TIBC Core Protocol::Host Environments (TICS-024)",
+  "TIBC Core Protocol::Packet Routing (TICS-026)",
+  "Client Implementations::Tendermint Client (TICS-007)",
+  "Client Implementations::BSC Client (TICS-008)",
+  "Client Implementations::Ethereum Client (TICS-009)",
+  "Applications::NFT Transfer (TICS-030)",
+  "Infrastructure::Relayer Algorithms",
+  "Infrastructure::Routing Module"
+ ],
+ "grouping_nodes": [
+  "TIBC Core Protocol",
+  "Client Implementations",
+  "Applications",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Client Implementations::BSC Client (TICS-008)",
+   "Infrastructure::Relayer Algorithms"
+  ],
+  [
+   "Client Implementations::Ethereum Client (TICS-009)",
+   "Infrastructure::Relayer Algorithms"
+  ],
+  [
+   "Client Implementations::Tendermint Client (TICS-007)",
+   "Infrastructure::Relayer Algorithms"
+  ],
+  [
+   "Infrastructure::Relayer Algorithms",
+   "TIBC Core Protocol::Client Semantics (TICS-002)"
+  ],
+  [
+   "Infrastructure::Relayer Algorithms",
+   "TIBC Core Protocol::Host Environments (TICS-024)"
+  ],
+  [
+   "Infrastructure::Relayer Algorithms",
+   "TIBC Core Protocol::Port & Packet Semantics (TICS-004)"
+  ],
+  [
+   "Infrastructure::Routing Module",
+   "Infrastructure::Relayer Algorithms"
+  ],
+  [
+   "TIBC Core Protocol::Client Semantics (TICS-002)",
+   "Client Implementations::BSC Client (TICS-008)"
+  ],
+  [
+   "TIBC Core Protocol::Client Semantics (TICS-002)",
+   "Client Implementations::Ethereum Client (TICS-009)"
+  ],
+  [
+   "TIBC Core Protocol::Client Semantics (TICS-002)",
+   "Client Implementations::Tendermint Client (TICS-007)"
+  ],
+  [
+   "TIBC Core Protocol::Packet Routing (TICS-026)",
+   "Infrastructure::Routing Module"
+  ],
+  [
+   "TIBC Core Protocol::Port & Packet Semantics (TICS-004)",
+   "Applications::NFT Transfer (TICS-030)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "TIBC Core Protocol": "TIBC Core Protocol",
+  "Client Implementations": "Client Implementations",
+  "Applications": "Applications",
+  "Infrastructure": "Infrastructure",
+  "TIBC Core Protocol::Client Semantics (TICS-002)": "Client Semantics (TICS-002)",
+  "TIBC Core Protocol::Port & Packet Semantics (TICS-004)": "Port & Packet Semantics (TICS-004)",
+  "TIBC Core Protocol::Host Environments (TICS-024)": "Host Environments (TICS-024)",
+  "TIBC Core Protocol::Packet Routing (TICS-026)": "Packet Routing (TICS-026)",
+  "Client Implementations::Tendermint Client (TICS-007)": "Tendermint Client (TICS-007)",
+  "Client Implementations::BSC Client (TICS-008)": "BSC Client (TICS-008)",
+  "Client Implementations::Ethereum Client (TICS-009)": "Ethereum Client (TICS-009)",
+  "Applications::NFT Transfer (TICS-030)": "NFT Transfer (TICS-030)",
+  "Infrastructure::Relayer Algorithms": "Relayer Algorithms",
+  "Infrastructure::Routing Module": "Routing Module"
+ },
+ "notes": []
+}

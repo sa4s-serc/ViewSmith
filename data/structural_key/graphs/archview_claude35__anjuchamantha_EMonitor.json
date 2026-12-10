@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "ESP32 Device",
+  "Sensor Layer (DHT11, BMP180, LDR)",
+  "ESP32 Device::Data Acquisition & Processing",
+  "ESP32 Device::Data Buffer Queue-based Storage",
+  "ESP32 Device::Network Layer WiFi Management",
+  "ESP32 Device::Data Formatting XML Generation",
+  "ESP32 Device::Local Display OLED Interface",
+  "ESP32 Device::Alert System Email Notifications",
+  "Backend Server"
+ ],
+ "entity_nodes": [
+  "Sensor Layer (DHT11, BMP180, LDR)",
+  "ESP32 Device::Data Acquisition & Processing",
+  "ESP32 Device::Data Buffer Queue-based Storage",
+  "ESP32 Device::Network Layer WiFi Management",
+  "ESP32 Device::Data Formatting XML Generation",
+  "ESP32 Device::Local Display OLED Interface",
+  "ESP32 Device::Alert System Email Notifications",
+  "Backend Server"
+ ],
+ "grouping_nodes": [
+  "ESP32 Device"
+ ],
+ "edges": [
+  [
+   "ESP32 Device::Alert System Email Notifications",
+   "ESP32 Device::Network Layer WiFi Management"
+  ],
+  [
+   "ESP32 Device::Data Acquisition & Processing",
+   "ESP32 Device::Alert System Email Notifications"
+  ],
+  [
+   "ESP32 Device::Data Acquisition & Processing",
+   "ESP32 Device::Data Buffer Queue-based Storage"
+  ],
+  [
+   "ESP32 Device::Data Acquisition & Processing",
+   "ESP32 Device::Local Display OLED Interface"
+  ],
+  [
+   "ESP32 Device::Data Buffer Queue-based Storage",
+   "ESP32 Device::Data Formatting XML Generation"
+  ],
+  [
+   "ESP32 Device::Data Formatting XML Generation",
+   "ESP32 Device::Network Layer WiFi Management"
+  ],
+  [
+   "ESP32 Device::Network Layer WiFi Management",
+   "Backend Server"
+  ],
+  [
+   "Sensor Layer (DHT11, BMP180, LDR)",
+   "ESP32 Device::Data Acquisition & Processing"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP32 Device": "ESP32 Device",
+  "Sensor Layer (DHT11, BMP180, LDR)": "Sensor Layer (DHT11, BMP180, LDR)",
+  "ESP32 Device::Data Acquisition & Processing": "Data Acquisition & Processing",
+  "ESP32 Device::Data Buffer Queue-based Storage": "Data Buffer Queue-based Storage",
+  "ESP32 Device::Network Layer WiFi Management": "Network Layer WiFi Management",
+  "ESP32 Device::Data Formatting XML Generation": "Data Formatting XML Generation",
+  "ESP32 Device::Local Display OLED Interface": "Local Display OLED Interface",
+  "ESP32 Device::Alert System Email Notifications": "Alert System Email Notifications",
+  "Backend Server": "Backend Server"
+ },
+ "notes": []
+}

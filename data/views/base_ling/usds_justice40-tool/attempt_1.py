@@ -1,0 +1,137 @@
+```python
+from diagrams import Diagram, Node, Edge
+from diagrams.aws.compute import EC2, ELB, EKS, ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer, EC2ContainerRegistry, EC2Instance, EC2Instances, EC2SpotInstance, EC2AutoScaling
+from diagrams.aws.network import VPC, VPCPeering, VPCFlowLogs, VPCPeering, VPCSubnet, VPCNACL, Route53HostedZone, Route53Record, ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer, VPCGateway, DirectConnect, NATGateway, VPCPeering, VPC, TransitGateway, TransitGatewayAttachment, VPCFlowLogs, VPCPeering, VPCSubnet, VPCNACL, ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer, ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer
+from diagrams.aws.storage import S3, S3Bucket, S3Object, S3AccessPoints, S3Glacier, S3GlacierArchive, S3GlacierVault, S3ObjectLambdaAccessPoints, S3GlacierArchive, S3Object, S3GlacierVault
+from diagrams.aws.integration import SNS, SQS, EventBridge, EventBridgeCustomEventBusResource, EventBridgeDefaultEventBusResource, EventBridgeSaasPartnerEventBusResource
+from diagrams.aws.ml import SageMaker, SagemakerGroundTruth, SagemakerModel, SagemakerNotebook, SagemakerTrainingJob, SagemakerFeatureStore, SageMakerPipeline, SageMakerFeatureStore
+from diagrams.aws.security import IAM, IAMRole, IAMPolicy, IAMAccessAnalyzer, IAMPermissions, IAMRole, IAMRole, IAMUser, IAMUserPolicy, IAMGroup, IAMGroupPolicy, IAMRolePolicy, IAMRolePolicy, IAMUserPolicy, IAMPolicy
+from diagrams.aws.management import CloudWatch, CloudWatchAlarm, CloudWatchLogs, CloudWatchMetric, CloudWatchEvent, CloudWatchContainerInsights, CloudWatchDashboard, CloudWatchEventEventBased, CloudWatchEventTimeBased, CloudWatchLogs
+from diagrams.aws.analytics import Kinesis, KinesisDataAnalytics, KinesisDataFirehose, KinesisDataStreams, KinesisVideoStreams, KinesisDataAnalytics, KinesisDataAnalytics, KinesisDataAnalytics
+from diagrams.aws.compute import Lambda, LambdaFunction, LambdaLayer, LambdaEvent, LambdaFunction
+from diagrams.aws.network import ALB, ALBClassic, ALBNetwork, ALBApplicationLoadBalancer, ALBClassicLoadBalancer, ALBNetworkLoadBalancer, ALBApplicationLoadBalancer, ALBClassicLoadBalancer, ALBNetworkLoadBalancer
+from diagrams.aws.compute import EC2, EC2Instance, EC2Instances, EC2SpotInstance, EC2AutoScaling, EC2ContainerRegistry, EC2ContainerRegistryImage, EC2ContainerRegistryRegistry, EC2ElasticIpAddress, EC2ImageBuilder, EC2Instance, EC2Instances, EC2Rescue, EC2SpotInstance, EC2SpotInstance
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.storage import EFS, EFSInfrequentaccessPrimaryBg, EFSStandardPrimaryBg, EFSFileSystemEFS, EFSFileSystemEFSFileSystem, EFSFileSystemEFS
+from diagrams.aws.network import ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer, ELBApplicationLoadBalancer, ELBClassicLoadBalancer, ELBNetworkLoadBalancer
+from diagrams.aws.network import VPC, VPCSubnet, VPCNACL, VPCPeering, VPCPeering, VPCFlowLogs, VPC, VPC, VPCPeering, VPC, VPC, VPC, VPC, VPC, VPC, VPC, VPC, VPC, VPC, VPC, VPC
+from diagrams.aws.compute import EC2, EC2Instance, EC2Instances, EC2SpotInstance, EC2AutoScaling, EC2ContainerRegistry, EC2ContainerRegistryImage, EC2ContainerRegistryRegistry, EC2ElasticIpAddress, EC2ImageBuilder, EC2Instance, EC2Instances, EC2Rescue, EC2SpotInstance, EC2SpotInstance
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService, EC2ContainerService
+from diagrams.aws.compute import EC2ContainerService, EC2ContainerServiceContainer, EC2ContainerServiceService

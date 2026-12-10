@@ -1,0 +1,33 @@
+{
+ "summary": "# Azure Hybrid Environment: Integration, Security, and Architecture Report\n\n## Overview\n\nThis repository contains three Azure How-To guides covering a comprehensive hybrid Azure environment: Kerberos secured on-premises API exposure through Azure AD Application Proxy and Azure APIM, secure bot deployment with WAF protection via Application Gateway, and Service Principal Name (SPN) configuration for web farm scenarios. Together, these guides demonstrate a cohesive strategy for identity federation, API management, and security layering across hybrid environments.\n\n---\n\n## Part 1: Kerberos Secured On-Prem API with Azure APIM\n\n### Purpose\nThis guide exposes an on-premises Kerberos-authenticated web application through Azure AD Application Proxy, with Azure API Management (APIM) handling external access and secure token validation.\n\n### Architecture Components\n\n- **AD Domain Provisioning:** A community ARM template deploys an Active Directory domain with two domain controllers in availability zones for high availability.\n- **On-Prem Web Server:** An IIS-based web server is deployed using DSC (Desired State Configuration) and joined to the on-prem domain.\n- **Web Application:** A .NET sample API configured for Windows authentication using Negotiate and NTLM, with Kerberos enabled.\n- **Azure AD Connect:** Synchronizes on-prem AD with Azure AD, using email as the primary identity identifier.\n- **Service Principal & SPN:** Custom Service Principal names (SPNs) are configured for the web application, and Kerberos Constrained Delegation (KCD) is enabled on the Application Proxy connector.\n- **Application Proxy:** Deploys the connector, creates an Enterprise Application, and configures Single Sign-On (SSO) with Windows Integrated Authentication.\n- **Azure APIM:** Creates a service instance, registers an app using OAuth 2.0 + OpenID Connect, and implements a JWT validation policy to verify tokens.\n- **Authentication Flow:** An OAuth authorization code is generated, exchanged for a token, and used to access the APIM endpoint.\n\n### Key Architectural Insights\n\nThe Kerberos guide tightly integrates on-premises AD with Azure services, requiring careful coordination between on-prem and cloud environments. SPN configuration and KCD ensure seamless SSO and Kerberos authentication across the hybrid landscape.\n\n---\n\n## Part 2: Securely Expose a Bot with a WAF\n\n### Purpose\nThis guide demonstrates how to publish a Bot Framework bot behind a WAF-protected endpoint using Azure App Gateway.\n\n### Architecture Components\n\n- **Bot Framework:** A simple echo bot is built using the Bot Framework v4 SDK.\n- **Azure App Service:** Hosts the bot instance.\n- **Certificate:** A valid certificate is obtained using win-acme (Let's Encrypt) for the bot's front-end endpoint.\n- **Azure Application Gateway:** Exposes the bot via an App Service with HTTPS and WAF protection.\n- **Virtual Network:** A new VNet with a dedicated subnet is created for the App Gateway.\n- **Routing Rules:** An HTTPS listener with a custom certificate routes traffic to the App Service backend.\n\n### Key Architectural Insights\n\nThe bot guide employs a layered security approach: WAF protection at the gateway level, with HTTPS and a valid certificate ensuring both the application and traffic are secure.\n\n---\n\n## Part 3: Web Farm SPN Configuration\n\n### Purpose\nThis guide explains how to configure Service Principal Names (SPNs) for a web farm environment using `setspn.exe`.\n\n### Key Concepts\n\n- **SPN Usage:** SPNs are required for Kerberos authentication in web farms where multiple web servers share a single IP or DNS name.\n- **Application Pool Identity:** Configuring SPNs allows the application pool identity to be used directly for Kerberos authentication, eliminating the need for the machine account.\n- **Kerberos Constrained Delegation (KCD):** Ensures a single user can access the application without repeated authentication challenges.\n\n---\n\n## Integrated Architectural View\n\n### Integration Points\n\nThe Kerberos guide demonstrates the tightest integration between on-premises and Azure environments, where Application Proxy bridges the authentication gap. The bot guide reinforces this with a WAF-protected gateway, adding an additional security layer. The SPN guide complements these by ensuring identity consistency across the web farm.\n\n### Security Layers\n\nThe architecture features three distinct security layers:\n1. **Identity Layer:** Azure AD Connect and SPN/KCD for seamless SSO and Kerberos authentication.\n2. **Application Layer:** APIM with JWT validation and Application Gateway with WAF for secure API and bot access.\n3. **Infrastructure Layer:** ARM templates for automated provisioning, win-acme for certificate management, and DSC for on-prem server configuration.\n\n### Design Patterns\n\n- **Hybrid Identity Strategy:** Application Proxy enables on-prem authentication, bridging the Azure and on-premises environments.\n- **Infrastructure-as-Code:** ARM templates drive domain, server, and infrastructure provisioning.\n- **WAF-Based Protection:** Application Gateway with WAF shields the bot from external threats.\n- **Certificate Management:** win-acme automates Let's Encrypt certificate generation for the bot's frontend.\n\n### Modularity\n\nEach guide is self-contained with clear prerequisites and sequential steps, making them suitable for independent use or as a combined training package.\n\n---\n\n## Summary\n\nThis repository provides a comprehensive blueprint for deploying a secure hybrid Azure environment. It covers identity federation through Application Proxy and SPN configuration, API management via APIM with JWT validation, bot security with WAF-protected gateways, and foundational infrastructure automation. The three guides collectively demonstrate a mature, modular approach to building and securing enterprise-scale Azure environments.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 12820,
+ "completion_tokens": 2233,
+ "calls": 2,
+ "seconds": 259.613,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

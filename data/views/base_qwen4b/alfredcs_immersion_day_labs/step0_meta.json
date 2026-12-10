@@ -1,0 +1,72 @@
+{
+ "key": "alfredcs_immersion_day_labs",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 41,
+ "summary_chunks": 267,
+ "summary_adapted": [
+  "41 chunks of 50000 words split into 267 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 275,
+ "summary_seconds": 39485.855,
+ "summary_prompt_tokens": 9167423,
+ "summary_completion_tokens": 397165,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6827.752,
+ "codegen_prompt_tokens": 65337,
+ "codegen_completion_tokens": 4183,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_1.py\", line 12, in <module>\n    with sm.Network() as graph:\n         ^^^^^^^^^^\nAttributeError: module 'diagrams.aws.ml' has no attribute 'Network'\n",
+   "prompt_tokens": 20843,
+   "completion_tokens": 865,
+   "seconds": 1957.848
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_2.py\", line 146\n    production_scripts >> lambda_func = comp.Lambda(\"AWS Lambda\\n(Serverless)\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 21853,
+   "completion_tokens": 1657,
+   "seconds": 2378.824
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_3.py\", line 166\n    repo_root >> sagemaker_notebook = sm.Sagemaker(\"SageMaker Studio\\n(Curriculum Hub)\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 22641,
+   "completion_tokens": 1661,
+   "seconds": 2491.08
+  }
+ ]
+}

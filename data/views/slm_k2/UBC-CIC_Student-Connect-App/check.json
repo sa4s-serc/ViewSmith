@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Backend' -handles stream events-> 'DynamoDB Streams'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Backend' -queries recommendations-> 'Elasticsearch'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Backend' -fetches data-> 'External Data Sources'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Backend' -authenticates-> 'Cognito User Pool'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Lambda Backend' -auth-> 'Cognito Authentication'"
+ ]
+}

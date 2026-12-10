@@ -1,0 +1,52 @@
+{
+ "nodes": [
+  "Inverse Dynamics WBC Controller",
+  "DCM Controller",
+  "Inverse Dynamics WBC Controller::HQPSolver",
+  "Inverse Dynamics WBC Controller::Torque Limits Task",
+  "DCM Controller::Local Joint Controller",
+  "DCM Controller::State Estimator",
+  "DCM Controller::Internal State Machine",
+  "DCM Controller::Foot Contact Monitor",
+  "DCM Controller::DCM Monitor",
+  "DCM Controller::Configuration Initializer"
+ ],
+ "entity_nodes": [
+  "Inverse Dynamics WBC Controller::HQPSolver",
+  "Inverse Dynamics WBC Controller::Torque Limits Task",
+  "DCM Controller::Local Joint Controller",
+  "DCM Controller::State Estimator",
+  "DCM Controller::Internal State Machine",
+  "DCM Controller::Foot Contact Monitor",
+  "DCM Controller::DCM Monitor",
+  "DCM Controller::Configuration Initializer"
+ ],
+ "grouping_nodes": [
+  "Inverse Dynamics WBC Controller",
+  "DCM Controller"
+ ],
+ "edges": [
+  [
+   "DCM Controller::Internal State Machine",
+   "Inverse Dynamics WBC Controller"
+  ],
+  [
+   "Inverse Dynamics WBC Controller",
+   "DCM Controller"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Inverse Dynamics WBC Controller": "Inverse Dynamics WBC Controller",
+  "DCM Controller": "DCM Controller",
+  "Inverse Dynamics WBC Controller::HQPSolver": "HQPSolver",
+  "Inverse Dynamics WBC Controller::Torque Limits Task": "Torque Limits Task",
+  "DCM Controller::Local Joint Controller": "Local Joint Controller",
+  "DCM Controller::State Estimator": "State Estimator",
+  "DCM Controller::Internal State Machine": "Internal State Machine",
+  "DCM Controller::Foot Contact Monitor": "Foot Contact Monitor",
+  "DCM Controller::DCM Monitor": "DCM Monitor",
+  "DCM Controller::Configuration Initializer": "Configuration Initializer"
+ },
+ "notes": []
+}

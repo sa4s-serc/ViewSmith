@@ -1,0 +1,23 @@
+{
+ "view_context": "Repository Name: anjuchamantha/EMonitor; Concern: connectivity; Behavior: static; Granularity: high; Components Nature: DBs, network_components, devices, devices, servers; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Back-end Server::Database",
+  "r2": "Internet",
+  "r3": "Wi-Fi Router",
+  "r4": "http://e-monitor.herokuapp.com/",
+  "r5": "EMonitor Device::Power Suply (MicroUSB 5V)",
+  "r6": "EMonitor Device::Temperature & Humidity Sensor",
+  "r7": "EMonitor Device::Barometric Pressure Sensor",
+  "r8": "EMonitor Device::LDR Sensor",
+  "r9": "EMonitor Device::ESP32 Microcontroller::Software Control",
+  "r10": "EMonitor Device::OLED Display"
+ },
+ "generated_entities": {
+  "p1": "Edge Layer::ESP32 Device",
+  "p2": "Network Infrastructure::Internet/Wi-Fi Network",
+  "p3": "Cloud Layer::PostgreSQL Database",
+  "p4": "Cloud Layer::Flask Server",
+  "p5": "Presentation Layer::Web Dashboard",
+  "p6": "External Services::Email Service"
+ }
+}

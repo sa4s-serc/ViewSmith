@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Data Collection Layer",
+  "Data Aggregation & Logic Layer",
+  "Presentation Layer",
+  "Data Collection Layer::Elasticsearch",
+  "Data Collection Layer::Zilcrawler",
+  "Data Collection Layer::Zilliqa Seed Node",
+  "Data Aggregation & Logic Layer::Zilliqa Blockchain",
+  "Data Aggregation & Logic Layer::MongoDB",
+  "Data Aggregation & Logic Layer::ZRC-2 Contract",
+  "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+  "Presentation Layer::Bokeh Server",
+  "Presentation Layer::Nginx",
+  "Presentation Layer::Zilgraph Service"
+ ],
+ "entity_nodes": [
+  "Data Collection Layer::Elasticsearch",
+  "Data Collection Layer::Zilcrawler",
+  "Data Collection Layer::Zilliqa Seed Node",
+  "Data Aggregation & Logic Layer::Zilliqa Blockchain",
+  "Data Aggregation & Logic Layer::MongoDB",
+  "Data Aggregation & Logic Layer::ZRC-2 Contract",
+  "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+  "Presentation Layer::Bokeh Server",
+  "Presentation Layer::Nginx",
+  "Presentation Layer::Zilgraph Service"
+ ],
+ "grouping_nodes": [
+  "Data Collection Layer",
+  "Data Aggregation & Logic Layer",
+  "Presentation Layer"
+ ],
+ "edges": [
+  [
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+   "Data Aggregation & Logic Layer::MongoDB"
+  ],
+  [
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+   "Data Aggregation & Logic Layer::ZRC-2 Contract"
+  ],
+  [
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+   "Data Aggregation & Logic Layer::Zilliqa Blockchain"
+  ],
+  [
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+   "Data Collection Layer::Elasticsearch"
+  ],
+  [
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View",
+   "Data Collection Layer::Zilliqa Seed Node"
+  ],
+  [
+   "Data Collection Layer::Zilcrawler",
+   "Data Collection Layer::Elasticsearch"
+  ],
+  [
+   "Data Collection Layer::Zilcrawler",
+   "Data Collection Layer::Zilliqa Seed Node"
+  ],
+  [
+   "Presentation Layer::Bokeh Server",
+   "Data Aggregation & Logic Layer::Zilswap Dashboard View"
+  ],
+  [
+   "Presentation Layer::Nginx",
+   "Presentation Layer::Bokeh Server"
+  ],
+  [
+   "Presentation Layer::Zilgraph Service",
+   "Data Aggregation & Logic Layer::MongoDB"
+  ],
+  [
+   "Presentation Layer::Zilgraph Service",
+   "Data Aggregation & Logic Layer::ZRC-2 Contract"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Collection Layer": "Data Collection Layer",
+  "Data Aggregation & Logic Layer": "Data Aggregation & Logic Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Data Collection Layer::Elasticsearch": "Elasticsearch",
+  "Data Collection Layer::Zilcrawler": "Zilcrawler",
+  "Data Collection Layer::Zilliqa Seed Node": "Zilliqa Seed Node",
+  "Data Aggregation & Logic Layer::Zilliqa Blockchain": "Zilliqa Blockchain",
+  "Data Aggregation & Logic Layer::MongoDB": "MongoDB",
+  "Data Aggregation & Logic Layer::ZRC-2 Contract": "ZRC-2 Contract",
+  "Data Aggregation & Logic Layer::Zilswap Dashboard View": "Zilswap Dashboard View",
+  "Presentation Layer::Bokeh Server": "Bokeh Server",
+  "Presentation Layer::Nginx": "Nginx",
+  "Presentation Layer::Zilgraph Service": "Zilgraph Service"
+ },
+ "notes": []
+}

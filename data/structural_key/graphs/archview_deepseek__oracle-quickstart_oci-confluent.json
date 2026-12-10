@@ -1,0 +1,178 @@
+{
+ "nodes": [
+  "Confluent Platform",
+  "Confluent Platform::Kafka Cluster",
+  "Confluent Platform::Confluent Services",
+  "Oracle Cloud Services",
+  "Load Balancer",
+  "Confluent Platform::Zookeeper",
+  "Confluent Platform::Kafka Cluster::Broker 1",
+  "Confluent Platform::Kafka Cluster::Broker 2",
+  "Confluent Platform::Kafka Cluster::Broker 3",
+  "Confluent Platform::Confluent Services::Schema Registry",
+  "Confluent Platform::Confluent Services::REST Proxy",
+  "Confluent Platform::Confluent Services::KSQL",
+  "Confluent Platform::Confluent Services::Connect",
+  "Confluent Platform::Confluent Services::Control Center",
+  "Oracle Cloud Services::Autonomous Database",
+  "Oracle Cloud Services::Object Storage",
+  "Oracle Cloud Services::Security Vault"
+ ],
+ "entity_nodes": [
+  "Load Balancer",
+  "Confluent Platform::Zookeeper",
+  "Confluent Platform::Kafka Cluster::Broker 1",
+  "Confluent Platform::Kafka Cluster::Broker 2",
+  "Confluent Platform::Kafka Cluster::Broker 3",
+  "Confluent Platform::Confluent Services::Schema Registry",
+  "Confluent Platform::Confluent Services::REST Proxy",
+  "Confluent Platform::Confluent Services::KSQL",
+  "Confluent Platform::Confluent Services::Connect",
+  "Confluent Platform::Confluent Services::Control Center",
+  "Oracle Cloud Services::Autonomous Database",
+  "Oracle Cloud Services::Object Storage",
+  "Oracle Cloud Services::Security Vault"
+ ],
+ "grouping_nodes": [
+  "Confluent Platform",
+  "Confluent Platform::Kafka Cluster",
+  "Confluent Platform::Confluent Services",
+  "Oracle Cloud Services"
+ ],
+ "edges": [
+  [
+   "Confluent Platform::Confluent Services::Connect",
+   "Oracle Cloud Services::Autonomous Database"
+  ],
+  [
+   "Confluent Platform::Confluent Services::Connect",
+   "Oracle Cloud Services::Object Storage"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Confluent Platform::Confluent Services::Connect"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Confluent Platform::Confluent Services::Control Center"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Confluent Platform::Confluent Services::KSQL"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Confluent Platform::Confluent Services::REST Proxy"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Confluent Platform::Confluent Services::Schema Registry"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Confluent Platform::Confluent Services::Connect"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Confluent Platform::Confluent Services::Control Center"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Confluent Platform::Confluent Services::KSQL"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Confluent Platform::Confluent Services::REST Proxy"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Confluent Platform::Confluent Services::Schema Registry"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Confluent Platform::Confluent Services::Connect"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Confluent Platform::Confluent Services::Control Center"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Confluent Platform::Confluent Services::KSQL"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Confluent Platform::Confluent Services::REST Proxy"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Confluent Platform::Confluent Services::Schema Registry"
+  ],
+  [
+   "Confluent Platform::Zookeeper",
+   "Confluent Platform::Kafka Cluster::Broker 1"
+  ],
+  [
+   "Confluent Platform::Zookeeper",
+   "Confluent Platform::Kafka Cluster::Broker 2"
+  ],
+  [
+   "Confluent Platform::Zookeeper",
+   "Confluent Platform::Kafka Cluster::Broker 3"
+  ],
+  [
+   "Load Balancer",
+   "Confluent Platform::Kafka Cluster::Broker 1"
+  ],
+  [
+   "Load Balancer",
+   "Confluent Platform::Kafka Cluster::Broker 2"
+  ],
+  [
+   "Load Balancer",
+   "Confluent Platform::Kafka Cluster::Broker 3"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Confluent Platform::Kafka Cluster::Broker 1",
+   "Oracle Cloud Services::Security Vault"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 2",
+   "Oracle Cloud Services::Security Vault"
+  ],
+  [
+   "Confluent Platform::Kafka Cluster::Broker 3",
+   "Oracle Cloud Services::Security Vault"
+  ],
+  [
+   "Oracle Cloud Services::Autonomous Database",
+   "Oracle Cloud Services::Security Vault"
+  ],
+  [
+   "Oracle Cloud Services::Object Storage",
+   "Oracle Cloud Services::Security Vault"
+  ]
+ ],
+ "labels": {
+  "Confluent Platform": "Confluent Platform",
+  "Confluent Platform::Kafka Cluster": "Kafka Cluster",
+  "Confluent Platform::Confluent Services": "Confluent Services",
+  "Oracle Cloud Services": "Oracle Cloud Services",
+  "Load Balancer": "Load Balancer",
+  "Confluent Platform::Zookeeper": "Zookeeper",
+  "Confluent Platform::Kafka Cluster::Broker 1": "Broker 1",
+  "Confluent Platform::Kafka Cluster::Broker 2": "Broker 2",
+  "Confluent Platform::Kafka Cluster::Broker 3": "Broker 3",
+  "Confluent Platform::Confluent Services::Schema Registry": "Schema Registry",
+  "Confluent Platform::Confluent Services::REST Proxy": "REST Proxy",
+  "Confluent Platform::Confluent Services::KSQL": "KSQL",
+  "Confluent Platform::Confluent Services::Connect": "Connect",
+  "Confluent Platform::Confluent Services::Control Center": "Control Center",
+  "Oracle Cloud Services::Autonomous Database": "Autonomous Database",
+  "Oracle Cloud Services::Object Storage": "Object Storage",
+  "Oracle Cloud Services::Security Vault": "Security Vault"
+ },
+ "notes": []
+}

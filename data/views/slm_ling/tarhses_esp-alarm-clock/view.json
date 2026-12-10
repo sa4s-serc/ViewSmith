@@ -1,0 +1,472 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "storage",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "wifi",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "network",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "config_manager",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "potentiometers",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "display",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "sound",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "alarm_queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "sd_card",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "clock",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "calibration",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "random_ringing",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "user_interface",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "external_time_service",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "audio_player",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 13,
+   "to": 5,
+   "kind": "uses",
+   "label": "potentiometer input",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "kind": "uses",
+   "label": "calibration procedure",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "kind": "uses",
+   "label": "load config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "kind": "uses",
+   "label": "update display",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 8,
+   "kind": "uses",
+   "label": "schedule alarm",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "kind": "uses",
+   "label": "update time",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "kind": "uses",
+   "label": "sync time",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "connect",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "kind": "uses",
+   "label": "time sync",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "schedule alarm",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "render clock",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "load config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "save config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 1,
+   "kind": "uses",
+   "label": "load ringings",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 4,
+   "kind": "uses",
+   "label": "load config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 6,
+   "kind": "uses",
+   "label": "render",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 7,
+   "kind": "uses",
+   "label": "play sound",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 8,
+   "kind": "uses",
+   "label": "schedule alarm",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 12,
+   "kind": "uses",
+   "label": "select ring",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "kind": "uses",
+   "label": "read file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "save calibration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "connect",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 13,
+   "to": 5,
+   "label": "potentiometer input"
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "label": "calibration procedure"
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "label": "load config"
+  },
+  {
+   "from": 11,
+   "to": 6,
+   "label": "update display"
+  },
+  {
+   "from": 11,
+   "to": 8,
+   "label": "schedule alarm"
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "label": "update time"
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "label": "sync time"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "connect"
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "label": "time sync"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "schedule alarm"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "render clock"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "load config"
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "label": "save config"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "reconnect"
+  },
+  {
+   "from": 15,
+   "to": 1,
+   "label": "load ringings"
+  },
+  {
+   "from": 15,
+   "to": 4,
+   "label": "load config"
+  },
+  {
+   "from": 15,
+   "to": 6,
+   "label": "render"
+  },
+  {
+   "from": 15,
+   "to": 7,
+   "label": "play sound"
+  },
+  {
+   "from": 15,
+   "to": 8,
+   "label": "schedule alarm"
+  },
+  {
+   "from": 15,
+   "to": 12,
+   "label": "select ring"
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "label": "read file"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "save calibration"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "connect"
+  }
+ ]
+}

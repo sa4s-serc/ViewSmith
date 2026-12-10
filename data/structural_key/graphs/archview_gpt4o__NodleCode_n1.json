@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Device Tier",
+  "Application Tier",
+  "Data Tier",
+  "PCB Manufacturing",
+  "Device Tier::Dialog DA14531 (iBeacon Device)",
+  "Application Tier::Nodle Mobile App",
+  "Data Tier::Nodle Cloud",
+  "PCB Manufacturing::Hardware Design Files (Gerber, CNC)"
+ ],
+ "entity_nodes": [
+  "Device Tier::Dialog DA14531 (iBeacon Device)",
+  "Application Tier::Nodle Mobile App",
+  "Data Tier::Nodle Cloud",
+  "PCB Manufacturing::Hardware Design Files (Gerber, CNC)"
+ ],
+ "grouping_nodes": [
+  "Device Tier",
+  "Application Tier",
+  "Data Tier",
+  "PCB Manufacturing"
+ ],
+ "edges": [
+  [
+   "Application Tier::Nodle Mobile App",
+   "Data Tier::Nodle Cloud"
+  ],
+  [
+   "Data Tier::Nodle Cloud",
+   "Application Tier::Nodle Mobile App"
+  ],
+  [
+   "Device Tier::Dialog DA14531 (iBeacon Device)",
+   "Application Tier::Nodle Mobile App"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Device Tier::Dialog DA14531 (iBeacon Device)",
+   "PCB Manufacturing::Hardware Design Files (Gerber, CNC)"
+  ]
+ ],
+ "labels": {
+  "Device Tier": "Device Tier",
+  "Application Tier": "Application Tier",
+  "Data Tier": "Data Tier",
+  "PCB Manufacturing": "PCB Manufacturing",
+  "Device Tier::Dialog DA14531 (iBeacon Device)": "Dialog DA14531 (iBeacon Device)",
+  "Application Tier::Nodle Mobile App": "Nodle Mobile App",
+  "Data Tier::Nodle Cloud": "Nodle Cloud",
+  "PCB Manufacturing::Hardware Design Files (Gerber, CNC)": "Hardware Design Files (Gerber, CNC)"
+ },
+ "notes": []
+}

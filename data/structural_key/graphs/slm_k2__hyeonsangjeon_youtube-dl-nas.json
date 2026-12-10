@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "NAS Docker Container (web queue server)",
+  "External",
+  "Downloaded Files Volume (/downfolder)",
+  "User / Browser Client",
+  "Download Queue (dl_q)",
+  "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+  "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)",
+  "NAS Docker Container (web queue server)::Scheduler (daily yt-dlp update)",
+  "External::yt-dlp (external service)"
+ ],
+ "entity_nodes": [
+  "Downloaded Files Volume (/downfolder)",
+  "User / Browser Client",
+  "Download Queue (dl_q)",
+  "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+  "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)",
+  "NAS Docker Container (web queue server)::Scheduler (daily yt-dlp update)",
+  "External::yt-dlp (external service)"
+ ],
+ "grouping_nodes": [
+  "NAS Docker Container (web queue server)",
+  "External"
+ ],
+ "edges": [
+  [
+   "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+   "Download Queue (dl_q)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+   "Downloaded Files Volume (/downfolder)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+   "External::yt-dlp (external service)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)",
+   "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Scheduler (daily yt-dlp update)",
+   "External::yt-dlp (external service)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Scheduler (daily yt-dlp update)",
+   "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)"
+  ],
+  [
+   "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)",
+   "Download Queue (dl_q)"
+  ],
+  [
+   "User / Browser Client",
+   "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "NAS Docker Container (web queue server)": "NAS Docker Container (web queue server)",
+  "External": "External",
+  "Downloaded Files Volume (/downfolder)": "Downloaded Files Volume (/downfolder)",
+  "User / Browser Client": "User / Browser Client",
+  "Download Queue (dl_q)": "Download Queue (dl_q)",
+  "NAS Docker Container (web queue server)::Download Worker (download_manager / dl_worker)": "Download Worker (download_manager / dl_worker)",
+  "NAS Docker Container (web queue server)::Web server (bottle + bottle-websocket)": "Web server (bottle + bottle-websocket)",
+  "NAS Docker Container (web queue server)::Scheduler (daily yt-dlp update)": "Scheduler (daily yt-dlp update)",
+  "External::yt-dlp (external service)": "yt-dlp (external service)"
+ },
+ "notes": []
+}

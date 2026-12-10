@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Server Layer",
+  "Data Layer",
+  "Client Layer::API Explorer",
+  "Client Layer::User001",
+  "Server Layer::Model Server",
+  "Server Layer::Open Risk Models API",
+  "Server Layer::Data Server",
+  "Server Layer::Registry Server",
+  "Data Layer::MongoDB"
+ ],
+ "entity_nodes": [
+  "Client Layer::API Explorer",
+  "Client Layer::User001",
+  "Server Layer::Model Server",
+  "Server Layer::Open Risk Models API",
+  "Server Layer::Data Server",
+  "Server Layer::Registry Server",
+  "Data Layer::MongoDB"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Server Layer",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::API Explorer",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Client Layer::API Explorer",
+   "Server Layer::Data Server"
+  ],
+  [
+   "Client Layer::API Explorer",
+   "Server Layer::Model Server"
+  ],
+  [
+   "Client Layer::API Explorer",
+   "Server Layer::Open Risk Models API"
+  ],
+  [
+   "Client Layer::API Explorer",
+   "Server Layer::Registry Server"
+  ],
+  [
+   "Client Layer::User001",
+   "Client Layer::API Explorer"
+  ],
+  [
+   "Server Layer::Data Server",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Server Layer::Model Server",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Server Layer::Registry Server",
+   "Data Layer::MongoDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Server Layer": "Server Layer",
+  "Data Layer": "Data Layer",
+  "Client Layer::API Explorer": "API Explorer",
+  "Client Layer::User001": "User001",
+  "Server Layer::Model Server": "Model Server",
+  "Server Layer::Open Risk Models API": "Open Risk Models API",
+  "Server Layer::Data Server": "Data Server",
+  "Server Layer::Registry Server": "Registry Server",
+  "Data Layer::MongoDB": "MongoDB"
+ },
+ "notes": []
+}

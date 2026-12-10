@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Analyses Subsystem",
+  "Infrastructure",
+  "Reader Subsystem",
+  "Analyses Subsystem::CPU Utilization Analyzer",
+  "Analyses Subsystem::CPU Scheduling Latency Analyzer",
+  "Analyses Subsystem::Time in Hypervisor Analyzer",
+  "Analyses Subsystem::Xen Stats Analyzer",
+  "Analyses Subsystem::Disk I/O Analyzer",
+  "Analyses Subsystem::Lost Records Handler",
+  "Infrastructure::Queue State Manager",
+  "Infrastructure::Event Channel",
+  "Infrastructure::Xen Hypervisor",
+  "Infrastructure::Trace Log File"
+ ],
+ "entity_nodes": [
+  "Reader Subsystem",
+  "Analyses Subsystem::CPU Utilization Analyzer",
+  "Analyses Subsystem::CPU Scheduling Latency Analyzer",
+  "Analyses Subsystem::Time in Hypervisor Analyzer",
+  "Analyses Subsystem::Xen Stats Analyzer",
+  "Analyses Subsystem::Disk I/O Analyzer",
+  "Analyses Subsystem::Lost Records Handler",
+  "Infrastructure::Queue State Manager",
+  "Infrastructure::Event Channel",
+  "Infrastructure::Xen Hypervisor",
+  "Infrastructure::Trace Log File"
+ ],
+ "grouping_nodes": [
+  "Analyses Subsystem",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Analyses Subsystem::CPU Scheduling Latency Analyzer"
+  ],
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Analyses Subsystem::CPU Utilization Analyzer"
+  ],
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Analyses Subsystem::Disk I/O Analyzer"
+  ],
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Analyses Subsystem::Lost Records Handler"
+  ],
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Analyses Subsystem::Time in Hypervisor Analyzer"
+  ],
+  [
+   "Analyses Subsystem::Xen Stats Analyzer",
+   "Infrastructure::Queue State Manager"
+  ],
+  [
+   "Infrastructure::Event Channel",
+   "Analyses Subsystem"
+  ],
+  [
+   "Infrastructure::Queue State Manager",
+   "Analyses Subsystem::Lost Records Handler"
+  ],
+  [
+   "Infrastructure::Trace Log File",
+   "Reader Subsystem"
+  ],
+  [
+   "Infrastructure::Xen Hypervisor",
+   "Analyses Subsystem::Xen Stats Analyzer"
+  ],
+  [
+   "Reader Subsystem",
+   "Infrastructure::Event Channel"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Analyses Subsystem": "Analyses Subsystem",
+  "Infrastructure": "Infrastructure",
+  "Reader Subsystem": "Reader Subsystem",
+  "Analyses Subsystem::CPU Utilization Analyzer": "CPU Utilization Analyzer",
+  "Analyses Subsystem::CPU Scheduling Latency Analyzer": "CPU Scheduling Latency Analyzer",
+  "Analyses Subsystem::Time in Hypervisor Analyzer": "Time in Hypervisor Analyzer",
+  "Analyses Subsystem::Xen Stats Analyzer": "Xen Stats Analyzer",
+  "Analyses Subsystem::Disk I/O Analyzer": "Disk I/O Analyzer",
+  "Analyses Subsystem::Lost Records Handler": "Lost Records Handler",
+  "Infrastructure::Queue State Manager": "Queue State Manager",
+  "Infrastructure::Event Channel": "Event Channel",
+  "Infrastructure::Xen Hypervisor": "Xen Hypervisor",
+  "Infrastructure::Trace Log File": "Trace Log File"
+ },
+ "notes": []
+}

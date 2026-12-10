@@ -1,0 +1,71 @@
+{
+ "key": "ertis-research_lwm2m-blockchain",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 9,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 9 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 10,
+ "summary_seconds": 14274.677,
+ "summary_prompt_tokens": 357065,
+ "summary_completion_tokens": 13940,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6287.66,
+ "codegen_prompt_tokens": 59278,
+ "codegen_completion_tokens": 2141,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_1.py\", line 3, in <module>\n    from diagrams.aws.network import Gateway, ClientVpn\nImportError: cannot import name 'Gateway' from 'diagrams.aws.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/network.py). Did you mean: 'APIGateway'?\n",
+   "prompt_tokens": 19221,
+   "completion_tokens": 624,
+   "seconds": 3003.278
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_2.py\", line 4, in <module>\n    from diagrams.generic import Server, Database, Api\nImportError: cannot import name 'Server' from 'diagrams.generic' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/generic/__init__.py)\n",
+   "prompt_tokens": 20030,
+   "completion_tokens": 628,
+   "seconds": 1802.819
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Cluster, SubGraph\nImportError: cannot import name 'SubGraph' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20027,
+   "completion_tokens": 889,
+   "seconds": 1481.563
+  }
+ ]
+}

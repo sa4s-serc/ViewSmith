@@ -1,0 +1,149 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend Microservices",
+  "Backend Microservices::Authentication Service",
+  "Backend Microservices::Account Management",
+  "Backend Microservices::Athlete Availability",
+  "Backend Microservices::Test Scheduling",
+  "Backend Microservices::Test Reporting",
+  "Data Storage",
+  "Infrastructure",
+  "Infrastructure::Kubernetes Cluster",
+  "Infrastructure::CI/CD",
+  "Athlete/User",
+  "Frontend::React App",
+  "Backend Microservices::Authentication Service::Auth Service",
+  "Backend Microservices::Account Management::Account Service",
+  "Backend Microservices::Athlete Availability::Availability Service",
+  "Backend Microservices::Test Scheduling::Scheduling Service",
+  "Backend Microservices::Test Reporting::Reporting Service",
+  "Data Storage::DynamoDB",
+  "Infrastructure::Kubernetes Cluster::K8s Cluster",
+  "Infrastructure::CI/CD::GitHub Actions"
+ ],
+ "entity_nodes": [
+  "Athlete/User",
+  "Frontend::React App",
+  "Backend Microservices::Authentication Service::Auth Service",
+  "Backend Microservices::Account Management::Account Service",
+  "Backend Microservices::Athlete Availability::Availability Service",
+  "Backend Microservices::Test Scheduling::Scheduling Service",
+  "Backend Microservices::Test Reporting::Reporting Service",
+  "Data Storage::DynamoDB",
+  "Infrastructure::Kubernetes Cluster::K8s Cluster",
+  "Infrastructure::CI/CD::GitHub Actions"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend Microservices",
+  "Backend Microservices::Authentication Service",
+  "Backend Microservices::Account Management",
+  "Backend Microservices::Athlete Availability",
+  "Backend Microservices::Test Scheduling",
+  "Backend Microservices::Test Reporting",
+  "Data Storage",
+  "Infrastructure",
+  "Infrastructure::Kubernetes Cluster",
+  "Infrastructure::CI/CD"
+ ],
+ "edges": [
+  [
+   "Athlete/User",
+   "Frontend::React App"
+  ],
+  [
+   "Backend Microservices::Account Management::Account Service",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Microservices::Athlete Availability::Availability Service",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Microservices::Authentication Service::Auth Service",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Microservices::Test Reporting::Reporting Service",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Backend Microservices::Test Scheduling::Scheduling Service",
+   "Data Storage::DynamoDB"
+  ],
+  [
+   "Frontend::React App",
+   "Backend Microservices::Account Management::Account Service"
+  ],
+  [
+   "Frontend::React App",
+   "Backend Microservices::Athlete Availability::Availability Service"
+  ],
+  [
+   "Frontend::React App",
+   "Backend Microservices::Authentication Service::Auth Service"
+  ],
+  [
+   "Frontend::React App",
+   "Backend Microservices::Test Reporting::Reporting Service"
+  ],
+  [
+   "Frontend::React App",
+   "Backend Microservices::Test Scheduling::Scheduling Service"
+  ],
+  [
+   "Infrastructure::CI/CD::GitHub Actions",
+   "Infrastructure::Kubernetes Cluster::K8s Cluster"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Backend Microservices::Account Management::Account Service"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Backend Microservices::Athlete Availability::Availability Service"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Backend Microservices::Authentication Service::Auth Service"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Backend Microservices::Test Reporting::Reporting Service"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Backend Microservices::Test Scheduling::Scheduling Service"
+  ],
+  [
+   "Infrastructure::Kubernetes Cluster::K8s Cluster",
+   "Frontend::React App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend Microservices": "Backend Microservices",
+  "Backend Microservices::Authentication Service": "Authentication Service",
+  "Backend Microservices::Account Management": "Account Management",
+  "Backend Microservices::Athlete Availability": "Athlete Availability",
+  "Backend Microservices::Test Scheduling": "Test Scheduling",
+  "Backend Microservices::Test Reporting": "Test Reporting",
+  "Data Storage": "Data Storage",
+  "Infrastructure": "Infrastructure",
+  "Infrastructure::Kubernetes Cluster": "Kubernetes Cluster",
+  "Infrastructure::CI/CD": "CI/CD",
+  "Athlete/User": "Athlete/User",
+  "Frontend::React App": "React App",
+  "Backend Microservices::Authentication Service::Auth Service": "Auth Service",
+  "Backend Microservices::Account Management::Account Service": "Account Service",
+  "Backend Microservices::Athlete Availability::Availability Service": "Availability Service",
+  "Backend Microservices::Test Scheduling::Scheduling Service": "Scheduling Service",
+  "Backend Microservices::Test Reporting::Reporting Service": "Reporting Service",
+  "Data Storage::DynamoDB": "DynamoDB",
+  "Infrastructure::Kubernetes Cluster::K8s Cluster": "K8s Cluster",
+  "Infrastructure::CI/CD::GitHub Actions": "GitHub Actions"
+ },
+ "notes": []
+}

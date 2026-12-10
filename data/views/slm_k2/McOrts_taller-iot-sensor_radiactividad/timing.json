@@ -1,0 +1,61 @@
+{
+ "key": "McOrts_taller-iot-sensor_radiactividad",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.023,
+  "B": 0.0,
+  "C": 3773.075,
+  "D": 0.005,
+  "E_links": 0.002,
+  "E_model": 683.008,
+  "F": 0.001,
+  "G": 1.253,
+  "DEFG": 684.269,
+  "total_wall": 6464.419
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 10743,
+  "think_completion_tokens": 2849,
+  "json_prompt_tokens": 13725,
+  "json_completion_tokens": 1382,
+  "prompt_tokens": 24468,
+  "completion_tokens": 4231,
+  "reasks": 0,
+  "step_a_seconds": 0.023,
+  "step_c_seconds": 3773.075,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1624,
+  "think_completion_tokens": 461,
+  "json_prompt_tokens": 2149,
+  "json_completion_tokens": 500,
+  "prompt_tokens": 3773,
+  "completion_tokens": 961,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 683.008,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 28241,
+ "total_view_completion_tokens": 5192
+}

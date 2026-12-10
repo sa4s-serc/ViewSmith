@@ -1,0 +1,70 @@
+{
+ "key": "gustavung_Graphrec",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 8067.32,
+ "summary_prompt_tokens": 22090,
+ "summary_completion_tokens": 1474,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7361.209,
+ "codegen_prompt_tokens": 59273,
+ "codegen_completion_tokens": 3366,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/gustavung_Graphrec/attempt_1.py\", line 3, in <module>\n    with Digraph(\"graphrec_architecture\", format=\"png\") as dot:\nTypeError: 'Digraph' object does not support the context manager protocol\n",
+   "prompt_tokens": 18920,
+   "completion_tokens": 1136,
+   "seconds": 3326.048
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/gustavung_Graphrec/attempt_2.py\", line 22, in <module>\n    android.attr(\n    ^^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'attr'\n",
+   "prompt_tokens": 20191,
+   "completion_tokens": 1115,
+   "seconds": 1972.997
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/gustavung_Graphrec/attempt_3.py\", line 22, in <module>\n    android.attr(\n    ^^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'attr'\n",
+   "prompt_tokens": 20162,
+   "completion_tokens": 1115,
+   "seconds": 2062.164
+  }
+ ]
+}

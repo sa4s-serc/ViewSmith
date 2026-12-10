@@ -1,0 +1,159 @@
+{
+ "nodes": [
+  "title",
+  "Qdrant Vector Database",
+  "Docker Services (Microservices)",
+  "title::Policy Guru Insurance Chatbot — Microservice RAG Architecture",
+  "OpenAI GPT (LLM Generation)",
+  "Google News (Web Search)",
+  "AWS S3 (Policy PDFs)",
+  "Qdrant",
+  "Collection: chunks (Deep Retrieval, k=10)",
+  "Collection: summary (Metadata, Top-1 Retrieval)",
+  "data_preloader (Async Init Service)",
+  "db_healthcheck (Readiness Gateway)",
+  "app (Chainlit UI + Agent Runtime)",
+  "feedback.txt (User Feedback)",
+  "Policy PDFs (Downloaded from S3)",
+  "Shared Volume ./data_preloader/dataset",
+  "CustomOutputParser (Final Answer detection)",
+  "CustomPromptTemplate (Agent step formatting)",
+  "ChatBOT class (chat / achat)",
+  "Download Resources (get_filepaths, download_resources)",
+  "Split by Index (get_policies_index, split_by_index)",
+  "Tokenizer Splitter (tiktoken)",
+  "HF Embeddings + Qdrant Load (load_from_docs_qdrant)"
+ ],
+ "entity_nodes": [
+  "title::Policy Guru Insurance Chatbot — Microservice RAG Architecture",
+  "OpenAI GPT (LLM Generation)",
+  "Google News (Web Search)",
+  "AWS S3 (Policy PDFs)",
+  "Qdrant",
+  "Collection: chunks (Deep Retrieval, k=10)",
+  "Collection: summary (Metadata, Top-1 Retrieval)",
+  "data_preloader (Async Init Service)",
+  "db_healthcheck (Readiness Gateway)",
+  "app (Chainlit UI + Agent Runtime)",
+  "feedback.txt (User Feedback)",
+  "Policy PDFs (Downloaded from S3)",
+  "Shared Volume ./data_preloader/dataset",
+  "CustomOutputParser (Final Answer detection)",
+  "CustomPromptTemplate (Agent step formatting)",
+  "ChatBOT class (chat / achat)",
+  "Download Resources (get_filepaths, download_resources)",
+  "Split by Index (get_policies_index, split_by_index)",
+  "Tokenizer Splitter (tiktoken)",
+  "HF Embeddings + Qdrant Load (load_from_docs_qdrant)"
+ ],
+ "grouping_nodes": [
+  "title",
+  "Qdrant Vector Database",
+  "Docker Services (Microservices)"
+ ],
+ "edges": [
+  [
+   "AWS S3 (Policy PDFs)",
+   "Policy PDFs (Downloaded from S3)"
+  ],
+  [
+   "ChatBOT class (chat / achat)",
+   "CustomOutputParser (Final Answer detection)"
+  ],
+  [
+   "CustomOutputParser (Final Answer detection)",
+   "ChatBOT class (chat / achat)"
+  ],
+  [
+   "HF Embeddings + Qdrant Load (load_from_docs_qdrant)",
+   "Collection: chunks (Deep Retrieval, k=10)"
+  ],
+  [
+   "HF Embeddings + Qdrant Load (load_from_docs_qdrant)",
+   "Collection: summary (Metadata, Top-1 Retrieval)"
+  ],
+  [
+   "Policy PDFs (Downloaded from S3)",
+   "Download Resources (get_filepaths, download_resources)"
+  ],
+  [
+   "Shared Volume ./data_preloader/dataset",
+   "app (Chainlit UI + Agent Runtime)"
+  ],
+  [
+   "Shared Volume ./data_preloader/dataset",
+   "data_preloader (Async Init Service)"
+  ],
+  [
+   "Split by Index (get_policies_index, split_by_index)",
+   "Policy PDFs (Downloaded from S3)"
+  ],
+  [
+   "Split by Index (get_policies_index, split_by_index)",
+   "Tokenizer Splitter (tiktoken)"
+  ],
+  [
+   "Tokenizer Splitter (tiktoken)",
+   "HF Embeddings + Qdrant Load (load_from_docs_qdrant)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "Collection: chunks (Deep Retrieval, k=10)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "Collection: summary (Metadata, Top-1 Retrieval)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "CustomOutputParser (Final Answer detection)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "CustomPromptTemplate (Agent step formatting)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "Google News (Web Search)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "OpenAI GPT (LLM Generation)"
+  ],
+  [
+   "app (Chainlit UI + Agent Runtime)",
+   "feedback.txt (User Feedback)"
+  ],
+  [
+   "db_healthcheck (Readiness Gateway)",
+   "Qdrant"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "title": "title",
+  "Qdrant Vector Database": "Qdrant Vector Database",
+  "Docker Services (Microservices)": "Docker Services (Microservices)",
+  "title::Policy Guru Insurance Chatbot — Microservice RAG Architecture": "Policy Guru Insurance Chatbot — Microservice RAG Architecture",
+  "OpenAI GPT (LLM Generation)": "OpenAI GPT (LLM Generation)",
+  "Google News (Web Search)": "Google News (Web Search)",
+  "AWS S3 (Policy PDFs)": "AWS S3 (Policy PDFs)",
+  "Qdrant": "Qdrant",
+  "Collection: chunks (Deep Retrieval, k=10)": "Collection: chunks (Deep Retrieval, k=10)",
+  "Collection: summary (Metadata, Top-1 Retrieval)": "Collection: summary (Metadata, Top-1 Retrieval)",
+  "data_preloader (Async Init Service)": "data_preloader (Async Init Service)",
+  "db_healthcheck (Readiness Gateway)": "db_healthcheck (Readiness Gateway)",
+  "app (Chainlit UI + Agent Runtime)": "app (Chainlit UI + Agent Runtime)",
+  "feedback.txt (User Feedback)": "feedback.txt (User Feedback)",
+  "Policy PDFs (Downloaded from S3)": "Policy PDFs (Downloaded from S3)",
+  "Shared Volume ./data_preloader/dataset": "Shared Volume ./data_preloader/dataset",
+  "CustomOutputParser (Final Answer detection)": "CustomOutputParser (Final Answer detection)",
+  "CustomPromptTemplate (Agent step formatting)": "CustomPromptTemplate (Agent step formatting)",
+  "ChatBOT class (chat / achat)": "ChatBOT class (chat / achat)",
+  "Download Resources (get_filepaths, download_resources)": "Download Resources (get_filepaths, download_resources)",
+  "Split by Index (get_policies_index, split_by_index)": "Split by Index (get_policies_index, split_by_index)",
+  "Tokenizer Splitter (tiktoken)": "Tokenizer Splitter (tiktoken)",
+  "HF Embeddings + Qdrant Load (load_from_docs_qdrant)": "HF Embeddings + Qdrant Load (load_from_docs_qdrant)"
+ },
+ "notes": []
+}

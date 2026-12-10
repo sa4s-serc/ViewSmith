@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The layout is simple, readable and labeled, but the generic 'coordinates' and 'uses' edge labels are vague, and edges point at cluster borders (Furnace, Store) as well as at nodes, which is ambiguous."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Gateway, Furnace, Store, AUR and Object Storage are present, but the Foundry boundary is missing. Object Storage is placed inside Store rather than shown as external storage shared by Store and Furnace, and the Furnace-to-Object Storage link is missing. AUR is placed inside Furnace, and it adds Builder, Arch Build System and Prometheus, which are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styles are uniform, but the structure deviates: AUR and Object Storage are external in the ground truth but nested here, and Gateway links directly to AUR, a relationship the ground truth does not have."
+  }
+}

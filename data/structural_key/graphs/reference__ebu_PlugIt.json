@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Internet",
+  "Internal Network::PlugIt Proxy",
+  "Internal Network::DB_Proxy",
+  "Internal Network::PlugIt Service 1",
+  "Internal Network::PlugIt Service 2",
+  "Internal Network::PlugIt Service 3",
+  "Internal Network::DB 1",
+  "Internal Network::DB 2",
+  "Internal Network::DB 3",
+  "Internal Network"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Internal Network::PlugIt Proxy",
+  "Internal Network::DB_Proxy",
+  "Internal Network::PlugIt Service 1",
+  "Internal Network::PlugIt Service 2",
+  "Internal Network::PlugIt Service 3",
+  "Internal Network::DB 1",
+  "Internal Network::DB 2",
+  "Internal Network::DB 3"
+ ],
+ "grouping_nodes": [
+  "Internal Network"
+ ],
+ "edges": [
+  [
+   "Internal Network::PlugIt Proxy",
+   "Internal Network::PlugIt Service 1"
+  ],
+  [
+   "Internal Network::PlugIt Proxy",
+   "Internal Network::PlugIt Service 2"
+  ],
+  [
+   "Internal Network::PlugIt Proxy",
+   "Internal Network::PlugIt Service 3"
+  ],
+  [
+   "Internal Network::PlugIt Service 1",
+   "Internal Network::PlugIt Proxy"
+  ],
+  [
+   "Internal Network::PlugIt Service 2",
+   "Internal Network::PlugIt Proxy"
+  ],
+  [
+   "Internal Network::PlugIt Service 3",
+   "Internal Network::PlugIt Proxy"
+  ],
+  [
+   "Internet",
+   "Internal Network::PlugIt Proxy"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Internal Network::DB 1",
+   "Internal Network::PlugIt Service 1"
+  ],
+  [
+   "Internal Network::DB 2",
+   "Internal Network::PlugIt Service 2"
+  ],
+  [
+   "Internal Network::DB 3",
+   "Internal Network::PlugIt Service 3"
+  ],
+  [
+   "Internal Network::DB_Proxy",
+   "Internal Network::PlugIt Proxy"
+  ]
+ ],
+ "labels": {
+  "Internet": "Internet",
+  "Internal Network::PlugIt Proxy": "PlugIt Proxy",
+  "Internal Network::DB_Proxy": "DB_Proxy",
+  "Internal Network::PlugIt Service 1": "PlugIt Service 1",
+  "Internal Network::PlugIt Service 2": "PlugIt Service 2",
+  "Internal Network::PlugIt Service 3": "PlugIt Service 3",
+  "Internal Network::DB 1": "DB 1",
+  "Internal Network::DB 2": "DB 2",
+  "Internal Network::DB 3": "DB 3",
+  "Internal Network": "Internal Network"
+ },
+ "notes": []
+}

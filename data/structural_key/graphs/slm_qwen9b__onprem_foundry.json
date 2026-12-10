@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "Foundry",
+  "Object Storage",
+  "AUR",
+  "Prometheus",
+  "Foundry::Furnace",
+  "Foundry::Gateway",
+  "Foundry::Store"
+ ],
+ "entity_nodes": [
+  "Object Storage",
+  "AUR",
+  "Prometheus",
+  "Foundry::Furnace",
+  "Foundry::Gateway",
+  "Foundry::Store"
+ ],
+ "grouping_nodes": [
+  "Foundry"
+ ],
+ "edges": [
+  [
+   "Foundry::Furnace",
+   "AUR"
+  ],
+  [
+   "Foundry::Furnace",
+   "Object Storage"
+  ],
+  [
+   "Foundry::Furnace",
+   "Prometheus"
+  ],
+  [
+   "Foundry::Gateway",
+   "Foundry::Furnace"
+  ],
+  [
+   "Foundry::Gateway",
+   "Foundry::Store"
+  ],
+  [
+   "Object Storage",
+   "Foundry::Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Foundry": "Foundry",
+  "Object Storage": "Object Storage",
+  "AUR": "AUR",
+  "Prometheus": "Prometheus",
+  "Foundry::Furnace": "Furnace",
+  "Foundry::Gateway": "Gateway",
+  "Foundry::Store": "Store"
+ },
+ "notes": []
+}

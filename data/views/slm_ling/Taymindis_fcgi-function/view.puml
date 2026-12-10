@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+component "host" as E9 <<subsystem>> {
+  component "ffunc_service" as E1 <<service>>
+  node "nginx_server" as E3
+  component "client" as E5 <<client>>
+  component "docker_container" as E6 <<external service>>
+  component "logging_subsystem" as E7 <<subsystem>>
+  component "handle_request" as E8 <<function>>
+}
+component "external_service" as E10 <<subsystem>> {
+  component "profile_service" as E2 <<external service>>
+  component "fastcgi_interface" as E4 <<external service>>
+}
+E1 ..> E5 : <<import>>
+E1 ..> E2 : <<use>>
+E1 ..> E3 : <<use>>
+E1 ..> E4 : <<use>>
+E5 ..> E2 : <<use>>
+E1 ..> E7 : <<use>>
+E8 ..> E1 : "processes"
+E1 ..> E6 : "deploys"
+@enduml

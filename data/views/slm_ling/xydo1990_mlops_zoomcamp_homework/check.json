@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 16,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop external_services: empty group"
+ ],
+ "tidy": [
+  "V1 dropped containment arrow 'prediction_service_stream/app.py' -runs in container-> 'docker_containers'",
+  "V1 dropped containment arrow 'prediction_service_batch' -runs in container-> 'docker_containers'",
+  "V1 dropped containment step 'prediction_service_stream/app.py' -runs in container-> 'docker_containers'",
+  "V1 dropped containment step 'prediction_service_batch' -runs in container-> 'docker_containers'",
+  "V1 dropped containment step 'prediction_service_batch' -runs in container-> 'docker_containers'",
+  "V1 dropped containment step 'prediction_service_stream/app.py' -runs in container-> 'docker_containers'",
+  "V1 dropped containment step 'prediction_service_batch' -runs in container-> 'docker_containers'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'model_training' -registers models-> 'mlflow_registry'"
+ ]
+}

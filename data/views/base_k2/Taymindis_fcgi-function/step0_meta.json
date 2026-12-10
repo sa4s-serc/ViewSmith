@@ -1,0 +1,70 @@
+{
+ "key": "Taymindis_fcgi-function",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5835.745,
+ "summary_prompt_tokens": 22020,
+ "summary_completion_tokens": 3245,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4405.345,
+ "codegen_prompt_tokens": 61046,
+ "codegen_completion_tokens": 2918,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_1.py\", line 3, in <module>\n    plantuml = PlantUML()\n               ^^^^^^^^^^\nTypeError: PlantUML.__init__() missing 1 required positional argument: 'url'\n",
+   "prompt_tokens": 19629,
+   "completion_tokens": 875,
+   "seconds": 2219.212
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_2.py\", line 5, in <module>\n    plantuml.preamble(\"\"\"\n    ^^^^^^^^^^^^^^^^^\nAttributeError: 'PlantUML' object has no attribute 'preamble'\n",
+   "prompt_tokens": 20636,
+   "completion_tokens": 1022,
+   "seconds": 1820.127
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Taymindis_fcgi-function/attempt_3.py\", line 5, in <module>\n    plantuml.build(\"\"\"\n    ^^^^^^^^^^^^^^\nAttributeError: 'PlantUML' object has no attribute 'build'\n",
+   "prompt_tokens": 20781,
+   "completion_tokens": 1021,
+   "seconds": 366.006
+  }
+ ]
+}

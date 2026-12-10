@@ -1,0 +1,115 @@
+{
+ "nodes": [
+  "Android Application Host",
+  "External Services & Test Harness",
+  "Event Bus",
+  "Android Application Host::FileLogger Service",
+  "Android Application Host::GPSLoggingService",
+  "Android Application Host::Network Interface",
+  "Android Application Host::GPS Main Activity",
+  "External Services & Test Harness::SFTP Test Server",
+  "External Services & Test Harness::OpenStreetMap Service",
+  "External Services & Test Harness::Google Drive Service",
+  "External Services & Test Harness::Dropbox Service",
+  "External Services & Test Harness::Email Service",
+  "External Services & Test Harness::Custom URL Endpoint",
+  "External Services & Test Harness::OwnCloud Test Server",
+  "External Services & Test Harness::Postfix Test Server"
+ ],
+ "entity_nodes": [
+  "Event Bus",
+  "Android Application Host::FileLogger Service",
+  "Android Application Host::GPSLoggingService",
+  "Android Application Host::Network Interface",
+  "Android Application Host::GPS Main Activity",
+  "External Services & Test Harness::SFTP Test Server",
+  "External Services & Test Harness::OpenStreetMap Service",
+  "External Services & Test Harness::Google Drive Service",
+  "External Services & Test Harness::Dropbox Service",
+  "External Services & Test Harness::Email Service",
+  "External Services & Test Harness::Custom URL Endpoint",
+  "External Services & Test Harness::OwnCloud Test Server",
+  "External Services & Test Harness::Postfix Test Server"
+ ],
+ "grouping_nodes": [
+  "Android Application Host",
+  "External Services & Test Harness"
+ ],
+ "edges": [
+  [
+   "Android Application Host::GPS Main Activity",
+   "Event Bus"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::Custom URL Endpoint"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::Dropbox Service"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::Email Service"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::Google Drive Service"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::OpenStreetMap Service"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::OwnCloud Test Server"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::Postfix Test Server"
+  ],
+  [
+   "Android Application Host::GPS Main Activity",
+   "External Services & Test Harness::SFTP Test Server"
+  ],
+  [
+   "Android Application Host::GPSLoggingService",
+   "Event Bus"
+  ],
+  [
+   "Android Application Host::GPSLoggingService",
+   "External Services & Test Harness::Email Service"
+  ],
+  [
+   "Android Application Host::GPSLoggingService",
+   "External Services & Test Harness::Google Drive Service"
+  ],
+  [
+   "Android Application Host::Network Interface",
+   "External Services & Test Harness::OpenStreetMap Service"
+  ],
+  [
+   "Event Bus",
+   "Android Application Host::FileLogger Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Android Application Host": "Android Application Host",
+  "External Services & Test Harness": "External Services & Test Harness",
+  "Event Bus": "Event Bus",
+  "Android Application Host::FileLogger Service": "FileLogger Service",
+  "Android Application Host::GPSLoggingService": "GPSLoggingService",
+  "Android Application Host::Network Interface": "Network Interface",
+  "Android Application Host::GPS Main Activity": "GPS Main Activity",
+  "External Services & Test Harness::SFTP Test Server": "SFTP Test Server",
+  "External Services & Test Harness::OpenStreetMap Service": "OpenStreetMap Service",
+  "External Services & Test Harness::Google Drive Service": "Google Drive Service",
+  "External Services & Test Harness::Dropbox Service": "Dropbox Service",
+  "External Services & Test Harness::Email Service": "Email Service",
+  "External Services & Test Harness::Custom URL Endpoint": "Custom URL Endpoint",
+  "External Services & Test Harness::OwnCloud Test Server": "OwnCloud Test Server",
+  "External Services & Test Harness::Postfix Test Server": "Postfix Test Server"
+ },
+ "notes": []
+}

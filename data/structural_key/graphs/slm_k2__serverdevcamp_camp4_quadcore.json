@@ -1,0 +1,127 @@
+{
+ "nodes": [
+  "client",
+  "backend",
+  "databases",
+  "external",
+  "client::User",
+  "client::Frontend (client/BTSdeck)",
+  "backend::Auth Server",
+  "backend::API Gateway",
+  "backend::Data-Sending Service",
+  "backend::Data Pipeline",
+  "backend::Spark Processing",
+  "databases::Cassandra",
+  "databases::Redis",
+  "databases::MySQL",
+  "external::Twitter API"
+ ],
+ "entity_nodes": [
+  "client::User",
+  "client::Frontend (client/BTSdeck)",
+  "backend::Auth Server",
+  "backend::API Gateway",
+  "backend::Data-Sending Service",
+  "backend::Data Pipeline",
+  "backend::Spark Processing",
+  "databases::Cassandra",
+  "databases::Redis",
+  "databases::MySQL",
+  "external::Twitter API"
+ ],
+ "grouping_nodes": [
+  "client",
+  "backend",
+  "databases",
+  "external"
+ ],
+ "edges": [
+  [
+   "backend::API Gateway",
+   "backend::Data-Sending Service"
+  ],
+  [
+   "backend::API Gateway",
+   "databases::Redis"
+  ],
+  [
+   "backend::Auth Server",
+   "databases::MySQL"
+  ],
+  [
+   "backend::Auth Server",
+   "databases::Redis"
+  ],
+  [
+   "backend::Data Pipeline",
+   "databases::Cassandra"
+  ],
+  [
+   "backend::Data Pipeline",
+   "databases::MySQL"
+  ],
+  [
+   "backend::Data Pipeline",
+   "external::Twitter API"
+  ],
+  [
+   "backend::Data-Sending Service",
+   "databases::MySQL"
+  ],
+  [
+   "backend::Data-Sending Service",
+   "databases::Redis"
+  ],
+  [
+   "backend::Data-Sending Service",
+   "external::Twitter API"
+  ],
+  [
+   "backend::Spark Processing",
+   "databases::Cassandra"
+  ],
+  [
+   "backend::Spark Processing",
+   "databases::MySQL"
+  ],
+  [
+   "backend::Spark Processing",
+   "databases::Redis"
+  ],
+  [
+   "client::Frontend (client/BTSdeck)",
+   "backend::API Gateway"
+  ],
+  [
+   "client::Frontend (client/BTSdeck)",
+   "backend::Auth Server"
+  ],
+  [
+   "client::Frontend (client/BTSdeck)",
+   "databases::Redis"
+  ],
+  [
+   "client::User",
+   "client::Frontend (client/BTSdeck)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "backend": "backend",
+  "databases": "databases",
+  "external": "external",
+  "client::User": "User",
+  "client::Frontend (client/BTSdeck)": "Frontend (client/BTSdeck)",
+  "backend::Auth Server": "Auth Server",
+  "backend::API Gateway": "API Gateway",
+  "backend::Data-Sending Service": "Data-Sending Service",
+  "backend::Data Pipeline": "Data Pipeline",
+  "backend::Spark Processing": "Spark Processing",
+  "databases::Cassandra": "Cassandra",
+  "databases::Redis": "Redis",
+  "databases::MySQL": "MySQL",
+  "external::Twitter API": "Twitter API"
+ },
+ "notes": []
+}

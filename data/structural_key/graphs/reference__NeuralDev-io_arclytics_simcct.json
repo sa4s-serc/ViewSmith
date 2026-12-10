@@ -1,0 +1,432 @@
+{
+ "nodes": [
+  "Users",
+  "Desktop",
+  "Laptop",
+  "Phone",
+  "Networking Services::Cloud DNS",
+  "Networking Services::Cloud External IP Addresses",
+  "Networking Services::Cloud Load Balancing",
+  "Kubernetes Engine::GCE Ingress",
+  "Kubernetes Engine::client-service",
+  "Kubernetes Engine::web-service",
+  "Kubernetes Engine::simcct-service",
+  "Kubernetes Engine::arclytics-service",
+  "Kubernetes Engine::Client Microservice::client-replicaset",
+  "Kubernetes Engine::Client Microservice::client",
+  "Kubernetes Engine::Client Microservice::client #2",
+  "Kubernetes Engine::Web Microservice::apm-server",
+  "Kubernetes Engine::[Firebase logo]",
+  "Kubernetes Engine::SimCCT Microservice::client-replicaset",
+  "Kubernetes Engine::SimCCT Microservice::client",
+  "Kubernetes Engine::SimCCT Microservice::client #2",
+  "Kubernetes Engine::Arclytics Microservice::client-replicaset",
+  "Kubernetes Engine::Arclytics Microservice::client",
+  "Kubernetes Engine::Arclytics Microservice::client #2",
+  "Kubernetes Engine::redis-service",
+  "Kubernetes Engine::Redis Cache Datastore::redis-sts",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pvc",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pv",
+  "Kubernetes Engine::mongo-service",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-sts",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pvc",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pv",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-rs",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging #2",
+  "Kubernetes Engine::Celery Microservice::celery-rs",
+  "Kubernetes Engine::Celery Microservice::celery-worker",
+  "Kubernetes Engine::Celery Microservice::celery-worker #2",
+  "Fluentd Logging DaemonSet::[Fluentd logo]",
+  "Fluentd Logging DaemonSet::fluentd-ds",
+  "Fluentd Logging DaemonSet::fluentd-0",
+  "Fluentd Logging DaemonSet::fluentd-1",
+  "Fluentd Logging DaemonSet::fluentd-2",
+  "Fluentd Logging DaemonSet::fluentd-3",
+  "Fluentd Logging DaemonSet::fluentd-4",
+  "Fluentd Logging DaemonSet::fluentd-5",
+  "EFK Stack::Kibana Service::kibana",
+  "EFK Stack::APM::apm-server",
+  "EFK Stack::elasticsearch-svc",
+  "EFK Stack::Elasticsearch Engine::elasticsearch-sts",
+  "EFK Stack::Elasticsearch Engine::es-0",
+  "EFK Stack::Elasticsearch Engine::es-0-pv",
+  "EFK Stack::Elasticsearch Engine::es-0-pvc",
+  "Developers",
+  "Laptop #2",
+  "Compute Engine::Zone: australia-southeast1-a::mongo-ssd-disk-1",
+  "Compute Engine::Zone: australia-southeast1-a::redis-ssd-disk",
+  "Compute Engine::Zone: australia-southeast1-a::Node",
+  "Compute Engine::Zone: australia-southeast1-a::Node #2",
+  "Compute Engine::Zone: australia-southeast1-b::mongo-ssd-disk-2",
+  "Compute Engine::Zone: australia-southeast1-b::es-standard-disk-1",
+  "Compute Engine::Zone: australia-southeast1-b::Node",
+  "Compute Engine::Zone: australia-southeast1-b::Node #2",
+  "Compute Engine::Zone: australia-southeast1-c::mongo-ssd-disk-3",
+  "Compute Engine::Zone: australia-southeast1-c::es-standard-disk-2",
+  "Compute Engine::Zone: australia-southeast1-c::Node",
+  "Compute Engine::Zone: australia-southeast1-c::Node #2",
+  "Networking Services",
+  "Kubernetes Engine",
+  "EFK Stack",
+  "Compute Engine",
+  "Kubernetes Engine::Client Microservice",
+  "Kubernetes Engine::Web Microservice",
+  "Kubernetes Engine::SimCCT Microservice",
+  "Kubernetes Engine::Arclytics Microservice",
+  "Kubernetes Engine::Redis Cache Datastore",
+  "Kubernetes Engine::MongoDB ReplicaSet Database",
+  "Kubernetes Engine::Fluentd-Logging Microservice",
+  "Kubernetes Engine::Celery Microservice",
+  "Fluentd Logging DaemonSet",
+  "EFK Stack::Kibana Service",
+  "EFK Stack::APM",
+  "EFK Stack::Elasticsearch Engine",
+  "Compute Engine::Zone: australia-southeast1-a",
+  "Compute Engine::Zone: australia-southeast1-b",
+  "Compute Engine::Zone: australia-southeast1-c"
+ ],
+ "entity_nodes": [
+  "Users",
+  "Desktop",
+  "Laptop",
+  "Phone",
+  "Networking Services::Cloud DNS",
+  "Networking Services::Cloud External IP Addresses",
+  "Networking Services::Cloud Load Balancing",
+  "Kubernetes Engine::GCE Ingress",
+  "Kubernetes Engine::client-service",
+  "Kubernetes Engine::web-service",
+  "Kubernetes Engine::simcct-service",
+  "Kubernetes Engine::arclytics-service",
+  "Kubernetes Engine::Client Microservice::client-replicaset",
+  "Kubernetes Engine::Client Microservice::client",
+  "Kubernetes Engine::Client Microservice::client #2",
+  "Kubernetes Engine::Web Microservice::apm-server",
+  "Kubernetes Engine::[Firebase logo]",
+  "Kubernetes Engine::SimCCT Microservice::client-replicaset",
+  "Kubernetes Engine::SimCCT Microservice::client",
+  "Kubernetes Engine::SimCCT Microservice::client #2",
+  "Kubernetes Engine::Arclytics Microservice::client-replicaset",
+  "Kubernetes Engine::Arclytics Microservice::client",
+  "Kubernetes Engine::Arclytics Microservice::client #2",
+  "Kubernetes Engine::redis-service",
+  "Kubernetes Engine::Redis Cache Datastore::redis-sts",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pvc",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pv",
+  "Kubernetes Engine::mongo-service",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-sts",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pvc",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pv",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-rs",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging #2",
+  "Kubernetes Engine::Celery Microservice::celery-rs",
+  "Kubernetes Engine::Celery Microservice::celery-worker",
+  "Kubernetes Engine::Celery Microservice::celery-worker #2",
+  "Fluentd Logging DaemonSet::[Fluentd logo]",
+  "Fluentd Logging DaemonSet::fluentd-ds",
+  "Fluentd Logging DaemonSet::fluentd-0",
+  "Fluentd Logging DaemonSet::fluentd-1",
+  "Fluentd Logging DaemonSet::fluentd-2",
+  "Fluentd Logging DaemonSet::fluentd-3",
+  "Fluentd Logging DaemonSet::fluentd-4",
+  "Fluentd Logging DaemonSet::fluentd-5",
+  "EFK Stack::Kibana Service::kibana",
+  "EFK Stack::APM::apm-server",
+  "EFK Stack::elasticsearch-svc",
+  "EFK Stack::Elasticsearch Engine::elasticsearch-sts",
+  "EFK Stack::Elasticsearch Engine::es-0",
+  "EFK Stack::Elasticsearch Engine::es-0-pv",
+  "EFK Stack::Elasticsearch Engine::es-0-pvc",
+  "Developers",
+  "Laptop #2",
+  "Compute Engine::Zone: australia-southeast1-a::mongo-ssd-disk-1",
+  "Compute Engine::Zone: australia-southeast1-a::redis-ssd-disk",
+  "Compute Engine::Zone: australia-southeast1-a::Node",
+  "Compute Engine::Zone: australia-southeast1-a::Node #2",
+  "Compute Engine::Zone: australia-southeast1-b::mongo-ssd-disk-2",
+  "Compute Engine::Zone: australia-southeast1-b::es-standard-disk-1",
+  "Compute Engine::Zone: australia-southeast1-b::Node",
+  "Compute Engine::Zone: australia-southeast1-b::Node #2",
+  "Compute Engine::Zone: australia-southeast1-c::mongo-ssd-disk-3",
+  "Compute Engine::Zone: australia-southeast1-c::es-standard-disk-2",
+  "Compute Engine::Zone: australia-southeast1-c::Node",
+  "Compute Engine::Zone: australia-southeast1-c::Node #2"
+ ],
+ "grouping_nodes": [
+  "Networking Services",
+  "Kubernetes Engine",
+  "EFK Stack",
+  "Compute Engine",
+  "Kubernetes Engine::Client Microservice",
+  "Kubernetes Engine::Web Microservice",
+  "Kubernetes Engine::SimCCT Microservice",
+  "Kubernetes Engine::Arclytics Microservice",
+  "Kubernetes Engine::Redis Cache Datastore",
+  "Kubernetes Engine::MongoDB ReplicaSet Database",
+  "Kubernetes Engine::Fluentd-Logging Microservice",
+  "Kubernetes Engine::Celery Microservice",
+  "Fluentd Logging DaemonSet",
+  "EFK Stack::Kibana Service",
+  "EFK Stack::APM",
+  "EFK Stack::Elasticsearch Engine",
+  "Compute Engine::Zone: australia-southeast1-a",
+  "Compute Engine::Zone: australia-southeast1-b",
+  "Compute Engine::Zone: australia-southeast1-c"
+ ],
+ "edges": [
+  [
+   "Desktop",
+   "Networking Services::Cloud DNS"
+  ],
+  [
+   "Developers",
+   "Laptop #2"
+  ],
+  [
+   "EFK Stack::APM::apm-server",
+   "EFK Stack::elasticsearch-svc"
+  ],
+  [
+   "EFK Stack::Kibana Service::kibana",
+   "EFK Stack::elasticsearch-svc"
+  ],
+  [
+   "EFK Stack::elasticsearch-svc",
+   "EFK Stack::Elasticsearch Engine"
+  ],
+  [
+   "Fluentd Logging DaemonSet",
+   "EFK Stack::elasticsearch-svc"
+  ],
+  [
+   "Kubernetes Engine::Arclytics Microservice",
+   "Kubernetes Engine::redis-service"
+  ],
+  [
+   "Kubernetes Engine::Celery Microservice",
+   "Kubernetes Engine::Fluentd-Logging Microservice"
+  ],
+  [
+   "Kubernetes Engine::Celery Microservice",
+   "Kubernetes Engine::redis-service"
+  ],
+  [
+   "Kubernetes Engine::Client Microservice",
+   "Kubernetes Engine::Fluentd-Logging Microservice"
+  ],
+  [
+   "Kubernetes Engine::GCE Ingress",
+   "Kubernetes Engine::arclytics-service"
+  ],
+  [
+   "Kubernetes Engine::GCE Ingress",
+   "Kubernetes Engine::client-service"
+  ],
+  [
+   "Kubernetes Engine::GCE Ingress",
+   "Kubernetes Engine::simcct-service"
+  ],
+  [
+   "Kubernetes Engine::GCE Ingress",
+   "Kubernetes Engine::web-service"
+  ],
+  [
+   "Kubernetes Engine::SimCCT Microservice",
+   "Kubernetes Engine::Fluentd-Logging Microservice"
+  ],
+  [
+   "Kubernetes Engine::SimCCT Microservice",
+   "Kubernetes Engine::mongo-service"
+  ],
+  [
+   "Kubernetes Engine::SimCCT Microservice",
+   "Kubernetes Engine::redis-service"
+  ],
+  [
+   "Kubernetes Engine::Web Microservice",
+   "Kubernetes Engine::[Firebase logo]"
+  ],
+  [
+   "Kubernetes Engine::arclytics-service",
+   "Kubernetes Engine::Arclytics Microservice"
+  ],
+  [
+   "Kubernetes Engine::client-service",
+   "Kubernetes Engine::Client Microservice"
+  ],
+  [
+   "Kubernetes Engine::mongo-service",
+   "Kubernetes Engine::MongoDB ReplicaSet Database"
+  ],
+  [
+   "Kubernetes Engine::redis-service",
+   "Kubernetes Engine::Redis Cache Datastore"
+  ],
+  [
+   "Kubernetes Engine::simcct-service",
+   "Kubernetes Engine::SimCCT Microservice"
+  ],
+  [
+   "Kubernetes Engine::web-service",
+   "Kubernetes Engine::Web Microservice"
+  ],
+  [
+   "Laptop",
+   "Networking Services::Cloud DNS"
+  ],
+  [
+   "Laptop #2",
+   "EFK Stack::Kibana Service::kibana"
+  ],
+  [
+   "Networking Services::Cloud DNS",
+   "Networking Services::Cloud External IP Addresses"
+  ],
+  [
+   "Networking Services::Cloud External IP Addresses",
+   "Networking Services::Cloud Load Balancing"
+  ],
+  [
+   "Networking Services::Cloud Load Balancing",
+   "Kubernetes Engine::GCE Ingress"
+  ],
+  [
+   "Phone",
+   "Networking Services::Cloud DNS"
+  ],
+  [
+   "Users",
+   "Desktop"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Desktop",
+   "Laptop"
+  ],
+  [
+   "EFK Stack::Elasticsearch Engine::es-0",
+   "EFK Stack::Elasticsearch Engine::es-0-pvc"
+  ],
+  [
+   "EFK Stack::Elasticsearch Engine::es-0-pv",
+   "EFK Stack::Elasticsearch Engine::es-0-pvc"
+  ],
+  [
+   "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0",
+   "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pvc"
+  ],
+  [
+   "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pv",
+   "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pvc"
+  ],
+  [
+   "Kubernetes Engine::Redis Cache Datastore::redis-0",
+   "Kubernetes Engine::Redis Cache Datastore::redis-0-pvc"
+  ],
+  [
+   "Kubernetes Engine::Redis Cache Datastore::redis-0-pv",
+   "Kubernetes Engine::Redis Cache Datastore::redis-0-pvc"
+  ],
+  [
+   "Laptop",
+   "Phone"
+  ]
+ ],
+ "labels": {
+  "Users": "Users",
+  "Desktop": "Desktop",
+  "Laptop": "Laptop",
+  "Phone": "Phone",
+  "Networking Services::Cloud DNS": "Cloud DNS",
+  "Networking Services::Cloud External IP Addresses": "Cloud External IP Addresses",
+  "Networking Services::Cloud Load Balancing": "Cloud Load Balancing",
+  "Kubernetes Engine::GCE Ingress": "GCE Ingress",
+  "Kubernetes Engine::client-service": "client-service",
+  "Kubernetes Engine::web-service": "web-service",
+  "Kubernetes Engine::simcct-service": "simcct-service",
+  "Kubernetes Engine::arclytics-service": "arclytics-service",
+  "Kubernetes Engine::Client Microservice::client-replicaset": "client-replicaset",
+  "Kubernetes Engine::Client Microservice::client": "client",
+  "Kubernetes Engine::Client Microservice::client #2": "client",
+  "Kubernetes Engine::Web Microservice::apm-server": "apm-server",
+  "Kubernetes Engine::[Firebase logo]": "[Firebase logo]",
+  "Kubernetes Engine::SimCCT Microservice::client-replicaset": "client-replicaset",
+  "Kubernetes Engine::SimCCT Microservice::client": "client",
+  "Kubernetes Engine::SimCCT Microservice::client #2": "client",
+  "Kubernetes Engine::Arclytics Microservice::client-replicaset": "client-replicaset",
+  "Kubernetes Engine::Arclytics Microservice::client": "client",
+  "Kubernetes Engine::Arclytics Microservice::client #2": "client",
+  "Kubernetes Engine::redis-service": "redis-service",
+  "Kubernetes Engine::Redis Cache Datastore::redis-sts": "redis-sts",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0": "redis-0",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pvc": "redis-0-pvc",
+  "Kubernetes Engine::Redis Cache Datastore::redis-0-pv": "redis-0-pv",
+  "Kubernetes Engine::mongo-service": "mongo-service",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-sts": "mongo-sts",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0": "mongo-0",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pvc": "mongo-0-pvc",
+  "Kubernetes Engine::MongoDB ReplicaSet Database::mongo-0-pv": "mongo-0-pv",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-rs": "fluentd-rs",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging": "fluentd-logging",
+  "Kubernetes Engine::Fluentd-Logging Microservice::fluentd-logging #2": "fluentd-logging",
+  "Kubernetes Engine::Celery Microservice::celery-rs": "celery-rs",
+  "Kubernetes Engine::Celery Microservice::celery-worker": "celery-worker",
+  "Kubernetes Engine::Celery Microservice::celery-worker #2": "celery-worker",
+  "Fluentd Logging DaemonSet::[Fluentd logo]": "[Fluentd logo]",
+  "Fluentd Logging DaemonSet::fluentd-ds": "fluentd-ds",
+  "Fluentd Logging DaemonSet::fluentd-0": "fluentd-0",
+  "Fluentd Logging DaemonSet::fluentd-1": "fluentd-1",
+  "Fluentd Logging DaemonSet::fluentd-2": "fluentd-2",
+  "Fluentd Logging DaemonSet::fluentd-3": "fluentd-3",
+  "Fluentd Logging DaemonSet::fluentd-4": "fluentd-4",
+  "Fluentd Logging DaemonSet::fluentd-5": "fluentd-5",
+  "EFK Stack::Kibana Service::kibana": "kibana",
+  "EFK Stack::APM::apm-server": "apm-server",
+  "EFK Stack::elasticsearch-svc": "elasticsearch-svc",
+  "EFK Stack::Elasticsearch Engine::elasticsearch-sts": "elasticsearch-sts",
+  "EFK Stack::Elasticsearch Engine::es-0": "es-0",
+  "EFK Stack::Elasticsearch Engine::es-0-pv": "es-0-pv",
+  "EFK Stack::Elasticsearch Engine::es-0-pvc": "es-0-pvc",
+  "Developers": "Developers",
+  "Laptop #2": "Laptop",
+  "Compute Engine::Zone: australia-southeast1-a::mongo-ssd-disk-1": "mongo-ssd-disk-1",
+  "Compute Engine::Zone: australia-southeast1-a::redis-ssd-disk": "redis-ssd-disk",
+  "Compute Engine::Zone: australia-southeast1-a::Node": "Node",
+  "Compute Engine::Zone: australia-southeast1-a::Node #2": "Node",
+  "Compute Engine::Zone: australia-southeast1-b::mongo-ssd-disk-2": "mongo-ssd-disk-2",
+  "Compute Engine::Zone: australia-southeast1-b::es-standard-disk-1": "es-standard-disk-1",
+  "Compute Engine::Zone: australia-southeast1-b::Node": "Node",
+  "Compute Engine::Zone: australia-southeast1-b::Node #2": "Node",
+  "Compute Engine::Zone: australia-southeast1-c::mongo-ssd-disk-3": "mongo-ssd-disk-3",
+  "Compute Engine::Zone: australia-southeast1-c::es-standard-disk-2": "es-standard-disk-2",
+  "Compute Engine::Zone: australia-southeast1-c::Node": "Node",
+  "Compute Engine::Zone: australia-southeast1-c::Node #2": "Node",
+  "Networking Services": "Networking Services",
+  "Kubernetes Engine": "Kubernetes Engine",
+  "EFK Stack": "EFK Stack",
+  "Compute Engine": "Compute Engine",
+  "Kubernetes Engine::Client Microservice": "Client Microservice",
+  "Kubernetes Engine::Web Microservice": "Web Microservice",
+  "Kubernetes Engine::SimCCT Microservice": "SimCCT Microservice",
+  "Kubernetes Engine::Arclytics Microservice": "Arclytics Microservice",
+  "Kubernetes Engine::Redis Cache Datastore": "Redis Cache Datastore",
+  "Kubernetes Engine::MongoDB ReplicaSet Database": "MongoDB ReplicaSet Database",
+  "Kubernetes Engine::Fluentd-Logging Microservice": "Fluentd-Logging Microservice",
+  "Kubernetes Engine::Celery Microservice": "Celery Microservice",
+  "Fluentd Logging DaemonSet": "Fluentd Logging DaemonSet",
+  "EFK Stack::Kibana Service": "Kibana Service",
+  "EFK Stack::APM": "APM",
+  "EFK Stack::Elasticsearch Engine": "Elasticsearch Engine",
+  "Compute Engine::Zone: australia-southeast1-a": "Zone: australia-southeast1-a",
+  "Compute Engine::Zone: australia-southeast1-b": "Zone: australia-southeast1-b",
+  "Compute Engine::Zone: australia-southeast1-c": "Zone: australia-southeast1-c"
+ },
+ "notes": []
+}

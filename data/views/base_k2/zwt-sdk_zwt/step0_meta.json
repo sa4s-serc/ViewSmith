@@ -1,0 +1,72 @@
+{
+ "key": "zwt-sdk_zwt",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 3,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 4,
+ "summary_seconds": 28787.555,
+ "summary_prompt_tokens": 111931,
+ "summary_completion_tokens": 6732,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 16111.687,
+ "codegen_prompt_tokens": 61445,
+ "codegen_completion_tokens": 2248,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zwt-sdk_zwt/attempt_1.py\", line 11, in <module>\n    from diagrams.generic.os import Android, Generic\nImportError: cannot import name 'Generic' from 'diagrams.generic.os' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/generic/os.py). Did you mean: '_Generic'?\n",
+   "prompt_tokens": 19906,
+   "completion_tokens": 671,
+   "seconds": 7856.479
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zwt-sdk_zwt/attempt_2.py\", line 24, in <module>\n    api = ZwtNode(\"it.unipr.netsec.zwt\\nZwtComponent /\\nZwtPanel /\\nZwtLayout /\\nZwtButton /\\nZwtLabel /\\nZwtTextField /\\nZwtImage /\\nZwtColor /\\nZwtGraphics /\\nZwtDrawing /\\nZwtKeyboard /\\nZwtMenu\")  # noqa: E501\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Custom.__init__() missing 1 required positional argument: 'icon_path'\n",
+   "prompt_tokens": 20740,
+   "completion_tokens": 676,
+   "seconds": 4544.915
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/zwt-sdk_zwt/attempt_3.py\", line 38, in <module>\n    api.style.color = \"#1f77b4\"\n    ^^^^^^^^^\nAttributeError: 'ZwtNode' object has no attribute 'style'. Did you mean: '_type'?\n",
+   "prompt_tokens": 20799,
+   "completion_tokens": 901,
+   "seconds": 3710.293
+  }
+ ]
+}

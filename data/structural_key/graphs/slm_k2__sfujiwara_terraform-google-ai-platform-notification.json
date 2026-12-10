@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Pub/Sub log topic",
+  "Cloud Functions",
+  "AI Platform training",
+  "Log sink",
+  "User",
+  "Notification subscribers"
+ ],
+ "entity_nodes": [
+  "Pub/Sub log topic",
+  "Cloud Functions",
+  "AI Platform training",
+  "Log sink",
+  "User",
+  "Notification subscribers"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AI Platform training",
+   "Log sink"
+  ],
+  [
+   "Cloud Functions",
+   "AI Platform training"
+  ],
+  [
+   "Cloud Functions",
+   "Notification subscribers"
+  ],
+  [
+   "Log sink",
+   "Pub/Sub log topic"
+  ],
+  [
+   "Notification subscribers",
+   "User"
+  ],
+  [
+   "Pub/Sub log topic",
+   "Cloud Functions"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Pub/Sub log topic": "Pub/Sub log topic",
+  "Cloud Functions": "Cloud Functions",
+  "AI Platform training": "AI Platform training",
+  "Log sink": "Log sink",
+  "User": "User",
+  "Notification subscribers": "Notification subscribers"
+ },
+ "notes": []
+}

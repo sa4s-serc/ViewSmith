@@ -1,0 +1,115 @@
+{
+ "nodes": [
+  "Kintone Environment",
+  "Karura Server",
+  "Karura Server::Model Building Pipeline",
+  "Kintone User",
+  "Kintone Environment::Karura Client Plugin",
+  "Kintone Environment::Karura Master App",
+  "Karura Server::Tornado Web Server",
+  "Karura Server::REST API",
+  "Karura Server::Model Building Pipeline::Data Extraction",
+  "Karura Server::Model Building Pipeline::Feature Engineering",
+  "Karura Server::Model Building Pipeline::Model Selection & Training",
+  "Karura Server::Model Building Pipeline::Model Evaluation",
+  "Karura Server::Model Building Pipeline::Model Persistence",
+  "Security Layer",
+  "Trained Model"
+ ],
+ "entity_nodes": [
+  "Kintone User",
+  "Kintone Environment::Karura Client Plugin",
+  "Kintone Environment::Karura Master App",
+  "Karura Server::Tornado Web Server",
+  "Karura Server::REST API",
+  "Karura Server::Model Building Pipeline::Data Extraction",
+  "Karura Server::Model Building Pipeline::Feature Engineering",
+  "Karura Server::Model Building Pipeline::Model Selection & Training",
+  "Karura Server::Model Building Pipeline::Model Evaluation",
+  "Karura Server::Model Building Pipeline::Model Persistence",
+  "Security Layer",
+  "Trained Model"
+ ],
+ "grouping_nodes": [
+  "Kintone Environment",
+  "Karura Server",
+  "Karura Server::Model Building Pipeline"
+ ],
+ "edges": [
+  [
+   "Karura Server::Model Building Pipeline::Data Extraction",
+   "Karura Server::Model Building Pipeline::Feature Engineering"
+  ],
+  [
+   "Karura Server::Model Building Pipeline::Feature Engineering",
+   "Karura Server::Model Building Pipeline::Model Selection & Training"
+  ],
+  [
+   "Karura Server::Model Building Pipeline::Model Evaluation",
+   "Karura Server::Model Building Pipeline::Model Persistence"
+  ],
+  [
+   "Karura Server::Model Building Pipeline::Model Persistence",
+   "Trained Model"
+  ],
+  [
+   "Karura Server::Model Building Pipeline::Model Selection & Training",
+   "Karura Server::Model Building Pipeline::Model Evaluation"
+  ],
+  [
+   "Karura Server::REST API",
+   "Kintone Environment::Karura Client Plugin"
+  ],
+  [
+   "Karura Server::REST API",
+   "Kintone Environment::Karura Master App"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::REST API"
+  ],
+  [
+   "Kintone Environment::Karura Client Plugin",
+   "Security Layer"
+  ],
+  [
+   "Kintone Environment::Karura Master App",
+   "Security Layer"
+  ],
+  [
+   "Kintone User",
+   "Kintone Environment::Karura Client Plugin"
+  ],
+  [
+   "Kintone User",
+   "Kintone Environment::Karura Master App"
+  ],
+  [
+   "Security Layer",
+   "Karura Server::Tornado Web Server"
+  ],
+  [
+   "Trained Model",
+   "Karura Server::REST API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kintone Environment": "Kintone Environment",
+  "Karura Server": "Karura Server",
+  "Karura Server::Model Building Pipeline": "Model Building Pipeline",
+  "Kintone User": "Kintone User",
+  "Kintone Environment::Karura Client Plugin": "Karura Client Plugin",
+  "Kintone Environment::Karura Master App": "Karura Master App",
+  "Karura Server::Tornado Web Server": "Tornado Web Server",
+  "Karura Server::REST API": "REST API",
+  "Karura Server::Model Building Pipeline::Data Extraction": "Data Extraction",
+  "Karura Server::Model Building Pipeline::Feature Engineering": "Feature Engineering",
+  "Karura Server::Model Building Pipeline::Model Selection & Training": "Model Selection & Training",
+  "Karura Server::Model Building Pipeline::Model Evaluation": "Model Evaluation",
+  "Karura Server::Model Building Pipeline::Model Persistence": "Model Persistence",
+  "Security Layer": "Security Layer",
+  "Trained Model": "Trained Model"
+ },
+ "notes": []
+}

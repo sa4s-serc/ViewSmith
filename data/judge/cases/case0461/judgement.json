@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icons and labels are recognizable, but edges are unlabeled and one edge passes over the Message Queue group to reach MongoDB, so the meaning of connections is unclear."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows synchronous vs asynchronous interaction between Process A and Process B (wait for response vs continue working/get response); none of these elements appear. The generated diagram contains unrelated components (nginx, Jenkins, Node.js, RabbitMQ, MongoDB)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The generated diagram is a technology-stack component diagram while the ground truth is a pair of sequence-style diagrams; there is no structural or semantic alignment."
+  }
+}

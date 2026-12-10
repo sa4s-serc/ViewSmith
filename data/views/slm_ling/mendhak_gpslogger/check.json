@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 16,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Files: no connections and no files",
+  "drop Session: no connections and no files",
+  "drop AppSettings: no connections and no files",
+  "drop Logs: no connections and no files",
+  "drop GenericViewFragment: no connections and no files",
+  "drop Upload Manager: no connections and no files",
+  "drop external_systems: empty group",
+  "drop deployment_resources: empty group"
+ ],
+ "tidy": [
+  "V2 budget (24 arrows for 16 nodes): dropped 'PreferenceHelper' -reads upload config-> 'SFTP Server'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'PreferenceHelper' -reads platform config-> 'Android'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'PreferenceHelper' -reads NMEA config-> 'NMEA'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'CSVFileLogger' -reads GPS data-> 'Location'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'CSVFileLogger' -platform access-> 'Android'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'CSVFileLogger' -build configuration-> 'Build'"
+ ]
+}

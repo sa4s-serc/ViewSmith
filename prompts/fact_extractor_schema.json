@@ -1,0 +1,87 @@
+{
+ "type": "object",
+ "properties": {
+  "elements": {
+   "type": "array",
+   "maxItems": 40,
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "service",
+       "server",
+       "client",
+       "database",
+       "queue",
+       "external_service",
+       "technology",
+       "deployment_resource",
+       "subsystem",
+       "package",
+       "class",
+       "function",
+       "actor"
+      ]
+     },
+     "line": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "kind",
+     "line"
+    ]
+   }
+  },
+  "relations": {
+   "type": "array",
+   "maxItems": 40,
+   "items": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "target": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "calls",
+       "http",
+       "reads_writes",
+       "publishes_subscribes",
+       "deploys_to",
+       "contains",
+       "depends_on",
+       "inherits"
+      ]
+     },
+     "line": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "source",
+     "target",
+     "kind",
+     "line"
+    ]
+   }
+  }
+ },
+ "required": [
+  "elements",
+  "relations"
+ ]
+}

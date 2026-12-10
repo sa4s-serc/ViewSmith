@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "EMonitor Device",
+  "Data Store",
+  "Communication",
+  "Web Server",
+  "EMonitor Device::ESP32 Device",
+  "Data Store::PostgreSQL Database",
+  "Communication::CAP Protocol",
+  "Web Server::Flask Web Server",
+  "Web Server::EMonitor Server"
+ ],
+ "entity_nodes": [
+  "EMonitor Device::ESP32 Device",
+  "Data Store::PostgreSQL Database",
+  "Communication::CAP Protocol",
+  "Web Server::Flask Web Server",
+  "Web Server::EMonitor Server"
+ ],
+ "grouping_nodes": [
+  "EMonitor Device",
+  "Data Store",
+  "Communication",
+  "Web Server"
+ ],
+ "edges": [
+  [
+   "EMonitor Device::ESP32 Device",
+   "Communication::CAP Protocol"
+  ],
+  [
+   "EMonitor Device::ESP32 Device",
+   "Data Store::PostgreSQL Database"
+  ],
+  [
+   "Web Server::EMonitor Server",
+   "Communication::CAP Protocol"
+  ],
+  [
+   "Web Server::EMonitor Server",
+   "Data Store::PostgreSQL Database"
+  ],
+  [
+   "Web Server::EMonitor Server",
+   "Web Server::Flask Web Server"
+  ],
+  [
+   "Web Server::Flask Web Server",
+   "Data Store::PostgreSQL Database"
+  ],
+  [
+   "Web Server::Flask Web Server",
+   "Web Server::EMonitor Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "EMonitor Device": "EMonitor Device",
+  "Data Store": "Data Store",
+  "Communication": "Communication",
+  "Web Server": "Web Server",
+  "EMonitor Device::ESP32 Device": "ESP32 Device",
+  "Data Store::PostgreSQL Database": "PostgreSQL Database",
+  "Communication::CAP Protocol": "CAP Protocol",
+  "Web Server::Flask Web Server": "Flask Web Server",
+  "Web Server::EMonitor Server": "EMonitor Server"
+ },
+ "notes": []
+}

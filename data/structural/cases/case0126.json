@@ -1,0 +1,19 @@
+{
+ "view_context": "Repository Name: jlhood/retweet-leaderboard; Concern: control_flow; Behavior: dynamic; Granularity: high; Components Nature: technologies, clients; Connectors Nature: control_flow; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "UI",
+  "r2": "aws-serverless-twitter-event-source",
+  "r3": "retweet-leaderboard::LeaderboardApi (API Gateway)",
+  "r4": "retweet-leaderboard::GetLeaderboard (Lambda)",
+  "r5": "retweet-leaderboard::TweetProcessor (Lambda)",
+  "r6": "retweet-leaderboard::Leaderboard (DynamoDB)"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::User",
+  "p2": "API Gateway (Server)::GetLeaderboard",
+  "p3": "API Gateway (Server)::API Gateway",
+  "p4": "Data Ingestion Pipeline::TweetProcessor",
+  "p5": "Data Ingestion Pipeline::aws-serverless-twitter-event-source",
+  "p6": "External Systems::Twitter Search API"
+ }
+}

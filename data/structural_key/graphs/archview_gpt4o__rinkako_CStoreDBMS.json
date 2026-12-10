@@ -1,0 +1,146 @@
+{
+ "nodes": [
+  "DBInterface",
+  "DBCompiler",
+  "DBEngine",
+  "DBController",
+  "DBConnectionPool",
+  "LexicalAnalyzer",
+  "SyntaxParser",
+  "Pile",
+  "CSDatabase",
+  "DBBridge",
+  "FileManager",
+  "TableManager",
+  "DBAllocator",
+  "DBLock",
+  "DBTransaction"
+ ],
+ "entity_nodes": [
+  "DBInterface",
+  "DBCompiler",
+  "DBEngine",
+  "DBController",
+  "DBConnectionPool",
+  "LexicalAnalyzer",
+  "SyntaxParser",
+  "Pile",
+  "CSDatabase",
+  "DBBridge",
+  "FileManager",
+  "TableManager",
+  "DBAllocator",
+  "DBLock",
+  "DBTransaction"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "CSDatabase",
+   "DBAllocator"
+  ],
+  [
+   "CSDatabase",
+   "FileManager"
+  ],
+  [
+   "CSDatabase",
+   "TableManager"
+  ],
+  [
+   "DBCompiler",
+   "CSDatabase"
+  ],
+  [
+   "DBCompiler",
+   "DBBridge"
+  ],
+  [
+   "DBCompiler",
+   "LexicalAnalyzer"
+  ],
+  [
+   "DBCompiler",
+   "Pile"
+  ],
+  [
+   "DBCompiler",
+   "SyntaxParser"
+  ],
+  [
+   "DBConnectionPool",
+   "DBBridge"
+  ],
+  [
+   "DBController",
+   "DBConnectionPool"
+  ],
+  [
+   "DBEngine",
+   "DBAllocator"
+  ],
+  [
+   "DBEngine",
+   "DBLock"
+  ],
+  [
+   "DBEngine",
+   "DBTransaction"
+  ],
+  [
+   "DBEngine",
+   "FileManager"
+  ],
+  [
+   "DBEngine",
+   "TableManager"
+  ],
+  [
+   "DBInterface",
+   "DBConnectionPool"
+  ],
+  [
+   "DBInterface",
+   "DBController"
+  ],
+  [
+   "LexicalAnalyzer",
+   "SyntaxParser"
+  ],
+  [
+   "Pile",
+   "CSDatabase"
+  ],
+  [
+   "SyntaxParser",
+   "Pile"
+  ],
+  [
+   "TableManager",
+   "DBLock"
+  ],
+  [
+   "TableManager",
+   "DBTransaction"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBInterface": "DBInterface",
+  "DBCompiler": "DBCompiler",
+  "DBEngine": "DBEngine",
+  "DBController": "DBController",
+  "DBConnectionPool": "DBConnectionPool",
+  "LexicalAnalyzer": "LexicalAnalyzer",
+  "SyntaxParser": "SyntaxParser",
+  "Pile": "Pile",
+  "CSDatabase": "CSDatabase",
+  "DBBridge": "DBBridge",
+  "FileManager": "FileManager",
+  "TableManager": "TableManager",
+  "DBAllocator": "DBAllocator",
+  "DBLock": "DBLock",
+  "DBTransaction": "DBTransaction"
+ },
+ "notes": []
+}

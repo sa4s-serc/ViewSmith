@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "App::MVI View",
+  "App::MVI Model (Based Android ViewModel)",
+  "Domain::UseCase",
+  "Data::Repository",
+  "Data::LocalDataSource",
+  "Data::RemoteDataSource",
+  "Data::InternalDatabase",
+  "App",
+  "Domain",
+  "Data"
+ ],
+ "entity_nodes": [
+  "App::MVI View",
+  "App::MVI Model (Based Android ViewModel)",
+  "Domain::UseCase",
+  "Data::Repository",
+  "Data::LocalDataSource",
+  "Data::RemoteDataSource",
+  "Data::InternalDatabase"
+ ],
+ "grouping_nodes": [
+  "App",
+  "Domain",
+  "Data"
+ ],
+ "edges": [
+  [
+   "App::MVI Model (Based Android ViewModel)",
+   "App::MVI View"
+  ],
+  [
+   "App::MVI Model (Based Android ViewModel)",
+   "Domain::UseCase"
+  ],
+  [
+   "App::MVI View",
+   "App::MVI Model (Based Android ViewModel)"
+  ],
+  [
+   "Data::Repository",
+   "Data::InternalDatabase"
+  ],
+  [
+   "Data::Repository",
+   "Data::LocalDataSource"
+  ],
+  [
+   "Data::Repository",
+   "Data::RemoteDataSource"
+  ],
+  [
+   "Domain::UseCase",
+   "Data::Repository"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "App::MVI View": "MVI View",
+  "App::MVI Model (Based Android ViewModel)": "MVI Model (Based Android ViewModel)",
+  "Domain::UseCase": "UseCase",
+  "Data::Repository": "Repository",
+  "Data::LocalDataSource": "LocalDataSource",
+  "Data::RemoteDataSource": "RemoteDataSource",
+  "Data::InternalDatabase": "InternalDatabase",
+  "App": "App",
+  "Domain": "Domain",
+  "Data": "Data"
+ },
+ "notes": []
+}

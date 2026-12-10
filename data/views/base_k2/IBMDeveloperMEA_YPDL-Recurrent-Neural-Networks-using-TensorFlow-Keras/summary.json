@@ -1,0 +1,36 @@
+{
+ "summary": "# YPDL: Recurrent Neural Networks with TensorFlow Keras — Merged Report\n\n## Overview\nThis repository is an IBM workshop (\"Your Path to Deep Learning\") teaching artifact that builds **LSTM-based Recurrent Neural Networks for language modeling** on the **Penn Treebank dataset**, using TensorFlow 2.2.0-rc0 with Keras. The repository is a distribution package: the core content is sourced from the sibling `IBM/dl-learning-path-assets` repository, and this repo assembles it with notebooks, slides, sample data, and governance documentation.\n\n## Repository Structure\n| File / Directory | Role |\n|---|---|\n| `notebooks/RecurrentNeuralNetworkUsingTensorFlow.ipynb` | **Main tutorial** — 5 sections covering language modeling, PTB data, embeddings, model construction, and manual training |\n| `examples/RecurrentNeuralNetworkUsingTensorFlow_with_output.ipynb` | Executed version — 46 cells with model summary, loss curves, perplexity metrics |\n| `scripts/reader.py` | PTB data reader: vocabulary frequency sorting, `ptb_iterator()` minibatch generation with shifted input/targets |\n| `data/` | `simple-examples.tgz` PTB dataset (33MB, auto-downloads) |\n| `requirements.txt` | Only `jupytext` + `jupyter-myst-parser==0.9.1`; **tensorflow==2.2.0-rc0 and numpy are installed via pip cells inside the notebook** — an output persistence concern |\n| `slides/README_slides.md`, `images/slide_images/` | Reveal.js presentation |\n| `LICENSE`, `ACKNOWLEDGEMENTS.md`, `CONTRIBUTING.md`, `MAINTAINERS.md` | Apache 2.0; credits Walter de Amorim Junior, Saeed Aghabozorgi, Romeo Kienzler, Samaya Madhavan |\n| `.github/workflows/slides_to_pages.yml` | CI automation for slide HTML export to GitHub Pages |\n\n## Model Architecture\nClassic PTB language model adapted from TensorFlow's reference implementation:\n```\nInput [30, 20] word IDs\n  → Embedding(10000, 200) → [30, 20, 200]\n  → RNN(StackedRNNCells(LSTM(256), LSTM(128))) → [30, 20, 128]\n  → Dense(10000) → [30, 20, 10000]\n  → Softmax → per-word probabilities\n```\nKey characteristics:\n- **Stacked 2-layer LSTM** (256 → 128 units, 20 timesteps), built with `StackedRNNCells`\n- **Stateful RNN** with fixed batch size 30, initialized with an explicit zeros initial-state matrix (noted typo: `layer.inital_state`, [30, 200])\n- **Embeddings** via trainable `tf.keras.layers.Embedding` with fixed `batch_input_shape`\n- **Training deliberately avoids `model.fit()`** — uses manual `tf.GradientTape` for forward pass → loss → gradients → SGD step, a teaching-oriented design choice\n\n## Training and Results\n- **Gradient clipping**: `tf.clip_by_global_norm` (threshold 5.0) applied before each optimizer step; global-norm values (e.g., 0.058) appeared in output tails, suggesting clipping was not strictly enforced in all variants\n- **LR scheduling**: geometric decay (factor 0.5, initial 1.0 SGD) over 15 epochs\n- **Recorded results** (from the executed notebook):\n  - Train perplexity: 359.5 → 51.0\n  - Validation perplexity: ~119–136 (mild overfitting)\n  - Test perplexity: 114.5\n  - Speed: ~1,400–1,700 words/sec on CPU\n\n## Notable Issues\n- **Inconsistent vocabulary**: code sets `hidden_size_l2 = 128`, but markdown describes \"200 hidden units\" (copy-paste residue)\n- **Dead hyperparameter**: `init_scale` defined but never used\n- **Dependency gap**: requirements.txt omits tensorflow/numpy, relying on notebook pip cells\n\n## Design Patterns\n1. **Educational scaffolding** — manual GradientTape loop in place of high-level API, prioritizing teachability\n2. **Encapsulation** — all hyperparameters (batch size, hidden sizes, LR schedule) defined once at top\n3. **Legacy API usage** — TF 2.x with `tf.keras.optimizers.SGD(lr=...)` (deprecation warnings) and manual gradient computation\n4. **Workshop convention** — notebook-first artifacts with slides and scripts as supporting materials",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 74049,
+ "completion_tokens": 2846,
+ "calls": 3,
+ "seconds": 28347.778,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+component "host" as E8 <<subsystem>> {
+  component "DAO" as E1 <<subsystem>>
+  database "Database" as E2
+  component "Controller" as E3 <<subsystem>>
+  component "Business" as E4 <<subsystem>>
+  component "Model" as E5 <<subsystem>>
+  component "Factory" as E6 <<subsystem>>
+  component "Libraries" as E7 <<subsystem>>
+}
+E2 ..> E7 : <<use>>
+E2 ..> E6 : <<use>>
+E1 ..> E2 : <<use>>
+E3 ..> E4 : "depends on"
+E4 ..> E1 : "depends on"
+E5 ..> E4 : "depends on"
+E6 ..> E2 : <<use>>
+E7 ..> E2 : <<use>>
+E3 ..> E5 : "depends on"
+E4 ..> E5 : "depends on"
+E3 ..> E6 : "depends on"
+@enduml

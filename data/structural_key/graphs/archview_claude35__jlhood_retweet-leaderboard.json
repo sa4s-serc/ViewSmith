@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "AWS Cloud",
+  "AWS Cloud::Serverless Components",
+  "AWS Cloud::Twitter Event Source",
+  "AWS Cloud::Serverless Components::Tweet Processor",
+  "AWS Cloud::Leaderboard Table",
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Serverless Components::Get Leaderboard"
+ ],
+ "entity_nodes": [
+  "AWS Cloud::Twitter Event Source",
+  "AWS Cloud::Serverless Components::Tweet Processor",
+  "AWS Cloud::Leaderboard Table",
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Serverless Components::Get Leaderboard"
+ ],
+ "grouping_nodes": [
+  "AWS Cloud",
+  "AWS Cloud::Serverless Components"
+ ],
+ "edges": [
+  [
+   "AWS Cloud::API Gateway",
+   "AWS Cloud::Serverless Components::Get Leaderboard"
+  ],
+  [
+   "AWS Cloud::Serverless Components::Get Leaderboard",
+   "AWS Cloud::Leaderboard Table"
+  ],
+  [
+   "AWS Cloud::Serverless Components::Tweet Processor",
+   "AWS Cloud::Leaderboard Table"
+  ],
+  [
+   "AWS Cloud::Twitter Event Source",
+   "AWS Cloud::Serverless Components::Tweet Processor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Cloud": "AWS Cloud",
+  "AWS Cloud::Serverless Components": "Serverless Components",
+  "AWS Cloud::Twitter Event Source": "Twitter Event Source",
+  "AWS Cloud::Serverless Components::Tweet Processor": "Tweet Processor",
+  "AWS Cloud::Leaderboard Table": "Leaderboard Table",
+  "AWS Cloud::API Gateway": "API Gateway",
+  "AWS Cloud::Serverless Components::Get Leaderboard": "Get Leaderboard"
+ },
+ "notes": []
+}

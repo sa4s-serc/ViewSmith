@@ -1,0 +1,72 @@
+{
+ "key": "hyeonsangjeon_youtube-dl-nas",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 28541.96,
+ "summary_prompt_tokens": 65326,
+ "summary_completion_tokens": 3782,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 17051.009,
+ "codegen_prompt_tokens": 59472,
+ "codegen_completion_tokens": 3049,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_1.py\", line 5, in <module>\n    from diagrams.azure.network import Internet\nImportError: cannot import name 'Internet' from 'diagrams.azure.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/azure/network.py)\n",
+   "prompt_tokens": 19451,
+   "completion_tokens": 583,
+   "seconds": 8042.935
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_2.py\", line 3, in <module>\n    from diagrams.azure.network import Internet\nImportError: cannot import name 'Internet' from 'diagrams.azure.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/azure/network.py)\n",
+   "prompt_tokens": 20003,
+   "completion_tokens": 406,
+   "seconds": 4680.038
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/hyeonsangjeon_youtube-dl-nas/attempt_3.py\", line 44\n    from diagrams.azure.iot import IoT Hub\n                                       ^^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20018,
+   "completion_tokens": 2060,
+   "seconds": 4328.036
+  }
+ ]
+}

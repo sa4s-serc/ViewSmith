@@ -1,0 +1,289 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "API Gateway",
+  "Backend Services",
+  "Backend Services::Spring Boot Backend",
+  "Backend Services::Business Logic",
+  "LwM2M Components",
+  "LwM2M Components::LwM2M Server",
+  "LwM2M Components::Bootstrap Server",
+  "LwM2M Components::LwM2M Client",
+  "Blockchain Layer",
+  "Blockchain Layer::Smart Contracts",
+  "Blockchain Layer::Blockchain Network",
+  "Data Storage",
+  "Data Storage::On-chain Storage",
+  "Data Storage::Off-chain Storage",
+  "Security",
+  "End User",
+  "IoT Device",
+  "Frontend Layer::Anomaly Detection App",
+  "Frontend Layer::Management App",
+  "API Gateway::REST API Gateway",
+  "Backend Services::Spring Boot Backend::Client Controller",
+  "Backend Services::Spring Boot Backend::Anomaly Controller",
+  "Backend Services::Spring Boot Backend::User Controller",
+  "Backend Services::Spring Boot Backend::Login Controller",
+  "Backend Services::Business Logic::Client Service",
+  "Backend Services::Business Logic::Anomaly Service",
+  "Backend Services::Business Logic::User Service",
+  "Backend Services::Business Logic::Blockchain Service",
+  "LwM2M Components::LwM2M Server::LwM2M Server",
+  "LwM2M Components::LwM2M Server::Eclipse Leshan",
+  "LwM2M Components::Bootstrap Server::Bootstrap Server",
+  "LwM2M Components::Bootstrap Server::Security Store",
+  "LwM2M Components::LwM2M Client::LwM2M Client",
+  "LwM2M Components::LwM2M Client::Device Objects",
+  "Blockchain Layer::Smart Contracts::UserStore.sol",
+  "Blockchain Layer::Smart Contracts::ClientStore.sol",
+  "Blockchain Layer::Smart Contracts::AnomalyStore.sol",
+  "Blockchain Layer::Blockchain Network::Ethereum",
+  "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+  "Data Storage::On-chain Storage::Blockchain Storage",
+  "Data Storage::Off-chain Storage::Local Database",
+  "Data Storage::Off-chain Storage::Cache",
+  "Security::JWT Authentication",
+  "Security::Access Control"
+ ],
+ "entity_nodes": [
+  "End User",
+  "IoT Device",
+  "Frontend Layer::Anomaly Detection App",
+  "Frontend Layer::Management App",
+  "API Gateway::REST API Gateway",
+  "Backend Services::Spring Boot Backend::Client Controller",
+  "Backend Services::Spring Boot Backend::Anomaly Controller",
+  "Backend Services::Spring Boot Backend::User Controller",
+  "Backend Services::Spring Boot Backend::Login Controller",
+  "Backend Services::Business Logic::Client Service",
+  "Backend Services::Business Logic::Anomaly Service",
+  "Backend Services::Business Logic::User Service",
+  "Backend Services::Business Logic::Blockchain Service",
+  "LwM2M Components::LwM2M Server::LwM2M Server",
+  "LwM2M Components::LwM2M Server::Eclipse Leshan",
+  "LwM2M Components::Bootstrap Server::Bootstrap Server",
+  "LwM2M Components::Bootstrap Server::Security Store",
+  "LwM2M Components::LwM2M Client::LwM2M Client",
+  "LwM2M Components::LwM2M Client::Device Objects",
+  "Blockchain Layer::Smart Contracts::UserStore.sol",
+  "Blockchain Layer::Smart Contracts::ClientStore.sol",
+  "Blockchain Layer::Smart Contracts::AnomalyStore.sol",
+  "Blockchain Layer::Blockchain Network::Ethereum",
+  "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+  "Data Storage::On-chain Storage::Blockchain Storage",
+  "Data Storage::Off-chain Storage::Local Database",
+  "Data Storage::Off-chain Storage::Cache",
+  "Security::JWT Authentication",
+  "Security::Access Control"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "API Gateway",
+  "Backend Services",
+  "Backend Services::Spring Boot Backend",
+  "Backend Services::Business Logic",
+  "LwM2M Components",
+  "LwM2M Components::LwM2M Server",
+  "LwM2M Components::Bootstrap Server",
+  "LwM2M Components::LwM2M Client",
+  "Blockchain Layer",
+  "Blockchain Layer::Smart Contracts",
+  "Blockchain Layer::Blockchain Network",
+  "Data Storage",
+  "Data Storage::On-chain Storage",
+  "Data Storage::Off-chain Storage",
+  "Security"
+ ],
+ "edges": [
+  [
+   "API Gateway::REST API Gateway",
+   "Backend Services::Spring Boot Backend::Anomaly Controller"
+  ],
+  [
+   "API Gateway::REST API Gateway",
+   "Backend Services::Spring Boot Backend::Client Controller"
+  ],
+  [
+   "API Gateway::REST API Gateway",
+   "Backend Services::Spring Boot Backend::Login Controller"
+  ],
+  [
+   "API Gateway::REST API Gateway",
+   "Backend Services::Spring Boot Backend::User Controller"
+  ],
+  [
+   "API Gateway::REST API Gateway",
+   "Security::JWT Authentication"
+  ],
+  [
+   "Backend Services::Business Logic::Anomaly Service",
+   "Backend Services::Business Logic::Blockchain Service"
+  ],
+  [
+   "Backend Services::Business Logic::Anomaly Service",
+   "Data Storage::Off-chain Storage::Cache"
+  ],
+  [
+   "Backend Services::Business Logic::Anomaly Service",
+   "Data Storage::Off-chain Storage::Local Database"
+  ],
+  [
+   "Backend Services::Business Logic::Blockchain Service",
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper"
+  ],
+  [
+   "Backend Services::Business Logic::Client Service",
+   "Backend Services::Business Logic::Blockchain Service"
+  ],
+  [
+   "Backend Services::Business Logic::Client Service",
+   "Data Storage::Off-chain Storage::Cache"
+  ],
+  [
+   "Backend Services::Business Logic::Client Service",
+   "Data Storage::Off-chain Storage::Local Database"
+  ],
+  [
+   "Backend Services::Business Logic::User Service",
+   "Backend Services::Business Logic::Blockchain Service"
+  ],
+  [
+   "Backend Services::Business Logic::User Service",
+   "Data Storage::Off-chain Storage::Local Database"
+  ],
+  [
+   "Backend Services::Spring Boot Backend::Anomaly Controller",
+   "Backend Services::Business Logic::Anomaly Service"
+  ],
+  [
+   "Backend Services::Spring Boot Backend::Client Controller",
+   "Backend Services::Business Logic::Client Service"
+  ],
+  [
+   "Backend Services::Spring Boot Backend::Login Controller",
+   "Security::JWT Authentication"
+  ],
+  [
+   "Backend Services::Spring Boot Backend::User Controller",
+   "Backend Services::Business Logic::User Service"
+  ],
+  [
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+   "Blockchain Layer::Blockchain Network::Ethereum"
+  ],
+  [
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+   "Blockchain Layer::Smart Contracts::AnomalyStore.sol"
+  ],
+  [
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+   "Blockchain Layer::Smart Contracts::ClientStore.sol"
+  ],
+  [
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper",
+   "Blockchain Layer::Smart Contracts::UserStore.sol"
+  ],
+  [
+   "Blockchain Layer::Smart Contracts::AnomalyStore.sol",
+   "Data Storage::On-chain Storage::Blockchain Storage"
+  ],
+  [
+   "Blockchain Layer::Smart Contracts::ClientStore.sol",
+   "Data Storage::On-chain Storage::Blockchain Storage"
+  ],
+  [
+   "Blockchain Layer::Smart Contracts::UserStore.sol",
+   "Data Storage::On-chain Storage::Blockchain Storage"
+  ],
+  [
+   "End User",
+   "Frontend Layer::Anomaly Detection App"
+  ],
+  [
+   "End User",
+   "Frontend Layer::Management App"
+  ],
+  [
+   "Frontend Layer::Anomaly Detection App",
+   "API Gateway::REST API Gateway"
+  ],
+  [
+   "Frontend Layer::Management App",
+   "API Gateway::REST API Gateway"
+  ],
+  [
+   "IoT Device",
+   "LwM2M Components::LwM2M Server::LwM2M Server"
+  ],
+  [
+   "LwM2M Components::Bootstrap Server::Bootstrap Server",
+   "LwM2M Components::Bootstrap Server::Security Store"
+  ],
+  [
+   "LwM2M Components::Bootstrap Server::Bootstrap Server",
+   "LwM2M Components::LwM2M Client::LwM2M Client"
+  ],
+  [
+   "LwM2M Components::Bootstrap Server::Security Store",
+   "Blockchain Layer::Blockchain Network::Web3j Wrapper"
+  ],
+  [
+   "LwM2M Components::LwM2M Client::LwM2M Client",
+   "LwM2M Components::LwM2M Server::LwM2M Server"
+  ],
+  [
+   "LwM2M Components::LwM2M Server::LwM2M Server",
+   "API Gateway::REST API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "API Gateway": "API Gateway",
+  "Backend Services": "Backend Services",
+  "Backend Services::Spring Boot Backend": "Spring Boot Backend",
+  "Backend Services::Business Logic": "Business Logic",
+  "LwM2M Components": "LwM2M Components",
+  "LwM2M Components::LwM2M Server": "LwM2M Server",
+  "LwM2M Components::Bootstrap Server": "Bootstrap Server",
+  "LwM2M Components::LwM2M Client": "LwM2M Client",
+  "Blockchain Layer": "Blockchain Layer",
+  "Blockchain Layer::Smart Contracts": "Smart Contracts",
+  "Blockchain Layer::Blockchain Network": "Blockchain Network",
+  "Data Storage": "Data Storage",
+  "Data Storage::On-chain Storage": "On-chain Storage",
+  "Data Storage::Off-chain Storage": "Off-chain Storage",
+  "Security": "Security",
+  "End User": "End User",
+  "IoT Device": "IoT Device",
+  "Frontend Layer::Anomaly Detection App": "Anomaly Detection App",
+  "Frontend Layer::Management App": "Management App",
+  "API Gateway::REST API Gateway": "REST API Gateway",
+  "Backend Services::Spring Boot Backend::Client Controller": "Client Controller",
+  "Backend Services::Spring Boot Backend::Anomaly Controller": "Anomaly Controller",
+  "Backend Services::Spring Boot Backend::User Controller": "User Controller",
+  "Backend Services::Spring Boot Backend::Login Controller": "Login Controller",
+  "Backend Services::Business Logic::Client Service": "Client Service",
+  "Backend Services::Business Logic::Anomaly Service": "Anomaly Service",
+  "Backend Services::Business Logic::User Service": "User Service",
+  "Backend Services::Business Logic::Blockchain Service": "Blockchain Service",
+  "LwM2M Components::LwM2M Server::LwM2M Server": "LwM2M Server",
+  "LwM2M Components::LwM2M Server::Eclipse Leshan": "Eclipse Leshan",
+  "LwM2M Components::Bootstrap Server::Bootstrap Server": "Bootstrap Server",
+  "LwM2M Components::Bootstrap Server::Security Store": "Security Store",
+  "LwM2M Components::LwM2M Client::LwM2M Client": "LwM2M Client",
+  "LwM2M Components::LwM2M Client::Device Objects": "Device Objects",
+  "Blockchain Layer::Smart Contracts::UserStore.sol": "UserStore.sol",
+  "Blockchain Layer::Smart Contracts::ClientStore.sol": "ClientStore.sol",
+  "Blockchain Layer::Smart Contracts::AnomalyStore.sol": "AnomalyStore.sol",
+  "Blockchain Layer::Blockchain Network::Ethereum": "Ethereum",
+  "Blockchain Layer::Blockchain Network::Web3j Wrapper": "Web3j Wrapper",
+  "Data Storage::On-chain Storage::Blockchain Storage": "Blockchain Storage",
+  "Data Storage::Off-chain Storage::Local Database": "Local Database",
+  "Data Storage::Off-chain Storage::Cache": "Cache",
+  "Security::JWT Authentication": "JWT Authentication",
+  "Security::Access Control": "Access Control"
+ },
+ "notes": []
+}

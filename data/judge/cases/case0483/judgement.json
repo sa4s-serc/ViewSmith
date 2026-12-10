@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Groups and edge labels are legible, but edges are long, crossing and tangled (e.g., lines splitting mid-canvas toward broker/nameserver), 'Src' is a vague component name, Transport Layer is unconnected, and the client arrow points to the group boundary rather than a component."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth has Netty Producer Server, Subscription Watcher, Consumer Processor, ZK/Nacos/Etcd registry with subscription config, RocketMQ, and clients with HTTP / HTTP PUSH / TCP / Listen links. Generated lacks Subscription Watcher, Consumer Processor, Netty Producer Server and ZK/Nacos/Etcd, and adds unsupported elements (Transport Layer, Src, Message Store, RocketMQ Nameserver, Producer Manager)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Visual styling of boxes, groups and arrows is uniform. Semantically it loosely matches (client -> gateway -> RocketMQ, HTTP callback push) but the gateway's internal structure (producer/watcher/consumer around a config registry) is not reflected; duplicated 'send messages to topics' edges add inconsistency."
+  }
+}

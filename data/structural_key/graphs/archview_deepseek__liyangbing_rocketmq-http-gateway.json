@@ -1,0 +1,147 @@
+{
+ "nodes": [
+  "RocketMQ HTTP Gateway",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)",
+  "RocketMQ HTTP Gateway::Processor Layer",
+  "RocketMQ HTTP Gateway::Common Layer",
+  "HTTP Client",
+  "RocketMQ Cluster",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor",
+  "RocketMQ HTTP Gateway::Processor Layer::Producer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener",
+  "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher",
+  "RocketMQ HTTP Gateway::Common Layer::Http Executor",
+  "RocketMQ HTTP Gateway::Common Layer::Service Base",
+  "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory"
+ ],
+ "entity_nodes": [
+  "HTTP Client",
+  "RocketMQ Cluster",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor",
+  "RocketMQ HTTP Gateway::Processor Layer::Producer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener",
+  "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher",
+  "RocketMQ HTTP Gateway::Common Layer::Http Executor",
+  "RocketMQ HTTP Gateway::Common Layer::Service Base",
+  "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory"
+ ],
+ "grouping_nodes": [
+  "RocketMQ HTTP Gateway",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)",
+  "RocketMQ HTTP Gateway::Processor Layer",
+  "RocketMQ HTTP Gateway::Common Layer"
+ ],
+ "edges": [
+  [
+   "HTTP Client",
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder"
+  ],
+  [
+   "RocketMQ Cluster",
+   "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory",
+   "HTTP Client"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Common Layer::Http Executor",
+   "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Common Layer::Service Base",
+   "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Common Layer::Service Base",
+   "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Common Layer::Service Base",
+   "RocketMQ HTTP Gateway::Processor Layer::Producer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager",
+   "RocketMQ HTTP Gateway::Common Layer::Http Executor"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener",
+   "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor",
+   "RocketMQ HTTP Gateway::Processor Layer::Producer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor",
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::Producer Manager",
+   "RocketMQ Cluster"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher",
+   "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher",
+   "RocketMQ HTTP Gateway::Processor Layer::Producer Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler",
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager",
+   "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder",
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator",
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler"
+  ],
+  [
+   "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder",
+   "HTTP Client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "RocketMQ HTTP Gateway": "RocketMQ HTTP Gateway",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)": "Transport Layer (Netty)",
+  "RocketMQ HTTP Gateway::Processor Layer": "Processor Layer",
+  "RocketMQ HTTP Gateway::Common Layer": "Common Layer",
+  "HTTP Client": "HTTP Client",
+  "RocketMQ Cluster": "RocketMQ Cluster",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder": "Request Decoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator": "Request Validator",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder": "Response Encoder",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler": "Gateway Logging Handler",
+  "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager": "Netty Connection Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor": "ProduceMessage Processor",
+  "RocketMQ HTTP Gateway::Processor Layer::Producer Manager": "Producer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager": "Consumer Manager",
+  "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener": "HttpMessage Listener",
+  "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher": "Subscription Change Watcher",
+  "RocketMQ HTTP Gateway::Common Layer::Http Executor": "Http Executor",
+  "RocketMQ HTTP Gateway::Common Layer::Service Base": "Service Base",
+  "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory": "Http Clients Factory"
+ },
+ "notes": []
+}

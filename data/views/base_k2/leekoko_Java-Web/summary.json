@@ -1,0 +1,38 @@
+{
+ "summary": "# Repository Analysis Report: `leekoko_Java-Web`\n\n## Executive Summary\n\n`leekoko_Java-Web` is a **personal Java Web learning and experimentation repository** combining tutorial documentation, small-scale web projects, and embedded tooling (Tomcat 8.0.30, a vendored Dubbo fork). It documents the author's educational progression from J2SE fundamentals through servlets/JSP, security frameworks (Shiro), distributed systems (Dubbo), and even deep JVM internals (Nashorn, Flight Recorder, Eclipse JDT compiler). The primary value is pedagogical — each project is paired with study notes — rather than production readiness.\n\n---\n\n## Repository Structure\n\n```\nleekoko_Java-Web/\n├── SourceCode/           # ~14 independent web projects\n├── doc/                  # Foundational notes: J2SE, JavaScript, JQuery, basics\n├── docs/                 # Advanced topics: JVM, MyBatis-Plus, Redis, Shiro, Zookeeper, Nginx, WebSocket, HTTPS\n├── knowDoc/              # Deep technical notes: AOP, IOC, transactions, JDBC, injection\n├── proDoc/               # Project walkthroughs (BookSys, Crawler, OnlineMall, Email_Mass, RobotChat, trans_pro)\n├── better/bd.md          # Supplementary notes\n├── WorkTools/            # Bundled Tomcat 8.0.30 + personal JSP utilities (translation via Baidu API)\n└── images/\n```\n\n---\n\n## 1. Documentation System (Primary Content Layer)\n\nThe repository follows a **progressive learning ladder** documented across four hierarchical knowledge bases:\n\n- **`doc/`** — J2SE fundamentals (OOP, collections, I/O, threads), JavaScript, jQuery\n- **`docs/`** — Advanced concepts: JVM tuning, MyBatis-Plus, Redis (7 files including cluster configuration), Shiro security tutorial, WebSocket, Zookeeper, Nginx/HTTPS, OAuth2, sessions/cookies/tokens\n- **`knowDoc/`** — Foundational concepts: SQL injection prevention, design patterns (AOP, IOC, transactional management), Log4j, JDBC optimization, connection pooling\n- **`proDoc/`** — Full project walkthroughs pairing each application with its architecture and code-level design\n\n---\n\n## 2. Practice Projects\n\n| Project | Technology | Purpose |\n|---------|-----------|---------|\n| **BookSys** | JSP/Servlet/JDBC | Classic MVC CRUD (book management) |\n| **Online** | JSP/Servlet/JNDI/MySQL | E-commerce mall with session/visitor tracking via lifecycle listeners |\n| **Servlet_Test / Session_T** | Servlet/JSP + MySQL | Servlet lifecycle and session attribute storage |\n| **Crawler** | Servlet + JQuery 1.11/3.1 | Web crawler with HTML scraping and image extraction |\n| **Email_Mass** | Servlet | Mass email sending via QQ SMTP |\n| **RobotChat** | JSP + jQuery | Chat UI with Ajax POST; evolved from \"RobotDemo\" into WorkTools |\n| **webserviceTest** | JAX-WS/SOAP | RPC client/server with `RPCClient`/`RPCServer` split |\n| **shiroweb** | Maven, Apache Shiro | Security/authorization demo with `CustomRealm` (MD5-salted passwords), JdbcTemplate |\n| **adaptive-loadbalance** | **Apache Dubbo** | Microservice demo with load balancing |\n| **jdbc-test** | Maven | JDBC connectivity tests |\n| **WorkTools** | Tomcat 8.0.30 | Personal JSP utility tools (code translation/casing conversion via Baidu Translate API, credentials embedded) |\n| **trans_pro** | WebContent + src | Code translation pipeline (string replacement, JSON parsing) |\n| **badGenius** | Maven | JVM experiments (Nashorn, crypto); contains committed `hs_err_pid18756.log` crash artifact |\n\n---\n\n## 3. Embedded Tooling\n\n- **Tomcat 8.0.30** (Dec 2015 distribution) bundled in `WorkTools/`, including the official `docs` and `examples` webapps\n- **Apache Dubbo fork (`tianchi.1.0.0`)** vendored under `adaptive-loadbalance/dubbo-internal/` with modules for config, SPI, remoting, RPC, and serialization\n\n---\n\n## 4. Architecture & Design Patterns\n\n**Application-level patterns:**\n- **MVC** — WebContent (JSP views) + servlet controllers + DAO/POJO models, the dominant pattern across all web projects\n- **Lifecycle-listener architecture** (Online): `ServletContextListener`/`HttpSessionListener` track sessions, persist `Visitor`/`History` records to MySQL\n- **DAO with PreparedStatement** — parameterized SQL in BookSys; some string-concatenated SQL elsewhere\n- **Service Locator** — JNDI DataSource lookup\n- **RPC patterns** — explicit client/server split in webserviceTest; Dubbo's full SPI/extension-driven architecture\n\n**Distributed systems layer (Dubbo fork):**\n- **Extension SPI framework**: `@SPI`, `@Adaptive` annotations with runtime bytecode generation (`AdaptiveClassCodeGenerator` using `MethodHandles`); dual-package bridge for legacy `com.alibaba.dubbo` → `org.apache.dubbo` migration\n- **Protocols, filters, serializers, transports** — all pluggable via runtime discovery\n- **P2P networking** with UDP multicast; multiple transports (HTTP binders, mina NIO)\n- **Adaptive load balancing**: `UserLoadBalance` implementation for Aliyun competition, using port-load-aware `WeightRoundRobin` via `CallbackListener` quota pushes\n\n**JVM/IDE internals studied:**\n- Nashorn scripting engine (IR, dynalink dynamic linking, JONI regex)\n- Eclipse JDT compiler internals (two-phase architecture, null-flow analysis)\n- JDK crypto providers (JCE), JFR/Flight Recorder classes\n\n---\n\n## 5. Security & Quality Observations\n\n| Severity | Finding |\n|----------|---------|\n| **High** | Baidu Translate API credentials committed in plaintext (`WorkTools/WorkTools/`, `trans_pro`) |\n| **Medium** | Hardcoded MySQL credentials (`root`/`123456`) across multiple projects; full Tomcat distribution and IDE caches bloating the repo |\n| **Low** | JVM crash log (`hs_err_pid18756.log`), Tomcat manager access without IP restrictions, MD5-based password hashing in `shiroweb` realm |\n\n---\n\n## Consolidated Verdict\n\nThe repository is a **Chinese developer's comprehensive Java Web study corpus**: approximately 5,500–6,000 lines of source across 14+ mini-projects, a rich 4-layer documentation system (~50+ markdown files), and vendored tooling (Tomcat 8.0.30, Dubbo fork). Its distinctiveness lies in the progression from basics through to distributed systems and JVM internals study, with recurring themes of sessions, DAO/JDBC patterns, security (Shiro), and RPC/load-balancing concepts. The most valuable sub-projects for reference are `webserviceTest` (hand-rolled RPC), `adaptive-loadbalance` (Dubbo architecture), `shiroweb` (security integration), and the `docs/` + `knowDoc/` documentation layers.\n\n**Key takeaway:** This is educational research material — the architecture, documentation, and project evolution (e.g., RobotChat → WorkTools refactoring) reflect a hands-on learner building a personal web development toolkit and knowledge base.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 23,
+ "chunks": 256,
+ "adapted": [
+  "23 chunks of 50000 words split into 256 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "prompt_tokens": 8784804,
+ "completion_tokens": 344103,
+ "calls": 263,
+ "calls_reused": 0,
+ "seconds": 97059.679,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

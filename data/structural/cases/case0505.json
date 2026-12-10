@@ -1,0 +1,25 @@
+{
+ "view_context": "Repository Name: anjuchamantha/EMonitor; Concern: connectivity; Behavior: static; Granularity: high; Components Nature: DBs, network_components, devices, devices, servers; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Back-end Server::Database",
+  "r2": "Internet",
+  "r3": "Wi-Fi Router",
+  "r4": "http://e-monitor.herokuapp.com/",
+  "r5": "EMonitor Device::Power Suply (MicroUSB 5V)",
+  "r6": "EMonitor Device::Temperature & Humidity Sensor",
+  "r7": "EMonitor Device::Barometric Pressure Sensor",
+  "r8": "EMonitor Device::LDR Sensor",
+  "r9": "EMonitor Device::ESP32 Microcontroller::Software Control",
+  "r10": "EMonitor Device::OLED Display"
+ },
+ "generated_entities": {
+  "p1": "Sensor Layer (DHT11, BMP180, LDR)",
+  "p2": "ESP32 Device::Data Acquisition & Processing",
+  "p3": "ESP32 Device::Data Buffer Queue-based Storage",
+  "p4": "ESP32 Device::Network Layer WiFi Management",
+  "p5": "ESP32 Device::Data Formatting XML Generation",
+  "p6": "ESP32 Device::Local Display OLED Interface",
+  "p7": "ESP32 Device::Alert System Email Notifications",
+  "p8": "Backend Server"
+ }
+}

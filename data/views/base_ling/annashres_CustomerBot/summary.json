@@ -1,0 +1,33 @@
+{
+ "summary": "# MAAV-1 Customer Bot — Technical Architecture Summary\n\n## Overview\n\nThe MAAV-1 Customer Bot is a **Microsoft Bot Framework** solution that records notes and insights from customer interactions with Microsoft employees. It is built on a modular architecture with a clear separation of concerns between bot logic, display rendering, and infrastructure.\n\n---\n\n## Core Components\n\n### `bot.js` — Core Bot Logic\nThe central module handling conversation lifecycle, prompts, dialogs, and database interactions. Key responsibilities include:\n\n- Managing **dialogs**: greeting (`/sayHello`), authentication (`/auth`), initial interaction (`/firstRun`), action selection (`/selectAction`), interactive data entry (`/interactiveDataEntry`), batch parsing (`/batchDataEntry`), retrieval (`/fetchConversation`), dashboard (`/viewDashboard`), and help.\n- Interacting with a **SQL Server database** via `sequelize`/`seriate` to store feedback, conversations, and email domain tracking.\n- Using **Fuse.js** for fuzzy matching of company names and contacts.\n- Parsing incoming **email** chains to extract sender, recipient, subject, and customer notes.\n- Detecting **email signatures** and mapping them to template fields.\n- Managing **conversation state** via `session.userData`, `session.conversationData`, and `session.dialogData`.\n\n### `botdisplay.js` — Display Abstraction Layer\nRenders conversation data across multiple formats:\n\n- **Adaptive Cards** — for modern Microsoft Teams and Bot Framework clients\n- **Markdown** — for email and legacy channels\n- **Text** — for simple outputs\n- **Email** — formatted message output\n\nFunctions: `renderCard`, `renderEditableCard`, `renderText`, `renderSummaryCard`, `renderEmailConversation`. Uses `initializeConversationObject` to standardize data.\n\n### `index.js` — Entry Point and Server Bootstrap\nBootstraps the bot, initializes database connections, and configures the hosting environment:\n\n- Runs as a **local REST API server** (via Restify) when in development.\n- Binds to the **Azure Function app connector** in production.\n- Uses `dotenv` for environment variable configuration (`PORT`, `MicrosoftAppId`, `MicrosoftAppPassword`, DB/FB connection strings, `DashboardUrl`).\n- Routes messages to the Bot Framework connector.\n\n### `PostDeployScripts/runGulp.cmd` — Deployment Automation\nAutomated deployment script that:\n\n- Iterates over `wwwroot`, checks for `gulpfile.js` or `package.json`.\n- Installs node modules, runs Gulp tasks.\n- Logs deployment timestamps.\n\n---\n\n## Infrastructure and Hosting\n\n| Layer | Technology |\n|-------|-----------|\n| **Bot Framework** | Microsoft Bot Framework + Bot Builder |\n| **Database** | SQL Server (via Sequelize/seriate) |\n| **Local Dev Server** | Restify |\n| **Azure Hosting** | Azure Functions (via `messages/function.json`) |\n| **Email Channel** | Email parsing and adaptive card generation |\n| **State Management** | `session.*` objects (userData, conversationData, dialogData) |\n| **Search** | Fuse.js (fuzzy matching) |\n\n---\n\n## Multi-Channel Support\n\nThe bot operates across three primary channels:\n\n1. **Emulator** — local testing via the Bot Framework Emulator\n2. **Webchat** — Azure Bot Service\n3. **Email** — inbound/outbound email interactions\n4. **Teams** — implicit via `host.json` and `messages/function.json`\n\n---\n\n## Key Design Patterns\n\n### Dialog/Waterfall Pattern\nMulti-step dialogs are orchestrated using the **Microsoft Bot Builder Dialog/Waterfall** pattern. Key dialogs cover the full interaction lifecycle from greeting through data entry and card rendering.\n\n### Strategy Pattern\nMultiple **rendering strategies** adapt output to channel:\n- Adaptive Cards → modern clients\n- Markdown → email/legacy\n- Text → simple outputs\n\n### Template Pattern\nConversation templates (`getConversationTemplate`, `parseConversationTemplate`) are validated with `isValidTemplate()` and `containsTemplateKeyword()` before processing.\n\n### State Machine Pattern\nConversation state is tracked through `session.dialogData`, `session.userData`, and `session.conversationData`, enabling tracking of PIN existence, interactive mode, company matches, retrieval state, and product selection.\n\n---\n\n## Database Schema (Key Tables)\n\n| Table | Purpose |\n|-------|---------|\n| `app_authcodes` | Login PINs |\n| `customer_emaildomain` | Email domain tracking |\n| `conversationDetails` | Customer conversations |\n| `WeeklyCustomerExperienceReportv13` | Customer data for matching |\n\n---\n\n## Key Dependencies\n\n| Technology | Role |\n|-----------|------|\n| Microsoft Bot Framework | Bot infrastructure and communication |\n| Bot Builder | Dialog management |\n| Sequelize | Database ORM (SQL Server) |\n| Seriate | Database connection pool |\n| Fuse.js | Fuzzy search / company matching |\n| Restify | Local REST API server |\n| dotenv | Environment variable management |\n| Azure Functions | Hosting deployment |\n| Adaptive Cards | Rich message format (Teams/Bot Framework) |\n\n---\n\n## Summary\n\nThe MAAV-1 Customer Bot is a **multi-channel, stateful bot** with a clean separation of concerns. It uses the **Dialog/Waterfall pattern** for structured conversations, a **Strategy Pattern** for multi-format output, and a **State Machine** for managing conversation state. The architecture supports a local development REST server (Restify), Azure Functions hosting, and multiple client channels — making it a scalable solution for tracking and analyzing customer interactions.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 23453,
+ "completion_tokens": 2780,
+ "calls": 2,
+ "seconds": 482.115,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

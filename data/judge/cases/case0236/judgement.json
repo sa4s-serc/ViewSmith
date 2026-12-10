@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean hierarchical layout with descriptive names and role subtitles for each contract, and labeled connectors; minor edge crossings near Token Spender/Oracle Aggregator."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Contains Registry, Core, Token Spender, Oracle Aggregator, Synthetic Aggregator and Opium Proxy Factory with Registry configuration edges. Missing Governance assigned actors setting Registry params and the Position Token -> Core 'get position params' edge; the single OpiumPositionToken is split into Long/Short tokens; Registry -> Opium Proxy Factory 'get addresses' is absent."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform styling, but data-flow directions are reversed relative to the ground truth (Core shown pushing to aggregators/Token Spender rather than them feeding Core), and the ground truth's distinction between config (dashed) and runtime (solid) edges is lost."
+  }
+}

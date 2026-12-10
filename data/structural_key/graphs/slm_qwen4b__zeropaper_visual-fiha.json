@@ -1,0 +1,152 @@
+{
+ "nodes": [
+  "Host",
+  "Layer: Presentation",
+  "Layer: Data Access",
+  "Layer: Business Logic",
+  "Subsystem: Rendering",
+  "Host::Controls Subsystem",
+  "Host::Main Worker",
+  "Host::Main Thread",
+  "Host::BroadcastChannel",
+  "Layer: Presentation::Features",
+  "Layer: Data Access::Inputs Subsystem",
+  "Layer: Business Logic::Scriptables",
+  "Subsystem: Rendering::Canvas Rendering Engine",
+  "Subsystem: Rendering::WebGPU Shaders"
+ ],
+ "entity_nodes": [
+  "Host::Controls Subsystem",
+  "Host::Main Worker",
+  "Host::Main Thread",
+  "Host::BroadcastChannel",
+  "Layer: Presentation::Features",
+  "Layer: Data Access::Inputs Subsystem",
+  "Layer: Business Logic::Scriptables",
+  "Subsystem: Rendering::Canvas Rendering Engine",
+  "Subsystem: Rendering::WebGPU Shaders"
+ ],
+ "grouping_nodes": [
+  "Host",
+  "Layer: Presentation",
+  "Layer: Data Access",
+  "Layer: Business Logic",
+  "Subsystem: Rendering"
+ ],
+ "edges": [
+  [
+   "Host::BroadcastChannel",
+   "Host::Controls Subsystem"
+  ],
+  [
+   "Host::BroadcastChannel",
+   "Host::Main Worker"
+  ],
+  [
+   "Host::Controls Subsystem",
+   "Host::BroadcastChannel"
+  ],
+  [
+   "Host::Controls Subsystem",
+   "Host::Main Thread"
+  ],
+  [
+   "Host::Controls Subsystem",
+   "Host::Main Worker"
+  ],
+  [
+   "Host::Controls Subsystem",
+   "Layer: Presentation::Features"
+  ],
+  [
+   "Host::Controls Subsystem",
+   "Subsystem: Rendering::WebGPU Shaders"
+  ],
+  [
+   "Host::Main Thread",
+   "Host::Controls Subsystem"
+  ],
+  [
+   "Host::Main Thread",
+   "Host::Main Worker"
+  ],
+  [
+   "Host::Main Worker",
+   "Host::BroadcastChannel"
+  ],
+  [
+   "Host::Main Worker",
+   "Host::Controls Subsystem"
+  ],
+  [
+   "Host::Main Worker",
+   "Host::Main Thread"
+  ],
+  [
+   "Host::Main Worker",
+   "Layer: Business Logic::Scriptables"
+  ],
+  [
+   "Layer: Business Logic::Scriptables",
+   "Host::Main Worker"
+  ],
+  [
+   "Layer: Business Logic::Scriptables",
+   "Layer: Data Access::Inputs Subsystem"
+  ],
+  [
+   "Layer: Business Logic::Scriptables",
+   "Layer: Presentation::Features"
+  ],
+  [
+   "Layer: Business Logic::Scriptables",
+   "Subsystem: Rendering::Canvas Rendering Engine"
+  ],
+  [
+   "Layer: Data Access::Inputs Subsystem",
+   "Layer: Business Logic::Scriptables"
+  ],
+  [
+   "Layer: Presentation::Features",
+   "Host::Controls Subsystem"
+  ],
+  [
+   "Layer: Presentation::Features",
+   "Layer: Business Logic::Scriptables"
+  ],
+  [
+   "Layer: Presentation::Features",
+   "Subsystem: Rendering::WebGPU Shaders"
+  ],
+  [
+   "Subsystem: Rendering::Canvas Rendering Engine",
+   "Layer: Business Logic::Scriptables"
+  ],
+  [
+   "Subsystem: Rendering::WebGPU Shaders",
+   "Host::Controls Subsystem"
+  ],
+  [
+   "Subsystem: Rendering::WebGPU Shaders",
+   "Layer: Presentation::Features"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Layer: Presentation": "Layer: Presentation",
+  "Layer: Data Access": "Layer: Data Access",
+  "Layer: Business Logic": "Layer: Business Logic",
+  "Subsystem: Rendering": "Subsystem: Rendering",
+  "Host::Controls Subsystem": "Controls Subsystem",
+  "Host::Main Worker": "Main Worker",
+  "Host::Main Thread": "Main Thread",
+  "Host::BroadcastChannel": "BroadcastChannel",
+  "Layer: Presentation::Features": "Features",
+  "Layer: Data Access::Inputs Subsystem": "Inputs Subsystem",
+  "Layer: Business Logic::Scriptables": "Scriptables",
+  "Subsystem: Rendering::Canvas Rendering Engine": "Canvas Rendering Engine",
+  "Subsystem: Rendering::WebGPU Shaders": "WebGPU Shaders"
+ },
+ "notes": []
+}

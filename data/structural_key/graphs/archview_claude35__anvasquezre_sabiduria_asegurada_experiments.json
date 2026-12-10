@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "Agent Tools",
+  "Chainlit Frontend (app/app.py)",
+  "Langchain Agent (app/agent_utils.py)",
+  "Qdrant Vector DB",
+  "Data Preloader (data_preloader/main.py)",
+  "S3 Storage",
+  "Google Search API",
+  "Agent Tools::Policy Search Tool",
+  "Agent Tools::Web Search Tool",
+  "Agent Tools::Greeting Tool"
+ ],
+ "entity_nodes": [
+  "Chainlit Frontend (app/app.py)",
+  "Langchain Agent (app/agent_utils.py)",
+  "Qdrant Vector DB",
+  "Data Preloader (data_preloader/main.py)",
+  "S3 Storage",
+  "Google Search API",
+  "Agent Tools::Policy Search Tool",
+  "Agent Tools::Web Search Tool",
+  "Agent Tools::Greeting Tool"
+ ],
+ "grouping_nodes": [
+  "Agent Tools"
+ ],
+ "edges": [
+  [
+   "Agent Tools::Policy Search Tool",
+   "Qdrant Vector DB"
+  ],
+  [
+   "Agent Tools::Web Search Tool",
+   "Google Search API"
+  ],
+  [
+   "Chainlit Frontend (app/app.py)",
+   "Langchain Agent (app/agent_utils.py)"
+  ],
+  [
+   "Data Preloader (data_preloader/main.py)",
+   "Qdrant Vector DB"
+  ],
+  [
+   "Google Search API",
+   "Langchain Agent (app/agent_utils.py)"
+  ],
+  [
+   "Langchain Agent (app/agent_utils.py)",
+   "Agent Tools::Greeting Tool"
+  ],
+  [
+   "Langchain Agent (app/agent_utils.py)",
+   "Agent Tools::Policy Search Tool"
+  ],
+  [
+   "Langchain Agent (app/agent_utils.py)",
+   "Agent Tools::Web Search Tool"
+  ],
+  [
+   "Qdrant Vector DB",
+   "Langchain Agent (app/agent_utils.py)"
+  ],
+  [
+   "S3 Storage",
+   "Data Preloader (data_preloader/main.py)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Agent Tools": "Agent Tools",
+  "Chainlit Frontend (app/app.py)": "Chainlit Frontend (app/app.py)",
+  "Langchain Agent (app/agent_utils.py)": "Langchain Agent (app/agent_utils.py)",
+  "Qdrant Vector DB": "Qdrant Vector DB",
+  "Data Preloader (data_preloader/main.py)": "Data Preloader (data_preloader/main.py)",
+  "S3 Storage": "S3 Storage",
+  "Google Search API": "Google Search API",
+  "Agent Tools::Policy Search Tool": "Policy Search Tool",
+  "Agent Tools::Web Search Tool": "Web Search Tool",
+  "Agent Tools::Greeting Tool": "Greeting Tool"
+ },
+ "notes": []
+}

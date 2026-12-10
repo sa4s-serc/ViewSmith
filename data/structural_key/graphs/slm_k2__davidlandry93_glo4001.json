@@ -1,0 +1,113 @@
+{
+ "nodes": [
+  "Student side",
+  "Robot side",
+  "WiFi Network",
+  "Student side::Student Laptop",
+  "Student side::robmob Python Library",
+  "Robot side::Robot onboard computer (Kangaroo)",
+  "Robot side::Kobuki Robot",
+  "Robot side::Potree point cloud viewer",
+  "Robot side::Kobuki ROS Node (robmob.launch)"
+ ],
+ "entity_nodes": [
+  "WiFi Network",
+  "Student side::Student Laptop",
+  "Student side::robmob Python Library",
+  "Robot side::Robot onboard computer (Kangaroo)",
+  "Robot side::Kobuki Robot",
+  "Robot side::Potree point cloud viewer",
+  "Robot side::Kobuki ROS Node (robmob.launch)"
+ ],
+ "grouping_nodes": [
+  "Student side",
+  "Robot side"
+ ],
+ "edges": [
+  [
+   "Robot side::Kobuki ROS Node (robmob.launch)",
+   "Robot side::Kobuki Robot"
+  ],
+  [
+   "Robot side::Kobuki Robot",
+   "Robot side::Kobuki ROS Node (robmob.launch)"
+  ],
+  [
+   "Robot side::Kobuki Robot",
+   "Robot side::Potree point cloud viewer"
+  ],
+  [
+   "Robot side::Kobuki Robot",
+   "Student side::robmob Python Library"
+  ],
+  [
+   "Robot side::Potree point cloud viewer",
+   "Robot side::Kobuki Robot"
+  ],
+  [
+   "Robot side::Potree point cloud viewer",
+   "Student side::robmob Python Library"
+  ],
+  [
+   "Robot side::Robot onboard computer (Kangaroo)",
+   "Student side::robmob Python Library"
+  ],
+  [
+   "Robot side::Robot onboard computer (Kangaroo)",
+   "WiFi Network"
+  ],
+  [
+   "Student side::Student Laptop",
+   "Student side::robmob Python Library"
+  ],
+  [
+   "Student side::Student Laptop",
+   "WiFi Network"
+  ],
+  [
+   "Student side::robmob Python Library",
+   "Robot side::Kobuki Robot"
+  ],
+  [
+   "Student side::robmob Python Library",
+   "Robot side::Potree point cloud viewer"
+  ],
+  [
+   "Student side::robmob Python Library",
+   "Robot side::Robot onboard computer (Kangaroo)"
+  ],
+  [
+   "Student side::robmob Python Library",
+   "Student side::Student Laptop"
+  ],
+  [
+   "Student side::robmob Python Library",
+   "WiFi Network"
+  ],
+  [
+   "WiFi Network",
+   "Robot side::Robot onboard computer (Kangaroo)"
+  ],
+  [
+   "WiFi Network",
+   "Student side::Student Laptop"
+  ],
+  [
+   "WiFi Network",
+   "Student side::robmob Python Library"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Student side": "Student side",
+  "Robot side": "Robot side",
+  "WiFi Network": "WiFi Network",
+  "Student side::Student Laptop": "Student Laptop",
+  "Student side::robmob Python Library": "robmob Python Library",
+  "Robot side::Robot onboard computer (Kangaroo)": "Robot onboard computer (Kangaroo)",
+  "Robot side::Kobuki Robot": "Kobuki Robot",
+  "Robot side::Potree point cloud viewer": "Potree point cloud viewer",
+  "Robot side::Kobuki ROS Node (robmob.launch)": "Kobuki ROS Node (robmob.launch)"
+ },
+ "notes": []
+}

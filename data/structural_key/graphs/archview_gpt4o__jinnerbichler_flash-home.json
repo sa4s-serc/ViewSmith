@@ -1,0 +1,119 @@
+{
+ "nodes": [
+  "Smart Coffee System",
+  "Smart Coffee System::Coffee Machine Client",
+  "Smart Coffee System::Flash Servers",
+  "Dockerized Environment",
+  "Smart Coffee System::Home Assistant",
+  "Smart Coffee System::Coffee Machine Client::Coffee Client",
+  "Smart Coffee System::Coffee Machine Client::Config",
+  "Smart Coffee System::Flash Servers::Coffee Flash Server",
+  "Smart Coffee System::Flash Servers::Provider Flash Server",
+  "Smart Coffee System::Private IOTA Testnet",
+  "MQTT",
+  "Dockerized Environment::Docker Compose",
+  "Dockerized Environment::Fabric Deployment",
+  "MongoDB Instances",
+  "Monitoring"
+ ],
+ "entity_nodes": [
+  "Smart Coffee System::Home Assistant",
+  "Smart Coffee System::Coffee Machine Client::Coffee Client",
+  "Smart Coffee System::Coffee Machine Client::Config",
+  "Smart Coffee System::Flash Servers::Coffee Flash Server",
+  "Smart Coffee System::Flash Servers::Provider Flash Server",
+  "Smart Coffee System::Private IOTA Testnet",
+  "MQTT",
+  "Dockerized Environment::Docker Compose",
+  "Dockerized Environment::Fabric Deployment",
+  "MongoDB Instances",
+  "Monitoring"
+ ],
+ "grouping_nodes": [
+  "Smart Coffee System",
+  "Smart Coffee System::Coffee Machine Client",
+  "Smart Coffee System::Flash Servers",
+  "Dockerized Environment"
+ ],
+ "edges": [
+  [
+   "Dockerized Environment::Docker Compose",
+   "MongoDB Instances"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Monitoring"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Smart Coffee System::Coffee Machine Client::Coffee Client"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Smart Coffee System::Flash Servers::Coffee Flash Server"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Smart Coffee System::Flash Servers::Provider Flash Server"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Smart Coffee System::Home Assistant"
+  ],
+  [
+   "Dockerized Environment::Docker Compose",
+   "Smart Coffee System::Private IOTA Testnet"
+  ],
+  [
+   "Dockerized Environment::Fabric Deployment",
+   "Dockerized Environment::Docker Compose"
+  ],
+  [
+   "MQTT",
+   "Smart Coffee System::Coffee Machine Client::Coffee Client"
+  ],
+  [
+   "Smart Coffee System::Coffee Machine Client::Coffee Client",
+   "Smart Coffee System::Flash Servers::Coffee Flash Server"
+  ],
+  [
+   "Smart Coffee System::Flash Servers::Coffee Flash Server",
+   "Smart Coffee System::Flash Servers::Provider Flash Server"
+  ],
+  [
+   "Smart Coffee System::Flash Servers::Coffee Flash Server",
+   "Smart Coffee System::Private IOTA Testnet"
+  ],
+  [
+   "Smart Coffee System::Flash Servers::Provider Flash Server",
+   "Smart Coffee System::Private IOTA Testnet"
+  ],
+  [
+   "Smart Coffee System::Home Assistant",
+   "MQTT"
+  ],
+  [
+   "Smart Coffee System::Home Assistant",
+   "Smart Coffee System::Flash Servers::Coffee Flash Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Smart Coffee System": "Smart Coffee System",
+  "Smart Coffee System::Coffee Machine Client": "Coffee Machine Client",
+  "Smart Coffee System::Flash Servers": "Flash Servers",
+  "Dockerized Environment": "Dockerized Environment",
+  "Smart Coffee System::Home Assistant": "Home Assistant",
+  "Smart Coffee System::Coffee Machine Client::Coffee Client": "Coffee Client",
+  "Smart Coffee System::Coffee Machine Client::Config": "Config",
+  "Smart Coffee System::Flash Servers::Coffee Flash Server": "Coffee Flash Server",
+  "Smart Coffee System::Flash Servers::Provider Flash Server": "Provider Flash Server",
+  "Smart Coffee System::Private IOTA Testnet": "Private IOTA Testnet",
+  "MQTT": "MQTT",
+  "Dockerized Environment::Docker Compose": "Docker Compose",
+  "Dockerized Environment::Fabric Deployment": "Fabric Deployment",
+  "MongoDB Instances": "MongoDB Instances",
+  "Monitoring": "Monitoring"
+ },
+ "notes": []
+}

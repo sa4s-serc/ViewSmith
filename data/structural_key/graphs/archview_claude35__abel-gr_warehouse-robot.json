@@ -1,0 +1,93 @@
+{
+ "nodes": [
+  "Unity Environment",
+  "CoppeliaSim Environment",
+  "Web Interface",
+  "Unity Environment::Warehouse Elements (Drop Zone, Shelves, Robot)",
+  "Unity Environment::MonoBehaviour Scripts",
+  "Unity Environment::Transforms & Colliders",
+  "CoppeliaSim Environment::Remote API (sim.py)",
+  "CoppeliaSim Environment::Robot Control (robot.py)",
+  "CoppeliaSim Environment::Inverse Kinematics (cinematica_inversa.ipynb)",
+  "CoppeliaSim Environment::OCR Pipeline (OCR_Lite.py)",
+  "Web Interface::User Interface",
+  "Web Interface::Speech-to-Text (Cloud Functions)",
+  "Web Interface::Audio Recording (recorderjs)"
+ ],
+ "entity_nodes": [
+  "Unity Environment::Warehouse Elements (Drop Zone, Shelves, Robot)",
+  "Unity Environment::MonoBehaviour Scripts",
+  "Unity Environment::Transforms & Colliders",
+  "CoppeliaSim Environment::Remote API (sim.py)",
+  "CoppeliaSim Environment::Robot Control (robot.py)",
+  "CoppeliaSim Environment::Inverse Kinematics (cinematica_inversa.ipynb)",
+  "CoppeliaSim Environment::OCR Pipeline (OCR_Lite.py)",
+  "Web Interface::User Interface",
+  "Web Interface::Speech-to-Text (Cloud Functions)",
+  "Web Interface::Audio Recording (recorderjs)"
+ ],
+ "grouping_nodes": [
+  "Unity Environment",
+  "CoppeliaSim Environment",
+  "Web Interface"
+ ],
+ "edges": [
+  [
+   "CoppeliaSim Environment::Remote API (sim.py)",
+   "CoppeliaSim Environment::Robot Control (robot.py)"
+  ],
+  [
+   "CoppeliaSim Environment::Robot Control (robot.py)",
+   "CoppeliaSim Environment::Inverse Kinematics (cinematica_inversa.ipynb)"
+  ],
+  [
+   "CoppeliaSim Environment::Robot Control (robot.py)",
+   "CoppeliaSim Environment::OCR Pipeline (OCR_Lite.py)"
+  ],
+  [
+   "CoppeliaSim Environment::Robot Control (robot.py)",
+   "Unity Environment::Transforms & Colliders"
+  ],
+  [
+   "Unity Environment::MonoBehaviour Scripts",
+   "Unity Environment::Transforms & Colliders"
+  ],
+  [
+   "Unity Environment::Transforms & Colliders",
+   "CoppeliaSim Environment::Remote API (sim.py)"
+  ],
+  [
+   "Unity Environment::Warehouse Elements (Drop Zone, Shelves, Robot)",
+   "Unity Environment::Transforms & Colliders"
+  ],
+  [
+   "Web Interface::Audio Recording (recorderjs)",
+   "Web Interface::Speech-to-Text (Cloud Functions)"
+  ],
+  [
+   "Web Interface::Speech-to-Text (Cloud Functions)",
+   "CoppeliaSim Environment::Robot Control (robot.py)"
+  ],
+  [
+   "Web Interface::User Interface",
+   "Web Interface::Audio Recording (recorderjs)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Unity Environment": "Unity Environment",
+  "CoppeliaSim Environment": "CoppeliaSim Environment",
+  "Web Interface": "Web Interface",
+  "Unity Environment::Warehouse Elements (Drop Zone, Shelves, Robot)": "Warehouse Elements (Drop Zone, Shelves, Robot)",
+  "Unity Environment::MonoBehaviour Scripts": "MonoBehaviour Scripts",
+  "Unity Environment::Transforms & Colliders": "Transforms & Colliders",
+  "CoppeliaSim Environment::Remote API (sim.py)": "Remote API (sim.py)",
+  "CoppeliaSim Environment::Robot Control (robot.py)": "Robot Control (robot.py)",
+  "CoppeliaSim Environment::Inverse Kinematics (cinematica_inversa.ipynb)": "Inverse Kinematics (cinematica_inversa.ipynb)",
+  "CoppeliaSim Environment::OCR Pipeline (OCR_Lite.py)": "OCR Pipeline (OCR_Lite.py)",
+  "Web Interface::User Interface": "User Interface",
+  "Web Interface::Speech-to-Text (Cloud Functions)": "Speech-to-Text (Cloud Functions)",
+  "Web Interface::Audio Recording (recorderjs)": "Audio Recording (recorderjs)"
+ },
+ "notes": []
+}

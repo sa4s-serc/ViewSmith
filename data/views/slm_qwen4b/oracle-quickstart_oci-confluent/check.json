@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 12,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V1 dropped containment arrow 'Oracle Cloud Infrastructure (OCI)' -hosts-> 'Virtual Cloud Network (VCN)'",
+  "V1 dropped containment arrow 'Virtual Cloud Network (VCN)' -contains-> 'Subnet'",
+  "V1 dropped containment arrow 'Subnet' -hosts-> 'Broker Instance'",
+  "V1 dropped containment arrow 'Subnet' -hosts-> 'ZooKeeper Instance'",
+  "V1 dropped containment arrow 'Subnet' -hosts-> 'Schema Registry Instance'",
+  "V1 dropped containment arrow 'Subnet' -hosts-> 'Connect Instance'",
+  "V1 dropped containment arrow 'Subnet' -hosts-> 'KSQL Service'"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "key": "hotshot07_distributed_systems",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 12,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 13,
+ "summary_seconds": 14544.827,
+ "summary_prompt_tokens": 404281,
+ "summary_completion_tokens": 18579,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7418.081,
+ "codegen_prompt_tokens": 60799,
+ "codegen_completion_tokens": 3282,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hotshot07_distributed_systems/attempt_1.py\", line 1, in <module>\n    from diagrams import Block, Cluster, Diagram\nImportError: cannot import name 'Block' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19428,
+   "completion_tokens": 831,
+   "seconds": 3295.654
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hotshot07_distributed_systems/attempt_2.py\", line 18\n    Cluster(\"Infrastructure & Orchestration\"):\n                                             ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20431,
+   "completion_tokens": 1391,
+   "seconds": 2371.793
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/hotshot07_distributed_systems/attempt_3.py\", line 15\n    Cluster(\"Client Layer\"):\n                           ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20940,
+   "completion_tokens": 1060,
+   "seconds": 1750.634
+  }
+ ]
+}

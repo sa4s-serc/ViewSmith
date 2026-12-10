@@ -1,0 +1,72 @@
+{
+ "key": "ShiftLeftSecurity_traceleft",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 107,
+ "summary_chunks": 523,
+ "summary_adapted": [
+  "107 chunks of 50000 words split into 523 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 536,
+ "summary_seconds": 67011.551,
+ "summary_prompt_tokens": 20281668,
+ "summary_completion_tokens": 713878,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4932.065,
+ "codegen_prompt_tokens": 62132,
+ "codegen_completion_tokens": 4347,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ShiftLeftSecurity_traceleft/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem import language\nImportError: cannot import name 'language' from 'diagrams.onprem' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/__init__.py)\n",
+   "prompt_tokens": 19528,
+   "completion_tokens": 1615,
+   "seconds": 2214.145
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ShiftLeftSecurity_traceleft/attempt_2.py\", line 1, in <module>\n    from diagrams import Cluster, Diagram, Linear, Box, Graph\nImportError: cannot import name 'Linear' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21314,
+   "completion_tokens": 1589,
+   "seconds": 1711.114
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/ShiftLeftSecurity_traceleft/attempt_3.py\", line 3, in <module>\n    from diagrams.saas.cloud import GoogleCloud\nModuleNotFoundError: No module named 'diagrams.saas.cloud'\n",
+   "prompt_tokens": 21290,
+   "completion_tokens": 1143,
+   "seconds": 1006.806
+  }
+ ]
+}

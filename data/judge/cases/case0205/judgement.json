@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components and actor are labeled with readable UML stereotypes, but some edge labels are truncated ('sets FN H'), 'ffunc.c' is a file labeled as a function, postError/postProfile are unconnected, and the curved edge from nginx to ffunc crosses other edges."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures nginx forwarding via FastCGI with FN_HANDLER to the ffunc service, matching the ground truth core idea, but the Location Directives, the fastcgi_param FN_HANDLER call_function_a/b config notes, and the 'Call Function' links to call_function_a/b are missing; User, pthread, FFCGI, Apache httpd and specific endpoint functions are extra."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform UML component style with dashed dependencies, and the nginx -> ffunc direction aligns with the ground truth, but nginx is shown as an external service rather than the containing server with location directives, and handler functions differ from the ground truth's call_function_a/b mapping."
+  }
+}

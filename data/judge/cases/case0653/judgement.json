@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Recognizable labeled icons (Kafka Cluster, Flink Processor, Elasticsearch, REST API Server, Frontend Visualization), but arrows are unlabeled and the lines around Kubernetes/Tweet Collector are tangled and ambiguous. Kubernetes uses an Azure container-upload icon rather than the Kubernetes logo, and some lines have no arrowheads."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes Tweet Collector, Kafka, Flink, Elasticsearch, Spring REST API and Angular frontend. Missing the Twitter streaming source, Kibana with its geographical heat map, the Parse/Filter/Transform role of Flink, and edge labels (Streaming, Tweet, query, RESTful API). It does not show that Kubernetes hosts both the collector and the Spring Boot service."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon style is fairly uniform. The main pipeline (collector -> Kafka -> Flink -> Elasticsearch -> REST API -> Angular) matches the ground truth, but Kubernetes is drawn as a peer node with odd links rather than as the container for the collector and API, and the two-way query and REST interactions are reduced to one-way arrows."
+  }
+}

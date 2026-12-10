@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Ingestion",
+  "Backend::Services",
+  "Backend::Analytics",
+  "Infrastructure Management",
+  "User",
+  "Frontend::CDN",
+  "Frontend::Next.js Frontend",
+  "Backend::Ingestion::RSS Feed Parser",
+  "Backend::Ingestion::Article Storage",
+  "Backend::Ingestion::Image Processor",
+  "Backend::Ingestion::Metadata Storage",
+  "Backend::Services::API Gateway",
+  "Backend::Services::GraphQL API",
+  "Backend::Services::Redis Cache",
+  "Backend::Analytics::User Interaction",
+  "Backend::Analytics::Data Firehose",
+  "Infrastructure Management::IaC",
+  "Infrastructure Management::CI/CD Pipeline"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend::CDN",
+  "Frontend::Next.js Frontend",
+  "Backend::Ingestion::RSS Feed Parser",
+  "Backend::Ingestion::Article Storage",
+  "Backend::Ingestion::Image Processor",
+  "Backend::Ingestion::Metadata Storage",
+  "Backend::Services::API Gateway",
+  "Backend::Services::GraphQL API",
+  "Backend::Services::Redis Cache",
+  "Backend::Analytics::User Interaction",
+  "Backend::Analytics::Data Firehose",
+  "Infrastructure Management::IaC",
+  "Infrastructure Management::CI/CD Pipeline"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Ingestion",
+  "Backend::Services",
+  "Backend::Analytics",
+  "Infrastructure Management"
+ ],
+ "edges": [
+  [
+   "Backend::Analytics::User Interaction",
+   "Backend::Analytics::Data Firehose"
+  ],
+  [
+   "Backend::Ingestion::Article Storage",
+   "Frontend::CDN"
+  ],
+  [
+   "Backend::Ingestion::Image Processor",
+   "Backend::Ingestion::Metadata Storage"
+  ],
+  [
+   "Backend::Ingestion::Metadata Storage",
+   "Frontend::CDN"
+  ],
+  [
+   "Backend::Ingestion::RSS Feed Parser",
+   "Backend::Ingestion::Article Storage"
+  ],
+  [
+   "Backend::Services::API Gateway",
+   "Backend::Services::GraphQL API"
+  ],
+  [
+   "Backend::Services::GraphQL API",
+   "Backend::Services::Redis Cache"
+  ],
+  [
+   "Backend::Services::GraphQL API",
+   "Frontend::CDN"
+  ],
+  [
+   "Frontend::CDN",
+   "Backend::Services::API Gateway"
+  ],
+  [
+   "Frontend::CDN",
+   "Frontend::Next.js Frontend"
+  ],
+  [
+   "User",
+   "Frontend::CDN"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend": "Backend",
+  "Backend::Ingestion": "Ingestion",
+  "Backend::Services": "Services",
+  "Backend::Analytics": "Analytics",
+  "Infrastructure Management": "Infrastructure Management",
+  "User": "User",
+  "Frontend::CDN": "CDN",
+  "Frontend::Next.js Frontend": "Next.js Frontend",
+  "Backend::Ingestion::RSS Feed Parser": "RSS Feed Parser",
+  "Backend::Ingestion::Article Storage": "Article Storage",
+  "Backend::Ingestion::Image Processor": "Image Processor",
+  "Backend::Ingestion::Metadata Storage": "Metadata Storage",
+  "Backend::Services::API Gateway": "API Gateway",
+  "Backend::Services::GraphQL API": "GraphQL API",
+  "Backend::Services::Redis Cache": "Redis Cache",
+  "Backend::Analytics::User Interaction": "User Interaction",
+  "Backend::Analytics::Data Firehose": "Data Firehose",
+  "Infrastructure Management::IaC": "IaC",
+  "Infrastructure Management::CI/CD Pipeline": "CI/CD Pipeline"
+ },
+ "notes": []
+}

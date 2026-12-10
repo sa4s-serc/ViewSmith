@@ -1,0 +1,33 @@
+{
+ "summary": "# Banias Frontend: Event Ingestion Pipeline Overview\n\n## Introduction\n\nThe `frontend/` directory of the Banias repository implements an **event ingestion pipeline** for the `doitintl/banias` project. It receives events from upstream clients and publishes them to Google Pub/Sub for further processing. This document provides a cohesive overview of the key components, architecture, and design patterns that power the frontend.\n\n---\n\n## Core Architecture\n\nThe system follows an **event-driven architecture** where a front-end client sends an HTTP request, which is then processed by a collector and published to Pub/Sub. The backend (Dataflow) reads from Pub/Sub to process events into BigQuery. This pipeline pattern ensures a scalable, decoupled architecture.\n\nThe system relies entirely on **Google Cloud Platform** services — Pub/Sub, BigQuery, Cloud Storage, Kubernetes, and Prometheus — to form a complete, scalable analytics pipeline.\n\n---\n\n## Key Components\n\n### 1. HTTP Service (`frontend/main.go`)\n\nThe main entry point, initialized by the `Collector`. It sets up:\n\n- **`/track`** — REST endpoint for event submission\n- **`/`** — Health check endpoint\n- **Logging** and **Prometheus/Stackdriver exporters** for metrics\n\nIt orchestrates the entire pipeline by initializing and connecting all subsystems.\n\n### 2. Event Collector (`frontend/collector/collector.go`)\n\nThe core event processing logic. The `Collect()` method:\n\n- Parses incoming JSON requests to extract `sender_id` and event `type` and `payload`\n- Validates the event structure, rejecting malformed requests\n- Publishes valid events to Google Pub/Sub\n- Uses **`sync.Pool`** for event messages to minimize allocation overhead\n- Registers **OpenCensus metrics** for request counts and latencies\n\nThe collector implements a **Dataflow `DoFn` (MapEvents) pattern**, transforming raw data into BigQuery-friendly `TableRow` objects.\n\n### 3. Data Model (`frontend/types/types.go`)\n\nDefines core data structures:\n\n- `TrackRequest` — incoming event payload\n- `Event` — contains `type` and `payload`\n- `EventMsg` — the primary data container for the pipeline\n- `Error` — error reporting\n- `Type` — event type enumeration\n\nAll structs support JSON marshaling/unmarshaling via **`ffjson`**, a custom JSON library offering high-performance serialization far exceeding standard `encoding/json`.\n\n### 4. Publisher (`frontend/publisher/publisher.go`)\n\nManages the Pub/Sub client and message flow:\n\n- Uses a **`pool.GoPool`** for concurrent message publishing\n- Implements **batch processing** — messages are grouped and published when a batch is full or a timer fires\n- Tracks **publish success/failure metrics**\n\nThis batching mechanism reduces the number of Pub/Sub publish calls, improving throughput and efficiency.\n\n### 5. Configuration (`frontend/config/config.go`)\n\nCentralizes configuration using **Viper**:\n\n- `ProjectID`, topic, ports, and scaling parameters\n- Reads from **environment variables** and a config file\n\n### 6. Monitoring & Deployment (`frontend/deploy/`)\n\nIncludes **Kubernetes deployments, services, and metrics endpoints**, with:\n\n- **Autoscaling** for production\n- **Monitoring** and **ingress** for a managed deployment\n\n---\n\n## Notable Design Patterns\n\n| Pattern | Description |\n|---|---|\n| **Dataflow Transformation** | The collector implements `DoFn` (MapEvents) to transform raw data into BigQuery `TableRow` objects |\n| **Pipeline Pattern** | Events flow: `Client → HTTP → Collector → Pub/Sub → Dataflow → BigQuery`, with error handling for failed events |\n| **Batch Processing** | Publisher groups messages to minimize Pub/Sub calls and improve throughput |\n\n---\n\n## Conclusion\n\nThe Banias frontend is a high-performance, cloud-native event ingestion pipeline that serves as the primary entry point for the analytics system. Key strengths include the use of `ffjson` for custom JSON serialization, modular separation of concerns, configurable batch processing, and a robust Pub/Sub-based pipeline architecture that supports a complete GCP analytics pipeline.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 33466,
+ "completion_tokens": 2028,
+ "calls": 2,
+ "seconds": 356.153,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

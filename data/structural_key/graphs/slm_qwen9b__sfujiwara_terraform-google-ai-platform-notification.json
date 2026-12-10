@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Cloud Functions",
+  "Pub/Sub Log Topic",
+  "AI Platform",
+  "Log Sink",
+  "External Recipients",
+  "Notification Subscribers"
+ ],
+ "entity_nodes": [
+  "Cloud Functions",
+  "Pub/Sub Log Topic",
+  "AI Platform",
+  "Log Sink",
+  "External Recipients",
+  "Notification Subscribers"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AI Platform",
+   "Log Sink"
+  ],
+  [
+   "Cloud Functions",
+   "AI Platform"
+  ],
+  [
+   "Cloud Functions",
+   "Notification Subscribers"
+  ],
+  [
+   "Log Sink",
+   "Pub/Sub Log Topic"
+  ],
+  [
+   "Notification Subscribers",
+   "External Recipients"
+  ],
+  [
+   "Pub/Sub Log Topic",
+   "Cloud Functions"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Functions": "Cloud Functions",
+  "Pub/Sub Log Topic": "Pub/Sub Log Topic",
+  "AI Platform": "AI Platform",
+  "Log Sink": "Log Sink",
+  "External Recipients": "External Recipients",
+  "Notification Subscribers": "Notification Subscribers"
+ },
+ "notes": []
+}

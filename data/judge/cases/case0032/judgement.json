@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The right half is a tangle of long, crossing, bent 'uses' edges with labels floating far from their lines, making it impossible to tell which component uses which; the Web Browser and RPC Gateway are disconnected from the backend chain, and some labels are truncated ('get-assertion,...', '(u2f.Auth')."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows sys-usb with two CTAP HID tokens connected via CTAPHID to a backend, a dom0 qrexec policy enforcement channel carrying ctap.GetInfo/ClientPin/u2f.Register/u2f.Authenticate, and two qubes (work, personal) each with a HID-emulation frontend and a browser CTAP client. The generated diagram omits the HID tokens, the frontend HID emulation components, the personal qube, the listed RPC calls and CTAPHID links, and adds unrelated elements (syslog, Python library, debug configuration, qubesctap library)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform (rounded boxes, grouped domains, same connector style), and there is partial semantic overlap (sys-usb backend domain, frontend work qube, browser, qrexec), but the structure diverges from the ground truth's symmetric token-backend-policy-frontend-browser flow."
+  }
+}

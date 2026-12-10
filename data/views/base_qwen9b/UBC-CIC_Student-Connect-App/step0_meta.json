@@ -1,0 +1,71 @@
+{
+ "key": "UBC-CIC_Student-Connect-App",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 14593.723,
+ "summary_prompt_tokens": 90169,
+ "summary_completion_tokens": 5327,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6865.938,
+ "codegen_prompt_tokens": 60662,
+ "codegen_completion_tokens": 2659,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_1.py\", line 58\n    User -- \"Uses\" --> ReactApp\n                    ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19542,
+   "completion_tokens": 887,
+   "seconds": 3363.239
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_2.py\", line 59\n    User -- \"Uses\" --> ReactApp\n                    ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20552,
+   "completion_tokens": 903,
+   "seconds": 1933.106
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_3.py\", line 60\n    User -- \"Uses\" --> ReactApp\n                    ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20568,
+   "completion_tokens": 869,
+   "seconds": 1569.593
+  }
+ ]
+}

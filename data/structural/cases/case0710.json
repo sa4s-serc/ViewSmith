@@ -1,0 +1,34 @@
+{
+ "view_context": "Repository Name: tarhses/esp-alarm-clock; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: packages; Connectors Nature: control_flow; Architecture Scope: entire; Architectural Styles: event-driven; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Network (net.c)",
+  "r2": "Potentiometers (pot.c)",
+  "r3": "Alarm (alarm.c)",
+  "r4": "Event queue",
+  "r5": "Sound (sound.c)",
+  "r6": "Display (display.c)"
+ },
+ "generated_entities": {
+  "p1": "ESP Alarm Clock [Main Application]",
+  "p2": "Display Subsystem [IL033 e-Paper + SPI]",
+  "p3": "Timekeeping [SNTP + WiFi]",
+  "p4": "WiFi Connectivity [Auto-Reconnect + NTP]",
+  "p5": "Alarm System [Potentiometer + Button]",
+  "p6": "Audio Playback [MP3 + I2S]",
+  "p7": "Potentiometer [ADC + NVS]",
+  "p8": "SD Card Storage [JSON + PCM]",
+  "p9": "FreeRTOS Logic [Task Isolation + Queues]",
+  "p10": "main.c [Application Entry]",
+  "p11": "CMakeLists [Build System]",
+  "p12": "alarm.c/h [Core Control]",
+  "p13": "display.c/h [Render Task]",
+  "p14": "epd.c/h [SPI Driver]",
+  "p15": "image.c/h [Image Abstraction]",
+  "p16": "images.c/h [External Assets]",
+  "p17": "network.c/h [WiFi + SNTP]",
+  "p18": "pot.c/h [ADC + NVS]",
+  "p19": "sound.c/h [I2S Audio]",
+  "p20": "storage.c/h [NVS + SD]",
+  "p21": "scripts/encode_images.py [Image Generation]"
+ }
+}

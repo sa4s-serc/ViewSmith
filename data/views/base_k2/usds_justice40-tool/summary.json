@@ -1,0 +1,36 @@
+{
+ "summary": "# USDS Justice40 Tool (usds_justice40-tool) — Comprehensive Repository Analysis\n\n## Repository Overview\n\nThe **Justice40 Climate and Economic Justice Screening Tool (CEJST)** identifies overburdened/disadvantaged communities (DACs) in the US for benefit allocation under the Justice40 initiative. This is the **v1.0 implementation** (superseded by v2.0 at `DOI-DO/j40-cejst-2`). The repository follows a **multi-layer architecture**: Python ETL data pipeline → AWS S3 data warehouse → map tile generation → Gatsby/React web client, entirely open-sourced under CC0 1.0 with bilingual (EN/ES) documentation.\n\n---\n\n## Core Architecture\n\n### Frontend (Gatsby + React/TypeScript)\n- **Gatsby 3+ React/TypeScript** app using **USWDS** (`@trussworks/react-uswds`) design system, **React Intl + `gatsby-plugin-intl`** for EN/ES localization (extraction/translation workflow scripts in `client/src/intl/`)\n- **Map component**: MapLibre GL JS (migrated from OpenLayers per ADR 0007, avoiding Mapbox's 2022 license change) with vector tile rendering; `mapbox-gl`→`maplibre` aliased in webpack config\n- **Pages**: Home/Explore (map + side panel), Methodology, About, Contact, FAQ, Downloads, Public Engagement, Previous Versions, Technical Support (\"Coming Soon!\")\n- **Side panel** (`AreaDetail.tsx`): displays tract indicators grouped into 8 burden categories (climate change, clean energy, health burdens, housing, legacy pollution, clean transportation, water/wastewater, workforce development), with territory-specific handling for Puerto Rico and Island Areas (different data sources per territory)\n- **Prioritization messaging**: `PrioritizationCopy` and `PrioritizationCopy2` implement a **spreadsheet-driven truth table** as hard-coded nested if/else branches (documented mapping to \"Indicators for UI and BE Signals\" spreadsheet rows)\n- **Feature flags**: URL-param-based (`?flags=1,2,3`) via `FlagContext` provider for rolling out in-progress features (fullscreen, tribal layer)\n- **Testing**: Extensive Jest snapshot tests per page/component (including `LocalizedComponent` i18n test helper and base64 image mocks); Cypress/Gherkin E2E tests with cypress-axe accessibility checks\n\n### Data Pipeline (Python + Poetry)\n- **CLI entry point** (`data_pipeline/application.py`): commands for `score-full-run`, `etl-run`, `generate-map-tiles`, `census-data-download`, plus a `first_run.txt`-guarded orchestrator\n- **ETL architecture**: Template Method pattern — `ExtractTransformLoad` base class (`etl/base.py`) with `extract()`/`transform()`/`validate()`/`load()` lifecycle; declarative YAML configs (`datasets.yml`) drive field names/types; `DATASET_LIST` registry + importlib instantiation\n- **~20 data sources** in `etl/sources/`, each self-contained (`COLUMNS_TO_KEEP` output schema → standardized 11-digit GEOID10 tract CSVs), including Census ACS 2019 (largest module, with neighbor/county/state spatial imputation for missing income/college data — flagged O(n²) TODO), decennial census (Island Areas), EJSCREEN, CDC PLACES/SVI/life expectancy, FEMA NRI (agricultural-value clipping fix), HUD, HOLC redlining, FUDS, tribal lands\n- **Scoring engine** (`score/`): `ScoreNarwhal.add_columns()` evaluates 8 environmental factors (climate, energy, transportation, housing, pollution, water, health, workforce); a tract qualifies if **any** factor's threshold is met AND low-income (<200% FPL, imputed/adjusted); plus **donut-hole logic** (neighboring DAC tracts with adjacency-based eligibility) and tribal-land DAC inclusion\n- **Tile generation** (`tile/generate.py`): tippecanoe-based MBTiles/MVT for high-zoom (5–11) and low-zoom (0–7) score layers + tribal layer\n- **Testing**: snapshot-driven via `pytest-snapshot` with pickle fixtures; shared base `TestETL` class reducing duplication across ~15 source tests; boolean-fake helpers for float-encoded flags\n\n### DevOps & Infrastructure\n- **CI/CD**: GitHub Actions workflows for scoring, tile deployment, client deployment, CodeQL\n- **AWS**: S3 buckets (`justice40-data`, website bucket), CloudFront CDN (two distributions), S3 bucket versioning for rollback safety\n- **Docker Compose**: orchestrates pipeline, score server, website; data-serve via simple Node http-server\n- **Configuration**: dynaconf (`settings.toml`, env-based), Poetry dependencies, USWDS theme overrides in SCSS modules with committed `.d.ts` type declarations\n\n---\n\n## Key Architectural Patterns\n\n| Pattern | Evidence |\n|---|---|\n| **Template Method (ETL lifecycle)** | Base `ExtractTransformLoad` with per-source overrides |\n| **Config-driven** | YAML schemas, `field_names.py` constants, settings-based URLs with AWS fallback |\n| **Snapshot testing (dual)** | Jest DOM snapshots + `pytest-snapshot` dataframe fixtures |\n| **Copy as constants + i18n** | All UI strings in `data/copy/*` via `defineMessages`; EN source of truth, ES translation pipeline with diff script |\n| **Data-driven content** | Methodology indicators, FAQ answers, engagement events as data modules |\n| **ADR governance** | 9 ADRs documenting MapLibre, Gatsby, Nominatim, hosting, ADR process evolution to GitHub boards |\n| **Bisection debugging** | Notebooks tracing pipeline stages to isolate data defects (e.g., impervious-surface flag off-by-4 error across tract CSV → tile → GeoJSON stages) |\n\n---\n\n## Notable Design Decisions & Defects\n\n- **ADR decisions**: MapLibre GL JS 1.15 (performance: 200k+ features), Nominatim geocoding (~40-50% accuracy accepted for free/open-source use), Geoplatform.gov hosting, open-source mandate\n- **Known code quality issues**: \n  - Hard-coded thresholds duplicated across L/M/Narwhal scores (\"streamline field name strings\" TODO)\n  - Spreadsheet-mirrored truth tables with heavy inline comments\n  - Data bugs: `new Date(2022, 2, 31)` normalizes to April 1 in event data; methodology copy-paste errors (e.g., `green-space` describes housing); duplicate constant names; O(n²) imputation\n  - Stale comments/`__init__.py` files; notebooks with personal absolute paths\n- **Methodology governance**: 19-step documented change process; rollback plan via S3 versioning\n\n---\n\n## Data Flow Summary\n\n```\nRaw sources (Census, FEMA NRI, EJSCREEN, etc.)\n  → ETL sources (standardized usa.csv per dataset)\n  → ScoreNarwhal (percentiles, 8 factors, donut holes, tribal) \n  → Tract-level CSVs + GeoJSON tiles (tippecanoe)\n  → S3 (versioned) + CloudFront CDN\n  → Gatsby/React client (MapLibre renders vector tiles)\n```",
+ "merge_finish_reason": "stop",
+ "chunks_original": 7,
+ "chunks": 23,
+ "adapted": [
+  "7 chunks of 50000 words split into 23 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 867884,
+ "completion_tokens": 34315,
+ "calls": 24,
+ "seconds": 29139.658,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

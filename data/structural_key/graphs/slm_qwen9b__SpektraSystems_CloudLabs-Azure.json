@@ -1,0 +1,138 @@
+{
+ "nodes": [
+  "Management Layer",
+  "Migration & Integration Layer",
+  "Compute & Data Layer",
+  "Observability & Security Layer",
+  "Management Layer::Subscription",
+  "Management Layer::Azure Portal",
+  "Management Layer::Administrator",
+  "Management Layer::Cloud Shell",
+  "Migration & Integration Layer::Virtual Machine",
+  "Migration & Integration Layer::Azure Machine Learning Designer",
+  "Migration & Integration Layer::Azure Migrate",
+  "Compute & Data Layer::AKS Cluster",
+  "Compute & Data Layer::Function App",
+  "Compute & Data Layer::SQL Server",
+  "Compute & Data Layer::CosmosDB",
+  "Compute & Data Layer::Storage Account",
+  "Observability & Security Layer::Log Analytics",
+  "Observability & Security Layer::Application Insights",
+  "Observability & Security Layer::Action Group",
+  "Observability & Security Layer::Alert Rule"
+ ],
+ "entity_nodes": [
+  "Management Layer::Subscription",
+  "Management Layer::Azure Portal",
+  "Management Layer::Administrator",
+  "Management Layer::Cloud Shell",
+  "Migration & Integration Layer::Virtual Machine",
+  "Migration & Integration Layer::Azure Machine Learning Designer",
+  "Migration & Integration Layer::Azure Migrate",
+  "Compute & Data Layer::AKS Cluster",
+  "Compute & Data Layer::Function App",
+  "Compute & Data Layer::SQL Server",
+  "Compute & Data Layer::CosmosDB",
+  "Compute & Data Layer::Storage Account",
+  "Observability & Security Layer::Log Analytics",
+  "Observability & Security Layer::Application Insights",
+  "Observability & Security Layer::Action Group",
+  "Observability & Security Layer::Alert Rule"
+ ],
+ "grouping_nodes": [
+  "Management Layer",
+  "Migration & Integration Layer",
+  "Compute & Data Layer",
+  "Observability & Security Layer"
+ ],
+ "edges": [
+  [
+   "Compute & Data Layer::AKS Cluster",
+   "Compute & Data Layer::Function App"
+  ],
+  [
+   "Compute & Data Layer::Function App",
+   "Compute & Data Layer::CosmosDB"
+  ],
+  [
+   "Compute & Data Layer::Function App",
+   "Compute & Data Layer::SQL Server"
+  ],
+  [
+   "Compute & Data Layer::Function App",
+   "Compute & Data Layer::Storage Account"
+  ],
+  [
+   "Management Layer::Administrator",
+   "Management Layer::Azure Portal"
+  ],
+  [
+   "Management Layer::Administrator",
+   "Management Layer::Cloud Shell"
+  ],
+  [
+   "Management Layer::Azure Portal",
+   "Management Layer::Subscription"
+  ],
+  [
+   "Management Layer::Cloud Shell",
+   "Migration & Integration Layer::Azure Migrate"
+  ],
+  [
+   "Migration & Integration Layer::Azure Machine Learning Designer",
+   "Management Layer::Azure Portal"
+  ],
+  [
+   "Migration & Integration Layer::Azure Machine Learning Designer",
+   "Management Layer::Cloud Shell"
+  ],
+  [
+   "Migration & Integration Layer::Azure Migrate",
+   "Migration & Integration Layer::Azure Machine Learning Designer"
+  ],
+  [
+   "Migration & Integration Layer::Azure Migrate",
+   "Migration & Integration Layer::Virtual Machine"
+  ],
+  [
+   "Observability & Security Layer::Action Group",
+   "Observability & Security Layer::Log Analytics"
+  ],
+  [
+   "Observability & Security Layer::Alert Rule",
+   "Observability & Security Layer::Action Group"
+  ],
+  [
+   "Observability & Security Layer::Application Insights",
+   "Observability & Security Layer::Alert Rule"
+  ],
+  [
+   "Observability & Security Layer::Log Analytics",
+   "Observability & Security Layer::Application Insights"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Management Layer": "Management Layer",
+  "Migration & Integration Layer": "Migration & Integration Layer",
+  "Compute & Data Layer": "Compute & Data Layer",
+  "Observability & Security Layer": "Observability & Security Layer",
+  "Management Layer::Subscription": "Subscription",
+  "Management Layer::Azure Portal": "Azure Portal",
+  "Management Layer::Administrator": "Administrator",
+  "Management Layer::Cloud Shell": "Cloud Shell",
+  "Migration & Integration Layer::Virtual Machine": "Virtual Machine",
+  "Migration & Integration Layer::Azure Machine Learning Designer": "Azure Machine Learning Designer",
+  "Migration & Integration Layer::Azure Migrate": "Azure Migrate",
+  "Compute & Data Layer::AKS Cluster": "AKS Cluster",
+  "Compute & Data Layer::Function App": "Function App",
+  "Compute & Data Layer::SQL Server": "SQL Server",
+  "Compute & Data Layer::CosmosDB": "CosmosDB",
+  "Compute & Data Layer::Storage Account": "Storage Account",
+  "Observability & Security Layer::Log Analytics": "Log Analytics",
+  "Observability & Security Layer::Application Insights": "Application Insights",
+  "Observability & Security Layer::Action Group": "Action Group",
+  "Observability & Security Layer::Alert Rule": "Alert Rule"
+ },
+ "notes": []
+}

@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Android App (Client)",
+  "Flask Server (Backend)",
+  "MainActivity.java (Entry Point)",
+  "CameraActivity.java (Camera)",
+  "ResultActivity.java (Result Display)",
+  "ImageUploadTask.java (AsyncTask)",
+  "server.py (Main Flask App)",
+  "graph_classifier.py (CNN Model)",
+  "graph_images.py (Image Processing)",
+  "generate_data.py (Data Generation)",
+  "cn.py (CNN Operations)"
+ ],
+ "entity_nodes": [
+  "Android App (Client)",
+  "Flask Server (Backend)",
+  "MainActivity.java (Entry Point)",
+  "CameraActivity.java (Camera)",
+  "ResultActivity.java (Result Display)",
+  "ImageUploadTask.java (AsyncTask)",
+  "server.py (Main Flask App)",
+  "graph_classifier.py (CNN Model)",
+  "graph_images.py (Image Processing)",
+  "generate_data.py (Data Generation)",
+  "cn.py (CNN Operations)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Android App (Client)",
+   "Flask Server (Backend)"
+  ],
+  [
+   "CameraActivity.java (Camera)",
+   "ImageUploadTask.java (AsyncTask)"
+  ],
+  [
+   "Flask Server (Backend)",
+   "ResultActivity.java (Result Display)"
+  ],
+  [
+   "ImageUploadTask.java (AsyncTask)",
+   "Flask Server (Backend)"
+  ],
+  [
+   "MainActivity.java (Entry Point)",
+   "CameraActivity.java (Camera)"
+  ],
+  [
+   "generate_data.py (Data Generation)",
+   "graph_classifier.py (CNN Model)"
+  ],
+  [
+   "graph_classifier.py (CNN Model)",
+   "cn.py (CNN Operations)"
+  ],
+  [
+   "graph_classifier.py (CNN Model)",
+   "graph_images.py (Image Processing)"
+  ],
+  [
+   "server.py (Main Flask App)",
+   "graph_classifier.py (CNN Model)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Android App (Client)": "Android App (Client)",
+  "Flask Server (Backend)": "Flask Server (Backend)",
+  "MainActivity.java (Entry Point)": "MainActivity.java (Entry Point)",
+  "CameraActivity.java (Camera)": "CameraActivity.java (Camera)",
+  "ResultActivity.java (Result Display)": "ResultActivity.java (Result Display)",
+  "ImageUploadTask.java (AsyncTask)": "ImageUploadTask.java (AsyncTask)",
+  "server.py (Main Flask App)": "server.py (Main Flask App)",
+  "graph_classifier.py (CNN Model)": "graph_classifier.py (CNN Model)",
+  "graph_images.py (Image Processing)": "graph_images.py (Image Processing)",
+  "generate_data.py (Data Generation)": "generate_data.py (Data Generation)",
+  "cn.py (CNN Operations)": "cn.py (CNN Operations)"
+ },
+ "notes": []
+}

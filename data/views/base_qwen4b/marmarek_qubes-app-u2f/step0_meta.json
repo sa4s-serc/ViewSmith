@@ -1,0 +1,71 @@
+{
+ "key": "marmarek_qubes-app-u2f",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 3304.872,
+ "summary_prompt_tokens": 69709,
+ "summary_completion_tokens": 5758,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1794.786,
+ "codegen_prompt_tokens": 62734,
+ "codegen_completion_tokens": 4617,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/marmarek_qubes-app-u2f/attempt_1.py\", line 1, in <module>\n    from diagrams import Cls, Box, Node\nImportError: cannot import name 'Cls' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19817,
+   "completion_tokens": 1365,
+   "seconds": 533.99
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/marmarek_qubes-app-u2f/attempt_2.py\", line 1, in <module>\n    from diagrams import Cls, Box, Node\nImportError: cannot import name 'Cls' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21355,
+   "completion_tokens": 1571,
+   "seconds": 717.443
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/marmarek_qubes-app-u2f/attempt_3.py\", line 1, in <module>\n    from diagrams import Cls, Box, Node\nImportError: cannot import name 'Cls' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21562,
+   "completion_tokens": 1681,
+   "seconds": 543.353
+  }
+ ]
+}

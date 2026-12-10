@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Data Capture Layer",
+  "Core Processing",
+  "Core Processing::Event Processing",
+  "Core Processing::Analysis Tools",
+  "Data Storage",
+  "Data Capture Layer::xentrace",
+  "Core Processing::Event Processing::Reader",
+  "Core Processing::Event Processing::EventHandler",
+  "Core Processing::Event Processing::Event",
+  "Core Processing::Analysis Tools::CPU Analysis",
+  "Core Processing::Analysis Tools::I/O Analysis",
+  "Core Processing::Analysis Tools::Xen Stats",
+  "Data Storage::Trace Data",
+  "Data Storage::Results"
+ ],
+ "entity_nodes": [
+  "Data Capture Layer::xentrace",
+  "Core Processing::Event Processing::Reader",
+  "Core Processing::Event Processing::EventHandler",
+  "Core Processing::Event Processing::Event",
+  "Core Processing::Analysis Tools::CPU Analysis",
+  "Core Processing::Analysis Tools::I/O Analysis",
+  "Core Processing::Analysis Tools::Xen Stats",
+  "Data Storage::Trace Data",
+  "Data Storage::Results"
+ ],
+ "grouping_nodes": [
+  "Data Capture Layer",
+  "Core Processing",
+  "Core Processing::Event Processing",
+  "Core Processing::Analysis Tools",
+  "Data Storage"
+ ],
+ "edges": [
+  [
+   "Core Processing::Analysis Tools::CPU Analysis",
+   "Data Storage::Results"
+  ],
+  [
+   "Core Processing::Analysis Tools::I/O Analysis",
+   "Data Storage::Results"
+  ],
+  [
+   "Core Processing::Analysis Tools::Xen Stats",
+   "Data Storage::Results"
+  ],
+  [
+   "Core Processing::Event Processing::EventHandler",
+   "Core Processing::Analysis Tools::CPU Analysis"
+  ],
+  [
+   "Core Processing::Event Processing::EventHandler",
+   "Core Processing::Analysis Tools::I/O Analysis"
+  ],
+  [
+   "Core Processing::Event Processing::EventHandler",
+   "Core Processing::Analysis Tools::Xen Stats"
+  ],
+  [
+   "Core Processing::Event Processing::EventHandler",
+   "Core Processing::Event Processing::Event"
+  ],
+  [
+   "Core Processing::Event Processing::Reader",
+   "Core Processing::Event Processing::EventHandler"
+  ],
+  [
+   "Core Processing::Event Processing::Reader",
+   "Data Storage::Trace Data"
+  ],
+  [
+   "Data Capture Layer::xentrace",
+   "Core Processing::Event Processing::Reader"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Capture Layer": "Data Capture Layer",
+  "Core Processing": "Core Processing",
+  "Core Processing::Event Processing": "Event Processing",
+  "Core Processing::Analysis Tools": "Analysis Tools",
+  "Data Storage": "Data Storage",
+  "Data Capture Layer::xentrace": "xentrace",
+  "Core Processing::Event Processing::Reader": "Reader",
+  "Core Processing::Event Processing::EventHandler": "EventHandler",
+  "Core Processing::Event Processing::Event": "Event",
+  "Core Processing::Analysis Tools::CPU Analysis": "CPU Analysis",
+  "Core Processing::Analysis Tools::I/O Analysis": "I/O Analysis",
+  "Core Processing::Analysis Tools::Xen Stats": "Xen Stats",
+  "Data Storage::Trace Data": "Trace Data",
+  "Data Storage::Results": "Results"
+ },
+ "notes": []
+}

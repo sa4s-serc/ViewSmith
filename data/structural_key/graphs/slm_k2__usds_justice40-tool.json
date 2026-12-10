@@ -1,0 +1,105 @@
+{
+ "nodes": [
+  "data_pipeline",
+  "services",
+  "external_systems",
+  "GeoJSON data store",
+  "Client (Gatsby/React)",
+  "data_pipeline::Extract",
+  "data_pipeline::Tile generation pipeline",
+  "data_pipeline::Transform",
+  "data_pipeline::Load",
+  "services::Score Service",
+  "services::CEJST interactive map",
+  "external_systems::Federal data sources",
+  "external_systems::Geoplatform Hosting"
+ ],
+ "entity_nodes": [
+  "GeoJSON data store",
+  "Client (Gatsby/React)",
+  "data_pipeline::Extract",
+  "data_pipeline::Tile generation pipeline",
+  "data_pipeline::Transform",
+  "data_pipeline::Load",
+  "services::Score Service",
+  "services::CEJST interactive map",
+  "external_systems::Federal data sources",
+  "external_systems::Geoplatform Hosting"
+ ],
+ "grouping_nodes": [
+  "data_pipeline",
+  "services",
+  "external_systems"
+ ],
+ "edges": [
+  [
+   "Client (Gatsby/React)",
+   "GeoJSON data store"
+  ],
+  [
+   "Client (Gatsby/React)",
+   "external_systems::Federal data sources"
+  ],
+  [
+   "Client (Gatsby/React)",
+   "services::CEJST interactive map"
+  ],
+  [
+   "data_pipeline::Extract",
+   "data_pipeline::Tile generation pipeline"
+  ],
+  [
+   "data_pipeline::Extract",
+   "external_systems::Federal data sources"
+  ],
+  [
+   "data_pipeline::Load",
+   "GeoJSON data store"
+  ],
+  [
+   "data_pipeline::Tile generation pipeline",
+   "GeoJSON data store"
+  ],
+  [
+   "data_pipeline::Tile generation pipeline",
+   "data_pipeline::Extract"
+  ],
+  [
+   "data_pipeline::Tile generation pipeline",
+   "external_systems::Federal data sources"
+  ],
+  [
+   "data_pipeline::Tile generation pipeline",
+   "services::Score Service"
+  ],
+  [
+   "data_pipeline::Transform",
+   "GeoJSON data store"
+  ],
+  [
+   "data_pipeline::Transform",
+   "external_systems::Federal data sources"
+  ],
+  [
+   "services::CEJST interactive map",
+   "external_systems::Geoplatform Hosting"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "data_pipeline": "data_pipeline",
+  "services": "services",
+  "external_systems": "external_systems",
+  "GeoJSON data store": "GeoJSON data store",
+  "Client (Gatsby/React)": "Client (Gatsby/React)",
+  "data_pipeline::Extract": "Extract",
+  "data_pipeline::Tile generation pipeline": "Tile generation pipeline",
+  "data_pipeline::Transform": "Transform",
+  "data_pipeline::Load": "Load",
+  "services::Score Service": "Score Service",
+  "services::CEJST interactive map": "CEJST interactive map",
+  "external_systems::Federal data sources": "Federal data sources",
+  "external_systems::Geoplatform Hosting": "Geoplatform Hosting"
+ },
+ "notes": []
+}
