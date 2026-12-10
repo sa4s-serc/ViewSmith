@@ -1,0 +1,309 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "MongoDB Atlas",
+   "kind": "database",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Web App (Client)",
+   "kind": "client",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "FastAPI Server",
+   "kind": "server",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Langchain",
+   "kind": "technology",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Inference Engine",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Google PaLM 2",
+   "kind": "service",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Programmable Search Engine",
+   "kind": "external_service",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Google Cloud Platform",
+   "kind": "deployment_resource",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "RateMyProfessors.com",
+   "kind": "external_service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Message History",
+   "kind": "external_service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Course Search",
+   "kind": "external_service",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Random Search",
+   "kind": "external_service",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Local Docker Test",
+   "kind": "deployment_resource",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 13,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 14,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 13,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 14,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 15,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": []
+}

@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "API Layer",
+  "Core Services",
+  "Event Processing",
+  "Security",
+  "API Layer::CDS Banking API Proxies",
+  "API Layer::Authentication & Authorization",
+  "API Layer::Consent Management",
+  "Core Services::Reusable Shared Flows",
+  "Core Services::Mock OIDC Provider",
+  "Core Services::Consent Storage (KVM)",
+  "Core Services::Metrics Service",
+  "Event Processing::Event Processing",
+  "Event Processing::Message Queue",
+  "Security::Access Management"
+ ],
+ "entity_nodes": [
+  "API Layer::CDS Banking API Proxies",
+  "API Layer::Authentication & Authorization",
+  "API Layer::Consent Management",
+  "Core Services::Reusable Shared Flows",
+  "Core Services::Mock OIDC Provider",
+  "Core Services::Consent Storage (KVM)",
+  "Core Services::Metrics Service",
+  "Event Processing::Event Processing",
+  "Event Processing::Message Queue",
+  "Security::Access Management"
+ ],
+ "grouping_nodes": [
+  "API Layer",
+  "Core Services",
+  "Event Processing",
+  "Security"
+ ],
+ "edges": [
+  [
+   "API Layer::Authentication & Authorization",
+   "API Layer::Consent Management"
+  ],
+  [
+   "API Layer::Authentication & Authorization",
+   "Core Services::Mock OIDC Provider"
+  ],
+  [
+   "API Layer::CDS Banking API Proxies",
+   "API Layer::Authentication & Authorization"
+  ],
+  [
+   "API Layer::CDS Banking API Proxies",
+   "Core Services::Metrics Service"
+  ],
+  [
+   "API Layer::CDS Banking API Proxies",
+   "Core Services::Reusable Shared Flows"
+  ],
+  [
+   "API Layer::Consent Management",
+   "Core Services::Consent Storage (KVM)"
+  ],
+  [
+   "Core Services::Metrics Service",
+   "Event Processing::Event Processing"
+  ],
+  [
+   "Event Processing::Event Processing",
+   "Event Processing::Message Queue"
+  ],
+  [
+   "Security::Access Management",
+   "API Layer::Authentication & Authorization"
+  ],
+  [
+   "Security::Access Management",
+   "API Layer::CDS Banking API Proxies"
+  ],
+  [
+   "Security::Access Management",
+   "Core Services::Mock OIDC Provider"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Layer": "API Layer",
+  "Core Services": "Core Services",
+  "Event Processing": "Event Processing",
+  "Security": "Security",
+  "API Layer::CDS Banking API Proxies": "CDS Banking API Proxies",
+  "API Layer::Authentication & Authorization": "Authentication & Authorization",
+  "API Layer::Consent Management": "Consent Management",
+  "Core Services::Reusable Shared Flows": "Reusable Shared Flows",
+  "Core Services::Mock OIDC Provider": "Mock OIDC Provider",
+  "Core Services::Consent Storage (KVM)": "Consent Storage (KVM)",
+  "Core Services::Metrics Service": "Metrics Service",
+  "Event Processing::Event Processing": "Event Processing",
+  "Event Processing::Message Queue": "Message Queue",
+  "Security::Access Management": "Access Management"
+ },
+ "notes": []
+}

@@ -1,0 +1,168 @@
+{
+ "nodes": [
+  "data_layer",
+  "model_layer",
+  "orchestration_layer",
+  "deployment_layer",
+  "observability_layer",
+  "storage_layer",
+  "data_layer::kaggle_api",
+  "data_layer::data_ingestion",
+  "model_layer::prediction_service_stream/app.py",
+  "model_layer::prediction_service_batch",
+  "model_layer::mlflow_tracking",
+  "model_layer::model_training",
+  "model_layer::mlflow_registry",
+  "orchestration_layer::prefect_orchestrator",
+  "deployment_layer::docker_containers",
+  "deployment_layer::nginx",
+  "observability_layer::evidently_service",
+  "observability_layer::prometheus",
+  "observability_layer::grafana",
+  "storage_layer::postgresql",
+  "storage_layer::mongodb",
+  "storage_layer::s3_bucket"
+ ],
+ "entity_nodes": [
+  "data_layer::kaggle_api",
+  "data_layer::data_ingestion",
+  "model_layer::prediction_service_stream/app.py",
+  "model_layer::prediction_service_batch",
+  "model_layer::mlflow_tracking",
+  "model_layer::model_training",
+  "model_layer::mlflow_registry",
+  "orchestration_layer::prefect_orchestrator",
+  "deployment_layer::docker_containers",
+  "deployment_layer::nginx",
+  "observability_layer::evidently_service",
+  "observability_layer::prometheus",
+  "observability_layer::grafana",
+  "storage_layer::postgresql",
+  "storage_layer::mongodb",
+  "storage_layer::s3_bucket"
+ ],
+ "grouping_nodes": [
+  "data_layer",
+  "model_layer",
+  "orchestration_layer",
+  "deployment_layer",
+  "observability_layer",
+  "storage_layer"
+ ],
+ "edges": [
+  [
+   "data_layer::data_ingestion",
+   "data_layer::kaggle_api"
+  ],
+  [
+   "deployment_layer::nginx",
+   "deployment_layer::docker_containers"
+  ],
+  [
+   "deployment_layer::nginx",
+   "model_layer::mlflow_registry"
+  ],
+  [
+   "deployment_layer::nginx",
+   "model_layer::mlflow_tracking"
+  ],
+  [
+   "deployment_layer::nginx",
+   "model_layer::prediction_service_batch"
+  ],
+  [
+   "deployment_layer::nginx",
+   "model_layer::prediction_service_stream/app.py"
+  ],
+  [
+   "deployment_layer::nginx",
+   "observability_layer::grafana"
+  ],
+  [
+   "deployment_layer::nginx",
+   "observability_layer::prometheus"
+  ],
+  [
+   "deployment_layer::nginx",
+   "storage_layer::mongodb"
+  ],
+  [
+   "deployment_layer::nginx",
+   "storage_layer::postgresql"
+  ],
+  [
+   "deployment_layer::nginx",
+   "storage_layer::s3_bucket"
+  ],
+  [
+   "model_layer::model_training",
+   "model_layer::mlflow_registry"
+  ],
+  [
+   "model_layer::model_training",
+   "model_layer::mlflow_tracking"
+  ],
+  [
+   "model_layer::prediction_service_batch",
+   "model_layer::mlflow_registry"
+  ],
+  [
+   "model_layer::prediction_service_batch",
+   "model_layer::mlflow_tracking"
+  ],
+  [
+   "model_layer::prediction_service_batch",
+   "storage_layer::mongodb"
+  ],
+  [
+   "observability_layer::evidently_service",
+   "model_layer::prediction_service_batch"
+  ],
+  [
+   "observability_layer::evidently_service",
+   "model_layer::prediction_service_stream/app.py"
+  ],
+  [
+   "observability_layer::evidently_service",
+   "observability_layer::grafana"
+  ],
+  [
+   "observability_layer::evidently_service",
+   "observability_layer::prometheus"
+  ],
+  [
+   "orchestration_layer::prefect_orchestrator",
+   "model_layer::model_training"
+  ],
+  [
+   "orchestration_layer::prefect_orchestrator",
+   "model_layer::prediction_service_batch"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "data_layer": "data_layer",
+  "model_layer": "model_layer",
+  "orchestration_layer": "orchestration_layer",
+  "deployment_layer": "deployment_layer",
+  "observability_layer": "observability_layer",
+  "storage_layer": "storage_layer",
+  "data_layer::kaggle_api": "kaggle_api",
+  "data_layer::data_ingestion": "data_ingestion",
+  "model_layer::prediction_service_stream/app.py": "prediction_service_stream/app.py",
+  "model_layer::prediction_service_batch": "prediction_service_batch",
+  "model_layer::mlflow_tracking": "mlflow_tracking",
+  "model_layer::model_training": "model_training",
+  "model_layer::mlflow_registry": "mlflow_registry",
+  "orchestration_layer::prefect_orchestrator": "prefect_orchestrator",
+  "deployment_layer::docker_containers": "docker_containers",
+  "deployment_layer::nginx": "nginx",
+  "observability_layer::evidently_service": "evidently_service",
+  "observability_layer::prometheus": "prometheus",
+  "observability_layer::grafana": "grafana",
+  "storage_layer::postgresql": "postgresql",
+  "storage_layer::mongodb": "mongodb",
+  "storage_layer::s3_bucket": "s3_bucket"
+ },
+ "notes": []
+}

@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Control Task",
+  "Alarm Queue",
+  "ESP-32 Microcontroller",
+  "NTP Server",
+  "Input Task (Potentiometers)",
+  "Input Task (Buttons/Switch)",
+  "SD Card Storage",
+  "E-Paper Display",
+  "Display Subsystem",
+  "Sound Subsystem",
+  "Network Subsystem",
+  "Storage Subsystem",
+  "Calibration Queue",
+  "Button Queue",
+  "Switch State"
+ ],
+ "entity_nodes": [
+  "Control Task",
+  "Alarm Queue",
+  "ESP-32 Microcontroller",
+  "NTP Server",
+  "Input Task (Potentiometers)",
+  "Input Task (Buttons/Switch)",
+  "SD Card Storage",
+  "E-Paper Display",
+  "Display Subsystem",
+  "Sound Subsystem",
+  "Network Subsystem",
+  "Storage Subsystem",
+  "Calibration Queue",
+  "Button Queue",
+  "Switch State"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Alarm Queue",
+   "Display Subsystem"
+  ],
+  [
+   "Alarm Queue",
+   "Sound Subsystem"
+  ],
+  [
+   "Control Task",
+   "Alarm Queue"
+  ],
+  [
+   "Control Task",
+   "Switch State"
+  ],
+  [
+   "Display Subsystem",
+   "E-Paper Display"
+  ],
+  [
+   "Input Task (Buttons/Switch)",
+   "Button Queue"
+  ],
+  [
+   "Input Task (Buttons/Switch)",
+   "Control Task"
+  ],
+  [
+   "Input Task (Potentiometers)",
+   "Calibration Queue"
+  ],
+  [
+   "Input Task (Potentiometers)",
+   "Control Task"
+  ],
+  [
+   "Network Subsystem",
+   "NTP Server"
+  ],
+  [
+   "Network Subsystem",
+   "Storage Subsystem"
+  ],
+  [
+   "Sound Subsystem",
+   "SD Card Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Control Task": "Control Task",
+  "Alarm Queue": "Alarm Queue",
+  "ESP-32 Microcontroller": "ESP-32 Microcontroller",
+  "NTP Server": "NTP Server",
+  "Input Task (Potentiometers)": "Input Task (Potentiometers)",
+  "Input Task (Buttons/Switch)": "Input Task (Buttons/Switch)",
+  "SD Card Storage": "SD Card Storage",
+  "E-Paper Display": "E-Paper Display",
+  "Display Subsystem": "Display Subsystem",
+  "Sound Subsystem": "Sound Subsystem",
+  "Network Subsystem": "Network Subsystem",
+  "Storage Subsystem": "Storage Subsystem",
+  "Calibration Queue": "Calibration Queue",
+  "Button Queue": "Button Queue",
+  "Switch State": "Switch State"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clear top-down layout with descriptive names matching their roles (API Gateway, Lambdas, DynamoDB), labeled and numbered edges (GET request, invokes, reads, writes), and logical client/external/lambda/data grouping."
+  },
+  "Completeness": {
+    "rating": "Meets Expectations",
+    "justification": "All ground-truth elements and connections are present: UI -> GET /leaderboard -> LeaderboardApi -> GetLeaderboard -> reads Leaderboard DynamoDB; twitter event source -> TweetProcessor -> writes Leaderboard. Only a User actor is added, and the 'retweet-leaderboard' boundary is replaced by layer groupings."
+  },
+  "Consistency": {
+    "rating": "Meets Expectations",
+    "justification": "Uniform node, cluster and connector styles; structurally and semantically aligned with the ground truth, with the same two flows and edge semantics."
+  }
+}

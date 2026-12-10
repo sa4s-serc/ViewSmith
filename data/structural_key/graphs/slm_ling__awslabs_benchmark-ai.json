@@ -1,0 +1,131 @@
+{
+ "nodes": [
+  "User",
+  "anubis-client",
+  "executor-service",
+  "kafka-utils-service",
+  "kubernetes",
+  "aws",
+  "prometheus-kafka-topic-exporter",
+  "CodePipeline",
+  "cloudwatch-exporter",
+  "fetcher-service",
+  "watcher-service",
+  "metrics-pusher-service",
+  "elasticsearch",
+  "Terraform"
+ ],
+ "entity_nodes": [
+  "User",
+  "anubis-client",
+  "executor-service",
+  "kafka-utils-service",
+  "kubernetes",
+  "aws",
+  "prometheus-kafka-topic-exporter",
+  "CodePipeline",
+  "cloudwatch-exporter",
+  "fetcher-service",
+  "watcher-service",
+  "metrics-pusher-service",
+  "elasticsearch",
+  "Terraform"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "User",
+   "anubis-client"
+  ],
+  [
+   "anubis-client",
+   "executor-service"
+  ],
+  [
+   "cloudwatch-exporter",
+   "kafka-utils-service"
+  ],
+  [
+   "cloudwatch-exporter",
+   "prometheus-kafka-topic-exporter"
+  ],
+  [
+   "executor-service",
+   "CodePipeline"
+  ],
+  [
+   "executor-service",
+   "Terraform"
+  ],
+  [
+   "executor-service",
+   "aws"
+  ],
+  [
+   "executor-service",
+   "kafka-utils-service"
+  ],
+  [
+   "executor-service",
+   "kubernetes"
+  ],
+  [
+   "executor-service",
+   "prometheus-kafka-topic-exporter"
+  ],
+  [
+   "executor-service",
+   "watcher-service"
+  ],
+  [
+   "fetcher-service",
+   "kubernetes"
+  ],
+  [
+   "fetcher-service",
+   "prometheus-kafka-topic-exporter"
+  ],
+  [
+   "kafka-utils-service",
+   "kubernetes"
+  ],
+  [
+   "kafka-utils-service",
+   "prometheus-kafka-topic-exporter"
+  ],
+  [
+   "metrics-pusher-service",
+   "elasticsearch"
+  ],
+  [
+   "metrics-pusher-service",
+   "kafka-utils-service"
+  ],
+  [
+   "watcher-service",
+   "kafka-utils-service"
+  ],
+  [
+   "watcher-service",
+   "kubernetes"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "anubis-client": "anubis-client",
+  "executor-service": "executor-service",
+  "kafka-utils-service": "kafka-utils-service",
+  "kubernetes": "kubernetes",
+  "aws": "aws",
+  "prometheus-kafka-topic-exporter": "prometheus-kafka-topic-exporter",
+  "CodePipeline": "CodePipeline",
+  "cloudwatch-exporter": "cloudwatch-exporter",
+  "fetcher-service": "fetcher-service",
+  "watcher-service": "watcher-service",
+  "metrics-pusher-service": "metrics-pusher-service",
+  "elasticsearch": "elasticsearch",
+  "Terraform": "Terraform"
+ },
+ "notes": []
+}

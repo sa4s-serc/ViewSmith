@@ -1,0 +1,425 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "React App",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Lambda Functions",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Event Producer",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Content Provider",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Data Aggregation Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Auth Service",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Event Consumer",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Survey",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Amplify Frontend",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Amazon Cognito",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Frontend Architecture",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 14,
+   "kind": "uses",
+   "label": "imports (UI rendering)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses (authentication)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses (data fetching)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses (persistence)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 3,
+   "kind": "uses",
+   "label": "imports (backend processing)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "kind": "uses",
+   "label": "imports (capturing interests)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses (authentication)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses (data fetching)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses (persistence)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses (persistence)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses (querying)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses (authentication)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses (querying)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses (querying)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses (authentication)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses (data fetching)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses (data fetching)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses (data fetching)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 13,
+   "kind": "uses",
+   "label": "uses (authentication)",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 14,
+   "label": "imports (UI rendering)"
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "label": "uses (authentication)"
+  },
+  {
+   "from": 14,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "label": "uses (persistence)"
+  },
+  {
+   "from": 14,
+   "to": 3,
+   "label": "imports (backend processing)"
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "label": "imports (capturing interests)"
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "label": "uses (authentication)"
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "uses (persistence)"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "uses (persistence)"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "uses (querying)"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "label": "uses (authentication)"
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "uses (querying)"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "uses (querying)"
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "label": "uses (authentication)"
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 11,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "uses (data fetching)"
+  },
+  {
+   "from": 8,
+   "to": 13,
+   "label": "uses (authentication)"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "uses (querying)"
+  }
+ ]
+}

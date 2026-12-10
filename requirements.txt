@@ -1,0 +1,11 @@
+# Reproducing the paper (reproduce.py, stats/verify_stats.py, pytest): numpy, scipy, pytest. Pillow for image tests.
+numpy==2.4.4
+scipy==1.17.1
+Pillow==12.2.0
+pytest==9.1.1
+# Generating views (viewsmith/): standard library, plus the icon renderer. The icon index
+# (viewsmith/rendering/icon_index.json) was built from this exact release; another one renames or drops icons.
+# It may live in another Python: point ARCHVIEW_DIAGRAMS_PYTHON at it.
+diagrams==0.24.4
+# System tools (not pip), only for generating views: Graphviz `dot`, PlantUML 1.2026.9 with Java 21, and a model
+# server that speaks the OpenAI chat API with JSON-schema output (vLLM, or llama.cpp's llama-server).

@@ -1,0 +1,203 @@
+{
+ "nodes": [
+  "Data Sources",
+  "Data Processing",
+  "Data Processing::Data Ingestion",
+  "Data Processing::Model Training",
+  "Model Serving",
+  "Model Serving::Batch Prediction",
+  "Model Serving::Stream Prediction",
+  "Monitoring",
+  "Infrastructure",
+  "CI/CD",
+  "End User",
+  "Data Sources::Kaggle Dataset",
+  "Data Sources::Raw Data S3",
+  "Data Processing::Data Ingestion::get_data.py",
+  "Data Processing::Data Ingestion::data_feeling.ipynb",
+  "Data Processing::Model Training::train_model.py",
+  "Data Processing::Model Training::MLflow Tracking",
+  "Data Processing::Model Training::MLflow Registry",
+  "Model Serving::Batch Prediction::Batch Service",
+  "Model Serving::Batch Prediction::Prefect Flow",
+  "Model Serving::Stream Prediction::Stream Service",
+  "Model Serving::Stream Prediction::streaming_send_data.py",
+  "Monitoring::Evidently",
+  "Monitoring::Grafana",
+  "Monitoring::CloudWatch",
+  "Infrastructure::Docker",
+  "Infrastructure::Docker Compose",
+  "Infrastructure::Nginx",
+  "CI/CD::GitHub Actions",
+  "CI/CD::Pre-commit",
+  "CI/CD::Unit/Integration Tests"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Data Sources::Kaggle Dataset",
+  "Data Sources::Raw Data S3",
+  "Data Processing::Data Ingestion::get_data.py",
+  "Data Processing::Data Ingestion::data_feeling.ipynb",
+  "Data Processing::Model Training::train_model.py",
+  "Data Processing::Model Training::MLflow Tracking",
+  "Data Processing::Model Training::MLflow Registry",
+  "Model Serving::Batch Prediction::Batch Service",
+  "Model Serving::Batch Prediction::Prefect Flow",
+  "Model Serving::Stream Prediction::Stream Service",
+  "Model Serving::Stream Prediction::streaming_send_data.py",
+  "Monitoring::Evidently",
+  "Monitoring::Grafana",
+  "Monitoring::CloudWatch",
+  "Infrastructure::Docker",
+  "Infrastructure::Docker Compose",
+  "Infrastructure::Nginx",
+  "CI/CD::GitHub Actions",
+  "CI/CD::Pre-commit",
+  "CI/CD::Unit/Integration Tests"
+ ],
+ "grouping_nodes": [
+  "Data Sources",
+  "Data Processing",
+  "Data Processing::Data Ingestion",
+  "Data Processing::Model Training",
+  "Model Serving",
+  "Model Serving::Batch Prediction",
+  "Model Serving::Stream Prediction",
+  "Monitoring",
+  "Infrastructure",
+  "CI/CD"
+ ],
+ "edges": [
+  [
+   "CI/CD::GitHub Actions",
+   "CI/CD::Unit/Integration Tests"
+  ],
+  [
+   "CI/CD::Pre-commit",
+   "CI/CD::Unit/Integration Tests"
+  ],
+  [
+   "CI/CD::Unit/Integration Tests",
+   "Infrastructure::Docker"
+  ],
+  [
+   "CI/CD::Unit/Integration Tests",
+   "Infrastructure::Docker Compose"
+  ],
+  [
+   "Data Processing::Data Ingestion::get_data.py",
+   "Data Sources::Raw Data S3"
+  ],
+  [
+   "Data Processing::Model Training::MLflow Registry",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "Data Processing::Model Training::MLflow Registry",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Data Processing::Model Training::MLflow Tracking",
+   "Data Processing::Model Training::MLflow Registry"
+  ],
+  [
+   "Data Processing::Model Training::train_model.py",
+   "Data Processing::Model Training::MLflow Tracking"
+  ],
+  [
+   "Data Sources::Kaggle Dataset",
+   "Data Processing::Data Ingestion::get_data.py"
+  ],
+  [
+   "Data Sources::Raw Data S3",
+   "Data Processing::Data Ingestion::data_feeling.ipynb"
+  ],
+  [
+   "Data Sources::Raw Data S3",
+   "Data Processing::Model Training::train_model.py"
+  ],
+  [
+   "End User",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "End User",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Infrastructure::Docker",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "Infrastructure::Docker",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Infrastructure::Docker Compose",
+   "Infrastructure::Nginx"
+  ],
+  [
+   "Infrastructure::Nginx",
+   "Data Processing::Model Training::MLflow Tracking"
+  ],
+  [
+   "Model Serving::Batch Prediction::Batch Service",
+   "Monitoring::Evidently"
+  ],
+  [
+   "Model Serving::Batch Prediction::Prefect Flow",
+   "Model Serving::Batch Prediction::Batch Service"
+  ],
+  [
+   "Model Serving::Stream Prediction::Stream Service",
+   "Monitoring::Evidently"
+  ],
+  [
+   "Model Serving::Stream Prediction::streaming_send_data.py",
+   "Model Serving::Stream Prediction::Stream Service"
+  ],
+  [
+   "Monitoring::Evidently",
+   "Monitoring::CloudWatch"
+  ],
+  [
+   "Monitoring::Evidently",
+   "Monitoring::Grafana"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Sources": "Data Sources",
+  "Data Processing": "Data Processing",
+  "Data Processing::Data Ingestion": "Data Ingestion",
+  "Data Processing::Model Training": "Model Training",
+  "Model Serving": "Model Serving",
+  "Model Serving::Batch Prediction": "Batch Prediction",
+  "Model Serving::Stream Prediction": "Stream Prediction",
+  "Monitoring": "Monitoring",
+  "Infrastructure": "Infrastructure",
+  "CI/CD": "CI/CD",
+  "End User": "End User",
+  "Data Sources::Kaggle Dataset": "Kaggle Dataset",
+  "Data Sources::Raw Data S3": "Raw Data S3",
+  "Data Processing::Data Ingestion::get_data.py": "get_data.py",
+  "Data Processing::Data Ingestion::data_feeling.ipynb": "data_feeling.ipynb",
+  "Data Processing::Model Training::train_model.py": "train_model.py",
+  "Data Processing::Model Training::MLflow Tracking": "MLflow Tracking",
+  "Data Processing::Model Training::MLflow Registry": "MLflow Registry",
+  "Model Serving::Batch Prediction::Batch Service": "Batch Service",
+  "Model Serving::Batch Prediction::Prefect Flow": "Prefect Flow",
+  "Model Serving::Stream Prediction::Stream Service": "Stream Service",
+  "Model Serving::Stream Prediction::streaming_send_data.py": "streaming_send_data.py",
+  "Monitoring::Evidently": "Evidently",
+  "Monitoring::Grafana": "Grafana",
+  "Monitoring::CloudWatch": "CloudWatch",
+  "Infrastructure::Docker": "Docker",
+  "Infrastructure::Docker Compose": "Docker Compose",
+  "Infrastructure::Nginx": "Nginx",
+  "CI/CD::GitHub Actions": "GitHub Actions",
+  "CI/CD::Pre-commit": "Pre-commit",
+  "CI/CD::Unit/Integration Tests": "Unit/Integration Tests"
+ },
+ "notes": []
+}

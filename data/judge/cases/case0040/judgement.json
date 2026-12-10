@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Planes are grouped and components are clearly named with labeled edges, but the 'tests' edge from E2E Tests runs as a long dangling line with an odd loop into Skipper Routes, the Documentation note is disconnected, and the cluster label 'Data Plane' is overlapped by an edge."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows kubectl creating a FabricGateway resource on the Kubernetes API Server, admission controller checks by the Gateway Operator, Metacontroller notification, ingress derivation by the Gateway Operator, informing K8s, and creation of Ingress (Skipper config), with numbered steps and sync/async distinction. The generated diagram omits kubectl, the Kubernetes API Server, Metacontroller, the admission-controller/ingress-derivation split of the operator, the numbered sequence and sync/async legend, and adds unrelated elements (E2E Tests, StackSets, Zalando IAM, policy chain, MkDocs)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styles are uniform. Semantically it partially aligns (FabricGateway CRD, Gateway Operator generating Ingress Resources, Skipper, validation webhooks ~ admission controller), but it presents a static plane decomposition rather than the ground truth's control-flow sequence."
+  }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "ebu_PlugIt",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 12,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 13,
+ "summary_seconds": 9940.427,
+ "summary_prompt_tokens": 437074,
+ "summary_completion_tokens": 18453,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1073.736,
+ "codegen_prompt_tokens": 61666,
+ "codegen_completion_tokens": 2933,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/ebu_PlugIt/attempt_1.py\", line 1\n    import diagrams.programming.framework import Flask, Django\n                                          ^^^^^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19870,
+   "completion_tokens": 776,
+   "seconds": 345.601
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/ebu_PlugIt/attempt_2.py\", line 44\n    diagram.from_(proxy).to_(api_client).label=\"Forward Request\\n(GET /plugIt/)\", direction=\"DOWN\", style=\"dashed\")\n                                                                                                                  ^\nSyntaxError: unmatched ')'\n",
+   "prompt_tokens": 20764,
+   "completion_tokens": 1022,
+   "seconds": 299.903
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/ebu_PlugIt/attempt_3.py\", line 1\n    import diagrams.programming.framework import Flask, Django\n                                          ^^^^^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21032,
+   "completion_tokens": 1135,
+   "seconds": 428.232
+  }
+ ]
+}

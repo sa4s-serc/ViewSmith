@@ -1,0 +1,129 @@
+{
+ "nodes": [
+  "[user icon 1]",
+  "[user icon 2]",
+  "[user icon 3]",
+  "Azure subscription::Resource group",
+  "Azure subscription::Azure Key Vault xxxMonitoringHackVault",
+  "Azure subscription::Storage xxxmondiagact",
+  "Azure subscription::xxxhacklogworkspace",
+  "Azure subscription::Virtual Network::feNsg",
+  "Azure subscription::Virtual Network::FESubnetName::xxxWebscale setlb",
+  "Azure subscription::Virtual Network::FESubnetName::Autoscaling",
+  "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset",
+  "Azure subscription::Virtual Network::FESubnetName::Virtual machine xxxVSSrv17 Visual Studio .NET Core eShopOnWeb",
+  "Azure subscription::Virtual Network::aksSubnet::Cluster Server xxxaksdemo",
+  "Azure subscription::Virtual Network::dbNsg",
+  "Azure subscription::Virtual Network::DBSubnetName::eShop databases",
+  "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server",
+  "Azure subscription",
+  "Azure subscription::Virtual Network",
+  "Azure subscription::Virtual Network::FESubnetName",
+  "Azure subscription::Virtual Network::aksSubnet",
+  "Azure subscription::Virtual Network::DBSubnetName"
+ ],
+ "entity_nodes": [
+  "[user icon 1]",
+  "[user icon 2]",
+  "[user icon 3]",
+  "Azure subscription::Resource group",
+  "Azure subscription::Azure Key Vault xxxMonitoringHackVault",
+  "Azure subscription::Storage xxxmondiagact",
+  "Azure subscription::xxxhacklogworkspace",
+  "Azure subscription::Virtual Network::feNsg",
+  "Azure subscription::Virtual Network::FESubnetName::xxxWebscale setlb",
+  "Azure subscription::Virtual Network::FESubnetName::Autoscaling",
+  "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset",
+  "Azure subscription::Virtual Network::FESubnetName::Virtual machine xxxVSSrv17 Visual Studio .NET Core eShopOnWeb",
+  "Azure subscription::Virtual Network::aksSubnet::Cluster Server xxxaksdemo",
+  "Azure subscription::Virtual Network::dbNsg",
+  "Azure subscription::Virtual Network::DBSubnetName::eShop databases",
+  "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server"
+ ],
+ "grouping_nodes": [
+  "Azure subscription",
+  "Azure subscription::Virtual Network",
+  "Azure subscription::Virtual Network::FESubnetName",
+  "Azure subscription::Virtual Network::aksSubnet",
+  "Azure subscription::Virtual Network::DBSubnetName"
+ ],
+ "edges": [
+  [
+   "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server",
+   "Azure subscription::Virtual Network::DBSubnetName::eShop databases"
+  ],
+  [
+   "Azure subscription::Virtual Network::DBSubnetName::eShop databases",
+   "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server"
+  ],
+  [
+   "Azure subscription::Virtual Network::FESubnetName",
+   "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server"
+  ],
+  [
+   "Azure subscription::Virtual Network::FESubnetName",
+   "Azure subscription::Virtual Network::aksSubnet"
+  ],
+  [
+   "Azure subscription::Virtual Network::FESubnetName::Autoscaling",
+   "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset"
+  ],
+  [
+   "Azure subscription::Virtual Network::FESubnetName::xxxWebscale setlb",
+   "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset"
+  ],
+  [
+   "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset",
+   "Azure subscription::Virtual Network::FESubnetName::Autoscaling"
+  ],
+  [
+   "Azure subscription::Virtual Network::aksSubnet",
+   "Azure subscription::Virtual Network::DBSubnetName"
+  ],
+  [
+   "Azure subscription::Virtual Network::aksSubnet",
+   "Azure subscription::Virtual Network::FESubnetName"
+  ],
+  [
+   "[user icon 1]",
+   "Azure subscription::Virtual Network::aksSubnet"
+  ],
+  [
+   "[user icon 2]",
+   "Azure subscription::Virtual Network::FESubnetName::xxxWebscale setlb"
+  ],
+  [
+   "[user icon 3]",
+   "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server"
+  ],
+  [
+   "[user icon 3]",
+   "Azure subscription::Virtual Network::FESubnetName::Virtual machine xxxVSSrv17 Visual Studio .NET Core eShopOnWeb"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "[user icon 1]": "[user icon 1]",
+  "[user icon 2]": "[user icon 2]",
+  "[user icon 3]": "[user icon 3]",
+  "Azure subscription::Resource group": "Resource group",
+  "Azure subscription::Azure Key Vault xxxMonitoringHackVault": "Azure Key Vault xxxMonitoringHackVault",
+  "Azure subscription::Storage xxxmondiagact": "Storage xxxmondiagact",
+  "Azure subscription::xxxhacklogworkspace": "xxxhacklogworkspace",
+  "Azure subscription::Virtual Network::feNsg": "feNsg",
+  "Azure subscription::Virtual Network::FESubnetName::xxxWebscale setlb": "xxxWebscale setlb",
+  "Azure subscription::Virtual Network::FESubnetName::Autoscaling": "Autoscaling",
+  "Azure subscription::Virtual Network::FESubnetName::xxxwebscaleset": "xxxwebscaleset",
+  "Azure subscription::Virtual Network::FESubnetName::Virtual machine xxxVSSrv17 Visual Studio .NET Core eShopOnWeb": "Virtual machine xxxVSSrv17 Visual Studio .NET Core eShopOnWeb",
+  "Azure subscription::Virtual Network::aksSubnet::Cluster Server xxxaksdemo": "Cluster Server xxxaksdemo",
+  "Azure subscription::Virtual Network::dbNsg": "dbNsg",
+  "Azure subscription::Virtual Network::DBSubnetName::eShop databases": "eShop databases",
+  "Azure subscription::Virtual Network::DBSubnetName::Virtual machine xxxSQLSrv16 SQL Server": "Virtual machine xxxSQLSrv16 SQL Server",
+  "Azure subscription": "Azure subscription",
+  "Azure subscription::Virtual Network": "Virtual Network",
+  "Azure subscription::Virtual Network::FESubnetName": "FESubnetName",
+  "Azure subscription::Virtual Network::aksSubnet": "aksSubnet",
+  "Azure subscription::Virtual Network::DBSubnetName": "DBSubnetName"
+ },
+ "notes": []
+}

@@ -1,0 +1,34 @@
+{
+ "summary": "# FlutterCleanArchitecture — Repository Analysis Report\n\n## Overview\n\n**FlutterCleanArchitecture** is a learning and teaching project by Imam Abdul Azis, demonstrating Clean Architecture principles through a Facebook-style clone built in Flutter. The application pairs a Flutter frontend with a REST backend (Express JS + PostgreSQL) and prioritizes architectural patterns over production-readiness. Its primary purpose is educational, showing how to structure a Flutter application using layered architecture, dependency injection, and reactive state management.\n\n---\n\n## Key Functionalities\n\nThe app includes a complete set of core features:\n\n- **Authentication**: Login and registration screens supporting both phone and email credentials, with tokens stored securely.\n- **Home Screen**: Displays Post, Rooms, and Stories widgets using dummy data.\n- **Account & Menu**: User profile access, dark mode toggling, and language switching (English, Indonesian, Japanese) via localization.\n- **Notifications**: Firebase Cloud Messaging (FCM) integration for push notifications.\n- **Error Tracking**: Sentry integration for runtime error monitoring.\n- **Network Resilience**: Connectivity detection and automatic retries using Dio interceptors.\n- **State Management**: Multiple approaches are used, primarily `flutter_bloc`, with some use of GetX.\n\n---\n\n## Architectural Structure\n\nThe project follows a classic **Clean Architecture** layered structure:\n\n```\nlib/\n├── app.dart                          # Root widget — theme, navigation, localization\n├── main.dart                         # Entry point — DI initialization, error handling, flavors\n├── routes.dart                       # GetX routing (Splash → Login → Home)\n├── core/                             # Cross-cutting infrastructure\n│   ├── usecases/                     # Abstract use cases with Either-based error handling (Dartz)\n│   └── error/                         # Sealed Failure class hierarchy\n├── features/                         # Feature-specific logic\n│   ├── di/                           # GetIt dependency injection container\n│   ├── domain/                       # Entities, use cases, abstract repositories\n│   └── presentation/                 # Screens and bloc/state classes\n└── core/                             # Utilities: network client, storage, DI, device detection\n```\n\nA typical data flow is: **Presentation layer → Domain layer (use cases) → Data layer (repositories)**, with all external concerns abstracted away from the domain.\n\n---\n\n## Important Components\n\n| File | Role |\n|------|------|\n| `lib/main.dart` | Entry point; initializes DI, error handling, and flavor configuration |\n| `lib/app.dart` | Root widget managing theme, navigation, and localization |\n| `lib/routes.dart` | GetX route definitions from Splash to Login/Home |\n| `lib/core/usecases/usecase.dart` | Abstract base for use cases; wraps async logic and errors in `Either` |\n| `lib/core/error/failure.dart` | Sealed class hierarchy defining failure types |\n| `lib/core/network/http_client.dart` | Central Dio instance with logging, token auth, and connectivity retry interceptors |\n| `lib/features/di/InjectionContainer.dart` | GetIt-based DI container for object graph assembly |\n| `lib/features/domain/*` | Use cases, entities, and abstract repository interfaces |\n| `lib/features/presentation/screens/*` | Feature-specific UI (Login, Home, Account, Menu, etc.) |\n\n---\n\n## Design Patterns Employed\n\n1. **Clean Architecture** — Enforced through package structure; domain layer isolated from UI concerns, though partially incomplete.\n2. **Repository Pattern** — Abstract `BindingDataSource` interface with a factory choosing between SharedPreferences (local) and Dio HTTP (remote) implementations.\n3. **Use Case Pattern** — Abstract base class with `execute()` wrapping business logic and propagating errors via `Either`.\n4. **Bloc Pattern** — `flutter_bloc` used for reactive state (e.g., `SplashBloc`, `LanguageBloc`).\n5. **Builder/DI Pattern** — GetIt container assembles the dependency graph via `InjectionContainer`.\n6. **Adapter Pattern** — `StoryModel` and `UserModel` wrap domain entities as presentation-friendly view models.\n7. **Singleton Pattern** — `PageUtil` (screen dimensions) and the legacy `SharedPref` wrapper.\n8. **Factory Pattern** — `BindingDataSourceFactory` and `DataSourceState` enum for data source selection.\n\n---\n\n## Notable Observations\n\n- **WIP State**: `SignBloc` and `AccountBloc` are empty stubs; the project is mid-development.\n- **Mixed State Management**: GetX coexists with `flutter_bloc`, which can complicate state consistency.\n- **DI Inconsistency**: `getPreferredLanguage` calls `sl()` directly within a repository implementation rather than receiving dependencies — a minor violation of inversion-of-control principles.\n- **Legacy Storage**: Uses a non-null-safety `SharedPreferences` wrapper despite modern Flutter null-safety support.\n- **Notification Service**: Declared (`NotificationService`) but not fully wired into the main app flow.\n- **Strengths**: Good layer separation, thoughtful use of sealed classes and `Either`, and the `PageUtil` device-adaptation utility is particularly useful.\n\n---\n\n## Conclusion\n\nFlutterCleanArchitecture is a well-structured educational project that demonstrates Clean Architecture and dependency injection effectively. Its architecture is clear and largely sound, though it remains a work-in-progress: key blocs are unimplemented, DI is inconsistent in places, and some legacy patterns persist. Most valuable to learners seeking a concrete example of layered Flutter architecture with reactive state management.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 40134,
+ "completion_tokens": 2027,
+ "calls": 2,
+ "seconds": 28371.41,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

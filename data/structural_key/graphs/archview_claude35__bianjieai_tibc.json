@@ -1,0 +1,170 @@
+{
+ "nodes": [
+  "Core Protocol",
+  "Client Implementations",
+  "Applications",
+  "Relayer Layer",
+  "Core Protocol::Client Semantics",
+  "Core Protocol::Port & Packet",
+  "Core Protocol::Host Environments",
+  "Core Protocol::Packet Routing",
+  "Client Implementations::Tendermint Client",
+  "Client Implementations::BSC Client",
+  "Client Implementations::Ethereum Client",
+  "Applications::NFT Transfer",
+  "Applications::Routing Module",
+  "Relayer Layer::Message Queue",
+  "Relayer Layer::State Storage",
+  "Relayer Layer::API Gateway"
+ ],
+ "entity_nodes": [
+  "Core Protocol::Client Semantics",
+  "Core Protocol::Port & Packet",
+  "Core Protocol::Host Environments",
+  "Core Protocol::Packet Routing",
+  "Client Implementations::Tendermint Client",
+  "Client Implementations::BSC Client",
+  "Client Implementations::Ethereum Client",
+  "Applications::NFT Transfer",
+  "Applications::Routing Module",
+  "Relayer Layer::Message Queue",
+  "Relayer Layer::State Storage",
+  "Relayer Layer::API Gateway"
+ ],
+ "grouping_nodes": [
+  "Core Protocol",
+  "Client Implementations",
+  "Applications",
+  "Relayer Layer"
+ ],
+ "edges": [
+  [
+   "Client Implementations::BSC Client",
+   "Relayer Layer::API Gateway"
+  ],
+  [
+   "Client Implementations::BSC Client",
+   "Relayer Layer::Message Queue"
+  ],
+  [
+   "Client Implementations::BSC Client",
+   "Relayer Layer::State Storage"
+  ],
+  [
+   "Client Implementations::Ethereum Client",
+   "Relayer Layer::API Gateway"
+  ],
+  [
+   "Client Implementations::Ethereum Client",
+   "Relayer Layer::Message Queue"
+  ],
+  [
+   "Client Implementations::Ethereum Client",
+   "Relayer Layer::State Storage"
+  ],
+  [
+   "Client Implementations::Tendermint Client",
+   "Relayer Layer::API Gateway"
+  ],
+  [
+   "Client Implementations::Tendermint Client",
+   "Relayer Layer::Message Queue"
+  ],
+  [
+   "Client Implementations::Tendermint Client",
+   "Relayer Layer::State Storage"
+  ],
+  [
+   "Core Protocol::Client Semantics",
+   "Client Implementations::BSC Client"
+  ],
+  [
+   "Core Protocol::Client Semantics",
+   "Client Implementations::Ethereum Client"
+  ],
+  [
+   "Core Protocol::Client Semantics",
+   "Client Implementations::Tendermint Client"
+  ],
+  [
+   "Core Protocol::Host Environments",
+   "Client Implementations::BSC Client"
+  ],
+  [
+   "Core Protocol::Host Environments",
+   "Client Implementations::Ethereum Client"
+  ],
+  [
+   "Core Protocol::Host Environments",
+   "Client Implementations::Tendermint Client"
+  ],
+  [
+   "Core Protocol::Packet Routing",
+   "Client Implementations::BSC Client"
+  ],
+  [
+   "Core Protocol::Packet Routing",
+   "Client Implementations::Ethereum Client"
+  ],
+  [
+   "Core Protocol::Packet Routing",
+   "Client Implementations::Tendermint Client"
+  ],
+  [
+   "Core Protocol::Port & Packet",
+   "Client Implementations::BSC Client"
+  ],
+  [
+   "Core Protocol::Port & Packet",
+   "Client Implementations::Ethereum Client"
+  ],
+  [
+   "Core Protocol::Port & Packet",
+   "Client Implementations::Tendermint Client"
+  ],
+  [
+   "Relayer Layer::API Gateway",
+   "Applications::NFT Transfer"
+  ],
+  [
+   "Relayer Layer::API Gateway",
+   "Applications::Routing Module"
+  ],
+  [
+   "Relayer Layer::Message Queue",
+   "Applications::NFT Transfer"
+  ],
+  [
+   "Relayer Layer::Message Queue",
+   "Applications::Routing Module"
+  ],
+  [
+   "Relayer Layer::State Storage",
+   "Applications::NFT Transfer"
+  ],
+  [
+   "Relayer Layer::State Storage",
+   "Applications::Routing Module"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Protocol": "Core Protocol",
+  "Client Implementations": "Client Implementations",
+  "Applications": "Applications",
+  "Relayer Layer": "Relayer Layer",
+  "Core Protocol::Client Semantics": "Client Semantics",
+  "Core Protocol::Port & Packet": "Port & Packet",
+  "Core Protocol::Host Environments": "Host Environments",
+  "Core Protocol::Packet Routing": "Packet Routing",
+  "Client Implementations::Tendermint Client": "Tendermint Client",
+  "Client Implementations::BSC Client": "BSC Client",
+  "Client Implementations::Ethereum Client": "Ethereum Client",
+  "Applications::NFT Transfer": "NFT Transfer",
+  "Applications::Routing Module": "Routing Module",
+  "Relayer Layer::Message Queue": "Message Queue",
+  "Relayer Layer::State Storage": "State Storage",
+  "Relayer Layer::API Gateway": "API Gateway"
+ },
+ "notes": []
+}

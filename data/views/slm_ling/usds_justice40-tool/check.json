@@ -1,0 +1,31 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 12,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Data Processing: no connections and no files",
+  "drop Data Serve: no connections and no files",
+  "drop Scoring Engine: no connections and no files",
+  "break containment cycle at Score Service"
+ ],
+ "tidy": [
+  "V2 budget (18 arrows for 12 nodes): dropped 'Map Visualization' -import-> 'Score Service'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Map Visualization' -use-> 'Data Store'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'ExtractTransformLoad' -use-> 'Data Sources'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'ExtractTransformLoad' -import-> 'ETL Pipeline'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'ExtractTransformLoad' -import-> 'Map Visualization'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'ExtractTransformLoad' -import-> 'Score Service'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'ExtractTransformLoad' -use-> 'External Services'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Comparison Tool' -compare-> 'Data Store'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Data Serving' -integrate-> 'External Services'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Data Serving' -integrate-> 'Geolocation'"
+ ]
+}

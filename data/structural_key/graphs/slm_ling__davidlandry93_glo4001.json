@@ -1,0 +1,48 @@
+{
+ "nodes": [
+  "Deployment Resources",
+  "Deployment Resources::Point Cloud Processing",
+  "Deployment Resources::Point Cloud Processing::Client",
+  "Deployment Resources::Point Cloud Processing::Client::Robot",
+  "Deployment Resources::Point Cloud Processing::Client::Sensor Data",
+  "Deployment Resources::Point Cloud Processing::Client::Communication Protocol"
+ ],
+ "entity_nodes": [
+  "Deployment Resources::Point Cloud Processing::Client::Robot",
+  "Deployment Resources::Point Cloud Processing::Client::Sensor Data",
+  "Deployment Resources::Point Cloud Processing::Client::Communication Protocol"
+ ],
+ "grouping_nodes": [
+  "Deployment Resources",
+  "Deployment Resources::Point Cloud Processing",
+  "Deployment Resources::Point Cloud Processing::Client"
+ ],
+ "edges": [
+  [
+   "Deployment Resources::Point Cloud Processing::Client::Communication Protocol",
+   "Deployment Resources::Point Cloud Processing::Client::Robot"
+  ],
+  [
+   "Deployment Resources::Point Cloud Processing::Client::Robot",
+   "Deployment Resources::Point Cloud Processing::Client::Communication Protocol"
+  ],
+  [
+   "Deployment Resources::Point Cloud Processing::Client::Robot",
+   "Deployment Resources::Point Cloud Processing::Client::Sensor Data"
+  ],
+  [
+   "Deployment Resources::Point Cloud Processing::Client::Sensor Data",
+   "Deployment Resources::Point Cloud Processing::Client::Robot"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Deployment Resources": "Deployment Resources",
+  "Deployment Resources::Point Cloud Processing": "Point Cloud Processing",
+  "Deployment Resources::Point Cloud Processing::Client": "Client",
+  "Deployment Resources::Point Cloud Processing::Client::Robot": "Robot",
+  "Deployment Resources::Point Cloud Processing::Client::Sensor Data": "Sensor Data",
+  "Deployment Resources::Point Cloud Processing::Client::Communication Protocol": "Communication Protocol"
+ },
+ "notes": []
+}

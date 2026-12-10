@@ -1,0 +1,61 @@
+{
+ "key": "eProsima_FIWARE-SH",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.03,
+  "B": 0.0,
+  "C": 2012.361,
+  "D": 0.66,
+  "E_links": 0.143,
+  "E_model": 1445.27,
+  "F": 0.004,
+  "G": 1.34,
+  "DEFG": 1447.417,
+  "total_wall": 1817.784
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8598,
+  "think_completion_tokens": 1609,
+  "json_prompt_tokens": 10342,
+  "json_completion_tokens": 1776,
+  "prompt_tokens": 18940,
+  "completion_tokens": 3385,
+  "reasks": 0,
+  "step_a_seconds": 0.03,
+  "step_c_seconds": 2012.361,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1865,
+  "think_completion_tokens": 1200,
+  "json_prompt_tokens": 3130,
+  "json_completion_tokens": 596,
+  "prompt_tokens": 4995,
+  "completion_tokens": 1796,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 1445.27,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 23935,
+ "total_view_completion_tokens": 5181
+}

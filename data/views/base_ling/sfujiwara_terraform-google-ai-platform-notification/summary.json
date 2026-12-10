@@ -1,0 +1,33 @@
+{
+ "summary": "# Terraform Module Analysis: `terraform-google-ai-platform-notification`\n\n## Overview\n\nThis Terraform module implements an end-to-end notification pipeline for **Google AI Platform training jobs**. It monitors job state changes and publishes notifications to a Pub/Sub topic whenever a job completes (succeeded, failed, cancelled, or queued).\n\n---\n\n## Key Functionalities and Components\n\n### Core Components\n\n| Component | Role |\n|---|---|\n| **Log Sink** (`google_logging_project_sink`) | Sends AI Platform logs to a Pub/Sub topic (`ai-platform-log`) |\n| **Pub/Sub Log Topic** (`ai-platform-log`) | Receives logs from the log sink |\n| **Cloud Storage Bucket & Object** | Archives source code for Cloud Functions |\n| **Cloud Function** (`ai-platform-notification`) | Reads AI Platform logs from Pub/Sub, checks job state, and publishes a notification message |\n| **Pub/Sub Notification Topic** (`ai-platform-notification`) | Receives notification messages from the Cloud Function |\n| **Cloud Function Entry Point** (`main.py`) | Main function that processes events and publishes notifications |\n\n### Message Format\n```json\n{\n  \"job_id\": \"<AI Platform training job ID>\",\n  \"project_id\": \"<Your GCP project ID>\",\n  \"timestamp\": \"2020-12-23T21:02:36.069049148Z\",\n  \"job_state\": \"SUCCEEDED\"\n}\n```\n\n---\n\n## File Roles\n\n| File | Role |\n|---|---|\n| **`main.tf`** | Defines all Terraform resources: log sink, Pub/Sub topics, Cloud Storage bucket/object, Cloud Function, and IAM permissions |\n| **`variables.tf`** | Defines module inputs: `project`, `region`, `log_topic`, `notification_topic` |\n| **`outputs.tf`** | Exposes `log_topic` and `notification_topic` for use by modules and examples |\n| **`docker-compose.yml`** | Runs `terraform-docs` for documentation generation |\n| **`README.md`** | Project documentation covering architecture, usage, and message format |\n| **`functions/main.py`** | Core Cloud Function logic: parses events, checks job state, and publishes notification messages |\n| **`functions/data.py`** | Pydantic models for parsing Pub/Sub events and job data |\n| **`functions/_logging.py`** | Configures Google Cloud Logging handler for the Cloud Function |\n| **`functions/test_messages.py`** | Unit tests for the `check_job_state` function |\n| **`bin/ai_platform.sh`** | Sample script for submitting a job to AI Platform |\n| **`examples/`** | Example Terraform configurations showing how to use the module |\n\n---\n\n## Architectural Insights\n\n### End-to-End Pipeline\n```\nAI Platform Training Job\n        │\n        ▼\nLog Sink → Pub/Sub Topic (ai-platform-log)\n        │\n        ▼\nCloud Function (ai-platform-notification) ← checks job state\n        │\n        ▼\nPub/Sub Topic (ai-platform-notification) → Notification\n```\n\n### Key Design Patterns\n\n1. **Modular Terraform Structure**: The module is composed of a set of `.tf` files with clear separation of concerns (inputs, outputs, resources). It can be consumed via source reference or as a module dependency.\n\n2. **Event-Driven Architecture**: The Cloud Function is triggered by a Pub/Sub topic (`google.pubsub.topic.publish`), making the system reactive to AI Platform log events.\n\n3. **Separation of Concerns**:\n   - `main.py` handles the core logic (state checking and publishing)\n   - `data.py` handles data parsing with Pydantic models\n   - `_logging.py` handles logging setup\n\n4. **State Detection via Keyword Matching**: The `check_job_state` function uses keyword matching (`\"completed successfully\"`, `\"failed\"`, `\"cancelled\"`, `\"queued\"`) rather than more complex logic. This is simple but potentially fragile if the AI Platform log messages change their wording.\n\n5. **Base64 Encoding for Event Payload**: Pub/Sub events are encoded as base64 to transport structured JSON data through Pub/Sub.\n\n6. **Resource Naming Convention**: Resources use the project ID for naming (e.g., `${var.project}-ai-platform-notification`), which helps with scoping and avoids naming conflicts.\n\n---\n\n## Notable Design Considerations\n\n- **No support for job state as metadata**: The module relies on AI Platform log messages containing state indicators (`SUCCEEDED`, `FAILED`, etc.) rather than using AI Platform's native job metadata API. This means if the job state format changes, the Cloud Function may break.\n- **Single Cloud Function**: Only one Cloud Function processes all notifications. Scaling considerations are minimal since the function is lightweight.\n- **Simple error handling**: The `maybe_publish_message` function silently logs when `TARGET_TOPIC` is not set, and the main function returns an empty dict if `job_state` is `None`.\n- **No test coverage for the main function**: Only `test_messages.py` tests the `check_job_state` function. The Cloud Function itself is not unit tested.\n\n---\n\n## Summary\n\nThis module provides a complete, event-driven notification system for Google AI Platform training jobs. It ingests logs via a Pub/Sub log sink, processes job state changes in a lightweight Cloud Function, and publishes notifications to a dedicated Pub/Sub topic. The architecture is modular, using Terraform's structured `.tf` files with clean separation of inputs, outputs, and resources. While functional, the module is limited by its reliance on keyword-based log parsing, which may break if Google changes its log message format.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 5440,
+ "completion_tokens": 2479,
+ "calls": 2,
+ "seconds": 296.608,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

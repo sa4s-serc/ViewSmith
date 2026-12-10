@@ -1,0 +1,201 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "flink-processor",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "rest-api-server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "tweet-collector",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "kafka",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "twitter-streaming-api",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "tweet-map-frontend",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "frontend-website",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "pushes tweets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "reads from",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "ingests into",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "queries from",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "kind": "uses",
+   "label": "collects via",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "imports from",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "imports from",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "kind": "uses",
+   "label": "imports from",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 6,
+   "label": "pushes tweets"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "reads from"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "ingests into"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "queries from"
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "label": "collects via"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "imports from"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "imports from"
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "label": "imports from"
+  }
+ ]
+}

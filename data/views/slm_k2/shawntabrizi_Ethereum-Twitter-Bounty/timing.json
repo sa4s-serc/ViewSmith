@@ -1,0 +1,61 @@
+{
+ "key": "shawntabrizi_Ethereum-Twitter-Bounty",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 4.166,
+  "B": 0.0,
+  "C": 1791.284,
+  "D": 0.027,
+  "E_links": 0.082,
+  "E_model": 1099.735,
+  "F": 0.001,
+  "G": 1.349,
+  "DEFG": 1101.194,
+  "total_wall": 3386.501
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 10359,
+  "think_completion_tokens": 3000,
+  "json_prompt_tokens": 13491,
+  "json_completion_tokens": 1855,
+  "prompt_tokens": 23850,
+  "completion_tokens": 4855,
+  "reasks": 0,
+  "step_a_seconds": 4.166,
+  "step_c_seconds": 1791.284,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1667,
+  "think_completion_tokens": 470,
+  "json_prompt_tokens": 2159,
+  "json_completion_tokens": 863,
+  "prompt_tokens": 3826,
+  "completion_tokens": 1333,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 1099.735,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 27676,
+ "total_view_completion_tokens": 6188
+}

@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "OpenWRT Router",
+  "ESP8266 Weather Station",
+  "ThingSpeak",
+  "Internal Network Segment",
+  "Mosquitto Broker",
+  "Local Users",
+  "Sensor Array"
+ ],
+ "entity_nodes": [
+  "OpenWRT Router",
+  "ESP8266 Weather Station",
+  "ThingSpeak",
+  "Internal Network Segment",
+  "Mosquitto Broker",
+  "Local Users",
+  "Sensor Array"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ESP8266 Weather Station",
+   "Local Users"
+  ],
+  [
+   "ESP8266 Weather Station",
+   "Mosquitto Broker"
+  ],
+  [
+   "ESP8266 Weather Station",
+   "ThingSpeak"
+  ],
+  [
+   "Internal Network Segment",
+   "ESP8266 Weather Station"
+  ],
+  [
+   "Internal Network Segment",
+   "Local Users"
+  ],
+  [
+   "Internal Network Segment",
+   "OpenWRT Router"
+  ],
+  [
+   "Mosquitto Broker",
+   "OpenWRT Router"
+  ],
+  [
+   "Sensor Array",
+   "ESP8266 Weather Station"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "OpenWRT Router": "OpenWRT Router",
+  "ESP8266 Weather Station": "ESP8266 Weather Station",
+  "ThingSpeak": "ThingSpeak",
+  "Internal Network Segment": "Internal Network Segment",
+  "Mosquitto Broker": "Mosquitto Broker",
+  "Local Users": "Local Users",
+  "Sensor Array": "Sensor Array"
+ },
+ "notes": []
+}

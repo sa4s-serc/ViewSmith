@@ -1,0 +1,159 @@
+{
+ "nodes": [
+  "Mobile Application",
+  "External Services",
+  "CI/CD Pipeline",
+  "User",
+  "Mobile Application::GPSLoggingService",
+  "Mobile Application::Device Storage",
+  "Mobile Application::OpenStreetMap",
+  "Mobile Application::Google Drive",
+  "Mobile Application::Dropbox",
+  "Mobile Application::UI",
+  "Mobile Application::GPSLogger App",
+  "Mobile Application::Notifications",
+  "Mobile Application::SharedPreferences",
+  "Mobile Application::Event Bus",
+  "Mobile Application::WorkManager",
+  "External Services::SFTP",
+  "External Services::FTP",
+  "External Services::OwnCloud",
+  "External Services::HTTP/HTTPS",
+  "CI/CD Pipeline::Source Code",
+  "CI/CD Pipeline::CI/CD",
+  "CI/CD Pipeline::Infrastructure as Code",
+  "CI/CD Pipeline::Application Server"
+ ],
+ "entity_nodes": [
+  "User",
+  "Mobile Application::GPSLoggingService",
+  "Mobile Application::Device Storage",
+  "Mobile Application::OpenStreetMap",
+  "Mobile Application::Google Drive",
+  "Mobile Application::Dropbox",
+  "Mobile Application::UI",
+  "Mobile Application::GPSLogger App",
+  "Mobile Application::Notifications",
+  "Mobile Application::SharedPreferences",
+  "Mobile Application::Event Bus",
+  "Mobile Application::WorkManager",
+  "External Services::SFTP",
+  "External Services::FTP",
+  "External Services::OwnCloud",
+  "External Services::HTTP/HTTPS",
+  "CI/CD Pipeline::Source Code",
+  "CI/CD Pipeline::CI/CD",
+  "CI/CD Pipeline::Infrastructure as Code",
+  "CI/CD Pipeline::Application Server"
+ ],
+ "grouping_nodes": [
+  "Mobile Application",
+  "External Services",
+  "CI/CD Pipeline"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::CI/CD",
+   "CI/CD Pipeline::Infrastructure as Code"
+  ],
+  [
+   "CI/CD Pipeline::Infrastructure as Code",
+   "CI/CD Pipeline::Application Server"
+  ],
+  [
+   "CI/CD Pipeline::Source Code",
+   "CI/CD Pipeline::CI/CD"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::Event Bus"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::GPSLoggingService"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::Notifications"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::SharedPreferences"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::UI"
+  ],
+  [
+   "Mobile Application::GPSLogger App",
+   "Mobile Application::WorkManager"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "External Services::FTP"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "External Services::HTTP/HTTPS"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "External Services::OwnCloud"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "External Services::SFTP"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "Mobile Application::Device Storage"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "Mobile Application::Dropbox"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "Mobile Application::Google Drive"
+  ],
+  [
+   "Mobile Application::GPSLoggingService",
+   "Mobile Application::OpenStreetMap"
+  ],
+  [
+   "Mobile Application::UI",
+   "Mobile Application::GPSLogger App"
+  ],
+  [
+   "User",
+   "Mobile Application::GPSLogger App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Mobile Application": "Mobile Application",
+  "External Services": "External Services",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "User": "User",
+  "Mobile Application::GPSLoggingService": "GPSLoggingService",
+  "Mobile Application::Device Storage": "Device Storage",
+  "Mobile Application::OpenStreetMap": "OpenStreetMap",
+  "Mobile Application::Google Drive": "Google Drive",
+  "Mobile Application::Dropbox": "Dropbox",
+  "Mobile Application::UI": "UI",
+  "Mobile Application::GPSLogger App": "GPSLogger App",
+  "Mobile Application::Notifications": "Notifications",
+  "Mobile Application::SharedPreferences": "SharedPreferences",
+  "Mobile Application::Event Bus": "Event Bus",
+  "Mobile Application::WorkManager": "WorkManager",
+  "External Services::SFTP": "SFTP",
+  "External Services::FTP": "FTP",
+  "External Services::OwnCloud": "OwnCloud",
+  "External Services::HTTP/HTTPS": "HTTP/HTTPS",
+  "CI/CD Pipeline::Source Code": "Source Code",
+  "CI/CD Pipeline::CI/CD": "CI/CD",
+  "CI/CD Pipeline::Infrastructure as Code": "Infrastructure as Code",
+  "CI/CD Pipeline::Application Server": "Application Server"
+ },
+ "notes": []
+}

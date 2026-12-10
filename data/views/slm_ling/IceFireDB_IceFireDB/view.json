@@ -1,0 +1,130 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Network Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Storage Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Protocol Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "NoSQL Driver Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "External Systems",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "RAFT consensus and P2P network",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "Codec layer abstraction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Protocol for data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "Storage driver integration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Redis, MinIO, Prometheus",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "SQL/RESP protocol",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "Disk, OSS, IPFS storage",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "NATS networking",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

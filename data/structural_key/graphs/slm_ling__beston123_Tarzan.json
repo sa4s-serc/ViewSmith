@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "host",
+  "host::Admin",
+  "host::Client",
+  "host::Store",
+  "host::RPC",
+  "host::User",
+  "host::Registry",
+  "host::Server",
+  "host::RocketMQ",
+  "host::ZooKeeper",
+  "host::Cluster"
+ ],
+ "entity_nodes": [
+  "host::Admin",
+  "host::Client",
+  "host::Store",
+  "host::RPC",
+  "host::User",
+  "host::Registry",
+  "host::Server",
+  "host::RocketMQ",
+  "host::ZooKeeper",
+  "host::Cluster"
+ ],
+ "grouping_nodes": [
+  "host"
+ ],
+ "edges": [
+  [
+   "host::Admin",
+   "host::Server"
+  ],
+  [
+   "host::Client",
+   "host::Admin"
+  ],
+  [
+   "host::Client",
+   "host::RPC"
+  ],
+  [
+   "host::Client",
+   "host::Registry"
+  ],
+  [
+   "host::Client",
+   "host::RocketMQ"
+  ],
+  [
+   "host::Client",
+   "host::Server"
+  ],
+  [
+   "host::Client",
+   "host::Store"
+  ],
+  [
+   "host::Client",
+   "host::ZooKeeper"
+  ],
+  [
+   "host::Cluster",
+   "host::Admin"
+  ],
+  [
+   "host::Cluster",
+   "host::Registry"
+  ],
+  [
+   "host::Server",
+   "host::Cluster"
+  ],
+  [
+   "host::Server",
+   "host::Store"
+  ],
+  [
+   "host::User",
+   "host::Client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "host::Admin": "Admin",
+  "host::Client": "Client",
+  "host::Store": "Store",
+  "host::RPC": "RPC",
+  "host::User": "User",
+  "host::Registry": "Registry",
+  "host::Server": "Server",
+  "host::RocketMQ": "RocketMQ",
+  "host::ZooKeeper": "ZooKeeper",
+  "host::Cluster": "Cluster"
+ },
+ "notes": []
+}

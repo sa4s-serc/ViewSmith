@@ -1,0 +1,86 @@
+{
+ "nodes": [
+  "Deployment Layer",
+  "Data Ingestion Layer",
+  "Orchestration & Health",
+  "User Interface Layer",
+  "Deployment Layer::Docker Compose Orchestrator",
+  "Deployment Layer::Internal Network",
+  "Data Ingestion Layer::Qdrant Vector Database",
+  "Data Ingestion Layer::Data Preloader Service",
+  "Data Ingestion Layer::AWS S3",
+  "Orchestration & Health::Health Check Service",
+  "User Interface Layer::Chainlit Gateway",
+  "User Interface Layer::User"
+ ],
+ "entity_nodes": [
+  "Deployment Layer::Docker Compose Orchestrator",
+  "Deployment Layer::Internal Network",
+  "Data Ingestion Layer::Qdrant Vector Database",
+  "Data Ingestion Layer::Data Preloader Service",
+  "Data Ingestion Layer::AWS S3",
+  "Orchestration & Health::Health Check Service",
+  "User Interface Layer::Chainlit Gateway",
+  "User Interface Layer::User"
+ ],
+ "grouping_nodes": [
+  "Deployment Layer",
+  "Data Ingestion Layer",
+  "Orchestration & Health",
+  "User Interface Layer"
+ ],
+ "edges": [
+  [
+   "Data Ingestion Layer::Data Preloader Service",
+   "Data Ingestion Layer::AWS S3"
+  ],
+  [
+   "Data Ingestion Layer::Data Preloader Service",
+   "Data Ingestion Layer::Qdrant Vector Database"
+  ],
+  [
+   "Data Ingestion Layer::Data Preloader Service",
+   "Deployment Layer::Internal Network"
+  ],
+  [
+   "Deployment Layer::Docker Compose Orchestrator",
+   "Deployment Layer::Internal Network"
+  ],
+  [
+   "Orchestration & Health::Health Check Service",
+   "Data Ingestion Layer::AWS S3"
+  ],
+  [
+   "Orchestration & Health::Health Check Service",
+   "Data Ingestion Layer::Qdrant Vector Database"
+  ],
+  [
+   "Orchestration & Health::Health Check Service",
+   "Deployment Layer::Docker Compose Orchestrator"
+  ],
+  [
+   "User Interface Layer::Chainlit Gateway",
+   "Data Ingestion Layer::Qdrant Vector Database"
+  ],
+  [
+   "User Interface Layer::User",
+   "User Interface Layer::Chainlit Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Deployment Layer": "Deployment Layer",
+  "Data Ingestion Layer": "Data Ingestion Layer",
+  "Orchestration & Health": "Orchestration & Health",
+  "User Interface Layer": "User Interface Layer",
+  "Deployment Layer::Docker Compose Orchestrator": "Docker Compose Orchestrator",
+  "Deployment Layer::Internal Network": "Internal Network",
+  "Data Ingestion Layer::Qdrant Vector Database": "Qdrant Vector Database",
+  "Data Ingestion Layer::Data Preloader Service": "Data Preloader Service",
+  "Data Ingestion Layer::AWS S3": "AWS S3",
+  "Orchestration & Health::Health Check Service": "Health Check Service",
+  "User Interface Layer::Chainlit Gateway": "Chainlit Gateway",
+  "User Interface Layer::User": "User"
+ },
+ "notes": []
+}

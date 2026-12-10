@@ -1,0 +1,319 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "session_mirror_tap",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "VPCConfig",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Blacklist",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Whitelist",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "NlbFactory",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Vectra Cognito Detect",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Spile",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "AWS Credentials Provider",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Config Tools",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Instance Discovery",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 13,
+   "to": 1,
+   "kind": "uses",
+   "label": "discovers eligible instances and ENIs",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "manages session state and configuration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses VPC-level configuration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "creates Network Load Balancers for mirro",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "creates Traffic Mirroring Filters for",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses AWS authentication for boto3",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports session_mirror_tap",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "imports VPCConfig",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports session_mirror_tap",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses AWS Credentials Provider",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses AWS Credentials Provider",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "kind": "uses",
+   "label": "uses AWS Credentials Provider",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "interactive tools for VPC, blacklist,",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "kind": "uses",
+   "label": "interactive tools for VPC, blacklist,",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "kind": "uses",
+   "label": "interactive tools for VPC, blacklist,",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 13,
+   "to": 1,
+   "label": "discovers eligible instances and ENIs"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "manages session state and configuration"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "uses VPC-level configuration"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "creates Network Load Balancers for mirro"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "creates Traffic Mirroring Filters for"
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "label": "uses AWS authentication for boto3"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "imports session_mirror_tap"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "imports VPCConfig"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "imports session_mirror_tap"
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "label": "uses AWS Credentials Provider"
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "label": "uses AWS Credentials Provider"
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "label": "uses AWS Credentials Provider"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "interactive tools for VPC, blacklist,"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "interactive tools for VPC, blacklist,"
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "label": "interactive tools for VPC, blacklist,"
+  }
+ ]
+}

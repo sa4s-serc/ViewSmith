@@ -1,0 +1,36 @@
+{
+ "summary": "# ServerDevCamp Camp4 Quadcore — Repository Analysis Report\n\n## Overview\n\n`serverdevcamp_camp4_quadcore` is a monorepo spanning two top-level domains: a **frontend client** (`client/BTSdeck`) and a **backend microservices architecture** (`server/`). The backend decomposes into four core modules: `DataPipeline`, `DataTrendProcessing`, and `Sieun` (the main application hub). The repository contains 17 directories and 8 files, totaling approximately 92.5 KB.\n\n---\n\n## Architecture Overview\n\n### Client Layer — BTSdeck\n\nA React-based single-page application providing user interaction and dashboard rendering. Core UI features include:\n\n- **Card-based layout** with hover effects and responsive grid system\n- **Modals** with backdrop, transitions, and focus management\n- **Tooltips and popovers** for contextual information\n- **Carousel** for image/slide-based content\n- **Datetime picker** (`react-datetime`) and **custom form components** (checkbox, radio, toggle, dropdown)\n- **Navbar** with responsive breakpoints (576px, 768px, 992px, 1200px)\n- **CSS custom properties** for theming (colors, spacing, typography)\n- **Service Worker** for PWA/offline capability\n- **Redux** for global state management\n\nThe frontend relies on **React, Tailwind CSS, Redux Toolkit, React Router**, and **D3.js** for chart visualizations (line, bar, scatter, area, density, heatmap, stacked bar).\n\n### Backend — Sieun (Core Application Hub)\n\nThe central orchestrator containing five sub-components:\n\n| Submodule | Purpose |\n|---|---|\n| **API-Gateway** | Central entry point for all HTTP requests; handles routing, auth middleware, rate limiting, and request forwarding |\n| **Auth-Front** | Frontend authentication UI (login/register flows) |\n| **Auth-Server** | Backend authentication logic (JWT, OAuth, token validation) |\n| **Data-Sending** | Data transmission and external API communication (including WebSocket support) |\n| **User-Activity** | User activity tracking, logging, and session management |\n\n### Data Processing Pipeline\n\nA sequential pipeline connects **DataPipeline** → **DataTrendProcessing** (Apache Spark) → **Trend API**:\n\n1. **DataPipeline**: Handles data ingestion, transformation, and image processing. Contains `src/` and `img/` directories.\n2. **DataTrendProcessing**: Uses Apache Spark for distributed trend analysis. Contains `Spark/` and `Trend API/` directories.\n3. **Trend API**: REST endpoints serving trend data (hashtag rankings, tweet rankings, user data).\n\n---\n\n## Data Flow\n\n```\nClient (BTSdeck)\n  → API-Gateway (Sieun)\n    → Auth-Server (token validation)\n    → Data-Sending (external communication)\n    → User-Activity (tracking)\n      → DataPipeline (core processing)\n        → DataTrendProcessing (Spark analytics)\n          → Trend API (queries)\n```\n\nThe architecture supports **API Gateway**, **Microservices**, **Separation of Concerns**, **JWT-based Authentication**, and **Real-time Communication** (WebSocket via `stompjs`).\n\n---\n\n## Tech Stack\n\n- **Frontend**: React, D3.js, Font Awesome, axios, React Router, Tailwind CSS, Redux Toolkit\n- **Backend**: Node.js/Express, Apache Spark, JWT/OAuth, RESTful API\n- **Databases**: Cassandra, MongoDB, Redis\n- **Messaging**: Kafka, WebSocket\n\n---\n\n## Key Files\n\n| File/Directory | Role |\n|---|---|\n| `client/BTSdeck/package.json` | Frontend dependency management (React, D3.js, Font Awesome, axios) |\n| `server/DataPipeline/` | Data processing pipeline (`src/`, `img/`) |\n| `server/DataTrendProcessing/` | Spark-based trend processing (`Spark/`, `Trend API/`) |\n| `server/Sieun/` | Core server orchestrator (5 submodules) |\n| `server/Sieun/API-Gateway/` | Central API routing, auth middleware, request forwarding |\n| `server/Sieun/Auth-Front/` | Authentication frontend UI |\n| `server/Sieun/Auth-Server/` | Backend authentication services |\n| `server/Sieun/Data-Sending/` | Data transmission and WebSocket broadcasting |\n| `server/Sieun/User-Activity/` | User activity tracking and logging |\n\n---\n\n## Key Functionalities\n\n- **Interactive charts** via D3.js with brush tooltips, dynamic data updates, and scaling\n- **Authentication system** with JWT-based token handling\n- **Real-time notifications** via WebSocket connections (`stompjs`)\n- **Dashboard layouts** with navigation, sidebar, and responsive breakpoints\n- **Scalable design** with independently deployable microservices\n\n---\n\n## Summary\n\nThis repository represents a **modern full-stack data analytics web application** with a clear separation between client (BTSdeck) and server (Sieun + DataPipeline + DataTrendProcessing). The architecture follows industry-standard patterns — API Gateway, Microservices, and Separation of Concerns — with a modular structure supporting scalable data processing, secure authentication, and real-time analytics.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 6,
+ "chunks": 92,
+ "adapted": [
+  "6 chunks of 50000 words split into 92 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "prompt_tokens": 2705806,
+ "completion_tokens": 120411,
+ "calls": 95,
+ "seconds": 8767.883,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

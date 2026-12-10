@@ -1,0 +1,57 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Mobile Application",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Neural Network",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Server",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "sends image requests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "invokes classification method",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  }
+ ],
+ "steps": []
+}

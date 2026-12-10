@@ -1,0 +1,120 @@
+{
+ "nodes": [
+  "Core Framework",
+  "Repositories",
+  "Security Layer",
+  "Data Processing",
+  "Core Framework::Flow Controller (Central Management)",
+  "Core Framework::Process Scheduler",
+  "Core Framework::Flow Synchronizer",
+  "Core Framework::State Manager",
+  "Repositories::FlowFile Repository",
+  "Repositories::Content Repository",
+  "Repositories::Provenance Repository",
+  "Security Layer::Authentication & Authorization",
+  "Security Layer::SSL Context Service",
+  "Security Layer::Key Management",
+  "Data Processing::Process Session (Transactional Context)",
+  "Data Processing::FlowFile (Data + Attributes)",
+  "Data Processing::Process Group",
+  "Data Processing::Controller Services"
+ ],
+ "entity_nodes": [
+  "Core Framework::Flow Controller (Central Management)",
+  "Core Framework::Process Scheduler",
+  "Core Framework::Flow Synchronizer",
+  "Core Framework::State Manager",
+  "Repositories::FlowFile Repository",
+  "Repositories::Content Repository",
+  "Repositories::Provenance Repository",
+  "Security Layer::Authentication & Authorization",
+  "Security Layer::SSL Context Service",
+  "Security Layer::Key Management",
+  "Data Processing::Process Session (Transactional Context)",
+  "Data Processing::FlowFile (Data + Attributes)",
+  "Data Processing::Process Group",
+  "Data Processing::Controller Services"
+ ],
+ "grouping_nodes": [
+  "Core Framework",
+  "Repositories",
+  "Security Layer",
+  "Data Processing"
+ ],
+ "edges": [
+  [
+   "Core Framework::Flow Controller (Central Management)",
+   "Core Framework::Flow Synchronizer"
+  ],
+  [
+   "Core Framework::Flow Controller (Central Management)",
+   "Core Framework::Process Scheduler"
+  ],
+  [
+   "Core Framework::Flow Controller (Central Management)",
+   "Core Framework::State Manager"
+  ],
+  [
+   "Core Framework::Flow Controller (Central Management)",
+   "Data Processing::Controller Services"
+  ],
+  [
+   "Core Framework::Process Scheduler",
+   "Data Processing::Process Session (Transactional Context)"
+  ],
+  [
+   "Data Processing::FlowFile (Data + Attributes)",
+   "Repositories::Content Repository"
+  ],
+  [
+   "Data Processing::Process Group",
+   "Core Framework::Flow Controller (Central Management)"
+  ],
+  [
+   "Data Processing::Process Session (Transactional Context)",
+   "Data Processing::FlowFile (Data + Attributes)"
+  ],
+  [
+   "Data Processing::Process Session (Transactional Context)",
+   "Repositories::FlowFile Repository"
+  ],
+  [
+   "Data Processing::Process Session (Transactional Context)",
+   "Repositories::Provenance Repository"
+  ],
+  [
+   "Security Layer::Authentication & Authorization",
+   "Core Framework::Flow Controller (Central Management)"
+  ],
+  [
+   "Security Layer::Key Management",
+   "Core Framework::Flow Controller (Central Management)"
+  ],
+  [
+   "Security Layer::SSL Context Service",
+   "Core Framework::Flow Controller (Central Management)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Framework": "Core Framework",
+  "Repositories": "Repositories",
+  "Security Layer": "Security Layer",
+  "Data Processing": "Data Processing",
+  "Core Framework::Flow Controller (Central Management)": "Flow Controller (Central Management)",
+  "Core Framework::Process Scheduler": "Process Scheduler",
+  "Core Framework::Flow Synchronizer": "Flow Synchronizer",
+  "Core Framework::State Manager": "State Manager",
+  "Repositories::FlowFile Repository": "FlowFile Repository",
+  "Repositories::Content Repository": "Content Repository",
+  "Repositories::Provenance Repository": "Provenance Repository",
+  "Security Layer::Authentication & Authorization": "Authentication & Authorization",
+  "Security Layer::SSL Context Service": "SSL Context Service",
+  "Security Layer::Key Management": "Key Management",
+  "Data Processing::Process Session (Transactional Context)": "Process Session (Transactional Context)",
+  "Data Processing::FlowFile (Data + Attributes)": "FlowFile (Data + Attributes)",
+  "Data Processing::Process Group": "Process Group",
+  "Data Processing::Controller Services": "Controller Services"
+ },
+ "notes": []
+}

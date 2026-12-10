@@ -1,0 +1,128 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Arclytics Service",
+  "Kubernetes Cluster::SimCCT Service",
+  "Kubernetes Cluster::Fluentd Daemon",
+  "Kubernetes Cluster::Dask Scheduler",
+  "Kubernetes Cluster::Dask Worker",
+  "Kubernetes Cluster::Nginx Gateway",
+  "Kubernetes Cluster::APM Server",
+  "Kubernetes Cluster::Client Application",
+  "MongoDB",
+  "Redis Cluster",
+  "Elasticsearch",
+  "Kibana",
+  "API Documentation Service"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster::Arclytics Service",
+  "Kubernetes Cluster::SimCCT Service",
+  "Kubernetes Cluster::Fluentd Daemon",
+  "Kubernetes Cluster::Dask Scheduler",
+  "Kubernetes Cluster::Dask Worker",
+  "Kubernetes Cluster::Nginx Gateway",
+  "Kubernetes Cluster::APM Server",
+  "Kubernetes Cluster::Client Application",
+  "MongoDB",
+  "Redis Cluster",
+  "Elasticsearch",
+  "Kibana",
+  "API Documentation Service"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster"
+ ],
+ "edges": [
+  [
+   "Kubernetes Cluster::Arclytics Service",
+   "Elasticsearch"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service",
+   "Kubernetes Cluster::Fluentd Daemon"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service",
+   "Kubernetes Cluster::Nginx Gateway"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service",
+   "MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service",
+   "Redis Cluster"
+  ],
+  [
+   "Kubernetes Cluster::Client Application",
+   "Kibana"
+  ],
+  [
+   "Kubernetes Cluster::Client Application",
+   "Kubernetes Cluster::Fluentd Daemon"
+  ],
+  [
+   "Kubernetes Cluster::Client Application",
+   "Kubernetes Cluster::Nginx Gateway"
+  ],
+  [
+   "Kubernetes Cluster::Client Application",
+   "MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Client Application",
+   "Redis Cluster"
+  ],
+  [
+   "Kubernetes Cluster::Dask Scheduler",
+   "Kubernetes Cluster::Fluentd Daemon"
+  ],
+  [
+   "Kubernetes Cluster::Dask Worker",
+   "MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Fluentd Daemon",
+   "Elasticsearch"
+  ],
+  [
+   "Kubernetes Cluster::Fluentd Daemon",
+   "MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Fluentd Daemon",
+   "Redis Cluster"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service",
+   "Kubernetes Cluster::Arclytics Service"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service",
+   "MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service",
+   "Redis Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Arclytics Service": "Arclytics Service",
+  "Kubernetes Cluster::SimCCT Service": "SimCCT Service",
+  "Kubernetes Cluster::Fluentd Daemon": "Fluentd Daemon",
+  "Kubernetes Cluster::Dask Scheduler": "Dask Scheduler",
+  "Kubernetes Cluster::Dask Worker": "Dask Worker",
+  "Kubernetes Cluster::Nginx Gateway": "Nginx Gateway",
+  "Kubernetes Cluster::APM Server": "APM Server",
+  "Kubernetes Cluster::Client Application": "Client Application",
+  "MongoDB": "MongoDB",
+  "Redis Cluster": "Redis Cluster",
+  "Elasticsearch": "Elasticsearch",
+  "Kibana": "Kibana",
+  "API Documentation Service": "API Documentation Service"
+ },
+ "notes": []
+}

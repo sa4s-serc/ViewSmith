@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Groups and numbered edge labels are readable, but several nodes are vague abstractions ('Infrastructure Layer', 'Data Access Layer', 'Storage Layer', 'Compute Layer'), one label is truncated ('Network/Compute...'), and placing an Azure Migrate Service at the centre makes the purpose of the system unclear."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Key ground-truth elements are missing: users with HTTP/RDP access, the Virtual Network with FE, AKS and DB subnets, NSGs (feNsg, dbNsg), web scale set with load balancer and autoscaling, the Visual Studio VM, the SQL Server VM with eShop databases, Key Vault and Storage account, plus the SQL 1433 links. Only AKS and the Log Analytics workspace roughly match; Azure Migrate, CloudLabs.AI, Azure Portal are extraneous."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but the diagram is a migration/monitoring service-flow view rather than the ground truth's network-subnet deployment topology, so it is neither structurally nor semantically aligned."
+  }
+}

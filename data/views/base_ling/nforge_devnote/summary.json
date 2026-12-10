@@ -1,0 +1,35 @@
+{
+ "summary": "This document presents a comprehensive analysis of the **nforge_devnote** GitHub repository, which implements **n4wiki** — a distributed, multi-language wiki application built with **Node.js, CoffeeScript, Jade (Pug) templating, Bootstrap, and Git-based storage**.\n\n## Project Overview\n\nn4wiki is designed to provide a lightweight, flexible wiki environment that supports online and offline editing with Git integration. The project aims to solve common wiki management pain points (lack of standardization, browser compatibility, version control, and content isolation) by combining a modern web stack with distributed Git storage.\n\n## Repository Structure\n\nThe repository contains 34 directories and 114 files, organized into logical layers:\n\n| Layer | Purpose |\n|-------|---------|\n| **`lib/`** | Core JavaScript libraries (Git, wiki, file handling, user management, utilities, renderer) |\n| **`public/`** | Static assets (CSS, JS, fonts, themes, demos) |\n| **`routes/`** | Server-side routing (Express) |\n| **`views/`** | Jade templates for UI components |\n| **`test/`** | Mocha-based unit tests |\n| **`locales/`** | i18n translations (English, Korean) |\n| **`config.json`** | Application configuration |\n| **`package.json`** | Dependencies and metadata |\n\n## Key Functionalities\n\nThe application implements a comprehensive set of wiki features:\n\n- **Wiki Pages**: Create, read, update, delete, search, and manage page history (including rollback)\n- **User Management**: Registration, login, password management, and admin panel\n- **Email Configuration**: SMTP mail settings with config UI\n- **Git Integration**: All content is stored as Git objects, enabling offline editing and version control\n- **Markdown Support**: Native markdown rendering with syntax highlighting via Highlight.js\n- **File Attachments**: File upload, storage, and retrieval via the fileApp module\n- **Real-time Collaboration**: Visual indicators for concurrent editing conflicts\n- **Mobile Responsive**: CSS-based responsive design (media queries)\n- **Admin Interface**: Full user and content management dashboard\n\n## Architecture\n\nThe application follows a **modular, client-server architecture** with clear separation of concerns:\n\n- **Backend (Node.js/Express)**: Handles routing, user authentication, file uploads, and Git operations via the `lib/` directory\n- **Frontend (CoffeeScript/Jade/Bootstrap)**: Provides the UI layer with interactive code editors and form handling\n- **Content Storage**: Uses Git-based storage for version control and distributed content management\n\nThe repository demonstrates a modern web application design with strong separation of concerns, enabling extensibility and maintainability.\n\n## Notable Features\n\n1. **Client-side/Server-side Separation**: Core functionality is implemented in JavaScript, with the server handling authentication and the client rendering the UI.\n2. **Data Store**: Uses Git as the data store rather than a database, providing version control and offline capabilities.\n3. **Markdown Rendering**: Built-in markdown support with syntax highlighting and live preview.\n4. **Git Compatible Storage**: Full version history and rollback capabilities through Git operations.\n5. **Internationalization**: Support for English and Korean using separate locale files.\n6. **Modular Design**: Each module (admin, file upload, wiki, user management) is independent and can be extended.\n\n## Testing and Build System\n\nThe repository uses **Mocha** for unit testing with CoffeeScript support, **Jade** for templating, and **Node.js** as the runtime environment. The build system includes a **Jakefile** for build tasks and a **Makefile** for common operations. The testing strategy includes both server-side tests (for API endpoints) and client-side tests (for UI components).\n\nThis repository represents a well-structured, extensible wiki application with modern JavaScript tooling and comprehensive functionality for distributed content management.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 5,
+ "chunks": 15,
+ "adapted": [
+  "5 chunks of 50000 words split into 15 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 613789,
+ "completion_tokens": 41018,
+ "calls": 16,
+ "seconds": 6503.112,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

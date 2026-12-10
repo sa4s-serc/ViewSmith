@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Layers are grouped and labeled (Presentation, Domain, Data, Infrastructure), but the repeated Flutter/Dart logos carry no meaning, edges are unlabeled, and long orthogonal lines (e.g. BLoC to Error Monitoring) spread across mostly empty space."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Entities, Use Cases, a presentation/adapter layer (UI, BLoC as controller/presenter role), repositories (gateways) and frameworks/drivers (DB, external services) are represented, but the ground truth's explicit Controllers, Presenters, Gateways, Web/UI/Devices, the dependency rule (inward arrows), the colour legend, and the Controller -> Use Case Input Port -> Interactor -> Output Port -> Presenter flow-of-control are missing; concrete technologies (PostgreSQL, GraphQL, Firebase, Redis, Sentry) are extra."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform group and icon styling, and the layering loosely mirrors the clean architecture rings, but dependencies point outward from presentation to domain to data to infrastructure (data layer depends on use cases inversely), contrary to the ground truth's inward-pointing dependency rule."
+  }
+}

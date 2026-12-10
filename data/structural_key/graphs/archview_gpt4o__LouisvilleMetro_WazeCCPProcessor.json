@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  "Data Ingestion",
+  "Data Processing",
+  "Database Management",
+  "API Access",
+  "Data Ingestion::waze-data-download",
+  "Data Ingestion::Data Lake",
+  "Data Processing::waze-data-process",
+  "Data Processing::waze-data-alerts-processing",
+  "Data Processing::waze-data-jams-processing",
+  "Data Processing::waze-data-irregularities-processing",
+  "Data Processing::Processing Queue",
+  "Data Processing::Processing Notifications",
+  "Database Management::Aurora PostgreSQL",
+  "Database Management::waze-db-initialize",
+  "API Access::API Gateway",
+  "API Access::waze-data-api"
+ ],
+ "entity_nodes": [
+  "Data Ingestion::waze-data-download",
+  "Data Ingestion::Data Lake",
+  "Data Processing::waze-data-process",
+  "Data Processing::waze-data-alerts-processing",
+  "Data Processing::waze-data-jams-processing",
+  "Data Processing::waze-data-irregularities-processing",
+  "Data Processing::Processing Queue",
+  "Data Processing::Processing Notifications",
+  "Database Management::Aurora PostgreSQL",
+  "Database Management::waze-db-initialize",
+  "API Access::API Gateway",
+  "API Access::waze-data-api"
+ ],
+ "grouping_nodes": [
+  "Data Ingestion",
+  "Data Processing",
+  "Database Management",
+  "API Access"
+ ],
+ "edges": [
+  [
+   "API Access::waze-data-api",
+   "API Access::API Gateway"
+  ],
+  [
+   "Data Ingestion::Data Lake",
+   "Data Processing::waze-data-process"
+  ],
+  [
+   "Data Ingestion::waze-data-download",
+   "Data Ingestion::Data Lake"
+  ],
+  [
+   "Data Processing::Processing Queue",
+   "Data Processing::waze-data-alerts-processing"
+  ],
+  [
+   "Data Processing::Processing Queue",
+   "Data Processing::waze-data-irregularities-processing"
+  ],
+  [
+   "Data Processing::Processing Queue",
+   "Data Processing::waze-data-jams-processing"
+  ],
+  [
+   "Data Processing::waze-data-alerts-processing",
+   "Database Management::Aurora PostgreSQL"
+  ],
+  [
+   "Data Processing::waze-data-irregularities-processing",
+   "Database Management::Aurora PostgreSQL"
+  ],
+  [
+   "Data Processing::waze-data-jams-processing",
+   "Database Management::Aurora PostgreSQL"
+  ],
+  [
+   "Data Processing::waze-data-process",
+   "Data Processing::Processing Notifications"
+  ],
+  [
+   "Data Processing::waze-data-process",
+   "Data Processing::Processing Queue"
+  ],
+  [
+   "Database Management::Aurora PostgreSQL",
+   "API Access::waze-data-api"
+  ],
+  [
+   "Database Management::waze-db-initialize",
+   "Database Management::Aurora PostgreSQL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Ingestion": "Data Ingestion",
+  "Data Processing": "Data Processing",
+  "Database Management": "Database Management",
+  "API Access": "API Access",
+  "Data Ingestion::waze-data-download": "waze-data-download",
+  "Data Ingestion::Data Lake": "Data Lake",
+  "Data Processing::waze-data-process": "waze-data-process",
+  "Data Processing::waze-data-alerts-processing": "waze-data-alerts-processing",
+  "Data Processing::waze-data-jams-processing": "waze-data-jams-processing",
+  "Data Processing::waze-data-irregularities-processing": "waze-data-irregularities-processing",
+  "Data Processing::Processing Queue": "Processing Queue",
+  "Data Processing::Processing Notifications": "Processing Notifications",
+  "Database Management::Aurora PostgreSQL": "Aurora PostgreSQL",
+  "Database Management::waze-db-initialize": "waze-db-initialize",
+  "API Access::API Gateway": "API Gateway",
+  "API Access::waze-data-api": "waze-data-api"
+ },
+ "notes": []
+}

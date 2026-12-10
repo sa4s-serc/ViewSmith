@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "Deployment_View",
+  "Deployment_View::Virtual Machines",
+  "Deployment_View::Virtual Network / NSG",
+  "Deployment_View::Storage Account",
+  "Deployment_View::Load Balancer",
+  "Deployment_View::Azure Stack",
+  "Deployment_View::Azure Resource Manager (ARM)",
+  "Deployment_View::User / Operator"
+ ],
+ "entity_nodes": [
+  "Deployment_View::Virtual Machines",
+  "Deployment_View::Virtual Network / NSG",
+  "Deployment_View::Storage Account",
+  "Deployment_View::Load Balancer",
+  "Deployment_View::Azure Stack",
+  "Deployment_View::Azure Resource Manager (ARM)",
+  "Deployment_View::User / Operator"
+ ],
+ "grouping_nodes": [
+  "Deployment_View"
+ ],
+ "edges": [
+  [
+   "Deployment_View::Azure Resource Manager (ARM)",
+   "Deployment_View::Azure Stack"
+  ],
+  [
+   "Deployment_View::Azure Resource Manager (ARM)",
+   "Deployment_View::Load Balancer"
+  ],
+  [
+   "Deployment_View::Load Balancer",
+   "Deployment_View::Azure Stack"
+  ],
+  [
+   "Deployment_View::Load Balancer",
+   "Deployment_View::Storage Account"
+  ],
+  [
+   "Deployment_View::Load Balancer",
+   "Deployment_View::Virtual Machines"
+  ],
+  [
+   "Deployment_View::Load Balancer",
+   "Deployment_View::Virtual Network / NSG"
+  ],
+  [
+   "Deployment_View::User / Operator",
+   "Deployment_View::Azure Resource Manager (ARM)"
+  ],
+  [
+   "Deployment_View::User / Operator",
+   "Deployment_View::Azure Stack"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Deployment_View": "Deployment_View",
+  "Deployment_View::Virtual Machines": "Virtual Machines",
+  "Deployment_View::Virtual Network / NSG": "Virtual Network / NSG",
+  "Deployment_View::Storage Account": "Storage Account",
+  "Deployment_View::Load Balancer": "Load Balancer",
+  "Deployment_View::Azure Stack": "Azure Stack",
+  "Deployment_View::Azure Resource Manager (ARM)": "Azure Resource Manager (ARM)",
+  "Deployment_View::User / Operator": "User / Operator"
+ },
+ "notes": []
+}

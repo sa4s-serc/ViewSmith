@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Local Network",
+  "Local Network::Monitoring Stack",
+  "Cloud Services",
+  "Local Network::ESP8266",
+  "Local Network::OpenWRT Router",
+  "Local Network::RRDTool DB",
+  "Local Network::Monitoring Stack::Prometheus",
+  "Local Network::Monitoring Stack::Grafana",
+  "Cloud Services::ThingSpeak",
+  "Cloud Services::GitHub",
+  "Local HTTP Interface"
+ ],
+ "entity_nodes": [
+  "Local Network::ESP8266",
+  "Local Network::OpenWRT Router",
+  "Local Network::RRDTool DB",
+  "Local Network::Monitoring Stack::Prometheus",
+  "Local Network::Monitoring Stack::Grafana",
+  "Cloud Services::ThingSpeak",
+  "Cloud Services::GitHub",
+  "Local HTTP Interface"
+ ],
+ "grouping_nodes": [
+  "Local Network",
+  "Local Network::Monitoring Stack",
+  "Cloud Services"
+ ],
+ "edges": [
+  [
+   "Local Network::ESP8266",
+   "Cloud Services::ThingSpeak"
+  ],
+  [
+   "Local Network::ESP8266",
+   "Local HTTP Interface"
+  ],
+  [
+   "Local Network::ESP8266",
+   "Local Network::OpenWRT Router"
+  ],
+  [
+   "Local Network::Monitoring Stack::Prometheus",
+   "Local Network::Monitoring Stack::Grafana"
+  ],
+  [
+   "Local Network::OpenWRT Router",
+   "Cloud Services::GitHub"
+  ],
+  [
+   "Local Network::OpenWRT Router",
+   "Local Network::RRDTool DB"
+  ],
+  [
+   "Local Network::RRDTool DB",
+   "Local Network::Monitoring Stack::Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Local Network": "Local Network",
+  "Local Network::Monitoring Stack": "Monitoring Stack",
+  "Cloud Services": "Cloud Services",
+  "Local Network::ESP8266": "ESP8266",
+  "Local Network::OpenWRT Router": "OpenWRT Router",
+  "Local Network::RRDTool DB": "RRDTool DB",
+  "Local Network::Monitoring Stack::Prometheus": "Prometheus",
+  "Local Network::Monitoring Stack::Grafana": "Grafana",
+  "Cloud Services::ThingSpeak": "ThingSpeak",
+  "Cloud Services::GitHub": "GitHub",
+  "Local HTTP Interface": "Local HTTP Interface"
+ },
+ "notes": []
+}

@@ -1,0 +1,98 @@
+{
+ "nodes": [
+  "User (Actor)",
+  "Registry",
+  "OpiumProxyFactory",
+  "SyntheticAggregator",
+  "OracleAggregator",
+  "TokenSpender",
+  "OnChainPositionsLens",
+  "BalanceHelper",
+  "PayoutHelper",
+  "ProxyAdmin",
+  "Unit Tests"
+ ],
+ "entity_nodes": [
+  "User (Actor)",
+  "Registry",
+  "OpiumProxyFactory",
+  "SyntheticAggregator",
+  "OracleAggregator",
+  "TokenSpender",
+  "OnChainPositionsLens",
+  "BalanceHelper",
+  "PayoutHelper",
+  "ProxyAdmin",
+  "Unit Tests"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "OnChainPositionsLens",
+   "OracleAggregator"
+  ],
+  [
+   "OpiumProxyFactory",
+   "OracleAggregator"
+  ],
+  [
+   "PayoutHelper",
+   "TokenSpender"
+  ],
+  [
+   "ProxyAdmin",
+   "OpiumProxyFactory"
+  ],
+  [
+   "Registry",
+   "OracleAggregator"
+  ],
+  [
+   "SyntheticAggregator",
+   "OracleAggregator"
+  ],
+  [
+   "TokenSpender",
+   "BalanceHelper"
+  ],
+  [
+   "TokenSpender",
+   "PayoutHelper"
+  ],
+  [
+   "Unit Tests",
+   "OracleAggregator"
+  ],
+  [
+   "User (Actor)",
+   "OnChainPositionsLens"
+  ],
+  [
+   "User (Actor)",
+   "OpiumProxyFactory"
+  ],
+  [
+   "User (Actor)",
+   "PayoutHelper"
+  ],
+  [
+   "User (Actor)",
+   "Registry"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User (Actor)": "User (Actor)",
+  "Registry": "Registry",
+  "OpiumProxyFactory": "OpiumProxyFactory",
+  "SyntheticAggregator": "SyntheticAggregator",
+  "OracleAggregator": "OracleAggregator",
+  "TokenSpender": "TokenSpender",
+  "OnChainPositionsLens": "OnChainPositionsLens",
+  "BalanceHelper": "BalanceHelper",
+  "PayoutHelper": "PayoutHelper",
+  "ProxyAdmin": "ProxyAdmin",
+  "Unit Tests": "Unit Tests"
+ },
+ "notes": []
+}

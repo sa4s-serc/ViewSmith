@@ -1,0 +1,243 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Virtual Machines",
+   "kind": "server",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Storage Accounts",
+   "kind": "database",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Load Balancers",
+   "kind": "deployment_resource",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Virtual Networks",
+   "kind": "deployment_resource",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Network Security Groups",
+   "kind": "deployment_resource",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Azure Stack Development Kit",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Public IP Addresses",
+   "kind": "deployment_resource",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Availability Sets",
+   "kind": "service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Azure Resource Manager",
+   "kind": "deployment_resource",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Key Vault",
+   "kind": "external_service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "orchestrates_deployment",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "provisions_compute",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "provisions_storage",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "kind": "uses",
+   "label": "provisions_network",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "provisions_security",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "provisions_load_balancing",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "kind": "uses",
+   "label": "provisions_endpoints",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "provisions_availability",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "provisions_secrets",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "groups_for_ha",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": []
+}

@@ -1,0 +1,41 @@
+{
+ "view_context": "Repository Name: xydo1990/mlops_zoomcamp_homework; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: technologies, DBs, containers; Connectors Nature: control_flow; Architecture Scope: entire+; Architectural Styles: event-driven, SOA, layered; Nested Components?: y",
+ "reference_entities": {
+  "r1": "images of minifigures",
+  "r2": "get_data",
+  "r3": "data_feeling",
+  "r4": "train_model (using train dataset)",
+  "r5": "get_model_from_registry",
+  "r6": "Amazon EC2::batch_prefect_flow_deployment",
+  "r7": "Amazon EC2::streaming_send_data",
+  "r8": "Amazon EC2::Flask",
+  "r9": "Amazon EC2::NGINX",
+  "r10": "Amazon EC2::mlflow",
+  "r11": "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts",
+  "r12": "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store",
+  "r13": "Amazon EC2::PREFECT",
+  "r14": "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+  "r15": "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+  "r16": "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet",
+  "r17": "Amazon EC2::prediction_service_stream::prediction_service",
+  "r18": "Amazon EC2::mongoDB",
+  "r19": "Amazon EC2::EVIDENTLY AI",
+  "r20": "Amazon EC2::html report",
+  "r21": "Amazon EC2::monitoring service::Prometheus",
+  "r22": "Amazon EC2::monitoring service::Grafana"
+ },
+ "generated_entities": {
+  "p1": "Infrastructure Layer::NGINX Gateway",
+  "p2": "Infrastructure Layer::MongoDB",
+  "p3": "Infrastructure Layer::AWS S3",
+  "p4": "Infrastructure Layer::PostgreSQL",
+  "p5": "Orchestration & Logic Layer::Business Logic Layer",
+  "p6": "Orchestration & Logic Layer::Prefect Orchestrator",
+  "p7": "Orchestration & Logic Layer::Domain Logic Layer",
+  "p8": "Prediction Services::Streaming Prediction Service",
+  "p9": "Prediction Services::Batch Prediction Service",
+  "p10": "Observability Stack::Monitoring Service",
+  "p11": "Observability Stack::Prometheus",
+  "p12": "Observability Stack::Grafana"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "view_context": "Repository Name: ShiftLeftSecurity/traceleft; Concern: deployment, control_flow; Behavior: dynamic; Granularity: low; Components Nature: technologies, functions; Connectors Nature: function_calls; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Main eBPF Program::Kprobe",
+  "r2": "Main eBPF Program::Kretprobe",
+  "r3": "Main eBPF Program::K{ret}probe",
+  "r4": "Main eBPF Program::Prog Map (pid -> fd)",
+  "r5": "Main eBPF Program::Ret Prog Map (pid -> fd)",
+  "r6": "Main eBPF Program::Prog Maps",
+  "r7": "Prog ID Map (pid -> id)",
+  "r8": "handle_syscall_write",
+  "r9": "Perf Event Map",
+  "r10": "TraceLeft",
+  "r11": "sys_write()",
+  "r12": "sys_open()",
+  "r13": "inet_csk_accept()"
+ },
+ "generated_entities": {
+  "p1": "legend: kernel (C/eBPF) -> codegen -> userspace (Go) -> output",
+  "p2": "eBPF hooks bpf/trace_events.c battery/handler_*.c kprobe / tracepoint instrumentation",
+  "p3": "BPF maps network-maps.h events-map.h program-id-map.h BPF_MAP_TYPE_PROG_ARRAY (per-syscall dispatch)",
+  "p4": "Traced syscalls open read write chmod chown fchmod fchown chmodat fchownat mkdir mkdirat close openat read_filename (16+ auto-generated handlers)",
+  "p5": "TCP network tracing connect / accept / close / set-state IPv4 + IPv6 tuple->PID maps (inet_csk_accept)",
+  "p6": "generator/config.proto protobuf schema (source of truth)",
+  "p7": "metagenerator/ battery/handler.c.tpl (template metaprogramming)",
+  "p8": "generated C structs event-structs-generated.h (identical kernel-side types)",
+  "p9": "generated Go structs event-structs-generated.pb.go probe/trace-events-generated.go",
+  "p10": "probe/probe.go BPF program loader ring-buffer reader BPF_MAP_TYPE_PROG_ARRAY consumer",
+  "p11": "tracer/tracer.go per-syscall BPF consumers tail-call dispatch untracked probes return immediately",
+  "p12": "metrics/aggregator.go spec-driven aggregation examples/aggregator-spec.json golden outputs multi-event connection tracking",
+  "p13": "metrics/output.go golden-master testing tests/test_sys_*.c + .script drivers stampwait.h synchronization",
+  "p14": "cli/main.go cli/cmd/trace.go cobra-based CLI handler generation examples/config.json"
+ }
+}

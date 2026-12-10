@@ -1,0 +1,71 @@
+{
+ "key": "UBC-CIC_Student-Connect-App",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 4910.278,
+ "summary_prompt_tokens": 94216,
+ "summary_completion_tokens": 5208,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3965.779,
+ "codegen_prompt_tokens": 75922,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22498,
+   "completion_tokens": 4096,
+   "seconds": 1830.296
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26712,
+   "completion_tokens": 4096,
+   "seconds": 1314.611
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/UBC-CIC_Student-Connect-App/attempt_3.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26712,
+   "completion_tokens": 4096,
+   "seconds": 820.872
+  }
+ ]
+}

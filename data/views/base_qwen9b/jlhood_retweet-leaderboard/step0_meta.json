@@ -1,0 +1,69 @@
+{
+ "key": "jlhood_retweet-leaderboard",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2764.359,
+ "summary_prompt_tokens": 8265,
+ "summary_completion_tokens": 2842,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1739.88,
+ "codegen_prompt_tokens": 58311,
+ "codegen_completion_tokens": 2133,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_1.py\", line 3, in <module>\n    from diagrams.aws.database import DynamoDB\nImportError: cannot import name 'DynamoDB' from 'diagrams.aws.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/database.py). Did you mean: 'Dynamodb'?\n",
+   "prompt_tokens": 18864,
+   "completion_tokens": 678,
+   "seconds": 532.974
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_2.py\", line 4, in <module>\n    from diagrams.aws.network import APIGateway, APIGatewayCustomDomain\nImportError: cannot import name 'APIGatewayCustomDomain' from 'diagrams.aws.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/network.py)\n",
+   "prompt_tokens": 19723,
+   "completion_tokens": 681,
+   "seconds": 602.456
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/jlhood_retweet-leaderboard/attempt_3.py\", line 7, in <module>\n    from diagrams.programming.framework import Dagger\nImportError: cannot import name 'Dagger' from 'diagrams.programming.framework' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/framework.py)\n",
+   "prompt_tokens": 19724,
+   "completion_tokens": 774,
+   "seconds": 604.45
+  }
+ ]
+}

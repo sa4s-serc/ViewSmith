@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "training",
+  "deployment",
+  "monitoring",
+  "training::MLflow tracking server",
+  "training::Kaggle dataset",
+  "training::User (data scientist)",
+  "training::Training pipeline (train_model.py)",
+  "training::PostgreSQL",
+  "training::S3 bucket",
+  "deployment::Batch prediction service",
+  "deployment::Streaming prediction service",
+  "deployment::MongoDB",
+  "deployment::Prefect orchestrator",
+  "monitoring::Evidently monitoring service",
+  "monitoring::Prometheus",
+  "monitoring::Grafana"
+ ],
+ "entity_nodes": [
+  "training::MLflow tracking server",
+  "training::Kaggle dataset",
+  "training::User (data scientist)",
+  "training::Training pipeline (train_model.py)",
+  "training::PostgreSQL",
+  "training::S3 bucket",
+  "deployment::Batch prediction service",
+  "deployment::Streaming prediction service",
+  "deployment::MongoDB",
+  "deployment::Prefect orchestrator",
+  "monitoring::Evidently monitoring service",
+  "monitoring::Prometheus",
+  "monitoring::Grafana"
+ ],
+ "grouping_nodes": [
+  "training",
+  "deployment",
+  "monitoring"
+ ],
+ "edges": [
+  [
+   "deployment::Batch prediction service",
+   "deployment::MongoDB"
+  ],
+  [
+   "deployment::Batch prediction service",
+   "training::Kaggle dataset"
+  ],
+  [
+   "deployment::Prefect orchestrator",
+   "deployment::Batch prediction service"
+  ],
+  [
+   "deployment::Streaming prediction service",
+   "deployment::MongoDB"
+  ],
+  [
+   "deployment::Streaming prediction service",
+   "training::Kaggle dataset"
+  ],
+  [
+   "deployment::Streaming prediction service",
+   "training::MLflow tracking server"
+  ],
+  [
+   "monitoring::Evidently monitoring service",
+   "deployment::MongoDB"
+  ],
+  [
+   "monitoring::Evidently monitoring service",
+   "monitoring::Grafana"
+  ],
+  [
+   "monitoring::Evidently monitoring service",
+   "monitoring::Prometheus"
+  ],
+  [
+   "monitoring::Evidently monitoring service",
+   "training::MLflow tracking server"
+  ],
+  [
+   "monitoring::Grafana",
+   "monitoring::Prometheus"
+  ],
+  [
+   "training::MLflow tracking server",
+   "training::PostgreSQL"
+  ],
+  [
+   "training::MLflow tracking server",
+   "training::S3 bucket"
+  ],
+  [
+   "training::Training pipeline (train_model.py)",
+   "training::Kaggle dataset"
+  ],
+  [
+   "training::Training pipeline (train_model.py)",
+   "training::MLflow tracking server"
+  ],
+  [
+   "training::Training pipeline (train_model.py)",
+   "training::S3 bucket"
+  ],
+  [
+   "training::User (data scientist)",
+   "training::MLflow tracking server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "training": "training",
+  "deployment": "deployment",
+  "monitoring": "monitoring",
+  "training::MLflow tracking server": "MLflow tracking server",
+  "training::Kaggle dataset": "Kaggle dataset",
+  "training::User (data scientist)": "User (data scientist)",
+  "training::Training pipeline (train_model.py)": "Training pipeline (train_model.py)",
+  "training::PostgreSQL": "PostgreSQL",
+  "training::S3 bucket": "S3 bucket",
+  "deployment::Batch prediction service": "Batch prediction service",
+  "deployment::Streaming prediction service": "Streaming prediction service",
+  "deployment::MongoDB": "MongoDB",
+  "deployment::Prefect orchestrator": "Prefect orchestrator",
+  "monitoring::Evidently monitoring service": "Evidently monitoring service",
+  "monitoring::Prometheus": "Prometheus",
+  "monitoring::Grafana": "Grafana"
+ },
+ "notes": []
+}

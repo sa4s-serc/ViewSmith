@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "It uses recognizable Azure icons with descriptive labels (Application Gateway v2 + WAF, App Service (Bot Framework), Azure Bot Service, DNS). However, several edge labels float away from their lines (HTTPS requests, Users, App Registration, Proxy ...). The validate-jwt label overlaps a line. Several arrows end at Enterprise App and the meaning of the dashed green links is unclear, so the lower half is cluttered and ambiguous."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Core ground-truth elements are present: the user, DNS, the Application Gateway, BOT-AppService (as App Service) and Bot Service. The diagram leaves out the AGW-Subnet and Virtual Network boundaries, the TLS certificate / https://<bot-dns.name> endpoint, and the bot channels (Skype, Teams, Web Chat). It adds many components the ground truth does not show (APIM, On-Prem API, Azure AD, Application Proxy, Enterprise App). The ground truth's flow from the user through the Bot Service channels to the gateway is replaced with a direct path from Internet Users to the gateway."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The icon style is uniform Azure, but connector colors and dash styles (orange, green, purple, grey, light blue) are mixed with no legend. The top row (DNS, App Gateway, App Service, Bot Service) partly matches the ground truth's left-to-right flow. The rest drifts into an identity and proxy pattern that does not match the ground truth's networked bot deployment."
+  }
+}

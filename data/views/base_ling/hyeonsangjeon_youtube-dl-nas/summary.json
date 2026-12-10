@@ -1,0 +1,35 @@
+{
+ "summary": "# youtube-dl-nas Repository Analysis\n\n## Overview\n\nyoutube-dl-nas is a Python-based YouTube download micro web server built with the **Bottle** web framework and **bottle-websocket** for real-time WebSocket communication. It integrates **yt-dlp** (a fork of youtube-dl with significant improvements) and provides a web UI for downloading YouTube videos and audio. The project is structured as a Docker container with a REST API and WebSocket-based frontend.\n\n---\n\n## Architecture & Key Components\n\n### 1. Authentication & Session Management\n- **Auth.json** stores user credentials (`MY_ID`, `MY_PW`), session cookies, and a **dynamic SECRET_KEY** (32-character alphanumeric random key).\n- First-time users must accept Terms of Use, which is tracked via a flag in `Auth.json`.\n- **Login**: POST to `/login` validates credentials and sets a signed session cookie.\n- **Session Protection**: Cookies are signed with `SECRET_KEY` via Bottle's `secret` parameter.\n- **URL Sanitization**: Special characters in URLs are replaced with underscores to prevent path traversal attacks.\n\n### 2. Download Queue & Workers\n- A Python `Queue` (`dl_q`) holds download requests.\n- **Download Workers**: `dl_worker()` processes queue items — web requests go through `download()`, REST requests through `download_rest()`.\n- **Progress Tracking**: Real-time progress updates via WebSocket and HTTP REST endpoints.\n- **Output Handling**: Downloads are saved to `./downfolder/.incomplete/` then moved to the final location.\n\n### 3. yt-dlp Integration\n- **yt-dlp** is the core download engine.\n- **Command Builder** (`build_youtube_dl_cmd()`) dynamically constructs yt-dlp command lines based on URL, resolution, and format type.\n- **Supported Formats**: Best, audio-m4a, audio-mp3, vtt/srt, and more.\n- **Scheduler** (`upd_schedule.py`) runs daily to update `yt-dlp` via pip (`pip install -U yt-dlp`).\n\n### 4. REST API Endpoints\n\n| Endpoint | Method | Description |\n|---|---|---|\n| `/` | GET | Login page |\n| `/login` | POST | Authenticate user |\n| `/youtube-dl` | GET | Main download page (with auth check) |\n| `/youtube-dl/static/:filename` | GET | Static file serving |\n| `/youtube-dl/q` | GET/POST | Download queue info |\n| `/youtube-dl/rest` | POST | Initiate download via REST |\n| `/youtube-dl/history` | GET | Get download history |\n| `/youtube-dl/history/clear` | POST | Clear all history |\n| `/youtube-dl/history/delete/<uuid>` | POST | Delete specific history item |\n| `/youtube-dl/history/delete` | POST | Delete history item by filename |\n| `/youtube-dl/history` | GET | Retrieve history |\n| `/static/downfolder/<uuid>` | GET | Serve downloaded file by UUID |\n| `/websocket` | GET (WS) | WebSocket for real-time updates |\n\n### 5. File Serving & Persistence\n- **UUID-based downloads**: Files are stored with a UUID and served via that identifier.\n- **Download history** is stored in `metadata/download_history.json` for persistence.\n- **downfolder/** is volume-mounted for storing downloaded files.\n- **Cacheable Downloads**: Files stored in `.incomplete/` first, then moved (no race conditions on file operations).\n- **Security**: Serve/download uses `SECRET_KEY` cookie validation.\n\n### 6. WebSocket Server\n- Uses **bottle-websocket** with `bottle_websocket.GeventWebSocketServer`.\n- **Features**: Client connection tracking (`connected_clients`), history auto-restoration for new clients, state queries (`[REQUEST_STATE]`), and history queries (`[REQUEST_HISTORY]`).\n- **Progress Updates**: Sent via `send_message`/`send_progress`.\n\n### 7. UI Components\n- **Templates**: `index.tpl`, `login.tpl`, `terms.tpl`, `chat/index.tpl`, `echo/index.tpl`.\n- **Styling**: Bootstrap 3.3.2 (Part 1) / 3.3.5 (Part 2) with jQuery for functionality.\n- **Progress Dashboard**: Animated progress bars with text overlays.\n- **Notification System**: Toast-style alerts with auto-dismiss.\n- **Modal System**: Confirmation dialogs for destructive operations.\n- **Table-based History View**: Responsive HTML table with sorting and filtering.\n- **IE Compatibility**: `ie-emulation-modes-warning.js` and `ie10-viewport-bug-workaround.js` for IE8-11 support.\n\n### 8. Main Server File\n- **`youtube-dl-server.py`** contains the entire server logic: download manager, queue handling, WebSocket, REST API, and file serving.\n- **`run.sh`** is the container entrypoint: runs `subber`, installs dependencies, runs scheduler + server.\n- **`Dockerfile`** builds a Python 3.10 image with ffmpeg, v4l-utils, vim, procps, and pip-installed dependencies.\n\n---\n\n## Key Findings\n\n1. **Real-time Communication**: WebSocket-based architecture for progress updates.\n2. **Responsive Design**: Mobile-first CSS with media queries for multiple breakpoints.\n3. **Browser Compatibility**: IE8-11 support maintained with specific workarounds.\n4. **State Management**: Hybrid approach of local storage + server-side persistence.\n5. **Modular Architecture**: Separated logic, UI, and communication modules.\n6. **User Experience**: Rich interactive elements with animations and feedback.\n7. **Security**: Dynamic SECRET_KEY generation, cookie-based authentication, URL sanitization, and UUID-based file serving.\n8. **Design Patterns**: Queue-based worker pattern, WebSocket server pattern, template engine, and plugin system.\n\n---\n\n## Summary\n\nyoutube-dl-nas provides a comprehensive YouTube download solution with a clean client-server architecture. The backend is built on **Bottle** and **yt-dlp** for robust download management, while the frontend uses **Bootstrap**-based HTML/CSS/JS for a responsive, interactive UI. WebSocket communication enables real-time progress updates. The project supports persistent download history, UUID-based file serving, and secure session management. Key files include `youtube-dl-server.py`, `run.sh`, `Dockerfile`, `requirements.txt`, and `Auth.json`. The project is designed for containerized deployment with modular components for authentication, download queue, real-time communication, and UI rendering.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 72561,
+ "completion_tokens": 4682,
+ "calls": 3,
+ "seconds": 4567.921,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

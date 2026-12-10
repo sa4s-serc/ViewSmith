@@ -1,0 +1,243 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "AWS VPC Traffic Mirroring",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Discovery Subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Vectra Cognito Detect",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "AWS NLB",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Config Subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Nitro-based EC2 Instances",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Operator",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Configuration Orchestrator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "triggers",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "manages",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "orchestrates",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 8,
+   "label": "triggers"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "manages"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "orchestrates"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "uses"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "uses"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "uses"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "uses"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "imports"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "uses"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "uses"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "uses"
+  }
+ ]
+}

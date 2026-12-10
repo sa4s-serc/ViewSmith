@@ -1,0 +1,105 @@
+{
+ "nodes": [
+  "Core Components",
+  "Configuration",
+  "AWS Integration",
+  "Core Components::tap.py Main Entry Point",
+  "Core Components::spile_tapper.py Instance Discovery",
+  "Core Components::spile.py Session Management",
+  "Configuration::config_vpc.py VPC Configuration",
+  "Configuration::tag_config.py Tag Management",
+  "Configuration::blacklist.py Instance Lists",
+  "Configuration::whitelist.py Instance Lists",
+  "AWS Integration::ec2_api_client.py EC2 API Abstraction",
+  "AWS Integration::nlb_factory.py NLB Creation",
+  "AWS Integration::nlb_target_factory.py Mirror Target Creation"
+ ],
+ "entity_nodes": [
+  "Core Components::tap.py Main Entry Point",
+  "Core Components::spile_tapper.py Instance Discovery",
+  "Core Components::spile.py Session Management",
+  "Configuration::config_vpc.py VPC Configuration",
+  "Configuration::tag_config.py Tag Management",
+  "Configuration::blacklist.py Instance Lists",
+  "Configuration::whitelist.py Instance Lists",
+  "AWS Integration::ec2_api_client.py EC2 API Abstraction",
+  "AWS Integration::nlb_factory.py NLB Creation",
+  "AWS Integration::nlb_target_factory.py Mirror Target Creation"
+ ],
+ "grouping_nodes": [
+  "Core Components",
+  "Configuration",
+  "AWS Integration"
+ ],
+ "edges": [
+  [
+   "AWS Integration::nlb_factory.py NLB Creation",
+   "AWS Integration::ec2_api_client.py EC2 API Abstraction"
+  ],
+  [
+   "AWS Integration::nlb_target_factory.py Mirror Target Creation",
+   "AWS Integration::ec2_api_client.py EC2 API Abstraction"
+  ],
+  [
+   "Configuration::blacklist.py Instance Lists",
+   "Configuration::tag_config.py Tag Management"
+  ],
+  [
+   "Configuration::config_vpc.py VPC Configuration",
+   "AWS Integration::ec2_api_client.py EC2 API Abstraction"
+  ],
+  [
+   "Configuration::config_vpc.py VPC Configuration",
+   "Configuration::tag_config.py Tag Management"
+  ],
+  [
+   "Configuration::whitelist.py Instance Lists",
+   "Configuration::tag_config.py Tag Management"
+  ],
+  [
+   "Core Components::spile.py Session Management",
+   "AWS Integration::nlb_factory.py NLB Creation"
+  ],
+  [
+   "Core Components::spile.py Session Management",
+   "AWS Integration::nlb_target_factory.py Mirror Target Creation"
+  ],
+  [
+   "Core Components::spile.py Session Management",
+   "Configuration::tag_config.py Tag Management"
+  ],
+  [
+   "Core Components::spile_tapper.py Instance Discovery",
+   "AWS Integration::ec2_api_client.py EC2 API Abstraction"
+  ],
+  [
+   "Core Components::spile_tapper.py Instance Discovery",
+   "Core Components::spile.py Session Management"
+  ],
+  [
+   "Core Components::tap.py Main Entry Point",
+   "Configuration::config_vpc.py VPC Configuration"
+  ],
+  [
+   "Core Components::tap.py Main Entry Point",
+   "Core Components::spile_tapper.py Instance Discovery"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Components": "Core Components",
+  "Configuration": "Configuration",
+  "AWS Integration": "AWS Integration",
+  "Core Components::tap.py Main Entry Point": "tap.py Main Entry Point",
+  "Core Components::spile_tapper.py Instance Discovery": "spile_tapper.py Instance Discovery",
+  "Core Components::spile.py Session Management": "spile.py Session Management",
+  "Configuration::config_vpc.py VPC Configuration": "config_vpc.py VPC Configuration",
+  "Configuration::tag_config.py Tag Management": "tag_config.py Tag Management",
+  "Configuration::blacklist.py Instance Lists": "blacklist.py Instance Lists",
+  "Configuration::whitelist.py Instance Lists": "whitelist.py Instance Lists",
+  "AWS Integration::ec2_api_client.py EC2 API Abstraction": "ec2_api_client.py EC2 API Abstraction",
+  "AWS Integration::nlb_factory.py NLB Creation": "nlb_factory.py NLB Creation",
+  "AWS Integration::nlb_target_factory.py Mirror Target Creation": "nlb_target_factory.py Mirror Target Creation"
+ },
+ "notes": []
+}

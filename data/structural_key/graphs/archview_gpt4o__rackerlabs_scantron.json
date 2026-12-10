@@ -1,0 +1,77 @@
+{
+ "nodes": [
+  "Console (Web Front-End)",
+  "Engines (Scanning Nodes)",
+  "REST API (Scalability & Fault Tolerance)",
+  "NFS (Shared Storage)",
+  "Scan Scheduler",
+  "Scan Results Processing",
+  "Email Alerts",
+  "Ansible Automation"
+ ],
+ "entity_nodes": [
+  "Console (Web Front-End)",
+  "Engines (Scanning Nodes)",
+  "REST API (Scalability & Fault Tolerance)",
+  "NFS (Shared Storage)",
+  "Scan Scheduler",
+  "Scan Results Processing",
+  "Email Alerts",
+  "Ansible Automation"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Ansible Automation",
+   "Console (Web Front-End)"
+  ],
+  [
+   "Ansible Automation",
+   "Engines (Scanning Nodes)"
+  ],
+  [
+   "Console (Web Front-End)",
+   "Email Alerts"
+  ],
+  [
+   "Console (Web Front-End)",
+   "REST API (Scalability & Fault Tolerance)"
+  ],
+  [
+   "Engines (Scanning Nodes)",
+   "NFS (Shared Storage)"
+  ],
+  [
+   "NFS (Shared Storage)",
+   "Scan Results Processing"
+  ],
+  [
+   "REST API (Scalability & Fault Tolerance)",
+   "Engines (Scanning Nodes)"
+  ],
+  [
+   "Scan Results Processing",
+   "Console (Web Front-End)"
+  ],
+  [
+   "Scan Scheduler",
+   "Console (Web Front-End)"
+  ],
+  [
+   "Scan Scheduler",
+   "Engines (Scanning Nodes)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Console (Web Front-End)": "Console (Web Front-End)",
+  "Engines (Scanning Nodes)": "Engines (Scanning Nodes)",
+  "REST API (Scalability & Fault Tolerance)": "REST API (Scalability & Fault Tolerance)",
+  "NFS (Shared Storage)": "NFS (Shared Storage)",
+  "Scan Scheduler": "Scan Scheduler",
+  "Scan Results Processing": "Scan Results Processing",
+  "Email Alerts": "Email Alerts",
+  "Ansible Automation": "Ansible Automation"
+ },
+ "notes": []
+}

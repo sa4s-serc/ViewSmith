@@ -1,0 +1,72 @@
+{
+ "key": "serverdevcamp_camp4_quadcore",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 6,
+ "summary_chunks": 92,
+ "summary_adapted": [
+  "6 chunks of 50000 words split into 92 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 95,
+ "summary_seconds": 4808.208,
+ "summary_prompt_tokens": 2679022,
+ "summary_completion_tokens": 114196,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1072.69,
+ "codegen_prompt_tokens": 62458,
+ "codegen_completion_tokens": 2965,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_1.py\", line 2, in <module>\n    from diagrams.aws.general import Internet\nImportError: cannot import name 'Internet' from 'diagrams.aws.general' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/general.py)\n",
+   "prompt_tokens": 20086,
+   "completion_tokens": 849,
+   "seconds": 315.14
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_2.py\", line 3, in <module>\n    from diagrams.onprem.database import Cassandra, Redis, MongoDB\nImportError: cannot import name 'Redis' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 21105,
+   "completion_tokens": 1004,
+   "seconds": 386.094
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_3.py\", line 1, in <module>\n    from diagrams import Cluster, Diagram, Edge, Label\nImportError: cannot import name 'Label' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21267,
+   "completion_tokens": 1112,
+   "seconds": 371.456
+  }
+ ]
+}

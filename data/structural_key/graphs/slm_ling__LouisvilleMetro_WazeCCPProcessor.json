@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "Waze Data Process",
+  "Data Processing Queue",
+  "Database",
+  "Waze Data API",
+  "Lambda Functions",
+  "Deserialization Helpers",
+  "Event Queue",
+  "Query Builder",
+  "Deserialization Errors"
+ ],
+ "entity_nodes": [
+  "Waze Data Process",
+  "Data Processing Queue",
+  "Database",
+  "Waze Data API",
+  "Lambda Functions",
+  "Deserialization Helpers",
+  "Event Queue",
+  "Query Builder",
+  "Deserialization Errors"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Data Processing Queue",
+   "Lambda Functions"
+  ],
+  [
+   "Deserialization Helpers",
+   "Deserialization Errors"
+  ],
+  [
+   "Event Queue",
+   "Data Processing Queue"
+  ],
+  [
+   "Lambda Functions",
+   "Database"
+  ],
+  [
+   "Lambda Functions",
+   "Deserialization Helpers"
+  ],
+  [
+   "Lambda Functions",
+   "Query Builder"
+  ],
+  [
+   "Lambda Functions",
+   "Waze Data API"
+  ],
+  [
+   "Lambda Functions",
+   "Waze Data Process"
+  ],
+  [
+   "Query Builder",
+   "Waze Data API"
+  ],
+  [
+   "Query Builder",
+   "Waze Data Process"
+  ],
+  [
+   "Waze Data Process",
+   "Database"
+  ],
+  [
+   "Waze Data Process",
+   "Event Queue"
+  ],
+  [
+   "Waze Data Process",
+   "Waze Data API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Waze Data Process": "Waze Data Process",
+  "Data Processing Queue": "Data Processing Queue",
+  "Database": "Database",
+  "Waze Data API": "Waze Data API",
+  "Lambda Functions": "Lambda Functions",
+  "Deserialization Helpers": "Deserialization Helpers",
+  "Event Queue": "Event Queue",
+  "Query Builder": "Query Builder",
+  "Deserialization Errors": "Deserialization Errors"
+ },
+ "notes": []
+}

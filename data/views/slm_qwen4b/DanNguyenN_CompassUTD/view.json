@@ -1,0 +1,242 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "RateMyProfessors.com",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "MongoDB Atlas",
+   "kind": "database",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "GCP Cloud Run",
+   "kind": "deployment_resource",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Google Vertex AI (PaLM 2)",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "CompassUTD Web Client",
+   "kind": "client",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Frontend Web App",
+   "kind": "client",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User",
+   "kind": "actor",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "AI Orchestration Service",
+   "kind": "service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "UT Dallas Course Catalog",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "UT Dallas Catalog & Search Engines",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "GCP Cloud Run Deployment",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "External Data Sources",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Data Storage",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Actors",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "kind": "uses",
+   "label": "uses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "initiates",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

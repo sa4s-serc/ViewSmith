@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "Deployment Resource",
+  "Network Component",
+  "External Service",
+  "Deployment Resource::Database",
+  "Deployment Resource::Performance Component",
+  "Deployment Resource::Server",
+  "Deployment Resource::Load Balancer",
+  "Network Component::Security Component",
+  "External Service::Client",
+  "Function"
+ ],
+ "entity_nodes": [
+  "Deployment Resource::Database",
+  "Deployment Resource::Performance Component",
+  "Deployment Resource::Server",
+  "Deployment Resource::Load Balancer",
+  "Network Component::Security Component",
+  "External Service::Client",
+  "Function"
+ ],
+ "grouping_nodes": [
+  "Deployment Resource",
+  "Network Component",
+  "External Service"
+ ],
+ "edges": [
+  [
+   "Deployment Resource",
+   "Network Component"
+  ],
+  [
+   "Deployment Resource",
+   "Network Component::Security Component"
+  ],
+  [
+   "Deployment Resource::Load Balancer",
+   "Deployment Resource::Server"
+  ],
+  [
+   "Deployment Resource::Performance Component",
+   "Deployment Resource::Load Balancer"
+  ],
+  [
+   "Deployment Resource::Performance Component",
+   "Deployment Resource::Server"
+  ],
+  [
+   "Deployment Resource::Server",
+   "Deployment Resource::Load Balancer"
+  ],
+  [
+   "External Service",
+   "Deployment Resource"
+  ],
+  [
+   "Function",
+   "Deployment Resource"
+  ],
+  [
+   "Function",
+   "Deployment Resource::Database"
+  ],
+  [
+   "Network Component::Security Component",
+   "Deployment Resource::Database"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Deployment Resource": "Deployment Resource",
+  "Network Component": "Network Component",
+  "External Service": "External Service",
+  "Deployment Resource::Database": "Database",
+  "Deployment Resource::Performance Component": "Performance Component",
+  "Deployment Resource::Server": "Server",
+  "Deployment Resource::Load Balancer": "Load Balancer",
+  "Network Component::Security Component": "Security Component",
+  "External Service::Client": "Client",
+  "Function": "Function"
+ },
+ "notes": []
+}

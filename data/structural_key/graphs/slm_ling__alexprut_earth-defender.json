@@ -1,0 +1,162 @@
+{
+ "nodes": [
+  "Game Client",
+  "Web Server",
+  "External Service",
+  "Game Client::Client Browser",
+  "Web Server::Master",
+  "Web Server::Slave Handler",
+  "External Service::Load Balancer",
+  "External Service::DNS",
+  "Client",
+  "Global State",
+  "Erlang VM",
+  "Player"
+ ],
+ "entity_nodes": [
+  "Game Client::Client Browser",
+  "Web Server::Master",
+  "Web Server::Slave Handler",
+  "External Service::Load Balancer",
+  "External Service::DNS",
+  "Client",
+  "Global State",
+  "Erlang VM",
+  "Player"
+ ],
+ "grouping_nodes": [
+  "Game Client",
+  "Web Server",
+  "External Service"
+ ],
+ "edges": [
+  [
+   "Erlang VM",
+   "Web Server"
+  ],
+  [
+   "External Service",
+   "Web Server"
+  ],
+  [
+   "External Service::DNS",
+   "External Service::Load Balancer"
+  ],
+  [
+   "External Service::Load Balancer",
+   "External Service::DNS"
+  ],
+  [
+   "External Service::Load Balancer",
+   "Game Client"
+  ],
+  [
+   "External Service::Load Balancer",
+   "Game Client::Client Browser"
+  ],
+  [
+   "External Service::Load Balancer",
+   "Web Server"
+  ],
+  [
+   "Game Client",
+   "External Service::Load Balancer"
+  ],
+  [
+   "Game Client",
+   "Global State"
+  ],
+  [
+   "Game Client",
+   "Web Server"
+  ],
+  [
+   "Game Client::Client Browser",
+   "External Service::Load Balancer"
+  ],
+  [
+   "Game Client::Client Browser",
+   "Global State"
+  ],
+  [
+   "Game Client::Client Browser",
+   "Web Server"
+  ],
+  [
+   "Global State",
+   "Game Client"
+  ],
+  [
+   "Global State",
+   "Game Client::Client Browser"
+  ],
+  [
+   "Global State",
+   "Player"
+  ],
+  [
+   "Global State",
+   "Web Server"
+  ],
+  [
+   "Global State",
+   "Web Server::Master"
+  ],
+  [
+   "Global State",
+   "Web Server::Slave Handler"
+  ],
+  [
+   "Player",
+   "Global State"
+  ],
+  [
+   "Web Server",
+   "Erlang VM"
+  ],
+  [
+   "Web Server",
+   "External Service"
+  ],
+  [
+   "Web Server",
+   "External Service::Load Balancer"
+  ],
+  [
+   "Web Server",
+   "Game Client"
+  ],
+  [
+   "Web Server",
+   "Game Client::Client Browser"
+  ],
+  [
+   "Web Server",
+   "Global State"
+  ],
+  [
+   "Web Server::Master",
+   "Global State"
+  ],
+  [
+   "Web Server::Slave Handler",
+   "Global State"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Game Client": "Game Client",
+  "Web Server": "Web Server",
+  "External Service": "External Service",
+  "Game Client::Client Browser": "Client Browser",
+  "Web Server::Master": "Master",
+  "Web Server::Slave Handler": "Slave Handler",
+  "External Service::Load Balancer": "Load Balancer",
+  "External Service::DNS": "DNS",
+  "Client": "Client",
+  "Global State": "Global State",
+  "Erlang VM": "Erlang VM",
+  "Player": "Player"
+ },
+ "notes": []
+}

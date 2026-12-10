@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Smart Contracts",
+  "External Services",
+  "Frontend::Web UI",
+  "Frontend::web3.js",
+  "Backend::Smart Contracts::TwitterBounty",
+  "Backend::Smart Contracts::TwitterOracle",
+  "Backend::Ethereum Blockchain",
+  "External Services::User Auth",
+  "External Services::CDN",
+  "External Services::Oracle Service",
+  "End Users"
+ ],
+ "entity_nodes": [
+  "Frontend::Web UI",
+  "Frontend::web3.js",
+  "Backend::Smart Contracts::TwitterBounty",
+  "Backend::Smart Contracts::TwitterOracle",
+  "Backend::Ethereum Blockchain",
+  "External Services::User Auth",
+  "External Services::CDN",
+  "External Services::Oracle Service",
+  "End Users"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend",
+  "Backend::Smart Contracts",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Backend::Smart Contracts::TwitterBounty",
+   "Backend::Ethereum Blockchain"
+  ],
+  [
+   "Backend::Smart Contracts::TwitterBounty",
+   "Backend::Smart Contracts::TwitterOracle"
+  ],
+  [
+   "Backend::Smart Contracts::TwitterOracle",
+   "Backend::Ethereum Blockchain"
+  ],
+  [
+   "Backend::Smart Contracts::TwitterOracle",
+   "External Services::Oracle Service"
+  ],
+  [
+   "End Users",
+   "External Services::CDN"
+  ],
+  [
+   "External Services::CDN",
+   "Frontend::Web UI"
+  ],
+  [
+   "Frontend::Web UI",
+   "Frontend::web3.js"
+  ],
+  [
+   "Frontend::web3.js",
+   "Backend::Smart Contracts::TwitterBounty"
+  ],
+  [
+   "Frontend::web3.js",
+   "External Services::User Auth"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend": "Backend",
+  "Backend::Smart Contracts": "Smart Contracts",
+  "External Services": "External Services",
+  "Frontend::Web UI": "Web UI",
+  "Frontend::web3.js": "web3.js",
+  "Backend::Smart Contracts::TwitterBounty": "TwitterBounty",
+  "Backend::Smart Contracts::TwitterOracle": "TwitterOracle",
+  "Backend::Ethereum Blockchain": "Ethereum Blockchain",
+  "External Services::User Auth": "User Auth",
+  "External Services::CDN": "CDN",
+  "External Services::Oracle Service": "Oracle Service",
+  "End Users": "End Users"
+ },
+ "notes": []
+}

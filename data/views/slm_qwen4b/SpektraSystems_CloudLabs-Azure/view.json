@@ -1,0 +1,306 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Compute Layer (VMs & Containers)",
+   "kind": "server",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Data Access Layer",
+   "kind": "subsystem",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Azure Monitor",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Log Analytics Workspace",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Application Insights",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "CloudLabs.AI",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Infrastructure Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Azure Portal",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Storage Layer",
+   "kind": "subsystem",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Azure Kubernetes Service (AKS)",
+   "kind": "server",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Azure Migrate Service",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Compute & Container Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "External Services & Monitoring",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Data & Storage",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "Scans Workloads",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 11,
+   "kind": "uses",
+   "label": "Assesses Container Orchestration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "kind": "uses",
+   "label": "Retrieves External Context & Policies",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 3,
+   "kind": "uses",
+   "label": "Ingests Security Telemetry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "kind": "uses",
+   "label": "Configures Migration Security",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Aggregates Security Logs",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "Sends Performance Metrics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "Stores Governance Config",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "Stores Migration Reports",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "Provides Compute Resources",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "kind": "uses",
+   "label": "Provides Network/Compute Resources",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 12,
+   "to": 1,
+   "label": "Scans Workloads"
+  },
+  {
+   "from": 12,
+   "to": 11,
+   "label": "Assesses Container Orchestration"
+  },
+  {
+   "from": 12,
+   "to": 7,
+   "label": "Retrieves External Context & Policies"
+  },
+  {
+   "from": 12,
+   "to": 3,
+   "label": "Ingests Security Telemetry"
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "label": "Configures Migration Security"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "Aggregates Security Logs"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "Sends Performance Metrics"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "Stores Governance Config"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "Stores Migration Reports"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "Provides Compute Resources"
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "label": "Provides Network/Compute Resources"
+  }
+ ]
+}

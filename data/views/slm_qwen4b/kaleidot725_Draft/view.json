@@ -1,0 +1,266 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Presentation Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Data Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Domain Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "AppDatabase",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "NotebookRepository",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "MemoRepository",
+   "kind": "subsystem",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "EmoMemo",
+   "kind": "subsystem",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "MainViewModel",
+   "kind": "class",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "User",
+   "kind": "actor",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "EmoMemo Subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "User Actor",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 7,
+   "kind": "uses",
+   "label": "Triggers Intent",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "Dispatches Intent",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "Processes Intent / Emits State",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "Executes Business Logic",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "Uses Repository",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "Uses Repository",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "Persists Data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "Persists Data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "Direct Persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "Imports Models",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 7,
+   "label": "Triggers Intent"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "Dispatches Intent"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "Processes Intent / Emits State"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "Executes Business Logic"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "Defines Models"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "Uses Repository"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "Uses Repository"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "Persists Data"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "Persists Data"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "Direct Persistence"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "Imports Models"
+  }
+ ]
+}

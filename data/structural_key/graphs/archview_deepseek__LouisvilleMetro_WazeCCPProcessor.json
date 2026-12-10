@@ -1,0 +1,112 @@
+{
+ "nodes": [
+  "Waze CCP Data Feed",
+  "S3 Data Lake",
+  "waze-data-download",
+  "waze-data-process",
+  "waze-data-alerts-processing",
+  "waze-data-jams-processing",
+  "waze-data-irregularities-processing",
+  "SQS Queue",
+  "SNS Topic",
+  "waze-db-initialize",
+  "Aurora PostgreSQL",
+  "API Gateway",
+  "waze-data-api"
+ ],
+ "entity_nodes": [
+  "Waze CCP Data Feed",
+  "S3 Data Lake",
+  "waze-data-download",
+  "waze-data-process",
+  "waze-data-alerts-processing",
+  "waze-data-jams-processing",
+  "waze-data-irregularities-processing",
+  "SQS Queue",
+  "SNS Topic",
+  "waze-db-initialize",
+  "Aurora PostgreSQL",
+  "API Gateway",
+  "waze-data-api"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Aurora PostgreSQL",
+   "waze-data-api"
+  ],
+  [
+   "S3 Data Lake",
+   "waze-data-process"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-alerts-processing"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-irregularities-processing"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-jams-processing"
+  ],
+  [
+   "Waze CCP Data Feed",
+   "waze-data-download"
+  ],
+  [
+   "waze-data-alerts-processing",
+   "Aurora PostgreSQL"
+  ],
+  [
+   "waze-data-api",
+   "API Gateway"
+  ],
+  [
+   "waze-data-download",
+   "S3 Data Lake"
+  ],
+  [
+   "waze-data-download",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-irregularities-processing",
+   "Aurora PostgreSQL"
+  ],
+  [
+   "waze-data-jams-processing",
+   "Aurora PostgreSQL"
+  ],
+  [
+   "waze-data-process",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-process",
+   "SQS Queue"
+  ],
+  [
+   "waze-db-initialize",
+   "Aurora PostgreSQL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Waze CCP Data Feed": "Waze CCP Data Feed",
+  "S3 Data Lake": "S3 Data Lake",
+  "waze-data-download": "waze-data-download",
+  "waze-data-process": "waze-data-process",
+  "waze-data-alerts-processing": "waze-data-alerts-processing",
+  "waze-data-jams-processing": "waze-data-jams-processing",
+  "waze-data-irregularities-processing": "waze-data-irregularities-processing",
+  "SQS Queue": "SQS Queue",
+  "SNS Topic": "SNS Topic",
+  "waze-db-initialize": "waze-db-initialize",
+  "Aurora PostgreSQL": "Aurora PostgreSQL",
+  "API Gateway": "API Gateway",
+  "waze-data-api": "waze-data-api"
+ },
+ "notes": []
+}

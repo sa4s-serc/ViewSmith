@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node names are readable, but every edge carries the uninformative label 'uses', many long curved edges cross, and Zilcrawler fans out to almost every node, which hides the pipeline order."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Seed node, Zilcrawler, Elasticsearch, MongoDB and Zilgraph appear, but the Aggregators layer (Zilswap and Staking contract aggregators) and the per-aggregator MongoDB stores are missing, as is the Zilliqa API label. It adds Nginx, Bokeh, Kibana, Zilswap Dashboard, Zilswap Database and the Python Library, which are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is a linear pipeline (Seed Node to Zilcrawler to Elasticsearch to Aggregators to MongoDB to Zilgraph). Here the flow directions are wrong: Zilcrawler 'uses' Zilgraph and MongoDB directly, and Elasticsearch is a sink rather than a stage, so it is not semantically aligned with the ground truth."
+  }
+}

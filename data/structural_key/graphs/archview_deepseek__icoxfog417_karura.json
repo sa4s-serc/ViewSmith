@@ -1,0 +1,127 @@
+{
+ "nodes": [
+  "Kintone Environment",
+  "Karura Server",
+  "Karura Server::Core ML Components",
+  "Kintone User",
+  "Kintone Platform",
+  "Kintone Environment::Karura Master App",
+  "Kintone Environment::Client Plugin",
+  "Karura Server::Tornado Web Server",
+  "Karura Server::Core ML Components::Model Builder",
+  "Karura Server::Core ML Components::Model Manager",
+  "Karura Server::Core ML Components::Dataset",
+  "Karura Server::Core ML Components::Field Manager",
+  "Karura Server::Core ML Components::Feature Builder",
+  "Karura Server::Model Store",
+  "Karura Server::Environment"
+ ],
+ "entity_nodes": [
+  "Kintone User",
+  "Kintone Platform",
+  "Kintone Environment::Karura Master App",
+  "Kintone Environment::Client Plugin",
+  "Karura Server::Tornado Web Server",
+  "Karura Server::Core ML Components::Model Builder",
+  "Karura Server::Core ML Components::Model Manager",
+  "Karura Server::Core ML Components::Dataset",
+  "Karura Server::Core ML Components::Field Manager",
+  "Karura Server::Core ML Components::Feature Builder",
+  "Karura Server::Model Store",
+  "Karura Server::Environment"
+ ],
+ "grouping_nodes": [
+  "Kintone Environment",
+  "Karura Server",
+  "Karura Server::Core ML Components"
+ ],
+ "edges": [
+  [
+   "Karura Server::Core ML Components::Dataset",
+   "Karura Server::Model Store"
+  ],
+  [
+   "Karura Server::Core ML Components::Feature Builder",
+   "Karura Server::Model Store"
+  ],
+  [
+   "Karura Server::Core ML Components::Field Manager",
+   "Karura Server::Model Store"
+  ],
+  [
+   "Karura Server::Core ML Components::Model Builder",
+   "Karura Server::Model Store"
+  ],
+  [
+   "Karura Server::Core ML Components::Model Manager",
+   "Karura Server::Model Store"
+  ],
+  [
+   "Karura Server::Environment",
+   "Karura Server::Core ML Components::Dataset"
+  ],
+  [
+   "Karura Server::Environment",
+   "Karura Server::Core ML Components::Model Manager"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::Core ML Components::Dataset"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::Core ML Components::Feature Builder"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::Core ML Components::Field Manager"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::Core ML Components::Model Builder"
+  ],
+  [
+   "Karura Server::Tornado Web Server",
+   "Karura Server::Core ML Components::Model Manager"
+  ],
+  [
+   "Kintone Environment::Client Plugin",
+   "Karura Server::Tornado Web Server"
+  ],
+  [
+   "Kintone Environment::Karura Master App",
+   "Karura Server::Tornado Web Server"
+  ],
+  [
+   "Kintone Platform",
+   "Kintone Environment::Client Plugin"
+  ],
+  [
+   "Kintone Platform",
+   "Kintone Environment::Karura Master App"
+  ],
+  [
+   "Kintone User",
+   "Kintone Platform"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kintone Environment": "Kintone Environment",
+  "Karura Server": "Karura Server",
+  "Karura Server::Core ML Components": "Core ML Components",
+  "Kintone User": "Kintone User",
+  "Kintone Platform": "Kintone Platform",
+  "Kintone Environment::Karura Master App": "Karura Master App",
+  "Kintone Environment::Client Plugin": "Client Plugin",
+  "Karura Server::Tornado Web Server": "Tornado Web Server",
+  "Karura Server::Core ML Components::Model Builder": "Model Builder",
+  "Karura Server::Core ML Components::Model Manager": "Model Manager",
+  "Karura Server::Core ML Components::Dataset": "Dataset",
+  "Karura Server::Core ML Components::Field Manager": "Field Manager",
+  "Karura Server::Core ML Components::Feature Builder": "Feature Builder",
+  "Karura Server::Model Store": "Model Store",
+  "Karura Server::Environment": "Environment"
+ },
+ "notes": []
+}

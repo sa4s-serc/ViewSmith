@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  "Edge Layer",
+  "Integration Layer",
+  "Processing Layer",
+  "Storage Layer",
+  "Notification Layer",
+  "Edge Layer::GatewayXM",
+  "Edge Layer::ModBus Devices",
+  "Edge Layer::ESP8266/ESP32 Sensor Nodes",
+  "Integration Layer::Artemis MQTT",
+  "Integration Layer::Message Queue",
+  "Processing Layer::Data Processor",
+  "Storage Layer::Object Storage",
+  "Storage Layer::Time Series DB",
+  "Notification Layer::Notifications"
+ ],
+ "entity_nodes": [
+  "Edge Layer::GatewayXM",
+  "Edge Layer::ModBus Devices",
+  "Edge Layer::ESP8266/ESP32 Sensor Nodes",
+  "Integration Layer::Artemis MQTT",
+  "Integration Layer::Message Queue",
+  "Processing Layer::Data Processor",
+  "Storage Layer::Object Storage",
+  "Storage Layer::Time Series DB",
+  "Notification Layer::Notifications"
+ ],
+ "grouping_nodes": [
+  "Edge Layer",
+  "Integration Layer",
+  "Processing Layer",
+  "Storage Layer",
+  "Notification Layer"
+ ],
+ "edges": [
+  [
+   "Edge Layer::ESP8266/ESP32 Sensor Nodes",
+   "Edge Layer::GatewayXM"
+  ],
+  [
+   "Edge Layer::GatewayXM",
+   "Integration Layer::Artemis MQTT"
+  ],
+  [
+   "Edge Layer::ModBus Devices",
+   "Edge Layer::GatewayXM"
+  ],
+  [
+   "Integration Layer::Artemis MQTT",
+   "Integration Layer::Message Queue"
+  ],
+  [
+   "Integration Layer::Message Queue",
+   "Processing Layer::Data Processor"
+  ],
+  [
+   "Processing Layer::Data Processor",
+   "Notification Layer::Notifications"
+  ],
+  [
+   "Processing Layer::Data Processor",
+   "Storage Layer::Object Storage"
+  ],
+  [
+   "Processing Layer::Data Processor",
+   "Storage Layer::Time Series DB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Edge Layer": "Edge Layer",
+  "Integration Layer": "Integration Layer",
+  "Processing Layer": "Processing Layer",
+  "Storage Layer": "Storage Layer",
+  "Notification Layer": "Notification Layer",
+  "Edge Layer::GatewayXM": "GatewayXM",
+  "Edge Layer::ModBus Devices": "ModBus Devices",
+  "Edge Layer::ESP8266/ESP32 Sensor Nodes": "ESP8266/ESP32 Sensor Nodes",
+  "Integration Layer::Artemis MQTT": "Artemis MQTT",
+  "Integration Layer::Message Queue": "Message Queue",
+  "Processing Layer::Data Processor": "Data Processor",
+  "Storage Layer::Object Storage": "Object Storage",
+  "Storage Layer::Time Series DB": "Time Series DB",
+  "Notification Layer::Notifications": "Notifications"
+ },
+ "notes": []
+}

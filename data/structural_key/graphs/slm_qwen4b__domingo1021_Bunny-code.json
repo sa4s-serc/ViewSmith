@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  "External Services",
+  "Edge Layer",
+  "Application Layer",
+  "Data Layer",
+  "Orchestration Layer",
+  "User",
+  "External Services::CloudFront",
+  "External Services::CloudWatch",
+  "External Services::GitHub Actions",
+  "Edge Layer::Nginx Reverse Proxy",
+  "Application Layer::Code Sandbox",
+  "Application Layer::Frontend Service",
+  "Data Layer::MySQL Database",
+  "Data Layer::InfluxDB",
+  "Data Layer::Redis Cache",
+  "Orchestration Layer::Docker Compose Environment"
+ ],
+ "entity_nodes": [
+  "User",
+  "External Services::CloudFront",
+  "External Services::CloudWatch",
+  "External Services::GitHub Actions",
+  "Edge Layer::Nginx Reverse Proxy",
+  "Application Layer::Code Sandbox",
+  "Application Layer::Frontend Service",
+  "Data Layer::MySQL Database",
+  "Data Layer::InfluxDB",
+  "Data Layer::Redis Cache",
+  "Orchestration Layer::Docker Compose Environment"
+ ],
+ "grouping_nodes": [
+  "External Services",
+  "Edge Layer",
+  "Application Layer",
+  "Data Layer",
+  "Orchestration Layer"
+ ],
+ "edges": [
+  [
+   "Application Layer::Code Sandbox",
+   "Application Layer::Frontend Service"
+  ],
+  [
+   "Application Layer::Code Sandbox",
+   "Data Layer::InfluxDB"
+  ],
+  [
+   "Application Layer::Frontend Service",
+   "Application Layer::Code Sandbox"
+  ],
+  [
+   "Application Layer::Frontend Service",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Application Layer::Frontend Service",
+   "Data Layer::Redis Cache"
+  ],
+  [
+   "Application Layer::Frontend Service",
+   "Edge Layer::Nginx Reverse Proxy"
+  ],
+  [
+   "Data Layer::InfluxDB",
+   "External Services::CloudWatch"
+  ],
+  [
+   "Edge Layer::Nginx Reverse Proxy",
+   "Orchestration Layer::Docker Compose Environment"
+  ],
+  [
+   "External Services::CloudFront",
+   "Application Layer::Frontend Service"
+  ],
+  [
+   "External Services::GitHub Actions",
+   "Orchestration Layer::Docker Compose Environment"
+  ],
+  [
+   "Orchestration Layer::Docker Compose Environment",
+   "External Services::CloudWatch"
+  ],
+  [
+   "User",
+   "External Services::CloudFront"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Services": "External Services",
+  "Edge Layer": "Edge Layer",
+  "Application Layer": "Application Layer",
+  "Data Layer": "Data Layer",
+  "Orchestration Layer": "Orchestration Layer",
+  "User": "User",
+  "External Services::CloudFront": "CloudFront",
+  "External Services::CloudWatch": "CloudWatch",
+  "External Services::GitHub Actions": "GitHub Actions",
+  "Edge Layer::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "Application Layer::Code Sandbox": "Code Sandbox",
+  "Application Layer::Frontend Service": "Frontend Service",
+  "Data Layer::MySQL Database": "MySQL Database",
+  "Data Layer::InfluxDB": "InfluxDB",
+  "Data Layer::Redis Cache": "Redis Cache",
+  "Orchestration Layer::Docker Compose Environment": "Docker Compose Environment"
+ },
+ "notes": []
+}

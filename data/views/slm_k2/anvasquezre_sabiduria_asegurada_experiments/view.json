@@ -1,0 +1,319 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Chatbot App",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "OpenAI API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Qdrant",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Raw PDFs",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Data Preloader",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "S3 Storage",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Docker Compose",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Chainlit framework",
+   "kind": "technology",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Processed Chunks",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "interacts via Chainlit web UI",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "queries policy embeddings",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "calls for answer generation",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "downloads raw policy PDFs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "stores downloaded PDFs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "preprocesses and saves chunks",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "loads embeddings",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses for processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "downloads policy PDFs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "accesses via boto3",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "kind": "uses",
+   "label": "builds and runs container",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "builds and runs container",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "orchestrates container + shared volume",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "shares volume dataset/raw_pdfs",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "uses for frontend and LLM integration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 6,
+   "to": 1,
+   "label": "interacts via Chainlit web UI"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "queries policy embeddings"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "calls for answer generation"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "downloads raw policy PDFs"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "stores downloaded PDFs"
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "label": "preprocesses and saves chunks"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "loads embeddings"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "uses for processing"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "downloads policy PDFs"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "accesses via boto3"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "label": "builds and runs container"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "builds and runs container"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "orchestrates container + shared volume"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "shares volume dataset/raw_pdfs"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "uses for frontend and LLM integration"
+  }
+ ]
+}

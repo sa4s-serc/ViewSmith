@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "User",
+  "Azure AD",
+  "Healthcare Bot",
+  "Azure Functions",
+  "Azure SQL Database",
+  "SendGrid Email",
+  "Microsoft Teams",
+  "API Management"
+ ],
+ "entity_nodes": [
+  "User",
+  "Azure AD",
+  "Healthcare Bot",
+  "Azure Functions",
+  "Azure SQL Database",
+  "SendGrid Email",
+  "Microsoft Teams",
+  "API Management"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Azure AD",
+   "Healthcare Bot"
+  ],
+  [
+   "Azure Functions",
+   "API Management"
+  ],
+  [
+   "Azure Functions",
+   "Azure SQL Database"
+  ],
+  [
+   "Azure Functions",
+   "Microsoft Teams"
+  ],
+  [
+   "Azure Functions",
+   "SendGrid Email"
+  ],
+  [
+   "Healthcare Bot",
+   "Azure Functions"
+  ],
+  [
+   "User",
+   "Azure AD"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Azure AD": "Azure AD",
+  "Healthcare Bot": "Healthcare Bot",
+  "Azure Functions": "Azure Functions",
+  "Azure SQL Database": "Azure SQL Database",
+  "SendGrid Email": "SendGrid Email",
+  "Microsoft Teams": "Microsoft Teams",
+  "API Management": "API Management"
+ },
+ "notes": []
+}

@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Cloud Infrastructure",
+  "Application Services",
+  "User Interface",
+  "Cloud Infrastructure::Azure SQL Database",
+  "Cloud Infrastructure::Azure API for FHIR",
+  "Application Services::Healthcare Bot",
+  "User Interface::Actor",
+  "User Interface::Client: Web Chat"
+ ],
+ "entity_nodes": [
+  "Cloud Infrastructure::Azure SQL Database",
+  "Cloud Infrastructure::Azure API for FHIR",
+  "Application Services::Healthcare Bot",
+  "User Interface::Actor",
+  "User Interface::Client: Web Chat"
+ ],
+ "grouping_nodes": [
+  "Cloud Infrastructure",
+  "Application Services",
+  "User Interface"
+ ],
+ "edges": [
+  [
+   "Application Services::Healthcare Bot",
+   "Cloud Infrastructure::Azure API for FHIR"
+  ],
+  [
+   "Application Services::Healthcare Bot",
+   "Cloud Infrastructure::Azure SQL Database"
+  ],
+  [
+   "Cloud Infrastructure::Azure SQL Database",
+   "Cloud Infrastructure::Azure API for FHIR"
+  ],
+  [
+   "User Interface::Actor",
+   "User Interface::Client: Web Chat"
+  ],
+  [
+   "User Interface::Client: Web Chat",
+   "Application Services::Healthcare Bot"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Infrastructure": "Cloud Infrastructure",
+  "Application Services": "Application Services",
+  "User Interface": "User Interface",
+  "Cloud Infrastructure::Azure SQL Database": "Azure SQL Database",
+  "Cloud Infrastructure::Azure API for FHIR": "Azure API for FHIR",
+  "Application Services::Healthcare Bot": "Healthcare Bot",
+  "User Interface::Actor": "Actor",
+  "User Interface::Client: Web Chat": "Client: Web Chat"
+ },
+ "notes": []
+}

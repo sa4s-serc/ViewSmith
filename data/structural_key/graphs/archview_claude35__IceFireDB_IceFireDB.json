@@ -1,0 +1,166 @@
+{
+ "nodes": [
+  "Security Layer",
+  "Load Balancer",
+  "Application Layer",
+  "Application Layer::IceFireDB Core",
+  "Application Layer::SQL Proxy",
+  "Storage Layer",
+  "Message Queue",
+  "Security Layer::Authentication",
+  "Load Balancer::Load Balancer",
+  "Application Layer::IceFireDB Core::IceFireDB Instance",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+  "Application Layer::SQL Proxy::SQL Proxy",
+  "Application Layer::SQL Proxy::SQLProxy Instance",
+  "Application Layer::SQL Proxy::SQLProxy Instance #2",
+  "Storage Layer::LevelDB Storage",
+  "Storage Layer::Redis Protocol",
+  "Storage Layer::MySQL Backend",
+  "Storage Layer::Object Storage",
+  "Message Queue::Event Queue"
+ ],
+ "entity_nodes": [
+  "Security Layer::Authentication",
+  "Load Balancer::Load Balancer",
+  "Application Layer::IceFireDB Core::IceFireDB Instance",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+  "Application Layer::SQL Proxy::SQL Proxy",
+  "Application Layer::SQL Proxy::SQLProxy Instance",
+  "Application Layer::SQL Proxy::SQLProxy Instance #2",
+  "Storage Layer::LevelDB Storage",
+  "Storage Layer::Redis Protocol",
+  "Storage Layer::MySQL Backend",
+  "Storage Layer::Object Storage",
+  "Message Queue::Event Queue"
+ ],
+ "grouping_nodes": [
+  "Security Layer",
+  "Load Balancer",
+  "Application Layer",
+  "Application Layer::IceFireDB Core",
+  "Application Layer::SQL Proxy",
+  "Storage Layer",
+  "Message Queue"
+ ],
+ "edges": [
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance",
+   "Message Queue::Event Queue"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance",
+   "Storage Layer::LevelDB Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance",
+   "Storage Layer::Object Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance",
+   "Storage Layer::Redis Protocol"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+   "Message Queue::Event Queue"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+   "Storage Layer::LevelDB Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+   "Storage Layer::Object Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #2",
+   "Storage Layer::Redis Protocol"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+   "Message Queue::Event Queue"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+   "Storage Layer::LevelDB Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+   "Storage Layer::Object Storage"
+  ],
+  [
+   "Application Layer::IceFireDB Core::IceFireDB Instance #3",
+   "Storage Layer::Redis Protocol"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQL Proxy",
+   "Application Layer::SQL Proxy::SQLProxy Instance"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQL Proxy",
+   "Application Layer::SQL Proxy::SQLProxy Instance #2"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQLProxy Instance",
+   "Message Queue::Event Queue"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQLProxy Instance",
+   "Storage Layer::MySQL Backend"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQLProxy Instance #2",
+   "Message Queue::Event Queue"
+  ],
+  [
+   "Application Layer::SQL Proxy::SQLProxy Instance #2",
+   "Storage Layer::MySQL Backend"
+  ],
+  [
+   "Load Balancer::Load Balancer",
+   "Application Layer::IceFireDB Core::IceFireDB Instance"
+  ],
+  [
+   "Load Balancer::Load Balancer",
+   "Application Layer::IceFireDB Core::IceFireDB Instance #2"
+  ],
+  [
+   "Load Balancer::Load Balancer",
+   "Application Layer::IceFireDB Core::IceFireDB Instance #3"
+  ],
+  [
+   "Load Balancer::Load Balancer",
+   "Application Layer::SQL Proxy::SQL Proxy"
+  ],
+  [
+   "Security Layer::Authentication",
+   "Load Balancer::Load Balancer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Security Layer": "Security Layer",
+  "Load Balancer": "Load Balancer",
+  "Application Layer": "Application Layer",
+  "Application Layer::IceFireDB Core": "IceFireDB Core",
+  "Application Layer::SQL Proxy": "SQL Proxy",
+  "Storage Layer": "Storage Layer",
+  "Message Queue": "Message Queue",
+  "Security Layer::Authentication": "Authentication",
+  "Load Balancer::Load Balancer": "Load Balancer",
+  "Application Layer::IceFireDB Core::IceFireDB Instance": "IceFireDB Instance",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #2": "IceFireDB Instance",
+  "Application Layer::IceFireDB Core::IceFireDB Instance #3": "IceFireDB Instance",
+  "Application Layer::SQL Proxy::SQL Proxy": "SQL Proxy",
+  "Application Layer::SQL Proxy::SQLProxy Instance": "SQLProxy Instance",
+  "Application Layer::SQL Proxy::SQLProxy Instance #2": "SQLProxy Instance",
+  "Storage Layer::LevelDB Storage": "LevelDB Storage",
+  "Storage Layer::Redis Protocol": "Redis Protocol",
+  "Storage Layer::MySQL Backend": "MySQL Backend",
+  "Storage Layer::Object Storage": "Object Storage",
+  "Message Queue::Event Queue": "Event Queue"
+ },
+ "notes": []
+}

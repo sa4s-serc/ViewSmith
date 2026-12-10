@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Numbered, labeled steps and user-space/kernel grouping make the flow readable, but 'Battery' is an unclear component name, the 'Persists config metadata' edge label is detached with an odd leader line, and the user-space container awkwardly spans the whole left column."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Only the perf map and probes are loosely represented; the ground truth's Kprobe/Kretprobe/K(ret)probe, Prog Map, Ret Prog Map, Prog ID Map, handle_syscall_write event handler programs, the traced syscalls and TraceLeft are missing, along with the Call/Update tail-call relations; Configuration Driver, Target Application, Battery, Event Aggregator and Output Store are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but structurally and semantically it diverges: the ground truth shows a main eBPF program dispatching via PID maps to event-handler programs that emit to a perf map read by TraceLeft, while the generated diagram is a generic config-to-daemon-to-storage pipeline."
+  }
+}

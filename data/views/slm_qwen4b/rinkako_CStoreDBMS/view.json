@@ -1,0 +1,219 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "CompilerLayer",
+   "kind": "subsystem",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Execution Engine",
+   "kind": "subsystem",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "DBController",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "DBConnectionPool",
+   "kind": "subsystem",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "FileManager",
+   "kind": "subsystem",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Memory Buffer Store",
+   "kind": "database",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Lock Manager",
+   "kind": "subsystem",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "CSDatabase",
+   "kind": "subsystem",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Cstoreengine",
+   "kind": "subsystem",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "DBCompiler",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "DBEngine",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "generates intermediate code",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "provides parsed queries",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "executes core logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "delegates sorting/compression",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "utilizes sorting logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "manages in-memory pages",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "buffers data for sorting",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "submits transactions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "dispatches execution bridges",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "buffers external sort data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "enforces mutual exclusion",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

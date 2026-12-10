@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes carry recognizable tool logos and short labels (CI/CD, Container, Nginx, Monitoring, Application Server, Database), but edges are unlabeled and the vertical layout leaves relationships vague; it conveys nothing about the interaction being depicted."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "None of the ground truth content is present: Process A, Process B, the synchronous vs asynchronous request/response sequences, 'Wait for response', 'Continue working' and 'Get response' are all missing; every element shown (Terraform, Docker, Nginx, Grafana, tracing, Airflow, PostgreSQL) is extraneous."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is a pair of sequence diagrams comparing sync and async communication; the generated deployment/infrastructure diagram is structurally and semantically unrelated."
+  }
+}

@@ -1,0 +1,181 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Coffee Client",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "IOTA Testnet (Coordinator)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Flash Server (Service Provider)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Home Assistant",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "MQTT Broker",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "MongoDB (Provider)",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "publish_payment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "finalize_transaction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "subscribe_payment",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "store_state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "subscribe_status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "verify_transaction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "query_state",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "trigger_update",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 5,
+   "label": "publish_payment"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "finalize_transaction"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "subscribe_payment"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "store_state"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "subscribe_status"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "verify_transaction"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "query_state"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "trigger_update"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "CSV Reader Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "SQS",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "API Gateway",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Custom Auth Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "BinDB Consumer Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User/Client",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "HTTP Request",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Route Request",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "Validate & Allow",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Publish Event",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "Buffer Message",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "Persist Data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 4,
+   "label": "HTTP Request"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "Route Request"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "Validate & Allow"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Publish Event"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "Buffer Message"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "Persist Data"
+  }
+ ]
+}

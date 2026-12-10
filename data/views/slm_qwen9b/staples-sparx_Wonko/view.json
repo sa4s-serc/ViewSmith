@@ -1,0 +1,197 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Kafka Consumer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "PagerDuty",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kafka Producer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Web Server",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Kafka Cluster",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Alerting Module",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Metrics Exporter",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Kafka Admin",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "sends metrics/events",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "delivers events/alerts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "triggers on alerts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "kind": "uses",
+   "label": "sends alerts",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 8,
+   "kind": "uses",
+   "label": "exposes metrics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "receives polls",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "kind": "uses",
+   "label": "manages topics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 9,
+   "label": "sends metrics/events"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "delivers events/alerts"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "label": "triggers on alerts"
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "label": "sends alerts"
+  },
+  {
+   "from": 11,
+   "to": 8,
+   "label": "exposes metrics"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "receives polls"
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "label": "manages topics"
+  }
+ ]
+}

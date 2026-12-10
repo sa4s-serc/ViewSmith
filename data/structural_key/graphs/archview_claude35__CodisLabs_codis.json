@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "Core Components",
+  "Client Applications",
+  "Redis Core",
+  "Codis Proxy",
+  "Lua Scripting",
+  "Redis Sentinel",
+  "Core Components::Data Structures (SDS, Hash Tables, Skip Lists, etc)",
+  "Core Components::Persistence Layer (RDB + AOF)",
+  "Core Components::Memory Management (Jemalloc)",
+  "Monitoring (Latency, Slow Log)"
+ ],
+ "entity_nodes": [
+  "Client Applications",
+  "Redis Core",
+  "Codis Proxy",
+  "Lua Scripting",
+  "Redis Sentinel",
+  "Core Components::Data Structures (SDS, Hash Tables, Skip Lists, etc)",
+  "Core Components::Persistence Layer (RDB + AOF)",
+  "Core Components::Memory Management (Jemalloc)",
+  "Monitoring (Latency, Slow Log)"
+ ],
+ "grouping_nodes": [
+  "Core Components"
+ ],
+ "edges": [
+  [
+   "Client Applications",
+   "Codis Proxy"
+  ],
+  [
+   "Codis Proxy",
+   "Redis Core"
+  ],
+  [
+   "Redis Core",
+   "Core Components::Data Structures (SDS, Hash Tables, Skip Lists, etc)"
+  ],
+  [
+   "Redis Core",
+   "Core Components::Memory Management (Jemalloc)"
+  ],
+  [
+   "Redis Core",
+   "Core Components::Persistence Layer (RDB + AOF)"
+  ],
+  [
+   "Redis Core",
+   "Lua Scripting"
+  ],
+  [
+   "Redis Core",
+   "Monitoring (Latency, Slow Log)"
+  ],
+  [
+   "Redis Sentinel",
+   "Redis Core"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Components": "Core Components",
+  "Client Applications": "Client Applications",
+  "Redis Core": "Redis Core",
+  "Codis Proxy": "Codis Proxy",
+  "Lua Scripting": "Lua Scripting",
+  "Redis Sentinel": "Redis Sentinel",
+  "Core Components::Data Structures (SDS, Hash Tables, Skip Lists, etc)": "Data Structures (SDS, Hash Tables, Skip Lists, etc)",
+  "Core Components::Persistence Layer (RDB + AOF)": "Persistence Layer (RDB + AOF)",
+  "Core Components::Memory Management (Jemalloc)": "Memory Management (Jemalloc)",
+  "Monitoring (Latency, Slow Log)": "Monitoring (Latency, Slow Log)"
+ },
+ "notes": []
+}

@@ -1,0 +1,72 @@
+{
+ "key": "Bytom-Community_Bytom-Server",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 214,
+ "summary_chunks": 993,
+ "summary_adapted": [
+  "214 chunks of 50000 words split into 993 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 1017,
+ "summary_seconds": 65516.806,
+ "summary_prompt_tokens": 37016212,
+ "summary_completion_tokens": 1409634,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 241.567,
+ "codegen_prompt_tokens": 63577,
+ "codegen_completion_tokens": 4907,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_1.py\", line 13\n    dot.attr('label', 'Core Engine (Go)', style='filled', fillcolor='lightgreen')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+   "prompt_tokens": 19861,
+   "completion_tokens": 1069,
+   "seconds": 54.259
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_2.py\", line 9, in generate_bytom_architecture\n    dot.attr('node', shape='box', style='rounded', fontsize=10, fontname='DejaVu Sans')\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 277, in attr\n    attr_list = self._attr_list(None, kwargs=attrs, attributes=_attributes)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 152, in attr_list\n    content = a_list(label, kwargs=kwargs, attributes=attributes)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 125, in a_list\n    result += [f'{quote(k)}={quote(v)}'\n                             ^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 82, in quote\n    if is_html_string(identifier) and not isinstance(identifier, NoHtml):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: expected string or bytes-like object, got 'int'\n",
+   "prompt_tokens": 21090,
+   "completion_tokens": 2013,
+   "seconds": 97.92
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "_bytom_architecture()\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_3.py\", line 9, in generate_bytom_architecture\n    dot.attr('node', shape='box', style='rounded', fontsize=10)\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 277, in attr\n    attr_list = self._attr_list(None, kwargs=attrs, attributes=_attributes)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 152, in attr_list\n    content = a_list(label, kwargs=kwargs, attributes=attributes)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 125, in a_list\n    result += [f'{quote(k)}={quote(v)}'\n                             ^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 82, in quote\n    if is_html_string(identifier) and not isinstance(identifier, NoHtml):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: expected string or bytes-like object, got 'int'\n",
+   "prompt_tokens": 22626,
+   "completion_tokens": 1825,
+   "seconds": 89.388
+  }
+ ]
+}

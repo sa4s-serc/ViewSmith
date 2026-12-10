@@ -1,0 +1,71 @@
+{
+ "key": "IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 14108.297,
+ "summary_prompt_tokens": 108425,
+ "summary_completion_tokens": 4555,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6618.995,
+ "codegen_prompt_tokens": 59460,
+ "codegen_completion_tokens": 2654,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_1.py\", line 3, in <module>\n    from diagrams.programming.framework import Keras, TensorFlow\nImportError: cannot import name 'Keras' from 'diagrams.programming.framework' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/framework.py)\n",
+   "prompt_tokens": 19103,
+   "completion_tokens": 894,
+   "seconds": 3242.473
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_2.py\", line 1, in <module>\n    from diagrams import Block, Container, Cloud, Diagram\nImportError: cannot import name 'Block' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20187,
+   "completion_tokens": 881,
+   "seconds": 1973.548
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IBMDeveloperMEA_YPDL-Recurrent-Neural-Networks-using-TensorFlow-Keras/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Container, Cloud, Group\nImportError: cannot import name 'Container' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20170,
+   "completion_tokens": 879,
+   "seconds": 1402.974
+  }
+ ]
+}

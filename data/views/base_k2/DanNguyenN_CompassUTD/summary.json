@@ -1,0 +1,34 @@
+{
+ "summary": "# CompassUTD Repository Analysis Report\n\n## Overview\n\nCompassUTD is an unofficial AI-powered chatbot for The University of Texas at Dallas, built around a Langchain-based agent architecture. It uses Google's PaLM 2 LLM through Vertex AI, wrapped in a ReAct-style reasoning-and-acting framework, with FastAPI serving the backend and Docker/Cloud Run enabling deployment. MongoDB stores conversation history for session persistence. The codebase reflects an actively developed project with documented improvement plans.\n\n## Core Architecture\n\nThe system follows a multi-stage orchestration pattern:\n\n1. **Request flow**: FastAPI frontend receives user messages, checks conversation history in MongoDB, and routes to the main inference pipeline\n2. **Security gating**: All messages pass through a dedicated filter LLM configured as a simulated security researcher (Eliezer Yudkowsky persona) that blocks potentially malicious prompts before the main agent executes\n3. **Agent loop**: The `CompassAgent` class (ZeroShotAgent with AgentExecutor) implements the ReAct cycle—generating research steps and executing them through tools—until results are satisfactory, with a configurable iteration cap (`max_execution_time=10`)\n4. **Session memory**: `ReadOnlySharedMemory` wraps a MongoDB-backed chat message history via `ConversationBufferWindowMemory`, enabling token-based conversation persistence\n\n## Key Components\n\n| Component | Responsibility |\n|-----------|---------------|\n| `CompassUTD/inference.py` | `CompassInference` facade orchestrating the full workflow (filtering, agent execution, result generation) |\n| `CompassUTD/langchain/agent.py` | ReAct agent logic with explicit tool-call format instructions |\n| `CompassUTD/langchain/toolkit.py` | Five LangChain `BaseTool` abstractions for course search, degree/major search, general search, professor ratings, and word definitions |\n| `CompassUTD/tools/` | External service wrappers: Google Programmable Search Engine and RateMyProfessors API |\n| `fast_api_app/` | FastAPI endpoints (`POST /inference/`, `GET /get_messages/{token}`) with Docker containerization |\n| `train-and-finetune/ai_sandbox.ipynb` | Local testing and configuration setup |\n\n## Functional Capabilities\n\n- **Natural language course search** supporting UT Dallas shorthand (e.g., \"Comp Arch\" → \"CS 2340: Computer Architecture\")\n- **Professor lookup** via RateMyProfessors integration, including course teaching history\n- **Degree program search** across majors and minors\n- **General campus information** covering staff, departments, and office locations\n- **Conversation history persistence** with token-based access to saved chats\n\n## Configuration & Deployment\n\nCredentials (API keys, search engine IDs) are injected via environment variables for secure management. Deployment supports local Docker and Google Cloud Run, with GCP Container Registry build configurations. The architecture employs the Strategy pattern with three distinct LLM roles—filter LLM, agent LLM, and chat LLM—configured separately.\n\n## Known Limitations & Roadmap\n\nThe README outlines planned improvements: better greeting filtering, handling ambiguous agent outputs, incorporating current events, improved course section resolution, and fixing agent timeout handling. These documented gaps confirm the project remains in active iterative development.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 14179,
+ "completion_tokens": 1608,
+ "calls": 2,
+ "seconds": 5061.666,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

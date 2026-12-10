@@ -1,0 +1,124 @@
+{
+ "nodes": [
+  "Foundry System",
+  "Foundry System::Furnace",
+  "Foundry System::Furnace::gRPC Interface",
+  "Foundry System::Furnace::Package Map (pkgMap)",
+  "Foundry System::Furnace::Build Queue",
+  "Foundry System::Furnace::Scheduler",
+  "Foundry System::Furnace::Worker Pool",
+  "Foundry System::Furnace::Builder Interface",
+  "Foundry System::Furnace::MakepkgBuilder",
+  "Foundry System::Furnace::BuilderWithMetrics",
+  "Foundry System::Furnace::NoOpBuilder",
+  "Foundry System::Furnace::Metrics (Prometheus)",
+  "Foundry System::Furnace::Health Checks",
+  "Foundry System::Furnace::Profiling (pprof)",
+  "Arch User Repository (AUR)",
+  "Object Storage",
+  "gRPC Clients",
+  "furnace"
+ ],
+ "entity_nodes": [
+  "Foundry System::Furnace::gRPC Interface",
+  "Foundry System::Furnace::Package Map (pkgMap)",
+  "Foundry System::Furnace::Build Queue",
+  "Foundry System::Furnace::Scheduler",
+  "Foundry System::Furnace::Worker Pool",
+  "Foundry System::Furnace::Builder Interface",
+  "Foundry System::Furnace::MakepkgBuilder",
+  "Foundry System::Furnace::BuilderWithMetrics",
+  "Foundry System::Furnace::NoOpBuilder",
+  "Foundry System::Furnace::Metrics (Prometheus)",
+  "Foundry System::Furnace::Health Checks",
+  "Foundry System::Furnace::Profiling (pprof)",
+  "Arch User Repository (AUR)",
+  "Object Storage",
+  "gRPC Clients",
+  "furnace"
+ ],
+ "grouping_nodes": [
+  "Foundry System",
+  "Foundry System::Furnace"
+ ],
+ "edges": [
+  [
+   "Foundry System::Furnace::Build Queue",
+   "Foundry System::Furnace::Scheduler"
+  ],
+  [
+   "Foundry System::Furnace::Builder Interface",
+   "Foundry System::Furnace::MakepkgBuilder"
+  ],
+  [
+   "Foundry System::Furnace::Builder Interface",
+   "Foundry System::Furnace::Metrics (Prometheus)"
+  ],
+  [
+   "Foundry System::Furnace::Builder Interface",
+   "Foundry System::Furnace::NoOpBuilder"
+  ],
+  [
+   "Foundry System::Furnace::MakepkgBuilder",
+   "Foundry System::Furnace::BuilderWithMetrics"
+  ],
+  [
+   "Foundry System::Furnace::Scheduler",
+   "Foundry System::Furnace::Worker Pool"
+  ],
+  [
+   "Foundry System::Furnace::Worker Pool",
+   "Arch User Repository (AUR)"
+  ],
+  [
+   "Foundry System::Furnace::Worker Pool",
+   "Foundry System::Furnace::Builder Interface"
+  ],
+  [
+   "Foundry System::Furnace::Worker Pool",
+   "Object Storage"
+  ],
+  [
+   "Foundry System::Furnace::gRPC Interface",
+   "Foundry System::Furnace::Build Queue"
+  ],
+  [
+   "Foundry System::Furnace::gRPC Interface",
+   "Foundry System::Furnace::Package Map (pkgMap)"
+  ],
+  [
+   "furnace",
+   "Foundry System::Furnace::Health Checks"
+  ],
+  [
+   "furnace",
+   "Foundry System::Furnace::Profiling (pprof)"
+  ],
+  [
+   "gRPC Clients",
+   "Foundry System::Furnace::gRPC Interface"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Foundry System": "Foundry System",
+  "Foundry System::Furnace": "Furnace",
+  "Foundry System::Furnace::gRPC Interface": "gRPC Interface",
+  "Foundry System::Furnace::Package Map (pkgMap)": "Package Map (pkgMap)",
+  "Foundry System::Furnace::Build Queue": "Build Queue",
+  "Foundry System::Furnace::Scheduler": "Scheduler",
+  "Foundry System::Furnace::Worker Pool": "Worker Pool",
+  "Foundry System::Furnace::Builder Interface": "Builder Interface",
+  "Foundry System::Furnace::MakepkgBuilder": "MakepkgBuilder",
+  "Foundry System::Furnace::BuilderWithMetrics": "BuilderWithMetrics",
+  "Foundry System::Furnace::NoOpBuilder": "NoOpBuilder",
+  "Foundry System::Furnace::Metrics (Prometheus)": "Metrics (Prometheus)",
+  "Foundry System::Furnace::Health Checks": "Health Checks",
+  "Foundry System::Furnace::Profiling (pprof)": "Profiling (pprof)",
+  "Arch User Repository (AUR)": "Arch User Repository (AUR)",
+  "Object Storage": "Object Storage",
+  "gRPC Clients": "gRPC Clients",
+  "furnace": "furnace"
+ },
+ "notes": []
+}

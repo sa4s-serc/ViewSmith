@@ -1,0 +1,146 @@
+{
+ "nodes": [
+  "OCI Infrastructure",
+  "Confluent Services",
+  "OCI Infrastructure::OCI Virtual Cloud Network",
+  "OCI Infrastructure::OCI Provider",
+  "OCI Infrastructure::Internet Gateway",
+  "OCI Infrastructure::Security List",
+  "OCI Infrastructure::Route Table",
+  "OCI Infrastructure::Compartment",
+  "Confluent Services::Confluent Broker",
+  "Confluent Services::Kafka Connect",
+  "Confluent Services::KSQL",
+  "Confluent Services::Confluent Control Center",
+  "Confluent Services::Kafka REST API",
+  "Confluent Services::Oracle Object Storage",
+  "Confluent Services::Secret Store",
+  "Confluent Services::confluent_schema_registry"
+ ],
+ "entity_nodes": [
+  "OCI Infrastructure::OCI Virtual Cloud Network",
+  "OCI Infrastructure::OCI Provider",
+  "OCI Infrastructure::Internet Gateway",
+  "OCI Infrastructure::Security List",
+  "OCI Infrastructure::Route Table",
+  "OCI Infrastructure::Compartment",
+  "Confluent Services::Confluent Broker",
+  "Confluent Services::Kafka Connect",
+  "Confluent Services::KSQL",
+  "Confluent Services::Confluent Control Center",
+  "Confluent Services::Kafka REST API",
+  "Confluent Services::Oracle Object Storage",
+  "Confluent Services::Secret Store",
+  "Confluent Services::confluent_schema_registry"
+ ],
+ "grouping_nodes": [
+  "OCI Infrastructure",
+  "Confluent Services"
+ ],
+ "edges": [
+  [
+   "Confluent Services::Confluent Control Center",
+   "OCI Infrastructure::OCI Provider"
+  ],
+  [
+   "Confluent Services::KSQL",
+   "OCI Infrastructure::OCI Provider"
+  ],
+  [
+   "Confluent Services::Kafka Connect",
+   "OCI Infrastructure::OCI Provider"
+  ],
+  [
+   "OCI Infrastructure::Internet Gateway",
+   "OCI Infrastructure::OCI Virtual Cloud Network"
+  ],
+  [
+   "OCI Infrastructure::OCI Provider",
+   "OCI Infrastructure::Compartment"
+  ],
+  [
+   "OCI Infrastructure::OCI Provider",
+   "OCI Infrastructure::OCI Virtual Cloud Network"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Confluent Broker"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Confluent Control Center"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::KSQL"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Kafka Connect"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Kafka REST API"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Oracle Object Storage"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::Secret Store"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "Confluent Services::confluent_schema_registry"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "OCI Infrastructure::Compartment"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "OCI Infrastructure::Internet Gateway"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "OCI Infrastructure::Route Table"
+  ],
+  [
+   "OCI Infrastructure::OCI Virtual Cloud Network",
+   "OCI Infrastructure::Security List"
+  ],
+  [
+   "OCI Infrastructure::Route Table",
+   "OCI Infrastructure::Internet Gateway"
+  ],
+  [
+   "OCI Infrastructure::Route Table",
+   "OCI Infrastructure::OCI Virtual Cloud Network"
+  ],
+  [
+   "OCI Infrastructure::Security List",
+   "OCI Infrastructure::OCI Virtual Cloud Network"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "OCI Infrastructure": "OCI Infrastructure",
+  "Confluent Services": "Confluent Services",
+  "OCI Infrastructure::OCI Virtual Cloud Network": "OCI Virtual Cloud Network",
+  "OCI Infrastructure::OCI Provider": "OCI Provider",
+  "OCI Infrastructure::Internet Gateway": "Internet Gateway",
+  "OCI Infrastructure::Security List": "Security List",
+  "OCI Infrastructure::Route Table": "Route Table",
+  "OCI Infrastructure::Compartment": "Compartment",
+  "Confluent Services::Confluent Broker": "Confluent Broker",
+  "Confluent Services::Kafka Connect": "Kafka Connect",
+  "Confluent Services::KSQL": "KSQL",
+  "Confluent Services::Confluent Control Center": "Confluent Control Center",
+  "Confluent Services::Kafka REST API": "Kafka REST API",
+  "Confluent Services::Oracle Object Storage": "Oracle Object Storage",
+  "Confluent Services::Secret Store": "Secret Store",
+  "Confluent Services::confluent_schema_registry": "confluent_schema_registry"
+ },
+ "notes": []
+}

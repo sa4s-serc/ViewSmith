@@ -1,0 +1,61 @@
+{
+ "nodes": [
+  "ESP32 Device",
+  "Sensors (DHT11, BMP180/BMP085, LDR)",
+  "Data Buffer",
+  "WiFi Module",
+  "Backend Server",
+  "OLED Display",
+  "Email Alerts (SMTP)",
+  "Legend: Rectangles: Components"
+ ],
+ "entity_nodes": [
+  "ESP32 Device",
+  "Sensors (DHT11, BMP180/BMP085, LDR)",
+  "Data Buffer",
+  "WiFi Module",
+  "Backend Server",
+  "OLED Display",
+  "Email Alerts (SMTP)",
+  "Legend: Rectangles: Components"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Data Buffer",
+   "WiFi Module"
+  ],
+  [
+   "ESP32 Device",
+   "Data Buffer"
+  ],
+  [
+   "ESP32 Device",
+   "Email Alerts (SMTP)"
+  ],
+  [
+   "ESP32 Device",
+   "OLED Display"
+  ],
+  [
+   "Sensors (DHT11, BMP180/BMP085, LDR)",
+   "ESP32 Device"
+  ],
+  [
+   "WiFi Module",
+   "Backend Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP32 Device": "ESP32 Device",
+  "Sensors (DHT11, BMP180/BMP085, LDR)": "Sensors (DHT11, BMP180/BMP085, LDR)",
+  "Data Buffer": "Data Buffer",
+  "WiFi Module": "WiFi Module",
+  "Backend Server": "Backend Server",
+  "OLED Display": "OLED Display",
+  "Email Alerts (SMTP)": "Email Alerts (SMTP)",
+  "Legend: Rectangles: Components": "Legend: Rectangles: Components"
+ },
+ "notes": []
+}

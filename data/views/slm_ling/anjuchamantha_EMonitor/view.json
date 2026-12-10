@@ -1,0 +1,157 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "ESP32 Device",
+   "kind": "client",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "PostgreSQL Database",
+   "kind": "database",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "CAP Protocol",
+   "kind": "external_service",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Flask Web Server",
+   "kind": "server",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "EMonitor Server",
+   "kind": "service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "g6",
+   "name": "EMonitor Device",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 7,
+   "key": "g7",
+   "name": "Data Store",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 8,
+   "key": "g8",
+   "name": "Communication",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "Web Server",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "sends data via CAP, stores connection",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "sends sensor data via CAP",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "stores sensor data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses Flask Web Server",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "stores data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "sends data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": []
+}

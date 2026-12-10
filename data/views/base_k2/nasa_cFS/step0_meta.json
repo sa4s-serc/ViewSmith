@@ -1,0 +1,70 @@
+{
+ "key": "nasa_cFS",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 7010.572,
+ "summary_prompt_tokens": 31654,
+ "summary_completion_tokens": 2805,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6792.415,
+ "codegen_prompt_tokens": 65690,
+ "codegen_completion_tokens": 10199,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/nasa_cFS/attempt_1.py\", line 335\n    \"osal_layer\": \"Framework Layer\",\n                ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19430,
+   "completion_tokens": 3592,
+   "seconds": 3237.588
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/nasa_cFS/attempt_2.py\", line 3, in <module>\n    graph = graphviz.Digraph(\n            ^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: BaseGraph.__init__() got an unexpected keyword argument 'description'\n",
+   "prompt_tokens": 23121,
+   "completion_tokens": 3529,
+   "seconds": 3225.596
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/nasa_cFS/attempt_3.py\", line 261, in <module>\n    add_edge(graph, rtems_test_node, qemu_note, \"uses\", color=\"#B71C1C\", style=\"dashed\")\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/nasa_cFS/attempt_3.py\", line 54, in add_edge\n    graph.edge(\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 233, in edge\n    head_name = self._quote_edge(head_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 23139,
+   "completion_tokens": 3078,
+   "seconds": 329.231
+  }
+ ]
+}

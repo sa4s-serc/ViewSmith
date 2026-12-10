@@ -1,0 +1,70 @@
+{
+ "key": "onprem_foundry",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5903.735,
+ "summary_prompt_tokens": 49777,
+ "summary_completion_tokens": 2897,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5492.486,
+ "codegen_prompt_tokens": 61888,
+ "codegen_completion_tokens": 4892,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/onprem_foundry/attempt_1.py\", line 114\n    dot.node(\"summary\", None, label=<\"Style: Event-driven, queue-based, stateless & horizontally scalable\\nPatterns: Builder, worker pool/backpressure, atomic queueing, composition root\\nNFRs: observability (Prometheus), graceful shutdown, testable seams\\nScope: single implemented component (Furnace) + planned Store/Gateway\",\n                                    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19366,
+   "completion_tokens": 1639,
+   "seconds": 2011.476
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/onprem_foundry/attempt_2.py\", line 1\n    Below is the generated Python code for the Foundry architecture diagram. It uses Graphviz to render the event-driven, queue-based build orchestration view. The fix for the previous syntax error (passing `None` as the first positional argument to `dot.node`) has been applied by using keyword-only arguments with `label` as the first parameter and removing the invalid `None` placeholder. The diagram includes all key components: the Cobra CLI entry point, gRPC service layer, Furnace core orchestration (queue, status map, worker pool), the Builder pattern implementations, observability components, and the planned Store/Gateway components.\n                 ^^^^^^^^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21171,
+   "completion_tokens": 1765,
+   "seconds": 2556.668
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "le \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/onprem_foundry/attempt_3.py\", line 46, in edge\n    dot.edge(a, b, label=label, color=color, style=style, arrowhead=\"open\" if arrow else \"none\", constraint=constraint)\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 234, in edge\n    attr_list = self._attr_list(label, kwargs=attrs, attributes=_attributes)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 152, in attr_list\n    content = a_list(label, kwargs=kwargs, attributes=attributes)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 125, in a_list\n    result += [f'{quote(k)}={quote(v)}'\n                             ^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 82, in quote\n    if is_html_string(identifier) and not isinstance(identifier, NoHtml):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: expected string or bytes-like object, got 'bool'\n",
+   "prompt_tokens": 21351,
+   "completion_tokens": 1488,
+   "seconds": 924.342
+  }
+ ]
+}

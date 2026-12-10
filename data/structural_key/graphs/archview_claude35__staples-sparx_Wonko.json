@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "Monitoring Components",
+  "Wonko Core Service",
+  "Kafka Message Bus",
+  "Prometheus Metrics",
+  "PagerDuty Alerts",
+  "Krikkit Service",
+  "Eccentrica Service",
+  "Web Server (Ring/Compojure)",
+  "Alert Processor",
+  "Metrics Exporter",
+  "Monitoring Components::Metrics Storage",
+  "Monitoring Components::Alert Rules"
+ ],
+ "entity_nodes": [
+  "Wonko Core Service",
+  "Kafka Message Bus",
+  "Prometheus Metrics",
+  "PagerDuty Alerts",
+  "Krikkit Service",
+  "Eccentrica Service",
+  "Web Server (Ring/Compojure)",
+  "Alert Processor",
+  "Metrics Exporter",
+  "Monitoring Components::Metrics Storage",
+  "Monitoring Components::Alert Rules"
+ ],
+ "grouping_nodes": [
+  "Monitoring Components"
+ ],
+ "edges": [
+  [
+   "Alert Processor",
+   "PagerDuty Alerts"
+  ],
+  [
+   "Eccentrica Service",
+   "Kafka Message Bus"
+  ],
+  [
+   "Kafka Message Bus",
+   "Wonko Core Service"
+  ],
+  [
+   "Krikkit Service",
+   "Kafka Message Bus"
+  ],
+  [
+   "Metrics Exporter",
+   "Monitoring Components::Metrics Storage"
+  ],
+  [
+   "Metrics Exporter",
+   "Prometheus Metrics"
+  ],
+  [
+   "Monitoring Components::Alert Rules",
+   "Alert Processor"
+  ],
+  [
+   "Web Server (Ring/Compojure)",
+   "Prometheus Metrics"
+  ],
+  [
+   "Wonko Core Service",
+   "Alert Processor"
+  ],
+  [
+   "Wonko Core Service",
+   "Metrics Exporter"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Monitoring Components": "Monitoring Components",
+  "Wonko Core Service": "Wonko Core Service",
+  "Kafka Message Bus": "Kafka Message Bus",
+  "Prometheus Metrics": "Prometheus Metrics",
+  "PagerDuty Alerts": "PagerDuty Alerts",
+  "Krikkit Service": "Krikkit Service",
+  "Eccentrica Service": "Eccentrica Service",
+  "Web Server (Ring/Compojure)": "Web Server (Ring/Compojure)",
+  "Alert Processor": "Alert Processor",
+  "Metrics Exporter": "Metrics Exporter",
+  "Monitoring Components::Metrics Storage": "Metrics Storage",
+  "Monitoring Components::Alert Rules": "Alert Rules"
+ },
+ "notes": []
+}

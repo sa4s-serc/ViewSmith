@@ -1,0 +1,357 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "BFF Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Executor Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Fetcher Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Kafka",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Anubis Client (baictl)",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "CloudWatch",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Watcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Kubernetes (EKS)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 7,
+   "kind": "uses",
+   "label": "1. Submit Descriptor",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "2. Submit Job",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "3. Query Status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "4. Query Metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "5. Query Logs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "6. Trigger Descriptor Fetch",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "7. Trigger Execution",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "8. Send Job Notification",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "kind": "uses",
+   "label": "9. Spin Up Workload",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "10. Publish Metrics",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "11. Publish User Metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "12. Log Output",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "kind": "uses",
+   "label": "13. Monitor Progress",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "kind": "uses",
+   "label": "14. Push Status Updates",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "kind": "uses",
+   "label": "15. Query User Metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "16. Query Operational Metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "17. Receive Notifications",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 7,
+   "label": "1. Submit Descriptor"
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "label": "2. Submit Job"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "3. Query Status"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "4. Query Metrics"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "5. Query Logs"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "6. Trigger Descriptor Fetch"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "7. Trigger Execution"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "8. Send Job Notification"
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "label": "9. Spin Up Workload"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "10. Publish Metrics"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "11. Publish User Metrics"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "12. Log Output"
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "label": "13. Monitor Progress"
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "label": "14. Push Status Updates"
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "label": "15. Query User Metrics"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "16. Query Operational Metrics"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "17. Receive Notifications"
+  }
+ ]
+}

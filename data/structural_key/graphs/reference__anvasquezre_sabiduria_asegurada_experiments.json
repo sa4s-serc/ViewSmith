@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "User",
+  "Azure System Architecture::Chainlit + FastAPI Frontend+Backend",
+  "Azure System Architecture::Vector Database",
+  "Azure System Architecture::Starting Services::Database Health-check",
+  "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading",
+  "Azure System Architecture",
+  "Azure System Architecture::Starting Services"
+ ],
+ "entity_nodes": [
+  "User",
+  "Azure System Architecture::Chainlit + FastAPI Frontend+Backend",
+  "Azure System Architecture::Vector Database",
+  "Azure System Architecture::Starting Services::Database Health-check",
+  "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading"
+ ],
+ "grouping_nodes": [
+  "Azure System Architecture",
+  "Azure System Architecture::Starting Services"
+ ],
+ "edges": [
+  [
+   "Azure System Architecture::Chainlit + FastAPI Frontend+Backend",
+   "Azure System Architecture::Vector Database"
+  ],
+  [
+   "Azure System Architecture::Chainlit + FastAPI Frontend+Backend",
+   "User"
+  ],
+  [
+   "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading",
+   "Azure System Architecture::Vector Database"
+  ],
+  [
+   "Azure System Architecture::Starting Services::Database Health-check",
+   "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading"
+  ],
+  [
+   "Azure System Architecture::Vector Database",
+   "Azure System Architecture::Chainlit + FastAPI Frontend+Backend"
+  ],
+  [
+   "User",
+   "Azure System Architecture::Chainlit + FastAPI Frontend+Backend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Azure System Architecture::Chainlit + FastAPI Frontend+Backend": "Chainlit + FastAPI Frontend+Backend",
+  "Azure System Architecture::Vector Database": "Vector Database",
+  "Azure System Architecture::Starting Services::Database Health-check": "Database Health-check",
+  "Azure System Architecture::Starting Services::Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading": "Data_preloader ETL: -Downloading -Pre-processing -Spliting -Loading",
+  "Azure System Architecture": "Azure System Architecture",
+  "Azure System Architecture::Starting Services": "Starting Services"
+ },
+ "notes": []
+}

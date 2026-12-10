@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "main.c: Main Application",
+  "alarm.c/h: Alarm Logic",
+  "network.c/h: Network Management",
+  "display.c/h: Display Control",
+  "sound.c/h: Sound Management",
+  "pot.c/h: Potentiometer Handling",
+  "storage.c/h: Storage Management",
+  "config.h: Configuration",
+  "sdkconfig: ESP-IDF Config",
+  "CMakeLists.txt: Build Config"
+ ],
+ "entity_nodes": [
+  "main.c: Main Application",
+  "alarm.c/h: Alarm Logic",
+  "network.c/h: Network Management",
+  "display.c/h: Display Control",
+  "sound.c/h: Sound Management",
+  "pot.c/h: Potentiometer Handling",
+  "storage.c/h: Storage Management",
+  "config.h: Configuration",
+  "sdkconfig: ESP-IDF Config",
+  "CMakeLists.txt: Build Config"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "CMakeLists.txt: Build Config",
+   "main.c: Main Application"
+  ],
+  [
+   "alarm.c/h: Alarm Logic",
+   "sound.c/h: Sound Management"
+  ],
+  [
+   "config.h: Configuration",
+   "main.c: Main Application"
+  ],
+  [
+   "display.c/h: Display Control",
+   "main.c: Main Application"
+  ],
+  [
+   "main.c: Main Application",
+   "alarm.c/h: Alarm Logic"
+  ],
+  [
+   "main.c: Main Application",
+   "display.c/h: Display Control"
+  ],
+  [
+   "main.c: Main Application",
+   "network.c/h: Network Management"
+  ],
+  [
+   "main.c: Main Application",
+   "pot.c/h: Potentiometer Handling"
+  ],
+  [
+   "main.c: Main Application",
+   "sound.c/h: Sound Management"
+  ],
+  [
+   "main.c: Main Application",
+   "storage.c/h: Storage Management"
+  ],
+  [
+   "network.c/h: Network Management",
+   "main.c: Main Application"
+  ],
+  [
+   "pot.c/h: Potentiometer Handling",
+   "alarm.c/h: Alarm Logic"
+  ],
+  [
+   "sdkconfig: ESP-IDF Config",
+   "main.c: Main Application"
+  ],
+  [
+   "storage.c/h: Storage Management",
+   "main.c: Main Application"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "main.c: Main Application": "main.c: Main Application",
+  "alarm.c/h: Alarm Logic": "alarm.c/h: Alarm Logic",
+  "network.c/h: Network Management": "network.c/h: Network Management",
+  "display.c/h: Display Control": "display.c/h: Display Control",
+  "sound.c/h: Sound Management": "sound.c/h: Sound Management",
+  "pot.c/h: Potentiometer Handling": "pot.c/h: Potentiometer Handling",
+  "storage.c/h: Storage Management": "storage.c/h: Storage Management",
+  "config.h: Configuration": "config.h: Configuration",
+  "sdkconfig: ESP-IDF Config": "sdkconfig: ESP-IDF Config",
+  "CMakeLists.txt: Build Config": "CMakeLists.txt: Build Config"
+ },
+ "notes": []
+}

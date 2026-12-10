@@ -1,0 +1,40 @@
+{
+ "nodes": [
+  "Microservice: User Management",
+  "Microservice: User Management::PlugIt Service",
+  "Microservice: User Management::PlugIt Service::Message Broker",
+  "Microservice: User Management::PlugIt Service::External Service",
+  "Microservice: User Management::PlugIt Service::Data Store",
+  "Microservice: User Management::PlugIt Service::Simple Service"
+ ],
+ "entity_nodes": [
+  "Microservice: User Management::PlugIt Service::Message Broker",
+  "Microservice: User Management::PlugIt Service::External Service",
+  "Microservice: User Management::PlugIt Service::Data Store",
+  "Microservice: User Management::PlugIt Service::Simple Service"
+ ],
+ "grouping_nodes": [
+  "Microservice: User Management",
+  "Microservice: User Management::PlugIt Service"
+ ],
+ "edges": [
+  [
+   "Microservice: User Management::PlugIt Service::Simple Service",
+   "Microservice: User Management::PlugIt Service::Data Store"
+  ],
+  [
+   "Microservice: User Management::PlugIt Service::Simple Service",
+   "Microservice: User Management::PlugIt Service::External Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Microservice: User Management": "Microservice: User Management",
+  "Microservice: User Management::PlugIt Service": "PlugIt Service",
+  "Microservice: User Management::PlugIt Service::Message Broker": "Message Broker",
+  "Microservice: User Management::PlugIt Service::External Service": "External Service",
+  "Microservice: User Management::PlugIt Service::Data Store": "Data Store",
+  "Microservice: User Management::PlugIt Service::Simple Service": "Simple Service"
+ },
+ "notes": []
+}

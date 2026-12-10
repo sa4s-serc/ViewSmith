@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Labeled nodes and edges in a readable left-to-right layout, but the User/Admin actor is disconnected, many edges are generic 'uses', and some lines cross (API client to Nmap and to PostgreSQL)."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Console, engine, NFS share and PostgreSQL are present, but the NGINX entry with TCP 22/80/443, firewalls, the SSH/SSL tunnel between engine and console, /api and /static endpoints, reverse proxy, uWSGI, Django, engine.py and the scan targets are missing; Redis Queue, Postfix and Nmap/Masscan are added, and the NFS share is attached to the engine rather than the console."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, and the console/engine split loosely matches, but the ground truth's console stack and tunnelled engine-to-console communication are replaced by a flat service-dependency view, so structural alignment is limited."
+  }
+}

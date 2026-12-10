@@ -1,0 +1,30 @@
+{
+ "view_context": "Repository Name: liyangbing/rocketmq-http-gateway; Concern: connectivity; Behavior: static; Granularity: medium; Components Nature: servers, technologies, sub-systems; Connectors Nature: communication; Architecture Scope: entire+; Architectural Styles: client-server, publish-subscribe; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Gateway::Netty Producer Server",
+  "r3": "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "r4": "Gateway::Subscription Watcher",
+  "r5": "Gateway::ZK/Nacos/Etcd",
+  "r6": "Gateway::Consumer Processor",
+  "r7": "Client #2",
+  "r8": "RocketMQ"
+ },
+ "generated_entities": {
+  "p1": "HTTP Client",
+  "p2": "RocketMQ Cluster",
+  "p3": "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Decoder",
+  "p4": "RocketMQ HTTP Gateway::Transport Layer (Netty)::Request Validator",
+  "p5": "RocketMQ HTTP Gateway::Transport Layer (Netty)::Response Encoder",
+  "p6": "RocketMQ HTTP Gateway::Transport Layer (Netty)::Gateway Logging Handler",
+  "p7": "RocketMQ HTTP Gateway::Transport Layer (Netty)::Netty Connection Manager",
+  "p8": "RocketMQ HTTP Gateway::Processor Layer::ProduceMessage Processor",
+  "p9": "RocketMQ HTTP Gateway::Processor Layer::Producer Manager",
+  "p10": "RocketMQ HTTP Gateway::Processor Layer::Consumer Manager",
+  "p11": "RocketMQ HTTP Gateway::Processor Layer::HttpMessage Listener",
+  "p12": "RocketMQ HTTP Gateway::Processor Layer::Subscription Change Watcher",
+  "p13": "RocketMQ HTTP Gateway::Common Layer::Http Executor",
+  "p14": "RocketMQ HTTP Gateway::Common Layer::Service Base",
+  "p15": "RocketMQ HTTP Gateway::Common Layer::Http Clients Factory"
+ }
+}

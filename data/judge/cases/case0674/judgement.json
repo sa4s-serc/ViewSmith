@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The Azure icons are recognizable, but the 'legend' labels overlap into garbled text, labels run together ('Web Application Firewall Azure Application Gateway'), edges are unlabeled, and the legend nodes are meaningless."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The bot section includes an Application Gateway, a bot app service and certificates (Let's Encrypt). It misses the user, the Bot Service channels (Skype, Teams, web chat), the HTTPS bot DNS endpoint, the AGW subnet/virtual network and DNS. It adds a whole Kerberos/APIM section and a WAF absent from the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Azure icon styling is uniform, but the flow direction is reversed (Bot Application to WAF to Gateway, where the ground truth goes user to Bot Service to Gateway to App Service), and the extra APIM cluster diverges from the ground truth."
+  }
+}

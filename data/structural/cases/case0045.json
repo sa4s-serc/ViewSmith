@@ -1,0 +1,27 @@
+{
+ "view_context": "Repository Name: serverdevcamp/camp4_quadcore; Concern: data_flow; Behavior: static, dynamic; Granularity: high; Components Nature: APIs, DBs, technologies; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Twitter Stream API",
+  "r2": "Kafka Producer :Twitter",
+  "r3": "Kafka Topics::tweets",
+  "r4": "Kafka Topics::retweets",
+  "r5": "Batch Processor::Kafka Consumer: Spark (Trend)",
+  "r6": "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+  "r7": "[unlabelled boundary]::Spark Master",
+  "r8": "[unlabelled boundary]::Spark Worker",
+  "r9": "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset",
+  "r10": "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::BTSDeck (Frontend)",
+  "p2": "Client Layer::User",
+  "p3": "Security & Access Layer::Auth Server",
+  "p4": "Security & Access Layer::API Gateway",
+  "p5": "Data Ingestion Layer::Data Pipeline",
+  "p6": "Analytics Processing Layer::Spark Processing",
+  "p7": "External Services::Twitter API",
+  "p8": "Data Storage Layer::Redis",
+  "p9": "Data Storage Layer::Cassandra",
+  "p10": "Data Storage Layer::MySQL Database"
+ }
+}

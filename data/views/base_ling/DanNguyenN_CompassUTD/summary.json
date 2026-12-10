@@ -1,0 +1,33 @@
+{
+ "summary": "# CompassUTD Repository Analysis: A Unified Report\n\n**CompassUTD** is a chatbot-powered university advisory system for The University of Texas at Dallas (UTD). It delivers information retrieval, professor ratings, course search, and personalized conversational experiences using a combination of LLM reasoning, tools, and knowledge bases.\n\n---\n\n## 1. Core Inference Layer\n\n**`inference.py`** — The main inference engine orchestrates the **ReAct (Reason + Act)** reasoning loop:\n1. `filter_chain` — pre-screens queries to ensure safety.\n2. `langchain_agent` (ZeroShotAgent) — selects appropriate tools based on the query.\n3. `result_chain` (ChatVertexAI) — generates the final response.\n4. Returns `\"TOO_LONG\"`, `\"MALICIOUS\"`, or the final bot message.\n\n**`langchain/agent.py`** — Wraps Langchain's `ZeroShotAgent` with custom prompts; provides both synchronous (`run`) and asynchronous (`arun`) execution.\n\n**`langchain/prompt.py`** — Defines `zero_shot_prompt`, `prefix`, `format_instruction`, and `suffix` templates for guiding the agent's reasoning.\n\n**`langchain/toolkit.py`** — `CompassToolkit` class exposes all available tools via `get_tools()`, including `ProfessorSearchResult`, `CoursesSearchResults`, `DegreeSearchResult`, `GeneralSearchResult`, and `DictionaryRun`.\n\n---\n\n## 2. Tool Implementations\n\n**`tools/google_search.py`** — Four search tools:\n- `SearchCourse` — queries `catalog.utdallas.edu` for courses.\n- `SearchDegree` — queries `catalog.utdallas.edu` for degree programs.\n- `SearchGeneral` — general UTD info via random search.\n- `SearchDefinition` — word definitions via TextBlob.\nAll are wrapped with a `_Secret` class that loads API keys from environment variables.\n\n**`tools/rate_my_professors.py`** — Fetches professor data using **RateMyProfessorAPI**, returning full name, courses taught, overall rating, and difficulty rating.\n\n**`webscrape/text_extractor.py`** — Extracts course descriptions from `catalog.utdallas.edu` and text from UTD.edu websites. Handles PDFs and HTML content, respecting a 16KB token limit for PaLM 2.\n\n**`webscrape/__init__.py`** — Static knowledge base with `ecs_advising_data` containing office contact information for undergraduate advising.\n\n---\n\n## 3. API Layer\n\n**`fast_api_app/app/main.py`** — FastAPI server exposing:\n- `POST /inference/` — accepts `user_message` and optional `token`.\n- `GET /get_messages/{token}` — retrieves conversation history.\nUses `MongoDBChatMessageHistory` and `ConversationBufferWindowMemory` for session management. Handles `\"MALICIOUS\"`, `\"TOO_LONG\"`, and error responses.\n\n**`fast_api_app/requirements.txt`** — Dependencies: `langchain`, `google-cloud-aiplatform`, `pymongo`, `beautifulsoup4`, `requests`, `textblob`, `PyMuPDF`, `RateMyProfessorAPI`.\n\n---\n\n## 4. Training & Notebook\n\n**`train-and-finetune/ai_sandbox.ipynb`** — Demonstrates `CompassInference` with MongoDB and `ConversationBufferMemory`. Shows the full ReAct loop with tool calls and results, including test data cleanup.\n\n---\n\n## 5. Client Utility\n\n**`fast_api_app/local_docker_test.py`** — Sends a test POST to the inference endpoint and prints the JSON response.\n\n---\n\n## 6. Architectural Insights\n\n1. **ReAct Framework** — The system uses a `filter_chain` to pre-screen queries and a `langchain_agent` to select tools. The chatbot iterates up to a timeout for satisfactory responses.\n2. **Tool-Based Retrieval** — Specialized tools (course search, professor ratings, general knowledge) are encapsulated in a `CompassToolkit` conforming to the `BaseToolkit` interface.\n3. **Context Management** — MongoDB stores chat history via `MongoDBChatMessageHistory`, enabling persistent conversational context.\n4. **Dual LLM Architecture** — Three separate LLM instances serve different purposes: a filter LLM (`text-bison`, strict settings), an agent LLM (standard), and a chat LLM (higher output tokens).\n5. **Caching & Memoization** — `ReadOnlySharedMemory` and `ConversationBufferWindowMemory` maintain chat history.\n\n---\n\n## 7. Notable Design Decisions\n\n- **No Vector Stores** — The notebook uses `ConversationBufferMemory` instead of MongoDB for local development.\n- **Async Design** — Every tool class implements both `_run` and `_arun` methods for async compatibility.\n- **Prompt Injection Prevention** — `filter_template` is specifically designed to detect and block malicious prompts before they reach the LLM.\n- **Graceful Degradation** — `\"MALICIOUS\"` and `\"TOO_LONG\"` responses are handled as special cases with user-facing messages.\n- **Prompt Structure** — The `zero_shot_prompt` provides a structured format instruction guiding the agent's thought process.\n- **Tool Keyword Renaming** — Tools have been renamed to \"UTD Course API\" to reduce unnecessary reasoning steps.\n- **Modularity** — A clean layered architecture separates tool implementations → toolkit → inference engine → API layer.\n- **Environment-Driven Configuration** — API keys and other sensitive configuration are loaded from `.env` and environment variables.\n- **Type Hints & Docstrings** — All components benefit from type hints and thorough docstrings for maintainability.\n- **Error Handling** — The system gracefully handles LLM parsing failures, missing tools, and invalid inputs.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 15370,
+ "completion_tokens": 2736,
+ "calls": 2,
+ "seconds": 332.803,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

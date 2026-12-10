@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "member-service",
+  "product-service",
+  "api-gateway (Zuul)",
+  "order-service",
+  "MySQL",
+  "Redis",
+  "Nginx Load Balancer",
+  "auth-service",
+  "Eureka Server",
+  "Users"
+ ],
+ "entity_nodes": [
+  "member-service",
+  "product-service",
+  "api-gateway (Zuul)",
+  "order-service",
+  "MySQL",
+  "Redis",
+  "Nginx Load Balancer",
+  "auth-service",
+  "Eureka Server",
+  "Users"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Nginx Load Balancer",
+   "api-gateway (Zuul)"
+  ],
+  [
+   "Users",
+   "Nginx Load Balancer"
+  ],
+  [
+   "api-gateway (Zuul)",
+   "Eureka Server"
+  ],
+  [
+   "api-gateway (Zuul)",
+   "MySQL"
+  ],
+  [
+   "api-gateway (Zuul)",
+   "Redis"
+  ],
+  [
+   "api-gateway (Zuul)",
+   "auth-service"
+  ],
+  [
+   "api-gateway (Zuul)",
+   "member-service"
+  ],
+  [
+   "auth-service",
+   "MySQL"
+  ],
+  [
+   "auth-service",
+   "Redis"
+  ],
+  [
+   "auth-service",
+   "member-service"
+  ],
+  [
+   "member-service",
+   "Eureka Server"
+  ],
+  [
+   "member-service",
+   "MySQL"
+  ],
+  [
+   "member-service",
+   "Redis"
+  ],
+  [
+   "order-service",
+   "MySQL"
+  ],
+  [
+   "product-service",
+   "MySQL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "member-service": "member-service",
+  "product-service": "product-service",
+  "api-gateway (Zuul)": "api-gateway (Zuul)",
+  "order-service": "order-service",
+  "MySQL": "MySQL",
+  "Redis": "Redis",
+  "Nginx Load Balancer": "Nginx Load Balancer",
+  "auth-service": "auth-service",
+  "Eureka Server": "Eureka Server",
+  "Users": "Users"
+ },
+ "notes": []
+}

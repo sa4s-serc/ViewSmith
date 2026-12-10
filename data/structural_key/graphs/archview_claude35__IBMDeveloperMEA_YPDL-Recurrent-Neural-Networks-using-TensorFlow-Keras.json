@@ -1,0 +1,54 @@
+{
+ "nodes": [
+  "Training Infrastructure",
+  "Data Storage & Processing",
+  "Model Deployment",
+  "Training Infrastructure::LSTM Model",
+  "Training Infrastructure::RecurrentNeuralNetworkUsingTensorFlow.ipynb",
+  "Data Storage & Processing::Penn Treebank Dataset",
+  "Data Storage & Processing::Data Processing Scripts",
+  "Model Deployment::Language Model API"
+ ],
+ "entity_nodes": [
+  "Training Infrastructure::LSTM Model",
+  "Training Infrastructure::RecurrentNeuralNetworkUsingTensorFlow.ipynb",
+  "Data Storage & Processing::Penn Treebank Dataset",
+  "Data Storage & Processing::Data Processing Scripts",
+  "Model Deployment::Language Model API"
+ ],
+ "grouping_nodes": [
+  "Training Infrastructure",
+  "Data Storage & Processing",
+  "Model Deployment"
+ ],
+ "edges": [
+  [
+   "Data Storage & Processing::Data Processing Scripts",
+   "Training Infrastructure::RecurrentNeuralNetworkUsingTensorFlow.ipynb"
+  ],
+  [
+   "Data Storage & Processing::Penn Treebank Dataset",
+   "Data Storage & Processing::Data Processing Scripts"
+  ],
+  [
+   "Training Infrastructure::LSTM Model",
+   "Model Deployment::Language Model API"
+  ],
+  [
+   "Training Infrastructure::RecurrentNeuralNetworkUsingTensorFlow.ipynb",
+   "Training Infrastructure::LSTM Model"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Training Infrastructure": "Training Infrastructure",
+  "Data Storage & Processing": "Data Storage & Processing",
+  "Model Deployment": "Model Deployment",
+  "Training Infrastructure::LSTM Model": "LSTM Model",
+  "Training Infrastructure::RecurrentNeuralNetworkUsingTensorFlow.ipynb": "RecurrentNeuralNetworkUsingTensorFlow.ipynb",
+  "Data Storage & Processing::Penn Treebank Dataset": "Penn Treebank Dataset",
+  "Data Storage & Processing::Data Processing Scripts": "Data Processing Scripts",
+  "Model Deployment::Language Model API": "Language Model API"
+ },
+ "notes": []
+}

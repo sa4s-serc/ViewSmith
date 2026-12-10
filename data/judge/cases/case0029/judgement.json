@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Simple top-down flow with descriptive names and technology hints, a clear 'Scanning Engines' group, and no crossing edges; edges are unlabeled and all nodes share one shape, but the layout is easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes the console, Django API, database, scanning engines and NFS storage, but omits Nginx (TCP 22/80/443), the firewalls, /static and reverse web proxy, uWSGI, the SSH/SSL tunnel between engine and console, engine.py, and the scan targets; PostgreSQL is generalized to 'Database'. Adds Scan Scheduler, Redis Queue, Scan Results Processor and Big Data Analytics not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform throughout, but the ground truth's console/engine split across firewalls connected by a tunnel is replaced by a linear queue-based pipeline, so structural alignment is partial."
+  }
+}

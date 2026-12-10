@@ -1,0 +1,259 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Express API Server",
+   "kind": "server",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Mobile Client (iOS/Android app)",
+   "kind": "client",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Socket.io Real-Time Module",
+   "kind": "function",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Controllers (Auth, Record, Ranking)",
+   "kind": "service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Auth API (login/register)",
+   "kind": "service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User",
+   "kind": "actor",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "jsonwebtoken",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "client",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "server",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "data",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "external",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "runs, competes in real-time races, views",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "HTTP API calls",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "uses business logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "login/register endpoints",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "JWT token generation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "socket.io integration",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "live run data stream",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "routes to business logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "reads/writes users, runs, records",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 2,
+   "label": "runs, competes in real-time races, views"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "HTTP API calls"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "uses business logic"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "login/register endpoints"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "JWT token generation"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "socket.io integration"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "live run data stream"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "routes to business logic"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "reads/writes users, runs, records"
+  }
+ ]
+}

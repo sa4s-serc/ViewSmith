@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are clearly named and grouped, edges are labeled, and a legend is included. However, several edges overlap and cross between clusters (deployed in / uses), and some labels sit ambiguously far from their edges."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The diagram captures the VCN, the subnet, Brokers, ZooKeeper, Control Center and Connect. It is missing Schema Registry, REST Proxy, KSQL, the Internet Gateway, the Region/Availability Domain and the three fault domains with replicated components, the CIDR ranges and the Community/Enterprise distinction. Terraform, OCI Object Storage and Autonomous Data Warehouse are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform. Semantically, the Confluent components deployed in a VCN subnet match the ground truth, but the nested deployment topology (region, AD, subnet, fault domains) is replaced by logical layers and dependency edges the ground truth does not show."
+  }
+}

@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "Web Frontend",
+  "Database Layer",
+  "Scanning Engines",
+  "Shared Storage",
+  "Automation",
+  "User",
+  "Web Frontend::Nginx",
+  "Web Frontend::Django Console",
+  "Database Layer::PostgreSQL",
+  "Database Layer::Redis Queue",
+  "Scanning Engines::Engine 1",
+  "Scanning Engines::Engine 2",
+  "Scanning Engines::Engine 3",
+  "Shared Storage::NFS Share",
+  "Automation::Ansible",
+  "Target Networks"
+ ],
+ "entity_nodes": [
+  "User",
+  "Web Frontend::Nginx",
+  "Web Frontend::Django Console",
+  "Database Layer::PostgreSQL",
+  "Database Layer::Redis Queue",
+  "Scanning Engines::Engine 1",
+  "Scanning Engines::Engine 2",
+  "Scanning Engines::Engine 3",
+  "Shared Storage::NFS Share",
+  "Automation::Ansible",
+  "Target Networks"
+ ],
+ "grouping_nodes": [
+  "Web Frontend",
+  "Database Layer",
+  "Scanning Engines",
+  "Shared Storage",
+  "Automation"
+ ],
+ "edges": [
+  [
+   "Automation::Ansible",
+   "Scanning Engines::Engine 1"
+  ],
+  [
+   "Automation::Ansible",
+   "Scanning Engines::Engine 2"
+  ],
+  [
+   "Automation::Ansible",
+   "Scanning Engines::Engine 3"
+  ],
+  [
+   "Automation::Ansible",
+   "Web Frontend::Django Console"
+  ],
+  [
+   "Scanning Engines::Engine 1",
+   "Shared Storage::NFS Share"
+  ],
+  [
+   "Scanning Engines::Engine 1",
+   "Target Networks"
+  ],
+  [
+   "Scanning Engines::Engine 2",
+   "Shared Storage::NFS Share"
+  ],
+  [
+   "Scanning Engines::Engine 2",
+   "Target Networks"
+  ],
+  [
+   "Scanning Engines::Engine 3",
+   "Shared Storage::NFS Share"
+  ],
+  [
+   "Scanning Engines::Engine 3",
+   "Target Networks"
+  ],
+  [
+   "User",
+   "Web Frontend::Nginx"
+  ],
+  [
+   "Web Frontend::Django Console",
+   "Database Layer::PostgreSQL"
+  ],
+  [
+   "Web Frontend::Django Console",
+   "Database Layer::Redis Queue"
+  ],
+  [
+   "Web Frontend::Django Console",
+   "Scanning Engines::Engine 1"
+  ],
+  [
+   "Web Frontend::Django Console",
+   "Scanning Engines::Engine 2"
+  ],
+  [
+   "Web Frontend::Django Console",
+   "Scanning Engines::Engine 3"
+  ],
+  [
+   "Web Frontend::Nginx",
+   "Web Frontend::Django Console"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Web Frontend": "Web Frontend",
+  "Database Layer": "Database Layer",
+  "Scanning Engines": "Scanning Engines",
+  "Shared Storage": "Shared Storage",
+  "Automation": "Automation",
+  "User": "User",
+  "Web Frontend::Nginx": "Nginx",
+  "Web Frontend::Django Console": "Django Console",
+  "Database Layer::PostgreSQL": "PostgreSQL",
+  "Database Layer::Redis Queue": "Redis Queue",
+  "Scanning Engines::Engine 1": "Engine 1",
+  "Scanning Engines::Engine 2": "Engine 2",
+  "Scanning Engines::Engine 3": "Engine 3",
+  "Shared Storage::NFS Share": "NFS Share",
+  "Automation::Ansible": "Ansible",
+  "Target Networks": "Target Networks"
+ },
+ "notes": []
+}

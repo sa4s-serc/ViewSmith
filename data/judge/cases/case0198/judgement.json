@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean top-down layout with a legend, descriptive node names (BTCPay Server, NBXplorer, Postgresql, LND, ElectrumX, Bitcoin Core) and labeled relations; a couple of edge labels are truncated ('stores, invoices,', 'from bit') but overall it is easy to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth depicts the btcpayserver-docker deployment tooling: btcpay-setup.sh/up/down/update scripts, Docker-Compose-Generator, .env and BTCPAYGEN variables, docker fragments, nginx template, third-party plugins, Docker Hub, CircleCI multi-arch builds (ARM32v7, AMD64, Raspberry Pi). None of these appear; the generated diagram instead shows a runtime service view with elements not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Internally uniform styling, but structurally and semantically misaligned with the ground truth: it models runtime service dependencies rather than the build/setup script and image pipeline, and the ground truth's color-coding (tooling scripts vs setup information) has no counterpart."
+  }
+}

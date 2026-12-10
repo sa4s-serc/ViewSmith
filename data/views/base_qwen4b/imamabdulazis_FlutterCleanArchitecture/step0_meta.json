@@ -1,0 +1,69 @@
+{
+ "key": "imamabdulazis_FlutterCleanArchitecture",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2105.364,
+ "summary_prompt_tokens": 39485,
+ "summary_completion_tokens": 3098,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1897.613,
+ "codegen_prompt_tokens": 61137,
+ "codegen_completion_tokens": 4692,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/imamabdulazis_FlutterCleanArchitecture/attempt_1.py\", line 1, in <module>\n    from diagrams import CLD, Cloud, Node, Shape, Edge\nImportError: cannot import name 'CLD' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19290,
+   "completion_tokens": 1359,
+   "seconds": 516.669
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/imamabdulazis_FlutterCleanArchitecture/attempt_2.py\", line 1, in <module>\n    from diagrams import Cloud, Shape, Node, Edge\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20829,
+   "completion_tokens": 1552,
+   "seconds": 556.159
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/imamabdulazis_FlutterCleanArchitecture/attempt_3.py\", line 1, in <module>\n    from diagrams import Cloud, Shape, Node, Edge\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21018,
+   "completion_tokens": 1781,
+   "seconds": 824.785
+  }
+ ]
+}

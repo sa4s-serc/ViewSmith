@@ -1,0 +1,138 @@
+{
+ "nodes": [
+  "Data Collection",
+  "Processing Pipeline",
+  "Storage & API",
+  "Data Collection::Raw Data Lake",
+  "Data Collection::waze-data-download",
+  "Data Collection::Waze CCP Feed",
+  "Processing Pipeline::Processing Queue",
+  "Processing Pipeline::Notifications",
+  "Processing Pipeline::waze-data-process",
+  "Processing Pipeline::alerts-processing",
+  "Processing Pipeline::jams-processing",
+  "Processing Pipeline::irregularities-processing",
+  "Storage & API::PostgreSQL DB",
+  "Storage & API::waze-data-api",
+  "Storage & API::API Endpoint",
+  "Monitoring"
+ ],
+ "entity_nodes": [
+  "Data Collection::Raw Data Lake",
+  "Data Collection::waze-data-download",
+  "Data Collection::Waze CCP Feed",
+  "Processing Pipeline::Processing Queue",
+  "Processing Pipeline::Notifications",
+  "Processing Pipeline::waze-data-process",
+  "Processing Pipeline::alerts-processing",
+  "Processing Pipeline::jams-processing",
+  "Processing Pipeline::irregularities-processing",
+  "Storage & API::PostgreSQL DB",
+  "Storage & API::waze-data-api",
+  "Storage & API::API Endpoint",
+  "Monitoring"
+ ],
+ "grouping_nodes": [
+  "Data Collection",
+  "Processing Pipeline",
+  "Storage & API"
+ ],
+ "edges": [
+  [
+   "Data Collection::Raw Data Lake",
+   "Processing Pipeline::waze-data-process"
+  ],
+  [
+   "Data Collection::Waze CCP Feed",
+   "Data Collection::waze-data-download"
+  ],
+  [
+   "Data Collection::waze-data-download",
+   "Data Collection::Raw Data Lake"
+  ],
+  [
+   "Data Collection::waze-data-download",
+   "Monitoring"
+  ],
+  [
+   "Processing Pipeline::Processing Queue",
+   "Processing Pipeline::alerts-processing"
+  ],
+  [
+   "Processing Pipeline::Processing Queue",
+   "Processing Pipeline::irregularities-processing"
+  ],
+  [
+   "Processing Pipeline::Processing Queue",
+   "Processing Pipeline::jams-processing"
+  ],
+  [
+   "Processing Pipeline::alerts-processing",
+   "Monitoring"
+  ],
+  [
+   "Processing Pipeline::alerts-processing",
+   "Storage & API::PostgreSQL DB"
+  ],
+  [
+   "Processing Pipeline::irregularities-processing",
+   "Monitoring"
+  ],
+  [
+   "Processing Pipeline::irregularities-processing",
+   "Storage & API::PostgreSQL DB"
+  ],
+  [
+   "Processing Pipeline::jams-processing",
+   "Monitoring"
+  ],
+  [
+   "Processing Pipeline::jams-processing",
+   "Storage & API::PostgreSQL DB"
+  ],
+  [
+   "Processing Pipeline::waze-data-process",
+   "Monitoring"
+  ],
+  [
+   "Processing Pipeline::waze-data-process",
+   "Processing Pipeline::Notifications"
+  ],
+  [
+   "Processing Pipeline::waze-data-process",
+   "Processing Pipeline::Processing Queue"
+  ],
+  [
+   "Storage & API::API Endpoint",
+   "Storage & API::waze-data-api"
+  ],
+  [
+   "Storage & API::waze-data-api",
+   "Monitoring"
+  ],
+  [
+   "Storage & API::waze-data-api",
+   "Storage & API::PostgreSQL DB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Collection": "Data Collection",
+  "Processing Pipeline": "Processing Pipeline",
+  "Storage & API": "Storage & API",
+  "Data Collection::Raw Data Lake": "Raw Data Lake",
+  "Data Collection::waze-data-download": "waze-data-download",
+  "Data Collection::Waze CCP Feed": "Waze CCP Feed",
+  "Processing Pipeline::Processing Queue": "Processing Queue",
+  "Processing Pipeline::Notifications": "Notifications",
+  "Processing Pipeline::waze-data-process": "waze-data-process",
+  "Processing Pipeline::alerts-processing": "alerts-processing",
+  "Processing Pipeline::jams-processing": "jams-processing",
+  "Processing Pipeline::irregularities-processing": "irregularities-processing",
+  "Storage & API::PostgreSQL DB": "PostgreSQL DB",
+  "Storage & API::waze-data-api": "waze-data-api",
+  "Storage & API::API Endpoint": "API Endpoint",
+  "Monitoring": "Monitoring"
+ },
+ "notes": []
+}

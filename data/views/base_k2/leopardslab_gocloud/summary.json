@@ -1,0 +1,36 @@
+{
+ "summary": "# Repository Analysis Report: `leopardslab/gocloud`\n\n## Overview\n\n`gocloud` is a Go library that abstracts 11+ cloud providers behind a unified, provider-agnostic interface. It standardizes compute, container orchestration, storage, DNS, database, load balancing, serverless, analytics, notifications, machine learning, and stream processing APIs across AWS, Google Cloud, Alibaba Cloud, Azure, DigitalOcean, Vultr, Rackspace, and OpenStack.\n\n## Architecture\n\n**Facade Pattern** — The core `gocloud` package defines a unified `Gocloud` interface with 19 module methods (Compute, Storage, LoadBalancer, Container, DNS, Serverless, Database, Analytics, Notification, MachineLearning, Streamdataprocessing, etc.) and a `CloudProvider(provider)` factory. Provider packages (e.g., `aws`, `ali`, `google`, `vultr`) embed service clients and expose them via getters: `amazonCloud.Compute().CreateNode(...)`.\n\n**Response Contract** — Every operation returns `interface{}` responses as maps with `\"status\"` (int) and `\"body\"` (string) keys; parse helpers (e.g., `ParseListDnsResp`) unmarshal into typed structs.\n\n**Request Pattern** — Parameters flow as `map[string]interface{}` (often built by fluent builders), converted via type-switch `for key, value := range param` loops into provider-specific formats.\n\n**Authentication per-provider** — Ali (`aliauth` signing), AWS (SigV2/SigV4 hand-implemented), Google (JWT via `googleauth.SignJWT()`), DigitalOcean/Vultr/Rackspace (token headers).\n\n## Service Coverage\n\n| Category | Fully Implemented | Stub/Placeholder |\n|----------|------|------|\n| Compute (EC2, ECS, GCE, Ali ECS, Droplets, Vultr, Nova) | AWS, Ali, GCE, Vultr, DO | Rackspace, OpenStack Nova (WIP) |\n| Container (AWS ECS, GKE, Ali, Google) | AWS ECS, Google | Azure, DO, Rackspace, Vultr |\n| Storage (EBS, Ali, GCE, S3, DO, Vultr) | AWS, Ali, Google, DigitalOcean | Azure, Cinder |\n| DNS (Route53, Ali, Google, DO, Vultr) | AWS, Ali, Google, DO, Vultr | Azure, Rackspace, Designate |\n| Load Balancer | AWS, Ali, Google, DigitalOcean | Azure, Neutron, Rackspace |\n| Database | DynamoDB, BigQuery, Bigtable | Ali, Azure, DO, others |\n| Serverless | AWS Lambda, Google Cloud Functions | Ali, Azure, DO, others |\n| Analytics/ML/Notifications/Stream | AWS (Redshift, ML, SNS, Kinesis), Google (BigQuery, ML, Pub/Sub, Dataflow) | Most others stubbed |\n\n## Key Implementation Patterns\n\n- **Builder pattern**: `NewCreateDiskBuilder().DCID(...).Build()` — validates required fields (e.g., `StrMissRequired`) before producing request maps (Ali ECS, Vultr storage/DNS, Ali load balancer).\n- **Type-switch request parsing** as the dominant internal strategy.\n- **AWS Signature V4/V2 hand-implemented** (`awsauth/getrequestsign4.go`, `sign2.go`, `sign4.go`), including `AmzTarget` header support for ECS/RDS.\n- **Test strategy**: live API calls in test files requiring real credentials (config files in `~/.gocloud/` or env vars) — dangerous for the demo `main.go`, which performs real destructive operations.\n\n## Critical Design Concerns\n\n- **Fragile type safety**: pervasive `interface{}` + switch type assertions with unhandled mismatches.\n- **Stub-driven growth**: many providers are typed stubs returning `(nil, nil)` — abstraction-first, implementation-later approach.\n- **Inconsistent naming** across providers (camelCase vs. snake_case methods, e.g., `ListTables`/`Listtables`).\n- **Copy-paste doc errors** (e.g., Redshift doc titled \"compute\"; load balancer doc titled for DNS).\n- **Security issues**: mutual-TLS client in Ali container code uses `InsecureSkipVerify: true`; Nova is marked WIP with no-op lifecycle methods.\n- **Quality signals**: student-project style — hardcoded values, debug `fmt.Println(err)`, truncated models file (`awscontainer/models.go`), live-credential-dependent tests.\n- Not a Go module (GOPATH-era, Go 1.6-era per `.travis.yml`), with redundant docs duplicated across `docs/` and `examples/`.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 2,
+ "chunks": 8,
+ "adapted": [
+  "2 chunks of 50000 words split into 8 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 284693,
+ "completion_tokens": 12385,
+ "calls": 9,
+ "seconds": 28408.646,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

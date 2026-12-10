@@ -1,0 +1,412 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Data Pipeline Service",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "USDS",
+   "kind": "actor",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "CEQ",
+   "kind": "actor",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Geoplatform",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Client Frontend",
+   "kind": "client",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Methodology Engine",
+   "kind": "function",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Raw Data Store",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Visualization Library",
+   "kind": "technology",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Census Data Source",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Processing Filters (ETL Steps)",
+   "kind": "function",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Data Warehouse / Tile Store",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "External Data Sources",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Infrastructure & Actors",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Processing Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Data Stores",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Presentation Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "89 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "2 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "26 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "20 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "kind": "uses",
+   "label": "4 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "54 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "6 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "kind": "uses",
+   "label": "11 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "3 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "Deploys",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "Deploys",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Accesses",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 1,
+   "label": "89 files"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "2 files"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "1 file"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "26 files"
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "label": "20 files"
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "label": "4 files"
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "label": "1 file"
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "label": "1 file"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "1 file"
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "label": "1 file"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "54 files"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "6 files"
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "label": "11 files"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "3 files"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "Deploys"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "Deploys"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "Accesses"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "YouTube Service",
+   "kind": "external_service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Web Server",
+   "kind": "server",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Download Queue",
+   "kind": "queue",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Docker Container",
+   "kind": "deployment_resource",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Metadata Store",
+   "kind": "database",
+   "parent": 8,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Download Worker",
+   "kind": "subsystem",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "g8",
+   "name": "Host",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "Subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "External Service",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "Initiate Request",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Enqueue Task",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "kind": "uses",
+   "label": "Dequeue Task",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "kind": "uses",
+   "label": "Access Secrets/History",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "Fetch Content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "Execute Runtime",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "Report Status",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "label": "Initiate Request"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "Enqueue Task"
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "label": "Dequeue Task"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "Access Secrets/History"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "Fetch Content"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "Execute Runtime"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "Report Status"
+  }
+ ]
+}

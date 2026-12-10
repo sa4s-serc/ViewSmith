@@ -1,0 +1,346 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Redis Cache",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "User",
+   "kind": "actor",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Sandbox Execution Environment",
+   "kind": "deployment_resource",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "InfluxDB",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Nginx Reverse Proxy",
+   "kind": "server",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "AWS CloudFront",
+   "kind": "external_service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "API Server",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Socket Server",
+   "kind": "service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Web Client",
+   "kind": "client",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Frontend Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Edge & Entry",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "Backend Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Data & Storage",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Execution Infrastructure",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 11,
+   "kind": "uses",
+   "label": "initiates session",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "kind": "uses",
+   "label": "routes traffic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "sends HTTP requests",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "kind": "uses",
+   "label": "establishes WebSocket",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "fetches project data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "caches session/state",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "triggers code execution",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "imports auth logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "syncs real-time state",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "kind": "uses",
+   "label": "queries battle records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "exports metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "serves static assets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "kind": "uses",
+   "label": "serves static assets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 11,
+   "label": "initiates session"
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "label": "routes traffic"
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "label": "sends HTTP requests"
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "label": "establishes WebSocket"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "fetches project data"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "caches session/state"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "triggers code execution"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "imports auth logic"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "syncs real-time state"
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "label": "queries battle records"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "exports metrics"
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "label": "serves static assets"
+  },
+  {
+   "from": 10,
+   "to": 8,
+   "label": "serves static assets"
+  }
+ ]
+}

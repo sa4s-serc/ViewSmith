@@ -1,0 +1,136 @@
+{
+ "nodes": [
+  "API Layer",
+  "Inference Layer",
+  "Tool Layer",
+  "Web Scraping Layer",
+  "Data Layer",
+  "User",
+  "API Layer::FastAPI App",
+  "Inference Layer::CompassInference",
+  "Inference Layer::PaLM 2",
+  "Inference Layer::Langchain",
+  "Tool Layer::SearchCourse",
+  "Tool Layer::SearchDegree",
+  "Tool Layer::SearchGeneral",
+  "Tool Layer::DefinitionLookup",
+  "Tool Layer::RateMyProfessor",
+  "Web Scraping Layer::TextExtractor",
+  "Data Layer::MongoDB",
+  "Load Balancer"
+ ],
+ "entity_nodes": [
+  "User",
+  "API Layer::FastAPI App",
+  "Inference Layer::CompassInference",
+  "Inference Layer::PaLM 2",
+  "Inference Layer::Langchain",
+  "Tool Layer::SearchCourse",
+  "Tool Layer::SearchDegree",
+  "Tool Layer::SearchGeneral",
+  "Tool Layer::DefinitionLookup",
+  "Tool Layer::RateMyProfessor",
+  "Web Scraping Layer::TextExtractor",
+  "Data Layer::MongoDB",
+  "Load Balancer"
+ ],
+ "grouping_nodes": [
+  "API Layer",
+  "Inference Layer",
+  "Tool Layer",
+  "Web Scraping Layer",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "API Layer::FastAPI App",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "API Layer::FastAPI App",
+   "Inference Layer::CompassInference"
+  ],
+  [
+   "Inference Layer::CompassInference",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Inference Layer::CompassInference",
+   "Inference Layer::Langchain"
+  ],
+  [
+   "Inference Layer::CompassInference",
+   "Inference Layer::PaLM 2"
+  ],
+  [
+   "Inference Layer::Langchain",
+   "Tool Layer::DefinitionLookup"
+  ],
+  [
+   "Inference Layer::Langchain",
+   "Tool Layer::RateMyProfessor"
+  ],
+  [
+   "Inference Layer::Langchain",
+   "Tool Layer::SearchCourse"
+  ],
+  [
+   "Inference Layer::Langchain",
+   "Tool Layer::SearchDegree"
+  ],
+  [
+   "Inference Layer::Langchain",
+   "Tool Layer::SearchGeneral"
+  ],
+  [
+   "Load Balancer",
+   "API Layer::FastAPI App"
+  ],
+  [
+   "Tool Layer::DefinitionLookup",
+   "Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "Tool Layer::RateMyProfessor",
+   "Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "Tool Layer::SearchCourse",
+   "Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "Tool Layer::SearchDegree",
+   "Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "Tool Layer::SearchGeneral",
+   "Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "User",
+   "Load Balancer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Layer": "API Layer",
+  "Inference Layer": "Inference Layer",
+  "Tool Layer": "Tool Layer",
+  "Web Scraping Layer": "Web Scraping Layer",
+  "Data Layer": "Data Layer",
+  "User": "User",
+  "API Layer::FastAPI App": "FastAPI App",
+  "Inference Layer::CompassInference": "CompassInference",
+  "Inference Layer::PaLM 2": "PaLM 2",
+  "Inference Layer::Langchain": "Langchain",
+  "Tool Layer::SearchCourse": "SearchCourse",
+  "Tool Layer::SearchDegree": "SearchDegree",
+  "Tool Layer::SearchGeneral": "SearchGeneral",
+  "Tool Layer::DefinitionLookup": "DefinitionLookup",
+  "Tool Layer::RateMyProfessor": "RateMyProfessor",
+  "Web Scraping Layer::TextExtractor": "TextExtractor",
+  "Data Layer::MongoDB": "MongoDB",
+  "Load Balancer": "Load Balancer"
+ },
+ "notes": []
+}

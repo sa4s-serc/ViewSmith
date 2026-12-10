@@ -1,0 +1,29 @@
+{
+ "view_context": "Repository Name: beston123/Tarzan; Concern: control_flow; Behavior: static, dynamic; Granularity: high; Components Nature: sub-systems, servers, technologies, DBs; Connectors Nature: control_flow; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Registry",
+  "r2": "Tarzan Admin",
+  "r3": "Producer Group::Application1 (Tarzan Client)",
+  "r4": "Producer Group #2::Application2 (Tarzan Client)",
+  "r5": "Cluster/LB::Tarzan Server",
+  "r6": "Tarzan Store",
+  "r7": "MQ Group::RocketMQ",
+  "r8": "MQ Group #2::Other MQ"
+ },
+ "generated_entities": {
+  "p1": "Server - Manages configurations - Schedules tasks",
+  "p2": "Client - Sends messages - Handles transactions",
+  "p3": "Registry - Zookeeper based - Service discovery",
+  "p4": "Message Broker - RocketMQ",
+  "p5": "Tarzan MQ - RocketMQ integration",
+  "p6": "Tarzan Registry - Service registration",
+  "p7": "Tarzan Server - Core server module",
+  "p8": "Tarzan RPC - Netty based RPC",
+  "p9": "Tarzan Common - Common utilities",
+  "p10": "Tarzan Store - Data storage and management",
+  "p11": "Tarzan Cluster - Clustering strategies",
+  "p12": "Tarzan Example - Client library usage",
+  "p13": "Database - MySQL",
+  "p14": "Redis - Distributed locks"
+ }
+}

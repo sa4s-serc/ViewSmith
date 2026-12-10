@@ -1,0 +1,311 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Database Controllers",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Image Processing Service",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Express Server",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "React Client",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Redis",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Press Release",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Photo Service",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Voice Recognition Service",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Sequelize ORM",
+   "kind": "technology",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "User Service",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "Authentication",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "kind": "uses",
+   "label": "Session Management",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "Database Abstraction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "User Registration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true,
+   "both": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "Photo Upload",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "Photo Storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "Image Processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "HTTP Requests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "Data Access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "Query Building",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Session Management",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "Voice Comments",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "Photo Optimization",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "Product Announcements",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 10,
+   "to": 3,
+   "label": "Authentication"
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "label": "Session Management"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "Database Abstraction"
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "label": "User Registration"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "Photo Upload"
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "label": "Photo Storage"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "Image Processing"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "User Data"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "label": "HTTP Requests"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "Data Access"
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "label": "Query Building"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "Session Management"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "Voice Comments"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "Photo Optimization"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "Product Announcements"
+  }
+ ]
+}

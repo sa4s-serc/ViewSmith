@@ -1,0 +1,87 @@
+{
+ "nodes": [
+  "Internet Users",
+  "Azure AD",
+  "Enterprise App (Proxy Target)",
+  "Application Proxy (Connectors)",
+  "API Management (APIM)",
+  "On-Prem API (Kerberos + KCD)",
+  "Application Gateway (v2 + WAF)",
+  "App Service (Bot Framework)",
+  "Azure Bot Service",
+  "DNS (External A Record)"
+ ],
+ "entity_nodes": [
+  "Internet Users",
+  "Azure AD",
+  "Enterprise App (Proxy Target)",
+  "Application Proxy (Connectors)",
+  "API Management (APIM)",
+  "On-Prem API (Kerberos + KCD)",
+  "Application Gateway (v2 + WAF)",
+  "App Service (Bot Framework)",
+  "Azure Bot Service",
+  "DNS (External A Record)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Management (APIM)",
+   "Enterprise App (Proxy Target)"
+  ],
+  [
+   "API Management (APIM)",
+   "On-Prem API (Kerberos + KCD)"
+  ],
+  [
+   "App Service (Bot Framework)",
+   "Azure Bot Service"
+  ],
+  [
+   "Application Gateway (v2 + WAF)",
+   "App Service (Bot Framework)"
+  ],
+  [
+   "Application Proxy (Connectors)",
+   "Enterprise App (Proxy Target)"
+  ],
+  [
+   "Azure AD",
+   "Application Proxy (Connectors)"
+  ],
+  [
+   "Azure AD",
+   "Enterprise App (Proxy Target)"
+  ],
+  [
+   "DNS (External A Record)",
+   "Application Gateway (v2 + WAF)"
+  ],
+  [
+   "Internet Users",
+   "Application Gateway (v2 + WAF)"
+  ],
+  [
+   "Internet Users",
+   "Azure AD"
+  ],
+  [
+   "On-Prem API (Kerberos + KCD)",
+   "Enterprise App (Proxy Target)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Internet Users": "Internet Users",
+  "Azure AD": "Azure AD",
+  "Enterprise App (Proxy Target)": "Enterprise App (Proxy Target)",
+  "Application Proxy (Connectors)": "Application Proxy (Connectors)",
+  "API Management (APIM)": "API Management (APIM)",
+  "On-Prem API (Kerberos + KCD)": "On-Prem API (Kerberos + KCD)",
+  "Application Gateway (v2 + WAF)": "Application Gateway (v2 + WAF)",
+  "App Service (Bot Framework)": "App Service (Bot Framework)",
+  "Azure Bot Service": "Azure Bot Service",
+  "DNS (External A Record)": "DNS (External A Record)"
+ },
+ "notes": []
+}

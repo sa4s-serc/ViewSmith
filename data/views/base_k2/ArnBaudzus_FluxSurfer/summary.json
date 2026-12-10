@@ -1,0 +1,34 @@
+{
+ "summary": "# FluxSurfer: Graph-Based Simulation of Finite-State Quantum Systems\n\n## Overview\n\nFluxSurfer is a C++17 library for simulating finite-state quantum systems through a graph-based abstraction. States are represented as nodes, transitions as weighted directed edges (encoding probabilities/rates), and system state as probability mass distributed over nodes. The library offers two complementary simulation approaches: an analytical ODE (master-equation) framework and a Monte Carlo graph-walker (Wanderer) algorithm, with built-in multi-threading for parallel experiments and post-processing tools.\n\n## Key Functionalities\n\n### Quantum System Modeling\nThe central abstraction is the `QuantumSystem` class, which represents the entire physical system as a graph. States are binary-encoded level occupations, with `Niveau` classes defining energy levels by name, energy, spin, and charge. Edge weights encode transition probabilities, making the full state (including all transition dynamics) portable and reusable—for example, for external graph tools like Gephi.\n\n### Solvers\nA common `Solver` base class declares `solve()`; concrete implementations include:\n- **Fixed-step and adaptive-step ODE solvers** (with Richardson extrapolation for error estimation) for master-equation evolution\n- **Monte Carlo `Wanderer` solver** that explores the graph randomly and estimates occupation probabilities via a histogram\n\n### Integration and Randomness Abstraction\nThe ODE solvers decouple the system from any integration method via the `SingleStepScheme` interface (with `EulerForward` as the implementation). A parallel `RandomSource` abstraction similarly separates randomness from the Monte Carlo method, enabling pluggable strategies for both numerics and stochastic sampling.\n\n### Parallel Experiment Management\nThe `Experiment` class coordinates worker threads over a shared job queue (`WorkSource`), protected by a mutex. A management thread refills jobs, while a stop flag terminates the run. Jobs are dynamically allocated, and only processed jobs are retained, keeping memory usage near in-place.\n\n### Physical and Notation Utilities\n- A `Fermi-Dirac` distribution helper with chemical potential and temperature support.\n- Unique state IDs are binary representations of occupied levels; `BinaryNumber` (C++) and `binaryNumberUtility.py` (Python) support conversions and queries of occupied levels.\n\n### Data Persistence and Post-Processing\nSimulation results are saved as `.graphml` files containing nodes, time-indexed occupation values, and edge transition probabilities. `MetaDataSet` writes human-readable metadata (`METADATA.json`) and tabular metadata (`METADATA.csv`) recording experiment descriptions and physical constants. Python tools under `tools/` (parse graphml, compute total/weighted occupation, plot charge curves) support analysis. Documentation is maintained via Doxygen (`Doxyfile`) plus a duplicated Markdown README under `additional_doc/`.\n\n## Architectural Overview\n\nFluxSurfer uses several classic design patterns:\n- **Template Method**: `QuantumSystem::getProbabilities` distinguishes initialization-time from actualization-time computations; subclasses of `Solver`, `Experiment`, and `QuantumSystem` extend the base behavior.\n- **Strategy**: `SingleStepScheme` and `RandomSource` provide interchangeable algorithms.\n- **Data Access / Abstract Factory**: `MetaDataSet` produces both human- and machine-readable metadata formats.\n- **Graph Abstraction Pattern**: physics is mapped onto a directed graph so that any graph-exploration method can consume the results.\n\nA key architectural insight is **time-marked data**: transition probabilities and occupations are stored with timestamp keys, enabling on-the-fly caching—`QuantumSystem` tracks per-state initialization and last-actualization times to avoid recomputing expensive physical expressions unnecessarily.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 45607,
+ "completion_tokens": 1729,
+ "calls": 2,
+ "seconds": 28169.205,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "Cloud Function",
+  "Pub/Sub Log Topic",
+  "Message Handler",
+  "cloud_storage_bucket",
+  "Log Sink",
+  "ai_platform_log_topic",
+  "Pub/Sub Publisher",
+  "user_actor",
+  "google_cloud_platform",
+  "ai_platform_training"
+ ],
+ "entity_nodes": [
+  "Cloud Function",
+  "Pub/Sub Log Topic",
+  "Message Handler",
+  "cloud_storage_bucket",
+  "Log Sink",
+  "ai_platform_log_topic",
+  "Pub/Sub Publisher",
+  "user_actor",
+  "google_cloud_platform",
+  "ai_platform_training"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Cloud Function",
+   "Pub/Sub Log Topic"
+  ],
+  [
+   "Cloud Function",
+   "ai_platform_log_topic"
+  ],
+  [
+   "Cloud Function",
+   "ai_platform_training"
+  ],
+  [
+   "Cloud Function",
+   "cloud_storage_bucket"
+  ],
+  [
+   "Cloud Function",
+   "google_cloud_platform"
+  ],
+  [
+   "Log Sink",
+   "Pub/Sub Log Topic"
+  ],
+  [
+   "Message Handler",
+   "Pub/Sub Publisher"
+  ],
+  [
+   "Message Handler",
+   "user_actor"
+  ],
+  [
+   "Pub/Sub Publisher",
+   "Pub/Sub Log Topic"
+  ],
+  [
+   "Pub/Sub Publisher",
+   "user_actor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Function": "Cloud Function",
+  "Pub/Sub Log Topic": "Pub/Sub Log Topic",
+  "Message Handler": "Message Handler",
+  "cloud_storage_bucket": "cloud_storage_bucket",
+  "Log Sink": "Log Sink",
+  "ai_platform_log_topic": "ai_platform_log_topic",
+  "Pub/Sub Publisher": "Pub/Sub Publisher",
+  "user_actor": "user_actor",
+  "google_cloud_platform": "google_cloud_platform",
+  "ai_platform_training": "ai_platform_training"
+ },
+ "notes": []
+}

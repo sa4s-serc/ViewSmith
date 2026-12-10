@@ -1,0 +1,35 @@
+{
+ "summary": "This repository contains a full-stack distributed system testing application, featuring a React frontend with MUI DataGrid, a Node.js/Flask backend with multiple microservices, and AWS DynamoDB for data storage. The project is designed to manage athlete availability and test scheduling through a distributed architecture.\n\n### Repository Structure\n\nThe repository is organized into three main directories:\n\n- **Backend**: Contains six microservices (account-service, athlete-availability-service, auth-service, schedule-athlete-test-service, view-test-results-service) and supporting scripts.\n- **Frontend**: A React-based UI with a DataGrid component for displaying and manipulating data.\n- **Testing**: Contains test configurations and authentication testing scripts.\n\n### Backend Services\n\nThe backend implements a microservice architecture with the following key components:\n\n1. **Authentication & User Management (account-service)**: Handles user authentication, account creation, and updates. Uses Flask with JWT for token-based authentication and AWS DynamoDB for data storage.\n\n2. **Athlete Availability Service**: Manages athlete scheduling and availability tracking.\n\n3. **Authentication Service**: Handles authentication with JWT tokens.\n\n4. **Test Scheduling Service**: Manages test creation and assignment.\n\n5. **Test Results Service**: Displays and manages test results from DynamoDB.\n\n6. **Utility Scripts**: Includes `generate_ids.py`, `post_data_to_db.py`, and `countries.py` for data generation and database population.\n\n### Frontend Architecture\n\nThe frontend is a React Single Page Application (SPA) with the following key features:\n\n1. **Material-UI (MUI) Components**: The UI heavily utilizes MUI components including DataGrid, FormControls, and Navigation components.\n\n2. **Authentication**: Uses React Context (`TokenContext`) for managing authentication state across the application.\n\n3. **Data Grid**: Implements a custom DataGrid component with advanced features including:\n   - Sorting and filtering\n   - Row selection and editing\n   - Pagination\n   - Column visibility and reordering\n   - Data export capabilities\n\n4. **API Communication**: Uses Axios for HTTP requests with custom headers for authentication.\n\n5. **State Management**: Implements global state management using React Context and custom hooks.\n\n### Key Functionalities\n\n1. **Account Management**: Full CRUD operations for user accounts with support for different account types (Athlete, Tester, Orchestrator, Admin).\n\n2. **Athlete Availability Tracking**: Displays athlete availability in a DataGrid with ability to update and add new entries.\n\n3. **Test Scheduling**: Allows creation of tests with athlete assignments and result uploads.\n\n4. **Test Results Display**: Displays test results with filtering, sorting, and pagination capabilities.\n\n5. **Data Export**: Supports CSV export functionality for test data.\n\n### Architecture\n\nThe system follows a distributed architecture pattern with clear separation between frontend and backend services. Key architectural decisions include:\n\n- **Microservices Architecture**: Each business domain has its own dedicated service.\n- **React Component Architecture**: Modular components with clear separation of concerns.\n- **API-Driven Data Flow**: Backend services communicate through RESTful APIs.\n- **Database Integration**: Uses AWS DynamoDB for data persistence with specific table structures.\n\n### Notable Design Patterns\n\n1. **Context API for State Management**: Global state (auth, theme, grid) is managed through React Context providers.\n2. **Custom Hooks Architecture**: Separate hooks for filtering, sorting, editing, and selection operations.\n3. **Factory Pattern for Components**: Component factories for creating specific UI elements.\n4. **Observer Pattern**: State changes propagate through observable patterns.\n5. **Strategy Pattern**: Different rendering strategies for grid operations.\n\n### Key Technical Details\n\n- **React 16.x** with TypeScript support\n- **Axios** for HTTP client\n- **AWS DynamoDB** for data storage\n- **MUI** for UI components\n- **Docker** for containerization\n- **Environment-based configuration** using `python-decouple`\n\n### Testing Infrastructure\n\nThe repository includes:\n- `testing_auth.py` for authentication performance testing\n- `test.yaml` for deployment configuration\n- Comprehensive test configurations for the auth service\n\n### Deployment\n\nThe application supports both local and cluster deployment with scripts (`deploy-local.sh`, `deploy-cluster.sh`) that handle Kubernetes deployments and service configurations.\n\n### Summary\n\nThis repository represents a comprehensive distributed system testing application with a well-structured microservice architecture. The frontend provides a modern React-based UI with MUI components and DataGrid capabilities for data management. The backend implements multiple microservices for authentication, athlete availability tracking, test scheduling, and results management. The system follows best practices for state management, API communication, and component architecture.\n\nThe implementation demonstrates a mature approach to building enterprise-grade distributed systems with clear separation of concerns, robust error handling, and comprehensive state management.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 12,
+ "adapted": [
+  "1 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 437744,
+ "completion_tokens": 30989,
+ "calls": 13,
+ "seconds": 6562.652,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

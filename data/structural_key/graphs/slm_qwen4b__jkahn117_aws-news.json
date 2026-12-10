@@ -1,0 +1,145 @@
+{
+ "nodes": [
+  "Ingestion Orchestrator",
+  "Data Plane & Serving",
+  "Client & Analytics",
+  "Infrastructure Management",
+  "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+  "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+  "Ingestion Orchestrator::Ingestion Workers",
+  "Data Plane & Serving::Amazon DynamoDB (Blogs Table)",
+  "Data Plane & Serving::Amazon S3",
+  "Data Plane & Serving::Amazon EventBridge",
+  "Data Plane & Serving::Content Serving Function",
+  "Data Plane & Serving::ElastiCache Article Integration…",
+  "Data Plane & Serving::Content Store",
+  "Client & Analytics::Analytics Stream Processor Function",
+  "Client & Analytics::Next.js Frontend",
+  "Client & Analytics::User",
+  "Infrastructure Management::AWS CloudFormation"
+ ],
+ "entity_nodes": [
+  "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+  "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+  "Ingestion Orchestrator::Ingestion Workers",
+  "Data Plane & Serving::Amazon DynamoDB (Blogs Table)",
+  "Data Plane & Serving::Amazon S3",
+  "Data Plane & Serving::Amazon EventBridge",
+  "Data Plane & Serving::Content Serving Function",
+  "Data Plane & Serving::ElastiCache Article Integration…",
+  "Data Plane & Serving::Content Store",
+  "Client & Analytics::Analytics Stream Processor Function",
+  "Client & Analytics::Next.js Frontend",
+  "Client & Analytics::User",
+  "Infrastructure Management::AWS CloudFormation"
+ ],
+ "grouping_nodes": [
+  "Ingestion Orchestrator",
+  "Data Plane & Serving",
+  "Client & Analytics",
+  "Infrastructure Management"
+ ],
+ "edges": [
+  [
+   "Client & Analytics::Analytics Stream Processor Function",
+   "Data Plane & Serving::Amazon EventBridge"
+  ],
+  [
+   "Client & Analytics::Next.js Frontend",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Data Plane & Serving::Content Serving Function",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Data Plane & Serving::Content Serving Function",
+   "Data Plane & Serving::Amazon EventBridge"
+  ],
+  [
+   "Data Plane & Serving::Content Serving Function",
+   "Data Plane & Serving::Amazon S3"
+  ],
+  [
+   "Data Plane & Serving::Content Serving Function",
+   "Data Plane & Serving::Content Store"
+  ],
+  [
+   "Data Plane & Serving::ElastiCache Article Integration…",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+   "Data Plane & Serving::Amazon EventBridge"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+   "Data Plane & Serving::Amazon S3"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+   "Data Plane & Serving::Content Store"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)",
+   "Infrastructure Management::AWS CloudFormation"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+   "Data Plane & Serving::Amazon EventBridge"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+   "Data Plane & Serving::Amazon S3"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+   "Data Plane & Serving::Content Store"
+  ],
+  [
+   "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)",
+   "Infrastructure Management::AWS CloudFormation"
+  ],
+  [
+   "Ingestion Orchestrator::Ingestion Workers",
+   "Data Plane & Serving::Amazon DynamoDB (Blogs Table)"
+  ],
+  [
+   "Ingestion Orchestrator::Ingestion Workers",
+   "Data Plane & Serving::Content Store"
+  ],
+  [
+   "Ingestion Orchestrator::Ingestion Workers",
+   "Infrastructure Management::AWS CloudFormation"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Ingestion Orchestrator": "Ingestion Orchestrator",
+  "Data Plane & Serving": "Data Plane & Serving",
+  "Client & Analytics": "Client & Analytics",
+  "Infrastructure Management": "Infrastructure Management",
+  "Ingestion Orchestrator::AWS Step Functions (LoadBlogs)": "AWS Step Functions (LoadBlogs)",
+  "Ingestion Orchestrator::AWS Lambda (PublishNewContentToAppSync)": "AWS Lambda (PublishNewContentToAppSync)",
+  "Ingestion Orchestrator::Ingestion Workers": "Ingestion Workers",
+  "Data Plane & Serving::Amazon DynamoDB (Blogs Table)": "Amazon DynamoDB (Blogs Table)",
+  "Data Plane & Serving::Amazon S3": "Amazon S3",
+  "Data Plane & Serving::Amazon EventBridge": "Amazon EventBridge",
+  "Data Plane & Serving::Content Serving Function": "Content Serving Function",
+  "Data Plane & Serving::ElastiCache Article Integration…": "ElastiCache Article Integration…",
+  "Data Plane & Serving::Content Store": "Content Store",
+  "Client & Analytics::Analytics Stream Processor Function": "Analytics Stream Processor Function",
+  "Client & Analytics::Next.js Frontend": "Next.js Frontend",
+  "Client & Analytics::User": "User",
+  "Infrastructure Management::AWS CloudFormation": "AWS CloudFormation"
+ },
+ "notes": []
+}

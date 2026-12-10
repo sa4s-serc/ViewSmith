@@ -1,0 +1,125 @@
+{
+ "nodes": [
+  "Application Layer",
+  "Deployment & Code",
+  "Application Layer::Azure Bot Service",
+  "Application Layer::Docker Container (bot.js / botdisplay.js / index.js)",
+  "Application Layer::App Service (web)",
+  "Github Repository",
+  "Azure Function App",
+  "Azure SQL: main (conversations)",
+  "Azure SQL: auth (app_authcodes)",
+  "WeeklyCustomerExperienceReportv13",
+  "Microsoft Teams",
+  "Web Chat / Bot Framework",
+  "Outlook Email Channel",
+  "PowerBI Dashboard",
+  "Public IP",
+  "Deployment & Code::Docker Container (bot.js / botdisplay.js / index.js)",
+  "Deployment & Code::Github Repository"
+ ],
+ "entity_nodes": [
+  "Application Layer::Azure Bot Service",
+  "Application Layer::Docker Container (bot.js / botdisplay.js / index.js)",
+  "Application Layer::App Service (web)",
+  "Github Repository",
+  "Azure Function App",
+  "Azure SQL: main (conversations)",
+  "Azure SQL: auth (app_authcodes)",
+  "WeeklyCustomerExperienceReportv13",
+  "Microsoft Teams",
+  "Web Chat / Bot Framework",
+  "Outlook Email Channel",
+  "PowerBI Dashboard",
+  "Public IP",
+  "Deployment & Code::Docker Container (bot.js / botdisplay.js / index.js)",
+  "Deployment & Code::Github Repository"
+ ],
+ "grouping_nodes": [
+  "Application Layer",
+  "Deployment & Code"
+ ],
+ "edges": [
+  [
+   "Application Layer::App Service (web)",
+   "Application Layer::Azure Bot Service"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "Application Layer::Azure Bot Service"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "Azure SQL: auth (app_authcodes)"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "Azure SQL: main (conversations)"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "PowerBI Dashboard"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "Public IP"
+  ],
+  [
+   "Application Layer::Azure Bot Service",
+   "WeeklyCustomerExperienceReportv13"
+  ],
+  [
+   "Application Layer::Docker Container (bot.js / botdisplay.js / index.js)",
+   "Azure Function App"
+  ],
+  [
+   "Azure Function App",
+   "Application Layer::App Service (web)"
+  ],
+  [
+   "Deployment & Code::Docker Container (bot.js / botdisplay.js / index.js)",
+   "Azure Function App"
+  ],
+  [
+   "Github Repository",
+   "Application Layer::Docker Container (bot.js / botdisplay.js / index.js)"
+  ],
+  [
+   "Microsoft Teams",
+   "Application Layer::Azure Bot Service"
+  ],
+  [
+   "Outlook Email Channel",
+   "Application Layer::Azure Bot Service"
+  ],
+  [
+   "Public IP",
+   "Application Layer::Azure Bot Service"
+  ],
+  [
+   "Web Chat / Bot Framework",
+   "Application Layer::Azure Bot Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Layer": "Application Layer",
+  "Deployment & Code": "Deployment & Code",
+  "Application Layer::Azure Bot Service": "Azure Bot Service",
+  "Application Layer::Docker Container (bot.js / botdisplay.js / index.js)": "Docker Container (bot.js / botdisplay.js / index.js)",
+  "Application Layer::App Service (web)": "App Service (web)",
+  "Github Repository": "Github Repository",
+  "Azure Function App": "Azure Function App",
+  "Azure SQL: main (conversations)": "Azure SQL: main (conversations)",
+  "Azure SQL: auth (app_authcodes)": "Azure SQL: auth (app_authcodes)",
+  "WeeklyCustomerExperienceReportv13": "WeeklyCustomerExperienceReportv13",
+  "Microsoft Teams": "Microsoft Teams",
+  "Web Chat / Bot Framework": "Web Chat / Bot Framework",
+  "Outlook Email Channel": "Outlook Email Channel",
+  "PowerBI Dashboard": "PowerBI Dashboard",
+  "Public IP": "Public IP",
+  "Deployment & Code::Docker Container (bot.js / botdisplay.js / index.js)": "Docker Container (bot.js / botdisplay.js / index.js)",
+  "Deployment & Code::Github Repository": "Github Repository"
+ },
+ "notes": []
+}

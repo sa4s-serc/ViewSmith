@@ -1,0 +1,503 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Event Channel",
+   "kind": "queue",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Reader",
+   "kind": "function",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "DataStore",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "EventProducer",
+   "kind": "actor",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "EventConsumer",
+   "kind": "actor",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "ExternalService",
+   "kind": "external_service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Analyses",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "CpuList",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "CpuTimes",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "BackRequestQueue",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "LogSource",
+   "kind": "external_service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "LostRecords",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "FrontRQueue",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "BlkIoQueues",
+   "kind": "subsystem",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Xen Stats",
+   "kind": "subsystem",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "host",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "raw log data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "parsed C-style data structures",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "events",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "events",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "metrics",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 14,
+   "kind": "uses",
+   "label": "metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 15,
+   "kind": "uses",
+   "label": "metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 5,
+   "kind": "uses",
+   "label": "analysis results",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 15,
+   "to": 5,
+   "kind": "uses",
+   "label": "analysis results",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "kind": "uses",
+   "label": "disk I/O data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "kind": "uses",
+   "label": "Xen event stats",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "CPU time data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 6,
+   "kind": "uses",
+   "label": "disk I/O data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 6,
+   "kind": "uses",
+   "label": "Xen event stats",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "CPU utilization data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 3,
+   "kind": "uses",
+   "label": "disk I/O analysis results",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 3,
+   "kind": "uses",
+   "label": "Xen event stats",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 12,
+   "kind": "uses",
+   "label": "lost record data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "kind": "uses",
+   "label": "CPU time data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 13,
+   "kind": "uses",
+   "label": "disk I/O queue data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "events",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 11,
+   "to": 2,
+   "label": "raw log data"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "parsed C-style data structures"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "events"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "events"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "events"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "metrics"
+  },
+  {
+   "from": 8,
+   "to": 14,
+   "label": "metrics"
+  },
+  {
+   "from": 8,
+   "to": 15,
+   "label": "metrics"
+  },
+  {
+   "from": 14,
+   "to": 5,
+   "label": "analysis results"
+  },
+  {
+   "from": 15,
+   "to": 5,
+   "label": "analysis results"
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "label": "disk I/O data"
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "label": "Xen event stats"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "label": "CPU time data"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "metrics"
+  },
+  {
+   "from": 14,
+   "to": 6,
+   "label": "disk I/O data"
+  },
+  {
+   "from": 15,
+   "to": 6,
+   "label": "Xen event stats"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "CPU utilization data"
+  },
+  {
+   "from": 14,
+   "to": 3,
+   "label": "disk I/O analysis results"
+  },
+  {
+   "from": 15,
+   "to": 3,
+   "label": "Xen event stats"
+  },
+  {
+   "from": 8,
+   "to": 12,
+   "label": "lost record data"
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "label": "CPU time data"
+  },
+  {
+   "from": 14,
+   "to": 13,
+   "label": "disk I/O queue data"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "events"
+  }
+ ]
+}

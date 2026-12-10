@@ -1,0 +1,371 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "api_gateway",
+   "kind": "subsystem",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Dora Backend Service",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "MongoDB",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "GitLab CI/CD",
+   "kind": "external_service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Kind Cluster",
+   "kind": "deployment_resource",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Ingestion Service",
+   "kind": "service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "docker_compose",
+   "kind": "deployment_resource",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Daos",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Models",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "External Data Sources",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Ingestion & Processing Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Core Calculation Service",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "API & Access Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Data Persistence",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Deployment & Infrastructure",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 7,
+   "kind": "uses",
+   "label": "push_events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "telemetry_stream",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "invoke_logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "apply_schema",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "store_raw_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "persist_processed",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "query_metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "fetch_pipeline_status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "fetch_incidents",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "register_routes",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "auth_token",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "test_deploy",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "start_db",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "start_backend",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 7,
+   "label": "push_events"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "telemetry_stream"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "invoke_logic"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "apply_schema"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "store_raw_data"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "persist_processed"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "query_metrics"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "fetch_pipeline_status"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "fetch_incidents"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "register_routes"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "auth_token"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "test_deploy"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "start_db"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "start_backend"
+  }
+ ]
+}

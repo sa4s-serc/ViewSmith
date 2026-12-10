@@ -1,0 +1,73 @@
+{
+ "key": "Bytom-Community_Bytom-Server",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 214,
+ "summary_chunks": 875,
+ "summary_adapted": [
+  "214 chunks of 50000 words split into 875 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 893,
+ "summary_seconds": 164157.26,
+ "summary_prompt_tokens": 33509879,
+ "summary_completion_tokens": 1047773,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 467.692,
+ "codegen_prompt_tokens": 66262,
+ "codegen_completion_tokens": 5237,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_1.py\", line 31, in <module>\n    cluster_client = dot.subgraph(name=\"cluster_client\").invisible()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'invisible'\n",
+   "prompt_tokens": 20821,
+   "completion_tokens": 1737,
+   "seconds": 157.179
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_2.py\", line 31, in <module>\n    cluster_client = dot.subgraph(name=\"cluster_client\").invisible()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'invisible'\n",
+   "prompt_tokens": 22700,
+   "completion_tokens": 1777,
+   "seconds": 157.689
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_3.py\", line 31, in <module>\n    cluster_client = dot.subgraph(name=\"cluster_client\").invisible()\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'invisible'\n",
+   "prompt_tokens": 22741,
+   "completion_tokens": 1723,
+   "seconds": 152.824
+  }
+ ]
+}

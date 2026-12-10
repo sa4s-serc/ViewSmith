@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "AWS EC2 API",
+  "session_mirror_tap",
+  "session_mirror_config_vpc",
+  "ENI (Elastic Network Interface)",
+  "Vectra Cognito Detect",
+  "NLB",
+  "User",
+  "ec2-metadata",
+  "Auto Enrollment Mode",
+  "Traffic Mirroring Filters",
+  "Vectra Sensor/Brain",
+  "Operator"
+ ],
+ "entity_nodes": [
+  "AWS EC2 API",
+  "session_mirror_tap",
+  "session_mirror_config_vpc",
+  "ENI (Elastic Network Interface)",
+  "Vectra Cognito Detect",
+  "NLB",
+  "User",
+  "ec2-metadata",
+  "Auto Enrollment Mode",
+  "Traffic Mirroring Filters",
+  "Vectra Sensor/Brain",
+  "Operator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ENI (Elastic Network Interface)",
+   "AWS EC2 API"
+  ],
+  [
+   "ENI (Elastic Network Interface)",
+   "NLB"
+  ],
+  [
+   "ENI (Elastic Network Interface)",
+   "ec2-metadata"
+  ],
+  [
+   "NLB",
+   "AWS EC2 API"
+  ],
+  [
+   "NLB",
+   "ENI (Elastic Network Interface)"
+  ],
+  [
+   "NLB",
+   "Vectra Cognito Detect"
+  ],
+  [
+   "NLB",
+   "ec2-metadata"
+  ],
+  [
+   "User",
+   "session_mirror_config_vpc"
+  ],
+  [
+   "User",
+   "session_mirror_tap"
+  ],
+  [
+   "session_mirror_config_vpc",
+   "Auto Enrollment Mode"
+  ],
+  [
+   "session_mirror_config_vpc",
+   "NLB"
+  ],
+  [
+   "session_mirror_tap",
+   "AWS EC2 API"
+  ],
+  [
+   "session_mirror_tap",
+   "ENI (Elastic Network Interface)"
+  ],
+  [
+   "session_mirror_tap",
+   "NLB"
+  ],
+  [
+   "session_mirror_tap",
+   "Traffic Mirroring Filters"
+  ],
+  [
+   "session_mirror_tap",
+   "Vectra Cognito Detect"
+  ],
+  [
+   "session_mirror_tap",
+   "Vectra Sensor/Brain"
+  ],
+  [
+   "session_mirror_tap",
+   "ec2-metadata"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS EC2 API": "AWS EC2 API",
+  "session_mirror_tap": "session_mirror_tap",
+  "session_mirror_config_vpc": "session_mirror_config_vpc",
+  "ENI (Elastic Network Interface)": "ENI (Elastic Network Interface)",
+  "Vectra Cognito Detect": "Vectra Cognito Detect",
+  "NLB": "NLB",
+  "User": "User",
+  "ec2-metadata": "ec2-metadata",
+  "Auto Enrollment Mode": "Auto Enrollment Mode",
+  "Traffic Mirroring Filters": "Traffic Mirroring Filters",
+  "Vectra Sensor/Brain": "Vectra Sensor/Brain",
+  "Operator": "Operator"
+ },
+ "notes": []
+}

@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "Kubernetes Base",
+  "Microprofile Configuration",
+  "Microprofile Configuration::WeatherServiceUseCases",
+  "Kubernetes Base::k8s/overlays/dev/kustomization.yaml",
+  "Kubernetes Base::k8s/base/microservice-deployment.yaml",
+  "Kubernetes Base::k8s/overlays/dev/database-deployment.yaml",
+  "Microprofile Configuration::Weather Entity",
+  "Microprofile Configuration::OpenWeatherMap",
+  "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository"
+ ],
+ "entity_nodes": [
+  "Kubernetes Base::k8s/overlays/dev/kustomization.yaml",
+  "Kubernetes Base::k8s/base/microservice-deployment.yaml",
+  "Kubernetes Base::k8s/overlays/dev/database-deployment.yaml",
+  "Microprofile Configuration::Weather Entity",
+  "Microprofile Configuration::OpenWeatherMap",
+  "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Base",
+  "Microprofile Configuration",
+  "Microprofile Configuration::WeatherServiceUseCases"
+ ],
+ "edges": [
+  [
+   "Microprofile Configuration::Weather Entity",
+   "Kubernetes Base"
+  ],
+  [
+   "Microprofile Configuration::Weather Entity",
+   "Kubernetes Base::k8s/base/microservice-deployment.yaml"
+  ],
+  [
+   "Microprofile Configuration::Weather Entity",
+   "Kubernetes Base::k8s/overlays/dev/database-deployment.yaml"
+  ],
+  [
+   "Microprofile Configuration::Weather Entity",
+   "Kubernetes Base::k8s/overlays/dev/kustomization.yaml"
+  ],
+  [
+   "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository",
+   "Kubernetes Base::k8s/base/microservice-deployment.yaml"
+  ],
+  [
+   "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository",
+   "Kubernetes Base::k8s/overlays/dev/database-deployment.yaml"
+  ],
+  [
+   "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository",
+   "Kubernetes Base::k8s/overlays/dev/kustomization.yaml"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Base": "Kubernetes Base",
+  "Microprofile Configuration": "Microprofile Configuration",
+  "Microprofile Configuration::WeatherServiceUseCases": "WeatherServiceUseCases",
+  "Kubernetes Base::k8s/overlays/dev/kustomization.yaml": "k8s/overlays/dev/kustomization.yaml",
+  "Kubernetes Base::k8s/base/microservice-deployment.yaml": "k8s/base/microservice-deployment.yaml",
+  "Kubernetes Base::k8s/overlays/dev/database-deployment.yaml": "k8s/overlays/dev/database-deployment.yaml",
+  "Microprofile Configuration::Weather Entity": "Weather Entity",
+  "Microprofile Configuration::OpenWeatherMap": "OpenWeatherMap",
+  "Microprofile Configuration::WeatherServiceUseCases::Payara Micro Weather Repository": "Payara Micro Weather Repository"
+ },
+ "notes": []
+}

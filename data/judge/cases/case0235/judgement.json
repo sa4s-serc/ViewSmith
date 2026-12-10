@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are named descriptively and edges labeled, but the API client has many long curved edges to nearly every node, crowding the layout; some labels are truncated ('results, sites, and')."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures Console, Engine, PostgreSQL, NFS share and the API. Missing the Nginx/TCP entry point, firewalls, SSH/SSL tunnel between engine and console, static files, reverse proxy/uWSGI/Django stack and the scan targets; adds Redis job queue, Postfix email and nmap/masscan."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform notation; the console/engine split and shared NFS storage align with the ground truth, but the engine is shown connecting via plain REST rather than a tunnel through firewalls, and the console internals are collapsed into one node."
+  }
+}

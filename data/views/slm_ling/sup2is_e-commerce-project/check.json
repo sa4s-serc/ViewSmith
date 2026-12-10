@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 7,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop api-gateway/src/main/resources/application-dev.yml: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (11 arrows for 7 nodes): dropped 'api-gateway' -data-access-> 'mysql'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'api-gateway' -service-discovery-> 'eureka-server'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'api-gateway' -load-balancing-> 'nginx-lb'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'authentication-service' -data-access-> 'mysql'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'authentication-service' -service-discovery-> 'eureka-server'"
+ ]
+}

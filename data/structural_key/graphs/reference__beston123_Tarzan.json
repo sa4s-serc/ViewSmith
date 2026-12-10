@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  "Registry",
+  "Tarzan Admin",
+  "Producer Group::Application1 (Tarzan Client)",
+  "Producer Group #2::Application2 (Tarzan Client)",
+  "Cluster/LB::Tarzan Server",
+  "Tarzan Store",
+  "MQ Group::RocketMQ",
+  "MQ Group #2::Other MQ",
+  "Producer Group",
+  "Producer Group #2",
+  "Cluster/LB",
+  "MQ Group",
+  "MQ Group #2"
+ ],
+ "entity_nodes": [
+  "Registry",
+  "Tarzan Admin",
+  "Producer Group::Application1 (Tarzan Client)",
+  "Producer Group #2::Application2 (Tarzan Client)",
+  "Cluster/LB::Tarzan Server",
+  "Tarzan Store",
+  "MQ Group::RocketMQ",
+  "MQ Group #2::Other MQ"
+ ],
+ "grouping_nodes": [
+  "Producer Group",
+  "Producer Group #2",
+  "Cluster/LB",
+  "MQ Group",
+  "MQ Group #2"
+ ],
+ "edges": [
+  [
+   "Cluster/LB",
+   "MQ Group"
+  ],
+  [
+   "Cluster/LB",
+   "MQ Group #2"
+  ],
+  [
+   "Cluster/LB",
+   "Producer Group #2"
+  ],
+  [
+   "Cluster/LB",
+   "Registry"
+  ],
+  [
+   "Cluster/LB",
+   "Tarzan Store"
+  ],
+  [
+   "MQ Group",
+   "Cluster/LB"
+  ],
+  [
+   "MQ Group #2",
+   "Cluster/LB"
+  ],
+  [
+   "Producer Group",
+   "Cluster/LB"
+  ],
+  [
+   "Producer Group",
+   "Registry"
+  ],
+  [
+   "Registry",
+   "Cluster/LB"
+  ],
+  [
+   "Registry",
+   "Producer Group"
+  ],
+  [
+   "Tarzan Admin",
+   "Cluster/LB"
+  ],
+  [
+   "Tarzan Admin",
+   "Registry"
+  ],
+  [
+   "Tarzan Store",
+   "Cluster/LB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Registry": "Registry",
+  "Tarzan Admin": "Tarzan Admin",
+  "Producer Group::Application1 (Tarzan Client)": "Application1 (Tarzan Client)",
+  "Producer Group #2::Application2 (Tarzan Client)": "Application2 (Tarzan Client)",
+  "Cluster/LB::Tarzan Server": "Tarzan Server",
+  "Tarzan Store": "Tarzan Store",
+  "MQ Group::RocketMQ": "RocketMQ",
+  "MQ Group #2::Other MQ": "Other MQ",
+  "Producer Group": "Producer Group",
+  "Producer Group #2": "Producer Group",
+  "Cluster/LB": "Cluster/LB",
+  "MQ Group": "MQ Group",
+  "MQ Group #2": "MQ Group"
+ },
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "key": "jsarcher_zilgraph",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 3,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 4,
+ "summary_seconds": 4749.723,
+ "summary_prompt_tokens": 89894,
+ "summary_completion_tokens": 4977,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2392.912,
+ "codegen_prompt_tokens": 71339,
+ "codegen_completion_tokens": 5658,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/jsarcher_zilgraph/attempt_1.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Node, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 22354,
+   "completion_tokens": 2185,
+   "seconds": 1085.719
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/jsarcher_zilgraph/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Node, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 24716,
+   "completion_tokens": 1739,
+   "seconds": 703.488
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/jsarcher_zilgraph/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Component, Node, Edge\nImportError: cannot import name 'Component' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 24269,
+   "completion_tokens": 1734,
+   "seconds": 603.705
+  }
+ ]
+}

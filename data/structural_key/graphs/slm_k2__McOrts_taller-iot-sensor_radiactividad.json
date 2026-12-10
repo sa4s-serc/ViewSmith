@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "sensor_device",
+  "processing",
+  "secondary_logging",
+  "WiFi network (GMC LAN)",
+  "HiveMQ public MQTT broker",
+  "End user / operator",
+  "sensor_device::WEMOS D1 Mini Pro (ESP8266EX)",
+  "sensor_device::Geiger counter hardware",
+  "processing::Node-RED flow",
+  "secondary_logging::Arduino UNO + Radiation Logger PC software"
+ ],
+ "entity_nodes": [
+  "WiFi network (GMC LAN)",
+  "HiveMQ public MQTT broker",
+  "End user / operator",
+  "sensor_device::WEMOS D1 Mini Pro (ESP8266EX)",
+  "sensor_device::Geiger counter hardware",
+  "processing::Node-RED flow",
+  "secondary_logging::Arduino UNO + Radiation Logger PC software"
+ ],
+ "grouping_nodes": [
+  "sensor_device",
+  "processing",
+  "secondary_logging"
+ ],
+ "edges": [
+  [
+   "HiveMQ public MQTT broker",
+   "processing::Node-RED flow"
+  ],
+  [
+   "WiFi network (GMC LAN)",
+   "HiveMQ public MQTT broker"
+  ],
+  [
+   "processing::Node-RED flow",
+   "End user / operator"
+  ],
+  [
+   "secondary_logging::Arduino UNO + Radiation Logger PC software",
+   "HiveMQ public MQTT broker"
+  ],
+  [
+   "sensor_device::Geiger counter hardware",
+   "sensor_device::WEMOS D1 Mini Pro (ESP8266EX)"
+  ],
+  [
+   "sensor_device::WEMOS D1 Mini Pro (ESP8266EX)",
+   "WiFi network (GMC LAN)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "sensor_device": "sensor_device",
+  "processing": "processing",
+  "secondary_logging": "secondary_logging",
+  "WiFi network (GMC LAN)": "WiFi network (GMC LAN)",
+  "HiveMQ public MQTT broker": "HiveMQ public MQTT broker",
+  "End user / operator": "End user / operator",
+  "sensor_device::WEMOS D1 Mini Pro (ESP8266EX)": "WEMOS D1 Mini Pro (ESP8266EX)",
+  "sensor_device::Geiger counter hardware": "Geiger counter hardware",
+  "processing::Node-RED flow": "Node-RED flow",
+  "secondary_logging::Arduino UNO + Radiation Logger PC software": "Arduino UNO + Radiation Logger PC software"
+ },
+ "notes": []
+}

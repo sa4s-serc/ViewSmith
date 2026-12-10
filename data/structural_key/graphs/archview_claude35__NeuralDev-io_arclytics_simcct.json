@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "Data Layer",
+  "Monitoring",
+  "Client (React + Redux)",
+  "SimCCT Service (Flask)",
+  "User Management (Flask Blueprint)",
+  "Analytics Service",
+  "Data Layer::MongoDB",
+  "Data Layer::Redis",
+  "Celery",
+  "Monitoring::Logging (Fluentd)",
+  "Monitoring::Elasticsearch",
+  "Monitoring::Kibana"
+ ],
+ "entity_nodes": [
+  "Client (React + Redux)",
+  "SimCCT Service (Flask)",
+  "User Management (Flask Blueprint)",
+  "Analytics Service",
+  "Data Layer::MongoDB",
+  "Data Layer::Redis",
+  "Celery",
+  "Monitoring::Logging (Fluentd)",
+  "Monitoring::Elasticsearch",
+  "Monitoring::Kibana"
+ ],
+ "grouping_nodes": [
+  "Data Layer",
+  "Monitoring"
+ ],
+ "edges": [
+  [
+   "Celery",
+   "Data Layer::Redis"
+  ],
+  [
+   "Client (React + Redux)",
+   "SimCCT Service (Flask)"
+  ],
+  [
+   "Monitoring::Elasticsearch",
+   "Monitoring::Kibana"
+  ],
+  [
+   "Monitoring::Logging (Fluentd)",
+   "Monitoring::Elasticsearch"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "Analytics Service"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "Celery"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "Data Layer::Redis"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "Monitoring::Logging (Fluentd)"
+  ],
+  [
+   "SimCCT Service (Flask)",
+   "User Management (Flask Blueprint)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer": "Data Layer",
+  "Monitoring": "Monitoring",
+  "Client (React + Redux)": "Client (React + Redux)",
+  "SimCCT Service (Flask)": "SimCCT Service (Flask)",
+  "User Management (Flask Blueprint)": "User Management (Flask Blueprint)",
+  "Analytics Service": "Analytics Service",
+  "Data Layer::MongoDB": "MongoDB",
+  "Data Layer::Redis": "Redis",
+  "Celery": "Celery",
+  "Monitoring::Logging (Fluentd)": "Logging (Fluentd)",
+  "Monitoring::Elasticsearch": "Elasticsearch",
+  "Monitoring::Kibana": "Kibana"
+ },
+ "notes": []
+}

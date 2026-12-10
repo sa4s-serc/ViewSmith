@@ -1,0 +1,35 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 11,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop IPFS: no connections and no files",
+  "drop Redux: no connections and no files",
+  "drop SearchBar: no connections and no files",
+  "drop Ethereum Blockchain: no connections and no files",
+  "drop Hardhat: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (17 arrows for 11 nodes): dropped 'Web3.js' -Communicates with smart contracts via M-> 'Smart Contracts (NFTMarketplace, NFTCollection)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Smart Contracts (NFTMarketplace, NFTCollection)' -Handles API requests and interacts with-> 'Backend Server (Express)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Backend Server (Express)' -Interacts with blockchain and IPFS-> 'MongoDB'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'User (Wallet)' -Initiates transactions via web3.js and M-> 'Metamask'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Metamask' -Initiates transactions via web3.js and M-> 'Web3.js'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Web3.js' -Communicates with smart contracts via M-> 'Smart Contracts (NFTMarketplace, NFTCollection)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Smart Contracts (NFTMarketplace, NFTCollection)' -Handles API requests and interacts with-> 'Backend Server (Express)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Backend Server (Express)' -Interacts with blockchain and IPFS-> 'MongoDB'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'User (Wallet)' -Initiates transactions via web3.js and M-> 'Metamask'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Metamask' -Initiates transactions via web3.js and M-> 'Web3.js'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Web3.js' -Communicates with smart contracts via M-> 'Smart Contracts (NFTMarketplace, NFTCollection)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Smart Contracts (NFTMarketplace, NFTCollection)' -Handles API requests and interacts with-> 'Backend Server (Express)'",
+  "V2 budget (17 arrows for 11 nodes): dropped 'Backend Server (Express)' -Interacts with blockchain and IPFS-> 'MongoDB'"
+ ]
+}

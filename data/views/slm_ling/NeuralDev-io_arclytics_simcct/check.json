@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 16,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop fluentd: no connections and no files",
+  "drop dask: no connections and no files",
+  "drop api-gateway: no connections and no files",
+  "drop kubectl: no connections and no files",
+  "drop kibana: more than 16 components"
+ ],
+ "tidy": [
+  "V2 budget (24 arrows for 16 nodes): dropped 'hostvm-configurer' -uses-> 'kubernetes'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'hostvm-configurer' -uses-> 'simcct-secure-ingress'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'client' -imports-> 'jupyter'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'redis' -uses-> 'simcct-secure-ingress'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'redis' -uses-> 'kubernetes'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'redis' -uses-> 'elasticsearch'"
+ ]
+}

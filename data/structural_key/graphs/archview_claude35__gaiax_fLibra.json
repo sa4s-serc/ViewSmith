@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend Services",
+  "Blockchain Layer",
+  "Search & Storage",
+  "Frontend::Frontend",
+  "Frontend::Nuxt.js",
+  "Backend Services::Firebase",
+  "Backend Services::Authentication",
+  "Backend Services::Firestore",
+  "Backend Services::Cloud Functions",
+  "Blockchain Layer::Ethereum",
+  "Blockchain Layer::Libra Network",
+  "Search & Storage::Elasticsearch",
+  "Search & Storage::PostgreSQL",
+  "Search & Storage::Message Queue"
+ ],
+ "entity_nodes": [
+  "Frontend::Frontend",
+  "Frontend::Nuxt.js",
+  "Backend Services::Firebase",
+  "Backend Services::Authentication",
+  "Backend Services::Firestore",
+  "Backend Services::Cloud Functions",
+  "Blockchain Layer::Ethereum",
+  "Blockchain Layer::Libra Network",
+  "Search & Storage::Elasticsearch",
+  "Search & Storage::PostgreSQL",
+  "Search & Storage::Message Queue"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend Services",
+  "Blockchain Layer",
+  "Search & Storage"
+ ],
+ "edges": [
+  [
+   "Backend Services::Cloud Functions",
+   "Search & Storage::Message Queue"
+  ],
+  [
+   "Backend Services::Firebase",
+   "Backend Services::Authentication"
+  ],
+  [
+   "Backend Services::Firebase",
+   "Backend Services::Cloud Functions"
+  ],
+  [
+   "Backend Services::Firebase",
+   "Backend Services::Firestore"
+  ],
+  [
+   "Backend Services::Firestore",
+   "Search & Storage::Elasticsearch"
+  ],
+  [
+   "Backend Services::Firestore",
+   "Search & Storage::PostgreSQL"
+  ],
+  [
+   "Frontend::Frontend",
+   "Frontend::Nuxt.js"
+  ],
+  [
+   "Frontend::Nuxt.js",
+   "Backend Services::Firebase"
+  ],
+  [
+   "Frontend::Nuxt.js",
+   "Blockchain Layer::Ethereum"
+  ],
+  [
+   "Frontend::Nuxt.js",
+   "Blockchain Layer::Libra Network"
+  ],
+  [
+   "Search & Storage::Elasticsearch",
+   "Frontend::Nuxt.js"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend Services": "Backend Services",
+  "Blockchain Layer": "Blockchain Layer",
+  "Search & Storage": "Search & Storage",
+  "Frontend::Frontend": "Frontend",
+  "Frontend::Nuxt.js": "Nuxt.js",
+  "Backend Services::Firebase": "Firebase",
+  "Backend Services::Authentication": "Authentication",
+  "Backend Services::Firestore": "Firestore",
+  "Backend Services::Cloud Functions": "Cloud Functions",
+  "Blockchain Layer::Ethereum": "Ethereum",
+  "Blockchain Layer::Libra Network": "Libra Network",
+  "Search & Storage::Elasticsearch": "Elasticsearch",
+  "Search & Storage::PostgreSQL": "PostgreSQL",
+  "Search & Storage::Message Queue": "Message Queue"
+ },
+ "notes": []
+}

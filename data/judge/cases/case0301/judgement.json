@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The generated diagram is legible, with clearly named components, labeled edges and a legend, in a clean top-down layout. However, the ground truth's labels are not rendered, so the names cannot be checked for semantic fit, and the 'Documentation' node floats with no connections."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth has about 15 nodes in 5+ groups, including nested subgroups, a separate top-right group that three edges feed into, and a two-node chained subgroup. The generated diagram has 9 nodes and one group. It has no nested grouping, no branching from a mid-pipeline node into two downstream nodes, and no convergence of several edges into one external group, so much of the structure and many connections are missing."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styles are used uniformly within the generated diagram (rectangles for services, ellipses for config, colors keyed to a legend). Structurally it diverges from the ground truth: it flows top-down from a config group instead of left-to-right through nested groups, and the grouping hierarchy differs."
+  }
+}

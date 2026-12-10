@@ -1,0 +1,94 @@
+{
+ "nodes": [
+  "Control Plane Services",
+  "Infrastructure & Runtime",
+  "Testing Subsystem",
+  "Control Plane Services::Gateway Operator",
+  "Control Plane Services::TLS/Keystore Service",
+  "Control Plane Services::Kubernetes Admission Controller",
+  "Control Plane Services::Kubernetes Metacontroller",
+  "Infrastructure & Runtime::Skipper",
+  "Infrastructure & Runtime::OpenAPI Specification",
+  "Infrastructure & Runtime::Kubernetes Cluster",
+  "Infrastructure & Runtime::Health Probe Endpoint",
+  "Testing Subsystem::E2E"
+ ],
+ "entity_nodes": [
+  "Control Plane Services::Gateway Operator",
+  "Control Plane Services::TLS/Keystore Service",
+  "Control Plane Services::Kubernetes Admission Controller",
+  "Control Plane Services::Kubernetes Metacontroller",
+  "Infrastructure & Runtime::Skipper",
+  "Infrastructure & Runtime::OpenAPI Specification",
+  "Infrastructure & Runtime::Kubernetes Cluster",
+  "Infrastructure & Runtime::Health Probe Endpoint",
+  "Testing Subsystem::E2E"
+ ],
+ "grouping_nodes": [
+  "Control Plane Services",
+  "Infrastructure & Runtime",
+  "Testing Subsystem"
+ ],
+ "edges": [
+  [
+   "Control Plane Services::Gateway Operator",
+   "Control Plane Services::Kubernetes Admission Controller"
+  ],
+  [
+   "Control Plane Services::Gateway Operator",
+   "Control Plane Services::Kubernetes Metacontroller"
+  ],
+  [
+   "Control Plane Services::Gateway Operator",
+   "Control Plane Services::TLS/Keystore Service"
+  ],
+  [
+   "Control Plane Services::Kubernetes Admission Controller",
+   "Infrastructure & Runtime::Kubernetes Cluster"
+  ],
+  [
+   "Control Plane Services::Kubernetes Metacontroller",
+   "Infrastructure & Runtime::Kubernetes Cluster"
+  ],
+  [
+   "Infrastructure & Runtime::Kubernetes Cluster",
+   "Infrastructure & Runtime::Skipper"
+  ],
+  [
+   "Infrastructure & Runtime::OpenAPI Specification",
+   "Control Plane Services::Gateway Operator"
+  ],
+  [
+   "Infrastructure & Runtime::Skipper",
+   "Infrastructure & Runtime::Health Probe Endpoint"
+  ],
+  [
+   "Testing Subsystem::E2E",
+   "Control Plane Services::Gateway Operator"
+  ],
+  [
+   "Testing Subsystem::E2E",
+   "Control Plane Services::Kubernetes Metacontroller"
+  ],
+  [
+   "Testing Subsystem::E2E",
+   "Control Plane Services::TLS/Keystore Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Control Plane Services": "Control Plane Services",
+  "Infrastructure & Runtime": "Infrastructure & Runtime",
+  "Testing Subsystem": "Testing Subsystem",
+  "Control Plane Services::Gateway Operator": "Gateway Operator",
+  "Control Plane Services::TLS/Keystore Service": "TLS/Keystore Service",
+  "Control Plane Services::Kubernetes Admission Controller": "Kubernetes Admission Controller",
+  "Control Plane Services::Kubernetes Metacontroller": "Kubernetes Metacontroller",
+  "Infrastructure & Runtime::Skipper": "Skipper",
+  "Infrastructure & Runtime::OpenAPI Specification": "OpenAPI Specification",
+  "Infrastructure & Runtime::Kubernetes Cluster": "Kubernetes Cluster",
+  "Infrastructure & Runtime::Health Probe Endpoint": "Health Probe Endpoint",
+  "Testing Subsystem::E2E": "E2E"
+ },
+ "notes": []
+}

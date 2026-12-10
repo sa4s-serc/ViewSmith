@@ -1,0 +1,249 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "React/Next.js Frontend",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "NFTMarketplace Contract",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Ethereum Blockchain (Mumbai)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Metamask Wallet",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "NFTCollection Contract",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "IPFS",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Web3.js Adapter",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Express API Gateway",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Pages",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Initiates action",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "Provides account context",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "Translates UI actions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "Sends transaction data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "kind": "uses",
+   "label": "Calls buy/offer logic",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 6,
+   "kind": "uses",
+   "label": "Calls mint logic",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "Executes state changes",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "Executes state changes",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "Uploads metadata",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "Hash recorded on-chain",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 5,
+   "label": "Initiates action"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "Provides account context"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "Translates UI actions"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "Sends transaction data"
+  },
+  {
+   "from": 10,
+   "to": 2,
+   "label": "Calls buy/offer logic"
+  },
+  {
+   "from": 10,
+   "to": 6,
+   "label": "Calls mint logic"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "Executes state changes"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "Executes state changes"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Uploads metadata"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "Hash recorded on-chain"
+  }
+ ]
+}

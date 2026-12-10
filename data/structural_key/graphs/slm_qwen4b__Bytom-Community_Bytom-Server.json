@@ -1,0 +1,67 @@
+{
+ "nodes": [
+  "P2P Network Layer",
+  "LevelDB Data Store",
+  "Bytomd Server",
+  "Config Manager",
+  "TxPool",
+  "RPC API Service"
+ ],
+ "entity_nodes": [
+  "P2P Network Layer",
+  "LevelDB Data Store",
+  "Bytomd Server",
+  "Config Manager",
+  "TxPool",
+  "RPC API Service"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Bytomd Server",
+   "Config Manager"
+  ],
+  [
+   "Bytomd Server",
+   "LevelDB Data Store"
+  ],
+  [
+   "Bytomd Server",
+   "RPC API Service"
+  ],
+  [
+   "Bytomd Server",
+   "TxPool"
+  ],
+  [
+   "RPC API Service",
+   "Bytomd Server"
+  ],
+  [
+   "RPC API Service",
+   "Config Manager"
+  ],
+  [
+   "RPC API Service",
+   "LevelDB Data Store"
+  ],
+  [
+   "RPC API Service",
+   "P2P Network Layer"
+  ],
+  [
+   "RPC API Service",
+   "TxPool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "P2P Network Layer": "P2P Network Layer",
+  "LevelDB Data Store": "LevelDB Data Store",
+  "Bytomd Server": "Bytomd Server",
+  "Config Manager": "Config Manager",
+  "TxPool": "TxPool",
+  "RPC API Service": "RPC API Service"
+ },
+ "notes": []
+}

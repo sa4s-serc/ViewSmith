@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Edge Layer",
+  "Cloud/Middleware Layer",
+  "External Systems",
+  "Edge Layer::WEMOS D1 Mini Pro",
+  "Edge Layer::Geiger Counter",
+  "Cloud/Middleware Layer::HiveMQ Broker",
+  "Cloud/Middleware Layer::Node-RED Service",
+  "Cloud/Middleware Layer::MySQL Database",
+  "External Systems::GMC Map Service",
+  "External Systems::Telegram Bot",
+  "External Systems::IFTTT Service"
+ ],
+ "entity_nodes": [
+  "Edge Layer::WEMOS D1 Mini Pro",
+  "Edge Layer::Geiger Counter",
+  "Cloud/Middleware Layer::HiveMQ Broker",
+  "Cloud/Middleware Layer::Node-RED Service",
+  "Cloud/Middleware Layer::MySQL Database",
+  "External Systems::GMC Map Service",
+  "External Systems::Telegram Bot",
+  "External Systems::IFTTT Service"
+ ],
+ "grouping_nodes": [
+  "Edge Layer",
+  "Cloud/Middleware Layer",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Cloud/Middleware Layer::HiveMQ Broker",
+   "Cloud/Middleware Layer::Node-RED Service"
+  ],
+  [
+   "Cloud/Middleware Layer::Node-RED Service",
+   "Cloud/Middleware Layer::MySQL Database"
+  ],
+  [
+   "Cloud/Middleware Layer::Node-RED Service",
+   "External Systems::GMC Map Service"
+  ],
+  [
+   "Cloud/Middleware Layer::Node-RED Service",
+   "External Systems::IFTTT Service"
+  ],
+  [
+   "Cloud/Middleware Layer::Node-RED Service",
+   "External Systems::Telegram Bot"
+  ],
+  [
+   "Edge Layer::Geiger Counter",
+   "Edge Layer::WEMOS D1 Mini Pro"
+  ],
+  [
+   "Edge Layer::WEMOS D1 Mini Pro",
+   "Cloud/Middleware Layer::HiveMQ Broker"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Edge Layer": "Edge Layer",
+  "Cloud/Middleware Layer": "Cloud/Middleware Layer",
+  "External Systems": "External Systems",
+  "Edge Layer::WEMOS D1 Mini Pro": "WEMOS D1 Mini Pro",
+  "Edge Layer::Geiger Counter": "Geiger Counter",
+  "Cloud/Middleware Layer::HiveMQ Broker": "HiveMQ Broker",
+  "Cloud/Middleware Layer::Node-RED Service": "Node-RED Service",
+  "Cloud/Middleware Layer::MySQL Database": "MySQL Database",
+  "External Systems::GMC Map Service": "GMC Map Service",
+  "External Systems::Telegram Bot": "Telegram Bot",
+  "External Systems::IFTTT Service": "IFTTT Service"
+ },
+ "notes": []
+}

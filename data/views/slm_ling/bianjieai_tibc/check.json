@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 16,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Non-Fungible Token Transfer: no connections and no files",
+  "drop Packet Acknowledgement: more than 16 components",
+  "drop Relayer Algorithms: more than 16 components",
+  "drop Ethereum Client: more than 16 components",
+  "drop NFT Transfer App: more than 16 components",
+  "drop TIBC/TAO: empty group",
+  "drop TIBC/APP: empty group",
+  "drop Application Layer: empty group"
+ ],
+ "tidy": [
+  "V2 budget (24 arrows for 16 nodes): dropped 'Tendermint Client' -implements-> 'Client Implementations'",
+  "V2 budget (24 arrows for 16 nodes): dropped 'BSC Client' -implements-> 'Client Implementations'"
+ ]
+}

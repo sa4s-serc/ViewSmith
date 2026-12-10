@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "TIBC Protocol Layer",
+  "Client Subsystem",
+  "Relayer Subsystem",
+  "Application Subsystem",
+  "TIBC Protocol Layer::Core Layer",
+  "IBC Protocol",
+  "Client Subsystem::Client Layer",
+  "Client Subsystem::Client Store",
+  "Client Subsystem::Client Semantics Layer",
+  "Relayer Subsystem::Relayer Layer",
+  "Application Subsystem::Application Layer"
+ ],
+ "entity_nodes": [
+  "TIBC Protocol Layer::Core Layer",
+  "IBC Protocol",
+  "Client Subsystem::Client Layer",
+  "Client Subsystem::Client Store",
+  "Client Subsystem::Client Semantics Layer",
+  "Relayer Subsystem::Relayer Layer",
+  "Application Subsystem::Application Layer"
+ ],
+ "grouping_nodes": [
+  "TIBC Protocol Layer",
+  "Client Subsystem",
+  "Relayer Subsystem",
+  "Application Subsystem"
+ ],
+ "edges": [
+  [
+   "Application Subsystem::Application Layer",
+   "Relayer Subsystem::Relayer Layer"
+  ],
+  [
+   "Client Subsystem::Client Layer",
+   "Client Subsystem::Client Store"
+  ],
+  [
+   "Client Subsystem::Client Semantics Layer",
+   "Application Subsystem::Application Layer"
+  ],
+  [
+   "Client Subsystem::Client Semantics Layer",
+   "Client Subsystem::Client Layer"
+  ],
+  [
+   "Relayer Subsystem::Relayer Layer",
+   "Client Subsystem::Client Semantics Layer"
+  ],
+  [
+   "Relayer Subsystem::Relayer Layer",
+   "TIBC Protocol Layer"
+  ],
+  [
+   "TIBC Protocol Layer",
+   "Client Subsystem::Client Semantics Layer"
+  ],
+  [
+   "TIBC Protocol Layer",
+   "IBC Protocol"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "TIBC Protocol Layer": "TIBC Protocol Layer",
+  "Client Subsystem": "Client Subsystem",
+  "Relayer Subsystem": "Relayer Subsystem",
+  "Application Subsystem": "Application Subsystem",
+  "TIBC Protocol Layer::Core Layer": "Core Layer",
+  "IBC Protocol": "IBC Protocol",
+  "Client Subsystem::Client Layer": "Client Layer",
+  "Client Subsystem::Client Store": "Client Store",
+  "Client Subsystem::Client Semantics Layer": "Client Semantics Layer",
+  "Relayer Subsystem::Relayer Layer": "Relayer Layer",
+  "Application Subsystem::Application Layer": "Application Layer"
+ },
+ "notes": []
+}

@@ -1,0 +1,304 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Waze Data Process",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Data Processing Queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Waze Data API",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Lambda Functions",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Deserialization Helpers",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Event Queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Query Builder",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 18,
+   "key": "c18",
+   "name": "Deserialization Errors",
+   "kind": "class",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 13,
+   "kind": "uses",
+   "label": "ingests raw CCP files from S3",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "kind": "uses",
+   "label": "dispatches work",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "invokes processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "kind": "uses",
+   "label": "provides processing logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "kind": "uses",
+   "label": "uses query building",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 4,
+   "kind": "uses",
+   "label": "builds SQL queries",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "stores processed records",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "stores processed data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "provides processing logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "kind": "uses",
+   "label": "depends on",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 18,
+   "kind": "uses",
+   "label": "handles errors",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 14,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 13,
+   "label": "ingests raw CCP files from S3"
+  },
+  {
+   "from": 13,
+   "to": 2,
+   "label": "dispatches work"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "invokes processing"
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "label": "provides processing logic"
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "label": "uses query building"
+  },
+  {
+   "from": 14,
+   "to": 4,
+   "label": "builds SQL queries"
+  },
+  {
+   "from": 14,
+   "to": 1,
+   "label": "imports"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "stores processed records"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "stores processed data"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "provides processing logic"
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "label": "depends on"
+  },
+  {
+   "from": 1,
+   "to": 13,
+   "label": "uses async operations"
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "label": "imports"
+  },
+  {
+   "from": 12,
+   "to": 18,
+   "label": "handles errors"
+  }
+ ]
+}

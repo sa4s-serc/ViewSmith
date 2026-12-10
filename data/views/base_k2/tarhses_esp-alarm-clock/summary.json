@@ -1,0 +1,34 @@
+{
+ "summary": "# ESP Alarm Clock — Repository Analysis Report\n\n## Overview\n\nThe ESP Alarm Clock is an embedded alarm clock firmware for the ESP32 (LilyGO T5 V2.3.1), built with the ESP-IDF v4.3.2. It combines a 2.13\" e-paper display, two potentiometers for setting the alarm time, Wi-Fi-based time synchronization, random audio playback from an SD card, and a multi-threaded RTOS event-driven architecture. All source is small and self-contained in `main/`.\n\n## Core Functionalities\n\n- **Alarm scheduling**: Triggers at a user-set time; a 5-minute snooze is initiated by holding the stop button.\n- **Time setting**: Two potentiometers control hours and minutes.\n- **Wi-Fi time sync**: NTP-based updates with automatic Wi-Fi reconnection; timezone is configurable via `config.json` on the SD card.\n- **Random ringings**: Plays random 8-bit PCM audio files (44100 Hz sample rate) from the SD card's `ringings/` folder via an I2S DAC.\n- **Display**: 2.13\" e-paper screen shows the current time, set alarm time, bell icon (alarm state), and Wi-Fi icon (connection state).\n- **Calibration**: Button-driven procedure records min/max potentiometer readings and persists them to NVS (non-volatile storage).\n- **Configuration**: JSON file at `/sdcard/config.json` holds Wi-Fi credentials, NTP server, and timezone.\n\n## Important Files and Their Roles\n\n| File | Role |\n|------|------|\n| `main/main.c` | Application entry point (`app_main`); initializes and starts every subsystem and its tasks |\n| `main/alarm.c/.h` | Core alarm logic: event registration, alarm/clock task, button/switch tasks, 5-minute snooze computation |\n| `main/display.c/.h` | Two-task display system: control task processes events → render task draws the e-paper image |\n| `main/epd.c/.h` | Low-level e-paper controller (hard-coded SPI protocol, GPIO bit-banged) |\n| `main/pot.c/.h` | Potentiometer reading task, calibration task, NVS-backed calibration persistence |\n| `main/network.c/.h` | Wi-Fi + NTP init, JSON config loading, auto-reconnect, event posts for display |\n| `main/sound.c/.h` | I2S DAC ring sound player with random SD-card selection |\n| `main/storage.c/.h` | FS utilities: open/read/list/concat, FAT mounting, NVS init |\n| `main/mathx.c/.h` | Utility math helpers (`div_ceil`, `clamp`, `min`, `max`) |\n| `main/config.h` | Pin mappings, mount points, ADC channels, paths |\n| `images.c/.h` | Auto-generated monochrome bitmap assets (digits, bell, Wi-Fi icons) |\n| `scripts/encode_images.py` | Generator: converts PNGs to `image_t` arrays in `images.c` |\n| `docs/circuits.cddx` | Circuit diagram (Circuit-diagram-XML format) |\n| `sdkconfig` | ESP-IDF build configuration |\n\n## Architecture\n\n**Event-driven, modular subsystems.** Each concern is a separate module (`alarm`, `display`, `network`, `pot`, `sound`) communicating exclusively through ESP-IDF `esp_event` events — no shared mutable state between subsystems.\n\n**Task-per-concern design.** `main.c` spawns one task per subsystem:\n- `alarm_main` (clock ticking, alarm match, snooze delay)\n- `alarm_button` / `alarm_switch` (ISR-driven input capture)\n- `display_control` / `display_render`\n- `pot_reading` / `pot_calibration`\n- `sound`\n\n**Queue separation within alarm module.** Three distinct queues (`alarm_queue`, `button_queue`) plus a binary semaphore coordinate the input tasks, main task, and `alarm_changed_handler`.\n\n**Display status model.** The control task accumulates a `screen_status_t` struct and refreshes the render queue only when the 100ms debounce window is empty — effectively an event coalescing mechanism.\n\n**Two display coordinate systems.** The render task builds a virtual 122×250 image for the e-paper's native resolution, while `draw_clock` uses special `-1` y-coordinate handling to vertically center the large clock (which can overflow the small 122px-wide panel).\n\n## Notable Design Patterns\n\n- **Observer/event bus** (`ESP_EVENT_DEFINE_BASE` + `esp_event_post`/`esp_event_handler_instance_register`)\n- **Producer–consumer queues** with bounded sizes and `xQueueOverwrite` for latest-wins semantics on config/calibration data\n- **ISR → task notification** pattern (GPIOs feed `vTaskNotifyGiveFromISR` into tasks)\n- **State machine via event posts** — e.g., sound runs as a single loop driven by `ALARM_EVENT_STARTED`/`ALARM_EVENT_STOPPED`\n- **Data-driven asset pipeline** — display bitmaps generated from PNG sources, embedded as C arrays (format verified by the Python script)\n- **Defensive NVS handling** — `nvs_flash_init` failure path erases and retries, with in-memory default fallback\n\n## Key Observations & Risks\n\n1. **Half-duplex bit-bang e-paper**: `epd.c` uses manual GPIO bit-banged SPI with hard-coded commands, deliberately avoiding the hardware SPI controller (flagged by a TODO).\n2. **Likely display coordinate bug**: the alarm clock is drawn at `x = 8, y = 214` (lower half), while the current-time clock is centered in the upper half.\n3. **Potentiometer change detection**: `pot.c` compares against `|Δ| > 0.02` rather than using an absolute threshold.\n4. **Sound quality**: Raw 8-bit signed PCM through `i2s_write_expand` with 16-bit output; audio fidelity depends entirely on the SD card ringing files.\n5. **Partial file reads**: `storage.c`'s `read_file_into` reads up to `size` bytes but may return fewer; callers should be aware of the semantics.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 51129,
+ "completion_tokens": 2701,
+ "calls": 2,
+ "seconds": 8530.42,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "nodes": [
+  "client",
+  "lambda",
+  "data",
+  "external",
+  "Leaderboard API (API Gateway)",
+  "client::Retweet Leaderboard UI",
+  "client::User",
+  "lambda::GetLeaderboard Lambda",
+  "lambda::TweetProcessor Lambda",
+  "data::Leaderboard (DynamoDB)",
+  "external::aws-serverless-twitter-event-source"
+ ],
+ "entity_nodes": [
+  "Leaderboard API (API Gateway)",
+  "client::Retweet Leaderboard UI",
+  "client::User",
+  "lambda::GetLeaderboard Lambda",
+  "lambda::TweetProcessor Lambda",
+  "data::Leaderboard (DynamoDB)",
+  "external::aws-serverless-twitter-event-source"
+ ],
+ "grouping_nodes": [
+  "client",
+  "lambda",
+  "data",
+  "external"
+ ],
+ "edges": [
+  [
+   "Leaderboard API (API Gateway)",
+   "lambda::GetLeaderboard Lambda"
+  ],
+  [
+   "client::Retweet Leaderboard UI",
+   "Leaderboard API (API Gateway)"
+  ],
+  [
+   "client::User",
+   "client::Retweet Leaderboard UI"
+  ],
+  [
+   "external::aws-serverless-twitter-event-source",
+   "lambda::TweetProcessor Lambda"
+  ],
+  [
+   "lambda::GetLeaderboard Lambda",
+   "data::Leaderboard (DynamoDB)"
+  ],
+  [
+   "lambda::TweetProcessor Lambda",
+   "data::Leaderboard (DynamoDB)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "lambda": "lambda",
+  "data": "data",
+  "external": "external",
+  "Leaderboard API (API Gateway)": "Leaderboard API (API Gateway)",
+  "client::Retweet Leaderboard UI": "Retweet Leaderboard UI",
+  "client::User": "User",
+  "lambda::GetLeaderboard Lambda": "GetLeaderboard Lambda",
+  "lambda::TweetProcessor Lambda": "TweetProcessor Lambda",
+  "data::Leaderboard (DynamoDB)": "Leaderboard (DynamoDB)",
+  "external::aws-serverless-twitter-event-source": "aws-serverless-twitter-event-source"
+ },
+ "notes": []
+}

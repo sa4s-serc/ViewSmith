@@ -1,0 +1,32 @@
+# View specification
+Repository Name: {repository}
+Concern: {Concern}
+Behavior: {Behavior}
+Granularity: {Granularity}
+Components Nature: {Components Nature}
+Connectors Nature: {Connectors Nature}
+QAs: {QAs}
+Architecture Scope: {Architecture Scope}
+Architectural Notation: {Architectural Notation}
+Architectural Styles: {Architectural Styles}
+Shapes: {Shapes}
+Colored?: {Colored?}
+Connectors Direction: {Connectors Direction}
+Legend?: {Legend?}
+Nested Components?: {Nested Components?}
+Explicit Ports/Interfaces?: {Explicit Ports/Interfaces?}
+Explicit Connectors?: {Explicit Connectors?}
+
+# Components of the view
+- {component} ({type}): {responsibility}
+
+# Code links found between their parts
+- {component} {link kind} {component} ({n} files)   [the 40 most frequent code links]
+
+# Documentation (README excerpt)
+{README excerpt, first 600 words}
+
+This view is static: connections are dependencies or uses, without order.
+[for a dynamic view instead:] This view shows behaviour: also decide the order of the connections as the numbered steps of the main scenario.
+
+First think briefly, in plain text and at most 200 words: how do these components work together, which connections does this view need, and what supports each (a code link above, or the documentation)? Every component should take part in at least one connection that the code links or the documentation support; a component with none does not belong in the view.

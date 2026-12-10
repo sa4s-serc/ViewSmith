@@ -1,0 +1,72 @@
+{
+ "key": "alfredcs_immersion_day_labs",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 41,
+ "summary_chunks": 267,
+ "summary_adapted": [
+  "41 chunks of 50000 words split into 267 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 275,
+ "summary_seconds": 46773.258,
+ "summary_prompt_tokens": 9164494,
+ "summary_completion_tokens": 393287,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 8797.453,
+ "codegen_prompt_tokens": 63063,
+ "codegen_completion_tokens": 4308,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_1.py\", line 83\n    S3_Offline &<-- \"Offline\" --> SageMakerTraining\n                ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19920,
+   "completion_tokens": 1583,
+   "seconds": 3250.944
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_2.py\", line 81\n    SageMakerNotebook <--> SageMakerPipeline\n                        ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21631,
+   "completion_tokens": 1470,
+   "seconds": 2851.516
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_3.py\", line 92\n    SageMakerNotebook <--> SageMakerPipeline\n                        ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21512,
+   "completion_tokens": 1255,
+   "seconds": 2694.993
+  }
+ ]
+}

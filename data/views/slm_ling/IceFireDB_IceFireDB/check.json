@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 5,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": false
+ },
+ "fixes": [],
+ "tidy": [
+  "V2 budget (8 arrows for 5 nodes): dropped 'NoSQL Driver Layer' -132 files import-> 'Protocol Layer'",
+  "V2 budget (8 arrows for 5 nodes): dropped 'Protocol Layer' -5 files import-> 'Storage Layer'",
+  "V2 budget (8 arrows for 5 nodes): dropped 'Network Layer' -P2P network construction-> 'NoSQL Driver Layer'",
+  "V2 budget (8 arrows for 5 nodes): dropped 'Storage Layer' -Storage driver abstraction-> 'NoSQL Driver Layer'",
+  "V2 budget (8 arrows for 5 nodes): dropped 'External Systems' -Redis, MinIO, Prometheus-> 'Storage Layer'",
+  "V2 budget (8 arrows for 5 nodes): dropped 'External Systems' -Redis, MinIO, Prometheus-> 'Protocol Layer'"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "External Users",
+  "Media Stream Data",
+  "House Region::Internet Router",
+  "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server",
+  "House Region::NAS subnet::NAS Server::NAS Storage Volume",
+  "Generic Firewall",
+  "House Region",
+  "House Region::NAS subnet",
+  "House Region::NAS subnet::NAS Server",
+  "House Region::NAS subnet::NAS Server::Container pool"
+ ],
+ "entity_nodes": [
+  "External Users",
+  "Media Stream Data",
+  "House Region::Internet Router",
+  "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server",
+  "House Region::NAS subnet::NAS Server::NAS Storage Volume",
+  "Generic Firewall"
+ ],
+ "grouping_nodes": [
+  "House Region",
+  "House Region::NAS subnet",
+  "House Region::NAS subnet::NAS Server",
+  "House Region::NAS subnet::NAS Server::Container pool"
+ ],
+ "edges": [
+  [
+   "External Users",
+   "House Region::Internet Router"
+  ],
+  [
+   "House Region::Internet Router",
+   "External Users"
+  ],
+  [
+   "House Region::Internet Router",
+   "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server"
+  ],
+  [
+   "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server",
+   "House Region::NAS subnet::NAS Server::NAS Storage Volume"
+  ],
+  [
+   "Media Stream Data",
+   "External Users"
+  ],
+  [
+   "Media Stream Data",
+   "House Region::Internet Router"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Users": "External Users",
+  "Media Stream Data": "Media Stream Data",
+  "House Region::Internet Router": "Internet Router",
+  "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server": "Download Queue API Server",
+  "House Region::NAS subnet::NAS Server::NAS Storage Volume": "NAS Storage Volume",
+  "Generic Firewall": "Generic Firewall",
+  "House Region": "House Region",
+  "House Region::NAS subnet": "NAS subnet",
+  "House Region::NAS subnet::NAS Server": "NAS Server",
+  "House Region::NAS subnet::NAS Server::Container pool": "Container pool"
+ },
+ "notes": []
+}

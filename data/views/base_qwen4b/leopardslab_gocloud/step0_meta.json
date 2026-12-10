@@ -1,0 +1,71 @@
+{
+ "key": "leopardslab_gocloud",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 8,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 8 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 9,
+ "summary_seconds": 9244.756,
+ "summary_prompt_tokens": 284477,
+ "summary_completion_tokens": 16367,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1659.505,
+ "codegen_prompt_tokens": 64031,
+ "codegen_completion_tokens": 4137,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leopardslab_gocloud/attempt_1.py\", line 1, in <module>\n    from diagrams.cloud.generic import Cloud\nModuleNotFoundError: No module named 'diagrams.cloud'\n",
+   "prompt_tokens": 20360,
+   "completion_tokens": 1214,
+   "seconds": 468.567
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leopardslab_gocloud/attempt_2.py\", line 1, in <module>\n    from diagrams.cloud.aws import EC2, ECS, DynamoDB, RDS, Lambda, Route53, EBS\nModuleNotFoundError: No module named 'diagrams.cloud'\n",
+   "prompt_tokens": 21707,
+   "completion_tokens": 1452,
+   "seconds": 517.191
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/leopardslab_gocloud/attempt_3.py\", line 1, in <module>\n    from diagrams.cloud.aws import EC2, ECS, DynamoDB, RDS, Lambda, Route53, EBS\nModuleNotFoundError: No module named 'diagrams.cloud'\n",
+   "prompt_tokens": 21964,
+   "completion_tokens": 1471,
+   "seconds": 673.747
+  }
+ ]
+}

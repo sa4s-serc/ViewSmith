@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Frontend (Event Reception)",
+  "Message Queue",
+  "Backend (Data Processing)",
+  "Deployment",
+  "Frontend (Event Reception)::Go Frontend",
+  "Frontend (Event Reception)::Prometheus Metrics",
+  "Message Queue::Google Pub/Sub",
+  "Backend (Data Processing)::Java Dataflow",
+  "Backend (Data Processing)::GCS Schema Storage",
+  "Backend (Data Processing)::BigQuery Tables",
+  "Deployment::Kubernetes",
+  "Deployment::Container Registry"
+ ],
+ "entity_nodes": [
+  "Frontend (Event Reception)::Go Frontend",
+  "Frontend (Event Reception)::Prometheus Metrics",
+  "Message Queue::Google Pub/Sub",
+  "Backend (Data Processing)::Java Dataflow",
+  "Backend (Data Processing)::GCS Schema Storage",
+  "Backend (Data Processing)::BigQuery Tables",
+  "Deployment::Kubernetes",
+  "Deployment::Container Registry"
+ ],
+ "grouping_nodes": [
+  "Frontend (Event Reception)",
+  "Message Queue",
+  "Backend (Data Processing)",
+  "Deployment"
+ ],
+ "edges": [
+  [
+   "Backend (Data Processing)::GCS Schema Storage",
+   "Backend (Data Processing)::Java Dataflow"
+  ],
+  [
+   "Backend (Data Processing)::Java Dataflow",
+   "Backend (Data Processing)::BigQuery Tables"
+  ],
+  [
+   "Frontend (Event Reception)::Go Frontend",
+   "Message Queue::Google Pub/Sub"
+  ],
+  [
+   "Message Queue::Google Pub/Sub",
+   "Backend (Data Processing)::Java Dataflow"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Deployment::Container Registry",
+   "Deployment::Kubernetes"
+  ],
+  [
+   "Frontend (Event Reception)::Go Frontend",
+   "Frontend (Event Reception)::Prometheus Metrics"
+  ]
+ ],
+ "labels": {
+  "Frontend (Event Reception)": "Frontend (Event Reception)",
+  "Message Queue": "Message Queue",
+  "Backend (Data Processing)": "Backend (Data Processing)",
+  "Deployment": "Deployment",
+  "Frontend (Event Reception)::Go Frontend": "Go Frontend",
+  "Frontend (Event Reception)::Prometheus Metrics": "Prometheus Metrics",
+  "Message Queue::Google Pub/Sub": "Google Pub/Sub",
+  "Backend (Data Processing)::Java Dataflow": "Java Dataflow",
+  "Backend (Data Processing)::GCS Schema Storage": "GCS Schema Storage",
+  "Backend (Data Processing)::BigQuery Tables": "BigQuery Tables",
+  "Deployment::Kubernetes": "Kubernetes",
+  "Deployment::Container Registry": "Container Registry"
+ },
+ "notes": []
+}

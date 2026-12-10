@@ -1,0 +1,33 @@
+{
+ "summary": "# NASA cFS Repository Summary\n\n## Overview\n\nThe **nasa_cFS** repository is the foundational bundle of the NASA Core Flight System (cFS), a generic flight software architecture designed for flagship spacecraft, human spacecraft, cubesats, and Raspberry Pi. It serves as a monorepo containing interoperable submodules and tools that collectively form the cFS ecosystem.\n\n---\n\n## Key Components\n\n### Core Framework\nThe cFS framework is built around three core components:\n- **cFE (Core Flight Executable)**: The flight software running on embedded targets (e.g., cpu1).\n- **OSAL (Operating System Abstraction Layer)**: Provides OS services including task management, inter-process communication (IPC), and more.\n- **PSP (Platform Support Package)**: Hardware abstraction layer supplying platform-specific runtime.\n\n### Submodules\nThe repository is organized into the following submodules:\n- **Apps**: `ci_lab`, `sample_app`, `sch_lab`, `to_lab` — experimental/educational applications enabling users to build, execute, receive commands, and send telemetry.\n- **Libs**: `sample_lib` — a shared library used by the sample applications.\n- **Tools**: `elf2cfetbl`, `tblCRCTool`, `cFS-GroundSystem`, and build tools such as `CFE` (CFE build tools).\n\n### cFS-GroundSystem\nThis is a ground system tool that provides command-line interfaces for sending commands and receiving telemetry over a network. It is a key utility for mission operations and testing.\n\n---\n\n## File Roles\n\n| File | Purpose |\n|------|---------|\n| `README.md` | Project overview, build/run instructions, and contact information |\n| `LICENSE` | Apache 2.0 license |\n| `CITATION.cff` | Citation metadata |\n| `CODE_OF_CONDUCT.md` | Contributor behavior standards (Contributor Covenant) |\n| `CONTRIBUTING.md` | Step-by-step contribution guide |\n| `CMakeLists.txt` | Host-side tool build pipeline |\n| `cfe/cmake/Makefile.sample` | CFE build configuration template |\n| `cfe/cmake/sample_defs/` | Sample build configuration files used by apps |\n| `.gitmodules` | Git submodules configuration (cFE, OSAL, PSP, apps, tools) |\n| `.clang-format` | C++ code formatting rules |\n| `.lgtm.yml` | LGTM queries and CodeQL CI configuration |\n| `.github/workflows/` | GitHub Actions CI pipelines (build, test, codeQL, format, static analysis, deploy) |\n| `.github/ISSUE_TEMPLATE/` | Bug report and feature request templates |\n| `.github/scripts/` | Helper scripts (common test Makefile, CCB agenda, cppcheck XML processing) |\n\n---\n\n## Architecture\n\n### Modular Structure\nThe codebase follows a modular monorepo pattern with a clear separation of concerns:\n- `cfe` — framework\n- `osal` — OS abstraction layer\n- `psp` — platform support package\n- `apps` — lab applications and utilities\n- `libs` — shared libraries\n- `tools` — build and ground system utilities\n\n### Build System\n- **CMake-based** build system supporting multiple targets and platforms.\n- **Test infrastructure**: Uses `make prep` for configuration, `make` for building, and `make test` for executable unit tests.\n- **RTEMS**: Built as a bare-metal simulation target using QEMU for embedded testing.\n- **Build target configuration**: Apps are added to a `targets.cmake` file.\n\n### CI/CD Pipeline\n- **Build, Test, and Run**: Automated builds on native Linux (ARM simulation), RTEMS (4.11 and 5), and deprecated configurations.\n- **CodeQL**: Static analysis for vulnerability detection using a customized query set.\n- **Cppcheck**: Static checks with MISRA configuration, generating SARIF output for reporting.\n- **Format Check**: Enforced via Clang format using GitHub Actions.\n- **Unit Tests and Coverage**: Tests are run with `lcov`, `ctest`, and a custom coverage threshold script.\n\n### Ground System\nThe cFS-GroundSystem provides network-based command and telemetry interfaces (command-line only), serving as the primary user-facing utility for mission operations.\n\n### Design Patterns\n- **Modular Monolith**: A monorepo with well-defined submodules.\n- **C/C++ with CMake**: Core logic is C++ with CMake for build configuration.\n- **CI/CD**: Infrastructure-as-code using GitHub Actions with reusable workflows.\n- **Extensible**: The framework supports custom applications, with sample apps as starting points.\n\n---\n\n## Notable Observations\n\n- **Lab Apps**: The \"lab\" apps are intended as examples only and allow users to exercise the cFS framework without requiring a mission-critical system.\n- **Historical Code**: The repository references legacy repositories (SourceForge, etc.) in release notes, and some legacy features remain in the codebase.\n- **Testing**: Extensive automated testing is supported, including unit tests, functional tests, and coverage analysis.\n- **Security**: A comprehensive security policy is in place, including CodeQL analysis, static analysis, and fuzz testing.\n- **Documentation**: User guides for `cFE` and `OSAL` are deployed to GitHub Pages (`gh-pages`).\n\n---\n\n## Summary\n\nThe nasa_cFS repository is a foundational piece of the NASA cFS ecosystem. It provides the core framework, build tools, testing infrastructure, and ground system utilities needed for flight software development across multiple platforms and targets. Its modular architecture, comprehensive CI/CD pipeline, and strong security posture make it a robust foundation for both research and operational flight software.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 32801,
+ "completion_tokens": 2559,
+ "calls": 2,
+ "seconds": 582.167,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

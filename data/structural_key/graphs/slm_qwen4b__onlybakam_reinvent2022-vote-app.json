@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "External Environment",
+  "Infrastructure Layer",
+  "API Gateway Layer",
+  "Application Logic Layer",
+  "Data & Messaging Layer",
+  "Actors",
+  "External Environment::AWS Account",
+  "Infrastructure Layer::CDK Infrastructure Stack",
+  "API Gateway Layer::AppSync GraphQL API",
+  "Application Logic Layer::Next.js Client",
+  "Application Logic Layer::ReinventDemoAPI Resolver",
+  "Data & Messaging Layer::Amazon SNS Topic",
+  "Data & Messaging Layer::DynamoDB",
+  "Actors::Voters (BR, CM)"
+ ],
+ "entity_nodes": [
+  "External Environment::AWS Account",
+  "Infrastructure Layer::CDK Infrastructure Stack",
+  "API Gateway Layer::AppSync GraphQL API",
+  "Application Logic Layer::Next.js Client",
+  "Application Logic Layer::ReinventDemoAPI Resolver",
+  "Data & Messaging Layer::Amazon SNS Topic",
+  "Data & Messaging Layer::DynamoDB",
+  "Actors::Voters (BR, CM)"
+ ],
+ "grouping_nodes": [
+  "External Environment",
+  "Infrastructure Layer",
+  "API Gateway Layer",
+  "Application Logic Layer",
+  "Data & Messaging Layer",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "API Gateway Layer::AppSync GraphQL API",
+   "Application Logic Layer::ReinventDemoAPI Resolver"
+  ],
+  [
+   "Actors::Voters (BR, CM)",
+   "Application Logic Layer::Next.js Client"
+  ],
+  [
+   "Application Logic Layer::Next.js Client",
+   "API Gateway Layer::AppSync GraphQL API"
+  ],
+  [
+   "Application Logic Layer::ReinventDemoAPI Resolver",
+   "Data & Messaging Layer::Amazon SNS Topic"
+  ],
+  [
+   "Application Logic Layer::ReinventDemoAPI Resolver",
+   "Data & Messaging Layer::DynamoDB"
+  ],
+  [
+   "Infrastructure Layer::CDK Infrastructure Stack",
+   "API Gateway Layer::AppSync GraphQL API"
+  ],
+  [
+   "Infrastructure Layer::CDK Infrastructure Stack",
+   "Application Logic Layer::ReinventDemoAPI Resolver"
+  ],
+  [
+   "Infrastructure Layer::CDK Infrastructure Stack",
+   "Data & Messaging Layer::Amazon SNS Topic"
+  ],
+  [
+   "Infrastructure Layer::CDK Infrastructure Stack",
+   "External Environment::AWS Account"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Environment": "External Environment",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "API Gateway Layer": "API Gateway Layer",
+  "Application Logic Layer": "Application Logic Layer",
+  "Data & Messaging Layer": "Data & Messaging Layer",
+  "Actors": "Actors",
+  "External Environment::AWS Account": "AWS Account",
+  "Infrastructure Layer::CDK Infrastructure Stack": "CDK Infrastructure Stack",
+  "API Gateway Layer::AppSync GraphQL API": "AppSync GraphQL API",
+  "Application Logic Layer::Next.js Client": "Next.js Client",
+  "Application Logic Layer::ReinventDemoAPI Resolver": "ReinventDemoAPI Resolver",
+  "Data & Messaging Layer::Amazon SNS Topic": "Amazon SNS Topic",
+  "Data & Messaging Layer::DynamoDB": "DynamoDB",
+  "Actors::Voters (BR, CM)": "Voters (BR, CM)"
+ },
+ "notes": []
+}

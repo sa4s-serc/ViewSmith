@@ -1,0 +1,71 @@
+{
+ "key": "batatero_arquiteturaPHP00",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 14,
+ "summary_chunks": 38,
+ "summary_adapted": [
+  "14 chunks of 50000 words split into 38 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 39,
+ "summary_seconds": 19678.026,
+ "summary_prompt_tokens": 1710752,
+ "summary_completion_tokens": 56429,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3157.563,
+ "codegen_prompt_tokens": 61927,
+ "codegen_completion_tokens": 1940,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/batatero_arquiteturaPHP00/attempt_1.py\", line 15\n    with Cluster(\"Infrastructure (Linux/Apache)\":\n                                                ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20117,
+   "completion_tokens": 631,
+   "seconds": 1180.957
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/batatero_arquiteturaPHP00/attempt_2.py\", line 4, in <module>\n    from diagrams.programming.framework import CodeIgniter\nImportError: cannot import name 'CodeIgniter' from 'diagrams.programming.framework' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/framework.py)\n",
+   "prompt_tokens": 20873,
+   "completion_tokens": 640,
+   "seconds": 1250.001
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/batatero_arquiteturaPHP00/attempt_3.py\", line 4, in <module>\n    from diagrams.programming.framework import Laravel, Django, Flask, Spring, NodeJS, RubyOnRails, Rails, Gin, Rest, FastAPI, FlaskRest, SpringBoot\nImportError: cannot import name 'NodeJS' from 'diagrams.programming.framework' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/framework.py)\n",
+   "prompt_tokens": 20937,
+   "completion_tokens": 669,
+   "seconds": 726.605
+  }
+ ]
+}

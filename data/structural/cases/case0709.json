@@ -1,0 +1,26 @@
+{
+ "view_context": "Repository Name: andersonkmi/credit-card-bindb-service-aws; Concern: control_flow; Behavior: dynamic; Granularity: high; Components Nature: APIs, DBs, functions; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: event-driven; Nested Components?: n",
+ "reference_entities": {
+  "r1": "S3 CSV input",
+  "r2": "CSV reader",
+  "r3": "SQS",
+  "r4": "Kinesis",
+  "r5": "bindb CONSUMER",
+  "r6": "Dynamo DB",
+  "r7": "[user icon]",
+  "r8": "[laptop icon]",
+  "r9": "API GW",
+  "r10": "API IMPL",
+  "r11": "Custom Auth",
+  "r12": "Dynamo DB Auth"
+ },
+ "generated_entities": {
+  "p1": "Event-Driven Pipeline: S3 Upload → Message Queue → Lambda Processing → DynamoDB → API Gateway",
+  "p2": "S3 CSV File Upload (CSV Processing Repo: sakura-csv-reader-aws-lambda)",
+  "p3": "SQS / Kinesis Message Queue (Decoupled buffering for async processing)",
+  "p4": "Lambda Consumer (Scala) (Repo: sakura-bindb-consumer-aws-lambda) Loads BindB info into persistent store",
+  "p5": "DynamoDB Persistent Storage (BindB records)",
+  "p6": "API Gateway External Access (Lambda functions + custom auth authorizer)",
+  "p7": "Cost Optimization: Replace DynamoDB reads with in-memory cache (ElastiCache/Memcached) API Gateway reads bins directly from cache"
+ }
+}

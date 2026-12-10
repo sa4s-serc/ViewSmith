@@ -1,0 +1,248 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "BalanceHelper",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "OracleAggregator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "TokenSpender",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "ProxyAdmin",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "OnChainPositionsLens",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "SyntheticAggregator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Unit Tests",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "price feed",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "derivative data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "spending permissions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "kind": "uses",
+   "label": "balance utility",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "kind": "uses",
+   "label": "upgrade management",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "position lens",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "upgrade",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "upgrade",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "kind": "uses",
+   "label": "upgrade",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "upgrade",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "upgrade",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 3,
+   "label": "price feed"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "derivative data"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "spending permissions"
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "label": "balance utility"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "label": "upgrade management"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "position lens"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "upgrade"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "upgrade"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "label": "upgrade"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "upgrade"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "upgrade"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "upgrade"
+  }
+ ]
+}

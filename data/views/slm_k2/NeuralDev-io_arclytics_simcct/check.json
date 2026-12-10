@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 13,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V2 budget (20 arrows for 13 nodes): dropped 'Arclytics Service' -Dependency-> 'SimCCT Service'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Celery Worker' -Task data-> 'MongoDB'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Celery Worker' -Task queue-> 'Redis'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Celery Worker' -Task processing-> 'Arclytics Service'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Celery Worker' -Task results-> 'Client (React SPA)'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'APM Server (Elastic APM)' -APM instrumentation-> 'Arclytics Service'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'APM Server (Elastic APM)' -Monitoring-> 'API Gateway (nginx)'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'APM Server (Elastic APM)' -APM data-> 'Elasticsearch'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'APM Server (Elastic APM)' -APM data-> 'MongoDB'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'APM Server (Elastic APM)' -APM data-> 'Redis'"
+ ]
+}

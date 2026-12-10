@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "A dense fan of ~20 generic 'uses'/'imports' edges from two nodes produces heavy crossing and makes the flow hard to follow; there is no user entry point and qdrant appears three times (Storage, Docker Container, Database), which is ambiguous."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Data preloader, health check, chatbot service and Qdrant are present, but the User, Chainlit/FastAPI frontend-backend labeling, ports 8000/6333, the 'Starting Services' grouping, the health-check -> preloader -> vector DB startup order and the ETL steps are missing. Many extra nodes (Locust, Message Broker, Feedback Database, Images, Agent Utils, OpenAI API) are added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Node styling is uniform, but the structure does not match the ground truth: the health check points to the chatbot rather than the preloader, the chatbot has no link to the vector DB, and the sequential startup pipeline is replaced by a flat dependency fan-out."
+  }
+}

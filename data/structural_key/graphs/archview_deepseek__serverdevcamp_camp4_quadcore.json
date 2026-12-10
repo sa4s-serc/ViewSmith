@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "API Gateway Layer",
+  "Authentication Service",
+  "Data Pipeline",
+  "Data Processing",
+  "Data Storage",
+  "User Activity",
+  "React Frontend",
+  "API Gateway Layer::APIGateway",
+  "API Gateway Layer::AuthFront",
+  "Authentication Service::AuthServer",
+  "Authentication Service::Redis",
+  "Data Pipeline::Kafka",
+  "Data Pipeline::DataPipeline",
+  "Data Processing::Spark",
+  "Data Processing::DataProcessing",
+  "Data Storage::Cassandra",
+  "Data Storage::DataSending",
+  "User Activity::UserActivity",
+  "User Activity::UserDB",
+  "Twitter API"
+ ],
+ "entity_nodes": [
+  "React Frontend",
+  "API Gateway Layer::APIGateway",
+  "API Gateway Layer::AuthFront",
+  "Authentication Service::AuthServer",
+  "Authentication Service::Redis",
+  "Data Pipeline::Kafka",
+  "Data Pipeline::DataPipeline",
+  "Data Processing::Spark",
+  "Data Processing::DataProcessing",
+  "Data Storage::Cassandra",
+  "Data Storage::DataSending",
+  "User Activity::UserActivity",
+  "User Activity::UserDB",
+  "Twitter API"
+ ],
+ "grouping_nodes": [
+  "API Gateway Layer",
+  "Authentication Service",
+  "Data Pipeline",
+  "Data Processing",
+  "Data Storage",
+  "User Activity"
+ ],
+ "edges": [
+  [
+   "API Gateway Layer::APIGateway",
+   "API Gateway Layer::AuthFront"
+  ],
+  [
+   "API Gateway Layer::APIGateway",
+   "Data Storage::DataSending"
+  ],
+  [
+   "API Gateway Layer::APIGateway",
+   "User Activity::UserActivity"
+  ],
+  [
+   "API Gateway Layer::AuthFront",
+   "Authentication Service::AuthServer"
+  ],
+  [
+   "Authentication Service::AuthServer",
+   "Authentication Service::Redis"
+  ],
+  [
+   "Data Pipeline::DataPipeline",
+   "Data Processing::Spark"
+  ],
+  [
+   "Data Pipeline::Kafka",
+   "Data Pipeline::DataPipeline"
+  ],
+  [
+   "Data Processing::DataProcessing",
+   "Data Storage::Cassandra"
+  ],
+  [
+   "Data Processing::Spark",
+   "Data Processing::DataProcessing"
+  ],
+  [
+   "Data Storage::DataSending",
+   "Data Storage::Cassandra"
+  ],
+  [
+   "Data Storage::DataSending",
+   "React Frontend"
+  ],
+  [
+   "React Frontend",
+   "API Gateway Layer::APIGateway"
+  ],
+  [
+   "Twitter API",
+   "Data Pipeline::Kafka"
+  ],
+  [
+   "User Activity::UserActivity",
+   "User Activity::UserDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Gateway Layer": "API Gateway Layer",
+  "Authentication Service": "Authentication Service",
+  "Data Pipeline": "Data Pipeline",
+  "Data Processing": "Data Processing",
+  "Data Storage": "Data Storage",
+  "User Activity": "User Activity",
+  "React Frontend": "React Frontend",
+  "API Gateway Layer::APIGateway": "APIGateway",
+  "API Gateway Layer::AuthFront": "AuthFront",
+  "Authentication Service::AuthServer": "AuthServer",
+  "Authentication Service::Redis": "Redis",
+  "Data Pipeline::Kafka": "Kafka",
+  "Data Pipeline::DataPipeline": "DataPipeline",
+  "Data Processing::Spark": "Spark",
+  "Data Processing::DataProcessing": "DataProcessing",
+  "Data Storage::Cassandra": "Cassandra",
+  "Data Storage::DataSending": "DataSending",
+  "User Activity::UserActivity": "UserActivity",
+  "User Activity::UserDB": "UserDB",
+  "Twitter API": "Twitter API"
+ },
+ "notes": []
+}

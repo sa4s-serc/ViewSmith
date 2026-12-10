@@ -1,0 +1,70 @@
+{
+ "key": "Nishu0_anime_nft_marketplace",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28463.061,
+ "summary_prompt_tokens": 22553,
+ "summary_completion_tokens": 2507,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 17226.257,
+ "codegen_prompt_tokens": 63028,
+ "codegen_completion_tokens": 4782,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Nishu0_anime_nft_marketplace/attempt_1.py\", line 1\n    I'll generate an architectural view diagram for the NFT Marketplace DApp based on the provided summary and metadata.\n     ^\nSyntaxError: unterminated string literal (detected at line 1)\n",
+   "prompt_tokens": 19432,
+   "completion_tokens": 4096,
+   "seconds": 9856.614
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Nishu0_anime_nft_marketplace/attempt_2.py\", line 4, in <module>\n    from diagrams.database import Database\nModuleNotFoundError: No module named 'diagrams.database'\n",
+   "prompt_tokens": 23661,
+   "completion_tokens": 378,
+   "seconds": 4128.496
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Nishu0_anime_nft_marketplace/attempt_3.py\", line 3, in <module>\n    from diagrams.database import Database\nModuleNotFoundError: No module named 'diagrams.database'\n",
+   "prompt_tokens": 19935,
+   "completion_tokens": 308,
+   "seconds": 3241.147
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "Server Layer",
+  "Infrastructure Layer",
+  "Management Layer",
+  "Client",
+  "Server Layer::Tarzan Server",
+  "Server Layer::Data Store",
+  "Server Layer::RPC Framework",
+  "Infrastructure Layer::ZooKeeper",
+  "Infrastructure Layer::Message Queue Broker",
+  "Infrastructure Layer::MySQL",
+  "Management Layer::Admin Console"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Server Layer::Tarzan Server",
+  "Server Layer::Data Store",
+  "Server Layer::RPC Framework",
+  "Infrastructure Layer::ZooKeeper",
+  "Infrastructure Layer::Message Queue Broker",
+  "Infrastructure Layer::MySQL",
+  "Management Layer::Admin Console"
+ ],
+ "grouping_nodes": [
+  "Server Layer",
+  "Infrastructure Layer",
+  "Management Layer"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Management Layer::Admin Console"
+  ],
+  [
+   "Client",
+   "Server Layer::RPC Framework"
+  ],
+  [
+   "Infrastructure Layer::ZooKeeper",
+   "Management Layer::Admin Console"
+  ],
+  [
+   "Server Layer::Data Store",
+   "Infrastructure Layer::Message Queue Broker"
+  ],
+  [
+   "Server Layer::Data Store",
+   "Infrastructure Layer::MySQL"
+  ],
+  [
+   "Server Layer::RPC Framework",
+   "Server Layer::Tarzan Server"
+  ],
+  [
+   "Server Layer::Tarzan Server",
+   "Infrastructure Layer::ZooKeeper"
+  ],
+  [
+   "Server Layer::Tarzan Server",
+   "Management Layer::Admin Console"
+  ],
+  [
+   "Server Layer::Tarzan Server",
+   "Server Layer::Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Server Layer": "Server Layer",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Management Layer": "Management Layer",
+  "Client": "Client",
+  "Server Layer::Tarzan Server": "Tarzan Server",
+  "Server Layer::Data Store": "Data Store",
+  "Server Layer::RPC Framework": "RPC Framework",
+  "Infrastructure Layer::ZooKeeper": "ZooKeeper",
+  "Infrastructure Layer::Message Queue Broker": "Message Queue Broker",
+  "Infrastructure Layer::MySQL": "MySQL",
+  "Management Layer::Admin Console": "Admin Console"
+ },
+ "notes": []
+}

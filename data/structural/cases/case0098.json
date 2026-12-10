@@ -1,0 +1,38 @@
+{
+ "view_context": "Repository Name: xydo1990/mlops_zoomcamp_homework; Concern: control_flow; Behavior: dynamic; Granularity: medium; Components Nature: technologies, DBs, containers; Connectors Nature: control_flow; Architecture Scope: entire+; Architectural Styles: event-driven, SOA, layered; Nested Components?: y",
+ "reference_entities": {
+  "r1": "images of minifigures",
+  "r2": "get_data",
+  "r3": "data_feeling",
+  "r4": "train_model (using train dataset)",
+  "r5": "get_model_from_registry",
+  "r6": "Amazon EC2::batch_prefect_flow_deployment",
+  "r7": "Amazon EC2::streaming_send_data",
+  "r8": "Amazon EC2::Flask",
+  "r9": "Amazon EC2::NGINX",
+  "r10": "Amazon EC2::mlflow",
+  "r11": "Amazon EC2::[unlabelled boundary around mlflow stores]::Amazon S3 model artifacts",
+  "r12": "Amazon EC2::[unlabelled boundary around mlflow stores]::backend store",
+  "r13": "Amazon EC2::PREFECT",
+  "r14": "Amazon EC2::[unlabelled boundary around Prefect flow]::test/new data",
+  "r15": "Amazon EC2::[unlabelled boundary around Prefect flow]::batch_prefect_flow",
+  "r16": "Amazon EC2::[unlabelled boundary around Prefect flow]::parquet",
+  "r17": "Amazon EC2::prediction_service_stream::prediction_service",
+  "r18": "Amazon EC2::mongoDB",
+  "r19": "Amazon EC2::EVIDENTLY AI",
+  "r20": "Amazon EC2::html report",
+  "r21": "Amazon EC2::monitoring service::Prometheus",
+  "r22": "Amazon EC2::monitoring service::Grafana"
+ },
+ "generated_entities": {
+  "p1": "Monitoring Layer::Service: Evidently Service",
+  "p2": "Orchestration Layer::Actor",
+  "p3": "External Data Source",
+  "p4": "Inference Layer",
+  "p5": "Streaming Prediction Service",
+  "p6": "Data Services::Data Store: AWS S3",
+  "p7": "Data Services::Service: MLflow Tracking Server",
+  "p8": "Data Services::Model Management Layer",
+  "p9": "Data Services::Reference Data Store"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "nodes": [
+  "PyJailBreak application",
+  "external systems",
+  "actors",
+  "PyJailBreak application::PyJailBreak Frontend",
+  "PyJailBreak application::Backend API (Flask + uwsgi + nginx)",
+  "PyJailBreak application::Payloads Store",
+  "external systems::Vulnerable Server",
+  "external systems::GitHub Pages",
+  "actors::User"
+ ],
+ "entity_nodes": [
+  "PyJailBreak application::PyJailBreak Frontend",
+  "PyJailBreak application::Backend API (Flask + uwsgi + nginx)",
+  "PyJailBreak application::Payloads Store",
+  "external systems::Vulnerable Server",
+  "external systems::GitHub Pages",
+  "actors::User"
+ ],
+ "grouping_nodes": [
+  "PyJailBreak application",
+  "external systems",
+  "actors"
+ ],
+ "edges": [
+  [
+   "PyJailBreak application::Backend API (Flask + uwsgi + nginx)",
+   "external systems::Vulnerable Server"
+  ],
+  [
+   "PyJailBreak application::PyJailBreak Frontend",
+   "PyJailBreak application::Backend API (Flask + uwsgi + nginx)"
+  ],
+  [
+   "PyJailBreak application::PyJailBreak Frontend",
+   "PyJailBreak application::Payloads Store"
+  ],
+  [
+   "PyJailBreak application::PyJailBreak Frontend",
+   "external systems::GitHub Pages"
+  ],
+  [
+   "actors::User",
+   "PyJailBreak application::PyJailBreak Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "PyJailBreak application": "PyJailBreak application",
+  "external systems": "external systems",
+  "actors": "actors",
+  "PyJailBreak application::PyJailBreak Frontend": "PyJailBreak Frontend",
+  "PyJailBreak application::Backend API (Flask + uwsgi + nginx)": "Backend API (Flask + uwsgi + nginx)",
+  "PyJailBreak application::Payloads Store": "Payloads Store",
+  "external systems::Vulnerable Server": "Vulnerable Server",
+  "external systems::GitHub Pages": "GitHub Pages",
+  "actors::User": "User"
+ },
+ "notes": []
+}

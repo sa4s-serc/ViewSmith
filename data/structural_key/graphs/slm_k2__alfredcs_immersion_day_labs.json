@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Amazon S3",
+  "ML Developer (User)",
+  "Amazon CloudWatch",
+  "IAM Role",
+  "SageMaker Training Job",
+  "Real-time Inference Endpoint",
+  "SageMaker Studio / Notebook Instance",
+  "SageMaker Inference Endpoint",
+  "SageMaker Pipelines"
+ ],
+ "entity_nodes": [
+  "Amazon S3",
+  "ML Developer (User)",
+  "Amazon CloudWatch",
+  "IAM Role",
+  "SageMaker Training Job",
+  "Real-time Inference Endpoint",
+  "SageMaker Studio / Notebook Instance",
+  "SageMaker Inference Endpoint",
+  "SageMaker Pipelines"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ML Developer (User)",
+   "SageMaker Studio / Notebook Instance"
+  ],
+  [
+   "Real-time Inference Endpoint",
+   "Amazon CloudWatch"
+  ],
+  [
+   "Real-time Inference Endpoint",
+   "Amazon S3"
+  ],
+  [
+   "SageMaker Inference Endpoint",
+   "IAM Role"
+  ],
+  [
+   "SageMaker Inference Endpoint",
+   "Real-time Inference Endpoint"
+  ],
+  [
+   "SageMaker Pipelines",
+   "Amazon CloudWatch"
+  ],
+  [
+   "SageMaker Pipelines",
+   "Amazon S3"
+  ],
+  [
+   "SageMaker Pipelines",
+   "SageMaker Inference Endpoint"
+  ],
+  [
+   "SageMaker Studio / Notebook Instance",
+   "SageMaker Inference Endpoint"
+  ],
+  [
+   "SageMaker Studio / Notebook Instance",
+   "SageMaker Pipelines"
+  ],
+  [
+   "SageMaker Studio / Notebook Instance",
+   "SageMaker Training Job"
+  ],
+  [
+   "SageMaker Training Job",
+   "Amazon S3"
+  ],
+  [
+   "SageMaker Training Job",
+   "IAM Role"
+  ],
+  [
+   "SageMaker Training Job",
+   "SageMaker Inference Endpoint"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Amazon S3": "Amazon S3",
+  "ML Developer (User)": "ML Developer (User)",
+  "Amazon CloudWatch": "Amazon CloudWatch",
+  "IAM Role": "IAM Role",
+  "SageMaker Training Job": "SageMaker Training Job",
+  "Real-time Inference Endpoint": "Real-time Inference Endpoint",
+  "SageMaker Studio / Notebook Instance": "SageMaker Studio / Notebook Instance",
+  "SageMaker Inference Endpoint": "SageMaker Inference Endpoint",
+  "SageMaker Pipelines": "SageMaker Pipelines"
+ },
+ "notes": []
+}

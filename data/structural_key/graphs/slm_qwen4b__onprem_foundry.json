@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "Foundry Subsystem",
+  "External Systems",
+  "Foundry Subsystem::Furnace",
+  "Foundry Subsystem::Gateway",
+  "Foundry Subsystem::Store",
+  "External Systems::Object Storage",
+  "External Systems::AUR",
+  "External Systems::Prometheus"
+ ],
+ "entity_nodes": [
+  "Foundry Subsystem::Furnace",
+  "Foundry Subsystem::Gateway",
+  "Foundry Subsystem::Store",
+  "External Systems::Object Storage",
+  "External Systems::AUR",
+  "External Systems::Prometheus"
+ ],
+ "grouping_nodes": [
+  "Foundry Subsystem",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Foundry Subsystem::Furnace",
+   "External Systems::AUR"
+  ],
+  [
+   "Foundry Subsystem::Furnace",
+   "External Systems::Object Storage"
+  ],
+  [
+   "Foundry Subsystem::Furnace",
+   "External Systems::Prometheus"
+  ],
+  [
+   "Foundry Subsystem::Gateway",
+   "Foundry Subsystem::Furnace"
+  ],
+  [
+   "Foundry Subsystem::Gateway",
+   "Foundry Subsystem::Store"
+  ],
+  [
+   "Foundry Subsystem::Store",
+   "External Systems::Object Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Foundry Subsystem": "Foundry Subsystem",
+  "External Systems": "External Systems",
+  "Foundry Subsystem::Furnace": "Furnace",
+  "Foundry Subsystem::Gateway": "Gateway",
+  "Foundry Subsystem::Store": "Store",
+  "External Systems::Object Storage": "Object Storage",
+  "External Systems::AUR": "AUR",
+  "External Systems::Prometheus": "Prometheus"
+ },
+ "notes": []
+}

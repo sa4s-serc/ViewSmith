@@ -1,0 +1,71 @@
+{
+ "key": "ertis-research_lwm2m-blockchain",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 10,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 10 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 11,
+ "summary_seconds": 4860.75,
+ "summary_prompt_tokens": 364165,
+ "summary_completion_tokens": 13473,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3774.106,
+ "codegen_prompt_tokens": 75533,
+ "codegen_completion_tokens": 10727,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22367,
+   "completion_tokens": 4096,
+   "seconds": 1840.394
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_2.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 26583,
+   "completion_tokens": 4096,
+   "seconds": 1322.875
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/ertis-research_lwm2m-blockchain/attempt_3.py\", line 2, in <module>\n    from diagrams.aws.blockchain import Blockchain, SmartContract, BlockchainResource, ManagedBlockchain, BlockchainAsAService, Ledger\nImportError: cannot import name 'SmartContract' from 'diagrams.aws.blockchain' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/blockchain.py)\n",
+   "prompt_tokens": 26583,
+   "completion_tokens": 2535,
+   "seconds": 610.837
+  }
+ ]
+}

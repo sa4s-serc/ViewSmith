@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  "external_systems",
+  "Furnace",
+  "Gateway",
+  "Store",
+  "external_systems::Object Storage",
+  "external_systems::AUR",
+  "external_systems::Arch Build System"
+ ],
+ "entity_nodes": [
+  "Furnace",
+  "Gateway",
+  "Store",
+  "external_systems::Object Storage",
+  "external_systems::AUR",
+  "external_systems::Arch Build System"
+ ],
+ "grouping_nodes": [
+  "external_systems"
+ ],
+ "edges": [
+  [
+   "Furnace",
+   "external_systems::AUR"
+  ],
+  [
+   "Furnace",
+   "external_systems::Arch Build System"
+  ],
+  [
+   "Furnace",
+   "external_systems::Object Storage"
+  ],
+  [
+   "Gateway",
+   "Furnace"
+  ],
+  [
+   "Gateway",
+   "Store"
+  ],
+  [
+   "Store",
+   "external_systems::Object Storage"
+  ],
+  [
+   "external_systems::Object Storage",
+   "Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "external_systems": "external_systems",
+  "Furnace": "Furnace",
+  "Gateway": "Gateway",
+  "Store": "Store",
+  "external_systems::Object Storage": "Object Storage",
+  "external_systems::AUR": "AUR",
+  "external_systems::Arch Build System": "Arch Build System"
+ },
+ "notes": []
+}

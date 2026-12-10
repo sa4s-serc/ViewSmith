@@ -1,0 +1,33 @@
+{
+ "summary": "# End-to-End MLOps Pipeline for Lego Minifigure Classification\n\n## Overview\n\nThis repository implements a complete MLOps system for classifying Lego minifigures using a ResNet-50 image classifier. It spans data ingestion, training, model registry, deployment (batch and streaming), monitoring, and orchestration — all supported by MLflow for experiment tracking and Docker Compose for multi-container deployment.\n\n---\n\n## Key Functionalities and Components\n\n### Data Pipeline\n- **Data Download & Preparation**: `src/get_data.py` downloads the Lego minifigures dataset from Kaggle. `src/data_feeling.ipynb` performs EDA, merges `index.csv` and `metadata.csv`, generates labels, and prepares image loaders using `fastai`.\n- **Data Validation**: `src/batch_prefect_flow.py` and `prediction_service_batch/batch_docker.py` call `preprocess_data()` to merge datasets, normalize filenames, and ensure consistent preprocessing during training and inference.\n\n### Model Training & Registry\n- **Training**: `src/train_model.py` trains ResNet-50 using `fastai`, logs parameters and metrics to MLflow, and saves the best checkpoint via `SaveModelCallback`.\n- **Registry**: `src/get_model_from_registry.ipynb` demonstrates interaction with the MLflow Model Registry — listing experiments/runs, selecting the best model by accuracy, registering it (e.g., `best_resnet50_model`), and promoting it to the \"Production\" stage.\n- **Storage**: Models are stored in the `model/` folder.\n\n### Experiment Tracking & Model Registry (MLflow)\n- **MLflow Server**: `mlflow/Dockerfile` sets up an MLflow server. `mlflow/config.yaml` configures the backend store URI, artifact root, and tracking settings.\n- **Versioning & Promotion**: Models are staged via MLflow Model Registry (Staging → Production). The selection and promotion process is automated in `get_model_from_registry.ipynb`.\n\n### Deployment: Batch & Streaming\n- **Batch Mode**: `prediction_service_batch/` runs via Docker (using `miniconda3`, `fastai`, `sklearn`, `mlflow`). `batch_docker.py` loads the model, reads test data, produces predictions, and stores results to a parquet file. The `Makefile` provides a `make unittests` target.\n- **Streaming Mode**: `prediction_service_stream/` runs via Docker and FastAPI, exposing a `/predict` endpoint on port 9696. It receives base64-encoded image payloads, runs inference using `mlflow.pyfunc.load_model`, stores results in MongoDB, and sends them to Evidently for monitoring. `streaming_send_data.py` sends one image per second.\n\n### Monitoring\n- **Evidently Service**: `05-monitoring/evidently_service/app.py` runs a Flask-based service that monitors classification performance via Evidently. It tracks drift and performance metrics, with Prometheus and Grafana dashboards configured via `config.yaml`, `prometheus.yml`, and `grafana_dashboards.yaml`.\n- **Real-Time Monitoring**: The `/iterate/<dataset>` API endpoint logs new data for real-time monitoring.\n\n### Infrastructure & Orchestration\n- **Docker Compose**: `docker-compose.yml` orchestrates: `web` (MLflow server with PostgreSQL and S3), `nginx`, `mongo`, `prediction_service` (streaming + batch containers), `evidently_service`, and `prometheus` + `grafana`.\n- **Local Development**: `docker-compose-train.yml` runs MLflow with a PostgreSQL backend. `sample.env` defines environment variables.\n- **CI/CD**: `.github/workflows/.ci-tests.yml` runs tests, linting, and AWS credential setup.\n\n### Testing & Quality\n- **Unit Tests**: `tests/unittests.py` tests `preprocess_data()` and `store_predictions()`.\n- **Integration Tests**: `tests/integration_test.py` and `tests/integration_test.sh` verify batch prediction output.\n- **Quality**: `Makefile` defines `quality_checks` (run `isort`, `black`, `pylint`). `.pre-commit-config.yaml` enforces formatting and linting.\n\n### Architecture & Design Patterns\n- **MLOps Lifecycle**: Full pipeline from data collection → training → experiment tracking → model registration → production promotion → prediction → monitoring.\n- **Service-Oriented Architecture**: Independent containers for batch, streaming, and monitoring ensure isolation and scalability.\n- **Model Versioning**: MLflow Model Registry handles staging and production promotion.\n- **Two Deployment Modes**: Batch (large datasets, parquet output) and Streaming (real-time HTTP, MongoDB + Evidently).\n- **Orchestration**: Prefect manages batch workflow execution; `Makefile` defines build/test/deploy targets.\n- **Monitoring**: Evidently for drift detection, Prometheus for metrics, Grafana for dashboards.\n\n---\n\n## Summary\n\nThis system is a fully integrated MLOps platform that automates every stage of an image classification workflow — from data preparation and training, through experiment tracking and model registry, to scalable deployment (batch and streaming) and ongoing monitoring. Its architecture balances modularity, observability, and production readiness, making it suitable for both development and production environments.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 27691,
+ "completion_tokens": 3436,
+ "calls": 2,
+ "seconds": 4396.028,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

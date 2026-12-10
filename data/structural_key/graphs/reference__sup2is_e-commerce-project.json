@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "Eureka Server",
+  "Redis",
+  "Client",
+  "Nginx (LB)",
+  "Order Service",
+  "Product Service",
+  "Member Service",
+  "Authentication Service",
+  "API Gateway",
+  "Zipkin Server",
+  "Order DB",
+  "Product DB",
+  "Member DB"
+ ],
+ "entity_nodes": [
+  "Eureka Server",
+  "Redis",
+  "Client",
+  "Nginx (LB)",
+  "Order Service",
+  "Product Service",
+  "Member Service",
+  "Authentication Service",
+  "API Gateway",
+  "Zipkin Server",
+  "Order DB",
+  "Product DB",
+  "Member DB"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client",
+   "Nginx (LB)"
+  ],
+  [
+   "Nginx (LB)",
+   "API Gateway"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "API Gateway",
+   "Authentication Service"
+  ],
+  [
+   "Authentication Service",
+   "Eureka Server"
+  ],
+  [
+   "Authentication Service",
+   "Redis"
+  ],
+  [
+   "Eureka Server",
+   "Member Service"
+  ],
+  [
+   "Eureka Server",
+   "Order Service"
+  ],
+  [
+   "Eureka Server",
+   "Product Service"
+  ],
+  [
+   "Member DB",
+   "Member Service"
+  ],
+  [
+   "Member Service",
+   "Redis"
+  ],
+  [
+   "Member Service",
+   "Zipkin Server"
+  ],
+  [
+   "Order DB",
+   "Order Service"
+  ],
+  [
+   "Order Service",
+   "Redis"
+  ],
+  [
+   "Order Service",
+   "Zipkin Server"
+  ],
+  [
+   "Product DB",
+   "Product Service"
+  ],
+  [
+   "Product Service",
+   "Redis"
+  ],
+  [
+   "Product Service",
+   "Zipkin Server"
+  ]
+ ],
+ "labels": {
+  "Eureka Server": "Eureka Server",
+  "Redis": "Redis",
+  "Client": "Client",
+  "Nginx (LB)": "Nginx (LB)",
+  "Order Service": "Order Service",
+  "Product Service": "Product Service",
+  "Member Service": "Member Service",
+  "Authentication Service": "Authentication Service",
+  "API Gateway": "API Gateway",
+  "Zipkin Server": "Zipkin Server",
+  "Order DB": "Order DB",
+  "Product DB": "Product DB",
+  "Member DB": "Member DB"
+ },
+ "notes": []
+}

@@ -1,0 +1,60 @@
+{
+ "key": "microsoft_covid19-BackToWork",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.302,
+  "B": 0.0,
+  "C": 856.373,
+  "D": 0.02,
+  "E_links": 0.009,
+  "E_model": 160.865,
+  "F": 0.0,
+  "G": 1.479,
+  "DEFG": 162.373,
+  "total_wall": 1584.999
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8586,
+  "think_completion_tokens": 1009,
+  "json_prompt_tokens": 9739,
+  "json_completion_tokens": 1799,
+  "prompt_tokens": 18325,
+  "completion_tokens": 2808,
+  "reasks": 0,
+  "step_a_seconds": 0.302,
+  "step_c_seconds": 856.373,
+  "model": "inclusionAI/Ling-3.0-tiny"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1360,
+  "think_completion_tokens": 130,
+  "json_prompt_tokens": 1557,
+  "json_completion_tokens": 725,
+  "prompt_tokens": 2917,
+  "completion_tokens": 855,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 160.865,
+  "model": "inclusionAI/Ling-3.0-tiny"
+ },
+ "total_view_prompt_tokens": 21242,
+ "total_view_completion_tokens": 3663
+}

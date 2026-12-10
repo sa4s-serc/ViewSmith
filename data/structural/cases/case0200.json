@@ -1,0 +1,19 @@
+{
+ "view_context": "Repository Name: hyeonsangjeon/youtube-dl-nas; Concern: connectivity, control_flow, security; Behavior: dynamic; Granularity: high; Components Nature: network_components, firewalls; Connectors Nature: data_flow; Architecture Scope: entire+; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "External Users",
+  "r2": "Media Stream Data",
+  "r3": "House Region::Internet Router",
+  "r4": "House Region::NAS subnet::NAS Server::Container pool::Download Queue API Server",
+  "r5": "House Region::NAS subnet::NAS Server::NAS Storage Volume",
+  "r6": "Generic Firewall"
+ },
+ "generated_entities": {
+  "p1": "YouTube-DL-NAS Queue Server::Security Gateway",
+  "p2": "YouTube-DL-NAS Queue Server::Download Metadata Store",
+  "p3": "YouTube-DL-NAS Queue Server::WebSocket Gateway",
+  "p4": "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+  "p5": "yt-dlp Download Engine",
+  "p6": "External User / Client"
+ }
+}

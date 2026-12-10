@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "Waze CCP",
+  "DataProcessingQueue",
+  "waze-data-process",
+  "Louisville Metro",
+  "Data API Gateway",
+  "S3 Bucket"
+ ],
+ "entity_nodes": [
+  "Waze CCP",
+  "DataProcessingQueue",
+  "waze-data-process",
+  "Louisville Metro",
+  "Data API Gateway",
+  "S3 Bucket"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Data API Gateway",
+   "waze-data-process"
+  ],
+  [
+   "DataProcessingQueue",
+   "waze-data-process"
+  ],
+  [
+   "Louisville Metro",
+   "Data API Gateway"
+  ],
+  [
+   "waze-data-process",
+   "S3 Bucket"
+  ],
+  [
+   "waze-data-process",
+   "Waze CCP"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Waze CCP": "Waze CCP",
+  "DataProcessingQueue": "DataProcessingQueue",
+  "waze-data-process": "waze-data-process",
+  "Louisville Metro": "Louisville Metro",
+  "Data API Gateway": "Data API Gateway",
+  "S3 Bucket": "S3 Bucket"
+ },
+ "notes": []
+}

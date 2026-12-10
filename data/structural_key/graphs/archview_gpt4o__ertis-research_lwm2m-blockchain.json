@@ -1,0 +1,143 @@
+{
+ "nodes": [
+  "MainApp",
+  "MainApp::REST API Controllers",
+  "MainApp::Services",
+  "MainApp::Smart Contracts",
+  "LwM2M Components",
+  "Anomaly Detection App",
+  "MainApp::Spring Boot Backend",
+  "MainApp::REST API Controllers::ClientController",
+  "MainApp::REST API Controllers::AnomalyController",
+  "MainApp::REST API Controllers::LoginController",
+  "MainApp::REST API Controllers::UserController",
+  "MainApp::Services::ClientService",
+  "MainApp::Services::AnomalyService",
+  "MainApp::Services::UserService",
+  "MainApp::Services::BlockchainService",
+  "MainApp::Smart Contracts::UserStore",
+  "MainApp::Smart Contracts::ClientStore",
+  "MainApp::Smart Contracts::AnomalyStore",
+  "MainApp::Ethereum Blockchain",
+  "LwM2M Components::LwM2M Server",
+  "LwM2M Components::Bootstrap Server",
+  "LwM2M Components::LwM2M Client",
+  "Anomaly Data Store"
+ ],
+ "entity_nodes": [
+  "Anomaly Detection App",
+  "MainApp::Spring Boot Backend",
+  "MainApp::REST API Controllers::ClientController",
+  "MainApp::REST API Controllers::AnomalyController",
+  "MainApp::REST API Controllers::LoginController",
+  "MainApp::REST API Controllers::UserController",
+  "MainApp::Services::ClientService",
+  "MainApp::Services::AnomalyService",
+  "MainApp::Services::UserService",
+  "MainApp::Services::BlockchainService",
+  "MainApp::Smart Contracts::UserStore",
+  "MainApp::Smart Contracts::ClientStore",
+  "MainApp::Smart Contracts::AnomalyStore",
+  "MainApp::Ethereum Blockchain",
+  "LwM2M Components::LwM2M Server",
+  "LwM2M Components::Bootstrap Server",
+  "LwM2M Components::LwM2M Client",
+  "Anomaly Data Store"
+ ],
+ "grouping_nodes": [
+  "MainApp",
+  "MainApp::REST API Controllers",
+  "MainApp::Services",
+  "MainApp::Smart Contracts",
+  "LwM2M Components"
+ ],
+ "edges": [
+  [
+   "Anomaly Detection App",
+   "MainApp::REST API Controllers::LoginController"
+  ],
+  [
+   "Anomaly Detection App",
+   "MainApp::Services::AnomalyService"
+  ],
+  [
+   "Anomaly Detection App",
+   "MainApp::Services::ClientService"
+  ],
+  [
+   "LwM2M Components::Bootstrap Server",
+   "MainApp::Ethereum Blockchain"
+  ],
+  [
+   "LwM2M Components::LwM2M Client",
+   "LwM2M Components::LwM2M Server"
+  ],
+  [
+   "LwM2M Components::LwM2M Server",
+   "LwM2M Components::Bootstrap Server"
+  ],
+  [
+   "LwM2M Components::LwM2M Server",
+   "MainApp::Smart Contracts::ClientStore"
+  ],
+  [
+   "MainApp::Ethereum Blockchain",
+   "MainApp::Smart Contracts::AnomalyStore"
+  ],
+  [
+   "MainApp::Ethereum Blockchain",
+   "MainApp::Smart Contracts::ClientStore"
+  ],
+  [
+   "MainApp::Ethereum Blockchain",
+   "MainApp::Smart Contracts::UserStore"
+  ],
+  [
+   "MainApp::Services::AnomalyService",
+   "Anomaly Data Store"
+  ],
+  [
+   "MainApp::Services::AnomalyService",
+   "MainApp::REST API Controllers::AnomalyController"
+  ],
+  [
+   "MainApp::Services::BlockchainService",
+   "MainApp::Ethereum Blockchain"
+  ],
+  [
+   "MainApp::Services::ClientService",
+   "MainApp::REST API Controllers::ClientController"
+  ],
+  [
+   "MainApp::Services::UserService",
+   "MainApp::REST API Controllers::UserController"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "MainApp": "MainApp",
+  "MainApp::REST API Controllers": "REST API Controllers",
+  "MainApp::Services": "Services",
+  "MainApp::Smart Contracts": "Smart Contracts",
+  "LwM2M Components": "LwM2M Components",
+  "Anomaly Detection App": "Anomaly Detection App",
+  "MainApp::Spring Boot Backend": "Spring Boot Backend",
+  "MainApp::REST API Controllers::ClientController": "ClientController",
+  "MainApp::REST API Controllers::AnomalyController": "AnomalyController",
+  "MainApp::REST API Controllers::LoginController": "LoginController",
+  "MainApp::REST API Controllers::UserController": "UserController",
+  "MainApp::Services::ClientService": "ClientService",
+  "MainApp::Services::AnomalyService": "AnomalyService",
+  "MainApp::Services::UserService": "UserService",
+  "MainApp::Services::BlockchainService": "BlockchainService",
+  "MainApp::Smart Contracts::UserStore": "UserStore",
+  "MainApp::Smart Contracts::ClientStore": "ClientStore",
+  "MainApp::Smart Contracts::AnomalyStore": "AnomalyStore",
+  "MainApp::Ethereum Blockchain": "Ethereum Blockchain",
+  "LwM2M Components::LwM2M Server": "LwM2M Server",
+  "LwM2M Components::Bootstrap Server": "Bootstrap Server",
+  "LwM2M Components::LwM2M Client": "LwM2M Client",
+  "Anomaly Data Store": "Anomaly Data Store"
+ },
+ "notes": []
+}

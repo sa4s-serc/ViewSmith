@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "Twitter Event Source",
+  "TweetProcessor",
+  "GetLeaderboard",
+  "Leaderboard Table",
+  "API Gateway",
+  "Web Client"
+ ],
+ "entity_nodes": [
+  "Twitter Event Source",
+  "TweetProcessor",
+  "GetLeaderboard",
+  "Leaderboard Table",
+  "API Gateway",
+  "Web Client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "GetLeaderboard"
+  ],
+  [
+   "API Gateway",
+   "Web Client"
+  ],
+  [
+   "GetLeaderboard",
+   "Leaderboard Table"
+  ],
+  [
+   "TweetProcessor",
+   "Leaderboard Table"
+  ],
+  [
+   "Twitter Event Source",
+   "TweetProcessor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Twitter Event Source": "Twitter Event Source",
+  "TweetProcessor": "TweetProcessor",
+  "GetLeaderboard": "GetLeaderboard",
+  "Leaderboard Table": "Leaderboard Table",
+  "API Gateway": "API Gateway",
+  "Web Client": "Web Client"
+ },
+ "notes": []
+}

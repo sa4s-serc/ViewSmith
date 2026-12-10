@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "Talos Pal Locomotion",
+  "State Estimator",
+  "Gazebo / PAL Simulator",
+  "Leg Actuators (Joints)",
+  "User/Robot Operator",
+  "Robot Actor",
+  "Talos Pal Locomotion::Internal State Machine",
+  "Talos Pal Locomotion::Inverse Dynamics WBC Controller",
+  "Talos Pal Locomotion::Local Joint Controller",
+  "Talos Pal Locomotion::DCM Monitor",
+  "Talos Pal Locomotion::Foot Contact Monitor",
+  "Src"
+ ],
+ "entity_nodes": [
+  "State Estimator",
+  "Gazebo / PAL Simulator",
+  "Leg Actuators (Joints)",
+  "User/Robot Operator",
+  "Robot Actor",
+  "Talos Pal Locomotion::Internal State Machine",
+  "Talos Pal Locomotion::Inverse Dynamics WBC Controller",
+  "Talos Pal Locomotion::Local Joint Controller",
+  "Talos Pal Locomotion::DCM Monitor",
+  "Talos Pal Locomotion::Foot Contact Monitor",
+  "Src"
+ ],
+ "grouping_nodes": [
+  "Talos Pal Locomotion"
+ ],
+ "edges": [
+  [
+   "Gazebo / PAL Simulator",
+   "Talos Pal Locomotion::Internal State Machine"
+  ],
+  [
+   "Gazebo / PAL Simulator",
+   "Talos Pal Locomotion::Inverse Dynamics WBC Controller"
+  ],
+  [
+   "Leg Actuators (Joints)",
+   "State Estimator"
+  ],
+  [
+   "State Estimator",
+   "Talos Pal Locomotion::Internal State Machine"
+  ],
+  [
+   "Talos Pal Locomotion::DCM Monitor",
+   "User/Robot Operator"
+  ],
+  [
+   "Talos Pal Locomotion::Foot Contact Monitor",
+   "User/Robot Operator"
+  ],
+  [
+   "Talos Pal Locomotion::Internal State Machine",
+   "Talos Pal Locomotion::Inverse Dynamics WBC Controller"
+  ],
+  [
+   "Talos Pal Locomotion::Inverse Dynamics WBC Controller",
+   "Talos Pal Locomotion::Local Joint Controller"
+  ],
+  [
+   "Talos Pal Locomotion::Local Joint Controller",
+   "Leg Actuators (Joints)"
+  ],
+  [
+   "User/Robot Operator",
+   "Talos Pal Locomotion"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Talos Pal Locomotion": "Talos Pal Locomotion",
+  "State Estimator": "State Estimator",
+  "Gazebo / PAL Simulator": "Gazebo / PAL Simulator",
+  "Leg Actuators (Joints)": "Leg Actuators (Joints)",
+  "User/Robot Operator": "User/Robot Operator",
+  "Robot Actor": "Robot Actor",
+  "Talos Pal Locomotion::Internal State Machine": "Internal State Machine",
+  "Talos Pal Locomotion::Inverse Dynamics WBC Controller": "Inverse Dynamics WBC Controller",
+  "Talos Pal Locomotion::Local Joint Controller": "Local Joint Controller",
+  "Talos Pal Locomotion::DCM Monitor": "DCM Monitor",
+  "Talos Pal Locomotion::Foot Contact Monitor": "Foot Contact Monitor",
+  "Src": "Src"
+ },
+ "notes": []
+}

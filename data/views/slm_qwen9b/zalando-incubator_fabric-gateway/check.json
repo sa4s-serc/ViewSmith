@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 14,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Kubectl: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (21 arrows for 14 nodes): dropped 'Skipper' -responds to sync-> 'Synch Hook'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -validates schema-> 'Custom Resource Definition (CRD)'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -applies configs-> 'Deployment Resources'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -executes tests-> 'Kubernetes Cluster'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -triggers sync-> 'Synch Hook'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -verifies Ingress-> 'Ingress Controller'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Test Framework' -tests TLS-> 'TLS Certificate Authority'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'E2E' -validates schema-> 'Custom Resource Definition (CRD)'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'E2E' -applies configs-> 'Deployment Resources'"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "Registry",
+  "Governance assigned actors",
+  "TokenSpender",
+  "OracleAggregator",
+  "SynteticAggregator",
+  "Core",
+  "OpiumProxyFactory",
+  "OpiumPositionToken"
+ ],
+ "entity_nodes": [
+  "Registry",
+  "Governance assigned actors",
+  "TokenSpender",
+  "OracleAggregator",
+  "SynteticAggregator",
+  "Core",
+  "OpiumProxyFactory",
+  "OpiumPositionToken"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Core",
+   "OpiumProxyFactory"
+  ],
+  [
+   "Governance assigned actors",
+   "Registry"
+  ],
+  [
+   "OpiumPositionToken",
+   "Core"
+  ],
+  [
+   "OpiumProxyFactory",
+   "OpiumPositionToken"
+  ],
+  [
+   "OracleAggregator",
+   "Core"
+  ],
+  [
+   "Registry",
+   "Core"
+  ],
+  [
+   "Registry",
+   "OpiumProxyFactory"
+  ],
+  [
+   "Registry",
+   "SynteticAggregator"
+  ],
+  [
+   "Registry",
+   "TokenSpender"
+  ],
+  [
+   "SynteticAggregator",
+   "Core"
+  ],
+  [
+   "TokenSpender",
+   "Core"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Registry": "Registry",
+  "Governance assigned actors": "Governance assigned actors",
+  "TokenSpender": "TokenSpender",
+  "OracleAggregator": "OracleAggregator",
+  "SynteticAggregator": "SynteticAggregator",
+  "Core": "Core",
+  "OpiumProxyFactory": "OpiumProxyFactory",
+  "OpiumPositionToken": "OpiumPositionToken"
+ },
+ "notes": []
+}

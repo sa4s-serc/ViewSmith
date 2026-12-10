@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Chainlit Front-end",
+  "Langchain Agent",
+  "Qdrant Database",
+  "Data Preloader",
+  "Google Search",
+  "S3 Bucket",
+  "Feedback Mechanism"
+ ],
+ "entity_nodes": [
+  "Chainlit Front-end",
+  "Langchain Agent",
+  "Qdrant Database",
+  "Data Preloader",
+  "Google Search",
+  "S3 Bucket",
+  "Feedback Mechanism"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Chainlit Front-end",
+   "Feedback Mechanism"
+  ],
+  [
+   "Chainlit Front-end",
+   "Langchain Agent"
+  ],
+  [
+   "Data Preloader",
+   "Qdrant Database"
+  ],
+  [
+   "Data Preloader",
+   "S3 Bucket"
+  ],
+  [
+   "Feedback Mechanism",
+   "Chainlit Front-end"
+  ],
+  [
+   "Google Search",
+   "Langchain Agent"
+  ],
+  [
+   "Langchain Agent",
+   "Chainlit Front-end"
+  ],
+  [
+   "Langchain Agent",
+   "Google Search"
+  ],
+  [
+   "Langchain Agent",
+   "Qdrant Database"
+  ],
+  [
+   "Qdrant Database",
+   "Data Preloader"
+  ],
+  [
+   "Qdrant Database",
+   "Langchain Agent"
+  ],
+  [
+   "S3 Bucket",
+   "Data Preloader"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Chainlit Front-end": "Chainlit Front-end",
+  "Langchain Agent": "Langchain Agent",
+  "Qdrant Database": "Qdrant Database",
+  "Data Preloader": "Data Preloader",
+  "Google Search": "Google Search",
+  "S3 Bucket": "S3 Bucket",
+  "Feedback Mechanism": "Feedback Mechanism"
+ },
+ "notes": []
+}

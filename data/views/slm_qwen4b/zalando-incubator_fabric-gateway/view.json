@@ -1,0 +1,286 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Gateway Operator",
+   "kind": "server",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Skipper",
+   "kind": "service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "OpenAPI Specification",
+   "kind": "external_service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Kubernetes Cluster",
+   "kind": "external_service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "TLS/Keystore Service",
+   "kind": "technology",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Kubernetes Admission Controller",
+   "kind": "external_service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kubernetes Metacontroller",
+   "kind": "external_service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Health Probe Endpoint",
+   "kind": "server",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "E2E",
+   "kind": "subsystem",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "Control Plane Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "Infrastructure & Runtime",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "Testing Subsystem",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "Provides CRD definitions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "Triggers sync logic via /synch",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "Triggers validation via /validate",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "Secure webhook communication",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "Applies Ingress resources",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "Validates resources",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "Delivers Ingress configurations",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "Monitors liveness/readiness",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "Tests HTTP endpoints",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "kind": "uses",
+   "label": "Tests sync logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "Tests validation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 1,
+   "label": "Provides CRD definitions"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Triggers sync logic via /synch"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "Triggers validation via /validate"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "Secure webhook communication"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "Applies Ingress resources"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "Validates resources"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "Delivers Ingress configurations"
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "label": "Monitors liveness/readiness"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "Tests HTTP endpoints"
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "label": "Tests sync logic"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "Tests validation"
+  }
+ ]
+}

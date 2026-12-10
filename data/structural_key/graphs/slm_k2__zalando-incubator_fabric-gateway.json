@@ -1,0 +1,101 @@
+{
+ "nodes": [
+  "Kubernetes cluster",
+  "External services",
+  "Client",
+  "Rate Limiter",
+  "E2E",
+  "Kubernetes cluster::Fabric Gateway operator",
+  "Kubernetes cluster::Kubernetes",
+  "Kubernetes cluster::Backend service",
+  "Kubernetes cluster::Ingress Controller",
+  "Kubernetes cluster::Skipper",
+  "Kubernetes cluster::KeyStore",
+  "External services::Metacontroller",
+  "External services::Authorization Service"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Rate Limiter",
+  "E2E",
+  "Kubernetes cluster::Fabric Gateway operator",
+  "Kubernetes cluster::Kubernetes",
+  "Kubernetes cluster::Backend service",
+  "Kubernetes cluster::Ingress Controller",
+  "Kubernetes cluster::Skipper",
+  "Kubernetes cluster::KeyStore",
+  "External services::Metacontroller",
+  "External services::Authorization Service"
+ ],
+ "grouping_nodes": [
+  "Kubernetes cluster",
+  "External services"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Kubernetes cluster::Fabric Gateway operator"
+  ],
+  [
+   "E2E",
+   "External services::Authorization Service"
+  ],
+  [
+   "E2E",
+   "External services::Metacontroller"
+  ],
+  [
+   "External services::Metacontroller",
+   "Kubernetes cluster::Fabric Gateway operator"
+  ],
+  [
+   "Kubernetes cluster::Backend service",
+   "External services::Authorization Service"
+  ],
+  [
+   "Kubernetes cluster::Fabric Gateway operator",
+   "External services::Authorization Service"
+  ],
+  [
+   "Kubernetes cluster::Fabric Gateway operator",
+   "Kubernetes cluster::Ingress Controller"
+  ],
+  [
+   "Kubernetes cluster::Fabric Gateway operator",
+   "Kubernetes cluster::KeyStore"
+  ],
+  [
+   "Kubernetes cluster::Fabric Gateway operator",
+   "Kubernetes cluster::Kubernetes"
+  ],
+  [
+   "Kubernetes cluster::Fabric Gateway operator",
+   "Kubernetes cluster::Skipper"
+  ],
+  [
+   "Kubernetes cluster::Skipper",
+   "Kubernetes cluster::Backend service"
+  ],
+  [
+   "Kubernetes cluster::Skipper",
+   "Rate Limiter"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes cluster": "Kubernetes cluster",
+  "External services": "External services",
+  "Client": "Client",
+  "Rate Limiter": "Rate Limiter",
+  "E2E": "E2E",
+  "Kubernetes cluster::Fabric Gateway operator": "Fabric Gateway operator",
+  "Kubernetes cluster::Kubernetes": "Kubernetes",
+  "Kubernetes cluster::Backend service": "Backend service",
+  "Kubernetes cluster::Ingress Controller": "Ingress Controller",
+  "Kubernetes cluster::Skipper": "Skipper",
+  "Kubernetes cluster::KeyStore": "KeyStore",
+  "External services::Metacontroller": "Metacontroller",
+  "External services::Authorization Service": "Authorization Service"
+ },
+ "notes": []
+}

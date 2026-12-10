@@ -1,0 +1,158 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "API Gateway",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "api-gw Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "SQS",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "custom-auth Lambda",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "CSV reader Lambda",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "validates requests",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "authorization result",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "routes to handler",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "reads BIN data",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "sends CSV messages",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "delivers records to consumer",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 5,
+   "label": "validates requests"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "authorization result"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "routes to handler"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "reads BIN data"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "sends CSV messages"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "delivers records to consumer"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "loads records"
+  }
+ ]
+}

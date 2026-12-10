@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "Apache httpd",
+  "FFCGI",
+  "User",
+  "ffunc",
+  "nginx",
+  "pthread",
+  "ffunc::ffunc.c",
+  "ffunc::getProfile",
+  "ffunc::postError",
+  "ffunc::postProfile"
+ ],
+ "entity_nodes": [
+  "Apache httpd",
+  "FFCGI",
+  "User",
+  "ffunc",
+  "nginx",
+  "pthread",
+  "ffunc::ffunc.c",
+  "ffunc::getProfile",
+  "ffunc::postError",
+  "ffunc::postProfile"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Apache httpd",
+   "ffunc"
+  ],
+  [
+   "User",
+   "Apache httpd"
+  ],
+  [
+   "User",
+   "ffunc"
+  ],
+  [
+   "User",
+   "nginx"
+  ],
+  [
+   "ffunc::ffunc.c",
+   "FFCGI"
+  ],
+  [
+   "ffunc::getProfile",
+   "nginx"
+  ],
+  [
+   "ffunc::getProfile",
+   "pthread"
+  ],
+  [
+   "nginx",
+   "ffunc"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Apache httpd": "Apache httpd",
+  "FFCGI": "FFCGI",
+  "User": "User",
+  "ffunc": "ffunc",
+  "nginx": "nginx",
+  "pthread": "pthread",
+  "ffunc::ffunc.c": "ffunc.c",
+  "ffunc::getProfile": "getProfile",
+  "ffunc::postError": "postError",
+  "ffunc::postProfile": "postProfile"
+ },
+ "notes": []
+}

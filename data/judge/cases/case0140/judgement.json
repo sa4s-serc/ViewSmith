@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Clusters are clearly labeled with recognizable Azure icons, but the clusters are stacked vertically with no connections between them, so the overall system flow is unclear; most edges are unlabeled, and some labels (e.g. 'On-premises Hyper-V VMs' with a search icon) are mismatched."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the ground truth's users, Virtual Network with FE/aks/DB subnets, NSGs (feNsg, dbNsg), VM scale set with load balancer and autoscaling, Visual Studio VM, AKS cluster, SQL Server VM with eShop databases, Key Vault, Storage account and Log Analytics workspace, plus HTTP/RDP/SQL 1433 connections. Adds unrelated items (Azure AD, AD B2C, Azure Functions, Cosmos DB, Blazor, Azure Migrate)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Azure iconography and cluster styling are used uniformly. Structurally it does not match the ground truth's subscription/VNet/subnet nesting and user-access paths; only the load-balanced VM group loosely corresponds."
+  }
+}

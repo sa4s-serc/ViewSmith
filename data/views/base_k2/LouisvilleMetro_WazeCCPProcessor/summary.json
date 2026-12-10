@@ -1,0 +1,34 @@
+{
+ "summary": "# LouisvilleMetro Waze CCP Processor — Consolidated Repository Analysis\n\n## Overview\n\nThis is an MIT-licensed (2017) AWS cloud data processing platform designed to ingest, transform, and expose Waze Community Data Partner (CCP) traffic data as a queryable relational database. The entire stack deploys in approximately 30 minutes via Terraform and is intended to be replicable by any CCP Partner city. It combines event-driven Lambda functions, an Aurora PostgreSQL database, and an API Gateway layer, with infrastructure defined in Terraform (plus an alternative CloudFormation template).\n\n## End-to-End Data Pipeline\n\nThe system operates as a three-stage pipeline:\n\n1. **Data Retrieval (`waze-data-download`)** — A CloudWatch-scheduled Lambda (every 2 minutes) fetches the Waze CCP JSON feed, writes it to an S3 \"incoming\" bucket, and triggers processing via SNS → SQS.\n2. **Data Processing (`waze-data-process`)** — An orchestrator Lambda drains the SQS queue, reads JSON files from S3, deduplicates via content hashing, and fans out to three sub-processors:\n   - `processDataAlerts` — upserts driver-reported alerts\n   - `processDataJams` — upserts jams and their coordinate polylines\n   - `processDataIrregularities` — upserts irregularity events\n3. **API Layer (`waze-data-api`)** — Exposes `jams` and `jams-snapshot` endpoints via API Gateway with paginated, field-filterable queries and CORS support.\n\n**Idempotency:** Files are keyed by `object-hash` of content (plus root timestamp for items), enabling `ON CONFLICT (id) DO UPDATE` upserts — safe to reprocess without duplicates. **Throttling:** A `promise-parallel-throttle` pattern limits concurrent DB writes to avoid Aurora CPU spikes. **Retry:** If the queue isn't fully drained before the Lambda times out, it publishes to an SNS alarm topic to self-retry (though this target is commented out in the CloudFormation template).\n\n## Database Layer\n\nAn Aurora PostgreSQL cluster holds a `waze` schema with tables for data files, alerts, jams, coordinates, and irregularities. The `waze-db-initialize` Lambda runs schema migration scripts and performs **version gating** by comparing `application_version` against the Terraform `current-app-version` output before applying changes — an early deployment-safety pattern.\n\n## API Design\n\n- Only **jam** endpoints (list + snapshot) are fully implemented; alerts/irregularities endpoints exist as stubs returning \"not yet implemented.\"\n- Query builders (`getJamListQueryBuilder.ts`, `getJamListSnapshotQueryBuilder.ts`) use **whitelisted field names** and auto-inject the `line` field when coordinates are requested — defense against SQL injection.\n- A `StandardListRequest` model standardizes `num`, `offset`, `countOnly`, `fields`, and `format` parameters, with centralized error mapping via a `wrappedHandler` wrapper (custom errors return HTTP responses, not 500s).\n\n## Key Implementation Patterns\n\n- **Multi-role Lambda deployment:** One `waze-data-process.zip` artifact serves the master orchestrator and all three sub-processors with different handlers.\n- **S3 as landing zone:** Incoming JSON persists and can be backloaded/reprocessed; processed files move to a separate bucket after successful load.\n- **Shared library (`shared-lib`):** Single source of truth for entities, Waze feed types, connection pooling, and logging.\n- **Console patch pattern:** `console.*` is overridden to prepend the method name, improving CloudWatch log searchability.\n- **Repository/DAO pattern:** SQL is separated from business logic in query builders and command classes.\n\n## Key Files\n\n| File | Role |\n|---|---|\n| `README.md` | Project overview, deployment, use cases (Power BI, CARTO) |\n| `code/lambda-functions/waze-data-download/src/` | HTTP fetch of Waze feed → S3 |\n| `code/lambda-functions/waze-data-process/src/` | Queue drainer, orchestrator, sub-processor invokers |\n| `code/lambda-functions/waze-data-api/src/` | Jam query builders, request models, handler |\n| `code/lambda-functions/waze-db-initialize/src/` | Schema version check + migration |\n| `code/basic-map/` | Leaflet demo map querying the snapshot API |\n| `infrastructure/terraform/` | VPC, Aurora, Lambda, SQS/SNS, API Gateway (dev = easy-destroy, prod = data-protecting defaults) |\n| `infrastructure/cloudformation/WazeProcessorStack.yml` | Alternative IaC template |\n| `code/sql/*.sql` | Schema, roles, foreign keys, indexes |\n\n## Deployment Notes\n\n- State externalized to an S3 backend; **users must edit** `infrastructure/terraform/backend/config` to point at their own state location.\n- Environment parity is emulated via Terraform 0.11-era string booleans (`\"true\"`/`\"false\"`), since native booleans weren't supported.\n- Stale `.zip` archives may exist in the repo; rebuilding requires the webpack pipeline.\n\n## Notable Gaps & Issues\n\n- Alerts and irregularities list/detail endpoints are **not implemented**.\n- Placeholders must be filled per deploying city: Waze feed URL, DB password, state backend config.\n- The SQS redrive policy in `environment.tf` has a syntax error (`\"maxReceiveCount\":8` with a stray quote).\n- Terraform state and infrastructure are coupled: the DB init Lambda reads version from Terraform outputs, so deployment ordering matters.\n\n## Conclusion\n\nA well-architected, replicable reference implementation of Waze CCP data processing on AWS circa 2018. Its strongest assets are the event-driven design, hash-based idempotent upserts, whitelisted parameterized queries, and reusable shared library. Its main limitations are incomplete API coverage (jams only), deployment friction from placeholders and stale build artifacts, and minor infrastructure inconsistencies between the Terraform and CloudFormation paths.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 44456,
+ "completion_tokens": 2937,
+ "calls": 2,
+ "seconds": 28433.639,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "nodes": [
+  "CI/CD Pipeline",
+  "CI/CD Pipeline::Static Analysis",
+  "CI/CD Pipeline::Testing",
+  "Core Flight System (cFS)",
+  "Core Flight System (cFS)::cFE Framework",
+  "Core Flight System (cFS)::Applications",
+  "Core Flight System (cFS)::Tools",
+  "Monitoring & Logging",
+  "CI/CD Pipeline::Jenkins",
+  "CI/CD Pipeline::Static Analysis::Cppcheck",
+  "CI/CD Pipeline::Static Analysis::CodeQL",
+  "CI/CD Pipeline::Static Analysis::MISRA",
+  "CI/CD Pipeline::Testing::Unit Tests",
+  "CI/CD Pipeline::Testing::Functional Tests",
+  "CI/CD Pipeline::Testing::Cross-Platform Tests",
+  "Core Flight System (cFS)::cFE Framework::Event Services",
+  "Core Flight System (cFS)::cFE Framework::OSAL",
+  "Core Flight System (cFS)::cFE Framework::PSP",
+  "Core Flight System (cFS)::Applications::Lab Applications",
+  "Core Flight System (cFS)::Applications::Custom Applications",
+  "Core Flight System (cFS)::Tools::Bundler",
+  "Core Flight System (cFS)::Tools::Host Tools",
+  "Monitoring & Logging::Grafana",
+  "Monitoring & Logging::Prometheus"
+ ],
+ "entity_nodes": [
+  "CI/CD Pipeline::Jenkins",
+  "CI/CD Pipeline::Static Analysis::Cppcheck",
+  "CI/CD Pipeline::Static Analysis::CodeQL",
+  "CI/CD Pipeline::Static Analysis::MISRA",
+  "CI/CD Pipeline::Testing::Unit Tests",
+  "CI/CD Pipeline::Testing::Functional Tests",
+  "CI/CD Pipeline::Testing::Cross-Platform Tests",
+  "Core Flight System (cFS)::cFE Framework::Event Services",
+  "Core Flight System (cFS)::cFE Framework::OSAL",
+  "Core Flight System (cFS)::cFE Framework::PSP",
+  "Core Flight System (cFS)::Applications::Lab Applications",
+  "Core Flight System (cFS)::Applications::Custom Applications",
+  "Core Flight System (cFS)::Tools::Bundler",
+  "Core Flight System (cFS)::Tools::Host Tools",
+  "Monitoring & Logging::Grafana",
+  "Monitoring & Logging::Prometheus"
+ ],
+ "grouping_nodes": [
+  "CI/CD Pipeline",
+  "CI/CD Pipeline::Static Analysis",
+  "CI/CD Pipeline::Testing",
+  "Core Flight System (cFS)",
+  "Core Flight System (cFS)::cFE Framework",
+  "Core Flight System (cFS)::Applications",
+  "Core Flight System (cFS)::Tools",
+  "Monitoring & Logging"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Static Analysis::CodeQL"
+  ],
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Static Analysis::Cppcheck"
+  ],
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Static Analysis::MISRA"
+  ],
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Testing::Cross-Platform Tests"
+  ],
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Testing::Functional Tests"
+  ],
+  [
+   "CI/CD Pipeline::Jenkins",
+   "CI/CD Pipeline::Testing::Unit Tests"
+  ],
+  [
+   "Core Flight System (cFS)::Applications::Custom Applications",
+   "Monitoring & Logging::Prometheus"
+  ],
+  [
+   "Core Flight System (cFS)::Applications::Lab Applications",
+   "Monitoring & Logging::Prometheus"
+  ],
+  [
+   "Core Flight System (cFS)::Tools::Bundler",
+   "Core Flight System (cFS)::Applications::Custom Applications"
+  ],
+  [
+   "Core Flight System (cFS)::Tools::Bundler",
+   "Core Flight System (cFS)::Applications::Lab Applications"
+  ],
+  [
+   "Core Flight System (cFS)::Tools::Host Tools",
+   "Core Flight System (cFS)::Applications::Custom Applications"
+  ],
+  [
+   "Core Flight System (cFS)::Tools::Host Tools",
+   "Core Flight System (cFS)::Applications::Lab Applications"
+  ],
+  [
+   "Core Flight System (cFS)::cFE Framework::Event Services",
+   "Core Flight System (cFS)::cFE Framework::OSAL"
+  ],
+  [
+   "Core Flight System (cFS)::cFE Framework::Event Services",
+   "Monitoring & Logging::Prometheus"
+  ],
+  [
+   "Core Flight System (cFS)::cFE Framework::OSAL",
+   "Core Flight System (cFS)::cFE Framework::PSP"
+  ],
+  [
+   "Core Flight System (cFS)::cFE Framework::OSAL",
+   "Monitoring & Logging::Prometheus"
+  ],
+  [
+   "Core Flight System (cFS)::cFE Framework::PSP",
+   "Monitoring & Logging::Prometheus"
+  ],
+  [
+   "Monitoring & Logging::Prometheus",
+   "Monitoring & Logging::Grafana"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "CI/CD Pipeline::Static Analysis": "Static Analysis",
+  "CI/CD Pipeline::Testing": "Testing",
+  "Core Flight System (cFS)": "Core Flight System (cFS)",
+  "Core Flight System (cFS)::cFE Framework": "cFE Framework",
+  "Core Flight System (cFS)::Applications": "Applications",
+  "Core Flight System (cFS)::Tools": "Tools",
+  "Monitoring & Logging": "Monitoring & Logging",
+  "CI/CD Pipeline::Jenkins": "Jenkins",
+  "CI/CD Pipeline::Static Analysis::Cppcheck": "Cppcheck",
+  "CI/CD Pipeline::Static Analysis::CodeQL": "CodeQL",
+  "CI/CD Pipeline::Static Analysis::MISRA": "MISRA",
+  "CI/CD Pipeline::Testing::Unit Tests": "Unit Tests",
+  "CI/CD Pipeline::Testing::Functional Tests": "Functional Tests",
+  "CI/CD Pipeline::Testing::Cross-Platform Tests": "Cross-Platform Tests",
+  "Core Flight System (cFS)::cFE Framework::Event Services": "Event Services",
+  "Core Flight System (cFS)::cFE Framework::OSAL": "OSAL",
+  "Core Flight System (cFS)::cFE Framework::PSP": "PSP",
+  "Core Flight System (cFS)::Applications::Lab Applications": "Lab Applications",
+  "Core Flight System (cFS)::Applications::Custom Applications": "Custom Applications",
+  "Core Flight System (cFS)::Tools::Bundler": "Bundler",
+  "Core Flight System (cFS)::Tools::Host Tools": "Host Tools",
+  "Monitoring & Logging::Grafana": "Grafana",
+  "Monitoring & Logging::Prometheus": "Prometheus"
+ },
+ "notes": []
+}

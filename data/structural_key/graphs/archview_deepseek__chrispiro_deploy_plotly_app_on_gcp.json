@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "GCP Services",
+  "GCP Services::Data Sources",
+  "GCP Services::Application Components",
+  "User",
+  "GCP Services::App Engine",
+  "GCP Services::Data Sources::BigQuery",
+  "GCP Services::Data Sources::Cloud Storage",
+  "GCP Services::Application Components::Dash App",
+  "GCP Services::Application Components::load_data.py",
+  "GCP Services::Application Components::create_charts.py"
+ ],
+ "entity_nodes": [
+  "User",
+  "GCP Services::App Engine",
+  "GCP Services::Data Sources::BigQuery",
+  "GCP Services::Data Sources::Cloud Storage",
+  "GCP Services::Application Components::Dash App",
+  "GCP Services::Application Components::load_data.py",
+  "GCP Services::Application Components::create_charts.py"
+ ],
+ "grouping_nodes": [
+  "GCP Services",
+  "GCP Services::Data Sources",
+  "GCP Services::Application Components"
+ ],
+ "edges": [
+  [
+   "GCP Services::App Engine",
+   "GCP Services::Application Components::Dash App"
+  ],
+  [
+   "GCP Services::Application Components::Dash App",
+   "GCP Services::Application Components::create_charts.py"
+  ],
+  [
+   "GCP Services::Application Components::Dash App",
+   "GCP Services::Application Components::load_data.py"
+  ],
+  [
+   "GCP Services::Application Components::create_charts.py",
+   "GCP Services::Application Components::Dash App"
+  ],
+  [
+   "GCP Services::Application Components::load_data.py",
+   "GCP Services::Data Sources::BigQuery"
+  ],
+  [
+   "GCP Services::Application Components::load_data.py",
+   "GCP Services::Data Sources::Cloud Storage"
+  ],
+  [
+   "User",
+   "GCP Services::App Engine"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "GCP Services": "GCP Services",
+  "GCP Services::Data Sources": "Data Sources",
+  "GCP Services::Application Components": "Application Components",
+  "User": "User",
+  "GCP Services::App Engine": "App Engine",
+  "GCP Services::Data Sources::BigQuery": "BigQuery",
+  "GCP Services::Data Sources::Cloud Storage": "Cloud Storage",
+  "GCP Services::Application Components::Dash App": "Dash App",
+  "GCP Services::Application Components::load_data.py": "load_data.py",
+  "GCP Services::Application Components::create_charts.py": "create_charts.py"
+ },
+ "notes": []
+}

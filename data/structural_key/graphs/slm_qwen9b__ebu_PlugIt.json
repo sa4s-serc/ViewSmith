@@ -1,0 +1,57 @@
+{
+ "nodes": [
+  "EBU.io Platform",
+  "PlugIt Host Platform",
+  "EBU.io Platform::User Management Service",
+  "EBU.io Platform::Billing Service",
+  "EBU.io Platform::Email Notifications Service",
+  "PlugIt Host Platform::PlugIt Proxy",
+  "PlugIt Host Platform::External Cache",
+  "PlugIt Host Platform::Proxy Database",
+  "PlugIt Host Platform::Service Data Store"
+ ],
+ "entity_nodes": [
+  "EBU.io Platform::User Management Service",
+  "EBU.io Platform::Billing Service",
+  "EBU.io Platform::Email Notifications Service",
+  "PlugIt Host Platform::PlugIt Proxy",
+  "PlugIt Host Platform::External Cache",
+  "PlugIt Host Platform::Proxy Database",
+  "PlugIt Host Platform::Service Data Store"
+ ],
+ "grouping_nodes": [
+  "EBU.io Platform",
+  "PlugIt Host Platform"
+ ],
+ "edges": [
+  [
+   "EBU.io Platform::User Management Service",
+   "PlugIt Host Platform::PlugIt Proxy"
+  ],
+  [
+   "PlugIt Host Platform::PlugIt Proxy",
+   "PlugIt Host Platform::External Cache"
+  ],
+  [
+   "PlugIt Host Platform::PlugIt Proxy",
+   "PlugIt Host Platform::Proxy Database"
+  ],
+  [
+   "PlugIt Host Platform::PlugIt Proxy",
+   "PlugIt Host Platform::Service Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "EBU.io Platform": "EBU.io Platform",
+  "PlugIt Host Platform": "PlugIt Host Platform",
+  "EBU.io Platform::User Management Service": "User Management Service",
+  "EBU.io Platform::Billing Service": "Billing Service",
+  "EBU.io Platform::Email Notifications Service": "Email Notifications Service",
+  "PlugIt Host Platform::PlugIt Proxy": "PlugIt Proxy",
+  "PlugIt Host Platform::External Cache": "External Cache",
+  "PlugIt Host Platform::Proxy Database": "Proxy Database",
+  "PlugIt Host Platform::Service Data Store": "Service Data Store"
+ },
+ "notes": []
+}

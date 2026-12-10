@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "GatewayXM",
+  "Sensor Nodes",
+  "Internet",
+  "Thingsboard IoT Platform",
+  "GatewayXM::Kura Bundle",
+  "GatewayXM::Eclipse Kura",
+  "GatewayXM::Docker Container",
+  "Sensor Nodes::ESP8266 Node",
+  "Sensor Nodes::ESP32 Node",
+  "Modbus Smart Meter"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Thingsboard IoT Platform",
+  "GatewayXM::Kura Bundle",
+  "GatewayXM::Eclipse Kura",
+  "GatewayXM::Docker Container",
+  "Sensor Nodes::ESP8266 Node",
+  "Sensor Nodes::ESP32 Node",
+  "Modbus Smart Meter"
+ ],
+ "grouping_nodes": [
+  "GatewayXM",
+  "Sensor Nodes"
+ ],
+ "edges": [
+  [
+   "GatewayXM::Eclipse Kura",
+   "GatewayXM::Docker Container"
+  ],
+  [
+   "GatewayXM::Eclipse Kura",
+   "GatewayXM::Kura Bundle"
+  ],
+  [
+   "GatewayXM::Kura Bundle",
+   "Thingsboard IoT Platform"
+  ],
+  [
+   "Internet",
+   "GatewayXM::Eclipse Kura"
+  ],
+  [
+   "Internet",
+   "Sensor Nodes::ESP32 Node"
+  ],
+  [
+   "Internet",
+   "Sensor Nodes::ESP8266 Node"
+  ],
+  [
+   "Modbus Smart Meter",
+   "GatewayXM::Eclipse Kura"
+  ],
+  [
+   "Sensor Nodes::ESP32 Node",
+   "GatewayXM::Eclipse Kura"
+  ],
+  [
+   "Sensor Nodes::ESP8266 Node",
+   "GatewayXM::Eclipse Kura"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Sensor Nodes::ESP32 Node",
+   "Sensor Nodes::ESP8266 Node"
+  ]
+ ],
+ "labels": {
+  "GatewayXM": "GatewayXM",
+  "Sensor Nodes": "Sensor Nodes",
+  "Internet": "Internet",
+  "Thingsboard IoT Platform": "Thingsboard IoT Platform",
+  "GatewayXM::Kura Bundle": "Kura Bundle",
+  "GatewayXM::Eclipse Kura": "Eclipse Kura",
+  "GatewayXM::Docker Container": "Docker Container",
+  "Sensor Nodes::ESP8266 Node": "ESP8266 Node",
+  "Sensor Nodes::ESP32 Node": "ESP32 Node",
+  "Modbus Smart Meter": "Modbus Smart Meter"
+ },
+ "notes": []
+}

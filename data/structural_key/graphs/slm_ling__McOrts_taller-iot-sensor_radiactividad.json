@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Host",
+  "Cloud",
+  "Processing Layer",
+  "Host::ESP8266 Microcontroller",
+  "Host::Geiger Counter",
+  "Host::Power Supply",
+  "Host::Sensor Housing",
+  "Host::Local Network",
+  "Host::Sensor Firmware",
+  "Cloud::MQTT Broker",
+  "Cloud::Cloud Data Store",
+  "Processing Layer::Node-RED"
+ ],
+ "entity_nodes": [
+  "Host::ESP8266 Microcontroller",
+  "Host::Geiger Counter",
+  "Host::Power Supply",
+  "Host::Sensor Housing",
+  "Host::Local Network",
+  "Host::Sensor Firmware",
+  "Cloud::MQTT Broker",
+  "Cloud::Cloud Data Store",
+  "Processing Layer::Node-RED"
+ ],
+ "grouping_nodes": [
+  "Host",
+  "Cloud",
+  "Processing Layer"
+ ],
+ "edges": [
+  [
+   "Host::ESP8266 Microcontroller",
+   "Cloud::MQTT Broker"
+  ],
+  [
+   "Host::ESP8266 Microcontroller",
+   "Processing Layer::Node-RED"
+  ],
+  [
+   "Host::Geiger Counter",
+   "Host::ESP8266 Microcontroller"
+  ],
+  [
+   "Host::Local Network",
+   "Host::ESP8266 Microcontroller"
+  ],
+  [
+   "Host::Power Supply",
+   "Host::ESP8266 Microcontroller"
+  ],
+  [
+   "Host::Sensor Firmware",
+   "Host::ESP8266 Microcontroller"
+  ],
+  [
+   "Host::Sensor Housing",
+   "Host::ESP8266 Microcontroller"
+  ],
+  [
+   "Processing Layer::Node-RED",
+   "Cloud::Cloud Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Cloud": "Cloud",
+  "Processing Layer": "Processing Layer",
+  "Host::ESP8266 Microcontroller": "ESP8266 Microcontroller",
+  "Host::Geiger Counter": "Geiger Counter",
+  "Host::Power Supply": "Power Supply",
+  "Host::Sensor Housing": "Sensor Housing",
+  "Host::Local Network": "Local Network",
+  "Host::Sensor Firmware": "Sensor Firmware",
+  "Cloud::MQTT Broker": "MQTT Broker",
+  "Cloud::Cloud Data Store": "Cloud Data Store",
+  "Processing Layer::Node-RED": "Node-RED"
+ },
+ "notes": []
+}

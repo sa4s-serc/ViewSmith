@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 10,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Apache Beam/Google Cloud Dataflow: no connections and no files",
+  "drop deployment: empty group",
+  "drop subsystem: empty group",
+  "drop external_service: empty group",
+  "drop service: empty group",
+  "drop database: empty group",
+  "drop queue: empty group"
+ ],
+ "tidy": [
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Cloud Storage' -monitoring-> 'Prometheus'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Cloud Storage' -pubsub-> 'Collector'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Cloud Storage' -config-> 'Config'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Cloud Storage' -pipeline-> 'Pipeline'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Prometheus' -monitoring-> 'GKE Cluster'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Prometheus' -monitoring-> 'Frontend'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Prometheus' -monitoring-> 'Pipeline'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Ingress' -access-> 'Frontend'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Ingress' -access-> 'GKE Cluster'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'BigQuery' -data-> 'Pipeline'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'BigQuery' -config-> 'Config'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'BigQuery' -data-> 'Collector'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'BigQuery' -data-> 'Frontend'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Pub/Sub' -events-> 'Frontend'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'Google Pub/Sub' -events-> 'Collector'"
+ ]
+}

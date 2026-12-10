@@ -1,0 +1,333 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "ETL Processing Pipeline",
+   "kind": "function",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Frontend Client",
+   "kind": "client",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Scoring Engine",
+   "kind": "service",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Tile Generation Service",
+   "kind": "function",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Data Store",
+   "kind": "database",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Map Visualization Layer",
+   "kind": "function",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Geolocation Service",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Census Bureau",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Data Ingestion Layer",
+   "kind": "function",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "ETL Engine",
+   "kind": "function",
+   "parent": 13,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "CDC Places",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "EPA CalEnviroScreen",
+   "kind": "external_service",
+   "parent": 14,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "g13",
+   "name": "Justice40 Tool Application",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 14,
+   "key": "g14",
+   "name": "External Data Sources",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 9,
+   "kind": "uses",
+   "label": "provides_demographic_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "provides_health_data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "kind": "uses",
+   "label": "provides_environmental_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "orchestrates_extraction",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "executes_etl_logic",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "loads_standardized_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "provides_raw_datasets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "saves_calculated_scores",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "triggers_tile_creation",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "stores_map_tiles",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "serves_tiles_and_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "requests_geocoding",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "kind": "uses",
+   "label": "renders_interactive_map",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 9,
+   "label": "provides_demographic_data"
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "label": "provides_health_data"
+  },
+  {
+   "from": 12,
+   "to": 9,
+   "label": "provides_environmental_data"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "orchestrates_extraction"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "executes_etl_logic"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "loads_standardized_data"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "provides_raw_datasets"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "saves_calculated_scores"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "triggers_tile_creation"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "stores_map_tiles"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "serves_tiles_and_data"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "requests_geocoding"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "renders_interactive_map"
+  }
+ ]
+}

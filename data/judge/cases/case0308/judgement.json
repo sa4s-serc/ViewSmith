@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The sequence diagram is cleanly laid out, with numbered, labeled messages and stereotyped participants. Some messages are semantically confusing, however: the Error Handler 'imports routes', 'imports helper' and 'uses Express', and 'Routes' sends 'uses Express' back to the Express package."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth contrasts synchronous and asynchronous interaction between Process A and Process B: request and response arrows, plus activation bars showing 'Wait for response' versus 'Continue working' and 'Get response'. None of this appears in the generated diagram. It has no synchronous/asynchronous panels, no Process A/B participants, no return messages and no activation bars, and it adds nine unrelated participants for an Express web app."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Both are sequence-style diagrams, and the generated one uses its notation uniformly. Semantically and structurally, though, it does not match the ground truth's side-by-side comparison of synchronous and asynchronous calls."
+  }
+}

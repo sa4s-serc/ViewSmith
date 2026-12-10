@@ -1,0 +1,69 @@
+{
+ "key": "nasa_cFS",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 582.167,
+ "summary_prompt_tokens": 32801,
+ "summary_completion_tokens": 2559,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 639.48,
+ "codegen_prompt_tokens": 69375,
+ "codegen_completion_tokens": 5784,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/nasa_cFS/attempt_1.py\", line 6, in <module>\n    from diagrams.aws.management import CloudWatch, CloudWatchAlarm, CloudWatchLogs\nImportError: cannot import name 'CloudWatch' from 'diagrams.aws.management' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/management.py). Did you mean: 'Cloudwatch'?\n",
+   "prompt_tokens": 21807,
+   "completion_tokens": 2401,
+   "seconds": 284.919
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/nasa_cFS/attempt_2.py\", line 6, in <module>\n    from diagrams.aws.management import CloudWatch, CloudWatchAlarm, CloudWatchLogs\nImportError: cannot import name 'CloudWatch' from 'diagrams.aws.management' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/management.py). Did you mean: 'Cloudwatch'?\n",
+   "prompt_tokens": 24401,
+   "completion_tokens": 1167,
+   "seconds": 161.253
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/nasa_cFS/attempt_3.py\", line 6, in <module>\n    from diagrams.aws.management import CloudWatch, CloudWatchAlarm, CloudWatchLogs\nImportError: cannot import name 'CloudWatch' from 'diagrams.aws.management' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/management.py). Did you mean: 'Cloudwatch'?\n",
+   "prompt_tokens": 23167,
+   "completion_tokens": 2216,
+   "seconds": 193.308
+  }
+ ]
+}

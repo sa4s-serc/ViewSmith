@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Build System",
+  "External Systems",
+  "Monitoring & Interface",
+  "Build System::Furnace Core Build Component",
+  "Build System::MakepkgBuilder Package Building",
+  "Build System::Build Queue Async Processing",
+  "Build System::Package Map State Management",
+  "External Systems::AUR Package Source",
+  "External Systems::Object Storage Built Packages",
+  "Monitoring & Interface::Prometheus Metrics & Monitoring",
+  "Monitoring & Interface::gRPC Interface Client Communication"
+ ],
+ "entity_nodes": [
+  "Build System::Furnace Core Build Component",
+  "Build System::MakepkgBuilder Package Building",
+  "Build System::Build Queue Async Processing",
+  "Build System::Package Map State Management",
+  "External Systems::AUR Package Source",
+  "External Systems::Object Storage Built Packages",
+  "Monitoring & Interface::Prometheus Metrics & Monitoring",
+  "Monitoring & Interface::gRPC Interface Client Communication"
+ ],
+ "grouping_nodes": [
+  "Build System",
+  "External Systems",
+  "Monitoring & Interface"
+ ],
+ "edges": [
+  [
+   "Build System::Build Queue Async Processing",
+   "Build System::MakepkgBuilder Package Building"
+  ],
+  [
+   "Build System::Furnace Core Build Component",
+   "Build System::Build Queue Async Processing"
+  ],
+  [
+   "Build System::Furnace Core Build Component",
+   "Build System::MakepkgBuilder Package Building"
+  ],
+  [
+   "Build System::Furnace Core Build Component",
+   "Build System::Package Map State Management"
+  ],
+  [
+   "Build System::Furnace Core Build Component",
+   "Monitoring & Interface::Prometheus Metrics & Monitoring"
+  ],
+  [
+   "Build System::MakepkgBuilder Package Building",
+   "External Systems::Object Storage Built Packages"
+  ],
+  [
+   "External Systems::AUR Package Source",
+   "Build System::Furnace Core Build Component"
+  ],
+  [
+   "Monitoring & Interface::gRPC Interface Client Communication",
+   "Build System::Furnace Core Build Component"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Build System": "Build System",
+  "External Systems": "External Systems",
+  "Monitoring & Interface": "Monitoring & Interface",
+  "Build System::Furnace Core Build Component": "Furnace Core Build Component",
+  "Build System::MakepkgBuilder Package Building": "MakepkgBuilder Package Building",
+  "Build System::Build Queue Async Processing": "Build Queue Async Processing",
+  "Build System::Package Map State Management": "Package Map State Management",
+  "External Systems::AUR Package Source": "AUR Package Source",
+  "External Systems::Object Storage Built Packages": "Object Storage Built Packages",
+  "Monitoring & Interface::Prometheus Metrics & Monitoring": "Prometheus Metrics & Monitoring",
+  "Monitoring & Interface::gRPC Interface Client Communication": "gRPC Interface Client Communication"
+ },
+ "notes": []
+}

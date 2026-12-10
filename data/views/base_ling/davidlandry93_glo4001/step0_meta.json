@@ -1,0 +1,72 @@
+{
+ "key": "davidlandry93_glo4001",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 11,
+ "summary_chunks": 135,
+ "summary_adapted": [
+  "11 chunks of 50000 words split into 135 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 140,
+ "summary_seconds": 9039.285,
+ "summary_prompt_tokens": 4350659,
+ "summary_completion_tokens": 210435,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 674.956,
+ "codegen_prompt_tokens": 73123,
+ "codegen_completion_tokens": 8124,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/davidlandry93_glo4001/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22237,
+   "completion_tokens": 4096,
+   "seconds": 412.244
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/davidlandry93_glo4001/attempt_2.py\", line 6, in <module>\n    d.add(Node(\"robmob\", \"Python Robotics Framework\", color=\"#1f77b4\", fillcolor=\"#1f77b4\", shape=\"box\", overflow=\"visible\"))\n    ^^^^^\nAttributeError: 'Diagram' object has no attribute 'add'\n",
+   "prompt_tokens": 26454,
+   "completion_tokens": 2014,
+   "seconds": 141.563
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/davidlandry93_glo4001/attempt_3.py\", line 6, in <module>\n    d.add(Node(\"robmob\", \"Python Robotics Framework\", color=\"#1f77b4\", fillcolor=\"#1f77b4\", shape=\"box\", overflow=\"visible\"))\n    ^^^^^\nAttributeError: 'Diagram' object has no attribute 'add'\n",
+   "prompt_tokens": 24432,
+   "completion_tokens": 2014,
+   "seconds": 121.149
+  }
+ ]
+}

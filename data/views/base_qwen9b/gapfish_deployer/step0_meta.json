@@ -1,0 +1,71 @@
+{
+ "key": "gapfish_deployer",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 44,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 44 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 45,
+ "summary_seconds": 18819.73,
+ "summary_prompt_tokens": 1852981,
+ "summary_completion_tokens": 60596,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4189.204,
+ "codegen_prompt_tokens": 59597,
+ "codegen_completion_tokens": 2714,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/gapfish_deployer/attempt_1.py\", line 3, in <module>\n    from diagrams.onprem.network import WebServer, LoadBalancer\nImportError: cannot import name 'WebServer' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 19135,
+   "completion_tokens": 865,
+   "seconds": 1657.111
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/gapfish_deployer/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.network import WebServer, LoadBalancer\nImportError: cannot import name 'WebServer' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 20174,
+   "completion_tokens": 978,
+   "seconds": 1649.446
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/gapfish_deployer/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.network import LoadBalancer, Firewall\nImportError: cannot import name 'LoadBalancer' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 20288,
+   "completion_tokens": 871,
+   "seconds": 882.647
+  }
+ ]
+}

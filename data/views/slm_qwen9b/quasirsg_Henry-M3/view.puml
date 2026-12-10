@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+autonumber
+hide footbox
+participant "Browser Client" as E7 <<client>>
+participant "HTTP Client/Server" as E8 <<external service>>
+participant "Express Application" as E2 <<service>>
+participant "Routing Logic" as E5 <<function>>
+participant "Node.js Runtime" as E4 <<function>>
+participant "File System I/O" as E6 <<external service>>
+participant "Test Runner" as E3 <<function>>
+E7 -> E8 : Initiates HTTP request
+E2 -> E8 : Dispatches incoming requests
+E2 -> E5 : Imports routing configuration
+E4 -> E8 : Manages network I/O event loop
+E4 -> E6 : Executes async file operations
+E2 -> E6 : Performs async file read/write
+E3 -> E8 : Simulates requests for validation
+@enduml

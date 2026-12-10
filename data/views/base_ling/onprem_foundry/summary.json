@@ -1,0 +1,33 @@
+{
+ "summary": "# Furnace Repository Overview\n\n## Introduction\n\nFurnace is a custom package repository for Arch Linux that builds packages from the AUR on-demand. It serves as the core component of a modular build system with a clear separation of concerns.\n\n## Key Functionalities\n\n**Package Building via Furnace**: Furnace fetches package metadata from the AUR, builds packages using `makepkg`, and uploads them to object storage.\n\n**Component Architecture**:\n- **Furnace**: Core build engine handling gRPC communication, build queues, and concurrency.\n- **Store**: Manages the package inventory and provides a package database.\n- **Gateway**: Entry point for external requests, routing traffic to the appropriate components.\n\n**Build Queue and Concurrency**: Packages are enqueued for processing. A configurable `maxConcurrency` controls simultaneous builds, and a queue limit prevents resource exhaustion.\n\n**gRPC Service**: Provides remote procedure calls for building and checking package status. Exposed endpoints are `Build` and `IsQueued`.\n\n**Internal API**: A server for health checks, metrics, and pprof. Supports graceful shutdown on interrupt signals.\n\n## Important Files\n\n- **`cmd/foundry/main.go`**: Entry point initializing components, registering the CLI, and setting up internal servers.\n- **`cmd/foundry/furnace.go`**: Registers the Furnace command and configures flags (gRPC address, max concurrency).\n- **`cmd/foundry/config.go`**: Defines `grpcConfig` for gRPC-related flags.\n- **`pkg/furnace/builder/`**: Implements build logic with `MakepkgBuilder` (using `makepkg`) and an `instrumentedBuilder` for metrics.\n- **`pkg/furnace/map.go`**: Manages build status and queued packages with thread-safe operations via mutex locks.\n- **`pkg/furnace/schedule.go`**: Orchestrates builds via a worker pool processing the build queue.\n- **`pkg/furnace/furnacepb/furnace.pb.go`** and **`furnace.proto`**: Define the gRPC API and protobuf structures.\n- **`pkg/furnace/furnace_test.go`**: Tests core `Build` and `IsQueued` functionality, plus queue handling and status tracking.\n- **`Makefile`**: Targets for building, testing, linting, formatting, and packaging.\n\n## Architectural Insights\n\n1. **Stateless Furnace**: Each Furnace instance runs independently for builds, enabling horizontal scaling. No internal state is maintained between builds.\n\n2. **Concurrency via Bounded Channel**: A `buildQueue` channel manages concurrent build requests. Workers pull from the queue and process packages according to `maxConcurrency`.\n\n3. **gRPC for Internal Communication**: gRPC provides a clean, efficient API for build requests and status queries.\n\n4. **External Build Tool Integration**: The build process delegates to external tools like `makepkg`. The system is agnostic to specific build tools.\n\n5. **Metrics and Observability**: Prometheus metrics track builds (start, completion, failure), build duration, and resource usage.\n\n## Design Patterns\n\n1. **Factory Pattern**: `Furnace` is created via `NewFurnace`, enabling clean configuration and initialization.\n2. **Builder Pattern**: The `Builder` interface allows pluggable build strategies (e.g., `MakepkgBuilder`).\n3. **Thread-Safe Status Tracking**: `pkgMap` uses mutex locks to safely track build status and prevent race conditions.\n4. **Command-line Interface (Cobra)**: The CLI is built with Cobra, making it easy to add commands and flags.\n5. **Internal HTTP Server**: Implemented with Go's `net/http`, gracefully shut down on interrupt signals.\n\n## Conclusion\n\nFurnace is a well-structured, modular system with a clear separation of concerns. Key focus areas include improving error handling, ensuring graceful shutdowns, and optimizing build queue processing.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 56321,
+ "completion_tokens": 1946,
+ "calls": 2,
+ "seconds": 385.717,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "view_context": "Repository Name: RunnersHi/RunnersHi_Server; Concern: data_flow; Behavior: dynamic; Granularity: high; Components Nature: technologies, clients; Connectors Nature: data_flow; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "client",
+  "r2": "EC2::socket.io",
+  "r3": "EC2::node express",
+  "r4": "Amazon RDS::MySQL"
+ },
+ "generated_entities": {
+  "p1": "Load Balancer",
+  "p2": "Application Layer::API Gateway",
+  "p3": "Application Layer::Microservices::User Service",
+  "p4": "Application Layer::Microservices::Order Service",
+  "p5": "Application Layer::Microservices::Payment Service",
+  "p6": "Application Layer::Microservices::Inventory Service",
+  "p7": "Data Layer::Primary Database::MySQL",
+  "p8": "Data Layer::Cache::Redis",
+  "p9": "Data Layer::Message Queue::RabbitMQ",
+  "p10": "Monitoring::Prometheus",
+  "p11": "Monitoring::Loki",
+  "p12": "Monitoring::Jaeger"
+ }
+}

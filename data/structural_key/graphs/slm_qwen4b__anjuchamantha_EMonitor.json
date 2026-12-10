@@ -1,0 +1,64 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Network Layer",
+  "Server Layer",
+  "Data Layer",
+  "External Services",
+  "Client Layer::EMonitor Device",
+  "Network Layer::Internet Network",
+  "Server Layer::Backend Server",
+  "Data Layer::PostgreSQL Database",
+  "External Services::Email Gateway"
+ ],
+ "entity_nodes": [
+  "Client Layer::EMonitor Device",
+  "Network Layer::Internet Network",
+  "Server Layer::Backend Server",
+  "Data Layer::PostgreSQL Database",
+  "External Services::Email Gateway"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Network Layer",
+  "Server Layer",
+  "Data Layer",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Client Layer::EMonitor Device",
+   "External Services::Email Gateway"
+  ],
+  [
+   "Client Layer::EMonitor Device",
+   "Network Layer::Internet Network"
+  ],
+  [
+   "Client Layer::EMonitor Device",
+   "Server Layer::Backend Server"
+  ],
+  [
+   "Server Layer::Backend Server",
+   "Data Layer::PostgreSQL Database"
+  ],
+  [
+   "Server Layer::Backend Server",
+   "Network Layer::Internet Network"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Network Layer": "Network Layer",
+  "Server Layer": "Server Layer",
+  "Data Layer": "Data Layer",
+  "External Services": "External Services",
+  "Client Layer::EMonitor Device": "EMonitor Device",
+  "Network Layer::Internet Network": "Internet Network",
+  "Server Layer::Backend Server": "Backend Server",
+  "Data Layer::PostgreSQL Database": "PostgreSQL Database",
+  "External Services::Email Gateway": "Email Gateway"
+ },
+ "notes": []
+}

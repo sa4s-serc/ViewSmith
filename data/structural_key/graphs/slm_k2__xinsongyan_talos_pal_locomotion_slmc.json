@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "DCM Controller (subsystem)",
+  "External Systems",
+  "Actors",
+  "DCM Controller (subsystem)::State Estimator (kinematic_state_estimator / leged",
+  "DCM Controller (subsystem)::Local Joint Controller",
+  "DCM Controller (subsystem)::DCM Monitor",
+  "DCM Controller (subsystem)::Foot Contact Monitor",
+  "DCM Controller (subsystem)::DCM State Machine",
+  "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)",
+  "DCM Controller (subsystem)::Walking WBC Base (dynamic task stack)",
+  "DCM Controller (subsystem)::Biped State Machine (WalkingWBCTalosBase)",
+  "External Systems::Gazebo / PAL Simulator",
+  "External Systems::Robot Sensors (IMU / Odometry Topics)",
+  "Actors::User / Operator"
+ ],
+ "entity_nodes": [
+  "DCM Controller (subsystem)::State Estimator (kinematic_state_estimator / leged",
+  "DCM Controller (subsystem)::Local Joint Controller",
+  "DCM Controller (subsystem)::DCM Monitor",
+  "DCM Controller (subsystem)::Foot Contact Monitor",
+  "DCM Controller (subsystem)::DCM State Machine",
+  "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)",
+  "DCM Controller (subsystem)::Walking WBC Base (dynamic task stack)",
+  "DCM Controller (subsystem)::Biped State Machine (WalkingWBCTalosBase)",
+  "External Systems::Gazebo / PAL Simulator",
+  "External Systems::Robot Sensors (IMU / Odometry Topics)",
+  "Actors::User / Operator"
+ ],
+ "grouping_nodes": [
+  "DCM Controller (subsystem)",
+  "External Systems",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "Actors::User / Operator",
+   "DCM Controller (subsystem)::DCM State Machine"
+  ],
+  [
+   "DCM Controller (subsystem)::Biped State Machine (WalkingWBCTalosBase)",
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)"
+  ],
+  [
+   "DCM Controller (subsystem)::DCM Monitor",
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)"
+  ],
+  [
+   "DCM Controller (subsystem)::DCM State Machine",
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)"
+  ],
+  [
+   "DCM Controller (subsystem)::DCM State Machine",
+   "External Systems::Gazebo / PAL Simulator"
+  ],
+  [
+   "DCM Controller (subsystem)::DCM State Machine",
+   "External Systems::Robot Sensors (IMU / Odometry Topics)"
+  ],
+  [
+   "DCM Controller (subsystem)::Foot Contact Monitor",
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)"
+  ],
+  [
+   "DCM Controller (subsystem)::Local Joint Controller",
+   "External Systems::Robot Sensors (IMU / Odometry Topics)"
+  ],
+  [
+   "DCM Controller (subsystem)::State Estimator (kinematic_state_estimator / leged",
+   "External Systems::Robot Sensors (IMU / Odometry Topics)"
+  ],
+  [
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)",
+   "DCM Controller (subsystem)::Local Joint Controller"
+  ],
+  [
+   "DCM Controller (subsystem)::Walking WBC Base (dynamic task stack)",
+   "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DCM Controller (subsystem)": "DCM Controller (subsystem)",
+  "External Systems": "External Systems",
+  "Actors": "Actors",
+  "DCM Controller (subsystem)::State Estimator (kinematic_state_estimator / leged": "State Estimator (kinematic_state_estimator / leged",
+  "DCM Controller (subsystem)::Local Joint Controller": "Local Joint Controller",
+  "DCM Controller (subsystem)::DCM Monitor": "DCM Monitor",
+  "DCM Controller (subsystem)::Foot Contact Monitor": "Foot Contact Monitor",
+  "DCM Controller (subsystem)::DCM State Machine": "DCM State Machine",
+  "DCM Controller (subsystem)::WBC Controller (WalkingWBCTalosBase / dynamic_wbc)": "WBC Controller (WalkingWBCTalosBase / dynamic_wbc)",
+  "DCM Controller (subsystem)::Walking WBC Base (dynamic task stack)": "Walking WBC Base (dynamic task stack)",
+  "DCM Controller (subsystem)::Biped State Machine (WalkingWBCTalosBase)": "Biped State Machine (WalkingWBCTalosBase)",
+  "External Systems::Gazebo / PAL Simulator": "Gazebo / PAL Simulator",
+  "External Systems::Robot Sensors (IMU / Odometry Topics)": "Robot Sensors (IMU / Odometry Topics)",
+  "Actors::User / Operator": "User / Operator"
+ },
+ "notes": []
+}

@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "S3 CSV Files",
+  "Lambda CSV Processor",
+  "SQS Message Queue",
+  "Lambda Data Transformer",
+  "DynamoDB BIN Data Store",
+  "API Gateway",
+  "Kinesis/SQS Event Stream"
+ ],
+ "entity_nodes": [
+  "S3 CSV Files",
+  "Lambda CSV Processor",
+  "SQS Message Queue",
+  "Lambda Data Transformer",
+  "DynamoDB BIN Data Store",
+  "API Gateway",
+  "Kinesis/SQS Event Stream"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "DynamoDB BIN Data Store"
+  ],
+  [
+   "Lambda CSV Processor",
+   "SQS Message Queue"
+  ],
+  [
+   "Lambda Data Transformer",
+   "DynamoDB BIN Data Store"
+  ],
+  [
+   "Lambda Data Transformer",
+   "Kinesis/SQS Event Stream"
+  ],
+  [
+   "S3 CSV Files",
+   "Lambda CSV Processor"
+  ],
+  [
+   "SQS Message Queue",
+   "Lambda Data Transformer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "S3 CSV Files": "S3 CSV Files",
+  "Lambda CSV Processor": "Lambda CSV Processor",
+  "SQS Message Queue": "SQS Message Queue",
+  "Lambda Data Transformer": "Lambda Data Transformer",
+  "DynamoDB BIN Data Store": "DynamoDB BIN Data Store",
+  "API Gateway": "API Gateway",
+  "Kinesis/SQS Event Stream": "Kinesis/SQS Event Stream"
+ },
+ "notes": []
+}

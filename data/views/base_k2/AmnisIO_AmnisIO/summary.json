@@ -1,0 +1,34 @@
+{
+ "summary": "# AmnisIO Repository Analysis Report\n\n## Project Overview\n\n**AmnisIO** is a toolchain that enables developers to write **reactive IoT programs in TypeScript** that transpile to **C code** for embedded platforms such as **Arduino Uno**. The project implements a multi-layer architecture bridging declarative functional reactive programming with embedded hardware through PlatformIO.\n\n## Core Concept\n\nAmnisIO implements a **reactive program model**: user programs define a function taking `Sources` (read-only board inputs) and returning `Sinks` (board output signals). Program logic is expressed declaratively through stream composition rather than imperative loops:\n\n```typescript\nconst application = (arduino: Sources) => {\n  const sinks = createSinks();\n  sinks.LED$ = periodic(500).sample(arduino.LED$).map(led => led == LOW ? HIGH : LOW);\n  return sinks;\n};\nrun(application);\n```\n\n## Key Functional Areas\n\n### 1. FRP Stream Library (`@amnisio/rivulet`)\nThe TypeScript package provides stream primitives for functional reactive programming:\n- `periodic` — fixed-interval signal generation\n- `sample` — sampling a stream at an interval\n- `map` — stream transformation\n- `fold` — stateful stream processing\n\n### 2. Board Abstraction Layer (`@amnisio/arduino-uno`)\nPlatform-specific pin interfaces decoupled from the core FRP model:\n- **Sources**: read-only pin access (`arduino.LED$`, `arduino.D2$`)\n- **Sinks**: mutable output streams (`sinks.LED$ = ...`)\n\n### 3. Reactive Program Model\nPrograms implement the signature `Sources → Sinks`, enabling a uniform reactive composition API across boards.\n\n### 4. Build System\nA CLI orchestrates the full pipeline:\n1. **Transpilation** via `typewriter` (TypeScript → C)\n2. **Compilation/deployment** via PlatformIO\n\n## Architecture\n\n```\nTypeScript (AmnisIO)\n  → typewriter (transpiler)\n  → C code (rivulet + gyrus C libraries)\n  → PlatformIO build\n  → Arduino/embedded device\n```\n\nThe architecture follows these design principles:\n\n| Pattern | Application |\n|---------|-------------|\n| **Observer/Subscription** | Declarative stream observation and production |\n| **Factory/Provider** | `createSinks()` returns a mutable sink container |\n| **Command** | CLI subcommands (`init`, `build`, `clean`, `deploy`) |\n| **Adapter** | `Sources`/`Sinks` abstracts platform pin naming differences |\n\n## Important Files\n\n| File | Role |\n|------|------|\n| `bin/index.js` | CLI entry — implements `init`, `build`, `clean`, `deploy` commands |\n| `configs/arduino-uno.ts` | Board config: PlatformIO board, npm dependencies, C library source URLs (gyrus, rivulet) |\n| `configs/index.ts` | Registers board configurations in an indexed map (`{ 'uno': unoConfig }`) |\n| `configs/types.ts` | TypeScript interfaces for `Library` and `BoardConfiguration` |\n| `examples/arduino-uno/*.ts` | Six TypeScript example programs: single blink, button-activated LED, PWM fade, input pull-up inversion, multi-LED blinking |\n\n## Extensibility Model\n\nThe system is **configuration-driven**:\n- New platforms are added by extending `configs/types.ts`\n- New board configuration files follow the established pattern\n- The CLI reads this configuration at init time, enabling plugin-style platform support without core code changes\n\n## Design Patterns Summary\n\nThe `Sources`/`Sinks` interface separates the TypeScript FRP layer from board-specific IO through the **Decorator/Adapter** pattern, while the command subcommands encapsulate each workflow in a **Command pattern**. The declarative program model (function returning `Sinks`) replaces imperative setup code with observable stream composition.\n\n## Security Considerations\n\n**Shell injection vulnerability** in `bin/index.js`: command arguments (source paths, output directories, board names, dependency lists) are concatenated directly into shell commands without sanitization — e.g., `shell.exec('npm install --save-dev ' + dependencies.join(' '))`. Any user-controlled values reaching the CLI can execute arbitrary shell commands. This is a critical risk in any tool that passes user input to shell execution.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 5506,
+ "completion_tokens": 1790,
+ "calls": 2,
+ "seconds": 5212.846,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

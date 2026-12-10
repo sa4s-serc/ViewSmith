@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "Client Side",
+  "Robot Side",
+  "Client Side::Jupyter Notebook",
+  "Client Side::User",
+  "Client Side::robmob Library",
+  "Client Side::Python Environment",
+  "Robot Side::Kobuki Robot",
+  "Robot Side::Kangaroo Onboard Computer",
+  "Robot Side::ROS Middleware"
+ ],
+ "entity_nodes": [
+  "Client Side::Jupyter Notebook",
+  "Client Side::User",
+  "Client Side::robmob Library",
+  "Client Side::Python Environment",
+  "Robot Side::Kobuki Robot",
+  "Robot Side::Kangaroo Onboard Computer",
+  "Robot Side::ROS Middleware"
+ ],
+ "grouping_nodes": [
+  "Client Side",
+  "Robot Side"
+ ],
+ "edges": [
+  [
+   "Client Side::Jupyter Notebook",
+   "Client Side::User"
+  ],
+  [
+   "Client Side::User",
+   "Client Side::Jupyter Notebook"
+  ],
+  [
+   "Client Side::robmob Library",
+   "Robot Side::Kobuki Robot"
+  ],
+  [
+   "Client Side::robmob Library",
+   "Robot Side::ROS Middleware"
+  ],
+  [
+   "Robot Side::Kangaroo Onboard Computer",
+   "Robot Side::ROS Middleware"
+  ],
+  [
+   "Robot Side::Kobuki Robot",
+   "Client Side::robmob Library"
+  ],
+  [
+   "Robot Side::ROS Middleware",
+   "Client Side::robmob Library"
+  ],
+  [
+   "Robot Side::ROS Middleware",
+   "Robot Side::Kangaroo Onboard Computer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Side": "Client Side",
+  "Robot Side": "Robot Side",
+  "Client Side::Jupyter Notebook": "Jupyter Notebook",
+  "Client Side::User": "User",
+  "Client Side::robmob Library": "robmob Library",
+  "Client Side::Python Environment": "Python Environment",
+  "Robot Side::Kobuki Robot": "Kobuki Robot",
+  "Robot Side::Kangaroo Onboard Computer": "Kangaroo Onboard Computer",
+  "Robot Side::ROS Middleware": "ROS Middleware"
+ },
+ "notes": []
+}

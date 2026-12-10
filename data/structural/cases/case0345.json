@@ -1,0 +1,38 @@
+{
+ "view_context": "Repository Name: alfredcs/immersion_day_labs; Concern: deployment; Behavior: dynamic; Granularity: high; Components Nature: technologies, servers, clients; Connectors Nature: control_flow; Architecture Scope: part; Architectural Styles: SOA; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Amazon S3",
+  "r2": "VPC::Amazon Aurora Serverless",
+  "r3": "VPC::[unlabelled boundary]::MLflow",
+  "r4": "VPC::[unlabelled boundary]::Network Load Balancer",
+  "r5": "VPC::[unlabelled boundary]::Amazon ECS",
+  "r6": "AWS PrivateLink",
+  "r7": "Amazon REST API Gateway",
+  "r8": "AWS Lambda",
+  "r9": "Amazon SageMaker Studio::mlflow-admin profile",
+  "r10": "Amazon SageMaker Studio::mlflow-reader profile",
+  "r11": "Amazon SageMaker Studio::mlflow-model-approver profile",
+  "r12": "Amazon Cognito",
+  "r13": "AWS Amplify::AWS CodeCommit"
+ },
+ "generated_entities": {
+  "p1": "Data Layer::S3 Bucket",
+  "p2": "Data Layer::Glue Data Catalog",
+  "p3": "Data Layer::Athena",
+  "p4": "Data Layer::Lake Formation",
+  "p5": "Data Layer::DynamoDB",
+  "p6": "Training Pipeline::Data Preparation::Ground Truth",
+  "p7": "Training Pipeline::Data Preparation::Glue ETL",
+  "p8": "Training Pipeline::Model Development::SageMaker Notebook",
+  "p9": "Training Pipeline::Model Development::Training Job",
+  "p10": "Training Pipeline::Model Development::Hugging Face",
+  "p11": "Training Pipeline::Model Development::MLflow",
+  "p12": "Deployment & Inference::SageMaker Model",
+  "p13": "Deployment & Inference::SageMaker Endpoint",
+  "p14": "Orchestration & Monitoring::Step Functions",
+  "p15": "Orchestration & Monitoring::SNS",
+  "p16": "Orchestration & Monitoring::SQS",
+  "p17": "Orchestration & Monitoring::CloudWatch",
+  "p18": "Orchestration & Monitoring::IAM"
+ }
+}

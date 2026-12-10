@@ -1,0 +1,266 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Session Mirror Blacklist",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Session Mirror Config VPC",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Vectra Cognito Detect",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Network Load Balancer (NLB)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "AWS SDK (boto3)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Traffic Mirror Target",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Tap Engine",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Amazon EC2",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "initializes exclusion rules",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "defines mirror target",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "triggers runtime logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "kind": "uses",
+   "label": "applies instance filters",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "kind": "uses",
+   "label": "manages AWS resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "kind": "uses",
+   "label": "discovers Nitro instances",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "configures traffic filters",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "kind": "uses",
+   "label": "creates mirroring sessions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "kind": "uses",
+   "label": "configures NLB target",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "manages instance tags",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "identifies blacklisted instances",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "validates target exclusions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "receives session creation commands",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 1,
+   "label": "initializes exclusion rules"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "defines mirror target"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "triggers runtime logic"
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "label": "applies instance filters"
+  },
+  {
+   "from": 10,
+   "to": 5,
+   "label": "manages AWS resources"
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "label": "discovers Nitro instances"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "configures traffic filters"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "label": "creates mirroring sessions"
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "label": "configures NLB target"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "manages instance tags"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "identifies blacklisted instances"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "validates target exclusions"
+  }
+ ]
+}

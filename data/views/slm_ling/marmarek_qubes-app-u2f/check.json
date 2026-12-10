@@ -1,0 +1,31 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 12,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop qctap-make-credential: no connections and no files",
+  "drop documentation: no connections and no files",
+  "drop CTAPHIDDevice: no connections and no files",
+  "drop device: no connections and no files",
+  "drop subsystem: empty group",
+  "drop client: empty group",
+  "drop service: empty group",
+  "drop data_store: empty group"
+ ],
+ "tidy": [
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -uses-> 'qubes-rpc'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -uses-> 'python-fido2'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -imports-> 'protocol'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -imports-> 'frontend'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -uses-> 'ctap'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'qctap-proxy' -uses-> 'backend'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'frontend' -uses-> 'qrexec'"
+ ]
+}

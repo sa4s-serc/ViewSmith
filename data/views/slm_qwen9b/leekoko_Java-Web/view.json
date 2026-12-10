@@ -1,0 +1,267 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Redis Cache",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "MySQL Database",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Nginx Gateway",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Adaptive Load Balance",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "BookSys",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "RobotChat",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Email_Mass",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "ZooKeeper Registry",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "Request Init",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "Route Request",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "Register/Discover",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "Session Mgmt",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "Metadata Access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Dispatch RPC",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "kind": "uses",
+   "label": "Dispatch RPC",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "kind": "uses",
+   "label": "Register",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "Cache Hit",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "Persist Data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "Register",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "Cache Hit",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 7,
+   "to": 3,
+   "label": "Request Init"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "Route Request"
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "label": "Register/Discover"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "Session Mgmt"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "Metadata Access"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "Dispatch RPC"
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "label": "Dispatch RPC"
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "label": "Register"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "Cache Hit"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "Persist Data"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "Register"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "Cache Hit"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "nodes": [
+  "Browser Domain (qubes-app-u2f frontend)",
+  "qrexec Transport (qubes-rpc policy: @anyvm → sys-usb, user=root)",
+  "sys-usb Domain (qubesctap/sys_usb/)",
+  "Security Mechanisms",
+  "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+  "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation",
+  "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus",
+  "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks",
+  "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses",
+  "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+  "Browser (Chrome/Firefox) CTAPHID HID device",
+  "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+  "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+  "qctap_get_info ctap.GetInfo",
+  "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)",
+  "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+  "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)",
+  "qctap_dump debug utility",
+  "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)",
+  "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding",
+  "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)",
+  "Browser Domain",
+  "qrexec Transport",
+  "sys-usb Backend",
+  "Security Mechanism",
+  "solid = request/response dashed = policy, fallback, debug"
+ ],
+ "entity_nodes": [
+  "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+  "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation",
+  "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus",
+  "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks",
+  "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses",
+  "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+  "Browser (Chrome/Firefox) CTAPHID HID device",
+  "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+  "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+  "qctap_get_info ctap.GetInfo",
+  "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)",
+  "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+  "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)",
+  "qctap_dump debug utility",
+  "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)",
+  "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding",
+  "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)",
+  "Browser Domain",
+  "qrexec Transport",
+  "sys-usb Backend",
+  "Security Mechanism",
+  "solid = request/response dashed = policy, fallback, debug"
+ ],
+ "grouping_nodes": [
+  "Browser Domain (qubes-app-u2f frontend)",
+  "qrexec Transport (qubes-rpc policy: @anyvm → sys-usb, user=root)",
+  "sys-usb Domain (qubesctap/sys_usb/)",
+  "Security Mechanisms"
+ ],
+ "edges": [
+  [
+   "Browser (Chrome/Firefox) CTAPHID HID device",
+   "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation"
+  ],
+  [
+   "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses",
+   "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming"
+  ],
+  [
+   "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation",
+   "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus"
+  ],
+  [
+   "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED"
+  ],
+  [
+   "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+   "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "qctap_get_info ctap.GetInfo"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)"
+  ],
+  [
+   "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+   "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)"
+  ],
+  [
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+   "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)"
+  ],
+  [
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+   "qctap_dump debug utility"
+  ],
+  [
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+   "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle"
+  ],
+  [
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+   "qctap_get_info ctap.GetInfo"
+  ],
+  [
+   "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+   "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)"
+  ],
+  [
+   "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus",
+   "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)"
+  ],
+  [
+   "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+   "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks"
+  ],
+  [
+   "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+   "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses"
+  ],
+  [
+   "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+   "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding"
+  ],
+  [
+   "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+   "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Browser Domain (qubes-app-u2f frontend)": "Browser Domain (qubes-app-u2f frontend)",
+  "qrexec Transport (qubes-rpc policy: @anyvm → sys-usb, user=root)": "qrexec Transport (qubes-rpc policy: @anyvm → sys-usb, user=root)",
+  "sys-usb Domain (qubesctap/sys_usb/)": "sys-usb Domain (qubesctap/sys_usb/)",
+  "Security Mechanisms": "Security Mechanisms",
+  "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)": "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+  "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation": "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation",
+  "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus": "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus",
+  "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks": "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks",
+  "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses": "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses",
+  "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming": "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+  "Browser (Chrome/Firefox) CTAPHID HID device": "Browser (Chrome/Firefox) CTAPHID HID device",
+  "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED": "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+  "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry": "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+  "qctap_get_info ctap.GetInfo": "qctap_get_info ctap.GetInfo",
+  "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)": "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)",
+  "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle": "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+  "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)": "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)",
+  "qctap_dump debug utility": "qctap_dump debug utility",
+  "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)": "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)",
+  "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding": "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding",
+  "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)": "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)",
+  "Browser Domain": "Browser Domain",
+  "qrexec Transport": "qrexec Transport",
+  "sys-usb Backend": "sys-usb Backend",
+  "Security Mechanism": "Security Mechanism",
+  "solid = request/response dashed = policy, fallback, debug": "solid = request/response dashed = policy, fallback, debug"
+ },
+ "notes": []
+}

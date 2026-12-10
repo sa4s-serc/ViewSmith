@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 14,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop External Service: Systemd: no connections and no files",
+  "drop oci_vcn: no connections and no files",
+  "drop External Services: empty group"
+ ],
+ "tidy": [
+  "V1 dropped containment arrow 'Confluent Broker' -hosted on OCI compute instances-> 'OCI Provider'",
+  "V5 reversed 'OCI Virtual Cloud Network' -managed by-> 'OCI Provider' as -manages->",
+  "V2 merged a parallel arrow 'OCI Provider' -> 'OCI Virtual Cloud Network'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Kafka REST API' -managed on OCI compute instances-> 'OCI Provider'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Oracle Object Storage' -managed on OCI compute instances-> 'OCI Provider'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Secret Store' -managed on OCI compute instances-> 'OCI Provider'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'confluent_schema_registry' -managed on OCI compute instances-> 'OCI Provider'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'OCI Provider' -provides internet connectivity for the V-> 'Internet Gateway'"
+ ]
+}

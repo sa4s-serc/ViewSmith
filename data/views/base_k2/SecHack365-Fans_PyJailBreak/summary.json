@@ -1,0 +1,34 @@
+{
+ "summary": "# PyJailBreak Repository Analysis Report\n\n## Overview\n**PyJailBreak** is a black-box automated vulnerability scanning tool designed specifically for **Python servers**. It works by sending crafted payloads to target endpoints and analyzing server responses for unexpected outputs indicating **Remote Code Execution (RCE)** vulnerabilities. The tool follows an attack surface enumeration approach: the attacker needs no source code access—only a target server endpoint.\n\n## Repository Structure\nThe repository comprises three interconnected components:\n\n| Component | Path | Description |\n|-----------|------|-------------|\n| **Frontend** | `website/` | React/TypeScript web UI built with Next.js |\n| **Backend** | `api/` | Flask-based scanning API server |\n| **Vulnerable Examples** | `examples/` | Deliberately vulnerable test servers for demonstration |\n\n## Core Scanning Capabilities\n\n### Attack Vectors\nThe tool supports multiple attack protocols:\n- **HTTP GET, HTTP POST, HTTPS GET, HTTPS POST** (via `http_attack()`)\n- **Raw socket connections** (via `socket_attack()`)\n- Payloads can be sent as **plain strings** or processed through `eval()` for code execution against the target\n\n### Response Validation\nResponses are checked against \"unexpected output\" strings to determine exploitation success. Results are classified into severity levels: `safe`, `warning`, `critical`, or `unknown`. Three verification modes are supported:\n- **Plain mode**: Direct string matching\n- **Eval mode**: Python code-based pattern matching of payload/unexpected strings\n- **Regex mode**: Flexible pattern matching via `re.search()`\n\n### Payload Library\nThe default payload library (`website/components/payloads.ts`) contains **17 sophisticated RCE techniques** for Python servers, including:\n- `__import__(\"os\").system(...)` command execution\n- JIT-obfuscated `exec()` via character encoding tricks\n- Flask template injection: `{{get_flashed_messages.__class__.__mro__[1].__subclasses__()[132]...}}`\n- SSTI via `render_template_string` with user-controlled input\n\n**Key architectural pattern**: Payloads are data structures (`{payload: string[], unexpected: string[], severity, options}`) rather than executable logic—execution logic lives entirely in the backend.\n\n## Component Breakdown\n\n### Backend (`api/app/`)\n| File | Role |\n|------|------|\n| `app.py` | Core Flask application; `/scan` endpoint receives attack requests, dispatches to `http_attack()` or `socket_attack()`, validates responses. Contains a `privilege_mode` flag (currently `False`) enabling server-side `eval()` of unexpected-option strings |\n| `uwsgi.ini` | uWSGI config: 4 processes, 4 threads, socket on :23141 |\n| `requirements.txt` | Flask, Flask-Cors, pwntools, uwsgi dependencies |\n\n### Frontend (`website/`)\n| File | Role |\n|------|------|\n| `components/RequestForm.tsx` | Main attack configuration UI: endpoint inputs, payload grid editor, execute button |\n| `components/ExecuteAttack.tsx` | Orchestrates scanning: validates input, POSTs to API, updates UI with results |\n| `components/DialogEditor.tsx` | Payload/unexpected output editing dialogs (add/remove/delete) |\n| `components/payloads.ts` | Default payload library (17 Python RCE payloads) |\n| `models/payloadsSlice.ts`, `PayloadsT.ts` | Redux state management + Zod schema validation |\n| `models/endPointsSlice.ts` | Endpoint configuration state (protocol, domain, port, API URL) |\n\n### Vulnerable Example Services\nThe `examples/` directory provides Dockerized demo targets covering key Python vulnerability classes:\n\n| Service | Port | Vulnerability |\n|---------|------|---------------|\n| `example_01` | 4441 | Basic calculator with `eval()` and denylist |\n| `example_02` | 4442 | Calculator with ASCII letter denylist |\n| `example_03` | 4443 | IMCTF 2021 \"printtext\" — unrestricted `eval(eval_code)` |\n| `example_04` | 4444 | SECCON \"hitchhike\" — `eval(f'{x} * {v}')` with dict input |\n| `example_05` | 4445 | Flask SSTI via `render_template_string` |\n\n## Architecture\n\n```\n┌─────────────────┐     ┌────────────────────┐     ┌──────────────────┐\n│   Next.js UI    │────▶│  Flask/WSOGI API   │────▶│ Vulnerable Svc   │\n│  (React, MUI)   │     │  (/scan endpoint)  │     │ (nc/socket/curl) │\n└─────────────────┘     └────────────────────┘     └──────────────────┘\n```\n\n- **Frontend**: Next.js 13 + React + TypeScript + MUI; Redux Toolkit + Zod for type-safe state management\n- **Backend**: Flask behind nginx, served via uWSGI\n- **Targets**: Dockerized vulnerable services\n\n### Notable Patterns\n- **Redux Toolkit + Zod**: Type-safe state management\n- **Payload-as-Dataclass**: Separation of payload definitions from execution logic\n- **Adapter Pattern**: Single `/scan` endpoint abstracts HTTP vs. socket transport\n- **Emulated/Mock Mode**: Randomly generates severities without server contact for UI testing\n\n## Security Observations\n\n1. **Deliberate exploitation tool**: Intentionally targets eval injection, SSTI, and deserialization flaws in Python servers.\n2. **`privilege_mode` (currently `False`)**: Opt-in flag in `app.py` enables server-side `eval()` of unexpected-option strings. Comments explicitly flag this as **local-use only**—a dangerous backdoor if enabled on a shared scanning server.\n3. **Backend-side execution**: The tool's `eval()` payload processing executes code on the **scanning server itself**, not the target, when `privilege_mode` is active.\n4. **Default endpoint**: Points to a public hosted instance at `https://fans.sechack365.com:8080`.\n5. **Dual-use risk**: Because the backend runs payload code locally in `eval` mode, enabling `privilege_mode` on an internet-facing server would expose arbitrary remote code execution.\n\n## Missing Documentation Chunk\n- `website/package.json`, `tsconfig.json`, `yarn.lock` — dependency manifest details\n- `public/payloads.json` — JSON export of the payload library\n- `.github/workflows/gh-pages.yml` — CI/CD pipeline for page deployment (header only shown)",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 20936,
+ "completion_tokens": 2787,
+ "calls": 2,
+ "seconds": 28511.109,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,463 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Amazon DynamoDB (Blogs Table)",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Amazon S3",
+   "kind": "external_service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "AWS Step Functions (LoadBlogs)",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Amazon EventBridge",
+   "kind": "queue",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Analytics Stream Processor Function",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Next.js Frontend",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "AWS Lambda (PublishNewContentToAppSync)",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "User",
+   "kind": "actor",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Ingestion Workers",
+   "kind": "service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Content Serving Function",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "ElastiCache Article Integration Function",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "AWS CloudFormation",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Content Store",
+   "kind": "database",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Ingestion Orchestrator",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Data Plane & Serving",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "Client & Analytics",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Infrastructure Management",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 1,
+   "kind": "uses",
+   "label": "ingests metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "kind": "uses",
+   "label": "orchestrates infrastructure",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "publishes completion events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "stores content/images",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "kind": "uses",
+   "label": "processes ingestion data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "stores metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 14,
+   "kind": "uses",
+   "label": "processes articles",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "kind": "uses",
+   "label": "manages deployment config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "kind": "uses",
+   "label": "updates metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "retrieves content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "publishes new content events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 14,
+   "kind": "uses",
+   "label": "syncs ingestion data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "kind": "uses",
+   "label": "manages function config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "kind": "uses",
+   "label": "serves article content",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "serves images",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "kind": "uses",
+   "label": "serves metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "kind": "uses",
+   "label": "handles content events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "resolves metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "fetches metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "publishes interaction events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 1,
+   "label": "ingests metadata"
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "label": "orchestrates infrastructure"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "publishes completion events"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "stores content/images"
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "label": "processes ingestion data"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "stores metadata"
+  },
+  {
+   "from": 9,
+   "to": 14,
+   "label": "processes articles"
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "label": "manages deployment config"
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "label": "updates metadata"
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "label": "retrieves content"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "publishes new content events"
+  },
+  {
+   "from": 7,
+   "to": 14,
+   "label": "syncs ingestion data"
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "label": "manages function config"
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "label": "serves article content"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "label": "serves images"
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "label": "serves metadata"
+  },
+  {
+   "from": 11,
+   "to": 4,
+   "label": "handles content events"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "resolves metadata"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "fetches metadata"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "publishes interaction events"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "nodes": [
+  "Codis Proxy",
+  "ZooKeeper",
+  "Redis clients",
+  "Etcd",
+  "Configuration / Deployment resources"
+ ],
+ "entity_nodes": [
+  "Codis Proxy",
+  "ZooKeeper",
+  "Redis clients",
+  "Etcd",
+  "Configuration / Deployment resources"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Codis Proxy",
+   "Configuration / Deployment resources"
+  ],
+  [
+   "Codis Proxy",
+   "Etcd"
+  ],
+  [
+   "Codis Proxy",
+   "ZooKeeper"
+  ],
+  [
+   "Configuration / Deployment resources",
+   "Codis Proxy"
+  ],
+  [
+   "Redis clients",
+   "Codis Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Codis Proxy": "Codis Proxy",
+  "ZooKeeper": "ZooKeeper",
+  "Redis clients": "Redis clients",
+  "Etcd": "Etcd",
+  "Configuration / Deployment resources": "Configuration / Deployment resources"
+ },
+ "notes": []
+}

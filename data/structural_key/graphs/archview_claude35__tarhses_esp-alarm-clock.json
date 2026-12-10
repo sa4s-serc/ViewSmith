@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "Core Components",
+  "I/O Components",
+  "Core Components::Main Application (main.c) System Initialization Task Coordination",
+  "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling",
+  "Core Components::Network Module (network.c) WiFi & SNTP",
+  "Core Components::Display Module (display.c) E-Paper Control",
+  "I/O Components::Sound Module (sound.c) Audio Playback",
+  "I/O Components::Potentiometer Module (pot.c) Time Setting",
+  "I/O Components::Storage Module (storage.c) SD & NVS",
+  "SD Card Config & Audio",
+  "NVS Storage Calibration",
+  "WiFi Connection",
+  "NTP Server Time Sync",
+  "E-Paper Display",
+  "Speaker",
+  "Potentiometers"
+ ],
+ "entity_nodes": [
+  "Core Components::Main Application (main.c) System Initialization Task Coordination",
+  "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling",
+  "Core Components::Network Module (network.c) WiFi & SNTP",
+  "Core Components::Display Module (display.c) E-Paper Control",
+  "I/O Components::Sound Module (sound.c) Audio Playback",
+  "I/O Components::Potentiometer Module (pot.c) Time Setting",
+  "I/O Components::Storage Module (storage.c) SD & NVS",
+  "SD Card Config & Audio",
+  "NVS Storage Calibration",
+  "WiFi Connection",
+  "NTP Server Time Sync",
+  "E-Paper Display",
+  "Speaker",
+  "Potentiometers"
+ ],
+ "grouping_nodes": [
+  "Core Components",
+  "I/O Components"
+ ],
+ "edges": [
+  [
+   "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling",
+   "Core Components::Display Module (display.c) E-Paper Control"
+  ],
+  [
+   "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling",
+   "I/O Components::Sound Module (sound.c) Audio Playback"
+  ],
+  [
+   "Core Components::Display Module (display.c) E-Paper Control",
+   "E-Paper Display"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "Core Components::Display Module (display.c) E-Paper Control"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "Core Components::Network Module (network.c) WiFi & SNTP"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "I/O Components::Potentiometer Module (pot.c) Time Setting"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "I/O Components::Sound Module (sound.c) Audio Playback"
+  ],
+  [
+   "Core Components::Main Application (main.c) System Initialization Task Coordination",
+   "I/O Components::Storage Module (storage.c) SD & NVS"
+  ],
+  [
+   "Core Components::Network Module (network.c) WiFi & SNTP",
+   "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling"
+  ],
+  [
+   "Core Components::Network Module (network.c) WiFi & SNTP",
+   "NTP Server Time Sync"
+  ],
+  [
+   "Core Components::Network Module (network.c) WiFi & SNTP",
+   "WiFi Connection"
+  ],
+  [
+   "I/O Components::Potentiometer Module (pot.c) Time Setting",
+   "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling"
+  ],
+  [
+   "I/O Components::Potentiometer Module (pot.c) Time Setting",
+   "Potentiometers"
+  ],
+  [
+   "I/O Components::Sound Module (sound.c) Audio Playback",
+   "Speaker"
+  ],
+  [
+   "I/O Components::Storage Module (storage.c) SD & NVS",
+   "NVS Storage Calibration"
+  ],
+  [
+   "I/O Components::Storage Module (storage.c) SD & NVS",
+   "SD Card Config & Audio"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Components": "Core Components",
+  "I/O Components": "I/O Components",
+  "Core Components::Main Application (main.c) System Initialization Task Coordination": "Main Application (main.c) System Initialization Task Coordination",
+  "Core Components::Alarm Module (alarm.c) Alarm Logic Event Handling": "Alarm Module (alarm.c) Alarm Logic Event Handling",
+  "Core Components::Network Module (network.c) WiFi & SNTP": "Network Module (network.c) WiFi & SNTP",
+  "Core Components::Display Module (display.c) E-Paper Control": "Display Module (display.c) E-Paper Control",
+  "I/O Components::Sound Module (sound.c) Audio Playback": "Sound Module (sound.c) Audio Playback",
+  "I/O Components::Potentiometer Module (pot.c) Time Setting": "Potentiometer Module (pot.c) Time Setting",
+  "I/O Components::Storage Module (storage.c) SD & NVS": "Storage Module (storage.c) SD & NVS",
+  "SD Card Config & Audio": "SD Card Config & Audio",
+  "NVS Storage Calibration": "NVS Storage Calibration",
+  "WiFi Connection": "WiFi Connection",
+  "NTP Server Time Sync": "NTP Server Time Sync",
+  "E-Paper Display": "E-Paper Display",
+  "Speaker": "Speaker",
+  "Potentiometers": "Potentiometers"
+ },
+ "notes": []
+}

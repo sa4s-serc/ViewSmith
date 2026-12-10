@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "Internal Network Client",
+  "ESP8266 NodeMCU Weather Station",
+  "Mosquitto MQTT Broker",
+  "collectd / RRDTool",
+  "GitHub Repository",
+  "ThingSpeak IoT Cloud"
+ ],
+ "entity_nodes": [
+  "Internal Network Client",
+  "ESP8266 NodeMCU Weather Station",
+  "Mosquitto MQTT Broker",
+  "collectd / RRDTool",
+  "GitHub Repository",
+  "ThingSpeak IoT Cloud"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ESP8266 NodeMCU Weather Station",
+   "Mosquitto MQTT Broker"
+  ],
+  [
+   "ESP8266 NodeMCU Weather Station",
+   "ThingSpeak IoT Cloud"
+  ],
+  [
+   "Internal Network Client",
+   "ESP8266 NodeMCU Weather Station"
+  ],
+  [
+   "Mosquitto MQTT Broker",
+   "collectd / RRDTool"
+  ],
+  [
+   "collectd / RRDTool",
+   "GitHub Repository"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Internal Network Client": "Internal Network Client",
+  "ESP8266 NodeMCU Weather Station": "ESP8266 NodeMCU Weather Station",
+  "Mosquitto MQTT Broker": "Mosquitto MQTT Broker",
+  "collectd / RRDTool": "collectd / RRDTool",
+  "GitHub Repository": "GitHub Repository",
+  "ThingSpeak IoT Cloud": "ThingSpeak IoT Cloud"
+ },
+ "notes": []
+}

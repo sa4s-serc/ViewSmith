@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "presentation",
+  "domain",
+  "data",
+  "Presentation Layer (Jetpack Compose UI)",
+  "Domain Layer (Use Cases)",
+  "Data Layer (Repositories)",
+  "data::Local Storage (Room Database)",
+  "presentation::ComposeMainActivity",
+  "presentation::ViewModels (MVI Pattern)",
+  "domain::Use Cases (Business Logic)",
+  "data::Repositories",
+  "data::DAOs",
+  "cluster_presentation",
+  "cluster_domain",
+  "cluster_data"
+ ],
+ "entity_nodes": [
+  "Presentation Layer (Jetpack Compose UI)",
+  "Domain Layer (Use Cases)",
+  "Data Layer (Repositories)",
+  "data::Local Storage (Room Database)",
+  "presentation::ComposeMainActivity",
+  "presentation::ViewModels (MVI Pattern)",
+  "domain::Use Cases (Business Logic)",
+  "data::Repositories",
+  "data::DAOs",
+  "cluster_presentation",
+  "cluster_domain",
+  "cluster_data"
+ ],
+ "grouping_nodes": [
+  "presentation",
+  "domain",
+  "data"
+ ],
+ "edges": [
+  [
+   "data::DAOs",
+   "data::Local Storage (Room Database)"
+  ],
+  [
+   "data::Repositories",
+   "data::DAOs"
+  ],
+  [
+   "domain::Use Cases (Business Logic)",
+   "data::Repositories"
+  ],
+  [
+   "presentation::ComposeMainActivity",
+   "presentation::ViewModels (MVI Pattern)"
+  ],
+  [
+   "presentation::ViewModels (MVI Pattern)",
+   "domain::Use Cases (Business Logic)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "presentation": "presentation",
+  "domain": "domain",
+  "data": "data",
+  "Presentation Layer (Jetpack Compose UI)": "Presentation Layer (Jetpack Compose UI)",
+  "Domain Layer (Use Cases)": "Domain Layer (Use Cases)",
+  "Data Layer (Repositories)": "Data Layer (Repositories)",
+  "data::Local Storage (Room Database)": "Local Storage (Room Database)",
+  "presentation::ComposeMainActivity": "ComposeMainActivity",
+  "presentation::ViewModels (MVI Pattern)": "ViewModels (MVI Pattern)",
+  "domain::Use Cases (Business Logic)": "Use Cases (Business Logic)",
+  "data::Repositories": "Repositories",
+  "data::DAOs": "DAOs",
+  "cluster_presentation": "cluster_presentation",
+  "cluster_domain": "cluster_domain",
+  "cluster_data": "cluster_data"
+ },
+ "notes": []
+}

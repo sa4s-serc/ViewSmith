@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "IceFireDB Core",
+  "Distributed SQL Proxy",
+  "Client",
+  "IceFireDB Core::LevelDB",
+  "IceFireDB Core::Uhaha",
+  "Distributed SQL Proxy::IceFireDB-SQLProxy",
+  "Distributed SQL Proxy::libp2p Network",
+  "Distributed SQL Proxy::Pluggable Storage Engines"
+ ],
+ "entity_nodes": [
+  "Client",
+  "IceFireDB Core::LevelDB",
+  "IceFireDB Core::Uhaha",
+  "Distributed SQL Proxy::IceFireDB-SQLProxy",
+  "Distributed SQL Proxy::libp2p Network",
+  "Distributed SQL Proxy::Pluggable Storage Engines"
+ ],
+ "grouping_nodes": [
+  "IceFireDB Core",
+  "Distributed SQL Proxy"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Distributed SQL Proxy::IceFireDB-SQLProxy"
+  ],
+  [
+   "Distributed SQL Proxy::IceFireDB-SQLProxy",
+   "Distributed SQL Proxy::Pluggable Storage Engines"
+  ],
+  [
+   "Distributed SQL Proxy::IceFireDB-SQLProxy",
+   "Distributed SQL Proxy::libp2p Network"
+  ],
+  [
+   "Distributed SQL Proxy::IceFireDB-SQLProxy",
+   "IceFireDB Core::LevelDB"
+  ],
+  [
+   "IceFireDB Core::Uhaha",
+   "IceFireDB Core::LevelDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "IceFireDB Core": "IceFireDB Core",
+  "Distributed SQL Proxy": "Distributed SQL Proxy",
+  "Client": "Client",
+  "IceFireDB Core::LevelDB": "LevelDB",
+  "IceFireDB Core::Uhaha": "Uhaha",
+  "Distributed SQL Proxy::IceFireDB-SQLProxy": "IceFireDB-SQLProxy",
+  "Distributed SQL Proxy::libp2p Network": "libp2p Network",
+  "Distributed SQL Proxy::Pluggable Storage Engines": "Pluggable Storage Engines"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are named and edges labeled, but edges cross awkwardly, the ESP32 is drawn with a desktop-computer icon, and a device sending data directly to the database ('sends data via CAP, stores connection') and to a 'CAP Protocol' node are ambiguous."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Captures the ESP32 device, back-end server and database, but omits the power supply, temperature/humidity, barometric pressure and LDR sensors, OLED display, software control, Wi-Fi router, Internet and the web front-end URL; adds a Flask server split and a CAP Protocol node."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Grouping boxes and rounded nodes are used consistently, but the structure diverges: the ground truth shows a device block diagram (sensors -> ESP32 -> display) connected via Wi-Fi/Internet to a backend, whereas this shows a server-centric data-flow with the device as a single opaque node."
+  }
+}

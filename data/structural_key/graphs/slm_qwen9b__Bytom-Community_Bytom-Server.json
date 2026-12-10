@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  "Bytomd Node Service",
+  "LevelDB Data Store",
+  "Transaction Pool",
+  "Consensus Engine",
+  "P2P Network Layer",
+  "Sync Manager",
+  "External Network"
+ ],
+ "entity_nodes": [
+  "Bytomd Node Service",
+  "LevelDB Data Store",
+  "Transaction Pool",
+  "Consensus Engine",
+  "P2P Network Layer",
+  "Sync Manager",
+  "External Network"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Bytomd Node Service",
+   "Consensus Engine"
+  ],
+  [
+   "Bytomd Node Service",
+   "External Network"
+  ],
+  [
+   "Bytomd Node Service",
+   "LevelDB Data Store"
+  ],
+  [
+   "Bytomd Node Service",
+   "P2P Network Layer"
+  ],
+  [
+   "Bytomd Node Service",
+   "Sync Manager"
+  ],
+  [
+   "Bytomd Node Service",
+   "Transaction Pool"
+  ],
+  [
+   "Consensus Engine",
+   "External Network"
+  ],
+  [
+   "Consensus Engine",
+   "LevelDB Data Store"
+  ],
+  [
+   "Consensus Engine",
+   "P2P Network Layer"
+  ],
+  [
+   "Sync Manager",
+   "LevelDB Data Store"
+  ],
+  [
+   "Sync Manager",
+   "Transaction Pool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Bytomd Node Service": "Bytomd Node Service",
+  "LevelDB Data Store": "LevelDB Data Store",
+  "Transaction Pool": "Transaction Pool",
+  "Consensus Engine": "Consensus Engine",
+  "P2P Network Layer": "P2P Network Layer",
+  "Sync Manager": "Sync Manager",
+  "External Network": "External Network"
+ },
+ "notes": []
+}

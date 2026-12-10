@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "IBM Cloud File Storage",
+  "Guestbook Application",
+  "Kubernetes Cluster",
+  "Worker Node",
+  "Namespace",
+  "Secret",
+  "Persistent Volume Claim (PVC)",
+  "CloudantDB Service",
+  "Model Layer",
+  "FlexVolume Driver",
+  "S3FS Plugin",
+  "MongoDB"
+ ],
+ "entity_nodes": [
+  "IBM Cloud File Storage",
+  "Guestbook Application",
+  "Kubernetes Cluster",
+  "Worker Node",
+  "Namespace",
+  "Secret",
+  "Persistent Volume Claim (PVC)",
+  "CloudantDB Service",
+  "Model Layer",
+  "FlexVolume Driver",
+  "S3FS Plugin",
+  "MongoDB"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "FlexVolume Driver",
+   "IBM Cloud File Storage"
+  ],
+  [
+   "Guestbook Application",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Kubernetes Cluster",
+   "Worker Node"
+  ],
+  [
+   "Model Layer",
+   "FlexVolume Driver"
+  ],
+  [
+   "Model Layer",
+   "Persistent Volume Claim (PVC)"
+  ],
+  [
+   "Model Layer",
+   "S3FS Plugin"
+  ],
+  [
+   "Model Layer",
+   "Secret"
+  ],
+  [
+   "Namespace",
+   "Kubernetes Cluster"
+  ],
+  [
+   "S3FS Plugin",
+   "CloudantDB Service"
+  ],
+  [
+   "Worker Node",
+   "MongoDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "IBM Cloud File Storage": "IBM Cloud File Storage",
+  "Guestbook Application": "Guestbook Application",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Worker Node": "Worker Node",
+  "Namespace": "Namespace",
+  "Secret": "Secret",
+  "Persistent Volume Claim (PVC)": "Persistent Volume Claim (PVC)",
+  "CloudantDB Service": "CloudantDB Service",
+  "Model Layer": "Model Layer",
+  "FlexVolume Driver": "FlexVolume Driver",
+  "S3FS Plugin": "S3FS Plugin",
+  "MongoDB": "MongoDB"
+ },
+ "notes": []
+}

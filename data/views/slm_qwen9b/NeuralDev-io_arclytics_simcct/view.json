@@ -1,0 +1,376 @@
+{
+ "dynamic": false,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "arc-client",
+   "kind": "client",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Arclytics API Service",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "nginx",
+   "kind": "server",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "SimCCT Service",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "dask-worker",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "mongodb",
+   "kind": "database",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "redis",
+   "kind": "database",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "elasticsearch",
+   "kind": "database",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "kibana",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "apm-server",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Fluentd",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Swagger UI",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "kubernetes",
+   "kind": "deployment_resource",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "c16",
+   "name": "gce-ingress",
+   "kind": "deployment_resource",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 17,
+   "key": "c17",
+   "name": "Users Service",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Kubernetes Cluster",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "routes traffic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "kind": "uses",
+   "label": "orchestration dependency",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "caching",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "logging/search",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "core simulation logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 13,
+   "kind": "uses",
+   "label": "observability dependency",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 3,
+   "kind": "uses",
+   "label": "API gateway",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 16,
+   "kind": "uses",
+   "label": "entry point",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 8,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "kind": "uses",
+   "label": "caching",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 17,
+   "to": 2,
+   "kind": "uses",
+   "label": "imports logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 17,
+   "to": 4,
+   "kind": "uses",
+   "label": "imports logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 17,
+   "to": 8,
+   "kind": "uses",
+   "label": "user data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 17,
+   "to": 9,
+   "kind": "uses",
+   "label": "session/cache",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 17,
+   "to": 15,
+   "kind": "uses",
+   "label": "deployment",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "simulation data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "task queue/cache",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "internal routing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 15,
+   "kind": "uses",
+   "label": "orchestration",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 16,
+   "kind": "uses",
+   "label": "entry point",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "kind": "uses",
+   "label": "app data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "kind": "uses",
+   "label": "imports tasks",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": []
+}

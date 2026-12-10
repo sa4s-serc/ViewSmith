@@ -1,0 +1,34 @@
+{
+ "summary": "# Graphrec Project Analysis Report\n\n## Overview\n**Graphrec** is a mobile application designed to recognize mathematical functions by analyzing photos of handwritten graphs. Users photograph graph images on their phones, which are then analyzed using machine learning (CNN-based neural networks trained in TensorFlow) to identify whether the graph represents an ascending/descending linear function, a polynomial, or another mathematical curve type.\n\n## Architecture\n\nThe project consists of two primary components: an Android mobile client and a Python-based server.\n\n### Android Application (Gradle Project)\n- **CameraActivity**: Captures photos of graphs using the legacy `android.hardware.Camera` API. Notably, code comments acknowledge this API should be migrated to Camera2 for future updates.\n- **MainActivity**: Launches the camera and handles image intent results between activities.\n- **ResultActivity**: Displays the classification result to the user and provides functionality to retake photos.\n- **ImageUploadTask**: Implements an AsyncTask (now deprecated) pattern for handling network I/O using OkHttp to send cropped images to the server's `/upload` endpoint via multipart POST requests.\n- **SurfaceOverlay**: A custom View that draws a fixed-size frame overlay containing four lines representing the graph axes, guiding the user's photo composition.\n- **FileProvider**: Facilitates secure sharing of temporary images between Android activities using content URIs.\n\n### Backend (Python 3 with Flask)\n- **server.py**: Flask web application providing two endpoints: `/upload` for file-based uploads and `/upload_stream` for chunked streaming uploads. Server configurations specify a host setting with IP `192.168.0.114`.\n- **cn.py**: Defines the Convolutional Neural Network architecture used for classification. The model features two convolutional layers followed by two dense layers, with the Adam optimizer for training.\n- **graph_classifier.py**: Implements an alternative, simpler linear classifier supporting three output classes (ascending, descending, and constant functions).\n- **graph_images.py**: Contains a data pipeline class `Data` that uses TensorFlow's queue-based loading and image preprocessing (decoding and resizing).\n- **generate_data.py**: Procedurally generates synthetic training data by rendering linear functions (`y = ax + b`) as images into a local `images/` directory, eliminating the need for manual dataset curation.\n\n## Key Functional Flow\n1. User launches the app, which opens the camera view with the overlay guides\n2. User captures a graph photo\n3. The app crops and uploads the image to the Flask server\n4. The server loads the image through the TensorFlow data pipeline and runs the CNN classifier\n5. Classification results are returned to the user's ResultActivity\n\n## Design Observations\n\n**Strengths**: The project shows reasonable architectural separation—UI logic, network communication, and backend classification exist as distinct modules. The procedural data generation pipeline is a practical approach for ML projects without existing labeled datasets, and the file-based plus streaming upload options provide flexibility for different use cases.\n\n**Areas for Improvement**: Multiple security and maintenance concerns exist:\n- The legacy `android.hardware.Camera` API requires migration to Camera2\n- A hardcoded server IP address is present in resource files (`strings.xml`)\n- Permission request code appears to be missing from the Android manifest flow\n- AsyncTask usage is deprecated and should be replaced with modern alternatives like Coroutines\n\n## Repository Contents\nThe codebase contains a GPL-3.0 license, README documentation, 8 core backend Python files covering model definition, data pipeline, and server endpoints, plus approximately 10 Java activity classes with their corresponding XML layouts, resource files, and Gradle configuration. Synthetic training images are stored in both `backend/images` and `server/images` directories.\n\n**Note**: The provided listing shows 25 files; a complete repository review may reveal additional configuration files (dependency manifests, build variants, etc.) not included in the visible contents. Architecture insights should be interpreted as based on the currently visible code only.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 22090,
+ "completion_tokens": 1474,
+ "calls": 2,
+ "seconds": 8067.32,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "nodes": [
+  "Client Layer",
+  "API Gateway Layer",
+  "Service Layer",
+  "Infrastructure Services",
+  "Data Layer",
+  "Client Layer::External Clients",
+  "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+  "Service Layer::Authentication Service",
+  "Service Layer::Member Service + Redis Cache",
+  "Service Layer::Order Service",
+  "Service Layer::Product Service + Redis Cache",
+  "Infrastructure Services::Eureka Server Service Discovery",
+  "Infrastructure Services::Config Server Centralized Config",
+  "Data Layer::MySQL Persistence",
+  "Data Layer::Redis Cache",
+  "Data Layer::Kafka Message Broker"
+ ],
+ "entity_nodes": [
+  "Client Layer::External Clients",
+  "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+  "Service Layer::Authentication Service",
+  "Service Layer::Member Service + Redis Cache",
+  "Service Layer::Order Service",
+  "Service Layer::Product Service + Redis Cache",
+  "Infrastructure Services::Eureka Server Service Discovery",
+  "Infrastructure Services::Config Server Centralized Config",
+  "Data Layer::MySQL Persistence",
+  "Data Layer::Redis Cache",
+  "Data Layer::Kafka Message Broker"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "API Gateway Layer",
+  "Service Layer",
+  "Infrastructure Services",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+   "Service Layer::Authentication Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+   "Service Layer::Member Service + Redis Cache"
+  ],
+  [
+   "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+   "Service Layer::Order Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth",
+   "Service Layer::Product Service + Redis Cache"
+  ],
+  [
+   "Client Layer::External Clients",
+   "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth"
+  ],
+  [
+   "Service Layer::Authentication Service",
+   "Data Layer::MySQL Persistence"
+  ],
+  [
+   "Service Layer::Authentication Service",
+   "Infrastructure Services::Config Server Centralized Config"
+  ],
+  [
+   "Service Layer::Authentication Service",
+   "Infrastructure Services::Eureka Server Service Discovery"
+  ],
+  [
+   "Service Layer::Member Service + Redis Cache",
+   "Data Layer::MySQL Persistence"
+  ],
+  [
+   "Service Layer::Member Service + Redis Cache",
+   "Data Layer::Redis Cache"
+  ],
+  [
+   "Service Layer::Member Service + Redis Cache",
+   "Infrastructure Services::Config Server Centralized Config"
+  ],
+  [
+   "Service Layer::Member Service + Redis Cache",
+   "Infrastructure Services::Eureka Server Service Discovery"
+  ],
+  [
+   "Service Layer::Order Service",
+   "Data Layer::MySQL Persistence"
+  ],
+  [
+   "Service Layer::Order Service",
+   "Infrastructure Services::Config Server Centralized Config"
+  ],
+  [
+   "Service Layer::Order Service",
+   "Infrastructure Services::Eureka Server Service Discovery"
+  ],
+  [
+   "Service Layer::Order Service",
+   "Service Layer::Product Service + Redis Cache"
+  ],
+  [
+   "Service Layer::Product Service + Redis Cache",
+   "Data Layer::Kafka Message Broker"
+  ],
+  [
+   "Service Layer::Product Service + Redis Cache",
+   "Data Layer::MySQL Persistence"
+  ],
+  [
+   "Service Layer::Product Service + Redis Cache",
+   "Data Layer::Redis Cache"
+  ],
+  [
+   "Service Layer::Product Service + Redis Cache",
+   "Infrastructure Services::Config Server Centralized Config"
+  ],
+  [
+   "Service Layer::Product Service + Redis Cache",
+   "Infrastructure Services::Eureka Server Service Discovery"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "API Gateway Layer": "API Gateway Layer",
+  "Service Layer": "Service Layer",
+  "Infrastructure Services": "Infrastructure Services",
+  "Data Layer": "Data Layer",
+  "Client Layer::External Clients": "External Clients",
+  "API Gateway Layer::API Gateway (Netflix Zuul) JWT Auth": "API Gateway (Netflix Zuul) JWT Auth",
+  "Service Layer::Authentication Service": "Authentication Service",
+  "Service Layer::Member Service + Redis Cache": "Member Service + Redis Cache",
+  "Service Layer::Order Service": "Order Service",
+  "Service Layer::Product Service + Redis Cache": "Product Service + Redis Cache",
+  "Infrastructure Services::Eureka Server Service Discovery": "Eureka Server Service Discovery",
+  "Infrastructure Services::Config Server Centralized Config": "Config Server Centralized Config",
+  "Data Layer::MySQL Persistence": "MySQL Persistence",
+  "Data Layer::Redis Cache": "Redis Cache",
+  "Data Layer::Kafka Message Broker": "Kafka Message Broker"
+ },
+ "notes": []
+}

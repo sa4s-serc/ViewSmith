@@ -1,0 +1,71 @@
+{
+ "key": "quasirsg_Henry-M3",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 4,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 4 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 5,
+ "summary_seconds": 5409.835,
+ "summary_prompt_tokens": 163659,
+ "summary_completion_tokens": 9183,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3605.471,
+ "codegen_prompt_tokens": 78110,
+ "codegen_completion_tokens": 12288,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/quasirsg_Henry-M3/attempt_1.py\", line 10\n    title Node.js Learning Lab (Quasirsg/Henry-M3) — Architectural View\n                                                   ^\nSyntaxError: invalid character '—' (U+2014)\n",
+   "prompt_tokens": 23208,
+   "completion_tokens": 4096,
+   "seconds": 1650.681
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/quasirsg_Henry-M3/attempt_2.py\", line 10\n    title Node.js Learning Lab (Quasirsg/Henry-M3) — Architectural View\n                                                   ^\nSyntaxError: invalid character '—' (U+2014)\n",
+   "prompt_tokens": 27451,
+   "completion_tokens": 4096,
+   "seconds": 1253.633
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/quasirsg_Henry-M3/attempt_3.py\", line 10\n    title Node.js Learning Lab (Quasirsg/Henry-M3) — Architectural View\n                                                   ^\nSyntaxError: invalid character '—' (U+2014)\n",
+   "prompt_tokens": 27451,
+   "completion_tokens": 4096,
+   "seconds": 701.157
+  }
+ ]
+}

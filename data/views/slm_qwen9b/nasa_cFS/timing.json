@@ -1,0 +1,60 @@
+{
+ "key": "nasa_cFS",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.081,
+  "B": 0.0,
+  "C": 1006.865,
+  "D": 0.164,
+  "E_links": 0.0,
+  "E_model": 337.052,
+  "F": 0.001,
+  "G": 1.349,
+  "DEFG": 338.566,
+  "total_wall": 1345.528
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 10152,
+  "think_completion_tokens": 1124,
+  "json_prompt_tokens": 11411,
+  "json_completion_tokens": 3030,
+  "prompt_tokens": 21563,
+  "completion_tokens": 4154,
+  "reasks": 0,
+  "step_a_seconds": 0.081,
+  "step_c_seconds": 1006.865,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1700,
+  "think_completion_tokens": 216,
+  "json_prompt_tokens": 1937,
+  "json_completion_tokens": 769,
+  "prompt_tokens": 3637,
+  "completion_tokens": 985,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 337.052,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 25200,
+ "total_view_completion_tokens": 5139
+}

@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "break containment cycle at Microprofile Configuration",
+  "drop k8s/overlays/dev: empty group",
+  "drop k8s/base: empty group"
+ ],
+ "tidy": [
+  "V8 reversed 'WeatherServiceUseCases' -uses-> 'Payara Micro Weather Repository': dependencies point inward",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Payara Micro Weather Repository' -uses-> 'Kubernetes Base'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'OpenWeatherMap' -uses-> 'Kubernetes Base'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'WeatherServiceUseCases' -uses-> 'Kubernetes Base'"
+ ]
+}

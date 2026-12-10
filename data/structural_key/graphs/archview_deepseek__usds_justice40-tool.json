@@ -1,0 +1,222 @@
+{
+ "nodes": [
+  "Data Sources",
+  "ETL Pipeline",
+  "ETL Pipeline::Extract",
+  "ETL Pipeline::Transform",
+  "ETL Pipeline::Load",
+  "Scoring Engine",
+  "Map Generation",
+  "Client Application",
+  "Client Application::Frontend",
+  "Client Application::Features",
+  "Comparison Tool",
+  "Validation",
+  "Infrastructure",
+  "Data Sources::Census Data",
+  "Data Sources::FEMA Data",
+  "Data Sources::EPA Data",
+  "Data Sources::First Street Foundation",
+  "ETL Pipeline::Extract::DataSource",
+  "ETL Pipeline::Transform::ETL Base",
+  "ETL Pipeline::Transform::ETL Runner",
+  "ETL Pipeline::Load::S3 Data Lake",
+  "Scoring Engine::Score Runner",
+  "Scoring Engine::Score A",
+  "Scoring Engine::Score B",
+  "Scoring Engine::Score N",
+  "Scoring Engine::Score F",
+  "Map Generation::Generate Tiles",
+  "Map Generation::Tippecanoe",
+  "Client Application::Frontend::React App",
+  "Client Application::Frontend::Gatsby",
+  "Client Application::Frontend::Maplibre GL",
+  "Client Application::Frontend::USWDS",
+  "Client Application::Features::J40 Map",
+  "Client Application::Features::Map Info Panel",
+  "Client Application::Features::Area Detail",
+  "Client Application::Features::Data Download",
+  "Comparison Tool::Comparator",
+  "Validation::Data Validation",
+  "Infrastructure::Docker",
+  "Infrastructure::GitHub Actions"
+ ],
+ "entity_nodes": [
+  "Data Sources::Census Data",
+  "Data Sources::FEMA Data",
+  "Data Sources::EPA Data",
+  "Data Sources::First Street Foundation",
+  "ETL Pipeline::Extract::DataSource",
+  "ETL Pipeline::Transform::ETL Base",
+  "ETL Pipeline::Transform::ETL Runner",
+  "ETL Pipeline::Load::S3 Data Lake",
+  "Scoring Engine::Score Runner",
+  "Scoring Engine::Score A",
+  "Scoring Engine::Score B",
+  "Scoring Engine::Score N",
+  "Scoring Engine::Score F",
+  "Map Generation::Generate Tiles",
+  "Map Generation::Tippecanoe",
+  "Client Application::Frontend::React App",
+  "Client Application::Frontend::Gatsby",
+  "Client Application::Frontend::Maplibre GL",
+  "Client Application::Frontend::USWDS",
+  "Client Application::Features::J40 Map",
+  "Client Application::Features::Map Info Panel",
+  "Client Application::Features::Area Detail",
+  "Client Application::Features::Data Download",
+  "Comparison Tool::Comparator",
+  "Validation::Data Validation",
+  "Infrastructure::Docker",
+  "Infrastructure::GitHub Actions"
+ ],
+ "grouping_nodes": [
+  "Data Sources",
+  "ETL Pipeline",
+  "ETL Pipeline::Extract",
+  "ETL Pipeline::Transform",
+  "ETL Pipeline::Load",
+  "Scoring Engine",
+  "Map Generation",
+  "Client Application",
+  "Client Application::Frontend",
+  "Client Application::Features",
+  "Comparison Tool",
+  "Validation",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Client Application::Frontend::React App",
+   "Client Application::Features::J40 Map"
+  ],
+  [
+   "Client Application::Frontend::React App",
+   "Client Application::Features::Map Info Panel"
+  ],
+  [
+   "Data Sources::Census Data",
+   "ETL Pipeline::Extract::DataSource"
+  ],
+  [
+   "Data Sources::EPA Data",
+   "ETL Pipeline::Extract::DataSource"
+  ],
+  [
+   "Data Sources::FEMA Data",
+   "ETL Pipeline::Extract::DataSource"
+  ],
+  [
+   "Data Sources::First Street Foundation",
+   "ETL Pipeline::Extract::DataSource"
+  ],
+  [
+   "ETL Pipeline::Extract::DataSource",
+   "ETL Pipeline::Transform::ETL Base"
+  ],
+  [
+   "ETL Pipeline::Load::S3 Data Lake",
+   "Comparison Tool::Comparator"
+  ],
+  [
+   "ETL Pipeline::Load::S3 Data Lake",
+   "Scoring Engine::Score Runner"
+  ],
+  [
+   "ETL Pipeline::Load::S3 Data Lake",
+   "Validation::Data Validation"
+  ],
+  [
+   "ETL Pipeline::Transform::ETL Base",
+   "ETL Pipeline::Transform::ETL Runner"
+  ],
+  [
+   "ETL Pipeline::Transform::ETL Runner",
+   "ETL Pipeline::Load::S3 Data Lake"
+  ],
+  [
+   "Map Generation::Generate Tiles",
+   "Map Generation::Tippecanoe"
+  ],
+  [
+   "Map Generation::Tippecanoe",
+   "Client Application::Features::J40 Map"
+  ],
+  [
+   "Scoring Engine::Score A",
+   "Map Generation::Generate Tiles"
+  ],
+  [
+   "Scoring Engine::Score B",
+   "Map Generation::Generate Tiles"
+  ],
+  [
+   "Scoring Engine::Score F",
+   "Map Generation::Generate Tiles"
+  ],
+  [
+   "Scoring Engine::Score N",
+   "Map Generation::Generate Tiles"
+  ],
+  [
+   "Scoring Engine::Score Runner",
+   "Scoring Engine::Score A"
+  ],
+  [
+   "Scoring Engine::Score Runner",
+   "Scoring Engine::Score B"
+  ],
+  [
+   "Scoring Engine::Score Runner",
+   "Scoring Engine::Score F"
+  ],
+  [
+   "Scoring Engine::Score Runner",
+   "Scoring Engine::Score N"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Sources": "Data Sources",
+  "ETL Pipeline": "ETL Pipeline",
+  "ETL Pipeline::Extract": "Extract",
+  "ETL Pipeline::Transform": "Transform",
+  "ETL Pipeline::Load": "Load",
+  "Scoring Engine": "Scoring Engine",
+  "Map Generation": "Map Generation",
+  "Client Application": "Client Application",
+  "Client Application::Frontend": "Frontend",
+  "Client Application::Features": "Features",
+  "Comparison Tool": "Comparison Tool",
+  "Validation": "Validation",
+  "Infrastructure": "Infrastructure",
+  "Data Sources::Census Data": "Census Data",
+  "Data Sources::FEMA Data": "FEMA Data",
+  "Data Sources::EPA Data": "EPA Data",
+  "Data Sources::First Street Foundation": "First Street Foundation",
+  "ETL Pipeline::Extract::DataSource": "DataSource",
+  "ETL Pipeline::Transform::ETL Base": "ETL Base",
+  "ETL Pipeline::Transform::ETL Runner": "ETL Runner",
+  "ETL Pipeline::Load::S3 Data Lake": "S3 Data Lake",
+  "Scoring Engine::Score Runner": "Score Runner",
+  "Scoring Engine::Score A": "Score A",
+  "Scoring Engine::Score B": "Score B",
+  "Scoring Engine::Score N": "Score N",
+  "Scoring Engine::Score F": "Score F",
+  "Map Generation::Generate Tiles": "Generate Tiles",
+  "Map Generation::Tippecanoe": "Tippecanoe",
+  "Client Application::Frontend::React App": "React App",
+  "Client Application::Frontend::Gatsby": "Gatsby",
+  "Client Application::Frontend::Maplibre GL": "Maplibre GL",
+  "Client Application::Frontend::USWDS": "USWDS",
+  "Client Application::Features::J40 Map": "J40 Map",
+  "Client Application::Features::Map Info Panel": "Map Info Panel",
+  "Client Application::Features::Area Detail": "Area Detail",
+  "Client Application::Features::Data Download": "Data Download",
+  "Comparison Tool::Comparator": "Comparator",
+  "Validation::Data Validation": "Data Validation",
+  "Infrastructure::Docker": "Docker",
+  "Infrastructure::GitHub Actions": "GitHub Actions"
+ },
+ "notes": []
+}

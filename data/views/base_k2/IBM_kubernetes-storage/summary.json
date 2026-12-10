@@ -1,0 +1,34 @@
+{
+ "summary": "# kube-storage101: IBM Kubernetes Storage Workshop — Merged Analysis Report\n\n## Overview\n\nThe **kube-storage101** repository is the source for IBM's hands-on Kubernetes storage workshop, published as a static documentation site via MkDocs at [ibm.github.io/kube-storage101](https://ibm.github.io/kube-storage101). It teaches storage concepts across the Kubernetes persistence hierarchy through seven incremental labs, and contains a small number of machine-readable Kubernetes manifests. The repository is predominantly documentation, but it is designed for direct use in interactive classroom environments (Theia-based \"Cognitive Class\" terminals).\n\n## Repository Structure\n\n**Root & Configuration**\n- `README.md` — links to the live site; Apache 2.0 licensed\n- `mkdocs.yml` — MkDocs Material theme configuration with custom IBM Plex fonts and a full navigation tree\n- `.gitbook.yaml` and `SUMMARY.md` — legacy GitBook metadata\n- `src/yaml/` — the only non-markdown code assets: Kubernetes manifests for CloudantDB, guestbook Deployment, file-storage PVC, and NodePort Service\n\n**Documentation Sites**\n- Legacy GitBook workflow (`.travis.yml` with `markdownlint-cli`) and modern GitHub Actions workflow (`.github/workflows/ci.yml`) that installs `mkdocs-material` and auto-deploys to GitHub Pages — two parallel CI tracks\n- `docs/getting-started/pre-work.md` — has a placeholder link to a generic `IBM/workshop-template` repository instead of this one\n\n**Placeholder/Deficient Content**\n- `docs/Lab6/README.md` — \"Coming soon\"\n- `docs/Lab5/guestbook-to-mongo/README.md` — empty\n- Several links typo `docs/Lab4` for `Lab 3`\n- `Lab 5` README references `share-docs-with-cos/` subdirectory, while `mkdocs.yml` defines both `cos-with-s3fs` and `share-docs` nav paths\n\n## Workshop Architecture: Storage Hierarchy Pedagogy\n\nThe labs form a deliberate progression up the Kubernetes storage hierarchy, with each lab reusing the previous lab's workload (a NodeJS guestbook app):\n\n| Lab | Storage Type | Key Concept |\n|-----|-------------|-------------|\n| 1 | `hostPath` + `emptyDir` | Container vs. Pod-level persistence; data survives pod restarts |\n| 2 | IBM Cloud File Storage (NFS) | AZ-level persistence; `ReadWriteMany` access |\n| 3 | IBM Cloud Block Storage | DB backing storage; MongoDB via Helm |\n| 4 | Block Storage + StatefulSets | ReplicaSet MongoDB across 3 pods; stable pod identity |\n| 5 | Object Storage via COS plugin | `s3fs-fuse` dynamic provisioning |\n| 7 | External CloudantDB | Managed services outside the cluster |\n\n**Lab 5 substructure** (in `docs/Lab5/cos-with-s3fs/`): COS instance provisioning, cluster configuration, plugin installation (`ibm.io/ibmc-s3fs`), PVC creation, MongoDB setup, and an \"About COS\" reference — each as self-contained markdown pages with copy-paste commands and expected outputs.\n\n## Core Design Patterns\n\n- **Build → Push → Deploy → Inspect loop**: Every lab follows the same sequence (`docker build`/`push`, `kubectl create`/`apply`, `kubectl get/describe`, `kubectl exec`), each ending with a verification checkpoint showing expected command output so learners can self-diagnose.\n- **Environment-variable-driven setup**: `DOCKERUSER`, `IBM_ID`, `COS_GUID`, `USER_PASS`, etc., with `-sso` notes for single-sign-on — the same docs work for any account.\n- **Namespace-per-lab isolation** (e.g., `mongo`, `mongo-statefulset`, `cloudant`).\n- **Pod identity leverage**: Lab 4 uses StatefulSet stable names (`mongo-mongodb-0`) for direct data inspection via `mongo-mongodb-0...svc.cluster.local`.\n- **PV/PVC/StorageClass/provisioner chain** taught consistently, including dynamic provisioning with plugin parameters (`ibm.io/bucket`, `ibm.io/secret-name`, `ibm.io/endpoint`).\n- **Secret-based credentials**: Lab 5 stores COS credentials in a Kubernetes `Secret` referenced via `valueFrom.secretKeyRef`; Lab 7 shows two approaches — manual secret creation vs. the IBM Cloud Operator `Binding` resource (`cloudant-ibmcloud.yaml`).\n- **Helm + Bitnami MongoDB** in Labs 3–4: `--set` flags for `storageClass`, `architecture=replicaset`, `auth.*`, and SCC-compatible `runAsUser`/`fsGroup` variables for OpenShift.\n\n## Kubernetes Manifests (`src/yaml/`)\n\nThe only real code assets: `cloudant-ibmcloud.yaml` (Service + Binding CRs), `guestbook-deployment-cloudant.yaml`, `guestbook-file-storage-pvc.yaml` (20Gi `ibmc-file-gold`, RWX), and `guestbook-service.yaml` (NodePort).\n\n## Technical Context\n\n**Out-of-tree vs. in-tree storage**: Lab 5 introduces the FlexVolume + dynamic provisioner pattern (mounting via `s3fs-fuse`), with background docs (`docs/flexvolume/`, `docs/fuse/`) contrasting in-tree (deprecated) with out-of-tree (FlexVolume/CSI) approaches.\n\n**Background documentation**: Additional reference pages cover FlexVolume and FUSE/s3fs.\n\n---\n\n**Key strengths**: Consistent lab-to-lab progression, copy-pasteable executable docs, clear verification steps, well-scoped Helm/Kubernetes patterns. **Main weaknesses**: Placeholder Lab 6, an empty page, incorrect cross-links, and a stale pre-work link.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 41560,
+ "completion_tokens": 2691,
+ "calls": 2,
+ "seconds": 28406.646,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

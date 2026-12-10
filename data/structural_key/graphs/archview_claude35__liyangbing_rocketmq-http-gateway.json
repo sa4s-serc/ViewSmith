@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "HTTP Gateway Layer",
+  "Management Layer",
+  "Messaging Layer",
+  "Client Layer",
+  "HTTP Gateway Layer::Transport Layer (Netty) RequestDecoder ResponseEncoder",
+  "HTTP Gateway Layer::Processor Layer MessageProduceRequest ProduceMessageProcessor",
+  "Management Layer::Producer Manager Lifecycle Management Idle Monitoring",
+  "Management Layer::Consumer Manager Subscription Management Callback Handling",
+  "Management Layer::Subscription Manager Dynamic Configuration Change Watcher",
+  "Messaging Layer::RocketMQ Message Queue",
+  "Client Layer::HTTP Clients",
+  "Client Layer::HTTP Callback Endpoints"
+ ],
+ "entity_nodes": [
+  "HTTP Gateway Layer::Transport Layer (Netty) RequestDecoder ResponseEncoder",
+  "HTTP Gateway Layer::Processor Layer MessageProduceRequest ProduceMessageProcessor",
+  "Management Layer::Producer Manager Lifecycle Management Idle Monitoring",
+  "Management Layer::Consumer Manager Subscription Management Callback Handling",
+  "Management Layer::Subscription Manager Dynamic Configuration Change Watcher",
+  "Messaging Layer::RocketMQ Message Queue",
+  "Client Layer::HTTP Clients",
+  "Client Layer::HTTP Callback Endpoints"
+ ],
+ "grouping_nodes": [
+  "HTTP Gateway Layer",
+  "Management Layer",
+  "Messaging Layer",
+  "Client Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::HTTP Clients",
+   "HTTP Gateway Layer::Transport Layer (Netty) RequestDecoder ResponseEncoder"
+  ],
+  [
+   "HTTP Gateway Layer::Processor Layer MessageProduceRequest ProduceMessageProcessor",
+   "Management Layer::Producer Manager Lifecycle Management Idle Monitoring"
+  ],
+  [
+   "HTTP Gateway Layer::Transport Layer (Netty) RequestDecoder ResponseEncoder",
+   "HTTP Gateway Layer::Processor Layer MessageProduceRequest ProduceMessageProcessor"
+  ],
+  [
+   "Management Layer::Consumer Manager Subscription Management Callback Handling",
+   "Client Layer::HTTP Callback Endpoints"
+  ],
+  [
+   "Management Layer::Producer Manager Lifecycle Management Idle Monitoring",
+   "Messaging Layer::RocketMQ Message Queue"
+  ],
+  [
+   "Management Layer::Subscription Manager Dynamic Configuration Change Watcher",
+   "Management Layer::Consumer Manager Subscription Management Callback Handling"
+  ],
+  [
+   "Management Layer::Subscription Manager Dynamic Configuration Change Watcher",
+   "Management Layer::Producer Manager Lifecycle Management Idle Monitoring"
+  ],
+  [
+   "Messaging Layer::RocketMQ Message Queue",
+   "Management Layer::Consumer Manager Subscription Management Callback Handling"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "HTTP Gateway Layer": "HTTP Gateway Layer",
+  "Management Layer": "Management Layer",
+  "Messaging Layer": "Messaging Layer",
+  "Client Layer": "Client Layer",
+  "HTTP Gateway Layer::Transport Layer (Netty) RequestDecoder ResponseEncoder": "Transport Layer (Netty) RequestDecoder ResponseEncoder",
+  "HTTP Gateway Layer::Processor Layer MessageProduceRequest ProduceMessageProcessor": "Processor Layer MessageProduceRequest ProduceMessageProcessor",
+  "Management Layer::Producer Manager Lifecycle Management Idle Monitoring": "Producer Manager Lifecycle Management Idle Monitoring",
+  "Management Layer::Consumer Manager Subscription Management Callback Handling": "Consumer Manager Subscription Management Callback Handling",
+  "Management Layer::Subscription Manager Dynamic Configuration Change Watcher": "Subscription Manager Dynamic Configuration Change Watcher",
+  "Messaging Layer::RocketMQ Message Queue": "RocketMQ Message Queue",
+  "Client Layer::HTTP Clients": "HTTP Clients",
+  "Client Layer::HTTP Callback Endpoints": "HTTP Callback Endpoints"
+ },
+ "notes": []
+}

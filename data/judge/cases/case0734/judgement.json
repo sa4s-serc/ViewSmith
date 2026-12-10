@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The Azure icons are clear and the groupings are labeled. The edges are unlabeled, though, and some routing is confusing: the API Gateway line runs into Azure Functions, a long line goes back to Event Grid, and Azure Functions has double arrows to SQL."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "It keeps the Healthcare Bot, Azure Functions and Azure SQL DB. It leaves out Azure API for FHIR, PowerBI, the channels (Website, Teams, Twilio), the notification triggers, and the Channel / Store & Persist / Visualize stages. It adds API Gateway, Key Vault, Event Grid, Logic Apps and Service Bus."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The icon style is uniform, but the structure does not match: the ground truth's left-to-right flow from channel to bot to FHIR/SQL to PowerBI is replaced by an integration-layer design, the bot only connects to an API gateway, and there is no visualization stage."
+  }
+}

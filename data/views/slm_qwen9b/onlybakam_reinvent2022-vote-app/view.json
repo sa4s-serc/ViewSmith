@@ -1,0 +1,295 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "AppSync GraphQL API",
+   "kind": "server",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Next.js Web Client",
+   "kind": "client",
+   "parent": 7,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Vote Resolver Logic",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "GraphQL Schema",
+   "kind": "technology",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Lambda: publishToSNS",
+   "kind": "service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "AWS CDK",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "AWS Amplify Hosting",
+   "kind": "external_service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Amazon SNS Topic",
+   "kind": "external_service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "initiates_vote",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "hosted_by",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "sends_mutation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "provisions_api",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "kind": "uses",
+   "label": "provisions_hosting",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "provisions_topic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "kind": "uses",
+   "label": "provisions_lambda",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "defines_schema",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "invokes_resolver",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "validates_data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "triggers_notification",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "targets_topic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "publishes_message",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses_schema_context",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 2,
+   "label": "initiates_vote"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "hosted_by"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "sends_mutation"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "provisions_api"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "label": "provisions_hosting"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "provisions_topic"
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "label": "provisions_lambda"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "defines_schema"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "invokes_resolver"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "validates_data"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "triggers_notification"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "targets_topic"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "publishes_message"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "uses_schema_context"
+  }
+ ]
+}

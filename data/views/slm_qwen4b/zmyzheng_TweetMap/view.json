@@ -1,0 +1,207 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "REST API Server",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Flink Processor",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Angular Frontend",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Tweet Collector",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kubernetes Cluster",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Twitter Streaming API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Kafka Cluster",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Kibana",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "provides raw tweet data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "kind": "uses",
+   "label": "pushes messages",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "kind": "uses",
+   "label": "streams data for processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "ingests and indexes data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "serves query data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "exposes REST endpoints",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "kind": "uses",
+   "label": "provides data for visualization",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 4,
+   "label": "provides raw tweet data"
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "label": "pushes messages"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "label": "streams data for processing"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "ingests and indexes data"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "serves query data"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "exposes REST endpoints"
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "label": "provides data for visualization"
+  }
+ ]
+}

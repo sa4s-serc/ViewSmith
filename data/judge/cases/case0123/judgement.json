@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are labeled and the broker-centric layout is readable, but the identical Kafka icon for Connect, Control Center, KSQL, Schema Registry and REST Proxy hides their distinct roles, and edges carry no labels."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "All Confluent component types appear, but the ground truth's core deployment topology is missing: Region, Availability Domain, VCN 10.0.0.0/16, public subnet 10.0.0.0/24, Internet Gateway, the three fault domains and the replicated instances per domain. An Autonomous DB not in the ground truth is added, and the Community vs. Enterprise distinction is lost."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon use is uniform (aside from a cartoon Zookeeper), but the diagram is a single-instance logical dependency view rather than the ground truth's network/fault-domain deployment layout, so structural alignment is weak."
+  }
+}

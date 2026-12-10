@@ -1,0 +1,116 @@
+{
+ "nodes": [
+  "Apigee Edge deployment",
+  "External services",
+  "Data layer",
+  "Actors",
+  "Apigee Edge deployment::OIDC Mock Provider",
+  "Apigee Edge deployment::Apigee API Management Platform",
+  "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+  "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+  "Apigee Edge deployment::Consent Management (CDS-ConsentMgmtWithKVM)",
+  "External services::Apigee Analytics",
+  "External services::Apigee Developer Portal",
+  "External services::External Identity Provider (e.g., Okta)",
+  "Data layer::Data Stores (mock bank data, token cache)",
+  "Actors::Data Recipients (API Clients)"
+ ],
+ "entity_nodes": [
+  "Apigee Edge deployment::OIDC Mock Provider",
+  "Apigee Edge deployment::Apigee API Management Platform",
+  "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+  "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+  "Apigee Edge deployment::Consent Management (CDS-ConsentMgmtWithKVM)",
+  "External services::Apigee Analytics",
+  "External services::Apigee Developer Portal",
+  "External services::External Identity Provider (e.g., Okta)",
+  "Data layer::Data Stores (mock bank data, token cache)",
+  "Actors::Data Recipients (API Clients)"
+ ],
+ "grouping_nodes": [
+  "Apigee Edge deployment",
+  "External services",
+  "Data layer",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "Actors::Data Recipients (API Clients)",
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…"
+  ],
+  [
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+   "Apigee Edge deployment::OIDC Mock Provider"
+  ],
+  [
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+   "Data layer::Data Stores (mock bank data, token cache)"
+  ],
+  [
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+   "External services::Apigee Analytics"
+  ],
+  [
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+   "External services::Apigee Developer Portal"
+  ],
+  [
+   "Apigee Edge deployment::Banking API Proxies (CDS-Products,…",
+   "External services::External Identity Provider (e.g., Okta)"
+  ],
+  [
+   "Apigee Edge deployment::Consent Management (CDS-ConsentMgmtWithKVM)",
+   "Apigee Edge deployment::Apigee API Management Platform"
+  ],
+  [
+   "Apigee Edge deployment::Consent Management (CDS-ConsentMgmtWithKVM)",
+   "Data layer::Data Stores (mock bank data, token cache)"
+  ],
+  [
+   "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+   "Apigee Edge deployment::Apigee API Management Platform"
+  ],
+  [
+   "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+   "Data layer::Data Stores (mock bank data, token cache)"
+  ],
+  [
+   "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+   "External services::Apigee Analytics"
+  ],
+  [
+   "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+   "External services::Apigee Developer Portal"
+  ],
+  [
+   "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)",
+   "External services::External Identity Provider (e.g., Okta)"
+  ],
+  [
+   "Apigee Edge deployment::OIDC Mock Provider",
+   "Data layer::Data Stores (mock bank data, token cache)"
+  ],
+  [
+   "Apigee Edge deployment::OIDC Mock Provider",
+   "External services::External Identity Provider (e.g., Okta)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Apigee Edge deployment": "Apigee Edge deployment",
+  "External services": "External services",
+  "Data layer": "Data layer",
+  "Actors": "Actors",
+  "Apigee Edge deployment::OIDC Mock Provider": "OIDC Mock Provider",
+  "Apigee Edge deployment::Apigee API Management Platform": "Apigee API Management Platform",
+  "Apigee Edge deployment::Banking API Proxies (CDS-Products,…": "Banking API Proxies (CDS-Products,…",
+  "Apigee Edge deployment::Dynamic Client Registration (mock-adr-client)": "Dynamic Client Registration (mock-adr-client)",
+  "Apigee Edge deployment::Consent Management (CDS-ConsentMgmtWithKVM)": "Consent Management (CDS-ConsentMgmtWithKVM)",
+  "External services::Apigee Analytics": "Apigee Analytics",
+  "External services::Apigee Developer Portal": "Apigee Developer Portal",
+  "External services::External Identity Provider (e.g., Okta)": "External Identity Provider (e.g., Okta)",
+  "Data layer::Data Stores (mock bank data, token cache)": "Data Stores (mock bank data, token cache)",
+  "Actors::Data Recipients (API Clients)": "Data Recipients (API Clients)"
+ },
+ "notes": []
+}

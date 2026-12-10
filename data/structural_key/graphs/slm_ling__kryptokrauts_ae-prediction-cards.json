@@ -1,0 +1,40 @@
+{
+ "nodes": [
+  "Frontend",
+  "Frontend::Process Prediction Service",
+  "Frontend::Process Prediction Service::Oracle Service",
+  "Frontend::Process Prediction Service::Smart Contract",
+  "Frontend::AENS Name Service",
+  "Frontend::Wallet Client"
+ ],
+ "entity_nodes": [
+  "Frontend::Process Prediction Service::Oracle Service",
+  "Frontend::Process Prediction Service::Smart Contract",
+  "Frontend::AENS Name Service",
+  "Frontend::Wallet Client"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Frontend::Process Prediction Service"
+ ],
+ "edges": [
+  [
+   "Frontend::AENS Name Service",
+   "Frontend::Process Prediction Service::Smart Contract"
+  ],
+  [
+   "Frontend::Process Prediction Service::Oracle Service",
+   "Frontend::Process Prediction Service::Smart Contract"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Frontend::Process Prediction Service": "Process Prediction Service",
+  "Frontend::Process Prediction Service::Oracle Service": "Oracle Service",
+  "Frontend::Process Prediction Service::Smart Contract": "Smart Contract",
+  "Frontend::AENS Name Service": "AENS Name Service",
+  "Frontend::Wallet Client": "Wallet Client"
+ },
+ "notes": []
+}

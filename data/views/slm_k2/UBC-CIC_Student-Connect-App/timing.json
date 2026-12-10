@@ -1,0 +1,61 @@
+{
+ "key": "UBC-CIC_Student-Connect-App",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.368,
+  "B": 0.0,
+  "C": 1761.083,
+  "D": 0.034,
+  "E_links": 0.05,
+  "E_model": 1193.187,
+  "F": 0.001,
+  "G": 1.473,
+  "DEFG": 1194.745,
+  "total_wall": 3016.786
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 8658,
+  "think_completion_tokens": 2677,
+  "json_prompt_tokens": 11468,
+  "json_completion_tokens": 1625,
+  "prompt_tokens": 20126,
+  "completion_tokens": 4302,
+  "reasks": 0,
+  "step_a_seconds": 0.368,
+  "step_c_seconds": 1761.083,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1279,
+  "think_completion_tokens": 568,
+  "json_prompt_tokens": 1873,
+  "json_completion_tokens": 764,
+  "prompt_tokens": 3152,
+  "completion_tokens": 1332,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 1193.187,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 23278,
+ "total_view_completion_tokens": 5634
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean top-down layout with grouped layers, clearly named nodes and numbered, labeled edges."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes UI/user, API Gateway, GetLeaderboard, twitter event source and TweetProcessor, but omits the Leaderboard DynamoDB table and its read/write edges; adds a Twitter Search API and an incorrect 'depends on' edge from GetLeaderboard to the event source."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform, but the structure chains the read path into the ingestion path instead of two parallel paths converging on a shared DynamoDB store, diverging from the ground truth."
+  }
+}

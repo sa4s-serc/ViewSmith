@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Application Layer",
+  "Model Building Pipeline",
+  "Storage Layer",
+  "Client Layer::Kintone Plugin",
+  "Client Layer::Karura Master App",
+  "Application Layer::Karura Server",
+  "Model Building Pipeline::Data Stream",
+  "Model Building Pipeline::Feature Engineering",
+  "Model Building Pipeline::Model Selection",
+  "Model Building Pipeline::Model Training",
+  "Storage Layer::Metadata DB",
+  "Storage Layer::Model Store",
+  "Storage Layer::Model Artifacts"
+ ],
+ "entity_nodes": [
+  "Client Layer::Kintone Plugin",
+  "Client Layer::Karura Master App",
+  "Application Layer::Karura Server",
+  "Model Building Pipeline::Data Stream",
+  "Model Building Pipeline::Feature Engineering",
+  "Model Building Pipeline::Model Selection",
+  "Model Building Pipeline::Model Training",
+  "Storage Layer::Metadata DB",
+  "Storage Layer::Model Store",
+  "Storage Layer::Model Artifacts"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Application Layer",
+  "Model Building Pipeline",
+  "Storage Layer"
+ ],
+ "edges": [
+  [
+   "Application Layer::Karura Server",
+   "Model Building Pipeline::Data Stream"
+  ],
+  [
+   "Application Layer::Karura Server",
+   "Storage Layer::Metadata DB"
+  ],
+  [
+   "Client Layer::Karura Master App",
+   "Application Layer::Karura Server"
+  ],
+  [
+   "Client Layer::Kintone Plugin",
+   "Application Layer::Karura Server"
+  ],
+  [
+   "Model Building Pipeline::Data Stream",
+   "Model Building Pipeline::Feature Engineering"
+  ],
+  [
+   "Model Building Pipeline::Feature Engineering",
+   "Model Building Pipeline::Model Selection"
+  ],
+  [
+   "Model Building Pipeline::Feature Engineering",
+   "Storage Layer::Metadata DB"
+  ],
+  [
+   "Model Building Pipeline::Model Selection",
+   "Model Building Pipeline::Model Training"
+  ],
+  [
+   "Model Building Pipeline::Model Selection",
+   "Storage Layer::Metadata DB"
+  ],
+  [
+   "Model Building Pipeline::Model Training",
+   "Storage Layer::Model Artifacts"
+  ],
+  [
+   "Model Building Pipeline::Model Training",
+   "Storage Layer::Model Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Application Layer": "Application Layer",
+  "Model Building Pipeline": "Model Building Pipeline",
+  "Storage Layer": "Storage Layer",
+  "Client Layer::Kintone Plugin": "Kintone Plugin",
+  "Client Layer::Karura Master App": "Karura Master App",
+  "Application Layer::Karura Server": "Karura Server",
+  "Model Building Pipeline::Data Stream": "Data Stream",
+  "Model Building Pipeline::Feature Engineering": "Feature Engineering",
+  "Model Building Pipeline::Model Selection": "Model Selection",
+  "Model Building Pipeline::Model Training": "Model Training",
+  "Storage Layer::Metadata DB": "Metadata DB",
+  "Storage Layer::Model Store": "Model Store",
+  "Storage Layer::Model Artifacts": "Model Artifacts"
+ },
+ "notes": []
+}

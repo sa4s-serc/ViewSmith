@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend Services",
+  "Frontend::React/A-Frame UI",
+  "Backend Services::Node.js/Express API",
+  "Backend Services::Authentication",
+  "Backend Services::MariaDB",
+  "Backend Services::Image Storage",
+  "Backend Services::CDN"
+ ],
+ "entity_nodes": [
+  "Frontend::React/A-Frame UI",
+  "Backend Services::Node.js/Express API",
+  "Backend Services::Authentication",
+  "Backend Services::MariaDB",
+  "Backend Services::Image Storage",
+  "Backend Services::CDN"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend Services"
+ ],
+ "edges": [
+  [
+   "Backend Services::Image Storage",
+   "Backend Services::CDN"
+  ],
+  [
+   "Backend Services::Node.js/Express API",
+   "Backend Services::Authentication"
+  ],
+  [
+   "Backend Services::Node.js/Express API",
+   "Backend Services::Image Storage"
+  ],
+  [
+   "Backend Services::Node.js/Express API",
+   "Backend Services::MariaDB"
+  ],
+  [
+   "Frontend::React/A-Frame UI",
+   "Backend Services::Authentication"
+  ],
+  [
+   "Frontend::React/A-Frame UI",
+   "Backend Services::CDN"
+  ],
+  [
+   "Frontend::React/A-Frame UI",
+   "Backend Services::Node.js/Express API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend Services": "Backend Services",
+  "Frontend::React/A-Frame UI": "React/A-Frame UI",
+  "Backend Services::Node.js/Express API": "Node.js/Express API",
+  "Backend Services::Authentication": "Authentication",
+  "Backend Services::MariaDB": "MariaDB",
+  "Backend Services::Image Storage": "Image Storage",
+  "Backend Services::CDN": "CDN"
+ },
+ "notes": []
+}

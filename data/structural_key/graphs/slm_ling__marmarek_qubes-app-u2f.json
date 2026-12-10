@@ -1,0 +1,203 @@
+{
+ "nodes": [
+  "host",
+  "external_service",
+  "external_service #2",
+  "ctap",
+  "host::frontend",
+  "host::sys_usb",
+  "host::qctap-proxy",
+  "host::token",
+  "host::backend",
+  "host::protocol",
+  "host::Qubesctap",
+  "external_service::qubes-rpc",
+  "external_service::qrexec",
+  "external_service::syslog",
+  "external_service #2::python-fido2"
+ ],
+ "entity_nodes": [
+  "ctap",
+  "host::frontend",
+  "host::sys_usb",
+  "host::qctap-proxy",
+  "host::token",
+  "host::backend",
+  "host::protocol",
+  "host::Qubesctap",
+  "external_service::qubes-rpc",
+  "external_service::qrexec",
+  "external_service::syslog",
+  "external_service #2::python-fido2"
+ ],
+ "grouping_nodes": [
+  "host",
+  "external_service",
+  "external_service #2"
+ ],
+ "edges": [
+  [
+   "ctap",
+   "host::Qubesctap"
+  ],
+  [
+   "ctap",
+   "host::protocol"
+  ],
+  [
+   "ctap",
+   "host::sys_usb"
+  ],
+  [
+   "external_service #2::python-fido2",
+   "host::Qubesctap"
+  ],
+  [
+   "external_service #2::python-fido2",
+   "host::protocol"
+  ],
+  [
+   "external_service::qrexec",
+   "host::Qubesctap"
+  ],
+  [
+   "external_service::qubes-rpc",
+   "host::Qubesctap"
+  ],
+  [
+   "external_service::qubes-rpc",
+   "host::frontend"
+  ],
+  [
+   "external_service::qubes-rpc",
+   "host::protocol"
+  ],
+  [
+   "external_service::qubes-rpc",
+   "host::sys_usb"
+  ],
+  [
+   "external_service::syslog",
+   "host::sys_usb"
+  ],
+  [
+   "host::Qubesctap",
+   "ctap"
+  ],
+  [
+   "host::Qubesctap",
+   "external_service #2::python-fido2"
+  ],
+  [
+   "host::Qubesctap",
+   "external_service::qrexec"
+  ],
+  [
+   "host::Qubesctap",
+   "external_service::qubes-rpc"
+  ],
+  [
+   "host::Qubesctap",
+   "host::backend"
+  ],
+  [
+   "host::Qubesctap",
+   "host::frontend"
+  ],
+  [
+   "host::Qubesctap",
+   "host::protocol"
+  ],
+  [
+   "host::Qubesctap",
+   "host::qctap-proxy"
+  ],
+  [
+   "host::Qubesctap",
+   "host::sys_usb"
+  ],
+  [
+   "host::Qubesctap",
+   "host::token"
+  ],
+  [
+   "host::backend",
+   "host::Qubesctap"
+  ],
+  [
+   "host::frontend",
+   "external_service::qubes-rpc"
+  ],
+  [
+   "host::frontend",
+   "host::Qubesctap"
+  ],
+  [
+   "host::frontend",
+   "host::sys_usb"
+  ],
+  [
+   "host::protocol",
+   "ctap"
+  ],
+  [
+   "host::protocol",
+   "external_service #2::python-fido2"
+  ],
+  [
+   "host::protocol",
+   "external_service::qubes-rpc"
+  ],
+  [
+   "host::protocol",
+   "host::Qubesctap"
+  ],
+  [
+   "host::qctap-proxy",
+   "host::Qubesctap"
+  ],
+  [
+   "host::sys_usb",
+   "ctap"
+  ],
+  [
+   "host::sys_usb",
+   "external_service::qubes-rpc"
+  ],
+  [
+   "host::sys_usb",
+   "external_service::syslog"
+  ],
+  [
+   "host::sys_usb",
+   "host::Qubesctap"
+  ],
+  [
+   "host::sys_usb",
+   "host::frontend"
+  ],
+  [
+   "host::token",
+   "host::Qubesctap"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "external_service": "external_service",
+  "external_service #2": "external_service",
+  "ctap": "ctap",
+  "host::frontend": "frontend",
+  "host::sys_usb": "sys_usb",
+  "host::qctap-proxy": "qctap-proxy",
+  "host::token": "token",
+  "host::backend": "backend",
+  "host::protocol": "protocol",
+  "host::Qubesctap": "Qubesctap",
+  "external_service::qubes-rpc": "qubes-rpc",
+  "external_service::qrexec": "qrexec",
+  "external_service::syslog": "syslog",
+  "external_service #2::python-fido2": "python-fido2"
+ },
+ "notes": []
+}

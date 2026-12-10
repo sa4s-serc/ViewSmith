@@ -1,0 +1,107 @@
+{
+ "nodes": [
+  "Twitter Stream API",
+  "Kafka Producer :Twitter",
+  "Kafka Topics::tweets",
+  "Kafka Topics::retweets",
+  "Batch Processor::Kafka Consumer: Spark (Trend)",
+  "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+  "[unlabelled boundary]::Spark Master",
+  "[unlabelled boundary]::Spark Worker",
+  "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset",
+  "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset",
+  "Kafka Topics",
+  "Batch Processor",
+  "Stream Processor",
+  "[unlabelled boundary]",
+  "[unlabelled boundary]::Cassandra Keyspaces"
+ ],
+ "entity_nodes": [
+  "Twitter Stream API",
+  "Kafka Producer :Twitter",
+  "Kafka Topics::tweets",
+  "Kafka Topics::retweets",
+  "Batch Processor::Kafka Consumer: Spark (Trend)",
+  "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+  "[unlabelled boundary]::Spark Master",
+  "[unlabelled boundary]::Spark Worker",
+  "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset",
+  "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset"
+ ],
+ "grouping_nodes": [
+  "Kafka Topics",
+  "Batch Processor",
+  "Stream Processor",
+  "[unlabelled boundary]",
+  "[unlabelled boundary]::Cassandra Keyspaces"
+ ],
+ "edges": [
+  [
+   "Kafka Producer :Twitter",
+   "Kafka Topics::retweets"
+  ],
+  [
+   "Kafka Producer :Twitter",
+   "Kafka Topics::tweets"
+  ],
+  [
+   "Kafka Topics::retweets",
+   "Stream Processor::Kafka Consumer: SparkStreaming (Feed)"
+  ],
+  [
+   "Kafka Topics::tweets",
+   "Stream Processor::Kafka Consumer: SparkStreaming (Feed)"
+  ],
+  [
+   "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+   "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset"
+  ],
+  [
+   "Stream Processor::Kafka Consumer: SparkStreaming (Feed)",
+   "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset"
+  ],
+  [
+   "Twitter Stream API",
+   "Kafka Producer :Twitter"
+  ],
+  [
+   "[unlabelled boundary]::Spark Master",
+   "Batch Processor"
+  ],
+  [
+   "[unlabelled boundary]::Spark Master",
+   "Stream Processor"
+  ],
+  [
+   "[unlabelled boundary]::Spark Master",
+   "[unlabelled boundary]"
+  ],
+  [
+   "[unlabelled boundary]::Spark Worker",
+   "Batch Processor"
+  ],
+  [
+   "[unlabelled boundary]::Spark Worker",
+   "Stream Processor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Twitter Stream API": "Twitter Stream API",
+  "Kafka Producer :Twitter": "Kafka Producer :Twitter",
+  "Kafka Topics::tweets": "tweets",
+  "Kafka Topics::retweets": "retweets",
+  "Batch Processor::Kafka Consumer: Spark (Trend)": "Kafka Consumer: Spark (Trend)",
+  "Stream Processor::Kafka Consumer: SparkStreaming (Feed)": "Kafka Consumer: SparkStreaming (Feed)",
+  "[unlabelled boundary]::Spark Master": "Spark Master",
+  "[unlabelled boundary]::Spark Worker": "Spark Worker",
+  "[unlabelled boundary]::Cassandra Keyspaces::tweet_dataset": "tweet_dataset",
+  "[unlabelled boundary]::Cassandra Keyspaces::retweet_dataset": "retweet_dataset",
+  "Kafka Topics": "Kafka Topics",
+  "Batch Processor": "Batch Processor",
+  "Stream Processor": "Stream Processor",
+  "[unlabelled boundary]": "[unlabelled boundary]",
+  "[unlabelled boundary]::Cassandra Keyspaces": "Cassandra Keyspaces"
+ },
+ "notes": []
+}

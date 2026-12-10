@@ -1,0 +1,122 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Data Collection Layer",
+  "Data Collection Layer::Tweet Collector",
+  "Message Queue",
+  "Processing Layer",
+  "Storage Layer",
+  "API Layer",
+  "Visualization Layer",
+  "Internet",
+  "Frontend Layer::Mobile Client",
+  "Frontend Layer::Web Client",
+  "Data Collection Layer::Tweet Collector::Tweet Collector",
+  "Data Collection Layer::Tweet Collector::Twitter API",
+  "Message Queue::Kafka Cluster",
+  "Processing Layer::Flink Processor",
+  "Storage Layer::Elasticsearch",
+  "API Layer::API Gateway",
+  "API Layer::REST API Server",
+  "Visualization Layer::Dashboard",
+  "Visualization Layer::Heatmap Visualization"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Frontend Layer::Mobile Client",
+  "Frontend Layer::Web Client",
+  "Data Collection Layer::Tweet Collector::Tweet Collector",
+  "Data Collection Layer::Tweet Collector::Twitter API",
+  "Message Queue::Kafka Cluster",
+  "Processing Layer::Flink Processor",
+  "Storage Layer::Elasticsearch",
+  "API Layer::API Gateway",
+  "API Layer::REST API Server",
+  "Visualization Layer::Dashboard",
+  "Visualization Layer::Heatmap Visualization"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Data Collection Layer",
+  "Data Collection Layer::Tweet Collector",
+  "Message Queue",
+  "Processing Layer",
+  "Storage Layer",
+  "API Layer",
+  "Visualization Layer"
+ ],
+ "edges": [
+  [
+   "API Layer::API Gateway",
+   "Visualization Layer::Dashboard"
+  ],
+  [
+   "API Layer::API Gateway",
+   "Visualization Layer::Heatmap Visualization"
+  ],
+  [
+   "API Layer::REST API Server",
+   "API Layer::API Gateway"
+  ],
+  [
+   "Data Collection Layer::Tweet Collector::Tweet Collector",
+   "Message Queue::Kafka Cluster"
+  ],
+  [
+   "Data Collection Layer::Tweet Collector::Twitter API",
+   "Data Collection Layer::Tweet Collector::Tweet Collector"
+  ],
+  [
+   "Frontend Layer::Mobile Client",
+   "API Layer::API Gateway"
+  ],
+  [
+   "Frontend Layer::Web Client",
+   "API Layer::API Gateway"
+  ],
+  [
+   "Internet",
+   "Frontend Layer::Mobile Client"
+  ],
+  [
+   "Internet",
+   "Frontend Layer::Web Client"
+  ],
+  [
+   "Message Queue::Kafka Cluster",
+   "Processing Layer::Flink Processor"
+  ],
+  [
+   "Processing Layer::Flink Processor",
+   "Storage Layer::Elasticsearch"
+  ],
+  [
+   "Storage Layer::Elasticsearch",
+   "API Layer::REST API Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Data Collection Layer": "Data Collection Layer",
+  "Data Collection Layer::Tweet Collector": "Tweet Collector",
+  "Message Queue": "Message Queue",
+  "Processing Layer": "Processing Layer",
+  "Storage Layer": "Storage Layer",
+  "API Layer": "API Layer",
+  "Visualization Layer": "Visualization Layer",
+  "Internet": "Internet",
+  "Frontend Layer::Mobile Client": "Mobile Client",
+  "Frontend Layer::Web Client": "Web Client",
+  "Data Collection Layer::Tweet Collector::Tweet Collector": "Tweet Collector",
+  "Data Collection Layer::Tweet Collector::Twitter API": "Twitter API",
+  "Message Queue::Kafka Cluster": "Kafka Cluster",
+  "Processing Layer::Flink Processor": "Flink Processor",
+  "Storage Layer::Elasticsearch": "Elasticsearch",
+  "API Layer::API Gateway": "API Gateway",
+  "API Layer::REST API Server": "REST API Server",
+  "Visualization Layer::Dashboard": "Dashboard",
+  "Visualization Layer::Heatmap Visualization": "Heatmap Visualization"
+ },
+ "notes": []
+}

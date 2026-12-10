@@ -1,0 +1,112 @@
+{
+ "nodes": [
+  "Host Layer",
+  "Application Layer",
+  "Communication Layer",
+  "Cloud & External Services Layer",
+  "Host Layer::Android Device",
+  "Application Layer::GPS Main Activity",
+  "Application Layer::GPS Logging Service",
+  "Communication Layer::Event Bus",
+  "Cloud & External Services Layer::OpenStreetMap",
+  "Cloud & External Services Layer::Dropbox",
+  "Cloud & External Services Layer::Google Drive",
+  "Cloud & External Services Layer::Email",
+  "Cloud & External Services Layer::Custom URL",
+  "Cloud & External Services Layer::SFTP Server"
+ ],
+ "entity_nodes": [
+  "Host Layer::Android Device",
+  "Application Layer::GPS Main Activity",
+  "Application Layer::GPS Logging Service",
+  "Communication Layer::Event Bus",
+  "Cloud & External Services Layer::OpenStreetMap",
+  "Cloud & External Services Layer::Dropbox",
+  "Cloud & External Services Layer::Google Drive",
+  "Cloud & External Services Layer::Email",
+  "Cloud & External Services Layer::Custom URL",
+  "Cloud & External Services Layer::SFTP Server"
+ ],
+ "grouping_nodes": [
+  "Host Layer",
+  "Application Layer",
+  "Communication Layer",
+  "Cloud & External Services Layer"
+ ],
+ "edges": [
+  [
+   "Application Layer::GPS Logging Service",
+   "Application Layer::GPS Main Activity"
+  ],
+  [
+   "Application Layer::GPS Logging Service",
+   "Cloud & External Services Layer::Email"
+  ],
+  [
+   "Application Layer::GPS Logging Service",
+   "Cloud & External Services Layer::Google Drive"
+  ],
+  [
+   "Application Layer::GPS Logging Service",
+   "Communication Layer::Event Bus"
+  ],
+  [
+   "Application Layer::GPS Logging Service",
+   "Host Layer::Android Device"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Application Layer::GPS Logging Service"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::Custom URL"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::Dropbox"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::Email"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::Google Drive"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::OpenStreetMap"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Cloud & External Services Layer::SFTP Server"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Communication Layer::Event Bus"
+  ],
+  [
+   "Application Layer::GPS Main Activity",
+   "Host Layer::Android Device"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host Layer": "Host Layer",
+  "Application Layer": "Application Layer",
+  "Communication Layer": "Communication Layer",
+  "Cloud & External Services Layer": "Cloud & External Services Layer",
+  "Host Layer::Android Device": "Android Device",
+  "Application Layer::GPS Main Activity": "GPS Main Activity",
+  "Application Layer::GPS Logging Service": "GPS Logging Service",
+  "Communication Layer::Event Bus": "Event Bus",
+  "Cloud & External Services Layer::OpenStreetMap": "OpenStreetMap",
+  "Cloud & External Services Layer::Dropbox": "Dropbox",
+  "Cloud & External Services Layer::Google Drive": "Google Drive",
+  "Cloud & External Services Layer::Email": "Email",
+  "Cloud & External Services Layer::Custom URL": "Custom URL",
+  "Cloud & External Services Layer::SFTP Server": "SFTP Server"
+ },
+ "notes": []
+}

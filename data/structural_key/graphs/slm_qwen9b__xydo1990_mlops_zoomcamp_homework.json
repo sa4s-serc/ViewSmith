@@ -1,0 +1,122 @@
+{
+ "nodes": [
+  "Infrastructure Layer",
+  "Orchestration & Logic Layer",
+  "Prediction Services",
+  "Observability Stack",
+  "Infrastructure Layer::NGINX Gateway",
+  "Infrastructure Layer::MongoDB",
+  "Infrastructure Layer::AWS S3",
+  "Infrastructure Layer::PostgreSQL",
+  "Orchestration & Logic Layer::Business Logic Layer",
+  "Orchestration & Logic Layer::Prefect Orchestrator",
+  "Orchestration & Logic Layer::Domain Logic Layer",
+  "Prediction Services::Streaming Prediction Service",
+  "Prediction Services::Batch Prediction Service",
+  "Observability Stack::Monitoring Service",
+  "Observability Stack::Prometheus",
+  "Observability Stack::Grafana"
+ ],
+ "entity_nodes": [
+  "Infrastructure Layer::NGINX Gateway",
+  "Infrastructure Layer::MongoDB",
+  "Infrastructure Layer::AWS S3",
+  "Infrastructure Layer::PostgreSQL",
+  "Orchestration & Logic Layer::Business Logic Layer",
+  "Orchestration & Logic Layer::Prefect Orchestrator",
+  "Orchestration & Logic Layer::Domain Logic Layer",
+  "Prediction Services::Streaming Prediction Service",
+  "Prediction Services::Batch Prediction Service",
+  "Observability Stack::Monitoring Service",
+  "Observability Stack::Prometheus",
+  "Observability Stack::Grafana"
+ ],
+ "grouping_nodes": [
+  "Infrastructure Layer",
+  "Orchestration & Logic Layer",
+  "Prediction Services",
+  "Observability Stack"
+ ],
+ "edges": [
+  [
+   "Infrastructure Layer::AWS S3",
+   "Orchestration & Logic Layer::Domain Logic Layer"
+  ],
+  [
+   "Infrastructure Layer::NGINX Gateway",
+   "Orchestration & Logic Layer::Business Logic Layer"
+  ],
+  [
+   "Observability Stack::Grafana",
+   "Observability Stack::Monitoring Service"
+  ],
+  [
+   "Observability Stack::Monitoring Service",
+   "Orchestration & Logic Layer::Business Logic Layer"
+  ],
+  [
+   "Observability Stack::Prometheus",
+   "Observability Stack::Grafana"
+  ],
+  [
+   "Orchestration & Logic Layer::Business Logic Layer",
+   "Orchestration & Logic Layer::Prefect Orchestrator"
+  ],
+  [
+   "Orchestration & Logic Layer::Domain Logic Layer",
+   "Prediction Services::Batch Prediction Service"
+  ],
+  [
+   "Orchestration & Logic Layer::Domain Logic Layer",
+   "Prediction Services::Streaming Prediction Service"
+  ],
+  [
+   "Orchestration & Logic Layer::Prefect Orchestrator",
+   "Observability Stack::Prometheus"
+  ],
+  [
+   "Orchestration & Logic Layer::Prefect Orchestrator",
+   "Prediction Services::Batch Prediction Service"
+  ],
+  [
+   "Prediction Services::Batch Prediction Service",
+   "Infrastructure Layer::PostgreSQL"
+  ],
+  [
+   "Prediction Services::Batch Prediction Service",
+   "Observability Stack::Prometheus"
+  ],
+  [
+   "Prediction Services::Streaming Prediction Service",
+   "Infrastructure Layer::MongoDB"
+  ],
+  [
+   "Prediction Services::Streaming Prediction Service",
+   "Infrastructure Layer::NGINX Gateway"
+  ],
+  [
+   "Prediction Services::Streaming Prediction Service",
+   "Observability Stack::Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Orchestration & Logic Layer": "Orchestration & Logic Layer",
+  "Prediction Services": "Prediction Services",
+  "Observability Stack": "Observability Stack",
+  "Infrastructure Layer::NGINX Gateway": "NGINX Gateway",
+  "Infrastructure Layer::MongoDB": "MongoDB",
+  "Infrastructure Layer::AWS S3": "AWS S3",
+  "Infrastructure Layer::PostgreSQL": "PostgreSQL",
+  "Orchestration & Logic Layer::Business Logic Layer": "Business Logic Layer",
+  "Orchestration & Logic Layer::Prefect Orchestrator": "Prefect Orchestrator",
+  "Orchestration & Logic Layer::Domain Logic Layer": "Domain Logic Layer",
+  "Prediction Services::Streaming Prediction Service": "Streaming Prediction Service",
+  "Prediction Services::Batch Prediction Service": "Batch Prediction Service",
+  "Observability Stack::Monitoring Service": "Monitoring Service",
+  "Observability Stack::Prometheus": "Prometheus",
+  "Observability Stack::Grafana": "Grafana"
+ },
+ "notes": []
+}

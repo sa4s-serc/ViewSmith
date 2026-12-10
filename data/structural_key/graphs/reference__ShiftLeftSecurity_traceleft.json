@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "Main eBPF Program::Kprobe",
+  "Main eBPF Program::Kretprobe",
+  "Main eBPF Program::K{ret}probe",
+  "Main eBPF Program::Prog Map (pid -> fd)",
+  "Main eBPF Program::Ret Prog Map (pid -> fd)",
+  "Main eBPF Program::Prog Maps",
+  "Prog ID Map (pid -> id)",
+  "handle_syscall_write",
+  "Perf Event Map",
+  "TraceLeft",
+  "sys_write()",
+  "sys_open()",
+  "inet_csk_accept()",
+  "Main eBPF Program"
+ ],
+ "entity_nodes": [
+  "Main eBPF Program::Kprobe",
+  "Main eBPF Program::Kretprobe",
+  "Main eBPF Program::K{ret}probe",
+  "Main eBPF Program::Prog Map (pid -> fd)",
+  "Main eBPF Program::Ret Prog Map (pid -> fd)",
+  "Main eBPF Program::Prog Maps",
+  "Prog ID Map (pid -> id)",
+  "handle_syscall_write",
+  "Perf Event Map",
+  "TraceLeft",
+  "sys_write()",
+  "sys_open()",
+  "inet_csk_accept()"
+ ],
+ "grouping_nodes": [
+  "Main eBPF Program"
+ ],
+ "edges": [
+  [
+   "Main eBPF Program::Kprobe",
+   "Main eBPF Program::Prog Map (pid -> fd)"
+  ],
+  [
+   "Main eBPF Program::Kprobe",
+   "sys_write()"
+  ],
+  [
+   "Main eBPF Program::Kretprobe",
+   "Main eBPF Program::Ret Prog Map (pid -> fd)"
+  ],
+  [
+   "Main eBPF Program::Kretprobe",
+   "sys_write()"
+  ],
+  [
+   "Main eBPF Program::K{ret}probe",
+   "Main eBPF Program::Prog Maps"
+  ],
+  [
+   "Main eBPF Program::Prog Maps",
+   "handle_syscall_write"
+  ],
+  [
+   "Main eBPF Program::Ret Prog Map (pid -> fd)",
+   "handle_syscall_write"
+  ],
+  [
+   "Perf Event Map",
+   "TraceLeft"
+  ],
+  [
+   "Prog ID Map (pid -> id)",
+   "handle_syscall_write"
+  ],
+  [
+   "TraceLeft",
+   "Main eBPF Program::Prog Map (pid -> fd)"
+  ],
+  [
+   "TraceLeft",
+   "Main eBPF Program::Ret Prog Map (pid -> fd)"
+  ],
+  [
+   "TraceLeft",
+   "Prog ID Map (pid -> id)"
+  ],
+  [
+   "handle_syscall_write",
+   "Perf Event Map"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Main eBPF Program::Kprobe": "Kprobe",
+  "Main eBPF Program::Kretprobe": "Kretprobe",
+  "Main eBPF Program::K{ret}probe": "K{ret}probe",
+  "Main eBPF Program::Prog Map (pid -> fd)": "Prog Map (pid -> fd)",
+  "Main eBPF Program::Ret Prog Map (pid -> fd)": "Ret Prog Map (pid -> fd)",
+  "Main eBPF Program::Prog Maps": "Prog Maps",
+  "Prog ID Map (pid -> id)": "Prog ID Map (pid -> id)",
+  "handle_syscall_write": "handle_syscall_write",
+  "Perf Event Map": "Perf Event Map",
+  "TraceLeft": "TraceLeft",
+  "sys_write()": "sys_write()",
+  "sys_open()": "sys_open()",
+  "inet_csk_accept()": "inet_csk_accept()",
+  "Main eBPF Program": "Main eBPF Program"
+ },
+ "notes": []
+}

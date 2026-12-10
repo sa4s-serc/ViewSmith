@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "Eccentrica",
+  "Wonko-Client",
+  "Krikkit",
+  "Wonko-Client #2",
+  "Kafka::wonko-events",
+  "Kafka::wonko-alerts",
+  "Wonko",
+  "Prometheus",
+  "Pager Duty Email Slack",
+  "Kafka"
+ ],
+ "entity_nodes": [
+  "Eccentrica",
+  "Wonko-Client",
+  "Krikkit",
+  "Wonko-Client #2",
+  "Kafka::wonko-events",
+  "Kafka::wonko-alerts",
+  "Wonko",
+  "Prometheus",
+  "Pager Duty Email Slack"
+ ],
+ "grouping_nodes": [
+  "Kafka"
+ ],
+ "edges": [
+  [
+   "Kafka",
+   "Wonko"
+  ],
+  [
+   "Prometheus",
+   "Wonko"
+  ],
+  [
+   "Wonko",
+   "Pager Duty Email Slack"
+  ],
+  [
+   "Wonko",
+   "Prometheus"
+  ],
+  [
+   "Wonko-Client",
+   "Kafka"
+  ],
+  [
+   "Wonko-Client #2",
+   "Kafka"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Eccentrica": "Eccentrica",
+  "Wonko-Client": "Wonko-Client",
+  "Krikkit": "Krikkit",
+  "Wonko-Client #2": "Wonko-Client",
+  "Kafka::wonko-events": "wonko-events",
+  "Kafka::wonko-alerts": "wonko-alerts",
+  "Wonko": "Wonko",
+  "Prometheus": "Prometheus",
+  "Pager Duty Email Slack": "Pager Duty Email Slack",
+  "Kafka": "Kafka"
+ },
+ "notes": []
+}

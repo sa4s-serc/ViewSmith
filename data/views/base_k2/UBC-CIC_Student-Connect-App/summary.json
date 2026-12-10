@@ -1,0 +1,36 @@
+{
+ "summary": "# UBC-CIC Student Connect App — Consolidated Repository Analysis\n\n## Overview\n\nThe Student Connect App is a full-stack, React.js Progressive Web App (PWA) for UBC students that aggregates and personalizes content — events, clubs, news, blogs, and athletics — based on individual student interests. It is built on a **React/Redux frontend** with an AWS-powered backend (Cognito, DynamoDB, Lambda, Elasticsearch, Step Functions), deployed via **AWS SAM + Amplify Console**.\n\n---\n\n## Key Functionalities\n\n### 1. User Authentication & Survey Flow\n- **AWS Cognito** email/password auth with optional UBC federated login, gated behind a `REACT_APP_ENABLE_FEDERATE_LOGIN` feature flag.\n- A multi-step survey (Welcome → Content preferences → Academic → Events → Sports → Profile Info) captures interests as category tags and stores them in a `userPreference` table (DynamoDB via Amplify GraphQL).\n- Two login UI variants exist — `components/Authentication/Login.js` (Semantic UI) and `Login_material.js` (Material-UI) — duplicating ~80% of logic, a known maintainability concern.\n\n### 2. Content Aggregation Pipeline (Backend — Lambda + Step Functions)\nSix scraper Lambda functions pull from UBCO web sources and persist into DynamoDB:\n\n| Function | Source | Storage |\n|---|---|---|\n| `get_events_data` | UBCO Events API | `EventsTable` |\n| `get_news_data` | UBCO News RSS | `NewsTable` |\n| `get_blog_data` | Student Life Blog API | `BlogsTable` |\n| `get_athletics_news_data` | UBCO Heat RSS | `AthleticsNewsTable` |\n| `get_club_data` | Curated `AllUBCOClubs.json` | `ClubsTable` |\n| `es_hasher` | Sync DynamoDB ↔ Elasticsearch | `ESHashTable` |\n\n**Data flow:** CloudWatch time-based rules trigger a Step Function state machine that dispatches to the appropriate parser. Parsers fetch new web data, filter incremental changes via SSM Parameter Store timestamps (`*QueryTime`), write items to DynamoDB with **TTL for expiry**, archive to an S3 data lake, and the `es_hasher` lambda reconciles ES indices by MD5 hashing (add new / delete stale).\n\n### 3. Elasticsearch-Based Recommendations\n- `get_es_documents` Lambda runs `_more_like_this` queries using the user's preference string (e.g., `\"academics arts engineering\"`) against an ES index.\n- `ESDomain` is backed by a **Kibana admin user pre-created in Cognito** via a custom Lambda resource (`cognito_user_creator.py`).\n\n### 4. Frontend Features\n- **Redux + Thunk** state management with paired reducers (`news/allNews`, `events/allEvents`, `sportsNews`, etc.) and normalized structure for both live and fallback data.\n- Content loaded in parallel on mount (LoadingScreen): Lambda-backed ES queries for recommendations, and direct DynamoDB scans for \"Browse all\" views.\n- Personalized cards render **directly from ES `_source` structure** — a fragility risk against backend schema changes.\n- Cards, accordions, steppers, and modals (preferences, profile with cis/trans help popovers, privacy disclosure) are shared components.\n- **Saved items** via Amplify GraphQL mutations — notably, deletion reuses the `updateSavedItemsTable` mutation rather than a dedicated delete endpoint.\n\n---\n\n## Frontend Data Access Pattern\n- **Live/personalized path**: Lambda (`fetchNews(categories)`) → ES `more_like_this` → cleaned HTML via `helpers/HtmlTagCleaner.js`.\n- **Fallback \"all items\" path**: direct DynamoDB table scans (e.g., `fetchAllClubs()`).\n- Preferences are serialized to comma-separated strings, passed as Lambda input, used for ES index queries.\n\n### Notable Design Patterns\n1. **Lambda fan-out via Step Functions** orchestrator\n2. **Content hashing for cache invalidation** (MD5 of full item as ES doc ID)\n3. **Duplicated utility copies** — `common_lib.py` is copied into each Lambda folder by `deploy.sh`\n4. **Two-tier query strategy** — ES for personalization, DynamoDB scans for full browsing\n5. **Environment-based incremental updates** via SSM timestamps\n6. **Custom CloudFormation resource** for Cognito user creation\n7. **Feature flag** via environment variable for federated login\n\n---\n\n## Code Quality Issues\n1. Duplicated login implementations (Semantic UI vs Material-UI variants)\n2. Global mutation risk — `.sort()` called directly on Redux state arrays in `NewsBlogsTab.js` / `Events.js`\n3. Direct reliance on ES `_source` internal structure\n4. Hardcoded inline carousel items rather than Redux-driven\n5. `deploy.bat` path bug (`cd functions` + `sam build` in wrong context)\n6. Changelog (V1.5.0, in progress) plans a DynamoDB Streams event-driven redesign to replace Step Functions polling; newer design exists on a branch\n7. PWA service worker/manifest is commented out — not yet enabled\n8. Preference strings are lossy comma-separated representations of structured data\n\n---\n\n## Deployment Architecture\n- **Backend**: `template.yaml` (CloudFormation/SAM) provisions ES domain, DynamoDB tables, Cognito, Step Functions, IAM roles (via generated `lambda-dynamodb-policy.json` + `makePolicy.py`), and Lambda functions. `deploy.sh` deploys via `sam deploy`.\n- **Frontend**: Built with React/Redux + Material-UI via `amplify.yml`, deployed through AWS Amplify Console.\n- Docs in `docs/` cover Auth, Data Aggregation, Frontend, and Deployment.\n\n## Repository Scale\n- **44 directories, 87 files** — includes Lambda backends, Redux frontend, Amplify GraphQL API, curated club data (`AllUBCOClubs.json`), CloudFormation templates, and deployment scripts.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 91661,
+ "completion_tokens": 4693,
+ "calls": 3,
+ "seconds": 28524.357,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean top-down layout with descriptive labels (VFExtension, WebServer, DisplayWorker, Redux Store) and labeled edges; easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Covers the extension, webviews/controls, web server, display worker and layers, but omits the socket server/WS link, worker/layer setup-animation split, caches, data block and visible canvas output; adds Capture, Commands, Redux Store, ScriptRunner not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, but the structure differs: the ground truth groups components into VS Code and display containers with HTTP/WS links, while the generated diagram is a flat dependency graph without those boundaries."
+  }
+}

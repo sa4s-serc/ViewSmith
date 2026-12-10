@@ -1,0 +1,24 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 8,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Nitro EC2 Instances: no connections and no files",
+  "drop VPC: no connections and no files",
+  "drop Network Interface (ENI): no connections and no files",
+  "drop NlbFactory: no connections and no files",
+  "drop Subnet: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (12 arrows for 8 nodes): dropped 'Traffic Mirror Target' -receives session creation commands-> 'Tap Engine'",
+  "V2 budget (12 arrows for 8 nodes): dropped 'Traffic Mirror Target' -enforces exclusion list-> 'Session Mirror Blacklist'"
+ ]
+}

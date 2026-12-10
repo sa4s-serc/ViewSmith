@@ -1,0 +1,419 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Display Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Network Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Clock Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Storage Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Sound Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "ESP-32 Main",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "NTP Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "SD card",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "User",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Potentiometers Subsystem",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "alarm_event_queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "screen_status_queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "pool.ntp.org",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "sets alarm time via potentiometers, stop",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "alarm time set",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "publishes alarm events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "kind": "uses",
+   "label": "receives alarm events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "kind": "uses",
+   "label": "publishes status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "receives status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 13,
+   "kind": "uses",
+   "label": "NTP time sync",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "time synchronization",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "reads config.json and ringings",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "alarm rings",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "plays ringing",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 9,
+   "to": 10,
+   "label": "sets alarm time via potentiometers, stop"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "alarm time set"
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "label": "publishes alarm events"
+  },
+  {
+   "from": 11,
+   "to": 1,
+   "label": "receives alarm events"
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "label": "publishes status"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "receives status"
+  },
+  {
+   "from": 2,
+   "to": 13,
+   "label": "NTP time sync"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "time synchronization"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "reads config.json and ringings"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "alarm rings"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "plays ringing"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "imports"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "imports"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "imports"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "imports"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "imports"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "imports"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "imports"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "imports"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "imports"
+  }
+ ]
+}

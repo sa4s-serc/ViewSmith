@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V5 reversed 'HTTP Callback Handler' -receives callbacks from-> 'RocketMQ Broker' as -sends callbacks->",
+  "V2 budget (14 arrows for 9 nodes): dropped 'HTTP Callback Handler' -uses as entry point-> 'NettyGatewayServer'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'HTTP Callback Handler' -depends on for discovery-> 'RocketMQ Nameserver'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'RocketMQ Broker' -sends callbacks-> 'HTTP Callback Handler'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Netty Transport Layer' -depends on for discovery-> 'RocketMQ Nameserver'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Netty Transport Layer' -sends encoded requests to-> 'RocketMQ Broker'",
+  "V2 budget (14 arrows for 9 nodes): dropped 'Netty Transport Layer' -imports for message logic-> 'ProducerManager'"
+ ]
+}

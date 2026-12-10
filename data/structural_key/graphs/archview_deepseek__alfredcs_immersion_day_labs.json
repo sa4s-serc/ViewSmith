@@ -1,0 +1,170 @@
+{
+ "nodes": [
+  "Data Layer",
+  "Training Pipeline",
+  "Training Pipeline::Data Preparation",
+  "Training Pipeline::Model Development",
+  "Deployment & Inference",
+  "Orchestration & Monitoring",
+  "Data Layer::S3 Bucket",
+  "Data Layer::Glue Data Catalog",
+  "Data Layer::Athena",
+  "Data Layer::Lake Formation",
+  "Data Layer::DynamoDB",
+  "Training Pipeline::Data Preparation::Ground Truth",
+  "Training Pipeline::Data Preparation::Glue ETL",
+  "Training Pipeline::Model Development::SageMaker Notebook",
+  "Training Pipeline::Model Development::Training Job",
+  "Training Pipeline::Model Development::Hugging Face",
+  "Training Pipeline::Model Development::MLflow",
+  "Deployment & Inference::SageMaker Model",
+  "Deployment & Inference::SageMaker Endpoint",
+  "Orchestration & Monitoring::Step Functions",
+  "Orchestration & Monitoring::SNS",
+  "Orchestration & Monitoring::SQS",
+  "Orchestration & Monitoring::CloudWatch",
+  "Orchestration & Monitoring::IAM"
+ ],
+ "entity_nodes": [
+  "Data Layer::S3 Bucket",
+  "Data Layer::Glue Data Catalog",
+  "Data Layer::Athena",
+  "Data Layer::Lake Formation",
+  "Data Layer::DynamoDB",
+  "Training Pipeline::Data Preparation::Ground Truth",
+  "Training Pipeline::Data Preparation::Glue ETL",
+  "Training Pipeline::Model Development::SageMaker Notebook",
+  "Training Pipeline::Model Development::Training Job",
+  "Training Pipeline::Model Development::Hugging Face",
+  "Training Pipeline::Model Development::MLflow",
+  "Deployment & Inference::SageMaker Model",
+  "Deployment & Inference::SageMaker Endpoint",
+  "Orchestration & Monitoring::Step Functions",
+  "Orchestration & Monitoring::SNS",
+  "Orchestration & Monitoring::SQS",
+  "Orchestration & Monitoring::CloudWatch",
+  "Orchestration & Monitoring::IAM"
+ ],
+ "grouping_nodes": [
+  "Data Layer",
+  "Training Pipeline",
+  "Training Pipeline::Data Preparation",
+  "Training Pipeline::Model Development",
+  "Deployment & Inference",
+  "Orchestration & Monitoring"
+ ],
+ "edges": [
+  [
+   "Data Layer::DynamoDB",
+   "Training Pipeline::Model Development::SageMaker Notebook"
+  ],
+  [
+   "Data Layer::Glue Data Catalog",
+   "Data Layer::Athena"
+  ],
+  [
+   "Data Layer::Lake Formation",
+   "Data Layer::Glue Data Catalog"
+  ],
+  [
+   "Data Layer::S3 Bucket",
+   "Training Pipeline::Data Preparation::Glue ETL"
+  ],
+  [
+   "Data Layer::S3 Bucket",
+   "Training Pipeline::Data Preparation::Ground Truth"
+  ],
+  [
+   "Deployment & Inference::SageMaker Endpoint",
+   "Data Layer::DynamoDB"
+  ],
+  [
+   "Deployment & Inference::SageMaker Model",
+   "Deployment & Inference::SageMaker Endpoint"
+  ],
+  [
+   "Orchestration & Monitoring::CloudWatch",
+   "Orchestration & Monitoring::Step Functions"
+  ],
+  [
+   "Orchestration & Monitoring::IAM",
+   "Deployment & Inference::SageMaker Endpoint"
+  ],
+  [
+   "Orchestration & Monitoring::IAM",
+   "Deployment & Inference::SageMaker Model"
+  ],
+  [
+   "Orchestration & Monitoring::IAM",
+   "Training Pipeline::Model Development::Training Job"
+  ],
+  [
+   "Orchestration & Monitoring::SNS",
+   "Orchestration & Monitoring::Step Functions"
+  ],
+  [
+   "Orchestration & Monitoring::SQS",
+   "Orchestration & Monitoring::Step Functions"
+  ],
+  [
+   "Orchestration & Monitoring::Step Functions",
+   "Deployment & Inference::SageMaker Model"
+  ],
+  [
+   "Orchestration & Monitoring::Step Functions",
+   "Training Pipeline::Model Development::Training Job"
+  ],
+  [
+   "Training Pipeline::Data Preparation::Glue ETL",
+   "Data Layer::Glue Data Catalog"
+  ],
+  [
+   "Training Pipeline::Data Preparation::Ground Truth",
+   "Training Pipeline::Model Development::SageMaker Notebook"
+  ],
+  [
+   "Training Pipeline::Model Development::Hugging Face",
+   "Training Pipeline::Model Development::Training Job"
+  ],
+  [
+   "Training Pipeline::Model Development::MLflow",
+   "Deployment & Inference::SageMaker Model"
+  ],
+  [
+   "Training Pipeline::Model Development::SageMaker Notebook",
+   "Training Pipeline::Model Development::Training Job"
+  ],
+  [
+   "Training Pipeline::Model Development::Training Job",
+   "Training Pipeline::Model Development::MLflow"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer": "Data Layer",
+  "Training Pipeline": "Training Pipeline",
+  "Training Pipeline::Data Preparation": "Data Preparation",
+  "Training Pipeline::Model Development": "Model Development",
+  "Deployment & Inference": "Deployment & Inference",
+  "Orchestration & Monitoring": "Orchestration & Monitoring",
+  "Data Layer::S3 Bucket": "S3 Bucket",
+  "Data Layer::Glue Data Catalog": "Glue Data Catalog",
+  "Data Layer::Athena": "Athena",
+  "Data Layer::Lake Formation": "Lake Formation",
+  "Data Layer::DynamoDB": "DynamoDB",
+  "Training Pipeline::Data Preparation::Ground Truth": "Ground Truth",
+  "Training Pipeline::Data Preparation::Glue ETL": "Glue ETL",
+  "Training Pipeline::Model Development::SageMaker Notebook": "SageMaker Notebook",
+  "Training Pipeline::Model Development::Training Job": "Training Job",
+  "Training Pipeline::Model Development::Hugging Face": "Hugging Face",
+  "Training Pipeline::Model Development::MLflow": "MLflow",
+  "Deployment & Inference::SageMaker Model": "SageMaker Model",
+  "Deployment & Inference::SageMaker Endpoint": "SageMaker Endpoint",
+  "Orchestration & Monitoring::Step Functions": "Step Functions",
+  "Orchestration & Monitoring::SNS": "SNS",
+  "Orchestration & Monitoring::SQS": "SQS",
+  "Orchestration & Monitoring::CloudWatch": "CloudWatch",
+  "Orchestration & Monitoring::IAM": "IAM"
+ },
+ "notes": []
+}

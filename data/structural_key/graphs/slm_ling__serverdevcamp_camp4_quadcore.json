@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  "AuthServer",
+  "APIGateway",
+  "DataSending",
+  "DataTrendProcessing",
+  "UserActivity",
+  "DataPipeline",
+  "Kafka",
+  "Twitter API",
+  "Redis",
+  "MySQL",
+  "Client"
+ ],
+ "entity_nodes": [
+  "AuthServer",
+  "APIGateway",
+  "DataSending",
+  "DataTrendProcessing",
+  "UserActivity",
+  "DataPipeline",
+  "Kafka",
+  "Twitter API",
+  "Redis",
+  "MySQL",
+  "Client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "APIGateway",
+   "AuthServer"
+  ],
+  [
+   "AuthServer",
+   "MySQL"
+  ],
+  [
+   "Client",
+   "APIGateway"
+  ],
+  [
+   "Client",
+   "Kafka"
+  ],
+  [
+   "DataPipeline",
+   "Kafka"
+  ],
+  [
+   "DataPipeline",
+   "MySQL"
+  ],
+  [
+   "DataPipeline",
+   "Twitter API"
+  ],
+  [
+   "DataSending",
+   "Kafka"
+  ],
+  [
+   "DataSending",
+   "MySQL"
+  ],
+  [
+   "DataSending",
+   "Redis"
+  ],
+  [
+   "DataTrendProcessing",
+   "Kafka"
+  ],
+  [
+   "DataTrendProcessing",
+   "MySQL"
+  ],
+  [
+   "DataTrendProcessing",
+   "Redis"
+  ],
+  [
+   "UserActivity",
+   "AuthServer"
+  ],
+  [
+   "UserActivity",
+   "Kafka"
+  ],
+  [
+   "UserActivity",
+   "MySQL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AuthServer": "AuthServer",
+  "APIGateway": "APIGateway",
+  "DataSending": "DataSending",
+  "DataTrendProcessing": "DataTrendProcessing",
+  "UserActivity": "UserActivity",
+  "DataPipeline": "DataPipeline",
+  "Kafka": "Kafka",
+  "Twitter API": "Twitter API",
+  "Redis": "Redis",
+  "MySQL": "MySQL",
+  "Client": "Client"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean layered layout, descriptive component names, labeled edges and clear groupings make the diagram easy to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows a CI workflow graph: cFS Bundle triggers CodeQL Analysis, Static Analysis and Format Check, which feed the cFS Reuse and Submodules Reuse workflows. The generated diagram has only a merged 'Static Analysis CodeQL/MISRA' node. It lacks cFS Bundle, Format Check, cFS Reuse, Submodules Reuse and their connections, and adds unrelated runtime components (cFE, OSAL, PSP, services)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "It is internally consistent in style, but it depicts the cFS runtime architecture instead of the ground truth's workflow-reuse structure. The CI section's linear chain does not match the ground truth's fan-out/fan-in relationships."
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "view_context": "Repository Name: marmarek/qubes-app-u2f; Concern: security; Behavior: static; Granularity: medium; Components Nature: sub-systems, clients, data; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "sys-usb::CTAP HID token (CTAP authenticator)",
+  "r2": "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "r3": "sys-usb::backend",
+  "r4": "work::frontend (HID emulation)",
+  "r5": "work::Browser (CTAP client)",
+  "r6": "personal::frontend (HID emulation)",
+  "r7": "personal::Browser (CTAP client)",
+  "r8": "qrexec policy enforcement in dom0"
+ },
+ "generated_entities": {
+  "p1": "Qubes RPC Gateway (qrexec)",
+  "p2": "CTAP Client Services (pin, get-assertion,…",
+  "p3": "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+  "p4": "sys-usb backend domain::Qubes CTAP Proxy",
+  "p5": "sys-usb backend domain::qubesctap client library",
+  "p6": "frontend domain (work qube)::Web Browser (CTAP client qube)",
+  "p7": "external services::CTAP Debug Configuration",
+  "p8": "external services::syslog (AUTH facility)",
+  "p9": "external services::Python 3 / FIDO2 Library",
+  "p10": "external services::FIDO2 / CTAP protocol"
+ }
+}

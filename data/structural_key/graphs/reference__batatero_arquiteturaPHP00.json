@@ -1,0 +1,143 @@
+{
+ "nodes": [
+  "View::SuaView",
+  "View::CalculadoraSariosFuncionarios",
+  "Controller::SuaController",
+  "Controller::UsuarioController",
+  "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float",
+  "Model::Facade::SuaFacade + seuMethod() : Void",
+  "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+  "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float",
+  "Model::Business::SuaBusiness + seuMethod() : void",
+  "Model::DAO::DAOFactory + getInstance(nome : String) : Business",
+  "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean",
+  "Model::DAO::implementDAO::UsuarioDAO",
+  "Model::DAO::implementDAO::SeuDAO + seuMethod() : void",
+  "Model::Entities::Usuario - salario : Float",
+  "Model::Entities::SuaEntities",
+  "View",
+  "Controller",
+  "Model",
+  "Model::Facade",
+  "Model::Business",
+  "Model::DAO",
+  "Model::Entities",
+  "Model::DAO::implementDAO"
+ ],
+ "entity_nodes": [
+  "View::SuaView",
+  "View::CalculadoraSariosFuncionarios",
+  "Controller::SuaController",
+  "Controller::UsuarioController",
+  "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float",
+  "Model::Facade::SuaFacade + seuMethod() : Void",
+  "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+  "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float",
+  "Model::Business::SuaBusiness + seuMethod() : void",
+  "Model::DAO::DAOFactory + getInstance(nome : String) : Business",
+  "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean",
+  "Model::DAO::implementDAO::UsuarioDAO",
+  "Model::DAO::implementDAO::SeuDAO + seuMethod() : void",
+  "Model::Entities::Usuario - salario : Float",
+  "Model::Entities::SuaEntities"
+ ],
+ "grouping_nodes": [
+  "View",
+  "Controller",
+  "Model",
+  "Model::Facade",
+  "Model::Business",
+  "Model::DAO",
+  "Model::Entities",
+  "Model::DAO::implementDAO"
+ ],
+ "edges": [
+  [
+   "Controller::SuaController",
+   "Model::Facade::SuaFacade + seuMethod() : Void"
+  ],
+  [
+   "Controller::SuaController",
+   "View::SuaView"
+  ],
+  [
+   "Controller::UsuarioController",
+   "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float"
+  ],
+  [
+   "Controller::UsuarioController",
+   "View::CalculadoraSariosFuncionarios"
+  ],
+  [
+   "Controller::UsuarioController",
+   "View::SuaView"
+  ],
+  [
+   "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+   "Model::Business::SuaBusiness + seuMethod() : void"
+  ],
+  [
+   "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+   "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float"
+  ],
+  [
+   "Model::Business::BusinessFactory + getInstance(nome : String) : Business",
+   "Model::DAO::DAOFactory + getInstance(nome : String) : Business"
+  ],
+  [
+   "Model::DAO::DAOFactory + getInstance(nome : String) : Business",
+   "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean"
+  ],
+  [
+   "Model::DAO::implementDAO::SeuDAO + seuMethod() : void",
+   "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean"
+  ],
+  [
+   "Model::DAO::implementDAO::UsuarioDAO",
+   "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean"
+  ],
+  [
+   "Model::Facade::SuaFacade + seuMethod() : Void",
+   "Model::Business::BusinessFactory + getInstance(nome : String) : Business"
+  ],
+  [
+   "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float",
+   "Model::Business::BusinessFactory + getInstance(nome : String) : Business"
+  ],
+  [
+   "View::CalculadoraSariosFuncionarios",
+   "Controller::UsuarioController"
+  ],
+  [
+   "View::SuaView",
+   "Controller::SuaController"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "View::SuaView": "SuaView",
+  "View::CalculadoraSariosFuncionarios": "CalculadoraSariosFuncionarios",
+  "Controller::SuaController": "SuaController",
+  "Controller::UsuarioController": "UsuarioController",
+  "Model::Facade::UsuarioFacade + somaSalarioFuncionarios() : Float": "UsuarioFacade + somaSalarioFuncionarios() : Float",
+  "Model::Facade::SuaFacade + seuMethod() : Void": "SuaFacade + seuMethod() : Void",
+  "Model::Business::BusinessFactory + getInstance(nome : String) : Business": "BusinessFactory + getInstance(nome : String) : Business",
+  "Model::Business::UsuarioBusiness + somaSalarioFuncionarios() : Float": "UsuarioBusiness + somaSalarioFuncionarios() : Float",
+  "Model::Business::SuaBusiness + seuMethod() : void": "SuaBusiness + seuMethod() : void",
+  "Model::DAO::DAOFactory + getInstance(nome : String) : Business": "DAOFactory + getInstance(nome : String) : Business",
+  "Model::DAO::GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean": "GenericDAO + saveOrUpdate(object : Object) : Object + findById(id : Long) : Object + findAll() : List + delete(Object obj : int) : Boolean",
+  "Model::DAO::implementDAO::UsuarioDAO": "UsuarioDAO",
+  "Model::DAO::implementDAO::SeuDAO + seuMethod() : void": "SeuDAO + seuMethod() : void",
+  "Model::Entities::Usuario - salario : Float": "Usuario - salario : Float",
+  "Model::Entities::SuaEntities": "SuaEntities",
+  "View": "View",
+  "Controller": "Controller",
+  "Model": "Model",
+  "Model::Facade": "Facade",
+  "Model::Business": "Business",
+  "Model::DAO": "DAO",
+  "Model::Entities": "Entities",
+  "Model::DAO::implementDAO": "implementDAO"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icons and labels are legible and edges are labeled, but the layout is scattered across loosely related layers, Virtual Network and Resource Group float unconnected, and the main request path from user to bot is not readable as a flow."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Retains Application Gateway and Virtual Network, but omits the user, the Bot Service channels (Skype, Teams, Web chat), the HTTPS bot DNS endpoint with certificate, the AGW subnet, the DNS zone and the BOT-AppService backend. Adds Windows VM, API Management, Application Proxy, Resource Group and External WAF/CDN not present in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Mixes Azure icons with plain text boxes for comparable components. Structurally it diverges from the ground truth's simple user -> Bot Service -> HTTPS -> Application Gateway (in VNet subnet) <-> App Service path, replacing it with an on-premises/hybrid gateway topology."
+  }
+}

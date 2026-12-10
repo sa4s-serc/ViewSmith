@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Frontend",
+  "Backend Services",
+  "Backend Services::Business Logic",
+  "Storage",
+  "Frontend::Anomaly Detection App",
+  "Frontend::Management App",
+  "Backend Services::REST API",
+  "Backend Services::Authentication",
+  "Backend Services::Access Control",
+  "Backend Services::Business Logic::Spring Boot Backend",
+  "Backend Services::Business Logic::Event Handlers",
+  "Storage::Database",
+  "Storage::Ethereum Network",
+  "Storage::Event Bus"
+ ],
+ "entity_nodes": [
+  "Frontend::Anomaly Detection App",
+  "Frontend::Management App",
+  "Backend Services::REST API",
+  "Backend Services::Authentication",
+  "Backend Services::Access Control",
+  "Backend Services::Business Logic::Spring Boot Backend",
+  "Backend Services::Business Logic::Event Handlers",
+  "Storage::Database",
+  "Storage::Ethereum Network",
+  "Storage::Event Bus"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Backend Services",
+  "Backend Services::Business Logic",
+  "Storage"
+ ],
+ "edges": [
+  [
+   "Backend Services::Authentication",
+   "Backend Services::Access Control"
+  ],
+  [
+   "Backend Services::Business Logic::Event Handlers",
+   "Storage::Event Bus"
+  ],
+  [
+   "Backend Services::Business Logic::Spring Boot Backend",
+   "Backend Services::Business Logic::Event Handlers"
+  ],
+  [
+   "Backend Services::Business Logic::Spring Boot Backend",
+   "Storage::Database"
+  ],
+  [
+   "Backend Services::Business Logic::Spring Boot Backend",
+   "Storage::Ethereum Network"
+  ],
+  [
+   "Backend Services::REST API",
+   "Backend Services::Authentication"
+  ],
+  [
+   "Backend Services::REST API",
+   "Backend Services::Business Logic::Spring Boot Backend"
+  ],
+  [
+   "Frontend::Anomaly Detection App",
+   "Backend Services::REST API"
+  ],
+  [
+   "Frontend::Management App",
+   "Backend Services::REST API"
+  ],
+  [
+   "Storage::Event Bus",
+   "Storage::Ethereum Network"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Backend Services": "Backend Services",
+  "Backend Services::Business Logic": "Business Logic",
+  "Storage": "Storage",
+  "Frontend::Anomaly Detection App": "Anomaly Detection App",
+  "Frontend::Management App": "Management App",
+  "Backend Services::REST API": "REST API",
+  "Backend Services::Authentication": "Authentication",
+  "Backend Services::Access Control": "Access Control",
+  "Backend Services::Business Logic::Spring Boot Backend": "Spring Boot Backend",
+  "Backend Services::Business Logic::Event Handlers": "Event Handlers",
+  "Storage::Database": "Database",
+  "Storage::Ethereum Network": "Ethereum Network",
+  "Storage::Event Bus": "Event Bus"
+ },
+ "notes": []
+}

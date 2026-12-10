@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "S3 CSV input",
+  "CSV reader",
+  "SQS",
+  "Kinesis",
+  "bindb CONSUMER",
+  "Dynamo DB",
+  "[user icon]",
+  "[laptop icon]",
+  "API GW",
+  "API IMPL",
+  "Custom Auth",
+  "Dynamo DB Auth"
+ ],
+ "entity_nodes": [
+  "S3 CSV input",
+  "CSV reader",
+  "SQS",
+  "Kinesis",
+  "bindb CONSUMER",
+  "Dynamo DB",
+  "[user icon]",
+  "[laptop icon]",
+  "API GW",
+  "API IMPL",
+  "Custom Auth",
+  "Dynamo DB Auth"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API GW",
+   "API IMPL"
+  ],
+  [
+   "API GW",
+   "Custom Auth"
+  ],
+  [
+   "API IMPL",
+   "Dynamo DB"
+  ],
+  [
+   "CSV reader",
+   "Kinesis"
+  ],
+  [
+   "CSV reader",
+   "SQS"
+  ],
+  [
+   "Custom Auth",
+   "Dynamo DB Auth"
+  ],
+  [
+   "Kinesis",
+   "bindb CONSUMER"
+  ],
+  [
+   "S3 CSV input",
+   "CSV reader"
+  ],
+  [
+   "SQS",
+   "bindb CONSUMER"
+  ],
+  [
+   "[laptop icon]",
+   "API GW"
+  ],
+  [
+   "[user icon]",
+   "API GW"
+  ],
+  [
+   "bindb CONSUMER",
+   "Dynamo DB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "S3 CSV input": "S3 CSV input",
+  "CSV reader": "CSV reader",
+  "SQS": "SQS",
+  "Kinesis": "Kinesis",
+  "bindb CONSUMER": "bindb CONSUMER",
+  "Dynamo DB": "Dynamo DB",
+  "[user icon]": "[user icon]",
+  "[laptop icon]": "[laptop icon]",
+  "API GW": "API GW",
+  "API IMPL": "API IMPL",
+  "Custom Auth": "Custom Auth",
+  "Dynamo DB Auth": "Dynamo DB Auth"
+ },
+ "notes": []
+}

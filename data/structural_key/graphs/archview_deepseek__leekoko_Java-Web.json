@@ -1,0 +1,154 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Java Web Applications",
+  "Business Logic Layer",
+  "Business Logic Layer::Dubbo Framework",
+  "Data Layer",
+  "Security Layer",
+  "Infrastructure",
+  "Frontend Layer::Web Browser",
+  "Frontend Layer::jQuery",
+  "Frontend Layer::HTML/CSS",
+  "Application Layer::Java Web Applications::Servlets",
+  "Application Layer::Java Web Applications::JSP",
+  "Application Layer::Java Web Applications::Spring Boot",
+  "Application Layer::Java Web Applications::Tomcat Server",
+  "Business Logic Layer::Dubbo Framework::Registry",
+  "Business Logic Layer::Dubbo Framework::RPC",
+  "Business Logic Layer::Dubbo Framework::Extension Loader",
+  "Data Layer::MySQL Database",
+  "Data Layer::Redis Cache",
+  "Security Layer::Apache Shiro",
+  "Security Layer::OAuth2",
+  "Infrastructure::Container Runtime",
+  "Infrastructure::Message Queue"
+ ],
+ "entity_nodes": [
+  "Frontend Layer::Web Browser",
+  "Frontend Layer::jQuery",
+  "Frontend Layer::HTML/CSS",
+  "Application Layer::Java Web Applications::Servlets",
+  "Application Layer::Java Web Applications::JSP",
+  "Application Layer::Java Web Applications::Spring Boot",
+  "Application Layer::Java Web Applications::Tomcat Server",
+  "Business Logic Layer::Dubbo Framework::Registry",
+  "Business Logic Layer::Dubbo Framework::RPC",
+  "Business Logic Layer::Dubbo Framework::Extension Loader",
+  "Data Layer::MySQL Database",
+  "Data Layer::Redis Cache",
+  "Security Layer::Apache Shiro",
+  "Security Layer::OAuth2",
+  "Infrastructure::Container Runtime",
+  "Infrastructure::Message Queue"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Application Layer",
+  "Application Layer::Java Web Applications",
+  "Business Logic Layer",
+  "Business Logic Layer::Dubbo Framework",
+  "Data Layer",
+  "Security Layer",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Application Layer::Java Web Applications::Servlets",
+   "Application Layer::Java Web Applications::JSP"
+  ],
+  [
+   "Application Layer::Java Web Applications::Servlets",
+   "Business Logic Layer::Dubbo Framework::RPC"
+  ],
+  [
+   "Application Layer::Java Web Applications::Spring Boot",
+   "Application Layer::Java Web Applications::Tomcat Server"
+  ],
+  [
+   "Application Layer::Java Web Applications::Spring Boot",
+   "Business Logic Layer::Dubbo Framework::RPC"
+  ],
+  [
+   "Application Layer::Java Web Applications::Spring Boot",
+   "Infrastructure::Message Queue"
+  ],
+  [
+   "Application Layer::Java Web Applications::Tomcat Server",
+   "Application Layer::Java Web Applications::Servlets"
+  ],
+  [
+   "Application Layer::Java Web Applications::Tomcat Server",
+   "Application Layer::Java Web Applications::Spring Boot"
+  ],
+  [
+   "Application Layer::Java Web Applications::Tomcat Server",
+   "Security Layer::Apache Shiro"
+  ],
+  [
+   "Business Logic Layer::Dubbo Framework::RPC",
+   "Business Logic Layer::Dubbo Framework::Extension Loader"
+  ],
+  [
+   "Business Logic Layer::Dubbo Framework::RPC",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Business Logic Layer::Dubbo Framework::RPC",
+   "Data Layer::Redis Cache"
+  ],
+  [
+   "Business Logic Layer::Dubbo Framework::RPC",
+   "Infrastructure::Container Runtime"
+  ],
+  [
+   "Business Logic Layer::Dubbo Framework::Registry",
+   "Business Logic Layer::Dubbo Framework::RPC"
+  ],
+  [
+   "Frontend Layer::Web Browser",
+   "Application Layer::Java Web Applications::Tomcat Server"
+  ],
+  [
+   "Frontend Layer::Web Browser",
+   "Frontend Layer::HTML/CSS"
+  ],
+  [
+   "Frontend Layer::Web Browser",
+   "Frontend Layer::jQuery"
+  ],
+  [
+   "Security Layer::Apache Shiro",
+   "Security Layer::OAuth2"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Application Layer": "Application Layer",
+  "Application Layer::Java Web Applications": "Java Web Applications",
+  "Business Logic Layer": "Business Logic Layer",
+  "Business Logic Layer::Dubbo Framework": "Dubbo Framework",
+  "Data Layer": "Data Layer",
+  "Security Layer": "Security Layer",
+  "Infrastructure": "Infrastructure",
+  "Frontend Layer::Web Browser": "Web Browser",
+  "Frontend Layer::jQuery": "jQuery",
+  "Frontend Layer::HTML/CSS": "HTML/CSS",
+  "Application Layer::Java Web Applications::Servlets": "Servlets",
+  "Application Layer::Java Web Applications::JSP": "JSP",
+  "Application Layer::Java Web Applications::Spring Boot": "Spring Boot",
+  "Application Layer::Java Web Applications::Tomcat Server": "Tomcat Server",
+  "Business Logic Layer::Dubbo Framework::Registry": "Registry",
+  "Business Logic Layer::Dubbo Framework::RPC": "RPC",
+  "Business Logic Layer::Dubbo Framework::Extension Loader": "Extension Loader",
+  "Data Layer::MySQL Database": "MySQL Database",
+  "Data Layer::Redis Cache": "Redis Cache",
+  "Security Layer::Apache Shiro": "Apache Shiro",
+  "Security Layer::OAuth2": "OAuth2",
+  "Infrastructure::Container Runtime": "Container Runtime",
+  "Infrastructure::Message Queue": "Message Queue"
+ },
+ "notes": []
+}

@@ -1,0 +1,101 @@
+{
+ "nodes": [
+  "Prometheus",
+  "wonko-client",
+  "wonko-alerts topic",
+  "PagerDuty",
+  "Staples SparX services",
+  "Central Kafka cluster",
+  "Consumer",
+  "Producer",
+  "Alert subsystem",
+  "Zookeeper",
+  "krikkit",
+  "clj-http.client"
+ ],
+ "entity_nodes": [
+  "Prometheus",
+  "wonko-client",
+  "wonko-alerts topic",
+  "PagerDuty",
+  "Staples SparX services",
+  "Central Kafka cluster",
+  "Consumer",
+  "Producer",
+  "Alert subsystem",
+  "Zookeeper",
+  "krikkit",
+  "clj-http.client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Alert subsystem",
+   "PagerDuty"
+  ],
+  [
+   "Consumer",
+   "Alert subsystem"
+  ],
+  [
+   "Consumer",
+   "Central Kafka cluster"
+  ],
+  [
+   "Consumer",
+   "Prometheus"
+  ],
+  [
+   "Consumer",
+   "Zookeeper"
+  ],
+  [
+   "Consumer",
+   "wonko-alerts topic"
+  ],
+  [
+   "Producer",
+   "Central Kafka cluster"
+  ],
+  [
+   "Producer",
+   "krikkit"
+  ],
+  [
+   "Prometheus",
+   "clj-http.client"
+  ],
+  [
+   "Staples SparX services",
+   "wonko-client"
+  ],
+  [
+   "clj-http.client",
+   "Prometheus"
+  ],
+  [
+   "wonko-alerts topic",
+   "PagerDuty"
+  ],
+  [
+   "wonko-client",
+   "Producer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Prometheus": "Prometheus",
+  "wonko-client": "wonko-client",
+  "wonko-alerts topic": "wonko-alerts topic",
+  "PagerDuty": "PagerDuty",
+  "Staples SparX services": "Staples SparX services",
+  "Central Kafka cluster": "Central Kafka cluster",
+  "Consumer": "Consumer",
+  "Producer": "Producer",
+  "Alert subsystem": "Alert subsystem",
+  "Zookeeper": "Zookeeper",
+  "krikkit": "krikkit",
+  "clj-http.client": "clj-http.client"
+ },
+ "notes": []
+}

@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "ESP8266",
+  "OpenWRT Mosquitto MQ",
+  "RRDTool",
+  "ThingSpeak",
+  "HTTP Server",
+  "Collectd",
+  "Cron",
+  "Dynamic DNS",
+  "Internal Network"
+ ],
+ "entity_nodes": [
+  "ESP8266",
+  "OpenWRT Mosquitto MQ",
+  "RRDTool",
+  "ThingSpeak",
+  "HTTP Server",
+  "Collectd",
+  "Cron",
+  "Dynamic DNS",
+  "Internal Network"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Collectd",
+   "RRDTool"
+  ],
+  [
+   "Cron",
+   "HTTP Server"
+  ],
+  [
+   "Cron",
+   "RRDTool"
+  ],
+  [
+   "Dynamic DNS",
+   "HTTP Server"
+  ],
+  [
+   "ESP8266",
+   "HTTP Server"
+  ],
+  [
+   "ESP8266",
+   "OpenWRT Mosquitto MQ"
+  ],
+  [
+   "ESP8266",
+   "ThingSpeak"
+  ],
+  [
+   "OpenWRT Mosquitto MQ",
+   "Collectd"
+  ],
+  [
+   "RRDTool",
+   "Dynamic DNS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP8266": "ESP8266",
+  "OpenWRT Mosquitto MQ": "OpenWRT Mosquitto MQ",
+  "RRDTool": "RRDTool",
+  "ThingSpeak": "ThingSpeak",
+  "HTTP Server": "HTTP Server",
+  "Collectd": "Collectd",
+  "Cron": "Cron",
+  "Dynamic DNS": "Dynamic DNS",
+  "Internal Network": "Internal Network"
+ },
+ "notes": []
+}

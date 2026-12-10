@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "Orchsym Studio Runtime",
+  "Twitter API",
+  "Orchsym Studio Runtime::MySQL Provenance Store",
+  "Orchsym Studio Runtime::Kafka Event Broker",
+  "Orchsym Studio Runtime::Web UI",
+  "Orchsym Studio Runtime::ZooKeeper",
+  "Orchsym Studio Runtime::NiFi Processor Subsystem"
+ ],
+ "entity_nodes": [
+  "Twitter API",
+  "Orchsym Studio Runtime::MySQL Provenance Store",
+  "Orchsym Studio Runtime::Kafka Event Broker",
+  "Orchsym Studio Runtime::Web UI",
+  "Orchsym Studio Runtime::ZooKeeper",
+  "Orchsym Studio Runtime::NiFi Processor Subsystem"
+ ],
+ "grouping_nodes": [
+  "Orchsym Studio Runtime"
+ ],
+ "edges": [
+  [
+   "Orchsym Studio Runtime::NiFi Processor Subsystem",
+   "Orchsym Studio Runtime::Kafka Event Broker"
+  ],
+  [
+   "Orchsym Studio Runtime::NiFi Processor Subsystem",
+   "Orchsym Studio Runtime::MySQL Provenance Store"
+  ],
+  [
+   "Orchsym Studio Runtime::NiFi Processor Subsystem",
+   "Twitter API"
+  ],
+  [
+   "Orchsym Studio Runtime::ZooKeeper",
+   "Orchsym Studio Runtime::NiFi Processor Subsystem"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Orchsym Studio Runtime": "Orchsym Studio Runtime",
+  "Twitter API": "Twitter API",
+  "Orchsym Studio Runtime::MySQL Provenance Store": "MySQL Provenance Store",
+  "Orchsym Studio Runtime::Kafka Event Broker": "Kafka Event Broker",
+  "Orchsym Studio Runtime::Web UI": "Web UI",
+  "Orchsym Studio Runtime::ZooKeeper": "ZooKeeper",
+  "Orchsym Studio Runtime::NiFi Processor Subsystem": "NiFi Processor Subsystem"
+ },
+ "notes": []
+}

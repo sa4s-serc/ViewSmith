@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean left-to-right layout with recognizable icons and clear labels; no crossings. Edges are unlabeled, so protocols and data purpose are not stated."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows an ESP sensor board publishing via MQTT to an OpenWRT router (collectd/RRDTool) that pushes static graphs over HTTP to GitHub, via MQTT to ThingSpeak for real-time graphs, and serving adhoc readings to a phone over HTTP. Only 'Sensors' carries over; GitHub, OpenWRT/collectd/RRDTool, ThingSpeak, the mobile reader, the MQTT/HTTP protocols and the graph outputs are all missing, replaced by an AWS pipeline (IoT Core, Kinesis, Lambda, DynamoDB, S3, CloudFront, API Gateway)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icon and connector style is uniform internally, but the diagram is structurally and semantically unrelated to the ground truth: a generic AWS serverless ingestion pipeline instead of a sensor fanning out to three consumers (router/GitHub, ThingSpeak, phone)."
+  }
+}

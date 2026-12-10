@@ -1,0 +1,94 @@
+{
+ "nodes": [
+  "Zilgraph production deployment",
+  "Zilgraph data pipeline",
+  "External services",
+  "User",
+  "Zilgraph production deployment::Bokeh server",
+  "Zilgraph production deployment::nginx reverse proxy",
+  "Zilgraph production deployment::zilgraph.io",
+  "Zilgraph data pipeline::Zilcrawler",
+  "Zilgraph data pipeline::Elasticsearch",
+  "Zilgraph data pipeline::Zilswap",
+  "External services::Zilliqa seed node",
+  "External services::Kibana"
+ ],
+ "entity_nodes": [
+  "User",
+  "Zilgraph production deployment::Bokeh server",
+  "Zilgraph production deployment::nginx reverse proxy",
+  "Zilgraph production deployment::zilgraph.io",
+  "Zilgraph data pipeline::Zilcrawler",
+  "Zilgraph data pipeline::Elasticsearch",
+  "Zilgraph data pipeline::Zilswap",
+  "External services::Zilliqa seed node",
+  "External services::Kibana"
+ ],
+ "grouping_nodes": [
+  "Zilgraph production deployment",
+  "Zilgraph data pipeline",
+  "External services"
+ ],
+ "edges": [
+  [
+   "External services::Kibana",
+   "Zilgraph data pipeline::Elasticsearch"
+  ],
+  [
+   "User",
+   "External services::Kibana"
+  ],
+  [
+   "User",
+   "Zilgraph production deployment::zilgraph.io"
+  ],
+  [
+   "Zilgraph data pipeline::Zilcrawler",
+   "External services::Zilliqa seed node"
+  ],
+  [
+   "Zilgraph data pipeline::Zilcrawler",
+   "Zilgraph data pipeline::Elasticsearch"
+  ],
+  [
+   "Zilgraph data pipeline::Zilswap",
+   "External services::Zilliqa seed node"
+  ],
+  [
+   "Zilgraph data pipeline::Zilswap",
+   "Zilgraph data pipeline::Elasticsearch"
+  ],
+  [
+   "Zilgraph data pipeline::Zilswap",
+   "Zilgraph production deployment::zilgraph.io"
+  ],
+  [
+   "Zilgraph production deployment::Bokeh server",
+   "Zilgraph data pipeline::Elasticsearch"
+  ],
+  [
+   "Zilgraph production deployment::Bokeh server",
+   "Zilgraph production deployment::nginx reverse proxy"
+  ],
+  [
+   "Zilgraph production deployment::Bokeh server",
+   "Zilgraph production deployment::zilgraph.io"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Zilgraph production deployment": "Zilgraph production deployment",
+  "Zilgraph data pipeline": "Zilgraph data pipeline",
+  "External services": "External services",
+  "User": "User",
+  "Zilgraph production deployment::Bokeh server": "Bokeh server",
+  "Zilgraph production deployment::nginx reverse proxy": "nginx reverse proxy",
+  "Zilgraph production deployment::zilgraph.io": "zilgraph.io",
+  "Zilgraph data pipeline::Zilcrawler": "Zilcrawler",
+  "Zilgraph data pipeline::Elasticsearch": "Elasticsearch",
+  "Zilgraph data pipeline::Zilswap": "Zilswap",
+  "External services::Zilliqa seed node": "Zilliqa seed node",
+  "External services::Kibana": "Kibana"
+ },
+ "notes": []
+}

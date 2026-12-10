@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Labels are readable and icons are recognizable, but the diagram is a single row of unconnected resource types with no connectors or flow. It conveys no architecture beyond a list, and the icons are inconsistent (Network Security Groups uses a users icon)."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "None of the ground truth's main elements appear: Internet, Azure AD, Azure DNS, Traffic Manager, Web App, the two API Apps, Azure Functions, Azure SQL Database, log/backup storage, Key Vault, the autoscaling groups and the resource group boundary. All of their connections are missing too. The generated content (NICs, Public IPs, NSGs, Load Balancers, VNet, VMs) is generic infrastructure that the ground truth does not show."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "It mixes plain text boxes (NICs, VNet) with icons for the other items, and it does not line up with the ground truth either structurally (no tiers, groups or flows) or semantically (an IaaS networking inventory instead of a PaaS web app)."
+  }
+}

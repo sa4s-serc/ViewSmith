@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)",
+  "Client Side (Three.js)::Game (Core Game Loop)",
+  "Client Side (Three.js)::GameClient (WebSocket Communication)",
+  "Client Side (Three.js)::GameDOMHandler (UI Management)",
+  "Client Side (Three.js)::GameElements (Game Objects Factory)",
+  "Client Side (Three.js)::TextureLoader (Texture Cache)",
+  "Client Side (Three.js)::Game Objects (Earth, Ship, Meteorites)",
+  "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)",
+  "Server Side (Erlang/OTP)::player (Player State)",
+  "Server Side (Erlang/OTP)::room (Game Logic)",
+  "Server Side (Erlang/OTP)::local_rooms_state (Room Management)",
+  "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+  "Server Side (Erlang/OTP)::monitor_mesh (Node Monitoring)"
+ ],
+ "entity_nodes": [
+  "Client Side (Three.js)::Game (Core Game Loop)",
+  "Client Side (Three.js)::GameClient (WebSocket Communication)",
+  "Client Side (Three.js)::GameDOMHandler (UI Management)",
+  "Client Side (Three.js)::GameElements (Game Objects Factory)",
+  "Client Side (Three.js)::TextureLoader (Texture Cache)",
+  "Client Side (Three.js)::Game Objects (Earth, Ship, Meteorites)",
+  "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)",
+  "Server Side (Erlang/OTP)::player (Player State)",
+  "Server Side (Erlang/OTP)::room (Game Logic)",
+  "Server Side (Erlang/OTP)::local_rooms_state (Room Management)",
+  "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+  "Server Side (Erlang/OTP)::monitor_mesh (Node Monitoring)"
+ ],
+ "grouping_nodes": [
+  "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)"
+ ],
+ "edges": [
+  [
+   "Client Side (Three.js)::Game (Core Game Loop)",
+   "Client Side (Three.js)::GameClient (WebSocket Communication)"
+  ],
+  [
+   "Client Side (Three.js)::Game (Core Game Loop)",
+   "Client Side (Three.js)::GameDOMHandler (UI Management)"
+  ],
+  [
+   "Client Side (Three.js)::Game (Core Game Loop)",
+   "Client Side (Three.js)::GameElements (Game Objects Factory)"
+  ],
+  [
+   "Client Side (Three.js)::GameClient (WebSocket Communication)",
+   "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)"
+  ],
+  [
+   "Client Side (Three.js)::GameElements (Game Objects Factory)",
+   "Client Side (Three.js)::Game Objects (Earth, Ship, Meteorites)"
+  ],
+  [
+   "Client Side (Three.js)::GameElements (Game Objects Factory)",
+   "Client Side (Three.js)::TextureLoader (Texture Cache)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+   "Server Side (Erlang/OTP)::player (Player State)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+   "Server Side (Erlang/OTP)::room (Game Logic)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)",
+   "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::monitor_mesh (Node Monitoring)",
+   "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::player (Player State)",
+   "Server Side (Erlang/OTP)::room (Game Logic)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::room (Game Logic)",
+   "Server Side (Erlang/OTP)::local_rooms_state (Room Management)"
+  ],
+  [
+   "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)",
+   "Server Side (Erlang/OTP)::player (Player State)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Side (Three.js)": "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)": "Server Side (Erlang/OTP)",
+  "Client Side (Three.js)::Game (Core Game Loop)": "Game (Core Game Loop)",
+  "Client Side (Three.js)::GameClient (WebSocket Communication)": "GameClient (WebSocket Communication)",
+  "Client Side (Three.js)::GameDOMHandler (UI Management)": "GameDOMHandler (UI Management)",
+  "Client Side (Three.js)::GameElements (Game Objects Factory)": "GameElements (Game Objects Factory)",
+  "Client Side (Three.js)::TextureLoader (Texture Cache)": "TextureLoader (Texture Cache)",
+  "Client Side (Three.js)::Game Objects (Earth, Ship, Meteorites)": "Game Objects (Earth, Ship, Meteorites)",
+  "Server Side (Erlang/OTP)::websocket_handler (WebSocket Endpoint)": "websocket_handler (WebSocket Endpoint)",
+  "Server Side (Erlang/OTP)::player (Player State)": "player (Player State)",
+  "Server Side (Erlang/OTP)::room (Game Logic)": "room (Game Logic)",
+  "Server Side (Erlang/OTP)::local_rooms_state (Room Management)": "local_rooms_state (Room Management)",
+  "Server Side (Erlang/OTP)::earth_defender_sup (Process Supervisor)": "earth_defender_sup (Process Supervisor)",
+  "Server Side (Erlang/OTP)::monitor_mesh (Node Monitoring)": "monitor_mesh (Node Monitoring)"
+ },
+ "notes": []
+}

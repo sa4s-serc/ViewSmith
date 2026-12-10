@@ -1,0 +1,32 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 13,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Image Library: no connections and no files"
+ ],
+ "tidy": [
+  "V1 dropped containment arrow 'Display Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment arrow 'Clock Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment arrow 'Network Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment arrow 'Potentiometers Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment arrow 'Sound Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment arrow 'Storage Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Display Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Clock Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Network Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Potentiometers Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Sound Subsystem' -runs on-> 'ESP-32 Main'",
+  "V1 dropped containment step 'Storage Subsystem' -runs on-> 'ESP-32 Main'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Sound Subsystem' -imports-> 'Clock Subsystem'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Sound Subsystem' -imports-> 'Storage Subsystem'"
+ ]
+}

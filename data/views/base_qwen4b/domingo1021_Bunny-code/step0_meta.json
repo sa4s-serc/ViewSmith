@@ -1,0 +1,69 @@
+{
+ "key": "domingo1021_Bunny-code",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2440.08,
+ "summary_prompt_tokens": 55886,
+ "summary_completion_tokens": 3681,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 613.38,
+ "codegen_prompt_tokens": 60097,
+ "codegen_completion_tokens": 1689,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/domingo1021_Bunny-code/attempt_1.py\", line 40\n    arch_view += user_client -> api_server : \"REST / API\"\n                             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19575,
+   "completion_tokens": 549,
+   "seconds": 284.125
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/domingo1021_Bunny-code/attempt_2.py\", line 37\n    arch_view += user_client -> public_firewall : \"REST / API\"\n                             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20250,
+   "completion_tokens": 568,
+   "seconds": 161.734
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/domingo1021_Bunny-code/attempt_3.py\", line 37\n    arch_view += user_client -> public_firewall : \"REST / API\"\n                             ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20272,
+   "completion_tokens": 572,
+   "seconds": 167.521
+  }
+ ]
+}

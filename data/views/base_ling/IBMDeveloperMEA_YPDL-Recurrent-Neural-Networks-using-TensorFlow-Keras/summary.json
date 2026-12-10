@@ -1,0 +1,35 @@
+{
+ "summary": "# Repository Analysis: Recurrent Neural Networks using TensorFlow Keras\n\n## Overview\n\nThis repository provides a complete end-to-end tutorial for building, training, and evaluating a Recurrent Neural Network (RNN) using TensorFlow/Keras for language modeling with the Penn Treebank dataset. It serves as a foundational resource for a Deep Learning course, demonstrating core concepts of NLP with RNNs.\n\n---\n\n## Key Functionalities and Components\n\nThe pipeline implements a **Recurrent Neural Network / LSTM language modeling** workflow:\n\n- **Data Preprocessing**: `scripts/reader.py` loads the PTB dataset, builds vocabulary, converts words to integer IDs, and generates mini-batches with time-shifted targets.\n- **Embeddings**: Uses `tf.keras.layers.Embedding` for dense word representations (dimension: 200).\n- **LSTM Model**: Builds a stacked LSTM network using `tf.keras.layers.StackedRNNCells` and `tf.keras.layers.RNN` (2 layers: 256 + 128 hidden units). Input shape is `[batch_size, num_steps]` → `[30, 20, 200]`.\n- **Training Pipeline**: A `tf.keras.Sequential` model with `sparse_categorical_crossentropy` loss, SGD optimizer with gradient clipping (`clipnorm=5`), and a learning rate schedule (decay of 0.5 over 4 epochs).\n- **Evaluation**: Computes perplexity and cross-entropy loss to assess model performance.\n\n---\n\n## Important Files and Their Roles\n\n| File | Role |\n|---|---|\n| `scripts/reader.py` | Parses PTB dataset; builds vocabulary, tokenizes, and generates batched data iterators |\n| `data/` | Contains raw PTB dataset (`ptb.train.txt`, `ptb.valid.txt`, `ptb.test.txt`) |\n| `notebooks/RecurrentNeuralNetworkUsingTensorFlow.ipynb` | Primary interactive notebook — step-by-step tutorial (data → embedding → model → training → evaluation) |\n| `examples/RecurrentNeuralNetworkUsingTensorFlow_with_output.ipynb` | Example notebook with pre-computed outputs for inference |\n| `requirements.txt` | Python dependencies (TensorFlow, NumPy) |\n| `README.md` | Workshop overview, objectives, and setup instructions |\n| `CONTRIBUTING.md` | Open-source contribution guidelines |\n| `.github/workflows/slides_to_pages.yml` | CI/CD for deploying slides to GitHub Pages |\n\n---\n\n## Architectural Insights\n\n- **Model Architecture**: Multi-layer LSTM with 2 layers, hidden sizes [256, 128], embedding dimension 200, vocabulary size 10,000. Final dense layer produces logits for 10,000 classes, followed by softmax.\n- **Training Strategy**: Gradient clipping (`max_grad_norm = 5`) prevents exploding gradients. SGD optimizer with learning rate decay is used.\n- **State Management**: `stateful=True` for RNN layers to maintain LSTM states across batches.\n- **Data Handling**: Batch size = 30, sequence length (`num_steps`) = 20.\n- **Loss Function**: Sparse categorical cross-entropy for multi-class classification with integer-encoded targets.\n\n---\n\n## Notable Design Patterns\n\n- **Modular Data Pipeline**: `reader.py` separates raw data parsing from model construction.\n- **Sequential Model Building**: `tf.keras.Sequential` enables clean chaining of layers (`Embedding → LSTM → Dense → Activation`).\n- **Custom Loss and Optimizer**: Defined separately for fine-grained control.\n- **Class-Based Model**: `PTBModel` class encapsulates model construction, training, and evaluation logic.\n- **Data Iterator Pattern**: `reader.ptb_iterator()` generates batched data with time-shifted targets.\n- **Hyperparameter Abstraction**: All key hyperparameters are defined at the top of the notebook for easy experimentation.\n\n---\n\n## Tutorial Flow\n\n1. **Import & Setup**: Install TensorFlow, download dataset, define hyperparameters.\n2. **Data Loading**: Load PTB data, split into train/validation/test sets.\n3. **Model Building**: Build LSTM model with embeddings, LSTM layers, and softmax output.\n4. **Training**: Train model with gradient clipping and learning rate decay.\n5. **Evaluation**: Evaluate perplexity on validation and test sets.\n\n---\n\n## Summary\n\nThis repository is a complete, well-structured tutorial for building and training a language model using TensorFlow/Keras with the Penn Treebank dataset. It demonstrates essential NLP concepts — data preprocessing, embedding layers, stacked LSTM architectures, gradient clipping, learning rate scheduling, and perplexity evaluation — in a modular, educational format suitable for both introductory and advanced learners.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 107923,
+ "completion_tokens": 2756,
+ "calls": 3,
+ "seconds": 4142.774,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

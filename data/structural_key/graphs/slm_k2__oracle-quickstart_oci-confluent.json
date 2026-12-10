@@ -1,0 +1,145 @@
+{
+ "nodes": [
+  "Kafka cluster",
+  "Data sinks",
+  "Management plane",
+  "OCI platform",
+  "Kafka cluster::Kafka Connect server",
+  "Kafka cluster::ZooKeeper server",
+  "Kafka cluster::Kafka broker(s)",
+  "Kafka cluster::Schema Registry",
+  "Kafka cluster::KSQL server",
+  "Kafka cluster::Kafka REST API endpoint",
+  "Data sinks::OCI Object Storage",
+  "Data sinks::Oracle Autonomous Data Warehouse (ADW)",
+  "Management plane::Confluent Control Center",
+  "Management plane::Users (developers/operators)",
+  "OCI platform::OCI Virtual Cloud Network (VCN)",
+  "OCI platform::OCI Compartment",
+  "OCI platform::OCI Console"
+ ],
+ "entity_nodes": [
+  "Kafka cluster::Kafka Connect server",
+  "Kafka cluster::ZooKeeper server",
+  "Kafka cluster::Kafka broker(s)",
+  "Kafka cluster::Schema Registry",
+  "Kafka cluster::KSQL server",
+  "Kafka cluster::Kafka REST API endpoint",
+  "Data sinks::OCI Object Storage",
+  "Data sinks::Oracle Autonomous Data Warehouse (ADW)",
+  "Management plane::Confluent Control Center",
+  "Management plane::Users (developers/operators)",
+  "OCI platform::OCI Virtual Cloud Network (VCN)",
+  "OCI platform::OCI Compartment",
+  "OCI platform::OCI Console"
+ ],
+ "grouping_nodes": [
+  "Kafka cluster",
+  "Data sinks",
+  "Management plane",
+  "OCI platform"
+ ],
+ "edges": [
+  [
+   "Kafka cluster::KSQL server",
+   "Kafka cluster::Kafka broker(s)"
+  ],
+  [
+   "Kafka cluster::Kafka Connect server",
+   "Data sinks::OCI Object Storage"
+  ],
+  [
+   "Kafka cluster::Kafka Connect server",
+   "Data sinks::Oracle Autonomous Data Warehouse (ADW)"
+  ],
+  [
+   "Kafka cluster::Kafka Connect server",
+   "Kafka cluster::ZooKeeper server"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Data sinks::OCI Object Storage"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Data sinks::Oracle Autonomous Data Warehouse (ADW)"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Kafka cluster::Kafka Connect server"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Kafka cluster::Kafka broker(s)"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Kafka cluster::Schema Registry"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Kafka cluster::ZooKeeper server"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "Management plane::Confluent Control Center"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "OCI platform::OCI Compartment"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "OCI platform::OCI Console"
+  ],
+  [
+   "Kafka cluster::Kafka REST API endpoint",
+   "OCI platform::OCI Virtual Cloud Network (VCN)"
+  ],
+  [
+   "Kafka cluster::Kafka broker(s)",
+   "Kafka cluster::Schema Registry"
+  ],
+  [
+   "Kafka cluster::ZooKeeper server",
+   "Kafka cluster::Kafka broker(s)"
+  ],
+  [
+   "Management plane::Confluent Control Center",
+   "Kafka cluster::Kafka broker(s)"
+  ],
+  [
+   "Management plane::Users (developers/operators)",
+   "Kafka cluster::Kafka REST API endpoint"
+  ],
+  [
+   "Management plane::Users (developers/operators)",
+   "Kafka cluster::Kafka broker(s)"
+  ],
+  [
+   "Management plane::Users (developers/operators)",
+   "OCI platform::OCI Console"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kafka cluster": "Kafka cluster",
+  "Data sinks": "Data sinks",
+  "Management plane": "Management plane",
+  "OCI platform": "OCI platform",
+  "Kafka cluster::Kafka Connect server": "Kafka Connect server",
+  "Kafka cluster::ZooKeeper server": "ZooKeeper server",
+  "Kafka cluster::Kafka broker(s)": "Kafka broker(s)",
+  "Kafka cluster::Schema Registry": "Schema Registry",
+  "Kafka cluster::KSQL server": "KSQL server",
+  "Kafka cluster::Kafka REST API endpoint": "Kafka REST API endpoint",
+  "Data sinks::OCI Object Storage": "OCI Object Storage",
+  "Data sinks::Oracle Autonomous Data Warehouse (ADW)": "Oracle Autonomous Data Warehouse (ADW)",
+  "Management plane::Confluent Control Center": "Confluent Control Center",
+  "Management plane::Users (developers/operators)": "Users (developers/operators)",
+  "OCI platform::OCI Virtual Cloud Network (VCN)": "OCI Virtual Cloud Network (VCN)",
+  "OCI platform::OCI Compartment": "OCI Compartment",
+  "OCI platform::OCI Console": "OCI Console"
+ },
+ "notes": []
+}

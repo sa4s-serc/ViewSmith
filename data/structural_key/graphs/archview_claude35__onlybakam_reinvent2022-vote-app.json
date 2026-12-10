@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Frontend",
+  "API Layer",
+  "Backend Services",
+  "Frontend::Users",
+  "Frontend::Next.js App",
+  "API Layer::AppSync API",
+  "Backend Services::Vote Storage",
+  "Backend Services::Vote Events",
+  "Backend Services::Message Translation",
+  "Backend Services::Save to DynamoDB",
+  "Backend Services::Publish to SNS",
+  "Backend Services::Translate Message"
+ ],
+ "entity_nodes": [
+  "Frontend::Users",
+  "Frontend::Next.js App",
+  "API Layer::AppSync API",
+  "Backend Services::Vote Storage",
+  "Backend Services::Vote Events",
+  "Backend Services::Message Translation",
+  "Backend Services::Save to DynamoDB",
+  "Backend Services::Publish to SNS",
+  "Backend Services::Translate Message"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "API Layer",
+  "Backend Services"
+ ],
+ "edges": [
+  [
+   "API Layer::AppSync API",
+   "Backend Services::Publish to SNS"
+  ],
+  [
+   "API Layer::AppSync API",
+   "Backend Services::Save to DynamoDB"
+  ],
+  [
+   "API Layer::AppSync API",
+   "Backend Services::Translate Message"
+  ],
+  [
+   "Backend Services::Publish to SNS",
+   "Backend Services::Vote Events"
+  ],
+  [
+   "Backend Services::Save to DynamoDB",
+   "Backend Services::Vote Storage"
+  ],
+  [
+   "Backend Services::Translate Message",
+   "Backend Services::Message Translation"
+  ],
+  [
+   "Frontend::Next.js App",
+   "API Layer::AppSync API"
+  ],
+  [
+   "Frontend::Users",
+   "Frontend::Next.js App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "API Layer": "API Layer",
+  "Backend Services": "Backend Services",
+  "Frontend::Users": "Users",
+  "Frontend::Next.js App": "Next.js App",
+  "API Layer::AppSync API": "AppSync API",
+  "Backend Services::Vote Storage": "Vote Storage",
+  "Backend Services::Vote Events": "Vote Events",
+  "Backend Services::Message Translation": "Message Translation",
+  "Backend Services::Save to DynamoDB": "Save to DynamoDB",
+  "Backend Services::Publish to SNS": "Publish to SNS",
+  "Backend Services::Translate Message": "Translate Message"
+ },
+ "notes": []
+}

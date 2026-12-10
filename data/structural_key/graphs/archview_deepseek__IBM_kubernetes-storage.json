@@ -1,0 +1,105 @@
+{
+ "nodes": [
+  "Storage Solutions",
+  "Ingress",
+  "Guestbook Frontend",
+  "Guestbook Backend",
+  "MongoDB",
+  "Storage Solutions::Non-Persistent",
+  "Storage Solutions::File Storage",
+  "Storage Solutions::Block Storage",
+  "Storage Solutions::Object Storage",
+  "Storage Solutions::SDS Storage",
+  "Storage Solutions::External Storage",
+  "ConfigMap",
+  "Secret"
+ ],
+ "entity_nodes": [
+  "Ingress",
+  "Guestbook Frontend",
+  "Guestbook Backend",
+  "MongoDB",
+  "Storage Solutions::Non-Persistent",
+  "Storage Solutions::File Storage",
+  "Storage Solutions::Block Storage",
+  "Storage Solutions::Object Storage",
+  "Storage Solutions::SDS Storage",
+  "Storage Solutions::External Storage",
+  "ConfigMap",
+  "Secret"
+ ],
+ "grouping_nodes": [
+  "Storage Solutions"
+ ],
+ "edges": [
+  [
+   "ConfigMap",
+   "Guestbook Backend"
+  ],
+  [
+   "ConfigMap",
+   "Guestbook Frontend"
+  ],
+  [
+   "Guestbook Backend",
+   "MongoDB"
+  ],
+  [
+   "Guestbook Backend",
+   "Storage Solutions::External Storage"
+  ],
+  [
+   "Guestbook Backend",
+   "Storage Solutions::File Storage"
+  ],
+  [
+   "Guestbook Backend",
+   "Storage Solutions::Object Storage"
+  ],
+  [
+   "Guestbook Backend",
+   "Storage Solutions::SDS Storage"
+  ],
+  [
+   "Guestbook Frontend",
+   "Guestbook Backend"
+  ],
+  [
+   "Guestbook Frontend",
+   "Storage Solutions::Non-Persistent"
+  ],
+  [
+   "Ingress",
+   "Guestbook Frontend"
+  ],
+  [
+   "MongoDB",
+   "Storage Solutions::Block Storage"
+  ],
+  [
+   "Secret",
+   "Guestbook Backend"
+  ],
+  [
+   "Secret",
+   "Guestbook Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Storage Solutions": "Storage Solutions",
+  "Ingress": "Ingress",
+  "Guestbook Frontend": "Guestbook Frontend",
+  "Guestbook Backend": "Guestbook Backend",
+  "MongoDB": "MongoDB",
+  "Storage Solutions::Non-Persistent": "Non-Persistent",
+  "Storage Solutions::File Storage": "File Storage",
+  "Storage Solutions::Block Storage": "Block Storage",
+  "Storage Solutions::Object Storage": "Object Storage",
+  "Storage Solutions::SDS Storage": "SDS Storage",
+  "Storage Solutions::External Storage": "External Storage",
+  "ConfigMap": "ConfigMap",
+  "Secret": "Secret"
+ },
+ "notes": []
+}

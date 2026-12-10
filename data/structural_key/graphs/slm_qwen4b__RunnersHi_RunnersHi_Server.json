@@ -1,0 +1,61 @@
+{
+ "nodes": [
+  "Real-time Communication Subsystem",
+  "Application Server Layer",
+  "Data Persistence Layer",
+  "Processing Subsystem",
+  "Client",
+  "Real-time Communication Subsystem::Socket Service",
+  "Application Server Layer::RunnersHi_Server",
+  "Data Persistence Layer::MySQL Database",
+  "Processing Subsystem::Race Recording Service"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Real-time Communication Subsystem::Socket Service",
+  "Application Server Layer::RunnersHi_Server",
+  "Data Persistence Layer::MySQL Database",
+  "Processing Subsystem::Race Recording Service"
+ ],
+ "grouping_nodes": [
+  "Real-time Communication Subsystem",
+  "Application Server Layer",
+  "Data Persistence Layer",
+  "Processing Subsystem"
+ ],
+ "edges": [
+  [
+   "Application Server Layer::RunnersHi_Server",
+   "Data Persistence Layer::MySQL Database"
+  ],
+  [
+   "Client",
+   "Real-time Communication Subsystem::Socket Service"
+  ],
+  [
+   "Processing Subsystem::Race Recording Service",
+   "Application Server Layer::RunnersHi_Server"
+  ],
+  [
+   "Real-time Communication Subsystem::Socket Service",
+   "Application Server Layer::RunnersHi_Server"
+  ],
+  [
+   "Real-time Communication Subsystem::Socket Service",
+   "Processing Subsystem::Race Recording Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Real-time Communication Subsystem": "Real-time Communication Subsystem",
+  "Application Server Layer": "Application Server Layer",
+  "Data Persistence Layer": "Data Persistence Layer",
+  "Processing Subsystem": "Processing Subsystem",
+  "Client": "Client",
+  "Real-time Communication Subsystem::Socket Service": "Socket Service",
+  "Application Server Layer::RunnersHi_Server": "RunnersHi_Server",
+  "Data Persistence Layer::MySQL Database": "MySQL Database",
+  "Processing Subsystem::Race Recording Service": "Race Recording Service"
+ },
+ "notes": []
+}

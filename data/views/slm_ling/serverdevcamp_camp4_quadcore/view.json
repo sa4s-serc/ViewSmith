@@ -1,0 +1,343 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "AuthServer",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "APIGateway",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "DataSending",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "DataTrendProcessing",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "UserActivity",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "DataPipeline",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Kafka",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Twitter API",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Redis",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "MySQL",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Client",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 12,
+   "to": 2,
+   "kind": "uses",
+   "label": "API request",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "routed request",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "kind": "uses",
+   "label": "user storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 8,
+   "kind": "uses",
+   "label": "streaming data",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "consumes data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "data source",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "kind": "uses",
+   "label": "consumes data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "kind": "uses",
+   "label": "stores trending data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "kind": "uses",
+   "label": "3 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "caches trending data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "2 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "kind": "uses",
+   "label": "2 files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "1 file",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "imports",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 12,
+   "to": 2,
+   "label": "API request"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "routed request"
+  },
+  {
+   "from": 1,
+   "to": 11,
+   "label": "user storage"
+  },
+  {
+   "from": 12,
+   "to": 8,
+   "label": "streaming data"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "consumes data"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "data source"
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "label": "1 file"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "consumes data"
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "label": "stores trending data"
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "label": "3 files"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "caches trending data"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "1 file"
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "label": "2 files"
+  },
+  {
+   "from": 5,
+   "to": 11,
+   "label": "2 files"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "1 file"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "imports"
+  }
+ ]
+}

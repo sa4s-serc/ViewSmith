@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are named and edges labeled, but connectors are undirected, label underline artifacts hang off two 'uses' edges, and the relation between 'MAAV-1 Bot Service', 'Bot logic' and 'Bot Framework / Azure Bot Service' is somewhat confusing."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Bot Service, bot code (Bot logic) and the feedback database (Feedback DB) are represented. Missing the Customer Login Pin DB and the bot channels / Microsoft App Id & password details inside the Bot Service; adds a User, Dashboard and a generic SQL Database not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styling are uniform. The ground truth's simple structure (Bot Service container linked to two databases) is partly reflected via Bot logic -> Feedback DB, but the Bot Service is split into several peer nodes rather than one container, and the second link goes to an unrelated SQL Database instead of the login pin DB."
+  }
+}

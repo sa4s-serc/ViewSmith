@@ -1,0 +1,18 @@
+from diagrams import Diagram, Cluster, Edge, Node
+from diagrams import Node as I0
+from diagrams.onprem.client import Client as I1
+from diagrams.onprem.client import User as I2
+with Diagram("", filename='view', outformat='png', show=False, direction='TB', graph_attr={'pad': '0.4', 'splines': 'spline', 'nodesep': '0.6', 'ranksep': '0.9', 'fontsize': '14', 'compound': 'true', 'newrank': 'true'}, edge_attr={"fontsize": "11", "fontcolor": "#33414E"}):
+    pass
+    n5 = I2('Users (model/data\ndevelopers)')
+    with Cluster('demo_implementation'):
+        n1 = I0('Model Server\n(demo)', shape='box', style='rounded,filled', fillcolor='#E6F4F8', color='#5B7FA6', fixedsize='false', width='1.6', height='0.6', labelloc='c', fontsize='13', margin='0.15,0.08')
+        n2 = I1('API Explorer\n(client)')
+        n3 = I0('MongoDB', shape='cylinder', style='rounded,filled', fillcolor='#FDF3E1', color='#A6865B', fixedsize='false', width='1.6', height='0.8', labelloc='c', fontsize='13', margin='0.15,0.08')
+    with Cluster('Open Risk API framework'):
+        n4 = I0('Open Risk Models\nAPI', shape='box', style='rounded,filled', fillcolor='#F7F7F7', color='#5B7FA6', fixedsize='false', width='1.6', height='0.6', labelloc='c', fontsize='13', margin='0.15,0.08')
+    n2 >> Edge(label='uses') >> n1
+    n2 >> Edge(label='uses') >> n4
+    n1 >> Edge(label='depends on') >> n3
+    n1 >> Edge(label='implements') >> n4
+    n5 >> Edge(label='uses') >> n2

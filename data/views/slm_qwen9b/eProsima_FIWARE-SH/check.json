@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop ROS 2 Subscriber: no connections and no files",
+  "drop ROS 2 System Handle: no connections and no files"
+ ],
+ "tidy": [
+  "V1 dropped containment arrow 'FIWARE System Handle' -contains-> 'NGSIV2Connector'",
+  "V1 dropped containment step 'FIWARE System Handle' -contains-> 'NGSIV2Connector'"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "app_engine",
+  "Dash App",
+  "bigquery",
+  "cloud_storage",
+  "gcp_vpc",
+  "kaggle",
+  "load_data",
+  "create_charts"
+ ],
+ "entity_nodes": [
+  "app_engine",
+  "Dash App",
+  "bigquery",
+  "cloud_storage",
+  "gcp_vpc",
+  "kaggle",
+  "load_data",
+  "create_charts"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Dash App",
+   "bigquery"
+  ],
+  [
+   "Dash App",
+   "cloud_storage"
+  ],
+  [
+   "Dash App",
+   "gcp_vpc"
+  ],
+  [
+   "create_charts",
+   "Dash App"
+  ],
+  [
+   "kaggle",
+   "load_data"
+  ],
+  [
+   "load_data",
+   "bigquery"
+  ],
+  [
+   "load_data",
+   "cloud_storage"
+  ],
+  [
+   "load_data",
+   "gcp_vpc"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "app_engine": "app_engine",
+  "Dash App": "Dash App",
+  "bigquery": "bigquery",
+  "cloud_storage": "cloud_storage",
+  "gcp_vpc": "gcp_vpc",
+  "kaggle": "kaggle",
+  "load_data": "load_data",
+  "create_charts": "create_charts"
+ },
+ "notes": []
+}

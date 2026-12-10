@@ -1,0 +1,61 @@
+{
+ "key": "kpantos_Azure-How-To",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "azure-how-to:_hybrid_identity_integration_&_edge_security_patterns.png",
+ "attempts_used": 2,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5497.989,
+ "summary_prompt_tokens": 12497,
+ "summary_completion_tokens": 2431,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 3525.077,
+ "codegen_prompt_tokens": 39493,
+ "codegen_completion_tokens": 1028,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/kpantos_Azure-How-To/attempt_1.py\", line 4, in <module>\n    from diagrams.azure.web import AppService\nImportError: cannot import name 'AppService' from 'diagrams.azure.web' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/azure/web.py). Did you mean: 'AppServices'?\n",
+   "prompt_tokens": 19405,
+   "completion_tokens": 515,
+   "seconds": 1729.315
+  },
+  {
+   "attempt": 2,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "azure-how-to:_hybrid_identity_integration_&_edge_security_patterns.png"
+   ],
+   "image": "azure-how-to:_hybrid_identity_integration_&_edge_security_patterns.png",
+   "error": "",
+   "prompt_tokens": 20088,
+   "completion_tokens": 513,
+   "seconds": 1795.762
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+autonumber
+hide footbox
+actor "User" as E9
+participant "Anubis Client (baictl)" as E7 <<client>>
+participant "BFF Service" as E1 <<service>>
+participant "Watcher" as E10 <<service>>
+participant "Prometheus" as E3 <<external service>>
+participant "Elasticsearch" as E6 <<database>>
+participant "Fetcher Service" as E4 <<service>>
+participant "Executor Service" as E2 <<service>>
+participant "Kafka" as E5 <<queue>>
+participant "Kubernetes (EKS)" as E11 <<external service>>
+participant "CloudWatch" as E8 <<external service>>
+E9 -> E7 : 1. Submit Descriptor
+E7 -> E1 : 2. Submit Job
+E7 -> E10 : 3. Query Status
+E7 -> E3 : 4. Query Metrics
+E7 -> E6 : 5. Query Logs
+E1 -> E4 : 6. Trigger Descriptor Fetch
+E4 -> E2 : 7. Trigger Execution
+E4 -> E5 : 8. Send Job Notification
+E2 -> E11 : 9. Spin Up Workload
+E2 -> E3 : 10. Publish Metrics
+E2 -> E8 : 11. Publish User Metrics
+E2 -> E6 : 12. Log Output
+E10 -> E2 : 13. Monitor Progress
+E10 -> E5 : 14. Push Status Updates
+E10 -> E8 : 15. Query User Metrics
+E10 -> E3 : 16. Query Operational Metrics
+E5 -> E7 : 17. Receive Notifications
+@enduml

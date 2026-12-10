@@ -1,0 +1,37 @@
+{
+ "view_context": "Repository Name: marmarek/qubes-app-u2f; Concern: security; Behavior: static; Granularity: medium; Components Nature: sub-systems, clients, data; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "sys-usb::CTAP HID token (CTAP authenticator)",
+  "r2": "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "r3": "sys-usb::backend",
+  "r4": "work::frontend (HID emulation)",
+  "r5": "work::Browser (CTAP client)",
+  "r6": "personal::frontend (HID emulation)",
+  "r7": "personal::Browser (CTAP client)",
+  "r8": "qrexec policy enforcement in dom0"
+ },
+ "generated_entities": {
+  "p1": "CTAPHID Proxy Daemon qctap_proxy.py (qubesctap/client/qctap_proxy.py)",
+  "p2": "CTAPHID HID Emulation qubesctap/client/hidemu.py — channel reassembly, fragmentation",
+  "p3": "Pure-Python UHID qubesctap/client/uhid.py — ctypes /dev/uhid, Bluetooth bus",
+  "p4": "CTAP1 (U2F) Dispatch qubesctap/ctap1.py — APDU metaclass, WRONG_DATA checks",
+  "p5": "CTAP2 (FIDO2) Dispatch qubesctap/ctap2.py — CBOR requests, frozen dataclasses",
+  "p6": "Request/Response Wrapper qubesctap/protocol.py — APDU/CBOR unify, allow-list trimming",
+  "p7": "Browser (Chrome/Firefox) CTAPHID HID device",
+  "p8": "CTAPHIDQrexecDevice qrexec-client-vm; return 126 → APDU.USE_NOT_SATISFIED",
+  "p9": "Device Multiplexer qubesctap/sys_usb/mux.py — fan-out, 5s timeout, 30s retry",
+  "p10": "qctap_get_info ctap.GetInfo",
+  "p11": "qctap_make_credential ctap.MakeCredential + u2f.Register (policy discovery)",
+  "p12": "qctap_get_assertion ctap.GetAssertion — allow-list trim, CREDID key handle",
+  "p13": "qctap_client_pin ctap.ClientPIN — PIN capability probing (_pin_allowed)",
+  "p14": "qctap_dump debug utility",
+  "p15": "Per-qube Credential Isolation CREDID = first 128 bits of SHA-256(credential ID)",
+  "p16": "Key-Handle Allow-List allow-list travels as qrexec args; trimmed before forwarding",
+  "p17": "qrexec Policy Enforcement @anyvm → sys-usb, user=root; optional disable markers (/etc/qubes/ctap1-disable, ctap2-disable)",
+  "p18": "Browser Domain",
+  "p19": "qrexec Transport",
+  "p20": "sys-usb Backend",
+  "p21": "Security Mechanism",
+  "p22": "solid = request/response dashed = policy, fallback, debug"
+ }
+}

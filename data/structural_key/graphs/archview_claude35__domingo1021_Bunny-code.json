@@ -1,0 +1,148 @@
+{
+ "nodes": [
+  "Frontend CDN",
+  "API Layer",
+  "Application Services",
+  "Application Services::Core Services",
+  "Application Services::Real-time Services",
+  "Message Services",
+  "Storage Layer",
+  "Storage Layer::Databases",
+  "Frontend CDN::CloudFront CDN",
+  "API Layer::API Gateway",
+  "API Layer::Authentication",
+  "Application Services::Core Services::API Server",
+  "Application Services::Core Services::Code Compiler",
+  "Application Services::Core Services::Code Sandbox",
+  "Application Services::Real-time Services::Battle Service",
+  "Application Services::Real-time Services::Workspace Service",
+  "Message Services::Message Queue",
+  "Message Services::Notifications",
+  "Storage Layer::Databases::MySQL",
+  "Storage Layer::Databases::Redis Cache",
+  "Storage Layer::Databases::Time Series DB",
+  "Storage Layer::Code Storage"
+ ],
+ "entity_nodes": [
+  "Frontend CDN::CloudFront CDN",
+  "API Layer::API Gateway",
+  "API Layer::Authentication",
+  "Application Services::Core Services::API Server",
+  "Application Services::Core Services::Code Compiler",
+  "Application Services::Core Services::Code Sandbox",
+  "Application Services::Real-time Services::Battle Service",
+  "Application Services::Real-time Services::Workspace Service",
+  "Message Services::Message Queue",
+  "Message Services::Notifications",
+  "Storage Layer::Databases::MySQL",
+  "Storage Layer::Databases::Redis Cache",
+  "Storage Layer::Databases::Time Series DB",
+  "Storage Layer::Code Storage"
+ ],
+ "grouping_nodes": [
+  "Frontend CDN",
+  "API Layer",
+  "Application Services",
+  "Application Services::Core Services",
+  "Application Services::Real-time Services",
+  "Message Services",
+  "Storage Layer",
+  "Storage Layer::Databases"
+ ],
+ "edges": [
+  [
+   "API Layer::API Gateway",
+   "API Layer::Authentication"
+  ],
+  [
+   "API Layer::API Gateway",
+   "Application Services::Core Services::API Server"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Application Services::Core Services::Code Compiler"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Application Services::Real-time Services::Battle Service"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Application Services::Real-time Services::Workspace Service"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Message Services::Message Queue"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Storage Layer::Databases::MySQL"
+  ],
+  [
+   "Application Services::Core Services::API Server",
+   "Storage Layer::Databases::Redis Cache"
+  ],
+  [
+   "Application Services::Core Services::Code Compiler",
+   "Application Services::Core Services::Code Sandbox"
+  ],
+  [
+   "Application Services::Core Services::Code Compiler",
+   "Storage Layer::Code Storage"
+  ],
+  [
+   "Application Services::Real-time Services::Battle Service",
+   "Message Services::Notifications"
+  ],
+  [
+   "Application Services::Real-time Services::Battle Service",
+   "Storage Layer::Databases::Time Series DB"
+  ],
+  [
+   "Application Services::Real-time Services::Workspace Service",
+   "Message Services::Notifications"
+  ],
+  [
+   "Application Services::Real-time Services::Workspace Service",
+   "Storage Layer::Code Storage"
+  ],
+  [
+   "Application Services::Real-time Services::Workspace Service",
+   "Storage Layer::Databases::Time Series DB"
+  ],
+  [
+   "Frontend CDN::CloudFront CDN",
+   "API Layer::API Gateway"
+  ],
+  [
+   "Message Services::Message Queue",
+   "Message Services::Notifications"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend CDN": "Frontend CDN",
+  "API Layer": "API Layer",
+  "Application Services": "Application Services",
+  "Application Services::Core Services": "Core Services",
+  "Application Services::Real-time Services": "Real-time Services",
+  "Message Services": "Message Services",
+  "Storage Layer": "Storage Layer",
+  "Storage Layer::Databases": "Databases",
+  "Frontend CDN::CloudFront CDN": "CloudFront CDN",
+  "API Layer::API Gateway": "API Gateway",
+  "API Layer::Authentication": "Authentication",
+  "Application Services::Core Services::API Server": "API Server",
+  "Application Services::Core Services::Code Compiler": "Code Compiler",
+  "Application Services::Core Services::Code Sandbox": "Code Sandbox",
+  "Application Services::Real-time Services::Battle Service": "Battle Service",
+  "Application Services::Real-time Services::Workspace Service": "Workspace Service",
+  "Message Services::Message Queue": "Message Queue",
+  "Message Services::Notifications": "Notifications",
+  "Storage Layer::Databases::MySQL": "MySQL",
+  "Storage Layer::Databases::Redis Cache": "Redis Cache",
+  "Storage Layer::Databases::Time Series DB": "Time Series DB",
+  "Storage Layer::Code Storage": "Code Storage"
+ },
+ "notes": []
+}

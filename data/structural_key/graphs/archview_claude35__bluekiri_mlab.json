@@ -1,0 +1,125 @@
+{
+ "nodes": [
+  "Dashboard Component",
+  "Worker Service",
+  "External Services",
+  "Dashboard Component::Dashboard Core Flask + Security",
+  "Dashboard Component::Data Access Layer Repositories",
+  "Dashboard Component::Interactors Use Cases",
+  "Dashboard Component::Real-time Monitoring",
+  "Dashboard Component::API Endpoints",
+  "Dashboard Component::Frontend AdminLTE",
+  "Dashboard Component::Model Publisher",
+  "Worker Service::Model Management",
+  "Worker Service::ZooKeeper Integration",
+  "Worker Service::Error Handling",
+  "Worker Service::HTTP API",
+  "External Services::ZooKeeper",
+  "External Services::MongoDB",
+  "External Services::Docker"
+ ],
+ "entity_nodes": [
+  "Dashboard Component::Dashboard Core Flask + Security",
+  "Dashboard Component::Data Access Layer Repositories",
+  "Dashboard Component::Interactors Use Cases",
+  "Dashboard Component::Real-time Monitoring",
+  "Dashboard Component::API Endpoints",
+  "Dashboard Component::Frontend AdminLTE",
+  "Dashboard Component::Model Publisher",
+  "Worker Service::Model Management",
+  "Worker Service::ZooKeeper Integration",
+  "Worker Service::Error Handling",
+  "Worker Service::HTTP API",
+  "External Services::ZooKeeper",
+  "External Services::MongoDB",
+  "External Services::Docker"
+ ],
+ "grouping_nodes": [
+  "Dashboard Component",
+  "Worker Service",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Dashboard Component::Dashboard Core Flask + Security",
+   "Dashboard Component::API Endpoints"
+  ],
+  [
+   "Dashboard Component::Dashboard Core Flask + Security",
+   "Dashboard Component::Data Access Layer Repositories"
+  ],
+  [
+   "Dashboard Component::Dashboard Core Flask + Security",
+   "Dashboard Component::Interactors Use Cases"
+  ],
+  [
+   "Dashboard Component::Data Access Layer Repositories",
+   "External Services::MongoDB"
+  ],
+  [
+   "Dashboard Component::Data Access Layer Repositories",
+   "External Services::ZooKeeper"
+  ],
+  [
+   "Dashboard Component::Frontend AdminLTE",
+   "Dashboard Component::API Endpoints"
+  ],
+  [
+   "Dashboard Component::Interactors Use Cases",
+   "Dashboard Component::Model Publisher"
+  ],
+  [
+   "Dashboard Component::Model Publisher",
+   "External Services::ZooKeeper"
+  ],
+  [
+   "Dashboard Component::Real-time Monitoring",
+   "Dashboard Component::Dashboard Core Flask + Security"
+  ],
+  [
+   "External Services::Docker",
+   "Dashboard Component::Dashboard Core Flask + Security"
+  ],
+  [
+   "External Services::Docker",
+   "Worker Service::Model Management"
+  ],
+  [
+   "Worker Service::Model Management",
+   "Worker Service::Error Handling"
+  ],
+  [
+   "Worker Service::Model Management",
+   "Worker Service::HTTP API"
+  ],
+  [
+   "Worker Service::Model Management",
+   "Worker Service::ZooKeeper Integration"
+  ],
+  [
+   "Worker Service::ZooKeeper Integration",
+   "External Services::ZooKeeper"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Dashboard Component": "Dashboard Component",
+  "Worker Service": "Worker Service",
+  "External Services": "External Services",
+  "Dashboard Component::Dashboard Core Flask + Security": "Dashboard Core Flask + Security",
+  "Dashboard Component::Data Access Layer Repositories": "Data Access Layer Repositories",
+  "Dashboard Component::Interactors Use Cases": "Interactors Use Cases",
+  "Dashboard Component::Real-time Monitoring": "Real-time Monitoring",
+  "Dashboard Component::API Endpoints": "API Endpoints",
+  "Dashboard Component::Frontend AdminLTE": "Frontend AdminLTE",
+  "Dashboard Component::Model Publisher": "Model Publisher",
+  "Worker Service::Model Management": "Model Management",
+  "Worker Service::ZooKeeper Integration": "ZooKeeper Integration",
+  "Worker Service::Error Handling": "Error Handling",
+  "Worker Service::HTTP API": "HTTP API",
+  "External Services::ZooKeeper": "ZooKeeper",
+  "External Services::MongoDB": "MongoDB",
+  "External Services::Docker": "Docker"
+ },
+ "notes": []
+}

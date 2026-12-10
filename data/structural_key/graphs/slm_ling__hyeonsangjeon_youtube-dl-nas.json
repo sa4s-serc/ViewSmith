@@ -1,0 +1,56 @@
+{
+ "nodes": [
+  "host",
+  "host::bottle_websocket/server.py",
+  "host::metadata/",
+  "host::youtube-dl",
+  "host::queue",
+  "host::static/logical_js/logic.js"
+ ],
+ "entity_nodes": [
+  "host::bottle_websocket/server.py",
+  "host::metadata/",
+  "host::youtube-dl",
+  "host::queue",
+  "host::static/logical_js/logic.js"
+ ],
+ "grouping_nodes": [
+  "host"
+ ],
+ "edges": [
+  [
+   "host::bottle_websocket/server.py",
+   "host::queue"
+  ],
+  [
+   "host::bottle_websocket/server.py",
+   "host::static/logical_js/logic.js"
+  ],
+  [
+   "host::bottle_websocket/server.py",
+   "host::youtube-dl"
+  ],
+  [
+   "host::queue",
+   "host::metadata/"
+  ],
+  [
+   "host::static/logical_js/logic.js",
+   "host::bottle_websocket/server.py"
+  ],
+  [
+   "host::static/logical_js/logic.js",
+   "host::metadata/"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "host::bottle_websocket/server.py": "bottle_websocket/server.py",
+  "host::metadata/": "metadata/",
+  "host::youtube-dl": "youtube-dl",
+  "host::queue": "queue",
+  "host::static/logical_js/logic.js": "static/logical_js/logic.js"
+ },
+ "notes": []
+}

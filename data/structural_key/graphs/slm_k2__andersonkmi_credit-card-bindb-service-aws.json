@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "API Gateway",
+  "api-gw Lambda",
+  "SQS",
+  "DynamoDB",
+  "custom-auth Lambda",
+  "CSV reader Lambda"
+ ],
+ "entity_nodes": [
+  "API Gateway",
+  "api-gw Lambda",
+  "SQS",
+  "DynamoDB",
+  "custom-auth Lambda",
+  "CSV reader Lambda"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "api-gw Lambda"
+  ],
+  [
+   "API Gateway",
+   "custom-auth Lambda"
+  ],
+  [
+   "CSV reader Lambda",
+   "SQS"
+  ],
+  [
+   "SQS",
+   "api-gw Lambda"
+  ],
+  [
+   "api-gw Lambda",
+   "DynamoDB"
+  ],
+  [
+   "custom-auth Lambda",
+   "API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Gateway": "API Gateway",
+  "api-gw Lambda": "api-gw Lambda",
+  "SQS": "SQS",
+  "DynamoDB": "DynamoDB",
+  "custom-auth Lambda": "custom-auth Lambda",
+  "CSV reader Lambda": "CSV reader Lambda"
+ },
+ "notes": []
+}

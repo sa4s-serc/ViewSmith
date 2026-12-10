@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "[user icon]",
+  "BOT Service::[Skype icon]",
+  "BOT Service::[Microsoft Teams icon]",
+  "BOT Service::[web chat icon]",
+  "[certificate icon]",
+  "Virtual Network::AGW-Subnet::[Application Gateway icon]",
+  "BOT-AppService",
+  "[DNS icon]",
+  "BOT Service",
+  "Virtual Network",
+  "Virtual Network::AGW-Subnet"
+ ],
+ "entity_nodes": [
+  "[user icon]",
+  "BOT Service::[Skype icon]",
+  "BOT Service::[Microsoft Teams icon]",
+  "BOT Service::[web chat icon]",
+  "[certificate icon]",
+  "Virtual Network::AGW-Subnet::[Application Gateway icon]",
+  "BOT-AppService",
+  "[DNS icon]"
+ ],
+ "grouping_nodes": [
+  "BOT Service",
+  "Virtual Network",
+  "Virtual Network::AGW-Subnet"
+ ],
+ "edges": [
+  [
+   "BOT-AppService",
+   "Virtual Network::AGW-Subnet::[Application Gateway icon]"
+  ],
+  [
+   "Virtual Network::AGW-Subnet::[Application Gateway icon]",
+   "BOT-AppService"
+  ],
+  [
+   "[user icon]",
+   "Virtual Network::AGW-Subnet::[Application Gateway icon]"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "[user icon]": "[user icon]",
+  "BOT Service::[Skype icon]": "[Skype icon]",
+  "BOT Service::[Microsoft Teams icon]": "[Microsoft Teams icon]",
+  "BOT Service::[web chat icon]": "[web chat icon]",
+  "[certificate icon]": "[certificate icon]",
+  "Virtual Network::AGW-Subnet::[Application Gateway icon]": "[Application Gateway icon]",
+  "BOT-AppService": "BOT-AppService",
+  "[DNS icon]": "[DNS icon]",
+  "BOT Service": "BOT Service",
+  "Virtual Network": "Virtual Network",
+  "Virtual Network::AGW-Subnet": "AGW-Subnet"
+ },
+ "notes": []
+}

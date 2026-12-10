@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "Mobile Client",
+  "Backend Server",
+  "User",
+  "Mobile Client::Android Application",
+  "Mobile Client::MainActivity",
+  "Mobile Client::CameraActivity",
+  "Mobile Client::ImageUploadTask",
+  "Mobile Client::ResultActivity",
+  "Backend Server::Flask Server",
+  "Backend Server::server.py",
+  "Backend Server::graph_classifier.py",
+  "Backend Server::graph_images.py",
+  "Backend Server::generate_data.py",
+  "Backend Server::cn.py",
+  "Neural Network (CNN)",
+  "Data Generation"
+ ],
+ "entity_nodes": [
+  "User",
+  "Mobile Client::Android Application",
+  "Mobile Client::MainActivity",
+  "Mobile Client::CameraActivity",
+  "Mobile Client::ImageUploadTask",
+  "Mobile Client::ResultActivity",
+  "Backend Server::Flask Server",
+  "Backend Server::server.py",
+  "Backend Server::graph_classifier.py",
+  "Backend Server::graph_images.py",
+  "Backend Server::generate_data.py",
+  "Backend Server::cn.py",
+  "Neural Network (CNN)",
+  "Data Generation"
+ ],
+ "grouping_nodes": [
+  "Mobile Client",
+  "Backend Server"
+ ],
+ "edges": [
+  [
+   "Backend Server::Flask Server",
+   "Backend Server::server.py"
+  ],
+  [
+   "Backend Server::Flask Server",
+   "Neural Network (CNN)"
+  ],
+  [
+   "Backend Server::server.py",
+   "Backend Server::cn.py"
+  ],
+  [
+   "Backend Server::server.py",
+   "Backend Server::generate_data.py"
+  ],
+  [
+   "Backend Server::server.py",
+   "Backend Server::graph_classifier.py"
+  ],
+  [
+   "Backend Server::server.py",
+   "Backend Server::graph_images.py"
+  ],
+  [
+   "Data Generation",
+   "Neural Network (CNN)"
+  ],
+  [
+   "Mobile Client::Android Application",
+   "Mobile Client::MainActivity"
+  ],
+  [
+   "Mobile Client::CameraActivity",
+   "Mobile Client::ImageUploadTask"
+  ],
+  [
+   "Mobile Client::ImageUploadTask",
+   "Backend Server::Flask Server"
+  ],
+  [
+   "Mobile Client::ImageUploadTask",
+   "Mobile Client::ResultActivity"
+  ],
+  [
+   "Mobile Client::MainActivity",
+   "Mobile Client::CameraActivity"
+  ],
+  [
+   "Neural Network (CNN)",
+   "Mobile Client::ResultActivity"
+  ],
+  [
+   "User",
+   "Mobile Client::Android Application"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Mobile Client": "Mobile Client",
+  "Backend Server": "Backend Server",
+  "User": "User",
+  "Mobile Client::Android Application": "Android Application",
+  "Mobile Client::MainActivity": "MainActivity",
+  "Mobile Client::CameraActivity": "CameraActivity",
+  "Mobile Client::ImageUploadTask": "ImageUploadTask",
+  "Mobile Client::ResultActivity": "ResultActivity",
+  "Backend Server::Flask Server": "Flask Server",
+  "Backend Server::server.py": "server.py",
+  "Backend Server::graph_classifier.py": "graph_classifier.py",
+  "Backend Server::graph_images.py": "graph_images.py",
+  "Backend Server::generate_data.py": "generate_data.py",
+  "Backend Server::cn.py": "cn.py",
+  "Neural Network (CNN)": "Neural Network (CNN)",
+  "Data Generation": "Data Generation"
+ },
+ "notes": []
+}

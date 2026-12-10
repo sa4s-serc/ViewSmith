@@ -1,0 +1,72 @@
+{
+ "key": "orchsym_runtime",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 89,
+ "summary_chunks": 655,
+ "summary_adapted": [
+  "89 chunks of 50000 words split into 655 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 672,
+ "summary_seconds": 74412.306,
+ "summary_prompt_tokens": 24039344,
+ "summary_completion_tokens": 972835,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1754.86,
+ "codegen_prompt_tokens": 61945,
+ "codegen_completion_tokens": 3357,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/orchsym_runtime/attempt_1.py\", line 17\n    with Diagram(\"Apache NiFi `orchsym_runtime` Architecture\", show=False, direction=\"TB\", config={\"ratio\": \"11\"):\n                                                                                                                ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{'\n",
+   "prompt_tokens": 19815,
+   "completion_tokens": 1087,
+   "seconds": 536.737
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/orchsym_runtime/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.container import Docker, Container\nImportError: cannot import name 'Container' from 'diagrams.onprem.container' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/container.py). Did you mean: 'Containerd'?\n",
+   "prompt_tokens": 21045,
+   "completion_tokens": 1091,
+   "seconds": 571.535
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/orchsym_runtime/attempt_3.py\", line 3, in <module>\n    from diagrams.onprem.database import Zookeeper\nImportError: cannot import name 'Zookeeper' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 21085,
+   "completion_tokens": 1179,
+   "seconds": 646.588
+  }
+ ]
+}

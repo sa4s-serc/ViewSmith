@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "Google Cloud Dataflow",
+  "GKE cluster",
+  "Google Cloud Dataflow::BigQuery",
+  "Google Cloud Dataflow::Google Pub/Sub",
+  "banias-ingress",
+  "GKE cluster::banias-frontend",
+  "Prometheus"
+ ],
+ "entity_nodes": [
+  "Google Cloud Dataflow::BigQuery",
+  "Google Cloud Dataflow::Google Pub/Sub",
+  "banias-ingress",
+  "GKE cluster::banias-frontend",
+  "Prometheus"
+ ],
+ "grouping_nodes": [
+  "Google Cloud Dataflow",
+  "GKE cluster"
+ ],
+ "edges": [
+  [
+   "GKE cluster::banias-frontend",
+   "Google Cloud Dataflow::BigQuery"
+  ],
+  [
+   "GKE cluster::banias-frontend",
+   "Google Cloud Dataflow::Google Pub/Sub"
+  ],
+  [
+   "GKE cluster::banias-frontend",
+   "Prometheus"
+  ],
+  [
+   "banias-ingress",
+   "GKE cluster::banias-frontend"
+  ],
+  [
+   "banias-ingress",
+   "Google Cloud Dataflow"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Google Cloud Dataflow": "Google Cloud Dataflow",
+  "GKE cluster": "GKE cluster",
+  "Google Cloud Dataflow::BigQuery": "BigQuery",
+  "Google Cloud Dataflow::Google Pub/Sub": "Google Pub/Sub",
+  "banias-ingress": "banias-ingress",
+  "GKE cluster::banias-frontend": "banias-frontend",
+  "Prometheus": "Prometheus"
+ },
+ "notes": []
+}

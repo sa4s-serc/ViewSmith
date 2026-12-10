@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Readable layout with numbered, labeled edges and distinct shapes for storage and maps. Some labels are truncated ('generates events via...', 'uses (eBPF, kprobes, perf ring...'), the Traced Application uses a person icon, and Linux Kernel sits outside the host boundary oddly."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Retains TraceLeft and a perf event map with events flowing to TraceLeft. Missing the Main eBPF Program with Kprobe/Kretprobe/K{ret}probe, Prog Map, Ret Prog Map, Prog ID Map, the event handler eBPF programs (handle_syscall_write), the tail 'Call' links, and TraceLeft's 'Update' of the maps. Adds Event Aggregator, output sinks and Local File Output not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is mostly uniform, but it is a high-level tool/context view rather than the ground truth's internal eBPF program/map dispatch structure, so structural alignment is weak."
+  }
+}

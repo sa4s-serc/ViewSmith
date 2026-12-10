@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Data Handling and Preprocessing",
+  "Model Training",
+  "Model Deployment",
+  "Governance and Security",
+  "User",
+  "Data Handling and Preprocessing::Datasets",
+  "Data Handling and Preprocessing::Data Processing",
+  "Model Training::Training Job",
+  "Model Training::Pre-trained Model",
+  "Model Deployment::Model Deployment",
+  "Governance and Security::IAM Policies"
+ ],
+ "entity_nodes": [
+  "User",
+  "Data Handling and Preprocessing::Datasets",
+  "Data Handling and Preprocessing::Data Processing",
+  "Model Training::Training Job",
+  "Model Training::Pre-trained Model",
+  "Model Deployment::Model Deployment",
+  "Governance and Security::IAM Policies"
+ ],
+ "grouping_nodes": [
+  "Data Handling and Preprocessing",
+  "Model Training",
+  "Model Deployment",
+  "Governance and Security"
+ ],
+ "edges": [
+  [
+   "Data Handling and Preprocessing::Data Processing",
+   "Model Training::Training Job"
+  ],
+  [
+   "Data Handling and Preprocessing::Datasets",
+   "Data Handling and Preprocessing::Data Processing"
+  ],
+  [
+   "Governance and Security::IAM Policies",
+   "Data Handling and Preprocessing::Data Processing"
+  ],
+  [
+   "Governance and Security::IAM Policies",
+   "Model Deployment::Model Deployment"
+  ],
+  [
+   "Model Deployment::Model Deployment",
+   "User"
+  ],
+  [
+   "Model Training::Pre-trained Model",
+   "Model Training::Training Job"
+  ],
+  [
+   "Model Training::Training Job",
+   "Model Deployment::Model Deployment"
+  ],
+  [
+   "User",
+   "Data Handling and Preprocessing::Datasets"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Handling and Preprocessing": "Data Handling and Preprocessing",
+  "Model Training": "Model Training",
+  "Model Deployment": "Model Deployment",
+  "Governance and Security": "Governance and Security",
+  "User": "User",
+  "Data Handling and Preprocessing::Datasets": "Datasets",
+  "Data Handling and Preprocessing::Data Processing": "Data Processing",
+  "Model Training::Training Job": "Training Job",
+  "Model Training::Pre-trained Model": "Pre-trained Model",
+  "Model Deployment::Model Deployment": "Model Deployment",
+  "Governance and Security::IAM Policies": "IAM Policies"
+ },
+ "notes": []
+}

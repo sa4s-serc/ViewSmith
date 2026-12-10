@@ -1,0 +1,36 @@
+{
+ "summary": "# nforge_devnote Repository Analysis: Merged Report\n\n## Overview\n\n**nforge_devnote** (N4Wiki) is a distributed, markdown-based wiki system built on Node.js with a **Git-as-database architecture**. Wiki pages are stored as Git objects (blobs/trees/commits), enabling offline editing, native history, diffs, and rollback. The project is a mixed-language codebase: CoffeeScript/Node.js backends with jQuery 1.7.2, CodeMirror 2, and Jade frontends, with bilingual (English/Korean) i18n.\n\n## Architecture & Layering\n\nThe system follows a clean separation:\n\n- **Storage layer**: `lib/gitfs.js` — a purpose-built Git VFS (vendored from `christkv/node-git`, Apache 2.0) implementing `init`, `commit`, `show`, `log`, `queryLog`, `diff`, and blob lookup. Reads packfiles only (no loose objects/pack creation). Delta decompression (`lib/delta.js`) with object memoization and eviction limits.\n- **Domain layer**: `lib/wiki.js` — facade over Git for pages CRUD, history, search, rollback. `lib/graph.js` walks commit/tree graphs for history queries; `lib/users.js` handles auth (SHA-512 HMAC salted hashing); `lib/renderer.js` for Markdown→HTML.\n- **Application layer**: Express 2.x (`app.coffee`) wiring routes, sessions, views, i18n; separate Backbone apps (`userApp.coffee`, `wikiApp.coffee`, `fileApp.coffee`, `adminApp.coffee`) for UI modules. REST endpoints like `/api/{wiki}/pages/{name}`.\n- **Frontend**: jQuery 1.7.2 (Sizzle selectors, Deferreds, feature-detection `jQuery.support`), plugins (`custom.js`, `draft.js`, `fileupload.js`, `keynavi.js`, `mail.js`, `preview.js`, `rollback.js`), localStorage draft persistence, markdown preview via showdown.js + highlight.js, CodeMirror 2 editing, socket.io for real-time \"dupped\" conflict detection (debounced to 500ms).\n\n## Key Components\n\n**Client-side assets (vendored)**: CodeMirror 2 (~30 syntax modes including parser-combinator styles for Haxe/JavaScript, context-stack modes for Erlang/Go/XQuery, FSM for NTriples, mixed modes like htmlmixed/php/htmlembedded, plus a comprehensive LESS test fixture), 13 themes, underscore 1.3.3, jQuery Form 3.09, IE8/9 polyfills (html5shiv, respond.js, matchMedia).\n\n**Server-side core**: `wiki.js` orchestrates operations; `search()` recursively scans page contents; `getPages` caches changes by HEAD commit ID; `gitfs.queryLog` walks commits comparing blob IDs to detect actual page changes.\n\n**Design patterns**: Facade (wiki over gitfs), Chain-of-responsibility in CodeMirror modes via `state.tokenize` re-assignment, state-stack/context-machine indentation, compound undo/redo in CodeMirror history, template-method normalization, observer/subscriber (email via nodemailer, socket.io events), factory configuration (mode `parserConfig` keyword injection, `words()` factory in modes), module/namespace pattern in client scripts.\n\n## Era & Engineering Context\n\nNode 0.8/Express 2.x/2012-era code (CoffeeScript 1.x, jQuery 1.7.2, IE polyfills). Notable: real-time collaboration, per-page email diff notifications, draft persistence, test suite with Mocha + Zombie.js and realistic Git fixtures (90-object pack fixture) — mature, feature-complete despite its vintage. Some caveats: Graph.prototype.sort is broken (never passes result to callback), `testrunner.js` has a shadowing bug, `timming.js` misspelling, deprecated nodemailer API.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 5,
+ "chunks": 14,
+ "adapted": [
+  "5 chunks of 50000 words split into 14 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 575574,
+ "completion_tokens": 22291,
+ "calls": 15,
+ "seconds": 28483.673,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "OpiumPositionToken",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Buyer",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Seller",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Ethereum Mainnet",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Registry",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "OpiumProxyFactory",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "SyntheticAggregator",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Unit Tests",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 11,
+   "to": 7,
+   "kind": "uses",
+   "label": "deploys_contracts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "kind": "uses",
+   "label": "queries_positions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "stores_addresses",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "kind": "uses",
+   "label": "fetches_metadata",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "executes_transactions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "calculates_valuation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "kind": "uses",
+   "label": "validates_logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 14,
+   "to": 7,
+   "kind": "uses",
+   "label": "validates_onchain",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 11,
+   "to": 7,
+   "label": "deploys_contracts"
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "label": "queries_positions"
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "label": "stores_addresses"
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "label": "fetches_metadata"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "executes_transactions"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "calculates_valuation"
+  },
+  {
+   "from": 14,
+   "to": 12,
+   "label": "validates_logic"
+  },
+  {
+   "from": 14,
+   "to": 7,
+   "label": "validates_onchain"
+  }
+ ]
+}

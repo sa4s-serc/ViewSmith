@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes and numbered edge labels are legible, but plain text boxes replace recognizable service icons, long curved edges cross, the Power BI -> database arrow direction inverts the data flow, and the Channel / Store & Persist / Visualize staging is not conveyed."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Healthcare Bot, Azure Functions, Azure SQL Database and Power BI are present, but the Website, Teams and Twilio channels, the email/automated notification triggers, Azure API for FHIR, the Back-to-Work template boundary and the listed available channels/databases are missing. Adds internal function modules (SecureConfig, GetUserInfo, DbHelper, SendNotifications, SelfMonitoring) not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform box and arrow notation. The bot -> Azure Functions -> SQL Database -> Power BI path partially matches the ground truth, but the FHIR store path and channel inputs are absent and the diagram shifts to a code-level module view, diverging from the original structure."
+  }
+}

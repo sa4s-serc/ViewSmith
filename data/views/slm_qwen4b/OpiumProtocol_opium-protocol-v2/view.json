@@ -1,0 +1,301 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "User (Actor)",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Registry",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "OpiumProxyFactory",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "SyntheticAggregator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "OracleAggregator",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "TokenSpender",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "OnChainPositionsLens",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "BalanceHelper",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "PayoutHelper",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "ProxyAdmin",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Unit Tests",
+   "kind": "package",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Initiate Registration",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "Create Derivative",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "Query Positions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "kind": "uses",
+   "label": "Claim Rewards",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "kind": "uses",
+   "label": "Fetch Config/Prices",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "Get Price for Creation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "Get Price for Logic",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "Verify Balance",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "Distribute Funds",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "Validate Price",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "kind": "uses",
+   "label": "Mock/Verify Feed",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "Control Upgrades",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "Trigger Distribution",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Initiate Registration"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "Create Derivative"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "Query Positions"
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "label": "Claim Rewards"
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "label": "Fetch Config/Prices"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "Get Price for Creation"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "Get Price for Logic"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "Verify Balance"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "Distribute Funds"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "Validate Price"
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "label": "Mock/Verify Feed"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "Control Upgrades"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "Trigger Distribution"
+  }
+ ]
+}

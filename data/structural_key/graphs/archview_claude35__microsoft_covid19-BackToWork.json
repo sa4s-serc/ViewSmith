@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Core Services",
+  "Azure Cloud::Integration Layer",
+  "Azure Cloud::API Gateway",
+  "Azure Cloud::Core Services::Azure Functions",
+  "Azure Cloud::Core Services::Azure SQL DB",
+  "Azure Cloud::Core Services::Key Vault",
+  "Azure Cloud::Core Services::Healthcare Bot",
+  "Azure Cloud::Integration Layer::Event Grid",
+  "Azure Cloud::Integration Layer::Logic Apps",
+  "Azure Cloud::Integration Layer::Service Bus"
+ ],
+ "entity_nodes": [
+  "Azure Cloud::API Gateway",
+  "Azure Cloud::Core Services::Azure Functions",
+  "Azure Cloud::Core Services::Azure SQL DB",
+  "Azure Cloud::Core Services::Key Vault",
+  "Azure Cloud::Core Services::Healthcare Bot",
+  "Azure Cloud::Integration Layer::Event Grid",
+  "Azure Cloud::Integration Layer::Logic Apps",
+  "Azure Cloud::Integration Layer::Service Bus"
+ ],
+ "grouping_nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Core Services",
+  "Azure Cloud::Integration Layer"
+ ],
+ "edges": [
+  [
+   "Azure Cloud::API Gateway",
+   "Azure Cloud::Core Services::Azure Functions"
+  ],
+  [
+   "Azure Cloud::Core Services::Azure Functions",
+   "Azure Cloud::Core Services::Azure SQL DB"
+  ],
+  [
+   "Azure Cloud::Core Services::Azure Functions",
+   "Azure Cloud::Core Services::Key Vault"
+  ],
+  [
+   "Azure Cloud::Core Services::Azure Functions",
+   "Azure Cloud::Integration Layer::Event Grid"
+  ],
+  [
+   "Azure Cloud::Core Services::Healthcare Bot",
+   "Azure Cloud::API Gateway"
+  ],
+  [
+   "Azure Cloud::Integration Layer::Event Grid",
+   "Azure Cloud::Integration Layer::Logic Apps"
+  ],
+  [
+   "Azure Cloud::Integration Layer::Logic Apps",
+   "Azure Cloud::Integration Layer::Service Bus"
+  ],
+  [
+   "Azure Cloud::Integration Layer::Service Bus",
+   "Azure Cloud::Core Services::Azure Functions"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure Cloud": "Azure Cloud",
+  "Azure Cloud::Core Services": "Core Services",
+  "Azure Cloud::Integration Layer": "Integration Layer",
+  "Azure Cloud::API Gateway": "API Gateway",
+  "Azure Cloud::Core Services::Azure Functions": "Azure Functions",
+  "Azure Cloud::Core Services::Azure SQL DB": "Azure SQL DB",
+  "Azure Cloud::Core Services::Key Vault": "Key Vault",
+  "Azure Cloud::Core Services::Healthcare Bot": "Healthcare Bot",
+  "Azure Cloud::Integration Layer::Event Grid": "Event Grid",
+  "Azure Cloud::Integration Layer::Logic Apps": "Logic Apps",
+  "Azure Cloud::Integration Layer::Service Bus": "Service Bus"
+ },
+ "notes": []
+}

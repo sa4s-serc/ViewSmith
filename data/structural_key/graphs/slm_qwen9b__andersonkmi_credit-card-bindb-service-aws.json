@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "sakura-csv-reader-aws-lambda",
+  "sakura-bindb-consumer-aws-lambda",
+  "DynamoDB",
+  "API Gateway",
+  "custom-auth-aws-lambda",
+  "User",
+  "Kinesis"
+ ],
+ "entity_nodes": [
+  "sakura-csv-reader-aws-lambda",
+  "sakura-bindb-consumer-aws-lambda",
+  "DynamoDB",
+  "API Gateway",
+  "custom-auth-aws-lambda",
+  "User",
+  "Kinesis"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "custom-auth-aws-lambda"
+  ],
+  [
+   "Kinesis",
+   "sakura-bindb-consumer-aws-lambda"
+  ],
+  [
+   "User",
+   "API Gateway"
+  ],
+  [
+   "User",
+   "sakura-csv-reader-aws-lambda"
+  ],
+  [
+   "custom-auth-aws-lambda",
+   "API Gateway"
+  ],
+  [
+   "sakura-bindb-consumer-aws-lambda",
+   "DynamoDB"
+  ],
+  [
+   "sakura-csv-reader-aws-lambda",
+   "Kinesis"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "sakura-csv-reader-aws-lambda": "sakura-csv-reader-aws-lambda",
+  "sakura-bindb-consumer-aws-lambda": "sakura-bindb-consumer-aws-lambda",
+  "DynamoDB": "DynamoDB",
+  "API Gateway": "API Gateway",
+  "custom-auth-aws-lambda": "custom-auth-aws-lambda",
+  "User": "User",
+  "Kinesis": "Kinesis"
+ },
+ "notes": []
+}

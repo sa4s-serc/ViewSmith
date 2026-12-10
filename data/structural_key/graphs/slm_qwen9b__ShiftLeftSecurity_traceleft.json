@@ -1,0 +1,110 @@
+{
+ "nodes": [
+  "Kernel Space",
+  "User Space",
+  "External",
+  "Kernel Space::Event Queue (perf map)",
+  "User Space::TraceLeft CLI",
+  "User Space::Event Aggregator",
+  "User Space::Handler Battery",
+  "User Space::Config Generator",
+  "User Space::Network Monitor",
+  "User Space::Build Environment",
+  "User Space::Syscall Monitor",
+  "External::Target Application"
+ ],
+ "entity_nodes": [
+  "Kernel Space::Event Queue (perf map)",
+  "User Space::TraceLeft CLI",
+  "User Space::Event Aggregator",
+  "User Space::Handler Battery",
+  "User Space::Config Generator",
+  "User Space::Network Monitor",
+  "User Space::Build Environment",
+  "User Space::Syscall Monitor",
+  "External::Target Application"
+ ],
+ "grouping_nodes": [
+  "Kernel Space",
+  "User Space",
+  "External"
+ ],
+ "edges": [
+  [
+   "User Space::Config Generator",
+   "Kernel Space"
+  ],
+  [
+   "User Space::Config Generator",
+   "Kernel Space::Event Queue (perf map)"
+  ],
+  [
+   "User Space::Config Generator",
+   "User Space::Build Environment"
+  ],
+  [
+   "User Space::Config Generator",
+   "User Space::Handler Battery"
+  ],
+  [
+   "User Space::Handler Battery",
+   "Kernel Space"
+  ],
+  [
+   "User Space::Handler Battery",
+   "Kernel Space::Event Queue (perf map)"
+  ],
+  [
+   "User Space::Network Monitor",
+   "Kernel Space"
+  ],
+  [
+   "User Space::Network Monitor",
+   "Kernel Space::Event Queue (perf map)"
+  ],
+  [
+   "User Space::Network Monitor",
+   "User Space::Build Environment"
+  ],
+  [
+   "User Space::Network Monitor",
+   "User Space::Handler Battery"
+  ],
+  [
+   "User Space::Syscall Monitor",
+   "Kernel Space::Event Queue (perf map)"
+  ],
+  [
+   "User Space::TraceLeft CLI",
+   "Kernel Space"
+  ],
+  [
+   "User Space::TraceLeft CLI",
+   "Kernel Space::Event Queue (perf map)"
+  ],
+  [
+   "User Space::TraceLeft CLI",
+   "User Space::Config Generator"
+  ],
+  [
+   "User Space::TraceLeft CLI",
+   "User Space::Event Aggregator"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kernel Space": "Kernel Space",
+  "User Space": "User Space",
+  "External": "External",
+  "Kernel Space::Event Queue (perf map)": "Event Queue (perf map)",
+  "User Space::TraceLeft CLI": "TraceLeft CLI",
+  "User Space::Event Aggregator": "Event Aggregator",
+  "User Space::Handler Battery": "Handler Battery",
+  "User Space::Config Generator": "Config Generator",
+  "User Space::Network Monitor": "Network Monitor",
+  "User Space::Build Environment": "Build Environment",
+  "User Space::Syscall Monitor": "Syscall Monitor",
+  "External::Target Application": "Target Application"
+ },
+ "notes": []
+}

@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "eProsima Integration Service",
+  "eProsima Integration Service::FIWARE System Handle",
+  "eProsima Integration Service::TopicSystem",
+  "eProsima Integration Service::NGSIV2Connector",
+  "xTypes Protocol",
+  "YAML Configuration",
+  "FIWARE Context Broker",
+  "Network Transport Layer",
+  "Listener"
+ ],
+ "entity_nodes": [
+  "eProsima Integration Service::FIWARE System Handle",
+  "eProsima Integration Service::TopicSystem",
+  "eProsima Integration Service::NGSIV2Connector",
+  "xTypes Protocol",
+  "YAML Configuration",
+  "FIWARE Context Broker",
+  "Network Transport Layer",
+  "Listener"
+ ],
+ "grouping_nodes": [
+  "eProsima Integration Service"
+ ],
+ "edges": [
+  [
+   "Network Transport Layer",
+   "eProsima Integration Service::NGSIV2Connector"
+  ],
+  [
+   "eProsima Integration Service",
+   "FIWARE Context Broker"
+  ],
+  [
+   "eProsima Integration Service",
+   "YAML Configuration"
+  ],
+  [
+   "eProsima Integration Service",
+   "xTypes Protocol"
+  ],
+  [
+   "eProsima Integration Service::NGSIV2Connector",
+   "FIWARE Context Broker"
+  ],
+  [
+   "eProsima Integration Service::NGSIV2Connector",
+   "Listener"
+  ],
+  [
+   "eProsima Integration Service::NGSIV2Connector",
+   "xTypes Protocol"
+  ],
+  [
+   "eProsima Integration Service::TopicSystem",
+   "FIWARE Context Broker"
+  ],
+  [
+   "eProsima Integration Service::TopicSystem",
+   "YAML Configuration"
+  ],
+  [
+   "eProsima Integration Service::TopicSystem",
+   "eProsima Integration Service::NGSIV2Connector"
+  ],
+  [
+   "eProsima Integration Service::TopicSystem",
+   "xTypes Protocol"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "eProsima Integration Service": "eProsima Integration Service",
+  "eProsima Integration Service::FIWARE System Handle": "FIWARE System Handle",
+  "eProsima Integration Service::TopicSystem": "TopicSystem",
+  "eProsima Integration Service::NGSIV2Connector": "NGSIV2Connector",
+  "xTypes Protocol": "xTypes Protocol",
+  "YAML Configuration": "YAML Configuration",
+  "FIWARE Context Broker": "FIWARE Context Broker",
+  "Network Transport Layer": "Network Transport Layer",
+  "Listener": "Listener"
+ },
+ "notes": []
+}

@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "Monitoring Layer",
+  "Orchestration Layer",
+  "Data Services",
+  "Monitoring Layer::Service: Evidently Service",
+  "Orchestration Layer::Actor",
+  "External Data Source",
+  "Inference Layer",
+  "Streaming Prediction Service",
+  "Data Services::Data Store: AWS S3",
+  "Data Services::Service: MLflow Tracking Server",
+  "Data Services::Model Management Layer",
+  "Data Services::Reference Data Store"
+ ],
+ "entity_nodes": [
+  "Monitoring Layer::Service: Evidently Service",
+  "Orchestration Layer::Actor",
+  "External Data Source",
+  "Inference Layer",
+  "Streaming Prediction Service",
+  "Data Services::Data Store: AWS S3",
+  "Data Services::Service: MLflow Tracking Server",
+  "Data Services::Model Management Layer",
+  "Data Services::Reference Data Store"
+ ],
+ "grouping_nodes": [
+  "Monitoring Layer",
+  "Orchestration Layer",
+  "Data Services"
+ ],
+ "edges": [
+  [
+   "Data Services::Model Management Layer",
+   "Data Services::Data Store: AWS S3"
+  ],
+  [
+   "Data Services::Service: MLflow Tracking Server",
+   "Data Services::Data Store: AWS S3"
+  ],
+  [
+   "Data Services::Service: MLflow Tracking Server",
+   "Data Services::Reference Data Store"
+  ],
+  [
+   "Inference Layer",
+   "Data Services::Data Store: AWS S3"
+  ],
+  [
+   "Inference Layer",
+   "Data Services::Reference Data Store"
+  ],
+  [
+   "Monitoring Layer",
+   "Data Services::Reference Data Store"
+  ],
+  [
+   "Monitoring Layer::Service: Evidently Service",
+   "Data Services::Data Store: AWS S3"
+  ],
+  [
+   "Monitoring Layer::Service: Evidently Service",
+   "Data Services::Reference Data Store"
+  ],
+  [
+   "Orchestration Layer",
+   "Data Services::Data Store: AWS S3"
+  ],
+  [
+   "Orchestration Layer::Actor",
+   "Inference Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Monitoring Layer": "Monitoring Layer",
+  "Orchestration Layer": "Orchestration Layer",
+  "Data Services": "Data Services",
+  "Monitoring Layer::Service: Evidently Service": "Service: Evidently Service",
+  "Orchestration Layer::Actor": "Actor",
+  "External Data Source": "External Data Source",
+  "Inference Layer": "Inference Layer",
+  "Streaming Prediction Service": "Streaming Prediction Service",
+  "Data Services::Data Store: AWS S3": "Data Store: AWS S3",
+  "Data Services::Service: MLflow Tracking Server": "Service: MLflow Tracking Server",
+  "Data Services::Model Management Layer": "Model Management Layer",
+  "Data Services::Reference Data Store": "Reference Data Store"
+ },
+ "notes": []
+}

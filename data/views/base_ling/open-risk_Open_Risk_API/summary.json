@@ -1,0 +1,35 @@
+{
+ "summary": "# Open Risk API — Repository Analysis Report\n\n## Overview\n\nThe Open Risk API is a RESTful service for computing concentration risk metrics (Gini, HHI, Shannon Index) and associated loss distributions. It is built entirely in Python using Flask, with a data server, model server, and client library. The system processes portfolio and economic data through a pipeline of model calculations, storing both inputs and outputs in MongoDB.\n\n---\n\n## Core Components\n\n### 1. Model Server (`model_server/`) — Computation Engine\n\nThe model server is the API's core, implementing all model calculations.\n\n- **Flask REST API**: Exposes endpoints for model listing, descriptions, and calculations.\n  - `GET /` — list all models\n  - `GET /models` — retrieve model metadata\n  - `GET /models/{model_name}` — get specific model description (JSON-LD)\n  - `POST /models/{model_name}` — submit a calculation ticket (returns `calc_id`)\n  - `GET /models/{model_name}/{calc_id}` — retrieve a specific result\n- **Concentration Library (`concentration_library.py`)**: Pure Python functions implementing Gini, HHI, and Shannon index calculations, along with the `Index` class for bootstrap confidence intervals.\n- **Data Integration**: Fetches portfolio exposure data from the data server (MongoDB-backed via `eve` and `pymongo`) and passes it to the concentration library.\n- **MongoDB Storage**: Stores calculation inputs in `calculations.inputs` and outputs in `calculations.outputs`.\n\n### 2. Data Server (`data_server/`) — Data Storage Layer\n\nBuilt on the Eve framework with MongoDB as the backend:\n\n- Stores obligor data (id, EAD, PD, LGD) with CRUD operations, pagination, sorting, and filtering.\n- Provides data access to the model server via HTTP requests.\n- Entry point: `data_server/run.py` on port 5011; configuration in `data_server/settings.py`.\n\n### 3. NPL Concentration Library (`OpenCPM/NPL-Concentration/`) — Math Implementation\n\n- `concentration_library.py`: Core math functions for all concentration indices.\n- `model.py`: Class-based `Index` object for structured index calculations and bootstrap confidence intervals.\n- `model_list.rdf`: RDF metadata describing all available models (Gini, HHI, Shannon).\n- `requirements.txt`, `README.md`: Setup and documentation.\n- `libreoffice_macros.py`: LibreOffice integration macros for data consolidation and calculation execution.\n\n### 4. Client Library (`clients/`)\n\n- `explorer.py`: Interactive client demonstrating all five API actions (sending tickets and retrieving results).\n\n### 5. Supporting Files\n\n- `OpenCPM/Overview.md`: High-level API interaction overview showing input/output modules (A1–A7) and database APIs (D1–D2).\n- `OpenCPM/smelib.ep`: Visual workflow representation of SMELib components.\n- `requirements.txt`: All Python dependencies (Flask, pymongo, pydantic, numpy, pandas, requests, Jinja2, SPARQLWrapper, etc.).\n\n---\n\n## Architecture\n\nThe system follows a **modular microservices** pattern:\n\n- **Separate Data and Compute Layers**: Portfolio data is fetched from the data server (MongoDB + Eve) and sent to the model server. Calculations are performed locally using the concentration library — no frontend is involved.\n- **Strategy Pattern**: The model server dispatches to different concentration calculation functions based on the `model_name` parameter.\n- **RDF/JSON-LD Metadata**: All model descriptions use JSON-LD (RDF) format for structured, machine-readable model discovery.\n- **Calculation Persistence**: Both input tickets and output results are stored in MongoDB, enabling later retrieval and audit.\n\n---\n\n## Key Design Patterns\n\n- **Flask-based REST API** with route-based routing for CRUD operations.\n- **MongoDB** as the primary data store, using `eve` for automated CRUD and `pymongo` for direct access.\n- **Class-based API**: The `Index` class in `model.py` provides a clean interface for index calculations with method dispatch.\n- **Pre-calculated indices**: Each index is implemented as a pure function (e.g., `cl.hhi()`, `cl.shannon()`), enabling modular reuse.\n- **RDF metadata**: Models are described using RDF triples with JSON-LD serialization.\n\n---\n\n## Summary\n\nThe Open Risk API is a well-structured, Python-based service that computes concentration risk metrics through a clear separation of data, computation, and client layers. The model server serves as the central computation engine, using the NPL concentration library for index calculations, while the data server manages portfolio and obligor data. All model definitions are stored in RDF/JSON-LD format, enabling semantic discovery. The architecture supports extensibility through the strategy pattern and modular concentration functions.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 79350,
+ "completion_tokens": 3049,
+ "calls": 3,
+ "seconds": 4205.123,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are named and grouped with labeled edges, but the many generic 'uses' edges add little meaning, the 'uses' edge to the on-prem API overlaps the cluster label, and the Bot security group sits disconnected from the rest, leaving the overall request flow unclear."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows a user reaching a Bot Service (Skype, Teams, Web Chat channels) that calls https://<bot-dns.name> with a TLS certificate through an Application Gateway in an AGW subnet of a Virtual Network, with DNS, forwarding to BOT-AppService. The generated diagram omits the Bot Service channels, the Application Gateway, the subnet, the certificate, DNS and the App Service, and adds unrelated API Management, NSG, VM, Public IP and on-prem API elements."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but structurally and semantically the diagram does not align with the ground truth: it describes an API Management deployment rather than the linear user to Bot Service to App Gateway to App Service path, sharing only a virtual network, a WAF-like element and a bot."
+  }
+}

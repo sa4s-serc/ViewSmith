@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "IoT Device",
+  "Data Processing",
+  "Visualization",
+  "IoT Device::Geiger Counter",
+  "IoT Device::ESP8266",
+  "Data Processing::MQTT Broker",
+  "Data Processing::Data Processing",
+  "Visualization::Node-RED",
+  "Visualization::GMC.MAP",
+  "Notifications"
+ ],
+ "entity_nodes": [
+  "IoT Device::Geiger Counter",
+  "IoT Device::ESP8266",
+  "Data Processing::MQTT Broker",
+  "Data Processing::Data Processing",
+  "Visualization::Node-RED",
+  "Visualization::GMC.MAP",
+  "Notifications"
+ ],
+ "grouping_nodes": [
+  "IoT Device",
+  "Data Processing",
+  "Visualization"
+ ],
+ "edges": [
+  [
+   "Data Processing::Data Processing",
+   "Visualization::Node-RED"
+  ],
+  [
+   "Data Processing::MQTT Broker",
+   "Data Processing::Data Processing"
+  ],
+  [
+   "Data Processing::MQTT Broker",
+   "Notifications"
+  ],
+  [
+   "IoT Device::ESP8266",
+   "Data Processing::MQTT Broker"
+  ],
+  [
+   "IoT Device::Geiger Counter",
+   "IoT Device::ESP8266"
+  ],
+  [
+   "Visualization::Node-RED",
+   "Visualization::GMC.MAP"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "IoT Device": "IoT Device",
+  "Data Processing": "Data Processing",
+  "Visualization": "Visualization",
+  "IoT Device::Geiger Counter": "Geiger Counter",
+  "IoT Device::ESP8266": "ESP8266",
+  "Data Processing::MQTT Broker": "MQTT Broker",
+  "Data Processing::Data Processing": "Data Processing",
+  "Visualization::Node-RED": "Node-RED",
+  "Visualization::GMC.MAP": "GMC.MAP",
+  "Notifications": "Notifications"
+ },
+ "notes": []
+}

@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "FIWARE Adapter",
+  "External Resources",
+  "Integration Service",
+  "ROS 2 Subsystem",
+  "NGSIV2Connector",
+  "Publisher",
+  "FIWARE Adapter::FIWARE System Handle",
+  "External Resources::FIWARE Context Broker",
+  "External Resources::YAML Configuration",
+  "External Resources::cURL/cURLpp"
+ ],
+ "entity_nodes": [
+  "Integration Service",
+  "ROS 2 Subsystem",
+  "NGSIV2Connector",
+  "Publisher",
+  "FIWARE Adapter::FIWARE System Handle",
+  "External Resources::FIWARE Context Broker",
+  "External Resources::YAML Configuration",
+  "External Resources::cURL/cURLpp"
+ ],
+ "grouping_nodes": [
+  "FIWARE Adapter",
+  "External Resources"
+ ],
+ "edges": [
+  [
+   "FIWARE Adapter::FIWARE System Handle",
+   "External Resources::FIWARE Context Broker"
+  ],
+  [
+   "FIWARE Adapter::FIWARE System Handle",
+   "External Resources::YAML Configuration"
+  ],
+  [
+   "FIWARE Adapter::FIWARE System Handle",
+   "Integration Service"
+  ],
+  [
+   "NGSIV2Connector",
+   "External Resources::FIWARE Context Broker"
+  ],
+  [
+   "NGSIV2Connector",
+   "External Resources::YAML Configuration"
+  ],
+  [
+   "NGSIV2Connector",
+   "External Resources::cURL/cURLpp"
+  ],
+  [
+   "NGSIV2Connector",
+   "FIWARE Adapter::FIWARE System Handle"
+  ],
+  [
+   "Publisher",
+   "External Resources::YAML Configuration"
+  ],
+  [
+   "Publisher",
+   "External Resources::cURL/cURLpp"
+  ],
+  [
+   "Publisher",
+   "FIWARE Adapter::FIWARE System Handle"
+  ],
+  [
+   "Publisher",
+   "NGSIV2Connector"
+  ],
+  [
+   "ROS 2 Subsystem",
+   "Publisher"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "FIWARE Adapter": "FIWARE Adapter",
+  "External Resources": "External Resources",
+  "Integration Service": "Integration Service",
+  "ROS 2 Subsystem": "ROS 2 Subsystem",
+  "NGSIV2Connector": "NGSIV2Connector",
+  "Publisher": "Publisher",
+  "FIWARE Adapter::FIWARE System Handle": "FIWARE System Handle",
+  "External Resources::FIWARE Context Broker": "FIWARE Context Broker",
+  "External Resources::YAML Configuration": "YAML Configuration",
+  "External Resources::cURL/cURLpp": "cURL/cURLpp"
+ },
+ "notes": []
+}

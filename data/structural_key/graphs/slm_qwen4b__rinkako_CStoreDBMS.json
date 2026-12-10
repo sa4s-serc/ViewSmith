@@ -1,0 +1,87 @@
+{
+ "nodes": [
+  "DBController",
+  "DBCompiler",
+  "DBEngine",
+  "DBController::DBConnectionPool",
+  "DBCompiler::CompilerLayer",
+  "DBEngine::Execution Engine",
+  "DBEngine::FileManager",
+  "DBEngine::Memory Buffer Store",
+  "DBEngine::Lock Manager",
+  "DBEngine::CSDatabase",
+  "DBEngine::Cstoreengine"
+ ],
+ "entity_nodes": [
+  "DBController::DBConnectionPool",
+  "DBCompiler::CompilerLayer",
+  "DBEngine::Execution Engine",
+  "DBEngine::FileManager",
+  "DBEngine::Memory Buffer Store",
+  "DBEngine::Lock Manager",
+  "DBEngine::CSDatabase",
+  "DBEngine::Cstoreengine"
+ ],
+ "grouping_nodes": [
+  "DBController",
+  "DBCompiler",
+  "DBEngine"
+ ],
+ "edges": [
+  [
+   "DBCompiler::CompilerLayer",
+   "DBEngine::CSDatabase"
+  ],
+  [
+   "DBCompiler::CompilerLayer",
+   "DBEngine::Cstoreengine"
+  ],
+  [
+   "DBController::DBConnectionPool",
+   "DBEngine::Cstoreengine"
+  ],
+  [
+   "DBEngine::CSDatabase",
+   "DBEngine::Cstoreengine"
+  ],
+  [
+   "DBEngine::CSDatabase",
+   "DBEngine::Execution Engine"
+  ],
+  [
+   "DBEngine::Cstoreengine",
+   "DBEngine::Execution Engine"
+  ],
+  [
+   "DBEngine::Cstoreengine",
+   "DBEngine::Memory Buffer Store"
+  ],
+  [
+   "DBEngine::Execution Engine",
+   "DBEngine::Memory Buffer Store"
+  ],
+  [
+   "DBEngine::FileManager",
+   "DBEngine::Memory Buffer Store"
+  ],
+  [
+   "DBEngine::Lock Manager",
+   "DBEngine::CSDatabase"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBController": "DBController",
+  "DBCompiler": "DBCompiler",
+  "DBEngine": "DBEngine",
+  "DBController::DBConnectionPool": "DBConnectionPool",
+  "DBCompiler::CompilerLayer": "CompilerLayer",
+  "DBEngine::Execution Engine": "Execution Engine",
+  "DBEngine::FileManager": "FileManager",
+  "DBEngine::Memory Buffer Store": "Memory Buffer Store",
+  "DBEngine::Lock Manager": "Lock Manager",
+  "DBEngine::CSDatabase": "CSDatabase",
+  "DBEngine::Cstoreengine": "Cstoreengine"
+ },
+ "notes": []
+}

@@ -1,0 +1,38 @@
+{
+ "summary": "# ShiftLeftSecurity/traceleft — Consolidated Repository Analysis\n\n## 1. Repository Overview\n\n**traceleft** is a Go-based Linux system tracing and security telemetry platform built on **eBPF (kernel-level instrumentation)**. It captures syscall activity (file operations) and network events (TCP connect/accept/close for IPv4/IPv6) at the kernel level, then streams them into a userspace pipeline for aggregation, processing, and output. Developed circa **2017–2019** (pre-modules era, `dep`/`Gopkg.toml`/`Gopkg.lock` + full `vendor/` tree), the project was produced by ShiftLeft Security / Kinvolk.\n\n## 2. Core Architecture\n\nThe system follows a **two-tier, code-generated event pipeline** with a strict kernel↔userspace contract:\n\n```\neBPF C (bpf/, battery/) ─── BPF maps ───▶ Go consumers (tracer/, probe/)\n                                                   ├── metrics/ (aggregation) → output\n                                                   └── cli/ (user interface)\n```\n\n| Layer | Key Files | Role |\n|-------|-----------|------|\n| **BPF kernel** | `bpf/trace_events.c`, `battery/handler_*.c`, `network-maps.h`, `events-map.h`, `program-id-map.h` | eBPF kprobe/tracepoint hooks; C structs via generated headers |\n| **Codegen** | `generator/config.proto`, `metagenerator/`, `battery/handler.c.tpl`, `cli/traceleft-handlers/` | Declarative schema → generates C structs, Go structs, BPF handlers |\n| **Go runtime** | `tracer/tracer.go`, `probe/probe.go`, `tracer/event-structs-generated.pb.go` | Loads BPF, reads ring buffers, deserializes protobuf events |\n| **Metrics** | `metrics/aggregator.go`, `spec.go`, `processing-functions.go`, `output.go` | Spec-driven aggregation (golden outputs, multi-event connection tracking) |\n| **CLI** | `cli/main.go`, `cli/cmd/trace.go`, `cmd/root.go` | Cobra-based user interface with handler generation |\n\n## 3. Tracing Coverage\n\n- **Syscalls**: `open`, `read`, `write`, `chmod`, `chown`, `fchmod`, `fchown`, `chmodat`/`fchmodat`, `fchownat`, `mkdir`, `mkdirat`, `close`, `openat`/`read_filename` — auto-handlers generated from `battery/handler.c.tpl` via template metaprogramming.\n- **Network (TCP)**: connect/accept/close/set-state for IPv4 and IPv6, tracked via `battery/handle_network_tcp_v4_*.c`, `handle_network_inet_csk_accept.c`, and `network-maps.h` (tuple→PID maps to reconstruct connections lacking process context).\n- **Dispatch model**: per-syscall `BPF_MAP_TYPE_PROG_ARRAY` + tail-call to per-PID handler or default handler (key=0); untracked probes return immediately.\n\n## 4. Design Patterns\n\n1. **Code generation as source of truth**: one protobuf schema (`generator/config.proto`) drives all downstream artifacts — C structs (`battery/event-structs-generated.h`), Go structs (`event-structs-generated.pb.go`), dispatch code (`probe/trace-events-generated.go`), and per-syscall BPF handlers via `handler.c.tpl` + `metagenerator` (a \"generator of generators\").\n2. **Template-based BPF handler generation** eliminates hand-written C duplication across 16+ syscall handlers.\n3. **Golden-master testing**: every traced event has a C test binary (`tests/test_sys_*.c`), an orchestrating `.script` driver with PID substitution (`stampwait.h` for synchronization), and a golden `expect.log` — rigorous black-box regression validation.\n4. **Spec-driven aggregation**: metrics pipeline driven by `examples/aggregator-spec.json` (config via `examples/config.json`).\n5. **Map-centric kernel↔user transition**: all BPF→Go communication via eBPF maps/perf ring buffers.\n\n## 5. Vendored Dependencies & Notable Observations\n\nThe `vendor/` tree (57+ directories) is substantial and includes:\n\n- **golang.org/x/text** — Unicode normalization, collation, bidirectional algorithm (used for hostname/event-string processing).\n- **gRPC v1.x (legacy, ~2016–2018)** — transport, ALTS/OAuth credentials, reflection, interop/stress harnesses. Version stamps (`golang.org/x/net/context`, `grpc.SupportPackageIsVersion4`) place this in the pre-`go1.8`-module era.\n- **Google Cloud API bindings** (Cloud Build, Datastore, Tasks, Vision, Dataproc, Container Engine) — heavy, largely **inferred/transitive** dependencies; no first-party traceleft code invoking these was confirmed in analyzed material. Likely vestigial or from an integration layer.\n- **yaml.v2, cobra, viper, afero, fsnotify** — CLI/config/file-system utilities.\n\n**Caveats:** Most of the bulk of the repository's file surface is vendored third-party code and generated output (`.pb.go`, codegen templates, Unicode tables, embedded binaries). The first-party logic concentrates in `bpf/`, `battery/`, `tracer/`, `probe/`, `metrics/`, `cli/`, `generator/`, `metagenerator/`, and `tests/`. Several earlier analysis chunks were truncated or binary-heavy (Go rodata tables, syscall metadata arrays, BPF object code).\n\n## 6. Build & Tooling\n\nMulti-stage **Makefiles** (root + per-dir) with `bpf/ebpf.mk` patterns for BPF compilation, a **`builder.Dockerfile`** (Fedora-based, clang/LLVM/kernel headers/go-protobuf), Go builds with `-Werror -O2`, and golden-vector crypto test suites in the vendored tree. Testing spans both native kernel eBPF and, in parts of the vendored x/net, a **pure-Go BPF VM** cross-checked against native eBPF output.\n\n## 7. Conclusion\n\nTraceleft is a **mature but period-specific eBPF tracing framework**: its defining value is the generated, two-language (C/Go) event pipeline — protobuf schemas mechanically produce identical kernel and user-space structs, template-generated BPF handlers scale syscall coverage with zero drift, and per-event golden tests provide the determinism expected of a security telemetry tool. The heavy `vendor/` footprint (notably Google Cloud API stubs, x/text, and legacy gRPC) reflects its 2017–2019 origin; most of that surface is third-party code, not project logic.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 107,
+ "chunks": 451,
+ "adapted": [
+  "107 chunks of 50000 words split into 451 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "prompt_tokens": 18009141,
+ "completion_tokens": 516580,
+ "calls": 461,
+ "calls_reused": 0,
+ "seconds": 133443.922,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

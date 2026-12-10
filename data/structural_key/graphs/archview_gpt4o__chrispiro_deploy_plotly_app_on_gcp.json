@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "GCP Services",
+  "Local Development",
+  "User",
+  "GCP Services::Dash App",
+  "GCP Services::BigQuery",
+  "GCP Services::Cloud Storage",
+  "Local Development::Local Environment"
+ ],
+ "entity_nodes": [
+  "User",
+  "GCP Services::Dash App",
+  "GCP Services::BigQuery",
+  "GCP Services::Cloud Storage",
+  "Local Development::Local Environment"
+ ],
+ "grouping_nodes": [
+  "GCP Services",
+  "Local Development"
+ ],
+ "edges": [
+  [
+   "GCP Services::Dash App",
+   "GCP Services::BigQuery"
+  ],
+  [
+   "GCP Services::Dash App",
+   "GCP Services::Cloud Storage"
+  ],
+  [
+   "GCP Services::Dash App",
+   "User"
+  ],
+  [
+   "Local Development::Local Environment",
+   "GCP Services::Dash App"
+  ],
+  [
+   "User",
+   "GCP Services::Dash App"
+  ],
+  [
+   "User",
+   "Local Development::Local Environment"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "GCP Services": "GCP Services",
+  "Local Development": "Local Development",
+  "User": "User",
+  "GCP Services::Dash App": "Dash App",
+  "GCP Services::BigQuery": "BigQuery",
+  "GCP Services::Cloud Storage": "Cloud Storage",
+  "Local Development::Local Environment": "Local Environment"
+ },
+ "notes": []
+}

@@ -1,0 +1,72 @@
+{
+ "key": "Bytom-Community_Bytom-Server",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 214,
+ "summary_chunks": 993,
+ "summary_adapted": [
+  "214 chunks of 50000 words split into 993 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 1016,
+ "summary_seconds": 79208.993,
+ "summary_prompt_tokens": 36979655,
+ "summary_completion_tokens": 1372349,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 375.457,
+ "codegen_prompt_tokens": 60652,
+ "codegen_completion_tokens": 4791,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_1.py\", line 3, in <module>\n    from diagrams.onprem.network import Nginx, LoadBalancer, NAT, Firewall\nImportError: cannot import name 'LoadBalancer' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 19209,
+   "completion_tokens": 1306,
+   "seconds": 104.893
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Cluster, EdgeStyle\nImportError: cannot import name 'EdgeStyle' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20698,
+   "completion_tokens": 1365,
+   "seconds": 106.031
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/Bytom-Community_Bytom-Server/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem.programming import GoServer\nModuleNotFoundError: No module named 'diagrams.onprem.programming'\n",
+   "prompt_tokens": 20745,
+   "completion_tokens": 2120,
+   "seconds": 164.533
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "nodes": [
+  "host",
+  "subsystem",
+  "host::Event Channel",
+  "host::Reader",
+  "host::DataStore",
+  "host::EventProducer",
+  "host::EventConsumer",
+  "host::ExternalService",
+  "host::Analyses",
+  "host::CpuList",
+  "host::CpuTimes",
+  "host::BackRequestQueue",
+  "host::LogSource",
+  "host::LostRecords",
+  "host::FrontRQueue",
+  "subsystem::BlkIoQueues",
+  "subsystem::Xen Stats"
+ ],
+ "entity_nodes": [
+  "host::Event Channel",
+  "host::Reader",
+  "host::DataStore",
+  "host::EventProducer",
+  "host::EventConsumer",
+  "host::ExternalService",
+  "host::Analyses",
+  "host::CpuList",
+  "host::CpuTimes",
+  "host::BackRequestQueue",
+  "host::LogSource",
+  "host::LostRecords",
+  "host::FrontRQueue",
+  "subsystem::BlkIoQueues",
+  "subsystem::Xen Stats"
+ ],
+ "grouping_nodes": [
+  "host",
+  "subsystem"
+ ],
+ "edges": [
+  [
+   "host::Analyses",
+   "host::CpuList"
+  ],
+  [
+   "host::CpuList",
+   "host::BackRequestQueue"
+  ],
+  [
+   "host::CpuList",
+   "host::CpuTimes"
+  ],
+  [
+   "host::CpuList",
+   "host::DataStore"
+  ],
+  [
+   "host::CpuList",
+   "host::EventConsumer"
+  ],
+  [
+   "host::CpuList",
+   "host::ExternalService"
+  ],
+  [
+   "host::CpuList",
+   "host::LostRecords"
+  ],
+  [
+   "host::CpuList",
+   "subsystem::BlkIoQueues"
+  ],
+  [
+   "host::CpuList",
+   "subsystem::Xen Stats"
+  ],
+  [
+   "host::EventConsumer",
+   "host::Analyses"
+  ],
+  [
+   "host::EventConsumer",
+   "host::Event Channel"
+  ],
+  [
+   "host::EventProducer",
+   "host::EventConsumer"
+  ],
+  [
+   "host::LogSource",
+   "host::Reader"
+  ],
+  [
+   "host::Reader",
+   "host::EventProducer"
+  ],
+  [
+   "subsystem::BlkIoQueues",
+   "host::CpuTimes"
+  ],
+  [
+   "subsystem::BlkIoQueues",
+   "host::DataStore"
+  ],
+  [
+   "subsystem::BlkIoQueues",
+   "host::EventConsumer"
+  ],
+  [
+   "subsystem::BlkIoQueues",
+   "host::ExternalService"
+  ],
+  [
+   "subsystem::BlkIoQueues",
+   "host::FrontRQueue"
+  ],
+  [
+   "subsystem::Xen Stats",
+   "host::CpuTimes"
+  ],
+  [
+   "subsystem::Xen Stats",
+   "host::DataStore"
+  ],
+  [
+   "subsystem::Xen Stats",
+   "host::EventConsumer"
+  ],
+  [
+   "subsystem::Xen Stats",
+   "host::ExternalService"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "subsystem": "subsystem",
+  "host::Event Channel": "Event Channel",
+  "host::Reader": "Reader",
+  "host::DataStore": "DataStore",
+  "host::EventProducer": "EventProducer",
+  "host::EventConsumer": "EventConsumer",
+  "host::ExternalService": "ExternalService",
+  "host::Analyses": "Analyses",
+  "host::CpuList": "CpuList",
+  "host::CpuTimes": "CpuTimes",
+  "host::BackRequestQueue": "BackRequestQueue",
+  "host::LogSource": "LogSource",
+  "host::LostRecords": "LostRecords",
+  "host::FrontRQueue": "FrontRQueue",
+  "subsystem::BlkIoQueues": "BlkIoQueues",
+  "subsystem::Xen Stats": "Xen Stats"
+ },
+ "notes": []
+}

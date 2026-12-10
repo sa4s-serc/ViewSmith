@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "Visualization Layer",
+  "Data Ingestion & Storage",
+  "Deployment Infrastructure",
+  "Visualization Layer::Zilgraph Front-end",
+  "Visualization Layer::Bokeh Server",
+  "Data Ingestion & Storage::Zilliqa Blockchain",
+  "Data Ingestion & Storage::Zilliqa Seed Node",
+  "Data Ingestion & Storage::Elasticsearch",
+  "Data Ingestion & Storage::MongoDB",
+  "Data Ingestion & Storage::ViewblockAPI",
+  "Data Ingestion & Storage::OHLC Database",
+  "Data Ingestion & Storage::Zillog Database",
+  "Data Ingestion & Storage::Zilswap",
+  "Deployment Infrastructure::Nginx"
+ ],
+ "entity_nodes": [
+  "Visualization Layer::Zilgraph Front-end",
+  "Visualization Layer::Bokeh Server",
+  "Data Ingestion & Storage::Zilliqa Blockchain",
+  "Data Ingestion & Storage::Zilliqa Seed Node",
+  "Data Ingestion & Storage::Elasticsearch",
+  "Data Ingestion & Storage::MongoDB",
+  "Data Ingestion & Storage::ViewblockAPI",
+  "Data Ingestion & Storage::OHLC Database",
+  "Data Ingestion & Storage::Zillog Database",
+  "Data Ingestion & Storage::Zilswap",
+  "Deployment Infrastructure::Nginx"
+ ],
+ "grouping_nodes": [
+  "Visualization Layer",
+  "Data Ingestion & Storage",
+  "Deployment Infrastructure"
+ ],
+ "edges": [
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::Elasticsearch"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::MongoDB"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::OHLC Database"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::ViewblockAPI"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::Zilliqa Blockchain"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::Zilliqa Seed Node"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Data Ingestion & Storage::Zillog Database"
+  ],
+  [
+   "Data Ingestion & Storage::Zilswap",
+   "Visualization Layer::Bokeh Server"
+  ],
+  [
+   "Deployment Infrastructure::Nginx",
+   "Visualization Layer::Bokeh Server"
+  ],
+  [
+   "Visualization Layer::Zilgraph Front-end",
+   "Data Ingestion & Storage::MongoDB"
+  ],
+  [
+   "Visualization Layer::Zilgraph Front-end",
+   "Data Ingestion & Storage::Zillog Database"
+  ],
+  [
+   "Visualization Layer::Zilgraph Front-end",
+   "Visualization Layer::Bokeh Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Visualization Layer": "Visualization Layer",
+  "Data Ingestion & Storage": "Data Ingestion & Storage",
+  "Deployment Infrastructure": "Deployment Infrastructure",
+  "Visualization Layer::Zilgraph Front-end": "Zilgraph Front-end",
+  "Visualization Layer::Bokeh Server": "Bokeh Server",
+  "Data Ingestion & Storage::Zilliqa Blockchain": "Zilliqa Blockchain",
+  "Data Ingestion & Storage::Zilliqa Seed Node": "Zilliqa Seed Node",
+  "Data Ingestion & Storage::Elasticsearch": "Elasticsearch",
+  "Data Ingestion & Storage::MongoDB": "MongoDB",
+  "Data Ingestion & Storage::ViewblockAPI": "ViewblockAPI",
+  "Data Ingestion & Storage::OHLC Database": "OHLC Database",
+  "Data Ingestion & Storage::Zillog Database": "Zillog Database",
+  "Data Ingestion & Storage::Zilswap": "Zilswap",
+  "Deployment Infrastructure::Nginx": "Nginx"
+ },
+ "notes": []
+}

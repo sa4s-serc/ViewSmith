@@ -1,0 +1,94 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "depctl CLI User",
+  "GitHub Repository",
+  "CI/CD Server",
+  "Kubernetes Cluster::gapfish-namespace",
+  "Kubernetes Cluster::Deployer",
+  "Kubernetes Cluster::K8s Service",
+  "Kubernetes Cluster::Event Stream Logger",
+  ".env Files",
+  "Deployer Docker Image",
+  "Plugins",
+  "Configuration Management"
+ ],
+ "entity_nodes": [
+  "depctl CLI User",
+  "GitHub Repository",
+  "CI/CD Server",
+  "Kubernetes Cluster::gapfish-namespace",
+  "Kubernetes Cluster::Deployer",
+  "Kubernetes Cluster::K8s Service",
+  "Kubernetes Cluster::Event Stream Logger",
+  ".env Files",
+  "Deployer Docker Image",
+  "Plugins",
+  "Configuration Management"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster"
+ ],
+ "edges": [
+  [
+   ".env Files",
+   "Kubernetes Cluster::Deployer"
+  ],
+  [
+   "CI/CD Server",
+   "Kubernetes Cluster::Deployer"
+  ],
+  [
+   "GitHub Repository",
+   "CI/CD Server"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "Configuration Management"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "Deployer Docker Image"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "GitHub Repository"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "Kubernetes Cluster::Event Stream Logger"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "Kubernetes Cluster::K8s Service"
+  ],
+  [
+   "Kubernetes Cluster::Deployer",
+   "Plugins"
+  ],
+  [
+   "Kubernetes Cluster::Event Stream Logger",
+   "Plugins"
+  ],
+  [
+   "depctl CLI User",
+   "Kubernetes Cluster::Deployer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "depctl CLI User": "depctl CLI User",
+  "GitHub Repository": "GitHub Repository",
+  "CI/CD Server": "CI/CD Server",
+  "Kubernetes Cluster::gapfish-namespace": "gapfish-namespace",
+  "Kubernetes Cluster::Deployer": "Deployer",
+  "Kubernetes Cluster::K8s Service": "K8s Service",
+  "Kubernetes Cluster::Event Stream Logger": "Event Stream Logger",
+  ".env Files": ".env Files",
+  "Deployer Docker Image": "Deployer Docker Image",
+  "Plugins": "Plugins",
+  "Configuration Management": "Configuration Management"
+ },
+ "notes": []
+}

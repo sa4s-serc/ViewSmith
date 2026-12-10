@@ -1,0 +1,206 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Frontend",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "External Services",
+   "kind": "external_service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Backend API",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Vulnerable Server Examples",
+   "kind": "server",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Payloads Database",
+   "kind": "database",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Deployment Infrastructure",
+   "kind": "deployment_resource",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Control Flow",
+   "kind": "actor",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Swagger API",
+   "kind": "external_service",
+   "parent": 1,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "scan request",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "query payloads",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "execute payloads",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "kind": "uses",
+   "label": "report results",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "runtime support",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "runtime interaction",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "kind": "uses",
+   "label": "documentation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "kind": "uses",
+   "label": "runtime support",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "label": "scan request"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "query payloads"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "execute payloads"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "report results"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "runtime support"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "runtime interaction"
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "label": "documentation"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "label": "runtime support"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "label": "communication"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node names are clear and edges labeled, but many crossing curves from User and ProxyAdmin overlap labels, ProxyAdmin has duplicate 'upgrade' edges to TokenSpender, and Unit Tests floats unconnected."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "TokenSpender, OracleAggregator and SyntheticAggregator appear, but the central Core, Registry, Governance actors, OpiumProxyFactory and OpiumPositionToken are missing along with all their relationships (get params/addresses, claim tokens, deploy/mint/burn); extras like User, ProxyAdmin, BalanceHelper, OnChainPositionsLens and Unit Tests are added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform, but the structure is not aligned: the ground truth's Core-centric contract system with Registry configuration flows is replaced by a user/proxy-admin upgrade view, losing its semantics."
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "summary": "# Open_Risk_API Repository Analysis: Complete Report\n\n## Overview\n\nThis repository implements the **Open Risk API**, an open-source API for distributed development, deployment, and use of financial risk models, licensed under **Mozilla Public License 2.0**. The project demonstrates the Open Risk Platform ecosystem using credit risk analysis in loan portfolios as a proof-of-concept use case, built with Python, MongoDB, Flask, python-eve, and semantic web technologies.\n\n## Repository Structure\n\n- **`OpenCPM/`** — Open Credit Portfolio Management suite: architecture overview, README, and UML diagrams (`smelib.ep`)\n- **`NPL-Concentration/`** — Concentration risk model module with computation orchestration, semantic model definitions (RDF), and spreadsheet templates\n- **`model_server/`** — Flask-based model server with REST API and embedded concentration library\n- **`data_server/`** — MongoDB-backed portfolio data server built on python-Eve\n- **`clients/`** — Client-side API explorer demonstrating end-to-end usage\n- **`libreoffice_macros.py`** — UNO-based automation connecting LibreOffice Calc to the API\n\n## Key Functionalities\n\n### 1. Semantic REST API (Model Server)\nThe core is a **Semantic REST API** (`model_server.py`, `NPL-Concentration/Model_Server.py`) using Flask routes with RDF/JSON-LD model metadata:\n- `/models/` — returns model registry as JSON-LD\n- `/<model_name>` (GET) — returns model description from RDF files\n- `/<model_name>` (POST) — performs risk calculations via `Compute.py`'s `calculate()` function\n- `<model_name>/<calc_id>` — retrieves stored calculation results\n\n### 2. Concentration Risk Models\nThree portfolio concentration metrics implemented in `concentration_library.py`:\n- **Gini Index** (`cl.gini()`), **Herfindahl-Hirschman Index** (`cl.hhi()`), **Shannon Index** (`cl.shannon()`)\n- The library also includes `hk`, `atkinson`, `gei`, `theil`, `kolm` functions, all operating on positive value vectors with normalization before computation\n- `model.py` provides an object-oriented `Index` class with vectorized row-wise calculations and bootstrap confidence intervals via `np.random.choice` resampling\n\n### 3. OpenCPM Suite\n`OpenCPM/Overview.md` describes a seven-module credit portfolio management application: Simulation Engine, Model Configurator, Portfolio Creator, Visualizer, Explorer, Risk Visualizer, and Report Creator, plus two database APIs. The `.ep` UML diagram documents components including Scoring Engine, Scenario Engine, and Valuation Engine. OpenCPM functions as a **federated ecosystem hub**, linking to sibling projects (equinox, openNPL, solstice, openLGD, openRiskScore, transitionMatrix) rather than being a monolithic product.\n\n### 4. Demo Components\n- **`clients/explorer.py`** — Full client workflow demonstration: model discovery, portfolio data retrieval, calculation ticket submission, and result retrieval\n- **`data_server/run.py` + `settings.py`** — Eve-based server exposing `obligors` collection with Cerberus schema validation, pagination, and MongoDB configuration\n- **`libreoffice_macros.py`** — UNO-based macro that consolidates spreadsheet data into JSON payloads and posts them to the model server, using a `create_payload()` helper supporting dimension selection (LOAN, NACE, NUTS)\n\n## Architecture & Patterns\n\n- **Layered separation**: REST API layer → calculation logic → semantic metadata → MongoDB persistence\n- **Registry/DI pattern**: Models registered in an RDF graph (namespace `http://www.openriskplatform.org/ns/doam#`) and dynamically discovered via `/models/`; production would use a document store\n- **Ticket/Job pattern**: POSTing calculation tickets decouples submission from execution — tickets are stored in MongoDB (`calculations.inputs`/`calculations.outputs`) and results retrieved via returned URLs\n- **Client–Server decoupling**: The model server pulls portfolio data from the data server rather than hardcoding it, enabling component reuse\n- **Service discovery**: RDF files with embedded service endpoints and documentation URLs enable standardized model discovery\n- **Template Method**: Repeated RDF parsing/serialization boilerplate in model routes suggests a common model-loading workflow\n\n## Notable Observations\n\n- **Duplication**: `concentration_library.py` exists in both `OpenCPM/NPL-Concentration/` and `model_server/` with nearly identical content (v0.3 vs v0.2), likely a copy to reduce dependency complexity\n- **Hardcoded endpoints** (`127.0.0.1:5011`, `:5012`) and MongoDB dependency make the demo non-portable\n- **Live server uses hardcoded graph**: The Flask server builds an in-memory RDF graph rather than reading the `.rdf` files at runtime (though files are part of the documented metadata layer)\n- **Library constraint**: `get_weights` raises `TypeError` on non-positive input data\n- **Data server documentation typo**: sample script references `db.obligor` instead of `db.obligors`\n\n## Conclusion\n\nThe repository presents a coherent three-tier demo system (data server, model server, client) demonstrating service-oriented risk model computation with semantic Web metadata (RDF/JSON-LD), pattern-based architecture (registry, ticket pattern, strategy dispatch for gini/hhi/shannon selection), and client integration via a REST explorer and LibreOffice automation. It serves both as a working demonstration of the Open Risk API specification and as documentation for the broader OpenCPM/OCRP ecosystem.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 70373,
+ "completion_tokens": 3947,
+ "calls": 3,
+ "seconds": 28472.84,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

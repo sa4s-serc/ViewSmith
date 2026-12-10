@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Frontend (Go)",
+  "Backend (Java)",
+  "Web/Mobile Users",
+  "Frontend (Go)::Event Collector (/track endpoint)",
+  "Frontend (Go)::Async Publisher",
+  "Frontend (Go)::Metrics (/metrics endpoint)",
+  "Frontend (Go)::Kubernetes Cluster",
+  "Google Pub/Sub",
+  "Backend (Java)::Dataflow Pipeline",
+  "Backend (Java)::GCS Schema Bucket",
+  "Backend (Java)::BigQuery Tables",
+  "Backend (Java)::Error Table"
+ ],
+ "entity_nodes": [
+  "Web/Mobile Users",
+  "Frontend (Go)::Event Collector (/track endpoint)",
+  "Frontend (Go)::Async Publisher",
+  "Frontend (Go)::Metrics (/metrics endpoint)",
+  "Frontend (Go)::Kubernetes Cluster",
+  "Google Pub/Sub",
+  "Backend (Java)::Dataflow Pipeline",
+  "Backend (Java)::GCS Schema Bucket",
+  "Backend (Java)::BigQuery Tables",
+  "Backend (Java)::Error Table"
+ ],
+ "grouping_nodes": [
+  "Frontend (Go)",
+  "Backend (Java)"
+ ],
+ "edges": [
+  [
+   "Backend (Java)::Dataflow Pipeline",
+   "Backend (Java)::BigQuery Tables"
+  ],
+  [
+   "Backend (Java)::Dataflow Pipeline",
+   "Backend (Java)::Error Table"
+  ],
+  [
+   "Backend (Java)::GCS Schema Bucket",
+   "Backend (Java)::Dataflow Pipeline"
+  ],
+  [
+   "Frontend (Go)::Async Publisher",
+   "Google Pub/Sub"
+  ],
+  [
+   "Frontend (Go)::Event Collector (/track endpoint)",
+   "Frontend (Go)::Async Publisher"
+  ],
+  [
+   "Frontend (Go)::Event Collector (/track endpoint)",
+   "Frontend (Go)::Metrics (/metrics endpoint)"
+  ],
+  [
+   "Google Pub/Sub",
+   "Backend (Java)::Dataflow Pipeline"
+  ],
+  [
+   "Web/Mobile Users",
+   "Frontend (Go)::Event Collector (/track endpoint)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend (Go)": "Frontend (Go)",
+  "Backend (Java)": "Backend (Java)",
+  "Web/Mobile Users": "Web/Mobile Users",
+  "Frontend (Go)::Event Collector (/track endpoint)": "Event Collector (/track endpoint)",
+  "Frontend (Go)::Async Publisher": "Async Publisher",
+  "Frontend (Go)::Metrics (/metrics endpoint)": "Metrics (/metrics endpoint)",
+  "Frontend (Go)::Kubernetes Cluster": "Kubernetes Cluster",
+  "Google Pub/Sub": "Google Pub/Sub",
+  "Backend (Java)::Dataflow Pipeline": "Dataflow Pipeline",
+  "Backend (Java)::GCS Schema Bucket": "GCS Schema Bucket",
+  "Backend (Java)::BigQuery Tables": "BigQuery Tables",
+  "Backend (Java)::Error Table": "Error Table"
+ },
+ "notes": []
+}

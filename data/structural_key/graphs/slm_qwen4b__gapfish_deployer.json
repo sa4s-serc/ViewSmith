@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Bugsnag",
+  "Deployer Service",
+  "Container Registry",
+  "Git Repository",
+  "depctl CLI"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster",
+  "Bugsnag",
+  "Deployer Service",
+  "Container Registry",
+  "Git Repository",
+  "depctl CLI"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Container Registry",
+   "depctl CLI"
+  ],
+  [
+   "Deployer Service",
+   "Bugsnag"
+  ],
+  [
+   "Deployer Service",
+   "Container Registry"
+  ],
+  [
+   "Deployer Service",
+   "Git Repository"
+  ],
+  [
+   "Deployer Service",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Git Repository",
+   "depctl CLI"
+  ],
+  [
+   "depctl CLI",
+   "Deployer Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Bugsnag": "Bugsnag",
+  "Deployer Service": "Deployer Service",
+  "Container Registry": "Container Registry",
+  "Git Repository": "Git Repository",
+  "depctl CLI": "depctl CLI"
+ },
+ "notes": []
+}

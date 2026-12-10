@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Xentrace Data Capture",
+  "Reader Event Parsing",
+  "EventHandler Event Handling",
+  "Analysis Tools Analysis",
+  "CPU Utilization (cpu_time_sharing)",
+  "CPU Scheduling Latency (cpu_wait)",
+  "Time in Hypervisor (xen_dom_time_sharing)",
+  "Disk I/O (blk_io_queues)",
+  "Xen Event Statistics (xen_stats)",
+  "Trap Counting (trap)"
+ ],
+ "entity_nodes": [
+  "Xentrace Data Capture",
+  "Reader Event Parsing",
+  "EventHandler Event Handling",
+  "Analysis Tools Analysis",
+  "CPU Utilization (cpu_time_sharing)",
+  "CPU Scheduling Latency (cpu_wait)",
+  "Time in Hypervisor (xen_dom_time_sharing)",
+  "Disk I/O (blk_io_queues)",
+  "Xen Event Statistics (xen_stats)",
+  "Trap Counting (trap)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Analysis Tools Analysis",
+   "CPU Scheduling Latency (cpu_wait)"
+  ],
+  [
+   "Analysis Tools Analysis",
+   "CPU Utilization (cpu_time_sharing)"
+  ],
+  [
+   "Analysis Tools Analysis",
+   "Disk I/O (blk_io_queues)"
+  ],
+  [
+   "Analysis Tools Analysis",
+   "Time in Hypervisor (xen_dom_time_sharing)"
+  ],
+  [
+   "Analysis Tools Analysis",
+   "Trap Counting (trap)"
+  ],
+  [
+   "Analysis Tools Analysis",
+   "Xen Event Statistics (xen_stats)"
+  ],
+  [
+   "EventHandler Event Handling",
+   "Analysis Tools Analysis"
+  ],
+  [
+   "Reader Event Parsing",
+   "EventHandler Event Handling"
+  ],
+  [
+   "Xentrace Data Capture",
+   "Reader Event Parsing"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Xentrace Data Capture": "Xentrace Data Capture",
+  "Reader Event Parsing": "Reader Event Parsing",
+  "EventHandler Event Handling": "EventHandler Event Handling",
+  "Analysis Tools Analysis": "Analysis Tools Analysis",
+  "CPU Utilization (cpu_time_sharing)": "CPU Utilization (cpu_time_sharing)",
+  "CPU Scheduling Latency (cpu_wait)": "CPU Scheduling Latency (cpu_wait)",
+  "Time in Hypervisor (xen_dom_time_sharing)": "Time in Hypervisor (xen_dom_time_sharing)",
+  "Disk I/O (blk_io_queues)": "Disk I/O (blk_io_queues)",
+  "Xen Event Statistics (xen_stats)": "Xen Event Statistics (xen_stats)",
+  "Trap Counting (trap)": "Trap Counting (trap)"
+ },
+ "notes": []
+}

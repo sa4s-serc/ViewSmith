@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Application Layers",
+  "External Systems",
+  "Application Layers::Frameworks & Drivers",
+  "Application Layers::Interface Adapters",
+  "Application Layers::Entities",
+  "Application Layers::Use Cases",
+  "Application Layers::Health Check System",
+  "External Systems::PostgreSQL Database",
+  "External Systems::OpenWeatherMap API",
+  "External Systems::Kubernetes Deployment",
+  "External Systems::Build & Deploy Pipeline",
+  "External Systems::Payara Micro Server",
+  "External Systems::Hoverfly"
+ ],
+ "entity_nodes": [
+  "Application Layers::Frameworks & Drivers",
+  "Application Layers::Interface Adapters",
+  "Application Layers::Entities",
+  "Application Layers::Use Cases",
+  "Application Layers::Health Check System",
+  "External Systems::PostgreSQL Database",
+  "External Systems::OpenWeatherMap API",
+  "External Systems::Kubernetes Deployment",
+  "External Systems::Build & Deploy Pipeline",
+  "External Systems::Payara Micro Server",
+  "External Systems::Hoverfly"
+ ],
+ "grouping_nodes": [
+  "Application Layers",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Application Layers::Entities",
+   "External Systems::PostgreSQL Database"
+  ],
+  [
+   "Application Layers::Frameworks & Drivers",
+   "External Systems::Build & Deploy Pipeline"
+  ],
+  [
+   "Application Layers::Frameworks & Drivers",
+   "External Systems::OpenWeatherMap API"
+  ],
+  [
+   "Application Layers::Frameworks & Drivers",
+   "External Systems::PostgreSQL Database"
+  ],
+  [
+   "Application Layers::Health Check System",
+   "External Systems::Build & Deploy Pipeline"
+  ],
+  [
+   "Application Layers::Health Check System",
+   "External Systems::Payara Micro Server"
+  ],
+  [
+   "Application Layers::Interface Adapters",
+   "External Systems::Build & Deploy Pipeline"
+  ],
+  [
+   "Application Layers::Interface Adapters",
+   "External Systems::OpenWeatherMap API"
+  ],
+  [
+   "Application Layers::Use Cases",
+   "External Systems::OpenWeatherMap API"
+  ],
+  [
+   "External Systems::Hoverfly",
+   "External Systems::Build & Deploy Pipeline"
+  ],
+  [
+   "External Systems::Hoverfly",
+   "External Systems::Kubernetes Deployment"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Layers": "Application Layers",
+  "External Systems": "External Systems",
+  "Application Layers::Frameworks & Drivers": "Frameworks & Drivers",
+  "Application Layers::Interface Adapters": "Interface Adapters",
+  "Application Layers::Entities": "Entities",
+  "Application Layers::Use Cases": "Use Cases",
+  "Application Layers::Health Check System": "Health Check System",
+  "External Systems::PostgreSQL Database": "PostgreSQL Database",
+  "External Systems::OpenWeatherMap API": "OpenWeatherMap API",
+  "External Systems::Kubernetes Deployment": "Kubernetes Deployment",
+  "External Systems::Build & Deploy Pipeline": "Build & Deploy Pipeline",
+  "External Systems::Payara Micro Server": "Payara Micro Server",
+  "External Systems::Hoverfly": "Hoverfly"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Very simple and readable layout with labeled icons, but names are generic (Load Balancer, Web Server 1/2, Database) and do not convey the bot-hosting purpose; edges are unlabeled."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the user, Bot Service with its channels (Skype, Teams, Web Chat), the HTTPS endpoint with TLS certificate, the Application Gateway inside an AGW-Subnet within a Virtual Network, DNS, and the BOT-AppService. Only a load-balancer-like gateway loosely corresponds; two web servers and a database are invented."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icons and arrows are internally uniform, but the diagram uses AWS-style generic web-tier notation and a structure (LB -> servers -> DB) that does not align with the ground truth's Azure bot -> application gateway -> app service flow."
+  }
+}

@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "nginx",
+  "Dubbo service consumer",
+  "ZooKeeper registry",
+  "MySQL",
+  "External client",
+  "Memcached"
+ ],
+ "entity_nodes": [
+  "nginx",
+  "Dubbo service consumer",
+  "ZooKeeper registry",
+  "MySQL",
+  "External client",
+  "Memcached"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Dubbo service consumer",
+   "Memcached"
+  ],
+  [
+   "Dubbo service consumer",
+   "MySQL"
+  ],
+  [
+   "Dubbo service consumer",
+   "ZooKeeper registry"
+  ],
+  [
+   "External client",
+   "nginx"
+  ],
+  [
+   "nginx",
+   "Dubbo service consumer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "nginx": "nginx",
+  "Dubbo service consumer": "Dubbo service consumer",
+  "ZooKeeper registry": "ZooKeeper registry",
+  "MySQL": "MySQL",
+  "External client": "External client",
+  "Memcached": "Memcached"
+ },
+ "notes": []
+}

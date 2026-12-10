@@ -1,0 +1,72 @@
+{
+ "key": "annashres_CustomerBot",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "customer_bot.png.png",
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5523.885,
+ "summary_prompt_tokens": 22618,
+ "summary_completion_tokens": 2082,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5170.192,
+ "codegen_prompt_tokens": 58565,
+ "codegen_completion_tokens": 1743,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/annashres_CustomerBot/attempt_1.py\", line 11, in <module>\n    from diagrams.onprem.network import Teams\nImportError: cannot import name 'Teams' from 'diagrams.onprem.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/network.py)\n",
+   "prompt_tokens": 19047,
+   "completion_tokens": 581,
+   "seconds": 1500.554
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/annashres_CustomerBot/attempt_2.py\", line 28, in <module>\n    webchat = WebChat(\"Web Chat\")\n              ^^^^^^^\nNameError: name 'WebChat' is not defined\n",
+   "prompt_tokens": 19786,
+   "completion_tokens": 556,
+   "seconds": 2069.221
+  },
+  {
+   "attempt": 3,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "customer_bot.png.png"
+   ],
+   "image": "customer_bot.png.png",
+   "error": "",
+   "prompt_tokens": 19732,
+   "completion_tokens": 606,
+   "seconds": 1600.417
+  }
+ ]
+}

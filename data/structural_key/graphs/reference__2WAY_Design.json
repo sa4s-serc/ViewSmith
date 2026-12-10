@@ -1,0 +1,187 @@
+{
+ "nodes": [
+  "P2P Network",
+  "2WAY::Peer Discovery",
+  "2WAY::Peers",
+  "2WAY::Connection Manager",
+  "2WAY::Wallet",
+  "2WAY::API",
+  "App",
+  "2WAY::Messages",
+  "2WAY::Encrypt/Decrypt",
+  "2WAY::Validation Engine",
+  "2WAY::Storage Engine",
+  "2WAY::Messages #2",
+  "2WAY::ACL",
+  "2WAY::File System",
+  "2WAY"
+ ],
+ "entity_nodes": [
+  "P2P Network",
+  "2WAY::Peer Discovery",
+  "2WAY::Peers",
+  "2WAY::Connection Manager",
+  "2WAY::Wallet",
+  "2WAY::API",
+  "App",
+  "2WAY::Messages",
+  "2WAY::Encrypt/Decrypt",
+  "2WAY::Validation Engine",
+  "2WAY::Storage Engine",
+  "2WAY::Messages #2",
+  "2WAY::ACL",
+  "2WAY::File System"
+ ],
+ "grouping_nodes": [
+  "2WAY"
+ ],
+ "edges": [
+  [
+   "2WAY::ACL",
+   "2WAY::Storage Engine"
+  ],
+  [
+   "2WAY::API",
+   "2WAY::Connection Manager"
+  ],
+  [
+   "2WAY::API",
+   "2WAY::Wallet"
+  ],
+  [
+   "2WAY::API",
+   "App"
+  ],
+  [
+   "2WAY::Connection Manager",
+   "2WAY::API"
+  ],
+  [
+   "2WAY::Connection Manager",
+   "2WAY::Encrypt/Decrypt"
+  ],
+  [
+   "2WAY::Connection Manager",
+   "2WAY::Messages"
+  ],
+  [
+   "2WAY::Connection Manager",
+   "2WAY::Peer Discovery"
+  ],
+  [
+   "2WAY::Connection Manager",
+   "2WAY::Wallet"
+  ],
+  [
+   "2WAY::Encrypt/Decrypt",
+   "2WAY::Connection Manager"
+  ],
+  [
+   "2WAY::Encrypt/Decrypt",
+   "2WAY::Validation Engine"
+  ],
+  [
+   "2WAY::File System",
+   "2WAY::Storage Engine"
+  ],
+  [
+   "2WAY::Messages",
+   "2WAY::Connection Manager"
+  ],
+  [
+   "2WAY::Messages",
+   "2WAY::Validation Engine"
+  ],
+  [
+   "2WAY::Messages #2",
+   "2WAY::Storage Engine"
+  ],
+  [
+   "2WAY::Peer Discovery",
+   "2WAY::Connection Manager"
+  ],
+  [
+   "2WAY::Peer Discovery",
+   "2WAY::Peers"
+  ],
+  [
+   "2WAY::Peer Discovery",
+   "P2P Network"
+  ],
+  [
+   "2WAY::Peers",
+   "2WAY::Peer Discovery"
+  ],
+  [
+   "2WAY::Storage Engine",
+   "2WAY::ACL"
+  ],
+  [
+   "2WAY::Storage Engine",
+   "2WAY::File System"
+  ],
+  [
+   "2WAY::Storage Engine",
+   "2WAY::Messages #2"
+  ],
+  [
+   "2WAY::Storage Engine",
+   "2WAY::Validation Engine"
+  ],
+  [
+   "2WAY::Storage Engine",
+   "2WAY::Wallet"
+  ],
+  [
+   "2WAY::Validation Engine",
+   "2WAY::Encrypt/Decrypt"
+  ],
+  [
+   "2WAY::Validation Engine",
+   "2WAY::Messages"
+  ],
+  [
+   "2WAY::Validation Engine",
+   "2WAY::Storage Engine"
+  ],
+  [
+   "2WAY::Wallet",
+   "2WAY::API"
+  ],
+  [
+   "2WAY::Wallet",
+   "2WAY::Connection Manager"
+  ],
+  [
+   "2WAY::Wallet",
+   "2WAY::Storage Engine"
+  ],
+  [
+   "App",
+   "2WAY::API"
+  ],
+  [
+   "P2P Network",
+   "2WAY::Peer Discovery"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "P2P Network": "P2P Network",
+  "2WAY::Peer Discovery": "Peer Discovery",
+  "2WAY::Peers": "Peers",
+  "2WAY::Connection Manager": "Connection Manager",
+  "2WAY::Wallet": "Wallet",
+  "2WAY::API": "API",
+  "App": "App",
+  "2WAY::Messages": "Messages",
+  "2WAY::Encrypt/Decrypt": "Encrypt/Decrypt",
+  "2WAY::Validation Engine": "Validation Engine",
+  "2WAY::Storage Engine": "Storage Engine",
+  "2WAY::Messages #2": "Messages",
+  "2WAY::ACL": "ACL",
+  "2WAY::File System": "File System",
+  "2WAY": "2WAY"
+ },
+ "notes": []
+}

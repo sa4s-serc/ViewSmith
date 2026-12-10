@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Edge & Entry",
+  "Backend Services",
+  "Data & Storage",
+  "Execution Infrastructure",
+  "Frontend Layer::User",
+  "Frontend Layer::Web Client",
+  "Edge & Entry::Nginx Reverse Proxy",
+  "Edge & Entry::AWS CloudFront",
+  "Backend Services::API Server",
+  "Backend Services::Socket Server",
+  "Data & Storage::MySQL Database",
+  "Data & Storage::Redis Cache",
+  "Data & Storage::InfluxDB",
+  "Execution Infrastructure::Sandbox Execution Environment"
+ ],
+ "entity_nodes": [
+  "Frontend Layer::User",
+  "Frontend Layer::Web Client",
+  "Edge & Entry::Nginx Reverse Proxy",
+  "Edge & Entry::AWS CloudFront",
+  "Backend Services::API Server",
+  "Backend Services::Socket Server",
+  "Data & Storage::MySQL Database",
+  "Data & Storage::Redis Cache",
+  "Data & Storage::InfluxDB",
+  "Execution Infrastructure::Sandbox Execution Environment"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Edge & Entry",
+  "Backend Services",
+  "Data & Storage",
+  "Execution Infrastructure"
+ ],
+ "edges": [
+  [
+   "Backend Services::API Server",
+   "Data & Storage::InfluxDB"
+  ],
+  [
+   "Backend Services::API Server",
+   "Data & Storage::MySQL Database"
+  ],
+  [
+   "Backend Services::API Server",
+   "Data & Storage::Redis Cache"
+  ],
+  [
+   "Backend Services::API Server",
+   "Edge & Entry::AWS CloudFront"
+  ],
+  [
+   "Backend Services::API Server",
+   "Execution Infrastructure::Sandbox Execution Environment"
+  ],
+  [
+   "Backend Services::Socket Server",
+   "Backend Services::API Server"
+  ],
+  [
+   "Backend Services::Socket Server",
+   "Data & Storage::MySQL Database"
+  ],
+  [
+   "Backend Services::Socket Server",
+   "Data & Storage::Redis Cache"
+  ],
+  [
+   "Backend Services::Socket Server",
+   "Edge & Entry::AWS CloudFront"
+  ],
+  [
+   "Edge & Entry::Nginx Reverse Proxy",
+   "Frontend Layer::Web Client"
+  ],
+  [
+   "Frontend Layer::User",
+   "Frontend Layer::Web Client"
+  ],
+  [
+   "Frontend Layer::Web Client",
+   "Backend Services::API Server"
+  ],
+  [
+   "Frontend Layer::Web Client",
+   "Backend Services::Socket Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Edge & Entry": "Edge & Entry",
+  "Backend Services": "Backend Services",
+  "Data & Storage": "Data & Storage",
+  "Execution Infrastructure": "Execution Infrastructure",
+  "Frontend Layer::User": "User",
+  "Frontend Layer::Web Client": "Web Client",
+  "Edge & Entry::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "Edge & Entry::AWS CloudFront": "AWS CloudFront",
+  "Backend Services::API Server": "API Server",
+  "Backend Services::Socket Server": "Socket Server",
+  "Data & Storage::MySQL Database": "MySQL Database",
+  "Data & Storage::Redis Cache": "Redis Cache",
+  "Data & Storage::InfluxDB": "InfluxDB",
+  "Execution Infrastructure::Sandbox Execution Environment": "Sandbox Execution Environment"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Layers are labeled and edges have numbered descriptive labels, but long diagonal connectors cross the canvas (e.g., BTSDeck to Twitter API) and some labels sit far from their edges, reducing readability."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Only Twitter API, Spark processing and Cassandra correspond to the ground truth. Missing the Kafka Producer, Kafka topics (tweets, retweets), the separate Batch Processor (Spark Trend) and Stream Processor (SparkStreaming Feed) consumers, Spark Master/Worker, and Cassandra keyspaces (tweet_dataset, retweet_dataset). Many extra elements (User, BTSDeck frontend, API Gateway, Auth Server, Redis, MySQL) are added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is consistent, but the structure does not match: the ground truth is a Twitter -> Kafka -> Spark stream/batch -> Cassandra pipeline, while the generated diagram is a user-facing web application with authentication and multiple databases, with no Kafka layer at all."
+  }
+}

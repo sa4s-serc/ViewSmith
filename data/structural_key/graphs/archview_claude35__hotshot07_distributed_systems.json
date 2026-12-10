@@ -1,0 +1,56 @@
+{
+ "nodes": [
+  "Backend Microservices",
+  "Frontend (React/MUI)",
+  "Backend Microservices::Authentication Service",
+  "Backend Microservices::Athlete Availability Service",
+  "Backend Microservices::Test Scheduling & Reporting Service",
+  "DynamoDB"
+ ],
+ "entity_nodes": [
+  "Frontend (React/MUI)",
+  "Backend Microservices::Authentication Service",
+  "Backend Microservices::Athlete Availability Service",
+  "Backend Microservices::Test Scheduling & Reporting Service",
+  "DynamoDB"
+ ],
+ "grouping_nodes": [
+  "Backend Microservices"
+ ],
+ "edges": [
+  [
+   "Backend Microservices::Athlete Availability Service",
+   "DynamoDB"
+  ],
+  [
+   "Backend Microservices::Authentication Service",
+   "DynamoDB"
+  ],
+  [
+   "Backend Microservices::Test Scheduling & Reporting Service",
+   "DynamoDB"
+  ],
+  [
+   "Frontend (React/MUI)",
+   "Backend Microservices::Athlete Availability Service"
+  ],
+  [
+   "Frontend (React/MUI)",
+   "Backend Microservices::Authentication Service"
+  ],
+  [
+   "Frontend (React/MUI)",
+   "Backend Microservices::Test Scheduling & Reporting Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Backend Microservices": "Backend Microservices",
+  "Frontend (React/MUI)": "Frontend (React/MUI)",
+  "Backend Microservices::Authentication Service": "Authentication Service",
+  "Backend Microservices::Athlete Availability Service": "Athlete Availability Service",
+  "Backend Microservices::Test Scheduling & Reporting Service": "Test Scheduling & Reporting Service",
+  "DynamoDB": "DynamoDB"
+ },
+ "notes": []
+}

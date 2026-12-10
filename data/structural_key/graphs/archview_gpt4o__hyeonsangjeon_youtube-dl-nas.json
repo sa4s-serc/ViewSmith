@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "Containerized Web Server",
+  "External Systems",
+  "Authenticated User",
+  "Containerized Web Server::youtube-dl-server.py",
+  "Containerized Web Server::Basic Auth",
+  "Containerized Web Server::REST API",
+  "Containerized Web Server::WebSocket",
+  "Containerized Web Server::Download Queue",
+  "Containerized Web Server::Download Worker",
+  "External Systems::yt-dlp/youtube-dl",
+  "External Systems::Dockerized Application",
+  "External Systems::Daily Updates",
+  "External Systems::Auth.json",
+  "Real-time Monitoring"
+ ],
+ "entity_nodes": [
+  "Authenticated User",
+  "Containerized Web Server::youtube-dl-server.py",
+  "Containerized Web Server::Basic Auth",
+  "Containerized Web Server::REST API",
+  "Containerized Web Server::WebSocket",
+  "Containerized Web Server::Download Queue",
+  "Containerized Web Server::Download Worker",
+  "External Systems::yt-dlp/youtube-dl",
+  "External Systems::Dockerized Application",
+  "External Systems::Daily Updates",
+  "External Systems::Auth.json",
+  "Real-time Monitoring"
+ ],
+ "grouping_nodes": [
+  "Containerized Web Server",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Authenticated User",
+   "Containerized Web Server::youtube-dl-server.py"
+  ],
+  [
+   "Containerized Web Server::Basic Auth",
+   "Containerized Web Server::youtube-dl-server.py"
+  ],
+  [
+   "Containerized Web Server::Download Queue",
+   "Containerized Web Server::Download Worker"
+  ],
+  [
+   "Containerized Web Server::Download Worker",
+   "External Systems::yt-dlp/youtube-dl"
+  ],
+  [
+   "Containerized Web Server::REST API",
+   "Containerized Web Server::Download Queue"
+  ],
+  [
+   "Containerized Web Server::WebSocket",
+   "Real-time Monitoring"
+  ],
+  [
+   "Containerized Web Server::youtube-dl-server.py",
+   "Containerized Web Server::Basic Auth"
+  ],
+  [
+   "Containerized Web Server::youtube-dl-server.py",
+   "Containerized Web Server::REST API"
+  ],
+  [
+   "Containerized Web Server::youtube-dl-server.py",
+   "Containerized Web Server::WebSocket"
+  ],
+  [
+   "External Systems::Auth.json",
+   "Containerized Web Server::youtube-dl-server.py"
+  ],
+  [
+   "External Systems::Daily Updates",
+   "External Systems::yt-dlp/youtube-dl"
+  ],
+  [
+   "External Systems::Dockerized Application",
+   "Containerized Web Server::youtube-dl-server.py"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Containerized Web Server": "Containerized Web Server",
+  "External Systems": "External Systems",
+  "Authenticated User": "Authenticated User",
+  "Containerized Web Server::youtube-dl-server.py": "youtube-dl-server.py",
+  "Containerized Web Server::Basic Auth": "Basic Auth",
+  "Containerized Web Server::REST API": "REST API",
+  "Containerized Web Server::WebSocket": "WebSocket",
+  "Containerized Web Server::Download Queue": "Download Queue",
+  "Containerized Web Server::Download Worker": "Download Worker",
+  "External Systems::yt-dlp/youtube-dl": "yt-dlp/youtube-dl",
+  "External Systems::Dockerized Application": "Dockerized Application",
+  "External Systems::Daily Updates": "Daily Updates",
+  "External Systems::Auth.json": "Auth.json",
+  "Real-time Monitoring": "Real-time Monitoring"
+ },
+ "notes": []
+}

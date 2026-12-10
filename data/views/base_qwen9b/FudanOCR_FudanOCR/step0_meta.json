@@ -1,0 +1,72 @@
+{
+ "key": "FudanOCR_FudanOCR",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 15,
+ "summary_chunks": 61,
+ "summary_adapted": [
+  "15 chunks of 50000 words split into 61 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 64,
+ "summary_seconds": 22323.76,
+ "summary_prompt_tokens": 2438383,
+ "summary_completion_tokens": 92787,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1841.427,
+ "codegen_prompt_tokens": 60568,
+ "codegen_completion_tokens": 2398,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem import container, database, network, storage, web\nImportError: cannot import name 'web' from 'diagrams.onprem' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/__init__.py)\n",
+   "prompt_tokens": 19532,
+   "completion_tokens": 817,
+   "seconds": 735.291
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem import container, database, workflow, monitoring, machinelearning\nImportError: cannot import name 'machinelearning' from 'diagrams.onprem' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/__init__.py)\n",
+   "prompt_tokens": 20528,
+   "completion_tokens": 795,
+   "seconds": 500.699
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/FudanOCR_FudanOCR/attempt_3.py\", line 2, in <module>\n    from diagrams.onprem import container, database, workflow, monitoring, machinelearning\nImportError: cannot import name 'machinelearning' from 'diagrams.onprem' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/__init__.py)\n",
+   "prompt_tokens": 20508,
+   "completion_tokens": 786,
+   "seconds": 605.437
+  }
+ ]
+}

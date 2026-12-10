@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "APIGateway",
+  "AuthFront",
+  "AuthServer",
+  "DataPipeline",
+  "DataProcessing",
+  "DataSending",
+  "UserActivity",
+  "Twitter API",
+  "Cassandra",
+  "Kafka",
+  "Spark",
+  "Redis"
+ ],
+ "entity_nodes": [
+  "APIGateway",
+  "AuthFront",
+  "AuthServer",
+  "DataPipeline",
+  "DataProcessing",
+  "DataSending",
+  "UserActivity",
+  "Twitter API",
+  "Cassandra",
+  "Kafka",
+  "Spark",
+  "Redis"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "APIGateway",
+   "AuthFront"
+  ],
+  [
+   "APIGateway",
+   "DataPipeline"
+  ],
+  [
+   "AuthFront",
+   "AuthServer"
+  ],
+  [
+   "AuthServer",
+   "Redis"
+  ],
+  [
+   "DataPipeline",
+   "Kafka"
+  ],
+  [
+   "DataProcessing",
+   "Spark"
+  ],
+  [
+   "DataSending",
+   "APIGateway"
+  ],
+  [
+   "DataSending",
+   "Cassandra"
+  ],
+  [
+   "Kafka",
+   "DataProcessing"
+  ],
+  [
+   "Spark",
+   "Cassandra"
+  ],
+  [
+   "Twitter API",
+   "DataPipeline"
+  ],
+  [
+   "UserActivity",
+   "APIGateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "APIGateway": "APIGateway",
+  "AuthFront": "AuthFront",
+  "AuthServer": "AuthServer",
+  "DataPipeline": "DataPipeline",
+  "DataProcessing": "DataProcessing",
+  "DataSending": "DataSending",
+  "UserActivity": "UserActivity",
+  "Twitter API": "Twitter API",
+  "Cassandra": "Cassandra",
+  "Kafka": "Kafka",
+  "Spark": "Spark",
+  "Redis": "Redis"
+ },
+ "notes": []
+}

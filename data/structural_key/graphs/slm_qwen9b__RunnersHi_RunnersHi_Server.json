@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "RunnersHi Server",
+  "Data Layer",
+  "RunnersHi Server::Game Matching Engine",
+  "RunnersHi Server::User Management Service",
+  "RunnersHi Server::Running Record Processor",
+  "RunnersHi Server::Ranking & Badge Service",
+  "Data Layer::MySQL Database",
+  "Data Layer::Coordinate Data Store",
+  "Data Layer::Socket.io Layer"
+ ],
+ "entity_nodes": [
+  "RunnersHi Server::Game Matching Engine",
+  "RunnersHi Server::User Management Service",
+  "RunnersHi Server::Running Record Processor",
+  "RunnersHi Server::Ranking & Badge Service",
+  "Data Layer::MySQL Database",
+  "Data Layer::Coordinate Data Store",
+  "Data Layer::Socket.io Layer"
+ ],
+ "grouping_nodes": [
+  "RunnersHi Server",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "RunnersHi Server::Game Matching Engine",
+   "Data Layer::Coordinate Data Store"
+  ],
+  [
+   "RunnersHi Server::Game Matching Engine",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "RunnersHi Server::Game Matching Engine",
+   "Data Layer::Socket.io Layer"
+  ],
+  [
+   "RunnersHi Server::Ranking & Badge Service",
+   "Data Layer::Coordinate Data Store"
+  ],
+  [
+   "RunnersHi Server::Running Record Processor",
+   "Data Layer::Coordinate Data Store"
+  ],
+  [
+   "RunnersHi Server::User Management Service",
+   "Data Layer::MySQL Database"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "RunnersHi Server": "RunnersHi Server",
+  "Data Layer": "Data Layer",
+  "RunnersHi Server::Game Matching Engine": "Game Matching Engine",
+  "RunnersHi Server::User Management Service": "User Management Service",
+  "RunnersHi Server::Running Record Processor": "Running Record Processor",
+  "RunnersHi Server::Ranking & Badge Service": "Ranking & Badge Service",
+  "Data Layer::MySQL Database": "MySQL Database",
+  "Data Layer::Coordinate Data Store": "Coordinate Data Store",
+  "Data Layer::Socket.io Layer": "Socket.io Layer"
+ },
+ "notes": []
+}

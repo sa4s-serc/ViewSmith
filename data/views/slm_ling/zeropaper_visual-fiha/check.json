@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 14,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop External Systems: no connections and no files",
+  "drop Script Editor: no connections and no files",
+  "drop Timeline: no connections and no files",
+  "drop Client: empty group"
+ ],
+ "tidy": [
+  "V2 budget (21 arrows for 14 nodes): dropped 'Runtime Data' -uses-> 'WebGPU Shaders'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Audio Handling' -uses-> 'WebGPU Shaders'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Infrastructure' -supports-> 'Runtime Data'"
+ ]
+}

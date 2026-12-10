@@ -1,0 +1,383 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Streaming Prediction Service",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "NGINX Gateway",
+   "kind": "server",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Monitoring Service",
+   "kind": "service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Prometheus",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Grafana",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "MongoDB",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "AWS S3",
+   "kind": "external_service",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Batch Prediction Service",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Business Logic Layer",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Prefect Orchestrator",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "PostgreSQL",
+   "kind": "database",
+   "parent": 15,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Domain Logic Layer",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "g15",
+   "name": "Infrastructure Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Orchestration & Logic Layer",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "Prediction Services",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Observability Stack",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 8,
+   "to": 13,
+   "kind": "uses",
+   "label": "Data Ingestion",
+   "basis": "docs",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 1,
+   "kind": "uses",
+   "label": "Model Execution",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 13,
+   "to": 9,
+   "kind": "uses",
+   "label": "Model Execution",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "Request Routing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "Orchestration Control",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "kind": "uses",
+   "label": "Workflow Trigger",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "kind": "uses",
+   "label": "Job Dispatch",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "State Storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "kind": "uses",
+   "label": "Artifact Logging",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "Metrics Export",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "kind": "uses",
+   "label": "Metrics Export",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "kind": "uses",
+   "label": "Job Metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "kind": "uses",
+   "label": "Data Visualization",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "Alerting/Feedback",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "Drift Signals",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 8,
+   "to": 13,
+   "label": "Data Ingestion"
+  },
+  {
+   "from": 13,
+   "to": 1,
+   "label": "Model Execution"
+  },
+  {
+   "from": 13,
+   "to": 9,
+   "label": "Model Execution"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Request Routing"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "Orchestration Control"
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "label": "Workflow Trigger"
+  },
+  {
+   "from": 11,
+   "to": 9,
+   "label": "Job Dispatch"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "State Storage"
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "label": "Artifact Logging"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "Metrics Export"
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "label": "Metrics Export"
+  },
+  {
+   "from": 11,
+   "to": 5,
+   "label": "Job Metrics"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "Data Visualization"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "Alerting/Feedback"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "Drift Signals"
+  }
+ ]
+}

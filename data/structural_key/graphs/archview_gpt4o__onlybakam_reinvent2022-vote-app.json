@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  "AWS",
+  "AWS::Data Storage",
+  "AWS::Lambda Functions",
+  "User",
+  "AWS::AppSync API",
+  "AWS::Lambda Functions::publishToSNS",
+  "AWS::Lambda Functions::saveToDynamoDB",
+  "AWS::Lambda Functions::translateMessage",
+  "AWS::SNS Topic",
+  "AWS::Data Storage::DynamoDB Table",
+  "AWS::AWS Translate Service"
+ ],
+ "entity_nodes": [
+  "User",
+  "AWS::AppSync API",
+  "AWS::Lambda Functions::publishToSNS",
+  "AWS::Lambda Functions::saveToDynamoDB",
+  "AWS::Lambda Functions::translateMessage",
+  "AWS::SNS Topic",
+  "AWS::Data Storage::DynamoDB Table",
+  "AWS::AWS Translate Service"
+ ],
+ "grouping_nodes": [
+  "AWS",
+  "AWS::Data Storage",
+  "AWS::Lambda Functions"
+ ],
+ "edges": [
+  [
+   "AWS::Lambda Functions::publishToSNS",
+   "AWS::SNS Topic"
+  ],
+  [
+   "AWS::Lambda Functions::saveToDynamoDB",
+   "AWS::Data Storage::DynamoDB Table"
+  ],
+  [
+   "AWS::Lambda Functions::translateMessage",
+   "AWS::AWS Translate Service"
+  ],
+  [
+   "User",
+   "AWS::AppSync API"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "AWS::AppSync API",
+   "AWS::Lambda Functions::publishToSNS"
+  ],
+  [
+   "AWS::AppSync API",
+   "AWS::Lambda Functions::saveToDynamoDB"
+  ],
+  [
+   "AWS::AppSync API",
+   "AWS::Lambda Functions::translateMessage"
+  ]
+ ],
+ "labels": {
+  "AWS": "AWS",
+  "AWS::Data Storage": "Data Storage",
+  "AWS::Lambda Functions": "Lambda Functions",
+  "User": "User",
+  "AWS::AppSync API": "AppSync API",
+  "AWS::Lambda Functions::publishToSNS": "publishToSNS",
+  "AWS::Lambda Functions::saveToDynamoDB": "saveToDynamoDB",
+  "AWS::Lambda Functions::translateMessage": "translateMessage",
+  "AWS::SNS Topic": "SNS Topic",
+  "AWS::Data Storage::DynamoDB Table": "DynamoDB Table",
+  "AWS::AWS Translate Service": "AWS Translate Service"
+ },
+ "notes": []
+}

@@ -1,0 +1,24 @@
+{
+ "view_context": "Repository Name: ArnBaudzus/FluxSurfer; Concern: general; Behavior: static; Granularity: high; Components Nature: sub-systems; Connectors Nature: control_flow; Architecture Scope: entire; Architectural Styles: layered; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Gui Layer: Managing user input and displaying results.::UI",
+  "r2": "HW-Management: Memory and Multythreading::Experiment Coordinanator",
+  "r3": "Simulation: Calculates montecarlo-simulation::Experiment::QD"
+ },
+ "generated_entities": {
+  "p1": "Core Components::QuantumSystem - Graph structure - State/Edge management - Data storage (.graphml)",
+  "p2": "Core Components::State - Quantum state representation",
+  "p3": "Core Components::Edge - Transition probabilities",
+  "p4": "Solvers::Solver (Abstract Base Class)",
+  "p5": "Solvers::ODE Solvers - EulerForward - RichardsonSolver",
+  "p6": "Solvers::SingleStepScheme (Abstract Base Class)",
+  "p7": "Solvers::MonteCarloWanderer - Graph exploration",
+  "p8": "Experiment Management::Experiment - Parallel processing - Metadata storage - Measurement coordination",
+  "p9": "Experiment Management::WorkSource (Shared Queue)",
+  "p10": "Experiment Management::DataSet",
+  "p11": "Tools & Utilities::fileUtility.py - GraphML parsing",
+  "p12": "Tools & Utilities::quantities.py - Physical calculations",
+  "p13": "Tools & Utilities::plotChargeCurve.py - Visualization",
+  "p14": "Tools & Utilities::binaryNumberUtility.py - State ID handling"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "key": "zalando-incubator_fabric-gateway",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 30,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 30 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 31,
+ "summary_seconds": 14880.983,
+ "summary_prompt_tokens": 661830,
+ "summary_completion_tokens": 40045,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7466.888,
+ "codegen_prompt_tokens": 60812,
+ "codegen_completion_tokens": 3691,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem.container import Kubernetes, Pod, Service\nImportError: cannot import name 'Kubernetes' from 'diagrams.onprem.container' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/container.py)\n",
+   "prompt_tokens": 19448,
+   "completion_tokens": 988,
+   "seconds": 3291.215
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_2.py\", line 78\n    Ingress1 >> Service1 = Service(\"Service (v1)\")\n    ^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 20616,
+   "completion_tokens": 1153,
+   "seconds": 2045.539
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zalando-incubator_fabric-gateway/attempt_3.py\", line 2, in <module>\n    from diagrams.k8s.controlplane import APIServer, Deployment, DaemonSet\nImportError: cannot import name 'Deployment' from 'diagrams.k8s.controlplane' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/k8s/controlplane.py)\n",
+   "prompt_tokens": 20748,
+   "completion_tokens": 1550,
+   "seconds": 2130.134
+  }
+ ]
+}

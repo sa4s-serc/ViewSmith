@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are clearly labeled and grouped (Cloud Infrastructure, External Services, On-Premises, Actors), but long crossing edges from the User and Application Proxy cut across the cloud group, and the gateway is not shown on the user's request path, making the flow harder to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes user, Bot Service, Application Gateway, virtual network and SSL certificate (Let's Encrypt), but the BOT-AppService backend, the AGW subnet, DNS, the channel clients (Skype, Teams, Web Chat), the HTTPS endpoint and the gateway-to-app-service connection are missing; adds on-premises IIS, Kerberos, API Management, AAD and App ID not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform (rounded boxes, labeled arrows, grouping panels), but structurally the ground truth is a linear user -> bot channels -> HTTPS -> App Gateway (in VNet subnet) -> App Service path, whereas the generated diagram routes the user directly to the bot service and leaves the gateway feeding only the VNet."
+  }
+}

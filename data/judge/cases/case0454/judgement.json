@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are labeled and grouped into layers, but all edges are generic 'uses', several edges converge at unlabeled bend points, and the desktop computer icon for an Android activity is misleading."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Includes Main Activity, Event Bus and upload targets (Google Drive, Dropbox, Email, OSM, Custom URL), but omits the views (Simple/Detailed), Location Listeners, Loggers with formats (GPX, KML, NMEA, CSV, URL) and Upload Jobs; adds SFTP, Android Device, GPS Logging Service."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is an event-bus-centric architecture where all modules communicate via the bus; the generated diagram makes the bus a peripheral target and links the main activity directly to cloud services, misaligned semantically."
+  }
+}

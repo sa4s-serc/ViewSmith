@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Edges are labeled and the main flow wonko-client -> kafka -> consumer -> pager-duty is readable, but nodes mix metric types (counter, gauge, summary), code-level names (wonko.kafka.consume, wonko.export.prometheus.create) and computer icons inconsistently; prometheus is disconnected from the main flow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Wonko-client, Kafka, Wonko consumer, Prometheus and Pager Duty are present, but the client services Eccentrica and Krikkit, the wonko-events/wonko-alerts topics, Email and Slack are missing; the Wonko-Prometheus link is absent and extra metric-type and admin/web-server nodes are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The core left-to-right pipeline of the ground truth is partly preserved, but abstraction levels are mixed (code functions alongside services) and node shapes/icons vary without meaning, diverging from the ground truth's service-level view."
+  }
+}

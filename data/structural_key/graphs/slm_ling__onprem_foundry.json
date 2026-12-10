@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Furnace",
+  "Store",
+  "Furnace::Builder",
+  "Furnace::AUR",
+  "Furnace::Prometheus",
+  "Furnace::Arch Build System",
+  "Store::Object Storage",
+  "Gateway"
+ ],
+ "entity_nodes": [
+  "Furnace::Builder",
+  "Furnace::AUR",
+  "Furnace::Prometheus",
+  "Furnace::Arch Build System",
+  "Store::Object Storage",
+  "Gateway"
+ ],
+ "grouping_nodes": [
+  "Furnace",
+  "Store"
+ ],
+ "edges": [
+  [
+   "Furnace::Builder",
+   "Furnace::AUR"
+  ],
+  [
+   "Furnace::Builder",
+   "Furnace::Arch Build System"
+  ],
+  [
+   "Furnace::Builder",
+   "Furnace::Prometheus"
+  ],
+  [
+   "Gateway",
+   "Furnace"
+  ],
+  [
+   "Gateway",
+   "Furnace::AUR"
+  ],
+  [
+   "Gateway",
+   "Store"
+  ],
+  [
+   "Gateway",
+   "Store::Object Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Furnace": "Furnace",
+  "Store": "Store",
+  "Furnace::Builder": "Builder",
+  "Furnace::AUR": "AUR",
+  "Furnace::Prometheus": "Prometheus",
+  "Furnace::Arch Build System": "Arch Build System",
+  "Store::Object Storage": "Object Storage",
+  "Gateway": "Gateway"
+ },
+ "notes": []
+}

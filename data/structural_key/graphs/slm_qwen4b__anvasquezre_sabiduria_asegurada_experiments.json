@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "Docker Host",
+  "OpenAI API",
+  "Docker Host::Data Preloader Service",
+  "Docker Host::Policy Guru Chatbot Service",
+  "Docker Host::Qdrant Vector Database",
+  "Docker Host::Chainlit Client",
+  "Docker Host::Database Health Check Service",
+  "Docker Host::Raw Data Volume"
+ ],
+ "entity_nodes": [
+  "OpenAI API",
+  "Docker Host::Data Preloader Service",
+  "Docker Host::Policy Guru Chatbot Service",
+  "Docker Host::Qdrant Vector Database",
+  "Docker Host::Chainlit Client",
+  "Docker Host::Database Health Check Service",
+  "Docker Host::Raw Data Volume"
+ ],
+ "grouping_nodes": [
+  "Docker Host"
+ ],
+ "edges": [
+  [
+   "Docker Host::Chainlit Client",
+   "Docker Host::Policy Guru Chatbot Service"
+  ],
+  [
+   "Docker Host::Data Preloader Service",
+   "Docker Host::Qdrant Vector Database"
+  ],
+  [
+   "Docker Host::Data Preloader Service",
+   "Docker Host::Raw Data Volume"
+  ],
+  [
+   "Docker Host::Data Preloader Service",
+   "OpenAI API"
+  ],
+  [
+   "Docker Host::Database Health Check Service",
+   "Docker Host::Qdrant Vector Database"
+  ],
+  [
+   "Docker Host::Database Health Check Service",
+   "Docker Host::Raw Data Volume"
+  ],
+  [
+   "Docker Host::Policy Guru Chatbot Service",
+   "Docker Host::Qdrant Vector Database"
+  ],
+  [
+   "Docker Host::Policy Guru Chatbot Service",
+   "OpenAI API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Docker Host": "Docker Host",
+  "OpenAI API": "OpenAI API",
+  "Docker Host::Data Preloader Service": "Data Preloader Service",
+  "Docker Host::Policy Guru Chatbot Service": "Policy Guru Chatbot Service",
+  "Docker Host::Qdrant Vector Database": "Qdrant Vector Database",
+  "Docker Host::Chainlit Client": "Chainlit Client",
+  "Docker Host::Database Health Check Service": "Database Health Check Service",
+  "Docker Host::Raw Data Volume": "Raw Data Volume"
+ },
+ "notes": []
+}

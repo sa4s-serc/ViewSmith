@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  "EXTERNAL::FILE",
+  "CLOUD::WATSON STUDIO",
+  "CLOUD::JUPYTER",
+  "CLOUD::TENSORFLOW",
+  "EXTERNAL",
+  "CLOUD"
+ ],
+ "entity_nodes": [
+  "EXTERNAL::FILE",
+  "CLOUD::WATSON STUDIO",
+  "CLOUD::JUPYTER",
+  "CLOUD::TENSORFLOW"
+ ],
+ "grouping_nodes": [
+  "EXTERNAL",
+  "CLOUD"
+ ],
+ "edges": [
+  [
+   "CLOUD::JUPYTER",
+   "CLOUD::TENSORFLOW"
+  ],
+  [
+   "CLOUD::WATSON STUDIO",
+   "CLOUD::JUPYTER"
+  ],
+  [
+   "EXTERNAL::FILE",
+   "CLOUD::WATSON STUDIO"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "EXTERNAL::FILE": "FILE",
+  "CLOUD::WATSON STUDIO": "WATSON STUDIO",
+  "CLOUD::JUPYTER": "JUPYTER",
+  "CLOUD::TENSORFLOW": "TENSORFLOW",
+  "EXTERNAL": "EXTERNAL",
+  "CLOUD": "CLOUD"
+ },
+ "notes": []
+}

@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Amazon S3",
+  "VPC::Amazon Aurora Serverless",
+  "VPC::[unlabelled boundary]::MLflow",
+  "VPC::[unlabelled boundary]::Network Load Balancer",
+  "VPC::[unlabelled boundary]::Amazon ECS",
+  "AWS PrivateLink",
+  "Amazon REST API Gateway",
+  "AWS Lambda",
+  "Amazon SageMaker Studio::mlflow-admin profile",
+  "Amazon SageMaker Studio::mlflow-reader profile",
+  "Amazon SageMaker Studio::mlflow-model-approver profile",
+  "Amazon Cognito",
+  "AWS Amplify::AWS CodeCommit",
+  "VPC",
+  "VPC::[unlabelled boundary]",
+  "Amazon SageMaker Studio",
+  "AWS Amplify"
+ ],
+ "entity_nodes": [
+  "Amazon S3",
+  "VPC::Amazon Aurora Serverless",
+  "VPC::[unlabelled boundary]::MLflow",
+  "VPC::[unlabelled boundary]::Network Load Balancer",
+  "VPC::[unlabelled boundary]::Amazon ECS",
+  "AWS PrivateLink",
+  "Amazon REST API Gateway",
+  "AWS Lambda",
+  "Amazon SageMaker Studio::mlflow-admin profile",
+  "Amazon SageMaker Studio::mlflow-reader profile",
+  "Amazon SageMaker Studio::mlflow-model-approver profile",
+  "Amazon Cognito",
+  "AWS Amplify::AWS CodeCommit"
+ ],
+ "grouping_nodes": [
+  "VPC",
+  "VPC::[unlabelled boundary]",
+  "Amazon SageMaker Studio",
+  "AWS Amplify"
+ ],
+ "edges": [
+  [
+   "AWS PrivateLink",
+   "VPC::[unlabelled boundary]::Network Load Balancer"
+  ],
+  [
+   "Amazon REST API Gateway",
+   "AWS Lambda"
+  ],
+  [
+   "Amazon REST API Gateway",
+   "AWS PrivateLink"
+  ],
+  [
+   "VPC::[unlabelled boundary]::MLflow",
+   "VPC::Amazon Aurora Serverless"
+  ],
+  [
+   "VPC::[unlabelled boundary]::Network Load Balancer",
+   "VPC::[unlabelled boundary]::MLflow"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Amazon S3": "Amazon S3",
+  "VPC::Amazon Aurora Serverless": "Amazon Aurora Serverless",
+  "VPC::[unlabelled boundary]::MLflow": "MLflow",
+  "VPC::[unlabelled boundary]::Network Load Balancer": "Network Load Balancer",
+  "VPC::[unlabelled boundary]::Amazon ECS": "Amazon ECS",
+  "AWS PrivateLink": "AWS PrivateLink",
+  "Amazon REST API Gateway": "Amazon REST API Gateway",
+  "AWS Lambda": "AWS Lambda",
+  "Amazon SageMaker Studio::mlflow-admin profile": "mlflow-admin profile",
+  "Amazon SageMaker Studio::mlflow-reader profile": "mlflow-reader profile",
+  "Amazon SageMaker Studio::mlflow-model-approver profile": "mlflow-model-approver profile",
+  "Amazon Cognito": "Amazon Cognito",
+  "AWS Amplify::AWS CodeCommit": "AWS CodeCommit",
+  "VPC": "VPC",
+  "VPC::[unlabelled boundary]": "[unlabelled boundary]",
+  "Amazon SageMaker Studio": "Amazon SageMaker Studio",
+  "AWS Amplify": "AWS Amplify"
+ },
+ "notes": []
+}

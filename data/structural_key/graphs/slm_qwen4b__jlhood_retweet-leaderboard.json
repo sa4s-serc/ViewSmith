@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "AWS Cloud Infrastructure",
+  "Client Environment",
+  "User",
+  "AWS Cloud Infrastructure::Leaderboard API",
+  "AWS Cloud Infrastructure::TweetProcessor",
+  "AWS Cloud Infrastructure::TwitterSearchPoller",
+  "AWS Cloud Infrastructure::DynamoDB",
+  "Client Environment::Client UI"
+ ],
+ "entity_nodes": [
+  "User",
+  "AWS Cloud Infrastructure::Leaderboard API",
+  "AWS Cloud Infrastructure::TweetProcessor",
+  "AWS Cloud Infrastructure::TwitterSearchPoller",
+  "AWS Cloud Infrastructure::DynamoDB",
+  "Client Environment::Client UI"
+ ],
+ "grouping_nodes": [
+  "AWS Cloud Infrastructure",
+  "Client Environment"
+ ],
+ "edges": [
+  [
+   "AWS Cloud Infrastructure::Leaderboard API",
+   "AWS Cloud Infrastructure::DynamoDB"
+  ],
+  [
+   "AWS Cloud Infrastructure::Leaderboard API",
+   "Client Environment::Client UI"
+  ],
+  [
+   "AWS Cloud Infrastructure::TweetProcessor",
+   "AWS Cloud Infrastructure::DynamoDB"
+  ],
+  [
+   "AWS Cloud Infrastructure::TwitterSearchPoller",
+   "AWS Cloud Infrastructure::TweetProcessor"
+  ],
+  [
+   "Client Environment::Client UI",
+   "AWS Cloud Infrastructure::Leaderboard API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Cloud Infrastructure": "AWS Cloud Infrastructure",
+  "Client Environment": "Client Environment",
+  "User": "User",
+  "AWS Cloud Infrastructure::Leaderboard API": "Leaderboard API",
+  "AWS Cloud Infrastructure::TweetProcessor": "TweetProcessor",
+  "AWS Cloud Infrastructure::TwitterSearchPoller": "TwitterSearchPoller",
+  "AWS Cloud Infrastructure::DynamoDB": "DynamoDB",
+  "Client Environment::Client UI": "Client UI"
+ },
+ "notes": []
+}

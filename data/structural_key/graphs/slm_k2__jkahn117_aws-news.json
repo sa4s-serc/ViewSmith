@@ -1,0 +1,140 @@
+{
+ "nodes": [
+  "Frontend",
+  "Ingestion",
+  "Data Plane",
+  "Analytics",
+  "Eventing",
+  "Datastores",
+  "Frontend::Frontend (Next.js / React)",
+  "Frontend::Amplify Console",
+  "Ingestion::Ingestion Lambda Functions",
+  "Ingestion::LoadBlogs State Machine",
+  "Data Plane::AWS AppSync (GraphQL API)",
+  "Data Plane::Lambda (Content Serving)",
+  "Analytics::Pinpoint",
+  "Analytics::Analytics Stream Processor",
+  "Eventing::EventBridge (event bus)",
+  "Datastores::DynamoDB (Articles/Blogs tables)",
+  "Datastores::S3 Content Bucket",
+  "Datastores::ElastiCache (Redis)"
+ ],
+ "entity_nodes": [
+  "Frontend::Frontend (Next.js / React)",
+  "Frontend::Amplify Console",
+  "Ingestion::Ingestion Lambda Functions",
+  "Ingestion::LoadBlogs State Machine",
+  "Data Plane::AWS AppSync (GraphQL API)",
+  "Data Plane::Lambda (Content Serving)",
+  "Analytics::Pinpoint",
+  "Analytics::Analytics Stream Processor",
+  "Eventing::EventBridge (event bus)",
+  "Datastores::DynamoDB (Articles/Blogs tables)",
+  "Datastores::S3 Content Bucket",
+  "Datastores::ElastiCache (Redis)"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Ingestion",
+  "Data Plane",
+  "Analytics",
+  "Eventing",
+  "Datastores"
+ ],
+ "edges": [
+  [
+   "Analytics::Analytics Stream Processor",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Analytics::Pinpoint",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Data Plane::AWS AppSync (GraphQL API)",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Data Plane::AWS AppSync (GraphQL API)",
+   "Datastores::ElastiCache (Redis)"
+  ],
+  [
+   "Data Plane::AWS AppSync (GraphQL API)",
+   "Datastores::S3 Content Bucket"
+  ],
+  [
+   "Data Plane::Lambda (Content Serving)",
+   "Datastores::S3 Content Bucket"
+  ],
+  [
+   "Eventing::EventBridge (event bus)",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Eventing::EventBridge (event bus)",
+   "Datastores::ElastiCache (Redis)"
+  ],
+  [
+   "Eventing::EventBridge (event bus)",
+   "Datastores::S3 Content Bucket"
+  ],
+  [
+   "Frontend::Frontend (Next.js / React)",
+   "Analytics::Pinpoint"
+  ],
+  [
+   "Frontend::Frontend (Next.js / React)",
+   "Data Plane::AWS AppSync (GraphQL API)"
+  ],
+  [
+   "Frontend::Frontend (Next.js / React)",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Frontend::Frontend (Next.js / React)",
+   "Datastores::S3 Content Bucket"
+  ],
+  [
+   "Ingestion::Ingestion Lambda Functions",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Ingestion::Ingestion Lambda Functions",
+   "Datastores::S3 Content Bucket"
+  ],
+  [
+   "Ingestion::Ingestion Lambda Functions",
+   "Eventing::EventBridge (event bus)"
+  ],
+  [
+   "Ingestion::LoadBlogs State Machine",
+   "Datastores::DynamoDB (Articles/Blogs tables)"
+  ],
+  [
+   "Ingestion::LoadBlogs State Machine",
+   "Frontend::Amplify Console"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Ingestion": "Ingestion",
+  "Data Plane": "Data Plane",
+  "Analytics": "Analytics",
+  "Eventing": "Eventing",
+  "Datastores": "Datastores",
+  "Frontend::Frontend (Next.js / React)": "Frontend (Next.js / React)",
+  "Frontend::Amplify Console": "Amplify Console",
+  "Ingestion::Ingestion Lambda Functions": "Ingestion Lambda Functions",
+  "Ingestion::LoadBlogs State Machine": "LoadBlogs State Machine",
+  "Data Plane::AWS AppSync (GraphQL API)": "AWS AppSync (GraphQL API)",
+  "Data Plane::Lambda (Content Serving)": "Lambda (Content Serving)",
+  "Analytics::Pinpoint": "Pinpoint",
+  "Analytics::Analytics Stream Processor": "Analytics Stream Processor",
+  "Eventing::EventBridge (event bus)": "EventBridge (event bus)",
+  "Datastores::DynamoDB (Articles/Blogs tables)": "DynamoDB (Articles/Blogs tables)",
+  "Datastores::S3 Content Bucket": "S3 Content Bucket",
+  "Datastores::ElastiCache (Redis)": "ElastiCache (Redis)"
+ },
+ "notes": []
+}

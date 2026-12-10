@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean vertical flows with numbered, descriptive edge labels (sends metrics/events, delivers events/alerts, triggers on alerts, sends alerts); easy to read with no crossings."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures producer to Kafka to consumer to alerting to PagerDuty and a Prometheus link, but omits the named client apps (Eccentrica, Krikkit) with Wonko-Client, the wonko-events and wonko-alerts topics, Wonko as a single central service, and the Email and Slack channels; Kafka Admin and a separate Web Server are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, and the main pipeline aligns with the ground truth, but Wonko is split into consumer, alerting module, metrics exporter and web server, and the Prometheus branch is disconnected from the alert flow rather than attached to Wonko as in the ground truth."
+  }
+}

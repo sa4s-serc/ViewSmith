@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "NiFi::AtlasNiFi FlowLineage (Reporting Task)",
+  "NiFi::Provenance Repository",
+  "Atlas Server Emulator::API v2",
+  "Atlas Server Emulator::NiFi Flow Structure",
+  "Atlas Server Emulator::Notification",
+  "Atlas Server Emulator::NiFi Data Lineage",
+  "Atlas Server Emulator::Embedded Kafka ATLAS_HOOK",
+  "NiFi",
+  "Atlas Server Emulator"
+ ],
+ "entity_nodes": [
+  "NiFi::AtlasNiFi FlowLineage (Reporting Task)",
+  "NiFi::Provenance Repository",
+  "Atlas Server Emulator::API v2",
+  "Atlas Server Emulator::NiFi Flow Structure",
+  "Atlas Server Emulator::Notification",
+  "Atlas Server Emulator::NiFi Data Lineage",
+  "Atlas Server Emulator::Embedded Kafka ATLAS_HOOK"
+ ],
+ "grouping_nodes": [
+  "NiFi",
+  "Atlas Server Emulator"
+ ],
+ "edges": [
+  [
+   "Atlas Server Emulator::API v2",
+   "Atlas Server Emulator::NiFi Flow Structure"
+  ],
+  [
+   "Atlas Server Emulator::Embedded Kafka ATLAS_HOOK",
+   "Atlas Server Emulator::Notification"
+  ],
+  [
+   "Atlas Server Emulator::Notification",
+   "Atlas Server Emulator::NiFi Data Lineage"
+  ],
+  [
+   "NiFi::AtlasNiFi FlowLineage (Reporting Task)",
+   "Atlas Server Emulator::API v2"
+  ],
+  [
+   "NiFi::Provenance Repository",
+   "Atlas Server Emulator::Embedded Kafka ATLAS_HOOK"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "NiFi::AtlasNiFi FlowLineage (Reporting Task)",
+   "NiFi::Provenance Repository"
+  ]
+ ],
+ "labels": {
+  "NiFi::AtlasNiFi FlowLineage (Reporting Task)": "AtlasNiFi FlowLineage (Reporting Task)",
+  "NiFi::Provenance Repository": "Provenance Repository",
+  "Atlas Server Emulator::API v2": "API v2",
+  "Atlas Server Emulator::NiFi Flow Structure": "NiFi Flow Structure",
+  "Atlas Server Emulator::Notification": "Notification",
+  "Atlas Server Emulator::NiFi Data Lineage": "NiFi Data Lineage",
+  "Atlas Server Emulator::Embedded Kafka ATLAS_HOOK": "Embedded Kafka ATLAS_HOOK",
+  "NiFi": "NiFi",
+  "Atlas Server Emulator": "Atlas Server Emulator"
+ },
+ "notes": []
+}

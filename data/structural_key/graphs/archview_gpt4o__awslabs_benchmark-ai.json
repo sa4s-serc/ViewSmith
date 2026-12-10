@@ -1,0 +1,129 @@
+{
+ "nodes": [
+  "Microservices Architecture",
+  "Metrics Components",
+  "Infrastructure and Deployment",
+  "CI/CD Pipeline",
+  "Microservices Architecture::bai-bff",
+  "Microservices Architecture::executor",
+  "Microservices Architecture::watcher",
+  "Microservices Architecture::sm-executor",
+  "Microservices Architecture::fetcher",
+  "Microservices Architecture::fetcher-dispatcher",
+  "Microservices Architecture::cloudwatch-exporter",
+  "Metrics Components::metrics-pusher",
+  "Metrics Components::metrics-extractor",
+  "Metrics Components::client-lib",
+  "Infrastructure and Deployment::baictl",
+  "Infrastructure and Deployment::Kubernetes API",
+  "CI/CD Pipeline::AWS CodePipeline",
+  "Kafka",
+  "Kafka #2",
+  "Kafka #3",
+  "User Dashboard"
+ ],
+ "entity_nodes": [
+  "Microservices Architecture::bai-bff",
+  "Microservices Architecture::executor",
+  "Microservices Architecture::watcher",
+  "Microservices Architecture::sm-executor",
+  "Microservices Architecture::fetcher",
+  "Microservices Architecture::fetcher-dispatcher",
+  "Microservices Architecture::cloudwatch-exporter",
+  "Metrics Components::metrics-pusher",
+  "Metrics Components::metrics-extractor",
+  "Metrics Components::client-lib",
+  "Infrastructure and Deployment::baictl",
+  "Infrastructure and Deployment::Kubernetes API",
+  "CI/CD Pipeline::AWS CodePipeline",
+  "Kafka",
+  "Kafka #2",
+  "Kafka #3",
+  "User Dashboard"
+ ],
+ "grouping_nodes": [
+  "Microservices Architecture",
+  "Metrics Components",
+  "Infrastructure and Deployment",
+  "CI/CD Pipeline"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::AWS CodePipeline",
+   "Infrastructure and Deployment::baictl"
+  ],
+  [
+   "Infrastructure and Deployment::baictl",
+   "Infrastructure and Deployment::Kubernetes API"
+  ],
+  [
+   "Metrics Components::client-lib",
+   "Kafka #3"
+  ],
+  [
+   "Metrics Components::metrics-extractor",
+   "Kafka #2"
+  ],
+  [
+   "Metrics Components::metrics-pusher",
+   "Kafka"
+  ],
+  [
+   "Microservices Architecture::bai-bff",
+   "Microservices Architecture::executor"
+  ],
+  [
+   "Microservices Architecture::cloudwatch-exporter",
+   "Metrics Components::metrics-pusher"
+  ],
+  [
+   "Microservices Architecture::cloudwatch-exporter",
+   "User Dashboard"
+  ],
+  [
+   "Microservices Architecture::executor",
+   "Infrastructure and Deployment::Kubernetes API"
+  ],
+  [
+   "Microservices Architecture::executor",
+   "Microservices Architecture::sm-executor"
+  ],
+  [
+   "Microservices Architecture::fetcher-dispatcher",
+   "Microservices Architecture::fetcher"
+  ],
+  [
+   "Microservices Architecture::sm-executor",
+   "Microservices Architecture::bai-bff"
+  ],
+  [
+   "Microservices Architecture::watcher",
+   "Microservices Architecture::executor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Microservices Architecture": "Microservices Architecture",
+  "Metrics Components": "Metrics Components",
+  "Infrastructure and Deployment": "Infrastructure and Deployment",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Microservices Architecture::bai-bff": "bai-bff",
+  "Microservices Architecture::executor": "executor",
+  "Microservices Architecture::watcher": "watcher",
+  "Microservices Architecture::sm-executor": "sm-executor",
+  "Microservices Architecture::fetcher": "fetcher",
+  "Microservices Architecture::fetcher-dispatcher": "fetcher-dispatcher",
+  "Microservices Architecture::cloudwatch-exporter": "cloudwatch-exporter",
+  "Metrics Components::metrics-pusher": "metrics-pusher",
+  "Metrics Components::metrics-extractor": "metrics-extractor",
+  "Metrics Components::client-lib": "client-lib",
+  "Infrastructure and Deployment::baictl": "baictl",
+  "Infrastructure and Deployment::Kubernetes API": "Kubernetes API",
+  "CI/CD Pipeline::AWS CodePipeline": "AWS CodePipeline",
+  "Kafka": "Kafka",
+  "Kafka #2": "Kafka",
+  "Kafka #3": "Kafka",
+  "User Dashboard": "User Dashboard"
+ },
+ "notes": []
+}

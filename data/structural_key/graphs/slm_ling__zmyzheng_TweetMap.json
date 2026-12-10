@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "flink-processor",
+  "rest-api-server",
+  "tweet-collector",
+  "elasticsearch",
+  "kafka",
+  "twitter-streaming-api",
+  "tweet-map-frontend",
+  "frontend-website"
+ ],
+ "entity_nodes": [
+  "flink-processor",
+  "rest-api-server",
+  "tweet-collector",
+  "elasticsearch",
+  "kafka",
+  "twitter-streaming-api",
+  "tweet-map-frontend",
+  "frontend-website"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "flink-processor",
+   "elasticsearch"
+  ],
+  [
+   "flink-processor",
+   "kafka"
+  ],
+  [
+   "frontend-website",
+   "tweet-map-frontend"
+  ],
+  [
+   "rest-api-server",
+   "elasticsearch"
+  ],
+  [
+   "tweet-collector",
+   "kafka"
+  ],
+  [
+   "tweet-collector",
+   "twitter-streaming-api"
+  ],
+  [
+   "tweet-map-frontend",
+   "kafka"
+  ],
+  [
+   "tweet-map-frontend",
+   "twitter-streaming-api"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "flink-processor": "flink-processor",
+  "rest-api-server": "rest-api-server",
+  "tweet-collector": "tweet-collector",
+  "elasticsearch": "elasticsearch",
+  "kafka": "kafka",
+  "twitter-streaming-api": "twitter-streaming-api",
+  "tweet-map-frontend": "tweet-map-frontend",
+  "frontend-website": "frontend-website"
+ },
+ "notes": []
+}

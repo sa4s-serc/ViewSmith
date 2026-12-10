@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  "Host Environment",
+  "Runtime Host",
+  "Data Ingestion Layer",
+  "Analysis Layer",
+  "Persistence Layer",
+  "Host Environment::Hypervisor (Xen)",
+  "Host Environment::Virtual Machines",
+  "Runtime Host::Analysis Server",
+  "Data Ingestion Layer::Event Channel",
+  "Data Ingestion Layer::Reader Subsystem",
+  "Analysis Layer::Analyses Subsystem",
+  "Analysis Layer::Hypervisor Time Handler",
+  "Analysis Layer::Lost Records Handler",
+  "Analysis Layer::Blk Io Queues",
+  "Analysis Layer::Xen Stats",
+  "Persistence Layer::CpuTimes Database",
+  "Persistence Layer::Queue State Database"
+ ],
+ "entity_nodes": [
+  "Host Environment::Hypervisor (Xen)",
+  "Host Environment::Virtual Machines",
+  "Runtime Host::Analysis Server",
+  "Data Ingestion Layer::Event Channel",
+  "Data Ingestion Layer::Reader Subsystem",
+  "Analysis Layer::Analyses Subsystem",
+  "Analysis Layer::Hypervisor Time Handler",
+  "Analysis Layer::Lost Records Handler",
+  "Analysis Layer::Blk Io Queues",
+  "Analysis Layer::Xen Stats",
+  "Persistence Layer::CpuTimes Database",
+  "Persistence Layer::Queue State Database"
+ ],
+ "grouping_nodes": [
+  "Host Environment",
+  "Runtime Host",
+  "Data Ingestion Layer",
+  "Analysis Layer",
+  "Persistence Layer"
+ ],
+ "edges": [
+  [
+   "Analysis Layer::Analyses Subsystem",
+   "Host Environment::Hypervisor (Xen)"
+  ],
+  [
+   "Analysis Layer::Analyses Subsystem",
+   "Persistence Layer::CpuTimes Database"
+  ],
+  [
+   "Analysis Layer::Analyses Subsystem",
+   "Persistence Layer::Queue State Database"
+  ],
+  [
+   "Analysis Layer::Blk Io Queues",
+   "Data Ingestion Layer::Event Channel"
+  ],
+  [
+   "Analysis Layer::Hypervisor Time Handler",
+   "Data Ingestion Layer::Event Channel"
+  ],
+  [
+   "Analysis Layer::Lost Records Handler",
+   "Data Ingestion Layer::Event Channel"
+  ],
+  [
+   "Analysis Layer::Xen Stats",
+   "Data Ingestion Layer::Event Channel"
+  ],
+  [
+   "Data Ingestion Layer::Event Channel",
+   "Analysis Layer::Analyses Subsystem"
+  ],
+  [
+   "Data Ingestion Layer::Reader Subsystem",
+   "Data Ingestion Layer::Event Channel"
+  ],
+  [
+   "Host Environment::Hypervisor (Xen)",
+   "Data Ingestion Layer::Reader Subsystem"
+  ],
+  [
+   "Host Environment::Virtual Machines",
+   "Host Environment::Hypervisor (Xen)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host Environment": "Host Environment",
+  "Runtime Host": "Runtime Host",
+  "Data Ingestion Layer": "Data Ingestion Layer",
+  "Analysis Layer": "Analysis Layer",
+  "Persistence Layer": "Persistence Layer",
+  "Host Environment::Hypervisor (Xen)": "Hypervisor (Xen)",
+  "Host Environment::Virtual Machines": "Virtual Machines",
+  "Runtime Host::Analysis Server": "Analysis Server",
+  "Data Ingestion Layer::Event Channel": "Event Channel",
+  "Data Ingestion Layer::Reader Subsystem": "Reader Subsystem",
+  "Analysis Layer::Analyses Subsystem": "Analyses Subsystem",
+  "Analysis Layer::Hypervisor Time Handler": "Hypervisor Time Handler",
+  "Analysis Layer::Lost Records Handler": "Lost Records Handler",
+  "Analysis Layer::Blk Io Queues": "Blk Io Queues",
+  "Analysis Layer::Xen Stats": "Xen Stats",
+  "Persistence Layer::CpuTimes Database": "CpuTimes Database",
+  "Persistence Layer::Queue State Database": "Queue State Database"
+ },
+ "notes": []
+}

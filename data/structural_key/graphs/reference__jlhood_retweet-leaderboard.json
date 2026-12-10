@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "UI",
+  "aws-serverless-twitter-event-source",
+  "retweet-leaderboard::LeaderboardApi (API Gateway)",
+  "retweet-leaderboard::GetLeaderboard (Lambda)",
+  "retweet-leaderboard::TweetProcessor (Lambda)",
+  "retweet-leaderboard::Leaderboard (DynamoDB)",
+  "retweet-leaderboard"
+ ],
+ "entity_nodes": [
+  "UI",
+  "aws-serverless-twitter-event-source",
+  "retweet-leaderboard::LeaderboardApi (API Gateway)",
+  "retweet-leaderboard::GetLeaderboard (Lambda)",
+  "retweet-leaderboard::TweetProcessor (Lambda)",
+  "retweet-leaderboard::Leaderboard (DynamoDB)"
+ ],
+ "grouping_nodes": [
+  "retweet-leaderboard"
+ ],
+ "edges": [
+  [
+   "UI",
+   "retweet-leaderboard::LeaderboardApi (API Gateway)"
+  ],
+  [
+   "aws-serverless-twitter-event-source",
+   "retweet-leaderboard::TweetProcessor (Lambda)"
+  ],
+  [
+   "retweet-leaderboard::GetLeaderboard (Lambda)",
+   "retweet-leaderboard::Leaderboard (DynamoDB)"
+  ],
+  [
+   "retweet-leaderboard::LeaderboardApi (API Gateway)",
+   "retweet-leaderboard::GetLeaderboard (Lambda)"
+  ],
+  [
+   "retweet-leaderboard::TweetProcessor (Lambda)",
+   "retweet-leaderboard::Leaderboard (DynamoDB)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "UI": "UI",
+  "aws-serverless-twitter-event-source": "aws-serverless-twitter-event-source",
+  "retweet-leaderboard::LeaderboardApi (API Gateway)": "LeaderboardApi (API Gateway)",
+  "retweet-leaderboard::GetLeaderboard (Lambda)": "GetLeaderboard (Lambda)",
+  "retweet-leaderboard::TweetProcessor (Lambda)": "TweetProcessor (Lambda)",
+  "retweet-leaderboard::Leaderboard (DynamoDB)": "Leaderboard (DynamoDB)",
+  "retweet-leaderboard": "retweet-leaderboard"
+ },
+ "notes": []
+}

@@ -1,0 +1,69 @@
+{
+ "key": "vectranetworks_AWS-Traffic-Mirroring-Session-Manager",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 1892.849,
+ "summary_prompt_tokens": 16553,
+ "summary_completion_tokens": 3639,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1766.892,
+ "codegen_prompt_tokens": 62651,
+ "codegen_completion_tokens": 5920,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_1.py\", line 1, in <module>\n    from diagrams import Cluster, Cloud, Shape, Node, Graph, Edge, Label, Rectangle, Diamond, Text\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19301,
+   "completion_tokens": 1970,
+   "seconds": 874.997
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_2.py\", line 1, in <module>\n    from diagrams import Cloud, Shape, Node, Graph, Edge, Label, Rectangle, Text\nImportError: cannot import name 'Cloud' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21463,
+   "completion_tokens": 2396,
+   "seconds": 589.661
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_3.py\", line 5, in <module>\n    from diagrams.aws.migration import Migration\nImportError: cannot import name 'Migration' from 'diagrams.aws.migration' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/migration.py). Did you mean: '_Migration'?\n",
+   "prompt_tokens": 21887,
+   "completion_tokens": 1554,
+   "seconds": 302.234
+  }
+ ]
+}

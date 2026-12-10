@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "Cloud Services",
+  "Backend Services",
+  "Backend Services::Load Balancer",
+  "Backend Services::Application Layer",
+  "Backend Services::Authentication",
+  "Backend Services::Database Layer",
+  "Backend Services::Sandbox",
+  "Cloud Services::CDN",
+  "Cloud Services::S3 Storage",
+  "Cloud Services::CloudWatch",
+  "Backend Services::Load Balancer::Nginx",
+  "Backend Services::Application Layer::Node.js/Express",
+  "Backend Services::Application Layer::Socket.IO",
+  "Backend Services::Authentication::JWT Auth",
+  "Backend Services::Database Layer::MySQL",
+  "Backend Services::Database Layer::InfluxDB",
+  "Backend Services::Database Layer::Redis",
+  "Backend Services::Sandbox::Docker Sandbox"
+ ],
+ "entity_nodes": [
+  "Cloud Services::CDN",
+  "Cloud Services::S3 Storage",
+  "Cloud Services::CloudWatch",
+  "Backend Services::Load Balancer::Nginx",
+  "Backend Services::Application Layer::Node.js/Express",
+  "Backend Services::Application Layer::Socket.IO",
+  "Backend Services::Authentication::JWT Auth",
+  "Backend Services::Database Layer::MySQL",
+  "Backend Services::Database Layer::InfluxDB",
+  "Backend Services::Database Layer::Redis",
+  "Backend Services::Sandbox::Docker Sandbox"
+ ],
+ "grouping_nodes": [
+  "Cloud Services",
+  "Backend Services",
+  "Backend Services::Load Balancer",
+  "Backend Services::Application Layer",
+  "Backend Services::Authentication",
+  "Backend Services::Database Layer",
+  "Backend Services::Sandbox"
+ ],
+ "edges": [
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Backend Services::Authentication::JWT Auth"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Backend Services::Database Layer::InfluxDB"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Backend Services::Database Layer::MySQL"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Backend Services::Database Layer::Redis"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Backend Services::Sandbox::Docker Sandbox"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Cloud Services::CloudWatch"
+  ],
+  [
+   "Backend Services::Application Layer::Node.js/Express",
+   "Cloud Services::S3 Storage"
+  ],
+  [
+   "Backend Services::Application Layer::Socket.IO",
+   "Backend Services::Application Layer::Node.js/Express"
+  ],
+  [
+   "Backend Services::Load Balancer::Nginx",
+   "Backend Services::Application Layer::Node.js/Express"
+  ],
+  [
+   "Cloud Services::CDN",
+   "Backend Services::Load Balancer::Nginx"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Services": "Cloud Services",
+  "Backend Services": "Backend Services",
+  "Backend Services::Load Balancer": "Load Balancer",
+  "Backend Services::Application Layer": "Application Layer",
+  "Backend Services::Authentication": "Authentication",
+  "Backend Services::Database Layer": "Database Layer",
+  "Backend Services::Sandbox": "Sandbox",
+  "Cloud Services::CDN": "CDN",
+  "Cloud Services::S3 Storage": "S3 Storage",
+  "Cloud Services::CloudWatch": "CloudWatch",
+  "Backend Services::Load Balancer::Nginx": "Nginx",
+  "Backend Services::Application Layer::Node.js/Express": "Node.js/Express",
+  "Backend Services::Application Layer::Socket.IO": "Socket.IO",
+  "Backend Services::Authentication::JWT Auth": "JWT Auth",
+  "Backend Services::Database Layer::MySQL": "MySQL",
+  "Backend Services::Database Layer::InfluxDB": "InfluxDB",
+  "Backend Services::Database Layer::Redis": "Redis",
+  "Backend Services::Sandbox::Docker Sandbox": "Docker Sandbox"
+ },
+ "notes": []
+}

@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "GCP Provider",
+  "GCP Provider::Compute Services",
+  "GCP Provider::Compute Services::Storage Services",
+  "GCP Provider::Compute Services::Load Balancers & DNS",
+  "GCP Provider::Compute Services::External Systems",
+  "GCP Provider::Compute Services::serverless",
+  "GCP Provider::Compute Services::Vultr Provider"
+ ],
+ "entity_nodes": [
+  "GCP Provider::Compute Services::Storage Services",
+  "GCP Provider::Compute Services::Load Balancers & DNS",
+  "GCP Provider::Compute Services::External Systems",
+  "GCP Provider::Compute Services::serverless",
+  "GCP Provider::Compute Services::Vultr Provider"
+ ],
+ "grouping_nodes": [
+  "GCP Provider",
+  "GCP Provider::Compute Services"
+ ],
+ "edges": [
+  [
+   "GCP Provider::Compute Services::Storage Services",
+   "GCP Provider::Compute Services::Load Balancers & DNS"
+  ],
+  [
+   "GCP Provider::Compute Services::Storage Services",
+   "GCP Provider::Compute Services::serverless"
+  ],
+  [
+   "GCP Provider::Compute Services::Vultr Provider",
+   "GCP Provider::Compute Services::Load Balancers & DNS"
+  ],
+  [
+   "GCP Provider::Compute Services::Vultr Provider",
+   "GCP Provider::Compute Services::Storage Services"
+  ],
+  [
+   "GCP Provider::Compute Services::Vultr Provider",
+   "GCP Provider::Compute Services::serverless"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "GCP Provider": "GCP Provider",
+  "GCP Provider::Compute Services": "Compute Services",
+  "GCP Provider::Compute Services::Storage Services": "Storage Services",
+  "GCP Provider::Compute Services::Load Balancers & DNS": "Load Balancers & DNS",
+  "GCP Provider::Compute Services::External Systems": "External Systems",
+  "GCP Provider::Compute Services::serverless": "serverless",
+  "GCP Provider::Compute Services::Vultr Provider": "Vultr Provider"
+ },
+ "notes": []
+}

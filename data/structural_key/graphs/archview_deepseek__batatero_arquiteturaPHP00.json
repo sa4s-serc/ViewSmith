@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "MVC Layer",
+  "Data Access Layer",
+  "Persistence",
+  "Front Controller index.php",
+  "MVC Layer::Controller",
+  "MVC Layer::Facade",
+  "MVC Layer::Business Logic",
+  "Data Access Layer::FactoryBusiness",
+  "Data Access Layer::FactoryDAO",
+  "Data Access Layer::GenericDAO",
+  "Data Access Layer::DAO",
+  "Persistence::Database",
+  "Persistence::Cache",
+  "Persistence::Message Queue"
+ ],
+ "entity_nodes": [
+  "Front Controller index.php",
+  "MVC Layer::Controller",
+  "MVC Layer::Facade",
+  "MVC Layer::Business Logic",
+  "Data Access Layer::FactoryBusiness",
+  "Data Access Layer::FactoryDAO",
+  "Data Access Layer::GenericDAO",
+  "Data Access Layer::DAO",
+  "Persistence::Database",
+  "Persistence::Cache",
+  "Persistence::Message Queue"
+ ],
+ "grouping_nodes": [
+  "MVC Layer",
+  "Data Access Layer",
+  "Persistence"
+ ],
+ "edges": [
+  [
+   "Data Access Layer::DAO",
+   "Persistence::Cache"
+  ],
+  [
+   "Data Access Layer::DAO",
+   "Persistence::Database"
+  ],
+  [
+   "Data Access Layer::FactoryBusiness",
+   "Data Access Layer::FactoryDAO"
+  ],
+  [
+   "Data Access Layer::FactoryDAO",
+   "Data Access Layer::GenericDAO"
+  ],
+  [
+   "Data Access Layer::GenericDAO",
+   "Data Access Layer::DAO"
+  ],
+  [
+   "Front Controller index.php",
+   "MVC Layer::Controller"
+  ],
+  [
+   "MVC Layer::Business Logic",
+   "Data Access Layer::FactoryBusiness"
+  ],
+  [
+   "MVC Layer::Business Logic",
+   "Persistence::Message Queue"
+  ],
+  [
+   "MVC Layer::Controller",
+   "MVC Layer::Facade"
+  ],
+  [
+   "MVC Layer::Facade",
+   "MVC Layer::Business Logic"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "MVC Layer": "MVC Layer",
+  "Data Access Layer": "Data Access Layer",
+  "Persistence": "Persistence",
+  "Front Controller index.php": "Front Controller index.php",
+  "MVC Layer::Controller": "Controller",
+  "MVC Layer::Facade": "Facade",
+  "MVC Layer::Business Logic": "Business Logic",
+  "Data Access Layer::FactoryBusiness": "FactoryBusiness",
+  "Data Access Layer::FactoryDAO": "FactoryDAO",
+  "Data Access Layer::GenericDAO": "GenericDAO",
+  "Data Access Layer::DAO": "DAO",
+  "Persistence::Database": "Database",
+  "Persistence::Cache": "Cache",
+  "Persistence::Message Queue": "Message Queue"
+ },
+ "notes": []
+}

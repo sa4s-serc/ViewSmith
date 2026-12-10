@@ -1,0 +1,71 @@
+{
+ "key": "zeropaper_visual-fiha",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 3,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 3 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 4,
+ "summary_seconds": 14893.458,
+ "summary_prompt_tokens": 136804,
+ "summary_completion_tokens": 7513,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7463.331,
+ "codegen_prompt_tokens": 62073,
+ "codegen_completion_tokens": 3671,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zeropaper_visual-fiha/attempt_1.py\", line 2, in <module>\n    from diagrams.programming.web import React, MonacoEditor\nModuleNotFoundError: No module named 'diagrams.programming.web'\n",
+   "prompt_tokens": 19782,
+   "completion_tokens": 1225,
+   "seconds": 3470.447
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zeropaper_visual-fiha/attempt_2.py\", line 2, in <module>\n    from diagrams.programming.web import React, MonacoEditor\nModuleNotFoundError: No module named 'diagrams.programming.web'\n",
+   "prompt_tokens": 21146,
+   "completion_tokens": 1224,
+   "seconds": 2173.34
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/zeropaper_visual-fiha/attempt_3.py\", line 2, in <module>\n    from diagrams.programming.web import React\nModuleNotFoundError: No module named 'diagrams.programming.web'\n",
+   "prompt_tokens": 21145,
+   "completion_tokens": 1222,
+   "seconds": 1819.544
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "SQS Queue",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "CSV Reader Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Bindb Consumer Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "API Gateway",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Custom Auth Lambda",
+   "kind": "function",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "DynamoDB",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Kinesis",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "API Gateway routes requests to the auth",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "Authorizer validates requests and allows",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "API Gateway routes to the CSV reader",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "kind": "uses",
+   "label": "CSV reader splits CSV and sends messages",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "kind": "uses",
+   "label": "Queue delivers messages to the consumer",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "Consumer loads records into the database",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "Optional: CSV reader can also stream to",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "Optional: Consumer can also read from K",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 5,
+   "label": "API Gateway routes requests to the auth"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "Authorizer validates requests and allows"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "API Gateway routes to the CSV reader"
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "label": "CSV reader splits CSV and sends messages"
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "label": "Queue delivers messages to the consumer"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "Consumer loads records into the database"
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "Optional: CSV reader can also stream to"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "Optional: Consumer can also read from K"
+  }
+ ]
+}

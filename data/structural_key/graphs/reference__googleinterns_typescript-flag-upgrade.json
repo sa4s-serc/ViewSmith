@@ -1,0 +1,102 @@
+{
+ "nodes": [
+  "Initializer",
+  "Runner",
+  "(1) Parser",
+  "(2) Error Detector",
+  "(3) Manipulator",
+  "(4) Emitter",
+  "Logger"
+ ],
+ "entity_nodes": [
+  "Initializer",
+  "Runner",
+  "(1) Parser",
+  "(2) Error Detector",
+  "(3) Manipulator",
+  "(4) Emitter",
+  "Logger"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "(1) Parser",
+   "Logger"
+  ],
+  [
+   "(1) Parser",
+   "Runner"
+  ],
+  [
+   "(2) Error Detector",
+   "Logger"
+  ],
+  [
+   "(2) Error Detector",
+   "Runner"
+  ],
+  [
+   "(3) Manipulator",
+   "Logger"
+  ],
+  [
+   "(3) Manipulator",
+   "Runner"
+  ],
+  [
+   "(4) Emitter",
+   "Logger"
+  ],
+  [
+   "(4) Emitter",
+   "Runner"
+  ],
+  [
+   "Initializer",
+   "Runner"
+  ],
+  [
+   "Logger",
+   "(1) Parser"
+  ],
+  [
+   "Logger",
+   "(2) Error Detector"
+  ],
+  [
+   "Logger",
+   "(3) Manipulator"
+  ],
+  [
+   "Logger",
+   "(4) Emitter"
+  ],
+  [
+   "Runner",
+   "(1) Parser"
+  ],
+  [
+   "Runner",
+   "(2) Error Detector"
+  ],
+  [
+   "Runner",
+   "(3) Manipulator"
+  ],
+  [
+   "Runner",
+   "(4) Emitter"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Initializer": "Initializer",
+  "Runner": "Runner",
+  "(1) Parser": "(1) Parser",
+  "(2) Error Detector": "(2) Error Detector",
+  "(3) Manipulator": "(3) Manipulator",
+  "(4) Emitter": "(4) Emitter",
+  "Logger": "Logger"
+ },
+ "notes": []
+}

@@ -1,0 +1,33 @@
+{
+ "summary": "# RocketMQ Gateway Module Analysis Report\n\n## Overview\n\nThis repository is the **root module** of `rocketmq-gateway`, an HTTP-based RocketMQ message broker client gateway built on Java, Spring, and Netty. It implements a modular, layered architecture separating infrastructure, protocol handling, message processing, and network I/O.\n\n---\n\n## Architecture Layers\n\n### Core (Common)\nContains utilities, configuration, and protocol definitions used across the system.\n\n- **GatewayConfig**: Central configuration bean (server port, thread counts, timeouts, name server address).\n- **Service**: Abstract base class providing lifecycle management (`start()`/`stop()`), state (`STARTED`, `STOPPED`), read/write locks, and `beforeStart()`/`afterStart()` hooks.\n- **URL**: Utility for parsing and encoding URLs for callback endpoints.\n- **HttpClients**: Manages `CloseableHttpClient` instances with connection pooling, SSL, idle connection monitoring, and retry logic.\n- **NamedThreadFactory**: Creates named, daemon threads for thread pools.\n- **MessageEntity** hierarchy: `MessageConsumerEntity`, `MessageProduceEntity` — base message payloads with topic, app, request ID, gateway address, and timestamp.\n- **ResponseStatus**: Enum for HTTP-like response codes (OK, BAD_REQUEST, etc.).\n- **Subscription**: Represents topic, tag, callback URL, and app ID for message subscription.\n\n### Processor (Message Handling)\nHandles consumer and producer message processing logic.\n\n- **ConsumerManager**: Manages consumer instances, handles subscription lifecycle (subscribe/unsubscribe), tracks active consumers.\n- **InternalConsumer**: Extends `Service`, wraps `DefaultMQPushConsumer`, manages message listening.\n- **HttpMessageListenerConcurrently**: Implements `MessageListenerConcurrently`, processes incoming messages by sending HTTP POST requests to callback URLs.\n- **HttpExecutor**: Base class for HTTP POST operations, handling request building and response parsing.\n- **ProducerManager**: Manages producer instances (`DefaultMQProducer`), tracks active producers, manages idle producer shutdown based on configurable idle time.\n- **ProduceMessageProcessor**: Implements `RequestProcessor`, validates requests, sends messages to RocketMQ brokers using `MessageQueueSelector` for orderly sharding.\n\n### Transport (Network I/O)\nHandles HTTP communication and Netty-based message routing.\n\n- **NettyGatewayServer**: Extends `Service`, uses `ServerBootstrap` to create an HTTP server with `IdleStateHandler`, `HttpServerCodec`, `HttpObjectAggregator`, and custom handlers for request/response processing.\n- **RequestDecoder**: Decodes incoming HTTP requests into `MessageProduceRequest` objects.\n- **ResponseEncoder**: Encodes `MessageProduceResponse` objects into HTTP responses.\n- **GatewayLoggingHandler**: Netty channel handler that logs message processing.\n- **RequestValidator**: Validates incoming requests before processing.\n- **NettyServerHandler**: Handles `MessageProduceRequest` events in the channel.\n- **NettyConnectionManageHandler**: Manages channel lifecycle, including idle connection detection and cleanup.\n- **RequestProcessor**: Interface for processing pipeline handlers.\n\n### Server (Spring Integration)\nSpring-managed lifecycle and startup configuration.\n\n- **spring.xml**: Wires all components (`GatewayConfig`, `ProducerManager`, `ProduceMessageProcessor`, `ConsumerManager`, `SubscriptionChangeWatcher`, `HttpClients`, `NettyGatewayServer`).\n\n---\n\n## Notable Design Patterns\n\n1. **Service Pattern**: Standard lifecycle with state management, hooks, and thread-safe operations via `ReentrantReadWriteLock`.\n2. **Factory Pattern**: `HttpClients` uses factory methods for creating HTTP client instances.\n3. **Strategy Pattern**: `MessageQueueSelector` strategy for orderly message sharding.\n4. **Observer Pattern**: `SubscriptionChangeWatcher` reacts to subscription changes.\n5. **Chain of Responsibility**: Netty pipeline handlers (`GatewayLoggingHandler`, `RequestValidator`, etc.) process requests in sequence.\n6. **Builder Pattern**: `URL` class uses builder-like methods for URL construction.\n7. **Thread Pool Pattern**: `ThreadPoolExecutor` for request processing with bounded queues and named thread pools.\n\n---\n\n## Key Files and Their Roles\n\n| File | Role |\n|------|------|\n| `gateway-common` | Core utilities, configuration, protocols |\n| `gateway-processor` | Consumer/producer message handling logic |\n| `gateway-transport` | Netty I/O, HTTP handling, request/response encoding/decoding |\n| `gateway-server` | Spring-managed lifecycle and startup |\n\n---\n\n## Key Functionalities\n\n- **HTTP/REST Protocol**: Gateway uses HTTP POST requests to remote callback URLs. Requests are decoded from raw HTTP bytes, validated, and sent to the gateway server. Responses are encoded back to HTTP.\n- **Producer Lifecycle Management**: Idle producers are automatically detected and shut down based on configurable idle time (`producerMaxIdleTimeSeconds`). The `IdleProducerMonitorThread` handles this monitoring.\n- **Consumer Subscription Management**: Consumers are managed dynamically via `ConsumerManager`, supporting subscription and unsubscription operations, and automatically managing active consumers.\n- **Thread Pool Management**: The server uses a `ThreadPoolExecutor` for processing requests, with bounded queue capacity and named thread pools.\n\n---\n\n## Build and Deployment\n\n- **Build**: Multi-module Maven build via `pom.xml` with version properties.\n- **Startup/Shutdown**: `launch.sh`, `start.sh`, `stop.sh` scripts for managing the server process.\n\n---\n\n## Summary\n\nThe `rocketmq-gateway` module is a well-structured gateway application that cleanly separates infrastructure, message processing, transport, and configuration layers. It leverages standard design patterns (Service, Factory, Strategy, Observer, Chain of Responsibility, Builder, Thread Pool) to ensure maintainability and extensibility.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 26655,
+ "completion_tokens": 3455,
+ "calls": 2,
+ "seconds": 633.252,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

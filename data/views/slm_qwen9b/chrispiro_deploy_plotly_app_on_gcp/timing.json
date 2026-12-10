@@ -1,0 +1,60 @@
+{
+ "key": "chrispiro_deploy_plotly_app_on_gcp",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.007,
+  "B": 0.0,
+  "C": 900.079,
+  "D": 0.003,
+  "E_links": 0.001,
+  "E_model": 319.667,
+  "F": 0.001,
+  "G": 1.038,
+  "DEFG": 320.71,
+  "total_wall": 1396.412
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 6669,
+  "think_completion_tokens": 1075,
+  "json_prompt_tokens": 7879,
+  "json_completion_tokens": 1383,
+  "prompt_tokens": 14548,
+  "completion_tokens": 2458,
+  "reasks": 0,
+  "step_a_seconds": 0.007,
+  "step_c_seconds": 900.079,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1386,
+  "think_completion_tokens": 365,
+  "json_prompt_tokens": 1776,
+  "json_completion_tokens": 275,
+  "prompt_tokens": 3162,
+  "completion_tokens": 640,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 319.667,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 17710,
+ "total_view_completion_tokens": 3098
+}

@@ -1,0 +1,34 @@
+{
+ "summary": "# NASA cFS Bundle Repository — Consolidated Summary\n\n## Overview\n\nThe NASA Core Flight System (cFS) bundle is a meta-repository that contains no implementation code itself. It aggregates submodules that collectively form the cFS framework, enabling unified building, testing, and maintenance through a single repository interface. The bundle pins each cFS component to its `main` branch, acting as a canonical integration point—similar to a dependency lockfile—while allowing each submodule to retain independent version control and release cycles.\n\n## Repository Structure\n\nThe repository contains 7 root files and 14 directories (including the submodule directories and `.github/`). Key root-level files:\n\n- **`.gitmodules`** — Declares 9 submodules: cFE, OSAL, PSP, lab applications (`ci_lab`, `to_lab`, `sch_lab`), tools (`cFS-GroundSystem`, `elf2cfetbl`, `tblCRCTool`)\n- **`README.md`** — Primary documentation; setup/build instructions, roadmap, and cFS release info (v6.7.0a, cFE 6.7.0, OSAL 5.0.0)\n- **`.clang-format`** — C++ formatting rules (120-column limit, Allman braces, MISRA-aligned spacing)\n- **`.lgtm.yml`** — Excludes trivial-switch and class-many-fields analysis queries\n- **`CITATION.cff`** — Citation metadata (v1.2.0)\n- **`LICENSE`** — Apache 2.0\n\n## Framework Components\n\nThe bundle integrates the following cFS framework layers via submodules:\n\n- **cFE (Core Flight Executive)** — Main executive providing core services: startup, telemetry, command processing, event dispatch, and scheduling\n- **OSAL (Operating System Abstraction Layer)** — Platform abstraction layer for OS-level primitives\n- **PSP (Platform Support Package)** — Hardware/OS-specific support layer\n- **Lab Applications** — `ci_lab` (command ingest), `to_lab` (telemetry output), `sch_lab` (scheduler lab), and a sample app\n- **Tools** — `cFS-GroundSystem` (PyQt-based ground station), `elf2cfetbl` (ELF-to-command-table converter), and `tblCRCTool` (table CRC checker)\n\n## Build System\n\nThe bundle uses cFE's CMake/Makefile system:\n\n- `Makefile.sample` → generates the active `Makefile`\n- `sample_defs/` provides `targets.cmake` and `cpu1_cfe_es_startup.scr`\n- Build commands: `make SIMULATION=native prep` followed by `make install`\n- Produces the `core-cpu1` executable under `build/exe/cpu1/`\n\n## Testing Infrastructure\n\n### Native Linux Testing\n- Debug/Release builds with unit tests\n- Coverage enforcement via lcov-based `unit-test-coverage.yml`\n- A functional test app (`CFE_TEST_APP`) exercises the full CFS lifecycle\n\n### RTEMS Real-Time Testing\n- Cross-compilation for RTEMS 4.11 and 5, with QEMU-based functional testing\n- Disk image creation and network emulation via `qemu-system-i386`\n- Uses a dedicated `ghcr.io/core-flight-system/qemu-rtems-5:latest` container image (external to this repo)\n- Both RTEMS workflows use a `[debug, release]` matrix with `fail-fast: false`\n\n### Startup Verification\nTests assert that `CFE_ES_Main` transitions to OPERATIONAL state and treat any `warn|err|fail` in startup logs as hard failures.\n\n## CI/CD Workflows\n\nThe `.github/workflows/` directory contains 15+ composable workflows using the `workflow_call` pattern to avoid duplication across cFS component repositories. Notable workflows:\n\n| Workflow | Purpose |\n|----------|---------|\n| `build-cfs.yml` | Native build verification |\n| `build-cfs-rtems4.11.yml`, `build-cfs-rtems5.yml` | RTEMS cross-compile + QEMU testing |\n| `build-cfs-deprecated.yml` | Deprecated build variant (OMIT_DEPRECATED=false) |\n| `codeql-analysis.yml`, `static-analysis.yml`, `static-analysis-misra.yml` | Static analysis including cppcheck with MISRA addons |\n| `format-check.yml` | clang-format and commit message validation |\n| `build-documentation.yml`, `build-deploy-doc.yml` | Doxygen → PDF → gh-pages deployment |\n| `unit-test-coverage.yml` | Coverage-based quality gate |\n\nCommon reusable rules (`common-test.mk`, `rtems-test.mk`) live in `.github/scripts/`, alongside XSLT converters and the CCB agenda generator (`create_ccb_agenda.py`), which aggregates PRs across 12 cFS repositories into weekly release-review documents.\n\n## Architectural Insights\n\n1. **Bundle Pattern**: The meta-repository coordinates version pinning for the entire cFS stack while each submodule remains independently versioned. All version information derives from submodule references rather than files in the bundle itself.\n\n2. **Reusable Workflow Infrastructure**: Workflows are parameterized via `workflow_call` (passing `component-path`, `app-name`, `startup-string`, etc.), enabling the same verification logic to run across all cFS component repositories.\n\n3. **Duplicate-Run Prevention**: Every workflow uses `fkirc/skip-duplicate-actions@master` to skip redundant runs when push/PR pairs are identical.\n\n4. **Startup Confirmation Loop**: The functional test polls for `BEGIN` markers in logs and kills hung tests with a 2-minute counter per cycle.\n\n5. **SARIF Migration**: Static analysis results convert to SARIF format for upload to the GitHub Security tab.\n\n6. **Deprecated Build Phasing**: The deprecated build workflow (OMIT_DEPRECATED=false) is explicitly labeled as being phased out in favor of the standard build path.\n\n## Key Caveats\n\n- **Not a flight distribution** — the bundle contains no software by itself, and government-use (Distro C) versions require separate Security/User Acceptance Agreements\n- **External dependencies**: RTEMS testing requires a `qemu-rtems` container image hosted outside this repository\n- **Version management** is purely by submodule pinning to `main` branches, meaning the \"version\" of the integration is determined by the combined state of all submodules",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 31654,
+ "completion_tokens": 2805,
+ "calls": 2,
+ "seconds": 7010.572,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

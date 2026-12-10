@@ -1,0 +1,34 @@
+{
+ "summary": "# Foundry Repository Report\n\n## Overview\n\n**Foundry** is a Go 1.15-based custom package repository for Arch Linux that builds packages on-demand from the AUR. The repository is in an early development stage and currently implements a single component — **Furnace** — with a planned multi-component architecture (Store, Gateway, Furnace). The stack includes gRPC, Prometheus metrics, Cobra CLI, and Arch Build System integration via `makepkg`. Architecture style: **event-driven queue-based build orchestration** with strong observability, stateless horizontal scalability, graceful shutdown, and clear seams for testing via interfaces.\n\n## Key Components\n\n### 1. Furnace (implemented component)\n\nA stateless gRPC server that builds Arch Linux packages on-demand:\n\n- **RPC API** (`furnacepb/furnace.proto`): `Build` (queue one or more packages) and `IsQueued` (check queue status). Generated protobuf files via `protoc-gen-go`/`protoc-gen-go-grpc` (`gen.go` shows `go:generate` directives).\n- **Queue + status model**: `pkg/furnace/furnace.go` owns a build queue (`chan aur.Pkg`) and a `pkgMap` (thread-safe status registry). `Build()` validates input, fetches AUR package info (via `mikkeloscar/aur`), and enqueues; `IsQueued()` checks status.\n- **Atomic queueing**: `pkg/furnace/map.go` guards `setQueued()` with a mutex, returning `ErrAlreadyBuilding` to prevent duplicate concurrent builds.\n- **Worker pool**: `pkg/furnace/schedule.go` spawns `maxConcurrency` workers consuming from the bounded `buildQueue` channel (backpressure via `queueLimit`), transitioning status via `pkgMap.set()` and invoking the builder.\n- **Build backend** (`pkg/furnace/builder/builder.go`): `Builder` interface with two implementations —\n  - `NoOpBuilder`: test double\n  - `MakepkgBuilder`: clones AUR repo via git, runs `makepkg -dfmc`\n  - `instrumentedBuilder`: Prometheus wrapper exposing counters (attempts/completions/failures) and a duration histogram.\n\n### 2. CLI & Entry Point\n\n- **`cmd/foundry/main.go`**: Cobra-based top-level CLI; wires everything via `oklog/run.Group` (Composition Root) with graceful signal-driven shutdown; exposes internal HTTP server (`:10200`) for health checks, `/metrics`, pprof; Prometheus metrics from Go + process collectors.\n- **`cmd/foundry/furnace.go`**: Registers the `furnace` subcommand with flags `--max-concurrency` and `--queue-limit`; injects logger/metrics/group (dependency injection pattern).\n- **`cmd/foundry/config.go`**: Defines gRPC config (`--grpc-address`, default `0.0.0.0:10201`).\n\n### 3. Supporting Infrastructure\n\n- **`Makefile`**: Go build/test/lint (golangci-lint) and formatting (goimports); `.bingo/` pins tool versions.\n- **CI** (`.github/workflows/`): CodeQL, test/lint (golangci-lint v1.33.0), Coveralls coverage, and multi-OS release binaries with sha256 sums. Note: `.golangci.yaml` pins golangci-lint v1.36.0 (version drift).\n- **`Dockerfile`**: Multi-stage build (CGO disabled) copying the binary into an `archlinux` base image; exposes gRPC `10201` and internal HTTP `10200`.\n- **CHANGELOG.md**: Documents unreleased gRPC/protobuf work and the `foundry furnace` subcommand.\n- **`pkg/furnace` module layout**: `furnace.go` (core), `map.go` (status registry), `schedule.go` (worker management), `builder/` (build implementations), `furnacepb/` (protobuf).\n\n## Architectural Patterns\n\n| Pattern | Location | Purpose |\n|---|---|---|\n| **Builder Pattern** | `builder/builder.go` | Separates test doubles from real build backend; enables instrumentation wrap |\n| **Worker pool / backpressure** | `schedule.go` | Bounded concurrency, decouples RPC layer from long-running builds |\n| **Atomic queueing (mutex)** | `map.go` | Prevents duplicate package builds |\n| **Command pattern (Cobra)** | `cmd/foundry/` | Per-component startup encapsulated in subcommands |\n| **Composition root** | `main.go` | Central wiring of all services, logging, metrics, HTTP |\n| **Statelessness** | Design | Multiple furnaces deployable horizontally |\n\n## Known Limitations & TODOs\n\n- Object storage integration (S3/GCS, per README) **not implemented** in this snapshot.\n- **Store and Gateway components** documented in README but unimplemented.\n- TODOs (author `prmsrswt`): gRPC error code handling, configuring the build work directory, HTTP shutdown timeout (30s hardcoded, not a flag).\n- `Stop()` closes `buildQueue` without signaling workers (goroutines exit when receive blocks — acceptable for process shutdown, not clean signaling).\n- gRPC version drift: CI uses golangci-lint v1.33.0 while config pins v1.36.0.\n\n## Summary\n\nFoundry establishes a clean, production-oriented Go foundation for a multi-component Arch Linux package repository: gRPC-based API, queue-based build orchestration with backpressure, full observability (Prometheus), statelessness for horizontal scaling, graceful shutdown, and testable seams via the `Builder` interface. Furnace is functional but the larger Store/Gateway architecture and object storage remain aspirational — the current code is a well-structured prototype with the core mechanics (queue, status tracking, worker pool, instrumentation) fully in place.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 49777,
+ "completion_tokens": 2897,
+ "calls": 2,
+ "seconds": 5903.735,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

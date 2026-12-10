@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Groups (Backend, Application Modules, Core Libraries, Data Storage, Testing, Frontend) are labeled and laid out logically, but every code module uses the same generic server icon, many parallel edges converge on app.coffee, the Frontend group is unconnected to the client, and file-name labels give little sense of each module's function."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Represents the user, an app server (app.coffee), gitfs.js storage, a renderer, i18n, Socket.io, Bootstrap, Mocha and Git. Missing are ExpressJS, the Wiki System (wiki.js with Markdown, preview, syntax highlighting, diff), the Jade template engine, nodemailer, jshashes, the winston logger, step/async flow control, Zombie.js/Expresso/Assert, NPM, Jake and the disk with Git tools. Adds Nginx, Redis, Travis CI, jQuery, CodeMirror and several app modules not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styles are uniform, and the layering of user, app server, storage and testing loosely matches the ground truth, but the central Wiki System layer between the app server and Git storage is replaced by a flat module fan-in, and the supporting-library structure differs."
+  }
+}

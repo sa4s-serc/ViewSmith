@@ -1,0 +1,33 @@
+{
+ "summary": "The `GatewayXM` repository is an extendable IoT gateway built on Eclipse Agile technologies (Resin OS), designed to collect telemetry from ModBus smart meters and ESP8266/ESP32 sensor nodes in a mesh topology, and forward data to the Thingsboard IoT platform.\n\n## Key Functionalities and Components\n\n- **GatewayXM**: The core gateway integrating the Agile-Stack, Kura, and sensor node firmware.\n- **Agile-Stack**: A modular, Docker-based toolset from Agile-IOT, extended to support Kura and sensor node OTA updates.\n- **Kura Bundle**: Core middleware for forwarding data from ModBus devices and ESP8266 sensors to Thingsboard.\n- **ESP8266/ESP32 Firmware**: Arduino-based firmware supporting OTA updates and MQTT communication for remote upgrades.\n\n## Important Files\n\n- `.gitmodules`: Defines three submodules: `GatewayXM-Agile-Stack`, `GatewayXM-Kura-Tb-Bundle`, and `GatewayXM-Sensor-Node`.\n- `LICENSE`: Eclipse Public License v2.0.\n- `README.md`: Comprehensive documentation covering setup, configuration, telemetry, OTA, and architecture.\n\n## Architectural Insights\n\n- **Modular Architecture**: Composed of a Kura bundle and sensor node firmware, integrated via Agile-Stack.\n- **Container-Based Deployment**: Deployed via Resin.io containers following the standard Resin workflow.\n- **OSGi (Equinox)**: Kura runs as an OSGi bundle, enabling modularity and dynamic service management.\n- **REST-like API via Kura’s AssetService**: Provides generic Asset/Channel APIs for device interaction without low-level protocol details.\n\n## Notable Design Patterns\n\n- **Facade/Abstraction**: Kura abstracts hardware interfaces (ModBus, sensors) exposing generic Asset/Channel APIs.\n- **SPI**: Bundle configuration uses XML component definitions referencing Kura services (e.g., `AssetService`).\n- **Plugin-based**: Drivers and bundles are extensible via the Marketplace (e.g., ModBus driver).\n- **OTA Oversight**: Firmware updates handled via Resin.io, with sensor nodes tagged by `FW_ID`.\n\n## Repository Structure\n\n- **Directories (4)**: Core project directory, Agile-Stack, Kura-Tb-Bundle, and Sensor-Node submodules.\n- **Files (2)**: `README.md` and `.gitmodules` serve as entry points for documentation and submodule definitions.\n\nThe repository offers a comprehensive, modular IoT solution enabling flexible gateway deployment, telemetry collection, and cloud connectivity.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 7532,
+ "completion_tokens": 1145,
+ "calls": 2,
+ "seconds": 126.362,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

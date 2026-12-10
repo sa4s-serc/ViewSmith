@@ -1,0 +1,262 @@
+{
+ "nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Presentation Layer",
+  "Azure Cloud::Application Layer",
+  "Azure Cloud::Application Layer::Azure Functions",
+  "Azure Cloud::Data Layer",
+  "Azure Cloud::Security & Identity",
+  "External Services",
+  "Employees",
+  "Mobile Users",
+  "Azure Cloud::Presentation Layer::Healthcare Bot",
+  "Azure Cloud::Presentation Layer::Web Chat Channel",
+  "Azure Cloud::Application Layer::Azure Functions::PostUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::GetUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::TriggerNotification",
+  "Azure Cloud::Application Layer::Notification Logic",
+  "Azure Cloud::Data Layer::Azure SQL Database",
+  "Azure Cloud::Security & Identity::Key Vault",
+  "Azure Cloud::Security & Identity::Azure AD",
+  "Azure Cloud::Security & Identity::Network Security",
+  "External Services::SendGrid",
+  "External Services::Microsoft Teams",
+  "External Services::Power BI"
+ ],
+ "entity_nodes": [
+  "Employees",
+  "Mobile Users",
+  "Azure Cloud::Presentation Layer::Healthcare Bot",
+  "Azure Cloud::Presentation Layer::Web Chat Channel",
+  "Azure Cloud::Application Layer::Azure Functions::PostUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::GetUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::TriggerNotification",
+  "Azure Cloud::Application Layer::Notification Logic",
+  "Azure Cloud::Data Layer::Azure SQL Database",
+  "Azure Cloud::Security & Identity::Key Vault",
+  "Azure Cloud::Security & Identity::Azure AD",
+  "Azure Cloud::Security & Identity::Network Security",
+  "External Services::SendGrid",
+  "External Services::Microsoft Teams",
+  "External Services::Power BI"
+ ],
+ "grouping_nodes": [
+  "Azure Cloud",
+  "Azure Cloud::Presentation Layer",
+  "Azure Cloud::Application Layer",
+  "Azure Cloud::Application Layer::Azure Functions",
+  "Azure Cloud::Data Layer",
+  "Azure Cloud::Security & Identity",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::GetUserInfo",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo",
+   "Azure Cloud::Data Layer::Azure SQL Database"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus",
+   "Azure Cloud::Data Layer::Azure SQL Database"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo",
+   "Azure Cloud::Data Layer::Azure SQL Database"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::PostUserInfo",
+   "Azure Cloud::Data Layer::Azure SQL Database"
+  ],
+  [
+   "Azure Cloud::Application Layer::Azure Functions::TriggerNotification",
+   "Azure Cloud::Application Layer::Notification Logic"
+  ],
+  [
+   "Azure Cloud::Application Layer::Notification Logic",
+   "External Services::Microsoft Teams"
+  ],
+  [
+   "Azure Cloud::Application Layer::Notification Logic",
+   "External Services::SendGrid"
+  ],
+  [
+   "Azure Cloud::Data Layer::Azure SQL Database",
+   "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo"
+  ],
+  [
+   "Azure Cloud::Data Layer::Azure SQL Database",
+   "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus"
+  ],
+  [
+   "Azure Cloud::Data Layer::Azure SQL Database",
+   "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo"
+  ],
+  [
+   "Azure Cloud::Data Layer::Azure SQL Database",
+   "Azure Cloud::Application Layer::Azure Functions::GetUserInfo"
+  ],
+  [
+   "Azure Cloud::Data Layer::Azure SQL Database",
+   "External Services::Power BI"
+  ],
+  [
+   "Azure Cloud::Presentation Layer::Healthcare Bot",
+   "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo"
+  ],
+  [
+   "Azure Cloud::Presentation Layer::Healthcare Bot",
+   "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus"
+  ],
+  [
+   "Azure Cloud::Presentation Layer::Healthcare Bot",
+   "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo"
+  ],
+  [
+   "Azure Cloud::Presentation Layer::Healthcare Bot",
+   "Azure Cloud::Application Layer::Azure Functions::PostUserInfo"
+  ],
+  [
+   "Azure Cloud::Presentation Layer::Web Chat Channel",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Azure AD",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Azure AD",
+   "Azure Cloud::Presentation Layer::Web Chat Channel"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::GetUserInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::PostUserInfo"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Application Layer::Azure Functions::TriggerNotification"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Key Vault",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Network Security",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Azure Cloud::Security & Identity::Network Security",
+   "Azure Cloud::Presentation Layer::Web Chat Channel"
+  ],
+  [
+   "Employees",
+   "Azure Cloud::Presentation Layer::Healthcare Bot"
+  ],
+  [
+   "Employees",
+   "Azure Cloud::Security & Identity::Azure AD"
+  ],
+  [
+   "Employees",
+   "Azure Cloud::Security & Identity::Network Security"
+  ],
+  [
+   "Mobile Users",
+   "Azure Cloud::Presentation Layer::Web Chat Channel"
+  ],
+  [
+   "Mobile Users",
+   "Azure Cloud::Security & Identity::Azure AD"
+  ],
+  [
+   "Mobile Users",
+   "Azure Cloud::Security & Identity::Network Security"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure Cloud": "Azure Cloud",
+  "Azure Cloud::Presentation Layer": "Presentation Layer",
+  "Azure Cloud::Application Layer": "Application Layer",
+  "Azure Cloud::Application Layer::Azure Functions": "Azure Functions",
+  "Azure Cloud::Data Layer": "Data Layer",
+  "Azure Cloud::Security & Identity": "Security & Identity",
+  "External Services": "External Services",
+  "Employees": "Employees",
+  "Mobile Users": "Mobile Users",
+  "Azure Cloud::Presentation Layer::Healthcare Bot": "Healthcare Bot",
+  "Azure Cloud::Presentation Layer::Web Chat Channel": "Web Chat Channel",
+  "Azure Cloud::Application Layer::Azure Functions::PostUserInfo": "PostUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostSymptomsInfo": "PostSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostLabTestInfo": "PostLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::PostRequestStatus": "PostRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::GetUserInfo": "GetUserInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetSymptomsInfo": "GetSymptomsInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetLabTestInfo": "GetLabTestInfo",
+  "Azure Cloud::Application Layer::Azure Functions::GetRequestStatus": "GetRequestStatus",
+  "Azure Cloud::Application Layer::Azure Functions::TriggerNotification": "TriggerNotification",
+  "Azure Cloud::Application Layer::Notification Logic": "Notification Logic",
+  "Azure Cloud::Data Layer::Azure SQL Database": "Azure SQL Database",
+  "Azure Cloud::Security & Identity::Key Vault": "Key Vault",
+  "Azure Cloud::Security & Identity::Azure AD": "Azure AD",
+  "Azure Cloud::Security & Identity::Network Security": "Network Security",
+  "External Services::SendGrid": "SendGrid",
+  "External Services::Microsoft Teams": "Microsoft Teams",
+  "External Services::Power BI": "Power BI"
+ },
+ "notes": []
+}

@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "DBInterface",
+  "CStoreEngine",
+  "DBInterface::DBController",
+  "CStoreEngine::DBCompiler",
+  "CStoreEngine::DBEngine",
+  "CStoreEngine::FileManager",
+  "CStoreEngine::DBBridge",
+  "CStoreEngine::DBConnectionPool",
+  "CStoreEngine::TableManager",
+  "CStoreEngine::DBAllocator",
+  "CStoreEngine::DBLock",
+  "CStoreEngine::Cstoreengine"
+ ],
+ "entity_nodes": [
+  "DBInterface::DBController",
+  "CStoreEngine::DBCompiler",
+  "CStoreEngine::DBEngine",
+  "CStoreEngine::FileManager",
+  "CStoreEngine::DBBridge",
+  "CStoreEngine::DBConnectionPool",
+  "CStoreEngine::TableManager",
+  "CStoreEngine::DBAllocator",
+  "CStoreEngine::DBLock",
+  "CStoreEngine::Cstoreengine"
+ ],
+ "grouping_nodes": [
+  "DBInterface",
+  "CStoreEngine"
+ ],
+ "edges": [
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBAllocator"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBBridge"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBCompiler"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBConnectionPool"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBEngine"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::DBLock"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::FileManager"
+  ],
+  [
+   "CStoreEngine::Cstoreengine",
+   "CStoreEngine::TableManager"
+  ],
+  [
+   "CStoreEngine::DBBridge",
+   "CStoreEngine::Cstoreengine"
+  ],
+  [
+   "CStoreEngine::DBCompiler",
+   "CStoreEngine::Cstoreengine"
+  ],
+  [
+   "CStoreEngine::DBCompiler",
+   "CStoreEngine::DBConnectionPool"
+  ],
+  [
+   "CStoreEngine::DBCompiler",
+   "CStoreEngine::DBEngine"
+  ],
+  [
+   "CStoreEngine::DBCompiler",
+   "CStoreEngine::FileManager"
+  ],
+  [
+   "CStoreEngine::DBConnectionPool",
+   "CStoreEngine::Cstoreengine"
+  ],
+  [
+   "CStoreEngine::DBEngine",
+   "CStoreEngine::Cstoreengine"
+  ],
+  [
+   "CStoreEngine::DBEngine",
+   "CStoreEngine::FileManager"
+  ],
+  [
+   "DBInterface::DBController",
+   "CStoreEngine::DBConnectionPool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBInterface": "DBInterface",
+  "CStoreEngine": "CStoreEngine",
+  "DBInterface::DBController": "DBController",
+  "CStoreEngine::DBCompiler": "DBCompiler",
+  "CStoreEngine::DBEngine": "DBEngine",
+  "CStoreEngine::FileManager": "FileManager",
+  "CStoreEngine::DBBridge": "DBBridge",
+  "CStoreEngine::DBConnectionPool": "DBConnectionPool",
+  "CStoreEngine::TableManager": "TableManager",
+  "CStoreEngine::DBAllocator": "DBAllocator",
+  "CStoreEngine::DBLock": "DBLock",
+  "CStoreEngine::Cstoreengine": "Cstoreengine"
+ },
+ "notes": []
+}

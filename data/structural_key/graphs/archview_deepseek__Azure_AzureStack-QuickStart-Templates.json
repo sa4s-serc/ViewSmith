@@ -1,0 +1,281 @@
+{
+ "nodes": [
+  "Azure Stack Environment",
+  "Azure Stack Environment::Management Layer",
+  "Azure Stack Environment::Networking",
+  "Azure Stack Environment::Networking::Subnets",
+  "Azure Stack Environment::Compute Layer",
+  "Azure Stack Environment::Compute Layer::Web Tier",
+  "Azure Stack Environment::Compute Layer::Application Tier",
+  "Azure Stack Environment::Compute Layer::Data Tier",
+  "Azure Stack Environment::Platform Services",
+  "Internet",
+  "Azure Stack Environment::Management Layer::Active Directory",
+  "Azure Stack Environment::Management Layer::Key Vault",
+  "Azure Stack Environment::Management Layer::Monitor",
+  "Azure Stack Environment::Management Layer::DevOps Pipelines",
+  "Azure Stack Environment::Networking::Virtual Network",
+  "Azure Stack Environment::Networking::Subnets::Web Subnet",
+  "Azure Stack Environment::Networking::Subnets::App Subnet",
+  "Azure Stack Environment::Networking::Subnets::Data Subnet",
+  "Azure Stack Environment::Networking::Load Balancer",
+  "Azure Stack Environment::Networking::App Gateway",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux",
+  "Azure Stack Environment::Compute Layer::Web Tier::App Service",
+  "Azure Stack Environment::Compute Layer::Application Tier::App VM",
+  "Azure Stack Environment::Compute Layer::Application Tier::Container Instances",
+  "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service",
+  "Azure Stack Environment::Compute Layer::Data Tier::SQL Database",
+  "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB",
+  "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage",
+  "Azure Stack Environment::Platform Services::API Management",
+  "Azure Stack Environment::Platform Services::Databricks",
+  "Azure Stack Environment::Platform Services::ML Workspace",
+  "Azure Stack Environment::Platform Services::IoT Hub"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Azure Stack Environment::Management Layer::Active Directory",
+  "Azure Stack Environment::Management Layer::Key Vault",
+  "Azure Stack Environment::Management Layer::Monitor",
+  "Azure Stack Environment::Management Layer::DevOps Pipelines",
+  "Azure Stack Environment::Networking::Virtual Network",
+  "Azure Stack Environment::Networking::Subnets::Web Subnet",
+  "Azure Stack Environment::Networking::Subnets::App Subnet",
+  "Azure Stack Environment::Networking::Subnets::Data Subnet",
+  "Azure Stack Environment::Networking::Load Balancer",
+  "Azure Stack Environment::Networking::App Gateway",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux",
+  "Azure Stack Environment::Compute Layer::Web Tier::App Service",
+  "Azure Stack Environment::Compute Layer::Application Tier::App VM",
+  "Azure Stack Environment::Compute Layer::Application Tier::Container Instances",
+  "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service",
+  "Azure Stack Environment::Compute Layer::Data Tier::SQL Database",
+  "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB",
+  "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage",
+  "Azure Stack Environment::Platform Services::API Management",
+  "Azure Stack Environment::Platform Services::Databricks",
+  "Azure Stack Environment::Platform Services::ML Workspace",
+  "Azure Stack Environment::Platform Services::IoT Hub"
+ ],
+ "grouping_nodes": [
+  "Azure Stack Environment",
+  "Azure Stack Environment::Management Layer",
+  "Azure Stack Environment::Networking",
+  "Azure Stack Environment::Networking::Subnets",
+  "Azure Stack Environment::Compute Layer",
+  "Azure Stack Environment::Compute Layer::Web Tier",
+  "Azure Stack Environment::Compute Layer::Application Tier",
+  "Azure Stack Environment::Compute Layer::Data Tier",
+  "Azure Stack Environment::Platform Services"
+ ],
+ "edges": [
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM",
+   "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM",
+   "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM",
+   "Azure Stack Environment::Compute Layer::Data Tier::SQL Database"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances",
+   "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances",
+   "Azure Stack Environment::Compute Layer::Data Tier::SQL Database"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service",
+   "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service",
+   "Azure Stack Environment::Compute Layer::Data Tier::SQL Database"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Web Tier::App Service",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Active Directory",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Active Directory",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Active Directory",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Web Tier::App Service"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::DevOps Pipelines",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Key Vault",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Key Vault",
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Key Vault",
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Key Vault",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Key Vault",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Data Tier::SQL Database"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux"
+  ],
+  [
+   "Azure Stack Environment::Management Layer::Monitor",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows"
+  ],
+  [
+   "Azure Stack Environment::Networking::App Gateway",
+   "Azure Stack Environment::Compute Layer::Web Tier::App Service"
+  ],
+  [
+   "Azure Stack Environment::Networking::App Gateway",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux"
+  ],
+  [
+   "Azure Stack Environment::Networking::App Gateway",
+   "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::API Management",
+   "Azure Stack Environment::Compute Layer::Application Tier::App VM"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::API Management",
+   "Azure Stack Environment::Compute Layer::Application Tier::Container Instances"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::API Management",
+   "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::Databricks",
+   "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::IoT Hub",
+   "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage"
+  ],
+  [
+   "Azure Stack Environment::Platform Services::ML Workspace",
+   "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage"
+  ],
+  [
+   "Internet",
+   "Azure Stack Environment::Networking::App Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure Stack Environment": "Azure Stack Environment",
+  "Azure Stack Environment::Management Layer": "Management Layer",
+  "Azure Stack Environment::Networking": "Networking",
+  "Azure Stack Environment::Networking::Subnets": "Subnets",
+  "Azure Stack Environment::Compute Layer": "Compute Layer",
+  "Azure Stack Environment::Compute Layer::Web Tier": "Web Tier",
+  "Azure Stack Environment::Compute Layer::Application Tier": "Application Tier",
+  "Azure Stack Environment::Compute Layer::Data Tier": "Data Tier",
+  "Azure Stack Environment::Platform Services": "Platform Services",
+  "Internet": "Internet",
+  "Azure Stack Environment::Management Layer::Active Directory": "Active Directory",
+  "Azure Stack Environment::Management Layer::Key Vault": "Key Vault",
+  "Azure Stack Environment::Management Layer::Monitor": "Monitor",
+  "Azure Stack Environment::Management Layer::DevOps Pipelines": "DevOps Pipelines",
+  "Azure Stack Environment::Networking::Virtual Network": "Virtual Network",
+  "Azure Stack Environment::Networking::Subnets::Web Subnet": "Web Subnet",
+  "Azure Stack Environment::Networking::Subnets::App Subnet": "App Subnet",
+  "Azure Stack Environment::Networking::Subnets::Data Subnet": "Data Subnet",
+  "Azure Stack Environment::Networking::Load Balancer": "Load Balancer",
+  "Azure Stack Environment::Networking::App Gateway": "App Gateway",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Windows": "Web VM Windows",
+  "Azure Stack Environment::Compute Layer::Web Tier::Web VM Linux": "Web VM Linux",
+  "Azure Stack Environment::Compute Layer::Web Tier::App Service": "App Service",
+  "Azure Stack Environment::Compute Layer::Application Tier::App VM": "App VM",
+  "Azure Stack Environment::Compute Layer::Application Tier::Container Instances": "Container Instances",
+  "Azure Stack Environment::Compute Layer::Application Tier::Kubernetes Service": "Kubernetes Service",
+  "Azure Stack Environment::Compute Layer::Data Tier::SQL Database": "SQL Database",
+  "Azure Stack Environment::Compute Layer::Data Tier::Cosmos DB": "Cosmos DB",
+  "Azure Stack Environment::Compute Layer::Data Tier::Blob Storage": "Blob Storage",
+  "Azure Stack Environment::Platform Services::API Management": "API Management",
+  "Azure Stack Environment::Platform Services::Databricks": "Databricks",
+  "Azure Stack Environment::Platform Services::ML Workspace": "ML Workspace",
+  "Azure Stack Environment::Platform Services::IoT Hub": "IoT Hub"
+ },
+ "notes": []
+}

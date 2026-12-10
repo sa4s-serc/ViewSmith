@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "External System (ZooKeeper)",
+  "Database",
+  "Message Broker",
+  "User",
+  "Client",
+  "Message Queue",
+  "External Service"
+ ],
+ "entity_nodes": [
+  "External System (ZooKeeper)",
+  "Database",
+  "Message Broker",
+  "User",
+  "Client",
+  "Message Queue",
+  "External Service"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client",
+   "Message Broker"
+  ],
+  [
+   "External Service",
+   "External System (ZooKeeper)"
+  ],
+  [
+   "External Service",
+   "Message Queue"
+  ],
+  [
+   "Message Broker",
+   "Database"
+  ],
+  [
+   "Message Broker",
+   "External System (ZooKeeper)"
+  ],
+  [
+   "Message Broker",
+   "Message Queue"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External System (ZooKeeper)": "External System (ZooKeeper)",
+  "Database": "Database",
+  "Message Broker": "Message Broker",
+  "User": "User",
+  "Client": "Client",
+  "Message Queue": "Message Queue",
+  "External Service": "External Service"
+ },
+ "notes": []
+}

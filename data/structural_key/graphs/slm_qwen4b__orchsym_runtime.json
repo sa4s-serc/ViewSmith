@@ -1,0 +1,62 @@
+{
+ "nodes": [
+  "External Integration Layer",
+  "Data Persistence & Messaging",
+  "Orchsym Runtime Service",
+  "Apache NiFi Engine",
+  "External Integration Layer::External Service Interface",
+  "Data Persistence & Messaging::Provenance Repository",
+  "Data Persistence & Messaging::Message Broker Cluster",
+  "Data Persistence & Messaging::Persistent Data Stores"
+ ],
+ "entity_nodes": [
+  "Orchsym Runtime Service",
+  "Apache NiFi Engine",
+  "External Integration Layer::External Service Interface",
+  "Data Persistence & Messaging::Provenance Repository",
+  "Data Persistence & Messaging::Message Broker Cluster",
+  "Data Persistence & Messaging::Persistent Data Stores"
+ ],
+ "grouping_nodes": [
+  "External Integration Layer",
+  "Data Persistence & Messaging"
+ ],
+ "edges": [
+  [
+   "External Integration Layer",
+   "Apache NiFi Engine"
+  ],
+  [
+   "External Integration Layer",
+   "Data Persistence & Messaging::Message Broker Cluster"
+  ],
+  [
+   "External Integration Layer",
+   "Data Persistence & Messaging::Persistent Data Stores"
+  ],
+  [
+   "External Integration Layer",
+   "Data Persistence & Messaging::Provenance Repository"
+  ],
+  [
+   "Orchsym Runtime Service",
+   "Apache NiFi Engine"
+  ],
+  [
+   "Orchsym Runtime Service",
+   "Data Persistence & Messaging::Message Broker Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Integration Layer": "External Integration Layer",
+  "Data Persistence & Messaging": "Data Persistence & Messaging",
+  "Orchsym Runtime Service": "Orchsym Runtime Service",
+  "Apache NiFi Engine": "Apache NiFi Engine",
+  "External Integration Layer::External Service Interface": "External Service Interface",
+  "Data Persistence & Messaging::Provenance Repository": "Provenance Repository",
+  "Data Persistence & Messaging::Message Broker Cluster": "Message Broker Cluster",
+  "Data Persistence & Messaging::Persistent Data Stores": "Persistent Data Stores"
+ },
+ "notes": []
+}

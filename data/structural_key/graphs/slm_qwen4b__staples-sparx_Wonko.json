@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "Wonko Service",
+  "Web Server",
+  "Kafka Cluster",
+  "PagerDuty",
+  "Prometheus",
+  "ZooKeeper",
+  "Collector Registry",
+  "Thread Pool"
+ ],
+ "entity_nodes": [
+  "Wonko Service",
+  "Web Server",
+  "Kafka Cluster",
+  "PagerDuty",
+  "Prometheus",
+  "ZooKeeper",
+  "Collector Registry",
+  "Thread Pool"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Kafka Cluster",
+   "Wonko Service"
+  ],
+  [
+   "Prometheus",
+   "Web Server"
+  ],
+  [
+   "Thread Pool",
+   "PagerDuty"
+  ],
+  [
+   "Wonko Service",
+   "Collector Registry"
+  ],
+  [
+   "Wonko Service",
+   "Kafka Cluster"
+  ],
+  [
+   "Wonko Service",
+   "Thread Pool"
+  ],
+  [
+   "Wonko Service",
+   "Web Server"
+  ],
+  [
+   "ZooKeeper",
+   "Kafka Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Wonko Service": "Wonko Service",
+  "Web Server": "Web Server",
+  "Kafka Cluster": "Kafka Cluster",
+  "PagerDuty": "PagerDuty",
+  "Prometheus": "Prometheus",
+  "ZooKeeper": "ZooKeeper",
+  "Collector Registry": "Collector Registry",
+  "Thread Pool": "Thread Pool"
+ },
+ "notes": []
+}

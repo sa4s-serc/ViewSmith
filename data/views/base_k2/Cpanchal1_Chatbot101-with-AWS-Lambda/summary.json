@@ -1,0 +1,34 @@
+{
+ "summary": "# Chatbot101 with AWS Lambda — Repository Analysis Report\n\n## Overview\n\nThe **Chatbot101** project is a Cisco developer lab demonstrating a serverless Webex Teams chatbot. It teaches function-as-a-service (FaaS) patterns by building a bot that responds to user mentions in Webex Teams with a random joke fetched from the icanhazdadjoke.com API.\n\n## Functionality\n\nThe chatbot implements the following workflow:\n\n1. **Listens for messages** in Webex Teams rooms via webhook subscriptions\n2. **Detects mentions** of the bot using the `mentionedPeople` filter, ensuring the bot responds only when explicitly called\n3. **Retrieves a random joke** from the icanhazdadjoke.com API via HTTP GET\n4. **Posts the joke** back to the Teams room via Webex's messaging API\n\n## Repository Structure\n\n| File | Role |\n|------|------|\n| `chatbot.py` | Main application — contains the Lambda handler (`main()`) and supporting functions (`getJoke()`, `postJoke()`) |\n| `README.md` | Step-by-step lab guide covering AWS setup, Webex bot creation, coding, deployment, and webhook configuration |\n| `LICENSE` | Cisco Sample Code License v1.1 |\n\n## Core Components\n\n**`chatbot.py`** follows clear separation-of-concerns design:\n\n- **Configuration constants** (`ROOMID`, `TOKEN`): Bot credentials hardcoded at module level for simplicity in a lab context\n- **`getJoke()`**: Fetches a joke from icanhazdadjoke.com using an HTTP GET with a JSON Accept header, returning the joke text\n- **`postJoke(joke)`**: Sends the joke to the Webex messages API with the room ID and joke text\n- **`main(event, context)`**: Lambda entry point orchestrating joke retrieval and posting; returns `statusCode: 200` on success\n\n## Architecture\n\nThe system uses a **three-tier serverless architecture**:\n\n```\n                    ┌──────────────────────────────┐\nUser @Bot            │  Webex Teams                 │\n─────────────────────►│  (message trigger)           │\n                      └──────────────┬───────────────┘\n                                     │ webhook event\n                      ┌──────────────▼───────────────┐\n                      │  AWS — API Gateway → Lambda  │\n                      │  (event handler execution)   │\n                      └──────────────┬───────────────┘\n                                     │ HTTP GET request\n                      ┌──────────────▼───────────────┐\n        Joke Source          │  icanhazdadjoke.com          │\n                      └──────────────────────────────┘\n```\n\n**Event flow:** User mentions bot → webhook fires → API Gateway POST → Lambda `main()` executes → joke fetched from external API → posted to Teams room\n\n**Deployment pattern:** The README documents bundling dependencies (particularly the `requests` library) separately and zipping for Lambda upload — a common, lightweight approach for serverless projects.\n\n## Design Patterns and Observations\n\n- **Serverless/FaaS pattern**: Single deployable zip using Lambda Proxy integration via API Gateway\n- **Lambda conventions**: Standard `(event, context)` handler signature returning a JSON response with `statusCode` and `body`\n- **Centralized configuration**: Credentials and IDs at the top of the file, avoiding scattered configuration\n- **Modular API handling**: Separate methods for each external service interaction\n\n## Conclusion\n\nThis project is a well-structured learning lab for serverless development. It successfully demonstrates event-driven chatbot creation with AWS Lambda, combining clear code organization (separate API functions, standard handler patterns) with practical deployment guidance in the README. The separation of concerns makes it particularly effective for educational purposes.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 5378,
+ "completion_tokens": 1359,
+ "calls": 2,
+ "seconds": 4850.483,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

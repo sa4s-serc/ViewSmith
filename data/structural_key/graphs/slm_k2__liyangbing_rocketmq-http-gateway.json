@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "Gateway Server",
+  "External Services",
+  "External Systems",
+  "Clients",
+  "Data",
+  "Gateway Server::Processor Layer",
+  "Gateway Server::Transport Layer",
+  "Gateway Server::Producer Manager",
+  "Gateway Server::Src",
+  "External Services::RocketMQ Broker",
+  "External Services::RocketMQ Nameserver",
+  "External Systems::HTTP Callback Endpoint",
+  "Clients::HTTP Client",
+  "Data::Message Store"
+ ],
+ "entity_nodes": [
+  "Gateway Server::Processor Layer",
+  "Gateway Server::Transport Layer",
+  "Gateway Server::Producer Manager",
+  "Gateway Server::Src",
+  "External Services::RocketMQ Broker",
+  "External Services::RocketMQ Nameserver",
+  "External Systems::HTTP Callback Endpoint",
+  "Clients::HTTP Client",
+  "Data::Message Store"
+ ],
+ "grouping_nodes": [
+  "Gateway Server",
+  "External Services",
+  "External Systems",
+  "Clients",
+  "Data"
+ ],
+ "edges": [
+  [
+   "Clients::HTTP Client",
+   "Gateway Server"
+  ],
+  [
+   "Gateway Server::Processor Layer",
+   "Data::Message Store"
+  ],
+  [
+   "Gateway Server::Processor Layer",
+   "External Services::RocketMQ Broker"
+  ],
+  [
+   "Gateway Server::Processor Layer",
+   "External Services::RocketMQ Nameserver"
+  ],
+  [
+   "Gateway Server::Processor Layer",
+   "External Systems::HTTP Callback Endpoint"
+  ],
+  [
+   "Gateway Server::Processor Layer",
+   "Gateway Server::Producer Manager"
+  ],
+  [
+   "Gateway Server::Producer Manager",
+   "Data::Message Store"
+  ],
+  [
+   "Gateway Server::Producer Manager",
+   "External Services::RocketMQ Broker"
+  ],
+  [
+   "Gateway Server::Producer Manager",
+   "External Services::RocketMQ Nameserver"
+  ],
+  [
+   "Gateway Server::Src",
+   "External Services::RocketMQ Broker"
+  ],
+  [
+   "Gateway Server::Src",
+   "External Services::RocketMQ Nameserver"
+  ],
+  [
+   "Gateway Server::Src",
+   "External Systems::HTTP Callback Endpoint"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Gateway Server": "Gateway Server",
+  "External Services": "External Services",
+  "External Systems": "External Systems",
+  "Clients": "Clients",
+  "Data": "Data",
+  "Gateway Server::Processor Layer": "Processor Layer",
+  "Gateway Server::Transport Layer": "Transport Layer",
+  "Gateway Server::Producer Manager": "Producer Manager",
+  "Gateway Server::Src": "Src",
+  "External Services::RocketMQ Broker": "RocketMQ Broker",
+  "External Services::RocketMQ Nameserver": "RocketMQ Nameserver",
+  "External Systems::HTTP Callback Endpoint": "HTTP Callback Endpoint",
+  "Clients::HTTP Client": "HTTP Client",
+  "Data::Message Store": "Message Store"
+ },
+ "notes": []
+}

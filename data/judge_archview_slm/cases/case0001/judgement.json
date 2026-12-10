@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The generated diagram is an extremely wide, dense graph of dozens of nodes (FlowController, bundles, toolkit modules, ZooKeeper, OIDC/registry items) with many crossing orange/green/dashed edges converging on one hub; labels are tiny and hard to read, and the layout does not convey a readable flow, unlike the simple two-box ground truth."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "None of the ground-truth elements appear: no AtlasNiFiFlowLineage reporting task, Provenance Repository link to Kafka, Atlas Server Emulator, API v2, Notification, NiFi Flow Structure, NiFi Data Lineage, or Embedded Kafka ATLAS_HOOK. Instead it adds many unrelated NiFi framework, bundle, and tooling components."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is internally uniform (rounded boxes color-coded by category with a legend), but the diagram is structurally and semantically misaligned with the ground truth: it depicts the overall NiFi codebase rather than the NiFi-to-Atlas lineage reporting architecture with its two containers and Kafka-based notification path."
+  }
+}

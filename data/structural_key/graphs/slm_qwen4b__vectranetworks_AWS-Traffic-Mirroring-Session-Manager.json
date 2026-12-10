@@ -1,0 +1,81 @@
+{
+ "nodes": [
+  "AWS VPC Traffic Mirroring",
+  "Discovery Subsystem",
+  "Vectra Cognito Detect",
+  "AWS NLB",
+  "Config Subsystem",
+  "Nitro-based EC2 Instances",
+  "Operator",
+  "Configuration Orchestrator"
+ ],
+ "entity_nodes": [
+  "AWS VPC Traffic Mirroring",
+  "Discovery Subsystem",
+  "Vectra Cognito Detect",
+  "AWS NLB",
+  "Config Subsystem",
+  "Nitro-based EC2 Instances",
+  "Operator",
+  "Configuration Orchestrator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Config Subsystem",
+   "AWS NLB"
+  ],
+  [
+   "Config Subsystem",
+   "AWS VPC Traffic Mirroring"
+  ],
+  [
+   "Config Subsystem",
+   "Discovery Subsystem"
+  ],
+  [
+   "Config Subsystem",
+   "Nitro-based EC2 Instances"
+  ],
+  [
+   "Configuration Orchestrator",
+   "Config Subsystem"
+  ],
+  [
+   "Configuration Orchestrator",
+   "Discovery Subsystem"
+  ],
+  [
+   "Discovery Subsystem",
+   "AWS NLB"
+  ],
+  [
+   "Discovery Subsystem",
+   "AWS VPC Traffic Mirroring"
+  ],
+  [
+   "Discovery Subsystem",
+   "Nitro-based EC2 Instances"
+  ],
+  [
+   "Discovery Subsystem",
+   "Vectra Cognito Detect"
+  ],
+  [
+   "Operator",
+   "Configuration Orchestrator"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS VPC Traffic Mirroring": "AWS VPC Traffic Mirroring",
+  "Discovery Subsystem": "Discovery Subsystem",
+  "Vectra Cognito Detect": "Vectra Cognito Detect",
+  "AWS NLB": "AWS NLB",
+  "Config Subsystem": "Config Subsystem",
+  "Nitro-based EC2 Instances": "Nitro-based EC2 Instances",
+  "Operator": "Operator",
+  "Configuration Orchestrator": "Configuration Orchestrator"
+ },
+ "notes": []
+}

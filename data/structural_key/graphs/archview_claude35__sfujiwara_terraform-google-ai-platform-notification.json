@@ -1,0 +1,56 @@
+{
+ "nodes": [
+  "Google Cloud Platform",
+  "Google Cloud Platform::Cloud Logging",
+  "Google Cloud Platform::Log Topic",
+  "Google Cloud Platform::Cloud Function",
+  "Google Cloud Platform::Notification Topic",
+  "Google Cloud Platform::AI Platform Training",
+  "Google Cloud Platform::Cloud Storage"
+ ],
+ "entity_nodes": [
+  "Google Cloud Platform::Cloud Logging",
+  "Google Cloud Platform::Log Topic",
+  "Google Cloud Platform::Cloud Function",
+  "Google Cloud Platform::Notification Topic",
+  "Google Cloud Platform::AI Platform Training",
+  "Google Cloud Platform::Cloud Storage"
+ ],
+ "grouping_nodes": [
+  "Google Cloud Platform"
+ ],
+ "edges": [
+  [
+   "Google Cloud Platform::AI Platform Training",
+   "Google Cloud Platform::Cloud Logging"
+  ],
+  [
+   "Google Cloud Platform::Cloud Function",
+   "Google Cloud Platform::Notification Topic"
+  ],
+  [
+   "Google Cloud Platform::Cloud Logging",
+   "Google Cloud Platform::Log Topic"
+  ],
+  [
+   "Google Cloud Platform::Log Topic",
+   "Google Cloud Platform::Cloud Function"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Google Cloud Platform::AI Platform Training",
+   "Google Cloud Platform::Cloud Storage"
+  ]
+ ],
+ "labels": {
+  "Google Cloud Platform": "Google Cloud Platform",
+  "Google Cloud Platform::Cloud Logging": "Cloud Logging",
+  "Google Cloud Platform::Log Topic": "Log Topic",
+  "Google Cloud Platform::Cloud Function": "Cloud Function",
+  "Google Cloud Platform::Notification Topic": "Notification Topic",
+  "Google Cloud Platform::AI Platform Training": "AI Platform Training",
+  "Google Cloud Platform::Cloud Storage": "Cloud Storage"
+ },
+ "notes": []
+}

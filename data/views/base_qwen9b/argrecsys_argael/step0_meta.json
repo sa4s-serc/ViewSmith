@@ -1,0 +1,71 @@
+{
+ "key": "argrecsys_argael",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 7,
+ "summary_chunks": 13,
+ "summary_adapted": [
+  "7 chunks of 50000 words split into 13 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 14,
+ "summary_seconds": 14461.128,
+ "summary_prompt_tokens": 540806,
+ "summary_completion_tokens": 20483,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5861.734,
+ "codegen_prompt_tokens": 59300,
+ "codegen_completion_tokens": 1521,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/argrecsys_argael/attempt_1.py\", line 4, in <module>\n    from diagrams.generic.storage import Files\nImportError: cannot import name 'Files' from 'diagrams.generic.storage' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/generic/storage.py)\n",
+   "prompt_tokens": 19358,
+   "completion_tokens": 476,
+   "seconds": 2938.026
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/argrecsys_argael/attempt_2.py\", line 4, in <module>\n    from diagrams.generic.web import Gui\nModuleNotFoundError: No module named 'diagrams.generic.web'\n",
+   "prompt_tokens": 20003,
+   "completion_tokens": 448,
+   "seconds": 1634.306
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/argrecsys_argael/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Cluster, Subgraph\nImportError: cannot import name 'Subgraph' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py). Did you mean: 'Digraph'?\n",
+   "prompt_tokens": 19939,
+   "completion_tokens": 597,
+   "seconds": 1289.402
+  }
+ ]
+}

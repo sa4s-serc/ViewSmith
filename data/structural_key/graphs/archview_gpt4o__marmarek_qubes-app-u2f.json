@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "Browser VM (Client)",
+  "sys-usb VM (Server)",
+  "CTAPHID Emulation",
+  "Qrexec Transport",
+  "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)",
+  "Policy Enforcement",
+  "Systemd Services",
+  "Udev Rules"
+ ],
+ "entity_nodes": [
+  "Browser VM (Client)",
+  "sys-usb VM (Server)",
+  "CTAPHID Emulation",
+  "Qrexec Transport",
+  "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)",
+  "Policy Enforcement",
+  "Systemd Services",
+  "Udev Rules"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Browser VM (Client)",
+   "CTAPHID Emulation"
+  ],
+  [
+   "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)",
+   "Policy Enforcement"
+  ],
+  [
+   "CTAPHID Emulation",
+   "Qrexec Transport"
+  ],
+  [
+   "Qrexec Transport",
+   "sys-usb VM (Server)"
+  ],
+  [
+   "sys-usb VM (Server)",
+   "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)"
+  ],
+  [
+   "sys-usb VM (Server)",
+   "Qrexec Transport"
+  ],
+  [
+   "sys-usb VM (Server)",
+   "Systemd Services"
+  ],
+  [
+   "sys-usb VM (Server)",
+   "Udev Rules"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Browser VM (Client)": "Browser VM (Client)",
+  "sys-usb VM (Server)": "sys-usb VM (Server)",
+  "CTAPHID Emulation": "CTAPHID Emulation",
+  "Qrexec Transport": "Qrexec Transport",
+  "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)": "CTAP Protocol Handlers (CTAP1/U2F, CTAP2)",
+  "Policy Enforcement": "Policy Enforcement",
+  "Systemd Services": "Systemd Services",
+  "Udev Rules": "Udev Rules"
+ },
+ "notes": []
+}

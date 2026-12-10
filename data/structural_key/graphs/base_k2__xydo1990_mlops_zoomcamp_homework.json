@@ -1,0 +1,165 @@
+{
+ "nodes": [
+  "Train Model (ResNet50/FastAI + MLflow autolog)",
+  "Get Data (Kaggle API)",
+  "MLflow Model Registry",
+  "Batch Inference (Prefect 2.0 flow)",
+  "Prefect Deployment (IntervalSchedule)",
+  "Streaming Inference (Flask/Gunicorn)",
+  "Streaming Client (1 img/s)",
+  "Evidently Monitoring (Flask + Prometheus)",
+  "Grafana Dashboard",
+  "Nginx (frontend proxy)",
+  "MongoDB",
+  "Prometheus",
+  "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+  "Makefile (task runner)",
+  "CI (.github/workflows/.ci-tests.yml)",
+  "Unit Tests (tests/unittests.py)"
+ ],
+ "entity_nodes": [
+  "Train Model (ResNet50/FastAI + MLflow autolog)",
+  "Get Data (Kaggle API)",
+  "MLflow Model Registry",
+  "Batch Inference (Prefect 2.0 flow)",
+  "Prefect Deployment (IntervalSchedule)",
+  "Streaming Inference (Flask/Gunicorn)",
+  "Streaming Client (1 img/s)",
+  "Evidently Monitoring (Flask + Prometheus)",
+  "Grafana Dashboard",
+  "Nginx (frontend proxy)",
+  "MongoDB",
+  "Prometheus",
+  "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+  "Makefile (task runner)",
+  "CI (.github/workflows/.ci-tests.yml)",
+  "Unit Tests (tests/unittests.py)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Batch Inference (Prefect 2.0 flow)",
+   "Prefect Deployment (IntervalSchedule)"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Batch Inference (Prefect 2.0 flow)"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Evidently Monitoring (Flask + Prometheus)"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Grafana Dashboard"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "MLflow Model Registry"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "MongoDB"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Nginx (frontend proxy)"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Prometheus"
+  ],
+  [
+   "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+   "Streaming Inference (Flask/Gunicorn)"
+  ],
+  [
+   "Evidently Monitoring (Flask + Prometheus)",
+   "Prometheus"
+  ],
+  [
+   "Get Data (Kaggle API)",
+   "Train Model (ResNet50/FastAI + MLflow autolog)"
+  ],
+  [
+   "Grafana Dashboard",
+   "Evidently Monitoring (Flask + Prometheus)"
+  ],
+  [
+   "MLflow Model Registry",
+   "Batch Inference (Prefect 2.0 flow)"
+  ],
+  [
+   "MLflow Model Registry",
+   "Streaming Inference (Flask/Gunicorn)"
+  ],
+  [
+   "Makefile (task runner)",
+   "Batch Inference (Prefect 2.0 flow)"
+  ],
+  [
+   "Makefile (task runner)",
+   "Evidently Monitoring (Flask + Prometheus)"
+  ],
+  [
+   "Makefile (task runner)",
+   "Get Data (Kaggle API)"
+  ],
+  [
+   "Makefile (task runner)",
+   "MLflow Model Registry"
+  ],
+  [
+   "Makefile (task runner)",
+   "Streaming Inference (Flask/Gunicorn)"
+  ],
+  [
+   "Makefile (task runner)",
+   "Train Model (ResNet50/FastAI + MLflow autolog)"
+  ],
+  [
+   "Prefect Deployment (IntervalSchedule)",
+   "Evidently Monitoring (Flask + Prometheus)"
+  ],
+  [
+   "Streaming Client (1 img/s)",
+   "Streaming Inference (Flask/Gunicorn)"
+  ],
+  [
+   "Streaming Inference (Flask/Gunicorn)",
+   "Evidently Monitoring (Flask + Prometheus)"
+  ],
+  [
+   "Streaming Inference (Flask/Gunicorn)",
+   "MongoDB"
+  ],
+  [
+   "Train Model (ResNet50/FastAI + MLflow autolog)",
+   "MLflow Model Registry"
+  ],
+  [
+   "Unit Tests (tests/unittests.py)",
+   "CI (.github/workflows/.ci-tests.yml)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Train Model (ResNet50/FastAI + MLflow autolog)": "Train Model (ResNet50/FastAI + MLflow autolog)",
+  "Get Data (Kaggle API)": "Get Data (Kaggle API)",
+  "MLflow Model Registry": "MLflow Model Registry",
+  "Batch Inference (Prefect 2.0 flow)": "Batch Inference (Prefect 2.0 flow)",
+  "Prefect Deployment (IntervalSchedule)": "Prefect Deployment (IntervalSchedule)",
+  "Streaming Inference (Flask/Gunicorn)": "Streaming Inference (Flask/Gunicorn)",
+  "Streaming Client (1 img/s)": "Streaming Client (1 img/s)",
+  "Evidently Monitoring (Flask + Prometheus)": "Evidently Monitoring (Flask + Prometheus)",
+  "Grafana Dashboard": "Grafana Dashboard",
+  "Nginx (frontend proxy)": "Nginx (frontend proxy)",
+  "MongoDB": "MongoDB",
+  "Prometheus": "Prometheus",
+  "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)": "Docker Compose (mlflow, nginx, mongo, evidently, prometheus, grafana)",
+  "Makefile (task runner)": "Makefile (task runner)",
+  "CI (.github/workflows/.ci-tests.yml)": "CI (.github/workflows/.ci-tests.yml)",
+  "Unit Tests (tests/unittests.py)": "Unit Tests (tests/unittests.py)"
+ },
+ "notes": []
+}

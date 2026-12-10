@@ -1,0 +1,173 @@
+{
+ "nodes": [
+  "sys-usb backend domain",
+  "frontend domain (work qube)",
+  "external services",
+  "Qubes RPC Gateway (qrexec)",
+  "CTAP Client Services (pin, get-assertion,…",
+  "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+  "sys-usb backend domain::Qubes CTAP Proxy",
+  "sys-usb backend domain::qubesctap client library",
+  "frontend domain (work qube)::Web Browser (CTAP client qube)",
+  "external services::CTAP Debug Configuration",
+  "external services::syslog (AUTH facility)",
+  "external services::Python 3 / FIDO2 Library",
+  "external services::FIDO2 / CTAP protocol"
+ ],
+ "entity_nodes": [
+  "Qubes RPC Gateway (qrexec)",
+  "CTAP Client Services (pin, get-assertion,…",
+  "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+  "sys-usb backend domain::Qubes CTAP Proxy",
+  "sys-usb backend domain::qubesctap client library",
+  "frontend domain (work qube)::Web Browser (CTAP client qube)",
+  "external services::CTAP Debug Configuration",
+  "external services::syslog (AUTH facility)",
+  "external services::Python 3 / FIDO2 Library",
+  "external services::FIDO2 / CTAP protocol"
+ ],
+ "grouping_nodes": [
+  "sys-usb backend domain",
+  "frontend domain (work qube)",
+  "external services"
+ ],
+ "edges": [
+  [
+   "CTAP Client Services (pin, get-assertion,…",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "Qubes RPC Gateway (qrexec)",
+   "frontend domain (work qube)::Web Browser (CTAP client qube)"
+  ],
+  [
+   "external services::CTAP Debug Configuration",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "external services::CTAP Debug Configuration",
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)"
+  ],
+  [
+   "external services::CTAP Debug Configuration",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "external services::FIDO2 / CTAP protocol",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "external services::FIDO2 / CTAP protocol",
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)"
+  ],
+  [
+   "external services::FIDO2 / CTAP protocol",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "external services::Python 3 / FIDO2 Library",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "external services::Python 3 / FIDO2 Library",
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)"
+  ],
+  [
+   "external services::Python 3 / FIDO2 Library",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "external services::syslog (AUTH facility)",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "external services::syslog (AUTH facility)",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "frontend domain (work qube)::Web Browser (CTAP client qube)",
+   "Qubes RPC Gateway (qrexec)"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "CTAP Client Services (pin, get-assertion,…"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "external services::CTAP Debug Configuration"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "external services::FIDO2 / CTAP protocol"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "external services::Python 3 / FIDO2 Library"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "external services::syslog (AUTH facility)"
+  ],
+  [
+   "sys-usb backend domain::Qubes CTAP Proxy",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+   "external services::CTAP Debug Configuration"
+  ],
+  [
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+   "external services::FIDO2 / CTAP protocol"
+  ],
+  [
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+   "external services::Python 3 / FIDO2 Library"
+  ],
+  [
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)",
+   "sys-usb backend domain::qubesctap client library"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "external services::CTAP Debug Configuration"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "external services::FIDO2 / CTAP protocol"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "external services::Python 3 / FIDO2 Library"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "external services::syslog (AUTH facility)"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "sys-usb backend domain::Qubes CTAP Proxy"
+  ],
+  [
+   "sys-usb backend domain::qubesctap client library",
+   "sys-usb backend domain::USB Host Subsystem (sys-usb)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "sys-usb backend domain": "sys-usb backend domain",
+  "frontend domain (work qube)": "frontend domain (work qube)",
+  "external services": "external services",
+  "Qubes RPC Gateway (qrexec)": "Qubes RPC Gateway (qrexec)",
+  "CTAP Client Services (pin, get-assertion,…": "CTAP Client Services (pin, get-assertion,…",
+  "sys-usb backend domain::USB Host Subsystem (sys-usb)": "USB Host Subsystem (sys-usb)",
+  "sys-usb backend domain::Qubes CTAP Proxy": "Qubes CTAP Proxy",
+  "sys-usb backend domain::qubesctap client library": "qubesctap client library",
+  "frontend domain (work qube)::Web Browser (CTAP client qube)": "Web Browser (CTAP client qube)",
+  "external services::CTAP Debug Configuration": "CTAP Debug Configuration",
+  "external services::syslog (AUTH facility)": "syslog (AUTH facility)",
+  "external services::Python 3 / FIDO2 Library": "Python 3 / FIDO2 Library",
+  "external services::FIDO2 / CTAP protocol": "FIDO2 / CTAP protocol"
+ },
+ "notes": []
+}

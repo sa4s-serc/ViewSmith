@@ -1,0 +1,191 @@
+{
+ "nodes": [
+  "CLI Interface",
+  "Web Application",
+  "Configuration Management",
+  "Core Components",
+  "Core Components::Deployment Logic",
+  "Core Components::Event System",
+  "External Services",
+  "Monitoring",
+  "CI/CD Pipeline",
+  "Developer",
+  "CLI Interface::depctl CLI",
+  "Web Application::Deployer Service",
+  "Web Application::Puma Web Server",
+  "Configuration Management::YAML Config",
+  "Configuration Management::Environment Variables",
+  "Core Components::Deployment Logic::Deployment Handler",
+  "Core Components::Deployment Logic::Kubernetes Handler",
+  "Core Components::Event System::EventStreamLogger",
+  "Core Components::Event System::Event Subscribers",
+  "External Services::GitHub",
+  "External Services::Kubernetes",
+  "External Services::Docker Registry",
+  "Monitoring::Prometheus",
+  "Monitoring::Grafana",
+  "Monitoring::Loki",
+  "CI/CD Pipeline::Codeship CI/CD",
+  "CI/CD Pipeline::Plugins"
+ ],
+ "entity_nodes": [
+  "Developer",
+  "CLI Interface::depctl CLI",
+  "Web Application::Deployer Service",
+  "Web Application::Puma Web Server",
+  "Configuration Management::YAML Config",
+  "Configuration Management::Environment Variables",
+  "Core Components::Deployment Logic::Deployment Handler",
+  "Core Components::Deployment Logic::Kubernetes Handler",
+  "Core Components::Event System::EventStreamLogger",
+  "Core Components::Event System::Event Subscribers",
+  "External Services::GitHub",
+  "External Services::Kubernetes",
+  "External Services::Docker Registry",
+  "Monitoring::Prometheus",
+  "Monitoring::Grafana",
+  "Monitoring::Loki",
+  "CI/CD Pipeline::Codeship CI/CD",
+  "CI/CD Pipeline::Plugins"
+ ],
+ "grouping_nodes": [
+  "CLI Interface",
+  "Web Application",
+  "Configuration Management",
+  "Core Components",
+  "Core Components::Deployment Logic",
+  "Core Components::Event System",
+  "External Services",
+  "Monitoring",
+  "CI/CD Pipeline"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::Codeship CI/CD",
+   "CI/CD Pipeline::Plugins"
+  ],
+  [
+   "CI/CD Pipeline::Codeship CI/CD",
+   "Web Application::Deployer Service"
+  ],
+  [
+   "CI/CD Pipeline::Plugins",
+   "Core Components::Deployment Logic::Deployment Handler"
+  ],
+  [
+   "CLI Interface::depctl CLI",
+   "Web Application::Deployer Service"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Configuration Management::Environment Variables"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Configuration Management::YAML Config"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Core Components::Deployment Logic::Kubernetes Handler"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Core Components::Event System::EventStreamLogger"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "External Services::Docker Registry"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "External Services::GitHub"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "External Services::Kubernetes"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Monitoring::Loki"
+  ],
+  [
+   "Core Components::Deployment Logic::Deployment Handler",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Core Components::Deployment Logic::Kubernetes Handler",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Core Components::Event System::EventStreamLogger",
+   "Core Components::Event System::Event Subscribers"
+  ],
+  [
+   "Core Components::Event System::EventStreamLogger",
+   "Monitoring::Loki"
+  ],
+  [
+   "Developer",
+   "CLI Interface::depctl CLI"
+  ],
+  [
+   "Monitoring::Prometheus",
+   "Monitoring::Grafana"
+  ],
+  [
+   "Web Application::Deployer Service",
+   "Monitoring::Loki"
+  ],
+  [
+   "Web Application::Deployer Service",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Web Application::Deployer Service",
+   "Web Application::Puma Web Server"
+  ],
+  [
+   "Web Application::Puma Web Server",
+   "Core Components::Deployment Logic::Deployment Handler"
+  ],
+  [
+   "Web Application::Puma Web Server",
+   "Monitoring::Loki"
+  ],
+  [
+   "Web Application::Puma Web Server",
+   "Monitoring::Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CLI Interface": "CLI Interface",
+  "Web Application": "Web Application",
+  "Configuration Management": "Configuration Management",
+  "Core Components": "Core Components",
+  "Core Components::Deployment Logic": "Deployment Logic",
+  "Core Components::Event System": "Event System",
+  "External Services": "External Services",
+  "Monitoring": "Monitoring",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Developer": "Developer",
+  "CLI Interface::depctl CLI": "depctl CLI",
+  "Web Application::Deployer Service": "Deployer Service",
+  "Web Application::Puma Web Server": "Puma Web Server",
+  "Configuration Management::YAML Config": "YAML Config",
+  "Configuration Management::Environment Variables": "Environment Variables",
+  "Core Components::Deployment Logic::Deployment Handler": "Deployment Handler",
+  "Core Components::Deployment Logic::Kubernetes Handler": "Kubernetes Handler",
+  "Core Components::Event System::EventStreamLogger": "EventStreamLogger",
+  "Core Components::Event System::Event Subscribers": "Event Subscribers",
+  "External Services::GitHub": "GitHub",
+  "External Services::Kubernetes": "Kubernetes",
+  "External Services::Docker Registry": "Docker Registry",
+  "Monitoring::Prometheus": "Prometheus",
+  "Monitoring::Grafana": "Grafana",
+  "Monitoring::Loki": "Loki",
+  "CI/CD Pipeline::Codeship CI/CD": "Codeship CI/CD",
+  "CI/CD Pipeline::Plugins": "Plugins"
+ },
+ "notes": []
+}

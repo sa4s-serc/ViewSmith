@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Integration Service Core",
+  "Integration Service Core::FIWARE System Handle",
+  "Asio",
+  "FIWARE Context Broker",
+  "xTypes Protocol",
+  "YAML configuration file",
+  "Integration Service Core::FIWARE System Handle::NGSIV2 Connector",
+  "Integration Service Core::ROS 2 System Handle",
+  "Integration Service Core::Publisher",
+  "cURLpp / cURL",
+  "ROS 2 Middleware"
+ ],
+ "entity_nodes": [
+  "Asio",
+  "FIWARE Context Broker",
+  "xTypes Protocol",
+  "YAML configuration file",
+  "Integration Service Core::FIWARE System Handle::NGSIV2 Connector",
+  "Integration Service Core::ROS 2 System Handle",
+  "Integration Service Core::Publisher",
+  "cURLpp / cURL",
+  "ROS 2 Middleware"
+ ],
+ "grouping_nodes": [
+  "Integration Service Core",
+  "Integration Service Core::FIWARE System Handle"
+ ],
+ "edges": [
+  [
+   "Integration Service Core::FIWARE System Handle::NGSIV2 Connector",
+   "FIWARE Context Broker"
+  ],
+  [
+   "Integration Service Core::FIWARE System Handle::NGSIV2 Connector",
+   "YAML configuration file"
+  ],
+  [
+   "Integration Service Core::FIWARE System Handle::NGSIV2 Connector",
+   "cURLpp / cURL"
+  ],
+  [
+   "Integration Service Core::Publisher",
+   "Asio"
+  ],
+  [
+   "Integration Service Core::Publisher",
+   "Integration Service Core::FIWARE System Handle::NGSIV2 Connector"
+  ],
+  [
+   "Integration Service Core::Publisher",
+   "YAML configuration file"
+  ],
+  [
+   "Integration Service Core::Publisher",
+   "xTypes Protocol"
+  ],
+  [
+   "ROS 2 Middleware",
+   "Integration Service Core::ROS 2 System Handle"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Integration Service Core": "Integration Service Core",
+  "Integration Service Core::FIWARE System Handle": "FIWARE System Handle",
+  "Asio": "Asio",
+  "FIWARE Context Broker": "FIWARE Context Broker",
+  "xTypes Protocol": "xTypes Protocol",
+  "YAML configuration file": "YAML configuration file",
+  "Integration Service Core::FIWARE System Handle::NGSIV2 Connector": "NGSIV2 Connector",
+  "Integration Service Core::ROS 2 System Handle": "ROS 2 System Handle",
+  "Integration Service Core::Publisher": "Publisher",
+  "cURLpp / cURL": "cURLpp / cURL",
+  "ROS 2 Middleware": "ROS 2 Middleware"
+ },
+ "notes": []
+}

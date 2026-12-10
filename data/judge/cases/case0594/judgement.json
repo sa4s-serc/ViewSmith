@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Groups and class names are labeled, but the identical Java logo on nearly every node adds no information, edges are unlabeled orthogonal lines that cross densely between Styling, Core Abstraction and UI Components, and the layering is hard to read."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Shows the application, the ZWT framework and the target platforms (Linux, ME embedded, Android, Windows), but omits the ground truth's ZWT common APIs layer, the per-platform core implementations (Java SE, Java ME, Android), the UI toolkits (AWT/Swing, MIDP/CLDC, Android UI), the Java Language layer and the VMs/runtimes; it adds many class-level components not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is a layered stack with three parallel platform columns; the generated diagram is a class dependency graph with ZwtComponent pointing straight to OSes, losing the layered structure and the per-platform columns."
+  }
+}

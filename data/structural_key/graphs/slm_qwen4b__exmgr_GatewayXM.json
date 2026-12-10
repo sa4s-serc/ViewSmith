@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "Agile-IOT Stack",
+  "Resin.io Management",
+  "Thingsboard Platform",
+  "Agile-IOT Stack::Data Acquisition Layer",
+  "Agile-IOT Stack::Eclipse Kura Middleware",
+  "Agile-IOT Stack::Telemetry Processing Layer",
+  "Agile-IOT Stack::ESP Mesh Sensor Nodes",
+  "Agile-IOT Stack::Data Forwarding Subsystem",
+  "OTA Update Mechanism"
+ ],
+ "entity_nodes": [
+  "Resin.io Management",
+  "Thingsboard Platform",
+  "Agile-IOT Stack::Data Acquisition Layer",
+  "Agile-IOT Stack::Eclipse Kura Middleware",
+  "Agile-IOT Stack::Telemetry Processing Layer",
+  "Agile-IOT Stack::ESP Mesh Sensor Nodes",
+  "Agile-IOT Stack::Data Forwarding Subsystem",
+  "OTA Update Mechanism"
+ ],
+ "grouping_nodes": [
+  "Agile-IOT Stack"
+ ],
+ "edges": [
+  [
+   "Agile-IOT Stack::Data Forwarding Subsystem",
+   "Thingsboard Platform"
+  ],
+  [
+   "Agile-IOT Stack::Eclipse Kura Middleware",
+   "Agile-IOT Stack::Data Acquisition Layer"
+  ],
+  [
+   "Agile-IOT Stack::Eclipse Kura Middleware",
+   "Agile-IOT Stack::ESP Mesh Sensor Nodes"
+  ],
+  [
+   "Agile-IOT Stack::Eclipse Kura Middleware",
+   "Agile-IOT Stack::Telemetry Processing Layer"
+  ],
+  [
+   "Agile-IOT Stack::Telemetry Processing Layer",
+   "Agile-IOT Stack::Data Forwarding Subsystem"
+  ],
+  [
+   "OTA Update Mechanism",
+   "Agile-IOT Stack::ESP Mesh Sensor Nodes"
+  ],
+  [
+   "OTA Update Mechanism",
+   "Resin.io Management"
+  ],
+  [
+   "Resin.io Management",
+   "Agile-IOT Stack"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Agile-IOT Stack": "Agile-IOT Stack",
+  "Resin.io Management": "Resin.io Management",
+  "Thingsboard Platform": "Thingsboard Platform",
+  "Agile-IOT Stack::Data Acquisition Layer": "Data Acquisition Layer",
+  "Agile-IOT Stack::Eclipse Kura Middleware": "Eclipse Kura Middleware",
+  "Agile-IOT Stack::Telemetry Processing Layer": "Telemetry Processing Layer",
+  "Agile-IOT Stack::ESP Mesh Sensor Nodes": "ESP Mesh Sensor Nodes",
+  "Agile-IOT Stack::Data Forwarding Subsystem": "Data Forwarding Subsystem",
+  "OTA Update Mechanism": "OTA Update Mechanism"
+ },
+ "notes": []
+}

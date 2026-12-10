@@ -1,0 +1,140 @@
+{
+ "nodes": [
+  "Middleware Layer",
+  "Core Services",
+  "Data Layer",
+  "Client Apps (Mobile)",
+  "API Gateway (Express.js)",
+  "Socket.IO (Real-time Matching)",
+  "Middleware Layer::Authentication (JWT + bcrypt)",
+  "Middleware Layer::Error Handler",
+  "Middleware Layer::Response Formatter",
+  "Core Services::User Controller",
+  "Core Services::Matching Controller",
+  "Core Services::Record Controller",
+  "Core Services::Ranking Controller",
+  "Data Layer::User Model",
+  "Data Layer::Match Model",
+  "Data Layer::Record Model",
+  "Data Layer::Ranking Model",
+  "Data Layer::MySQL Database"
+ ],
+ "entity_nodes": [
+  "Client Apps (Mobile)",
+  "API Gateway (Express.js)",
+  "Socket.IO (Real-time Matching)",
+  "Middleware Layer::Authentication (JWT + bcrypt)",
+  "Middleware Layer::Error Handler",
+  "Middleware Layer::Response Formatter",
+  "Core Services::User Controller",
+  "Core Services::Matching Controller",
+  "Core Services::Record Controller",
+  "Core Services::Ranking Controller",
+  "Data Layer::User Model",
+  "Data Layer::Match Model",
+  "Data Layer::Record Model",
+  "Data Layer::Ranking Model",
+  "Data Layer::MySQL Database"
+ ],
+ "grouping_nodes": [
+  "Middleware Layer",
+  "Core Services",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "API Gateway (Express.js)",
+   "Middleware Layer::Authentication (JWT + bcrypt)"
+  ],
+  [
+   "API Gateway (Express.js)",
+   "Middleware Layer::Error Handler"
+  ],
+  [
+   "API Gateway (Express.js)",
+   "Middleware Layer::Response Formatter"
+  ],
+  [
+   "Client Apps (Mobile)",
+   "API Gateway (Express.js)"
+  ],
+  [
+   "Client Apps (Mobile)",
+   "Socket.IO (Real-time Matching)"
+  ],
+  [
+   "Core Services::Matching Controller",
+   "Data Layer::Match Model"
+  ],
+  [
+   "Core Services::Ranking Controller",
+   "Data Layer::Ranking Model"
+  ],
+  [
+   "Core Services::Record Controller",
+   "Data Layer::Record Model"
+  ],
+  [
+   "Core Services::User Controller",
+   "Data Layer::User Model"
+  ],
+  [
+   "Data Layer::Match Model",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Data Layer::Ranking Model",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Data Layer::Record Model",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Data Layer::User Model",
+   "Data Layer::MySQL Database"
+  ],
+  [
+   "Middleware Layer::Authentication (JWT + bcrypt)",
+   "Core Services::Matching Controller"
+  ],
+  [
+   "Middleware Layer::Authentication (JWT + bcrypt)",
+   "Core Services::Ranking Controller"
+  ],
+  [
+   "Middleware Layer::Authentication (JWT + bcrypt)",
+   "Core Services::Record Controller"
+  ],
+  [
+   "Middleware Layer::Authentication (JWT + bcrypt)",
+   "Core Services::User Controller"
+  ],
+  [
+   "Socket.IO (Real-time Matching)",
+   "Core Services::Matching Controller"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Middleware Layer": "Middleware Layer",
+  "Core Services": "Core Services",
+  "Data Layer": "Data Layer",
+  "Client Apps (Mobile)": "Client Apps (Mobile)",
+  "API Gateway (Express.js)": "API Gateway (Express.js)",
+  "Socket.IO (Real-time Matching)": "Socket.IO (Real-time Matching)",
+  "Middleware Layer::Authentication (JWT + bcrypt)": "Authentication (JWT + bcrypt)",
+  "Middleware Layer::Error Handler": "Error Handler",
+  "Middleware Layer::Response Formatter": "Response Formatter",
+  "Core Services::User Controller": "User Controller",
+  "Core Services::Matching Controller": "Matching Controller",
+  "Core Services::Record Controller": "Record Controller",
+  "Core Services::Ranking Controller": "Ranking Controller",
+  "Data Layer::User Model": "User Model",
+  "Data Layer::Match Model": "Match Model",
+  "Data Layer::Record Model": "Record Model",
+  "Data Layer::Ranking Model": "Ranking Model",
+  "Data Layer::MySQL Database": "MySQL Database"
+ },
+ "notes": []
+}

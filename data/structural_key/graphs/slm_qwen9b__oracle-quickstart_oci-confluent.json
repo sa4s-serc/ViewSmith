@@ -1,0 +1,104 @@
+{
+ "nodes": [
+  "Infrastructure Layer",
+  "Core Messaging Cluster",
+  "Integration & Management",
+  "External Services",
+  "Infrastructure Layer::Virtual Cloud Network (VCN)",
+  "Infrastructure Layer::Terraform Modules",
+  "Infrastructure Layer::Confluent Subnet",
+  "Infrastructure Layer::Oracle Cloud Infrastructure",
+  "Core Messaging Cluster::Kafka Broker Cluster",
+  "Core Messaging Cluster::ZooKeeper Cluster",
+  "Integration & Management::Confluent Control Center",
+  "Integration & Management::Kafka Connect",
+  "External Services::OCI Object Storage",
+  "External Services::Oracle Autonomous Data Warehouse"
+ ],
+ "entity_nodes": [
+  "Infrastructure Layer::Virtual Cloud Network (VCN)",
+  "Infrastructure Layer::Terraform Modules",
+  "Infrastructure Layer::Confluent Subnet",
+  "Infrastructure Layer::Oracle Cloud Infrastructure",
+  "Core Messaging Cluster::Kafka Broker Cluster",
+  "Core Messaging Cluster::ZooKeeper Cluster",
+  "Integration & Management::Confluent Control Center",
+  "Integration & Management::Kafka Connect",
+  "External Services::OCI Object Storage",
+  "External Services::Oracle Autonomous Data Warehouse"
+ ],
+ "grouping_nodes": [
+  "Infrastructure Layer",
+  "Core Messaging Cluster",
+  "Integration & Management",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Core Messaging Cluster::Kafka Broker Cluster",
+   "External Services::OCI Object Storage"
+  ],
+  [
+   "Core Messaging Cluster::Kafka Broker Cluster",
+   "Infrastructure Layer::Confluent Subnet"
+  ],
+  [
+   "Core Messaging Cluster::ZooKeeper Cluster",
+   "External Services::OCI Object Storage"
+  ],
+  [
+   "Core Messaging Cluster::ZooKeeper Cluster",
+   "Infrastructure Layer::Confluent Subnet"
+  ],
+  [
+   "Infrastructure Layer::Confluent Subnet",
+   "Infrastructure Layer::Virtual Cloud Network (VCN)"
+  ],
+  [
+   "Infrastructure Layer::Terraform Modules",
+   "Infrastructure Layer::Confluent Subnet"
+  ],
+  [
+   "Infrastructure Layer::Terraform Modules",
+   "Infrastructure Layer::Oracle Cloud Infrastructure"
+  ],
+  [
+   "Infrastructure Layer::Terraform Modules",
+   "Infrastructure Layer::Virtual Cloud Network (VCN)"
+  ],
+  [
+   "Integration & Management::Confluent Control Center",
+   "External Services::OCI Object Storage"
+  ],
+  [
+   "Integration & Management::Confluent Control Center",
+   "Infrastructure Layer::Confluent Subnet"
+  ],
+  [
+   "Integration & Management::Kafka Connect",
+   "External Services::OCI Object Storage"
+  ],
+  [
+   "Integration & Management::Kafka Connect",
+   "External Services::Oracle Autonomous Data Warehouse"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Core Messaging Cluster": "Core Messaging Cluster",
+  "Integration & Management": "Integration & Management",
+  "External Services": "External Services",
+  "Infrastructure Layer::Virtual Cloud Network (VCN)": "Virtual Cloud Network (VCN)",
+  "Infrastructure Layer::Terraform Modules": "Terraform Modules",
+  "Infrastructure Layer::Confluent Subnet": "Confluent Subnet",
+  "Infrastructure Layer::Oracle Cloud Infrastructure": "Oracle Cloud Infrastructure",
+  "Core Messaging Cluster::Kafka Broker Cluster": "Kafka Broker Cluster",
+  "Core Messaging Cluster::ZooKeeper Cluster": "ZooKeeper Cluster",
+  "Integration & Management::Confluent Control Center": "Confluent Control Center",
+  "Integration & Management::Kafka Connect": "Kafka Connect",
+  "External Services::OCI Object Storage": "OCI Object Storage",
+  "External Services::Oracle Autonomous Data Warehouse": "Oracle Autonomous Data Warehouse"
+ },
+ "notes": []
+}

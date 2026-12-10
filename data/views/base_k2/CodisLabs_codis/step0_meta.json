@@ -1,0 +1,73 @@
+{
+ "key": "CodisLabs_codis",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 70,
+ "summary_chunks": 208,
+ "summary_adapted": [
+  "70 chunks of 50000 words split into 208 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 215,
+ "summary_seconds": 86178.773,
+ "summary_prompt_tokens": 8645332,
+ "summary_completion_tokens": 319253,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 20583.223,
+ "codegen_prompt_tokens": 58263,
+ "codegen_completion_tokens": 4230,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/CodisLabs_codis/attempt_1.py\", line 165, in <module>\n    d = build_diagram()\n        ^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/CodisLabs_codis/attempt_1.py\", line 138, in build_diagram\n    dot.edge(user, proxy, label=\"1. admin/API\", color=\"#1e40af\", fontsize=\"10\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 18221,
+   "completion_tokens": 1430,
+   "seconds": 7560.145
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/CodisLabs_codis/attempt_2.py\", line 165, in <module>\n    d = build_diagram()\n        ^^^^^^^^^^^^^^^\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/CodisLabs_codis/attempt_2.py\", line 138, in build_diagram\n    dot.edge(user, proxy, label=\"1. admin/API\", color=\"#1e40af\", fontsize=\"10\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20021,
+   "completion_tokens": 1430,
+   "seconds": 6738.789
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/CodisLabs_codis/attempt_3.py\", line 136, in <module>\n    dot.edge(user, proxy, label=\"1. admin/API\", color=\"#1e40af\", fontsize=\"10\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 20021,
+   "completion_tokens": 1370,
+   "seconds": 6284.289
+  }
+ ]
+}

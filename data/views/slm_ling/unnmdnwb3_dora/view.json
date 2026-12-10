@@ -1,0 +1,439 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "gitlab_connector",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "prometheus",
+   "kind": "external_service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "api",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "trigger",
+   "kind": "service",
+   "parent": 3,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Metrics DAO",
+   "kind": "service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "dataflow",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Pipeline Runs Model",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "dora",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "mongodb",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "test",
+   "kind": "function",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "gitlab",
+   "kind": "external_service",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "Daos",
+   "kind": "subsystem",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Models",
+   "kind": "subsystem",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "data",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "ingestion",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "kind": "uses",
+   "label": "ingestion",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "kind": "uses",
+   "label": "data processing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 13,
+   "kind": "uses",
+   "label": "calculation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 14,
+   "kind": "uses",
+   "label": "calculation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 14,
+   "kind": "uses",
+   "label": "processing logic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "kind": "uses",
+   "label": "processing logic",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "kind": "uses",
+   "label": "storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "kind": "uses",
+   "label": "storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "persistence",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "kind": "uses",
+   "label": "data storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 14,
+   "kind": "uses",
+   "label": "version control data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 13,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "data storage",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "telemetry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "telemetry",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "kind": "uses",
+   "label": "test data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 10,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 13,
+   "to": 1,
+   "kind": "uses",
+   "label": "data access",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "version control",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 1,
+   "label": "ingestion"
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "label": "ingestion"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "data processing"
+  },
+  {
+   "from": 5,
+   "to": 13,
+   "label": "calculation"
+  },
+  {
+   "from": 5,
+   "to": 14,
+   "label": "calculation"
+  },
+  {
+   "from": 6,
+   "to": 14,
+   "label": "processing logic"
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "label": "processing logic"
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "label": "storage"
+  },
+  {
+   "from": 3,
+   "to": 10,
+   "label": "storage"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "persistence"
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "label": "data storage"
+  },
+  {
+   "from": 1,
+   "to": 14,
+   "label": "version control data"
+  },
+  {
+   "from": 1,
+   "to": 13,
+   "label": "data access"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "label": "data storage"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "telemetry"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "telemetry"
+  },
+  {
+   "from": 4,
+   "to": 11,
+   "label": "test data"
+  },
+  {
+   "from": 13,
+   "to": 10,
+   "label": "data access"
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "label": "data access"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "version control"
+  }
+ ]
+}

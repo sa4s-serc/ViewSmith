@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "The layout is clean, with labeled, numbered edges (invokes, writes, queries, requests, serves) and clear component names; the cloud/client grouping makes the boundaries understandable. The isolated 'User' icon is a minor distraction."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "It captures UI, the TweetProcessor writing to DynamoDB, the event source invoking TweetProcessor (as TwitterSearchPoller) and the Leaderboard API reading DynamoDB. It merges the API Gateway and the GetLeaderboard Lambda into a single 'Leaderboard API', omits the Lambda/API Gateway service types and the GET /leaderboard detail, and adds an unconnected User."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform and the flow closely mirrors the ground truth. However, the event source is placed inside the AWS boundary, whereas the ground truth keeps it external to the retweet-leaderboard stack. The diagram also uses generic boxes instead of the ground truth's AWS service icons, and adds a return 'serves' edge."
+  }
+}

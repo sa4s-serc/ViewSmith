@@ -1,0 +1,97 @@
+{
+ "nodes": [
+  "Not Provided::EC2 Instance",
+  "Not Provided::ENI",
+  "Not Provided::ENI #2",
+  "AWS Network Tapping Tool::Mirroring Session #A",
+  "AWS Network Tapping Tool::Mirroring Session Filters",
+  "AWS Network Tapping Tool::Mirroring Session #B",
+  "AWS Network Tapping Tool::Mirroring Session Target",
+  "AWS Network Tapping Tool::NLB",
+  "Not Provided #2::NLB Target",
+  "Not Provided #2::Cognito Sensor",
+  "Not Provided",
+  "AWS Network Tapping Tool",
+  "Not Provided #2"
+ ],
+ "entity_nodes": [
+  "Not Provided::EC2 Instance",
+  "Not Provided::ENI",
+  "Not Provided::ENI #2",
+  "AWS Network Tapping Tool::Mirroring Session #A",
+  "AWS Network Tapping Tool::Mirroring Session Filters",
+  "AWS Network Tapping Tool::Mirroring Session #B",
+  "AWS Network Tapping Tool::Mirroring Session Target",
+  "AWS Network Tapping Tool::NLB",
+  "Not Provided #2::NLB Target",
+  "Not Provided #2::Cognito Sensor"
+ ],
+ "grouping_nodes": [
+  "Not Provided",
+  "AWS Network Tapping Tool",
+  "Not Provided #2"
+ ],
+ "edges": [
+  [
+   "AWS Network Tapping Tool::Mirroring Session #A",
+   "AWS Network Tapping Tool::Mirroring Session Target"
+  ],
+  [
+   "AWS Network Tapping Tool::Mirroring Session #B",
+   "AWS Network Tapping Tool::Mirroring Session Target"
+  ],
+  [
+   "AWS Network Tapping Tool::Mirroring Session Filters",
+   "AWS Network Tapping Tool::Mirroring Session #A"
+  ],
+  [
+   "AWS Network Tapping Tool::Mirroring Session Filters",
+   "AWS Network Tapping Tool::Mirroring Session #B"
+  ],
+  [
+   "AWS Network Tapping Tool::Mirroring Session Target",
+   "AWS Network Tapping Tool::NLB"
+  ],
+  [
+   "AWS Network Tapping Tool::NLB",
+   "Not Provided #2::NLB Target"
+  ],
+  [
+   "Not Provided #2::NLB Target",
+   "Not Provided #2::Cognito Sensor"
+  ],
+  [
+   "Not Provided::EC2 Instance",
+   "Not Provided::ENI"
+  ],
+  [
+   "Not Provided::EC2 Instance",
+   "Not Provided::ENI #2"
+  ],
+  [
+   "Not Provided::ENI",
+   "AWS Network Tapping Tool::Mirroring Session #A"
+  ],
+  [
+   "Not Provided::ENI #2",
+   "AWS Network Tapping Tool::Mirroring Session #B"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Not Provided::EC2 Instance": "EC2 Instance",
+  "Not Provided::ENI": "ENI",
+  "Not Provided::ENI #2": "ENI",
+  "AWS Network Tapping Tool::Mirroring Session #A": "Mirroring Session #A",
+  "AWS Network Tapping Tool::Mirroring Session Filters": "Mirroring Session Filters",
+  "AWS Network Tapping Tool::Mirroring Session #B": "Mirroring Session #B",
+  "AWS Network Tapping Tool::Mirroring Session Target": "Mirroring Session Target",
+  "AWS Network Tapping Tool::NLB": "NLB",
+  "Not Provided #2::NLB Target": "NLB Target",
+  "Not Provided #2::Cognito Sensor": "Cognito Sensor",
+  "Not Provided": "Not Provided",
+  "AWS Network Tapping Tool": "AWS Network Tapping Tool",
+  "Not Provided #2": "Not Provided"
+ },
+ "notes": []
+}

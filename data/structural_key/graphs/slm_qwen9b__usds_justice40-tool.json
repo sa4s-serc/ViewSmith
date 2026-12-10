@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "Justice40 Tool Application",
+  "External Data Sources",
+  "Justice40 Tool Application::ETL Processing Pipeline",
+  "Justice40 Tool Application::Frontend Client",
+  "Justice40 Tool Application::Scoring Engine",
+  "Justice40 Tool Application::Tile Generation Service",
+  "Justice40 Tool Application::Data Store",
+  "Justice40 Tool Application::Map Visualization Layer",
+  "Justice40 Tool Application::Data Ingestion Layer",
+  "Justice40 Tool Application::ETL Engine",
+  "External Data Sources::Geolocation Service",
+  "External Data Sources::Census Bureau",
+  "External Data Sources::CDC Places",
+  "External Data Sources::EPA CalEnviroScreen"
+ ],
+ "entity_nodes": [
+  "Justice40 Tool Application::ETL Processing Pipeline",
+  "Justice40 Tool Application::Frontend Client",
+  "Justice40 Tool Application::Scoring Engine",
+  "Justice40 Tool Application::Tile Generation Service",
+  "Justice40 Tool Application::Data Store",
+  "Justice40 Tool Application::Map Visualization Layer",
+  "Justice40 Tool Application::Data Ingestion Layer",
+  "Justice40 Tool Application::ETL Engine",
+  "External Data Sources::Geolocation Service",
+  "External Data Sources::Census Bureau",
+  "External Data Sources::CDC Places",
+  "External Data Sources::EPA CalEnviroScreen"
+ ],
+ "grouping_nodes": [
+  "Justice40 Tool Application",
+  "External Data Sources"
+ ],
+ "edges": [
+  [
+   "External Data Sources::CDC Places",
+   "Justice40 Tool Application::Data Ingestion Layer"
+  ],
+  [
+   "External Data Sources::Census Bureau",
+   "Justice40 Tool Application::Data Ingestion Layer"
+  ],
+  [
+   "External Data Sources::EPA CalEnviroScreen",
+   "Justice40 Tool Application::Data Ingestion Layer"
+  ],
+  [
+   "Justice40 Tool Application::Data Ingestion Layer",
+   "Justice40 Tool Application::ETL Engine"
+  ],
+  [
+   "Justice40 Tool Application::Data Ingestion Layer",
+   "Justice40 Tool Application::ETL Processing Pipeline"
+  ],
+  [
+   "Justice40 Tool Application::Data Store",
+   "Justice40 Tool Application::Frontend Client"
+  ],
+  [
+   "Justice40 Tool Application::Data Store",
+   "Justice40 Tool Application::Scoring Engine"
+  ],
+  [
+   "Justice40 Tool Application::ETL Processing Pipeline",
+   "Justice40 Tool Application::Data Store"
+  ],
+  [
+   "Justice40 Tool Application::Frontend Client",
+   "External Data Sources::Geolocation Service"
+  ],
+  [
+   "Justice40 Tool Application::Frontend Client",
+   "Justice40 Tool Application::Map Visualization Layer"
+  ],
+  [
+   "Justice40 Tool Application::Scoring Engine",
+   "Justice40 Tool Application::Data Store"
+  ],
+  [
+   "Justice40 Tool Application::Scoring Engine",
+   "Justice40 Tool Application::Tile Generation Service"
+  ],
+  [
+   "Justice40 Tool Application::Tile Generation Service",
+   "Justice40 Tool Application::Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Justice40 Tool Application": "Justice40 Tool Application",
+  "External Data Sources": "External Data Sources",
+  "Justice40 Tool Application::ETL Processing Pipeline": "ETL Processing Pipeline",
+  "Justice40 Tool Application::Frontend Client": "Frontend Client",
+  "Justice40 Tool Application::Scoring Engine": "Scoring Engine",
+  "Justice40 Tool Application::Tile Generation Service": "Tile Generation Service",
+  "Justice40 Tool Application::Data Store": "Data Store",
+  "Justice40 Tool Application::Map Visualization Layer": "Map Visualization Layer",
+  "Justice40 Tool Application::Data Ingestion Layer": "Data Ingestion Layer",
+  "Justice40 Tool Application::ETL Engine": "ETL Engine",
+  "External Data Sources::Geolocation Service": "Geolocation Service",
+  "External Data Sources::Census Bureau": "Census Bureau",
+  "External Data Sources::CDC Places": "CDC Places",
+  "External Data Sources::EPA CalEnviroScreen": "EPA CalEnviroScreen"
+ },
+ "notes": []
+}

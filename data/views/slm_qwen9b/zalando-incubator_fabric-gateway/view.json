@@ -1,0 +1,487 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Backend Services",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Test Framework",
+   "kind": "service",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Fabric Gateway Operator",
+   "kind": "service",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Custom Resource Definition (CRD)",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Admission Controller",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Metacontroller",
+   "kind": "subsystem",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Skipper",
+   "kind": "service",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Kubernetes Cluster",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Zalando IAM Service",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Ingress Controller",
+   "kind": "server",
+   "parent": 17,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Deployment Resources",
+   "kind": "technology",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "TLS Certificate Authority",
+   "kind": "external_service",
+   "parent": 18,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Synch Hook",
+   "kind": "queue",
+   "parent": 16,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "E2E",
+   "kind": "subsystem",
+   "parent": 19,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "g16",
+   "name": "Control Plane",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 17,
+   "key": "g17",
+   "name": "Data Plane",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 18,
+   "key": "g18",
+   "name": "Infrastructure",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 19,
+   "key": "g19",
+   "name": "Testing & Validation",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 4,
+   "kind": "uses",
+   "label": "uses schema",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "kind": "uses",
+   "label": "uses manifests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "kind": "uses",
+   "label": "manages resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "kind": "uses",
+   "label": "receives POST /synch",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "validates CRDs",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "kind": "uses",
+   "label": "authenticates requests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "kind": "uses",
+   "label": "secures webhook",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 14,
+   "to": 6,
+   "kind": "uses",
+   "label": "triggers derivation",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "kind": "uses",
+   "label": "reads specs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 12,
+   "kind": "uses",
+   "label": "uses manifests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "kind": "uses",
+   "label": "provisions Ingress",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "kind": "uses",
+   "label": "authenticates",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "routes traffic",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "kind": "uses",
+   "label": "applies rules",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "runs as pod",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "enforces auth",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "kind": "uses",
+   "label": "receives config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 12,
+   "kind": "uses",
+   "label": "uses manifests",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "kind": "uses",
+   "label": "secures comms",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "kind": "uses",
+   "label": "mocks auth",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "kind": "uses",
+   "label": "mocks auth",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 4,
+   "label": "uses schema"
+  },
+  {
+   "from": 3,
+   "to": 12,
+   "label": "uses manifests"
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "label": "manages resources"
+  },
+  {
+   "from": 3,
+   "to": 14,
+   "label": "receives POST /synch"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "validates CRDs"
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "label": "authenticates requests"
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "label": "secures webhook"
+  },
+  {
+   "from": 14,
+   "to": 6,
+   "label": "triggers derivation"
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "label": "reads specs"
+  },
+  {
+   "from": 6,
+   "to": 12,
+   "label": "uses manifests"
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "label": "provisions Ingress"
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "label": "authenticates"
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "label": "routes traffic"
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "label": "applies rules"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "runs as pod"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "enforces auth"
+  },
+  {
+   "from": 7,
+   "to": 10,
+   "label": "receives config"
+  },
+  {
+   "from": 7,
+   "to": 12,
+   "label": "uses manifests"
+  },
+  {
+   "from": 7,
+   "to": 13,
+   "label": "secures comms"
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "label": "mocks auth"
+  },
+  {
+   "from": 15,
+   "to": 9,
+   "label": "mocks auth"
+  }
+ ]
+}

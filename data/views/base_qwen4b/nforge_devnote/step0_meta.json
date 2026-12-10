@@ -1,0 +1,71 @@
+{
+ "key": "nforge_devnote",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 5,
+ "summary_chunks": 14,
+ "summary_adapted": [
+  "5 chunks of 50000 words split into 14 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 15,
+ "summary_seconds": 11088.91,
+ "summary_prompt_tokens": 575769,
+ "summary_completion_tokens": 22215,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2993.876,
+ "codegen_prompt_tokens": 66738,
+ "codegen_completion_tokens": 9362,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/nforge_devnote/attempt_1.py\", line 4\n    from diagrams.onprem import VCS, CI/CD, Queue, Container, Workflow\n                                       ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20410,
+   "completion_tokens": 1170,
+   "seconds": 448.103
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/nforge_devnote/attempt_2.py\", line 1\n    from diagrams.onprem import VCS, CI/CD, Queue, Container, Workflow\n                                       ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21697,
+   "completion_tokens": 4096,
+   "seconds": 1662.653
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/nforge_devnote/attempt_3.py\", line 326\n    from diagrams\n                 ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 24631,
+   "completion_tokens": 4096,
+   "seconds": 883.12
+  }
+ ]
+}

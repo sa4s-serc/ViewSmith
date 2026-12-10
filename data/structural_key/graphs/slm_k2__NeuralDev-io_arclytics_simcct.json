@@ -1,0 +1,145 @@
+{
+ "nodes": [
+  "Edge / Ingress",
+  "Application Services",
+  "Data Stores",
+  "Observability",
+  "Client (React SPA)",
+  "Edge / Ingress::API Gateway (nginx)",
+  "Edge / Ingress::GKE Ingress (API Gateway)",
+  "Application Services::Arclytics Service",
+  "Application Services::SimCCT Service",
+  "Application Services::Celery Worker",
+  "Data Stores::MongoDB",
+  "Data Stores::Redis",
+  "Data Stores::Elasticsearch",
+  "Observability::Swagger-UI",
+  "Observability::Kibana",
+  "Observability::APM Server (Elastic APM)",
+  "Observability::Fluentd"
+ ],
+ "entity_nodes": [
+  "Client (React SPA)",
+  "Edge / Ingress::API Gateway (nginx)",
+  "Edge / Ingress::GKE Ingress (API Gateway)",
+  "Application Services::Arclytics Service",
+  "Application Services::SimCCT Service",
+  "Application Services::Celery Worker",
+  "Data Stores::MongoDB",
+  "Data Stores::Redis",
+  "Data Stores::Elasticsearch",
+  "Observability::Swagger-UI",
+  "Observability::Kibana",
+  "Observability::APM Server (Elastic APM)",
+  "Observability::Fluentd"
+ ],
+ "grouping_nodes": [
+  "Edge / Ingress",
+  "Application Services",
+  "Data Stores",
+  "Observability"
+ ],
+ "edges": [
+  [
+   "Application Services::Arclytics Service",
+   "Data Stores::Elasticsearch"
+  ],
+  [
+   "Application Services::Arclytics Service",
+   "Data Stores::MongoDB"
+  ],
+  [
+   "Application Services::Arclytics Service",
+   "Data Stores::Redis"
+  ],
+  [
+   "Application Services::Arclytics Service",
+   "Edge / Ingress::API Gateway (nginx)"
+  ],
+  [
+   "Application Services::Arclytics Service",
+   "Edge / Ingress::GKE Ingress (API Gateway)"
+  ],
+  [
+   "Application Services::Arclytics Service",
+   "Observability::Fluentd"
+  ],
+  [
+   "Application Services::SimCCT Service",
+   "Application Services::Arclytics Service"
+  ],
+  [
+   "Application Services::SimCCT Service",
+   "Data Stores::MongoDB"
+  ],
+  [
+   "Application Services::SimCCT Service",
+   "Data Stores::Redis"
+  ],
+  [
+   "Application Services::SimCCT Service",
+   "Edge / Ingress::API Gateway (nginx)"
+  ],
+  [
+   "Application Services::SimCCT Service",
+   "Edge / Ingress::GKE Ingress (API Gateway)"
+  ],
+  [
+   "Client (React SPA)",
+   "Application Services::Celery Worker"
+  ],
+  [
+   "Client (React SPA)",
+   "Data Stores::Elasticsearch"
+  ],
+  [
+   "Client (React SPA)",
+   "Data Stores::MongoDB"
+  ],
+  [
+   "Client (React SPA)",
+   "Data Stores::Redis"
+  ],
+  [
+   "Client (React SPA)",
+   "Edge / Ingress::API Gateway (nginx)"
+  ],
+  [
+   "Client (React SPA)",
+   "Edge / Ingress::GKE Ingress (API Gateway)"
+  ],
+  [
+   "Client (React SPA)",
+   "Observability::Swagger-UI"
+  ],
+  [
+   "Observability::APM Server (Elastic APM)",
+   "Application Services::SimCCT Service"
+  ],
+  [
+   "Observability::Kibana",
+   "Edge / Ingress::API Gateway (nginx)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Edge / Ingress": "Edge / Ingress",
+  "Application Services": "Application Services",
+  "Data Stores": "Data Stores",
+  "Observability": "Observability",
+  "Client (React SPA)": "Client (React SPA)",
+  "Edge / Ingress::API Gateway (nginx)": "API Gateway (nginx)",
+  "Edge / Ingress::GKE Ingress (API Gateway)": "GKE Ingress (API Gateway)",
+  "Application Services::Arclytics Service": "Arclytics Service",
+  "Application Services::SimCCT Service": "SimCCT Service",
+  "Application Services::Celery Worker": "Celery Worker",
+  "Data Stores::MongoDB": "MongoDB",
+  "Data Stores::Redis": "Redis",
+  "Data Stores::Elasticsearch": "Elasticsearch",
+  "Observability::Swagger-UI": "Swagger-UI",
+  "Observability::Kibana": "Kibana",
+  "Observability::APM Server (Elastic APM)": "APM Server (Elastic APM)",
+  "Observability::Fluentd": "Fluentd"
+ },
+ "notes": []
+}

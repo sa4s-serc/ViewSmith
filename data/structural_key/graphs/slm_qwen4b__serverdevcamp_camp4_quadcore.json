@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Security & Access Layer",
+  "Data Ingestion Layer",
+  "Analytics Processing Layer",
+  "External Services",
+  "Data Storage Layer",
+  "Client Layer::BTSDeck (Frontend)",
+  "Client Layer::User",
+  "Security & Access Layer::Auth Server",
+  "Security & Access Layer::API Gateway",
+  "Data Ingestion Layer::Data Pipeline",
+  "Analytics Processing Layer::Spark Processing",
+  "External Services::Twitter API",
+  "Data Storage Layer::Redis",
+  "Data Storage Layer::Cassandra",
+  "Data Storage Layer::MySQL Database"
+ ],
+ "entity_nodes": [
+  "Client Layer::BTSDeck (Frontend)",
+  "Client Layer::User",
+  "Security & Access Layer::Auth Server",
+  "Security & Access Layer::API Gateway",
+  "Data Ingestion Layer::Data Pipeline",
+  "Analytics Processing Layer::Spark Processing",
+  "External Services::Twitter API",
+  "Data Storage Layer::Redis",
+  "Data Storage Layer::Cassandra",
+  "Data Storage Layer::MySQL Database"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Security & Access Layer",
+  "Data Ingestion Layer",
+  "Analytics Processing Layer",
+  "External Services",
+  "Data Storage Layer"
+ ],
+ "edges": [
+  [
+   "Analytics Processing Layer::Spark Processing",
+   "Data Storage Layer::Cassandra"
+  ],
+  [
+   "Analytics Processing Layer::Spark Processing",
+   "Data Storage Layer::MySQL Database"
+  ],
+  [
+   "Analytics Processing Layer::Spark Processing",
+   "Data Storage Layer::Redis"
+  ],
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "Data Storage Layer::Redis"
+  ],
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "External Services::Twitter API"
+  ],
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "Security & Access Layer::Auth Server"
+  ],
+  [
+   "Client Layer::User",
+   "Client Layer::BTSDeck (Frontend)"
+  ],
+  [
+   "Data Ingestion Layer::Data Pipeline",
+   "Data Storage Layer::Cassandra"
+  ],
+  [
+   "Data Ingestion Layer::Data Pipeline",
+   "Data Storage Layer::MySQL Database"
+  ],
+  [
+   "Data Ingestion Layer::Data Pipeline",
+   "External Services::Twitter API"
+  ],
+  [
+   "Security & Access Layer::API Gateway",
+   "Data Storage Layer::Redis"
+  ],
+  [
+   "Security & Access Layer::API Gateway",
+   "Security & Access Layer::Auth Server"
+  ],
+  [
+   "Security & Access Layer::Auth Server",
+   "Data Storage Layer::MySQL Database"
+  ],
+  [
+   "Security & Access Layer::Auth Server",
+   "Data Storage Layer::Redis"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Security & Access Layer": "Security & Access Layer",
+  "Data Ingestion Layer": "Data Ingestion Layer",
+  "Analytics Processing Layer": "Analytics Processing Layer",
+  "External Services": "External Services",
+  "Data Storage Layer": "Data Storage Layer",
+  "Client Layer::BTSDeck (Frontend)": "BTSDeck (Frontend)",
+  "Client Layer::User": "User",
+  "Security & Access Layer::Auth Server": "Auth Server",
+  "Security & Access Layer::API Gateway": "API Gateway",
+  "Data Ingestion Layer::Data Pipeline": "Data Pipeline",
+  "Analytics Processing Layer::Spark Processing": "Spark Processing",
+  "External Services::Twitter API": "Twitter API",
+  "Data Storage Layer::Redis": "Redis",
+  "Data Storage Layer::Cassandra": "Cassandra",
+  "Data Storage Layer::MySQL Database": "MySQL Database"
+ },
+ "notes": []
+}

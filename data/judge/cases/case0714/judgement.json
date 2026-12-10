@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clearly named components with role descriptions, grouped into Frontend, Backend and Blockchain layers, with labeled edges. There is one edge crossing, and the legend adds little value, but the layout is readable."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "It includes the frontend, process-prediction service, oracle service, PredictionCards smart contract and aeternity blockchain. It omits the User actor and IPFS (loading NFT GIFs), and the oracle's CoinGecko price source and the specific operations (create prediction, rent NFT, claim rewards, dry-run reads) are not shown. It adds a Superhero Wallet and a direct Oracle<->Prediction Processor price exchange, whereas in the ground truth both services interact only through the blockchain."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, but the smart contract is drawn as a separate node deploying to the blockchain rather than contained within it. The service interaction structure also diverges from the ground truth's hub-and-spoke pattern around the blockchain."
+  }
+}

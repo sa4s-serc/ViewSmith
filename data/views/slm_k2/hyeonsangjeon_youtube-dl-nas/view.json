@@ -1,0 +1,217 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Download Worker (download_manager / dl_worker)",
+   "kind": "service",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Downloaded Files Volume (/downfolder)",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "User / Browser Client",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "yt-dlp (external service)",
+   "kind": "external_service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Download Queue (dl_q)",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "NAS Docker Container (web queue server)",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Web server (bottle + bottle-websocket)",
+   "kind": "server",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Scheduler (daily yt-dlp update)",
+   "kind": "subsystem",
+   "parent": 6,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "External",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 3,
+   "to": 7,
+   "kind": "uses",
+   "label": "submits download request via web UI / /y",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "enqueues download job",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "dequeues job",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "builds and executes yt-dlp command",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "kind": "uses",
+   "label": "saves downloaded files",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "kind": "uses",
+   "label": "records job history / status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "runs daily automated update",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "kind": "uses",
+   "label": "uses Bottle web server for scheduling",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 7,
+   "label": "submits download request via web UI / /y"
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "label": "accepts Terms of Use; receives real-time"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "enqueues download job"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "dequeues job"
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "label": "builds and executes yt-dlp command"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "label": "saves downloaded files"
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "label": "records job history / status"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "runs daily automated update"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "uses Bottle web server for scheduling"
+  }
+ ]
+}

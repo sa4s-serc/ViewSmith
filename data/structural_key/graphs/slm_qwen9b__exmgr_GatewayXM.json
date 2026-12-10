@@ -1,0 +1,77 @@
+{
+ "nodes": [
+  "External Systems Layer",
+  "Infrastructure Layer",
+  "Remote Devices",
+  "External Systems Layer::Thingsboard",
+  "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle",
+  "Infrastructure Layer::ResinOS",
+  "Infrastructure Layer::ESP8266MQTTMesh",
+  "Infrastructure Layer::Artemis MQTT Broker",
+  "Infrastructure Layer::Data Acquisition Layer",
+  "Infrastructure Layer::Agile-stack",
+  "Infrastructure Layer::Equinox",
+  "Infrastructure Layer::ModBus Driver",
+  "Remote Devices::GatewayXM-Sensor-Node"
+ ],
+ "entity_nodes": [
+  "External Systems Layer::Thingsboard",
+  "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle",
+  "Infrastructure Layer::ResinOS",
+  "Infrastructure Layer::ESP8266MQTTMesh",
+  "Infrastructure Layer::Artemis MQTT Broker",
+  "Infrastructure Layer::Data Acquisition Layer",
+  "Infrastructure Layer::Agile-stack",
+  "Infrastructure Layer::Equinox",
+  "Infrastructure Layer::ModBus Driver",
+  "Remote Devices::GatewayXM-Sensor-Node"
+ ],
+ "grouping_nodes": [
+  "External Systems Layer",
+  "Infrastructure Layer",
+  "Remote Devices"
+ ],
+ "edges": [
+  [
+   "Infrastructure Layer::Agile-stack",
+   "Infrastructure Layer::Equinox"
+  ],
+  [
+   "Infrastructure Layer::Agile-stack",
+   "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle"
+  ],
+  [
+   "Infrastructure Layer::Data Acquisition Layer",
+   "Infrastructure Layer::ESP8266MQTTMesh"
+  ],
+  [
+   "Infrastructure Layer::Data Acquisition Layer",
+   "Infrastructure Layer::ModBus Driver"
+  ],
+  [
+   "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle",
+   "Infrastructure Layer::Artemis MQTT Broker"
+  ],
+  [
+   "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle",
+   "Remote Devices::GatewayXM-Sensor-Node"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Systems Layer": "External Systems Layer",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Remote Devices": "Remote Devices",
+  "External Systems Layer::Thingsboard": "Thingsboard",
+  "Infrastructure Layer::GatewayXM-Kura-Tb-Bundle": "GatewayXM-Kura-Tb-Bundle",
+  "Infrastructure Layer::ResinOS": "ResinOS",
+  "Infrastructure Layer::ESP8266MQTTMesh": "ESP8266MQTTMesh",
+  "Infrastructure Layer::Artemis MQTT Broker": "Artemis MQTT Broker",
+  "Infrastructure Layer::Data Acquisition Layer": "Data Acquisition Layer",
+  "Infrastructure Layer::Agile-stack": "Agile-stack",
+  "Infrastructure Layer::Equinox": "Equinox",
+  "Infrastructure Layer::ModBus Driver": "ModBus Driver",
+  "Remote Devices::GatewayXM-Sensor-Node": "GatewayXM-Sensor-Node"
+ },
+ "notes": []
+}

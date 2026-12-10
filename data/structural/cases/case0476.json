@@ -1,0 +1,26 @@
+{
+ "view_context": "Repository Name: liyangbing/rocketmq-http-gateway; Concern: connectivity; Behavior: static; Granularity: medium; Components Nature: servers, technologies, sub-systems; Connectors Nature: communication; Architecture Scope: entire+; Architectural Styles: client-server, publish-subscribe; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Gateway::Netty Producer Server",
+  "r3": "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "r4": "Gateway::Subscription Watcher",
+  "r5": "Gateway::ZK/Nacos/Etcd",
+  "r6": "Gateway::Consumer Processor",
+  "r7": "Client #2",
+  "r8": "RocketMQ"
+ },
+ "generated_entities": {
+  "p1": "HTTP Gateway",
+  "p2": "Message Produce Request",
+  "p3": "ProduceMessageProcessor",
+  "p4": "ProducerManager",
+  "p5": "RocketMQ Producer",
+  "p6": "ConsumerManager",
+  "p7": "HttpMessageListenerConcurrently",
+  "p8": "HTTP Callback",
+  "p9": "SubscriptionChangeWatcher",
+  "p10": "Configuration",
+  "p11": "Subscription"
+ }
+}

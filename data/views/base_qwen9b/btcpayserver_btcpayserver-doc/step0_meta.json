@@ -1,0 +1,71 @@
+{
+ "key": "btcpayserver_btcpayserver-doc",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 7,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 7 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 8,
+ "summary_seconds": 14949.713,
+ "summary_prompt_tokens": 241879,
+ "summary_completion_tokens": 13075,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7589.597,
+ "codegen_prompt_tokens": 62395,
+ "codegen_completion_tokens": 3976,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/btcpayserver_btcpayserver-doc/attempt_1.py\", line 1, in <module>\n    from diagrams import Diagram, Container, Service, Cloud\nImportError: cannot import name 'Container' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19870,
+   "completion_tokens": 969,
+   "seconds": 3162.049
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/btcpayserver_btcpayserver-doc/attempt_2.py\", line 1, in <module>\n    from diagrams import Diagram, Container, Cloud, Service, Node, Application, Web, Database, Storage, Security, DevOps, Networking, MachineLearning\nImportError: cannot import name 'Container' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21013,
+   "completion_tokens": 1449,
+   "seconds": 2311.202
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/btcpayserver_btcpayserver-doc/attempt_3.py\", line 1, in <module>\n    from diagrams import Diagram, Container, Cloud, Service, Application, Web, Database, Storage, Security, DevOps, Networking, MachineLearning\nImportError: cannot import name 'Container' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21512,
+   "completion_tokens": 1558,
+   "seconds": 2116.346
+  }
+ ]
+}

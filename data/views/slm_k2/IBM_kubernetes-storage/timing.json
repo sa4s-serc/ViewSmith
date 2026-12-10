@@ -1,0 +1,61 @@
+{
+ "key": "IBM_kubernetes-storage",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.19,
+  "B": 0.0,
+  "C": 3691.644,
+  "D": 0.028,
+  "E_links": 0.001,
+  "E_model": 880.795,
+  "F": 0.001,
+  "G": 1.375,
+  "DEFG": 882.2,
+  "total_wall": 5675.485
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 6726,
+  "think_completion_tokens": 1721,
+  "json_prompt_tokens": 8582,
+  "json_completion_tokens": 1710,
+  "prompt_tokens": 15308,
+  "completion_tokens": 3431,
+  "reasks": 0,
+  "step_a_seconds": 0.19,
+  "step_c_seconds": 3691.644,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 624,
+  "think_completion_tokens": 826,
+  "json_prompt_tokens": 1475,
+  "json_completion_tokens": 370,
+  "prompt_tokens": 2099,
+  "completion_tokens": 1196,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 880.795,
+  "model": "IFM/K2-Horizon-7B"
+ },
+ "total_view_prompt_tokens": 17407,
+ "total_view_completion_tokens": 4627
+}

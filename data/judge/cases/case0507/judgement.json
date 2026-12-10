@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are clearly named and edges labeled, but the User is placed inside the On-Chain Layer, edges cross and overlap labels (A3 crossing B1/B2), and the grouping is misleading."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "All main elements are present (user, frontend, process-prediction service, oracle service, smart contract, IPFS), but the aeternity blockchain container, coingecko price source, dry-run data reads, and the detailed polling/oracle response interactions are missing or simplified."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styles are uniform, but relationships diverge: in the ground truth both services interact only with the blockchain contract (polling), whereas the generated diagram adds a direct process-prediction-to-oracle query/return link, and puts the user on-chain."
+  }
+}

@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "CDR Register",
+  "Google Cloud Platform::Apigee::Apigee API Platform",
+  "Google Cloud Platform::Apigee::API Analytics",
+  "Google Cloud Platform::Metrics Service::App Engine",
+  "Google Cloud Platform::Metrics Service::AppEngine Scheduler",
+  "Google Cloud Platform::Cloud Datastore",
+  "Google Cloud Platform",
+  "Google Cloud Platform::Apigee",
+  "Google Cloud Platform::Metrics Service"
+ ],
+ "entity_nodes": [
+  "CDR Register",
+  "Google Cloud Platform::Apigee::Apigee API Platform",
+  "Google Cloud Platform::Apigee::API Analytics",
+  "Google Cloud Platform::Metrics Service::App Engine",
+  "Google Cloud Platform::Metrics Service::AppEngine Scheduler",
+  "Google Cloud Platform::Cloud Datastore"
+ ],
+ "grouping_nodes": [
+  "Google Cloud Platform",
+  "Google Cloud Platform::Apigee",
+  "Google Cloud Platform::Metrics Service"
+ ],
+ "edges": [
+  [
+   "CDR Register",
+   "Google Cloud Platform::Apigee::Apigee API Platform"
+  ],
+  [
+   "Google Cloud Platform::Apigee::Apigee API Platform",
+   "Google Cloud Platform::Metrics Service::App Engine"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service::App Engine",
+   "Google Cloud Platform::Apigee::API Analytics"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service::App Engine",
+   "Google Cloud Platform::Apigee::Apigee API Platform"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service::App Engine",
+   "Google Cloud Platform::Cloud Datastore"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service::AppEngine Scheduler",
+   "Google Cloud Platform::Metrics Service::App Engine"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CDR Register": "CDR Register",
+  "Google Cloud Platform::Apigee::Apigee API Platform": "Apigee API Platform",
+  "Google Cloud Platform::Apigee::API Analytics": "API Analytics",
+  "Google Cloud Platform::Metrics Service::App Engine": "App Engine",
+  "Google Cloud Platform::Metrics Service::AppEngine Scheduler": "AppEngine Scheduler",
+  "Google Cloud Platform::Cloud Datastore": "Cloud Datastore",
+  "Google Cloud Platform": "Google Cloud Platform",
+  "Google Cloud Platform::Apigee": "Apigee",
+  "Google Cloud Platform::Metrics Service": "Metrics Service"
+ },
+ "notes": []
+}

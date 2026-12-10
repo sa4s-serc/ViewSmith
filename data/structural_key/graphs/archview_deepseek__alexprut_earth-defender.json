@@ -1,0 +1,156 @@
+{
+ "nodes": [
+  "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)",
+  "Server Side (Erlang/OTP)::Supervision Tree",
+  "Server Side (Erlang/OTP)::Core Modules",
+  "Internet",
+  "Client Side (Three.js)::Player",
+  "Client Side (Three.js)::Browser",
+  "Client Side (Three.js)::Game",
+  "Client Side (Three.js)::GameClient",
+  "Client Side (Three.js)::GameDOMHandler",
+  "Client Side (Three.js)::GameElements",
+  "Client Side (Three.js)::TextureLoader",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_app",
+  "Server Side (Erlang/OTP)::Supervision Tree::Cowboy Server",
+  "Server Side (Erlang/OTP)::Core Modules::websocket_handler",
+  "Server Side (Erlang/OTP)::Core Modules::room",
+  "Server Side (Erlang/OTP)::Core Modules::player",
+  "Server Side (Erlang/OTP)::Core Modules::local_rooms_state",
+  "Server Side (Erlang/OTP)::Core Modules::slave_handler",
+  "Server Side (Erlang/OTP)::Core Modules::monitor_mesh",
+  "Server Side (Erlang/OTP)::Core Modules::utils"
+ ],
+ "entity_nodes": [
+  "Internet",
+  "Client Side (Three.js)::Player",
+  "Client Side (Three.js)::Browser",
+  "Client Side (Three.js)::Game",
+  "Client Side (Three.js)::GameClient",
+  "Client Side (Three.js)::GameDOMHandler",
+  "Client Side (Three.js)::GameElements",
+  "Client Side (Three.js)::TextureLoader",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_app",
+  "Server Side (Erlang/OTP)::Supervision Tree::Cowboy Server",
+  "Server Side (Erlang/OTP)::Core Modules::websocket_handler",
+  "Server Side (Erlang/OTP)::Core Modules::room",
+  "Server Side (Erlang/OTP)::Core Modules::player",
+  "Server Side (Erlang/OTP)::Core Modules::local_rooms_state",
+  "Server Side (Erlang/OTP)::Core Modules::slave_handler",
+  "Server Side (Erlang/OTP)::Core Modules::monitor_mesh",
+  "Server Side (Erlang/OTP)::Core Modules::utils"
+ ],
+ "grouping_nodes": [
+  "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)",
+  "Server Side (Erlang/OTP)::Supervision Tree",
+  "Server Side (Erlang/OTP)::Core Modules"
+ ],
+ "edges": [
+  [
+   "Client Side (Three.js)::Browser",
+   "Client Side (Three.js)::Game"
+  ],
+  [
+   "Client Side (Three.js)::Game",
+   "Client Side (Three.js)::GameClient"
+  ],
+  [
+   "Client Side (Three.js)::Game",
+   "Client Side (Three.js)::GameDOMHandler"
+  ],
+  [
+   "Client Side (Three.js)::Game",
+   "Client Side (Three.js)::GameElements"
+  ],
+  [
+   "Client Side (Three.js)::GameClient",
+   "Internet"
+  ],
+  [
+   "Client Side (Three.js)::GameElements",
+   "Client Side (Three.js)::TextureLoader"
+  ],
+  [
+   "Client Side (Three.js)::Player",
+   "Client Side (Three.js)::Browser"
+  ],
+  [
+   "Internet",
+   "Server Side (Erlang/OTP)::Core Modules::websocket_handler"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::player",
+   "Server Side (Erlang/OTP)::Core Modules::utils"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::room",
+   "Server Side (Erlang/OTP)::Core Modules::local_rooms_state"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::room",
+   "Server Side (Erlang/OTP)::Core Modules::utils"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::slave_handler",
+   "Server Side (Erlang/OTP)::Core Modules::slave_handler"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::websocket_handler",
+   "Server Side (Erlang/OTP)::Core Modules::player"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Core Modules::websocket_handler",
+   "Server Side (Erlang/OTP)::Core Modules::room"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Supervision Tree::Cowboy Server",
+   "Server Side (Erlang/OTP)::Core Modules::websocket_handler"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_app",
+   "Server Side (Erlang/OTP)::Supervision Tree::Cowboy Server"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup",
+   "Server Side (Erlang/OTP)::Core Modules::monitor_mesh"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup",
+   "Server Side (Erlang/OTP)::Core Modules::slave_handler"
+  ],
+  [
+   "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup",
+   "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_app"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Side (Three.js)": "Client Side (Three.js)",
+  "Server Side (Erlang/OTP)": "Server Side (Erlang/OTP)",
+  "Server Side (Erlang/OTP)::Supervision Tree": "Supervision Tree",
+  "Server Side (Erlang/OTP)::Core Modules": "Core Modules",
+  "Internet": "Internet",
+  "Client Side (Three.js)::Player": "Player",
+  "Client Side (Three.js)::Browser": "Browser",
+  "Client Side (Three.js)::Game": "Game",
+  "Client Side (Three.js)::GameClient": "GameClient",
+  "Client Side (Three.js)::GameDOMHandler": "GameDOMHandler",
+  "Client Side (Three.js)::GameElements": "GameElements",
+  "Client Side (Three.js)::TextureLoader": "TextureLoader",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_sup": "earth_defender_sup",
+  "Server Side (Erlang/OTP)::Supervision Tree::earth_defender_app": "earth_defender_app",
+  "Server Side (Erlang/OTP)::Supervision Tree::Cowboy Server": "Cowboy Server",
+  "Server Side (Erlang/OTP)::Core Modules::websocket_handler": "websocket_handler",
+  "Server Side (Erlang/OTP)::Core Modules::room": "room",
+  "Server Side (Erlang/OTP)::Core Modules::player": "player",
+  "Server Side (Erlang/OTP)::Core Modules::local_rooms_state": "local_rooms_state",
+  "Server Side (Erlang/OTP)::Core Modules::slave_handler": "slave_handler",
+  "Server Side (Erlang/OTP)::Core Modules::monitor_mesh": "monitor_mesh",
+  "Server Side (Erlang/OTP)::Core Modules::utils": "utils"
+ },
+ "notes": []
+}

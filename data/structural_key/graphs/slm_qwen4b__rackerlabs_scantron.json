@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Console Server",
+  "PostgreSQL Database",
+  "Scan Engine",
+  "Redis Queue",
+  "NFS Share",
+  "Postfix Server",
+  "User",
+  "Nmap/Masscan",
+  "Ansible"
+ ],
+ "entity_nodes": [
+  "Console Server",
+  "PostgreSQL Database",
+  "Scan Engine",
+  "Redis Queue",
+  "NFS Share",
+  "Postfix Server",
+  "User",
+  "Nmap/Masscan",
+  "Ansible"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Ansible",
+   "Console Server"
+  ],
+  [
+   "Ansible",
+   "NFS Share"
+  ],
+  [
+   "Ansible",
+   "Postfix Server"
+  ],
+  [
+   "Ansible",
+   "Redis Queue"
+  ],
+  [
+   "Ansible",
+   "Scan Engine"
+  ],
+  [
+   "Console Server",
+   "NFS Share"
+  ],
+  [
+   "Console Server",
+   "Postfix Server"
+  ],
+  [
+   "Console Server",
+   "PostgreSQL Database"
+  ],
+  [
+   "Console Server",
+   "Redis Queue"
+  ],
+  [
+   "Redis Queue",
+   "Scan Engine"
+  ],
+  [
+   "Scan Engine",
+   "Console Server"
+  ],
+  [
+   "Scan Engine",
+   "NFS Share"
+  ],
+  [
+   "Scan Engine",
+   "Nmap/Masscan"
+  ],
+  [
+   "User",
+   "Console Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Console Server": "Console Server",
+  "PostgreSQL Database": "PostgreSQL Database",
+  "Scan Engine": "Scan Engine",
+  "Redis Queue": "Redis Queue",
+  "NFS Share": "NFS Share",
+  "Postfix Server": "Postfix Server",
+  "User": "User",
+  "Nmap/Masscan": "Nmap/Masscan",
+  "Ansible": "Ansible"
+ },
+ "notes": []
+}

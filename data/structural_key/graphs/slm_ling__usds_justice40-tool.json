@@ -1,0 +1,74 @@
+{
+ "nodes": [
+  "Score Service",
+  "Score Service::ETL Pipeline",
+  "Score Service::ETL Pipeline::Map Visualization",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving",
+  "Score Service::Data Sources",
+  "Score Service::ETL Pipeline::Data Store",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Client Application",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Comparison Tool",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Web Client",
+  "Score Service::ETL Pipeline::ExtractTransformLoad",
+  "Score Service::Data Sources::External Services",
+  "Score Service::Data Sources::Geolocation"
+ ],
+ "entity_nodes": [
+  "Score Service::ETL Pipeline::Data Store",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Client Application",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Comparison Tool",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Web Client",
+  "Score Service::ETL Pipeline::ExtractTransformLoad",
+  "Score Service::Data Sources::External Services",
+  "Score Service::Data Sources::Geolocation"
+ ],
+ "grouping_nodes": [
+  "Score Service",
+  "Score Service::ETL Pipeline",
+  "Score Service::ETL Pipeline::Map Visualization",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving",
+  "Score Service::Data Sources"
+ ],
+ "edges": [
+  [
+   "Score Service::Data Sources",
+   "Score Service::ETL Pipeline"
+  ],
+  [
+   "Score Service::ETL Pipeline",
+   "Score Service::Data Sources::External Services"
+  ],
+  [
+   "Score Service::ETL Pipeline::Map Visualization",
+   "Score Service::ETL Pipeline::ExtractTransformLoad"
+  ],
+  [
+   "Score Service::ETL Pipeline::Map Visualization::Data Serving",
+   "Score Service::Data Sources::External Services"
+  ],
+  [
+   "Score Service::ETL Pipeline::Map Visualization::Data Serving",
+   "Score Service::Data Sources::Geolocation"
+  ],
+  [
+   "Score Service::ETL Pipeline::Map Visualization::Data Serving",
+   "Score Service::ETL Pipeline::Data Store"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Score Service": "Score Service",
+  "Score Service::ETL Pipeline": "ETL Pipeline",
+  "Score Service::ETL Pipeline::Map Visualization": "Map Visualization",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving": "Data Serving",
+  "Score Service::Data Sources": "Data Sources",
+  "Score Service::ETL Pipeline::Data Store": "Data Store",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Client Application": "Client Application",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Comparison Tool": "Comparison Tool",
+  "Score Service::ETL Pipeline::Map Visualization::Data Serving::Web Client": "Web Client",
+  "Score Service::ETL Pipeline::ExtractTransformLoad": "ExtractTransformLoad",
+  "Score Service::Data Sources::External Services": "External Services",
+  "Score Service::Data Sources::Geolocation": "Geolocation"
+ },
+ "notes": []
+}

@@ -1,0 +1,70 @@
+{
+ "key": "oracle-quickstart_oci-confluent",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5324.179,
+ "summary_prompt_tokens": 19671,
+ "summary_completion_tokens": 2054,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4767.614,
+ "codegen_prompt_tokens": 59636,
+ "codegen_completion_tokens": 3329,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/oracle-quickstart_oci-confluent/attempt_1.py\", line 56\n    terraform << Edge(style=\"dashed\") >> oci_vm = VirtualMachine(\"OCI Compute\\nOracle Linux 7.6 VMs\\n(community: 6 components)\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 18945,
+   "completion_tokens": 1648,
+   "seconds": 2193.947
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/oracle-quickstart_oci-confluent/attempt_2.py\", line 25\n    terraform << Edge(style=\"dashed\") >> oci_vm = VirtualMachine(\"OCI Compute\\nOracle Linux 7.6 VMs\\n(community: 6 components)\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 20745,
+   "completion_tokens": 849,
+   "seconds": 1992.121
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/oracle-quickstart_oci-confluent/attempt_3.py\", line 25\n    terraform << Edge(style=\"dashed\") >> oci_vm = VirtualMachine(\"OCI Compute\\nOracle Linux 7.6 VMs\\n(community: 6 components)\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 19946,
+   "completion_tokens": 832,
+   "seconds": 581.546
+  }
+ ]
+}

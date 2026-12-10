@@ -1,0 +1,31 @@
+{
+ "view_context": "Repository Name: sup2is/e-commerce-project; Concern: deployment, connectivity; Behavior: static; Granularity: high; Components Nature: DBs, services, servers, APIs; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server, microservices; Nested Components?: n",
+ "reference_entities": {
+  "r1": "Eureka Server",
+  "r2": "Redis",
+  "r3": "Client",
+  "r4": "Nginx (LB)",
+  "r5": "Order Service",
+  "r6": "Product Service",
+  "r7": "Member Service",
+  "r8": "Authentication Service",
+  "r9": "API Gateway",
+  "r10": "Zipkin Server",
+  "r11": "Order DB",
+  "r12": "Product DB",
+  "r13": "Member DB"
+ },
+ "generated_entities": {
+  "p1": "API Gateway (Netflix Zuul) Handles routing, auth",
+  "p2": "Member Service Manages accounts Spring Data JPA + Redis",
+  "p3": "Order Service Manages orders Feign Client",
+  "p4": "Product Service Manages catalog Kafka + Redis",
+  "p5": "Authentication Service Handles JWT Issues Tokens",
+  "p6": "Eureka Server Service Discovery",
+  "p7": "Config Server Centralized Config",
+  "p8": "H2 Database (Dev)",
+  "p9": "MySQL Database (Int)",
+  "p10": "Redis Cache (Caching)",
+  "p11": "Kafka"
+ }
+}

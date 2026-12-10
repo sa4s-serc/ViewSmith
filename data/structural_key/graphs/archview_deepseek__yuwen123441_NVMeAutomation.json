@@ -1,0 +1,134 @@
+{
+ "nodes": [
+  "Load Balancer",
+  "Application Layer",
+  "Database Layer",
+  "Monitoring",
+  "CI/CD",
+  "Load Balancer::Nginx",
+  "Application Layer::App Server 1",
+  "Application Layer::App Server 2",
+  "Application Layer::App Server 3",
+  "Database Layer::Primary DB",
+  "Database Layer::Replica DB",
+  "Monitoring::Prometheus",
+  "Monitoring::Grafana",
+  "Monitoring::Loki",
+  "CI/CD::Jenkins",
+  "CI/CD::Docker Registry"
+ ],
+ "entity_nodes": [
+  "Load Balancer::Nginx",
+  "Application Layer::App Server 1",
+  "Application Layer::App Server 2",
+  "Application Layer::App Server 3",
+  "Database Layer::Primary DB",
+  "Database Layer::Replica DB",
+  "Monitoring::Prometheus",
+  "Monitoring::Grafana",
+  "Monitoring::Loki",
+  "CI/CD::Jenkins",
+  "CI/CD::Docker Registry"
+ ],
+ "grouping_nodes": [
+  "Load Balancer",
+  "Application Layer",
+  "Database Layer",
+  "Monitoring",
+  "CI/CD"
+ ],
+ "edges": [
+  [
+   "Application Layer::App Server 1",
+   "Database Layer::Primary DB"
+  ],
+  [
+   "Application Layer::App Server 1",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::App Server 1",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Application Layer::App Server 2",
+   "Database Layer::Primary DB"
+  ],
+  [
+   "Application Layer::App Server 2",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::App Server 2",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "Application Layer::App Server 3",
+   "Database Layer::Primary DB"
+  ],
+  [
+   "Application Layer::App Server 3",
+   "Monitoring::Loki"
+  ],
+  [
+   "Application Layer::App Server 3",
+   "Monitoring::Prometheus"
+  ],
+  [
+   "CI/CD::Docker Registry",
+   "Application Layer::App Server 1"
+  ],
+  [
+   "CI/CD::Docker Registry",
+   "Application Layer::App Server 2"
+  ],
+  [
+   "CI/CD::Docker Registry",
+   "Application Layer::App Server 3"
+  ],
+  [
+   "CI/CD::Jenkins",
+   "CI/CD::Docker Registry"
+  ],
+  [
+   "Database Layer::Primary DB",
+   "Database Layer::Replica DB"
+  ],
+  [
+   "Load Balancer::Nginx",
+   "Application Layer::App Server 1"
+  ],
+  [
+   "Load Balancer::Nginx",
+   "Application Layer::App Server 2"
+  ],
+  [
+   "Load Balancer::Nginx",
+   "Application Layer::App Server 3"
+  ],
+  [
+   "Monitoring::Prometheus",
+   "Monitoring::Grafana"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Load Balancer": "Load Balancer",
+  "Application Layer": "Application Layer",
+  "Database Layer": "Database Layer",
+  "Monitoring": "Monitoring",
+  "CI/CD": "CI/CD",
+  "Load Balancer::Nginx": "Nginx",
+  "Application Layer::App Server 1": "App Server 1",
+  "Application Layer::App Server 2": "App Server 2",
+  "Application Layer::App Server 3": "App Server 3",
+  "Database Layer::Primary DB": "Primary DB",
+  "Database Layer::Replica DB": "Replica DB",
+  "Monitoring::Prometheus": "Prometheus",
+  "Monitoring::Grafana": "Grafana",
+  "Monitoring::Loki": "Loki",
+  "CI/CD::Jenkins": "Jenkins",
+  "CI/CD::Docker Registry": "Docker Registry"
+ },
+ "notes": []
+}

@@ -1,0 +1,60 @@
+{
+ "key": "zalando-incubator_fabric-gateway",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.616,
+  "B": 0.0,
+  "C": 1521.986,
+  "D": 0.031,
+  "E_links": 0.021,
+  "E_model": 244.345,
+  "F": 0.001,
+  "G": 1.438,
+  "DEFG": 245.836,
+  "total_wall": 2371.608
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 11061,
+  "think_completion_tokens": 1048,
+  "json_prompt_tokens": 12244,
+  "json_completion_tokens": 1806,
+  "prompt_tokens": 23305,
+  "completion_tokens": 2854,
+  "reasks": 0,
+  "step_a_seconds": 0.616,
+  "step_c_seconds": 1521.986,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 1673,
+  "think_completion_tokens": 437,
+  "json_prompt_tokens": 2173,
+  "json_completion_tokens": 663,
+  "prompt_tokens": 3846,
+  "completion_tokens": 1100,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 244.345,
+  "model": "Qwen/Qwen3.5-4B"
+ },
+ "total_view_prompt_tokens": 27151,
+ "total_view_completion_tokens": 3954
+}

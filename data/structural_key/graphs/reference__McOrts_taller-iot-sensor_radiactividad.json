@@ -1,0 +1,99 @@
+{
+ "nodes": [
+  "GMC map",
+  "Wifi",
+  "MQTT",
+  "docker::Node-RED",
+  "docker::[MySQL icon]",
+  "docker::[dashboard screenshot: Real-Time Radiation World Map]",
+  "[email icon]",
+  "twitter",
+  "Telegram",
+  "Sensor Geiger",
+  "[ESP microcontroller board]",
+  "docker"
+ ],
+ "entity_nodes": [
+  "GMC map",
+  "Wifi",
+  "MQTT",
+  "docker::Node-RED",
+  "docker::[MySQL icon]",
+  "docker::[dashboard screenshot: Real-Time Radiation World Map]",
+  "[email icon]",
+  "twitter",
+  "Telegram",
+  "Sensor Geiger",
+  "[ESP microcontroller board]"
+ ],
+ "grouping_nodes": [
+  "docker"
+ ],
+ "edges": [
+  [
+   "MQTT",
+   "docker::Node-RED"
+  ],
+  [
+   "Telegram",
+   "docker::Node-RED"
+  ],
+  [
+   "Wifi",
+   "MQTT"
+  ],
+  [
+   "[ESP microcontroller board]",
+   "Wifi"
+  ],
+  [
+   "docker::Node-RED",
+   "GMC map"
+  ],
+  [
+   "docker::Node-RED",
+   "Telegram"
+  ],
+  [
+   "docker::Node-RED",
+   "[email icon]"
+  ],
+  [
+   "docker::Node-RED",
+   "docker::[MySQL icon]"
+  ],
+  [
+   "docker::Node-RED",
+   "docker::[dashboard screenshot: Real-Time Radiation World Map]"
+  ],
+  [
+   "docker::Node-RED",
+   "twitter"
+  ],
+  [
+   "docker::[MySQL icon]",
+   "docker::Node-RED"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Sensor Geiger",
+   "[ESP microcontroller board]"
+  ]
+ ],
+ "labels": {
+  "GMC map": "GMC map",
+  "Wifi": "Wifi",
+  "MQTT": "MQTT",
+  "docker::Node-RED": "Node-RED",
+  "docker::[MySQL icon]": "[MySQL icon]",
+  "docker::[dashboard screenshot: Real-Time Radiation World Map]": "[dashboard screenshot: Real-Time Radiation World Map]",
+  "[email icon]": "[email icon]",
+  "twitter": "twitter",
+  "Telegram": "Telegram",
+  "Sensor Geiger": "Sensor Geiger",
+  "[ESP microcontroller board]": "[ESP microcontroller board]",
+  "docker": "docker"
+ },
+ "notes": []
+}

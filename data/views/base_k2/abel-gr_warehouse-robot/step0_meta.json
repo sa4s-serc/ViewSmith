@@ -1,0 +1,73 @@
+{
+ "key": "abel-gr_warehouse-robot",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 14,
+ "summary_chunks": 259,
+ "summary_adapted": [
+  "14 chunks of 50000 words split into 259 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 264,
+ "summary_seconds": 56422.447,
+ "summary_prompt_tokens": 10213761,
+ "summary_completion_tokens": 244750,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 254.58,
+ "codegen_prompt_tokens": 62757,
+ "codegen_completion_tokens": 2761,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_1.py\", line 2, in <module>\n    from diagrams.generic.network import EdgeRouter, Switch\nImportError: cannot import name 'EdgeRouter' from 'diagrams.generic.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/generic/network.py)\n",
+   "prompt_tokens": 20144,
+   "completion_tokens": 843,
+   "seconds": 85.572
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_2.py\", line 37, in <module>\n    speech >> Edge(label=\"REST: saveVoiceOrderToDB\") >> order_form\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 503, in __rshift__\n    return self.connect(other)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 553, in connect\n    return self.node.connect(other, self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 426, in connect\n    self._diagram.connect(self, node, edge)\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 188, in connect\n    self.dot.edge(node.nodeid, node2.nodeid, **edge.attrs)\n                               ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'nodeid'\n",
+   "prompt_tokens": 21147,
+   "completion_tokens": 960,
+   "seconds": 84.42
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/abel-gr_warehouse-robot/attempt_3.py\", line 58, in <module>\n    Edge(\"\", \"\", label=\"↳ CoppeliaSim control stack:\\n   main.py → robot.py → sim.py → simConst.py\\n   cinematica_inversa.ipynb → IK matrices in robot.py\")\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 468, in __init__\n    assert isinstance(node, Node)\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "prompt_tokens": 21466,
+   "completion_tokens": 958,
+   "seconds": 84.588
+  }
+ ]
+}

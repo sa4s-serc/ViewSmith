@@ -1,0 +1,72 @@
+{
+ "key": "CodisLabs_codis",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 70,
+ "summary_chunks": 220,
+ "summary_adapted": [
+  "70 chunks of 50000 words split into 220 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 227,
+ "summary_seconds": 40384.276,
+ "summary_prompt_tokens": 8938416,
+ "summary_completion_tokens": 348653,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 7816.008,
+ "codegen_prompt_tokens": 62260,
+ "codegen_completion_tokens": 2821,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/CodisLabs_codis/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem.database import Redis, RedisServer\nImportError: cannot import name 'Redis' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 20059,
+   "completion_tokens": 786,
+   "seconds": 2823.04
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/CodisLabs_codis/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.database import Redis, RedisServer\nImportError: cannot import name 'Redis' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 21020,
+   "completion_tokens": 947,
+   "seconds": 2425.518
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/CodisLabs_codis/attempt_3.py\", line 1, in <module>\n    from diagrams import Cluster, Diagram, LinearDiagram\nImportError: cannot import name 'LinearDiagram' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 21181,
+   "completion_tokens": 1088,
+   "seconds": 2567.45
+  }
+ ]
+}

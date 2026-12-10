@@ -1,0 +1,73 @@
+{
+ "key": "alfredcs_immersion_day_labs",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 41,
+ "summary_chunks": 245,
+ "summary_adapted": [
+  "41 chunks of 50000 words split into 245 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 251,
+ "summary_seconds": 94230.978,
+ "summary_prompt_tokens": 8242842,
+ "summary_completion_tokens": 274876,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18009.108,
+ "codegen_prompt_tokens": 61218,
+ "codegen_completion_tokens": 2413,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_1.py\", line 66\n    hf_model_card >> pipeline_utils_placeholder = Blank(\"Hub Auth / push\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?\n",
+   "prompt_tokens": 19772,
+   "completion_tokens": 778,
+   "seconds": 6423.3
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_2.py\", line 14, in <module>\n    from diagrams.onprem.database import Neptune\nImportError: cannot import name 'Neptune' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 20683,
+   "completion_tokens": 829,
+   "seconds": 5978.739
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/alfredcs_immersion_day_labs/attempt_3.py\", line 15, in <module>\n    from diagrams.onprem.analytics import Airflow\nImportError: cannot import name 'Airflow' from 'diagrams.onprem.analytics' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/analytics.py)\n",
+   "prompt_tokens": 20763,
+   "completion_tokens": 806,
+   "seconds": 5607.069
+  }
+ ]
+}

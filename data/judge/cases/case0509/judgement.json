@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Boxes are readable and grouped into layers, but edges are generic 'uses'/'depends on' with odd label leader marks, the Client Layer is disconnected from the storage layer, and names like Document Model or Wiki Rollback Service are vague."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the user, the ExpressJS app server, the wiki.js system with its renderer (markdown, preview, highlight, diff), the template engine, CSS, Socket.io, flow control, crypto, logger, disk/git tools, and the automation test, NPM and Jake tooling. Only gitfs storage, i18n and mailing loosely correspond. It adds User Configuration and Wiki Rollback."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Notation is uniform, but the structure does not match the ground truth's layered User -> App Server -> Wiki System -> Git storage -> Disk stack. The generated diagram makes the Git filesystem the central hub calling external services, and the client is unlinked."
+  }
+}

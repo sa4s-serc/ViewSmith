@@ -1,0 +1,87 @@
+{
+ "nodes": [
+  "Configuration Layer",
+  "TypeScript Code (IoT Application)",
+  "Typewriter Transpiler",
+  "Generated C Code",
+  "PlatformIO",
+  "Rivulet Stream Library",
+  "Gyrus Board Abstraction",
+  "AmnisIO CLI",
+  "Arduino UNO",
+  "Configuration Layer::Config Files (.amnisio.config.json)",
+  "Configuration Layer::Board Configs (arduino-uno.ts)"
+ ],
+ "entity_nodes": [
+  "TypeScript Code (IoT Application)",
+  "Typewriter Transpiler",
+  "Generated C Code",
+  "PlatformIO",
+  "Rivulet Stream Library",
+  "Gyrus Board Abstraction",
+  "AmnisIO CLI",
+  "Arduino UNO",
+  "Configuration Layer::Config Files (.amnisio.config.json)",
+  "Configuration Layer::Board Configs (arduino-uno.ts)"
+ ],
+ "grouping_nodes": [
+  "Configuration Layer"
+ ],
+ "edges": [
+  [
+   "AmnisIO CLI",
+   "PlatformIO"
+  ],
+  [
+   "AmnisIO CLI",
+   "Typewriter Transpiler"
+  ],
+  [
+   "Configuration Layer::Board Configs (arduino-uno.ts)",
+   "Gyrus Board Abstraction"
+  ],
+  [
+   "Configuration Layer::Config Files (.amnisio.config.json)",
+   "AmnisIO CLI"
+  ],
+  [
+   "Generated C Code",
+   "PlatformIO"
+  ],
+  [
+   "Gyrus Board Abstraction",
+   "Generated C Code"
+  ],
+  [
+   "PlatformIO",
+   "Arduino UNO"
+  ],
+  [
+   "Rivulet Stream Library",
+   "Generated C Code"
+  ],
+  [
+   "TypeScript Code (IoT Application)",
+   "Typewriter Transpiler"
+  ],
+  [
+   "Typewriter Transpiler",
+   "Generated C Code"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Configuration Layer": "Configuration Layer",
+  "TypeScript Code (IoT Application)": "TypeScript Code (IoT Application)",
+  "Typewriter Transpiler": "Typewriter Transpiler",
+  "Generated C Code": "Generated C Code",
+  "PlatformIO": "PlatformIO",
+  "Rivulet Stream Library": "Rivulet Stream Library",
+  "Gyrus Board Abstraction": "Gyrus Board Abstraction",
+  "AmnisIO CLI": "AmnisIO CLI",
+  "Arduino UNO": "Arduino UNO",
+  "Configuration Layer::Config Files (.amnisio.config.json)": "Config Files (.amnisio.config.json)",
+  "Configuration Layer::Board Configs (arduino-uno.ts)": "Board Configs (arduino-uno.ts)"
+ },
+ "notes": []
+}

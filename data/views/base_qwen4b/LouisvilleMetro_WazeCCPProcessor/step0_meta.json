@@ -1,0 +1,69 @@
+{
+ "key": "LouisvilleMetro_WazeCCPProcessor",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2730.682,
+ "summary_prompt_tokens": 45353,
+ "summary_completion_tokens": 4218,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1464.14,
+ "codegen_prompt_tokens": 61545,
+ "codegen_completion_tokens": 3750,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/LouisvilleMetro_WazeCCPProcessor/attempt_1.py\", line 58\n    G += Internet(\"waze_api\") -> LambdaIngestion\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19628,
+   "completion_tokens": 1106,
+   "seconds": 433.803
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/LouisvilleMetro_WazeCCPProcessor/attempt_2.py\", line 48\n    G += Internet(\"waze_api\") -> LambdaIngestion\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20859,
+   "completion_tokens": 1305,
+   "seconds": 450.945
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/LouisvilleMetro_WazeCCPProcessor/attempt_3.py\", line 48\n    G += Internet(\"waze_api\") -> LambdaIngestion\n                              ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21058,
+   "completion_tokens": 1339,
+   "seconds": 579.392
+  }
+ ]
+}

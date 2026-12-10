@@ -1,0 +1,113 @@
+{
+ "nodes": [
+  "Azure Environment",
+  "Azure Environment::Infrastructure",
+  "Azure Environment::Infrastructure::Compute",
+  "Azure Environment::Infrastructure::Identity",
+  "Azure Environment::Application Layer",
+  "On-premises",
+  "Azure Environment::Infrastructure::Load Balancer",
+  "Azure Environment::Virtual Network",
+  "Azure Environment::Infrastructure::Compute::Kubernetes Cluster",
+  "Azure Environment::Infrastructure::Compute::Container Registry",
+  "Azure Environment::Infrastructure::Identity::Active Directory",
+  "Azure Environment::Application Layer::App Services",
+  "Azure Environment::Application Layer::App Service Plans",
+  "Azure Environment::SQL Database",
+  "Azure Environment::DDoS Protection",
+  "On-premises::Monitoring",
+  "On-premises::Message Queue",
+  "On-premises::IaC"
+ ],
+ "entity_nodes": [
+  "Azure Environment::Infrastructure::Load Balancer",
+  "Azure Environment::Virtual Network",
+  "Azure Environment::Infrastructure::Compute::Kubernetes Cluster",
+  "Azure Environment::Infrastructure::Compute::Container Registry",
+  "Azure Environment::Infrastructure::Identity::Active Directory",
+  "Azure Environment::Application Layer::App Services",
+  "Azure Environment::Application Layer::App Service Plans",
+  "Azure Environment::SQL Database",
+  "Azure Environment::DDoS Protection",
+  "On-premises::Monitoring",
+  "On-premises::Message Queue",
+  "On-premises::IaC"
+ ],
+ "grouping_nodes": [
+  "Azure Environment",
+  "Azure Environment::Infrastructure",
+  "Azure Environment::Infrastructure::Compute",
+  "Azure Environment::Infrastructure::Identity",
+  "Azure Environment::Application Layer",
+  "On-premises"
+ ],
+ "edges": [
+  [
+   "On-premises::IaC",
+   "On-premises::Message Queue"
+  ],
+  [
+   "On-premises::IaC",
+   "On-premises::Monitoring"
+  ],
+  [
+   "On-premises::Monitoring",
+   "On-premises::Message Queue"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Azure Environment::Application Layer::App Service Plans",
+   "Azure Environment::Application Layer::App Services"
+  ],
+  [
+   "Azure Environment::Application Layer::App Services",
+   "Azure Environment::Infrastructure::Compute::Kubernetes Cluster"
+  ],
+  [
+   "Azure Environment::DDoS Protection",
+   "Azure Environment::Virtual Network"
+  ],
+  [
+   "Azure Environment::Infrastructure::Compute::Container Registry",
+   "Azure Environment::Infrastructure::Compute::Kubernetes Cluster"
+  ],
+  [
+   "Azure Environment::Infrastructure::Compute::Kubernetes Cluster",
+   "Azure Environment::Infrastructure::Identity::Active Directory"
+  ],
+  [
+   "Azure Environment::Infrastructure::Compute::Kubernetes Cluster",
+   "Azure Environment::Infrastructure::Load Balancer"
+  ],
+  [
+   "Azure Environment::Infrastructure::Load Balancer",
+   "Azure Environment::Virtual Network"
+  ],
+  [
+   "Azure Environment::SQL Database",
+   "Azure Environment::Virtual Network"
+  ]
+ ],
+ "labels": {
+  "Azure Environment": "Azure Environment",
+  "Azure Environment::Infrastructure": "Infrastructure",
+  "Azure Environment::Infrastructure::Compute": "Compute",
+  "Azure Environment::Infrastructure::Identity": "Identity",
+  "Azure Environment::Application Layer": "Application Layer",
+  "On-premises": "On-premises",
+  "Azure Environment::Infrastructure::Load Balancer": "Load Balancer",
+  "Azure Environment::Virtual Network": "Virtual Network",
+  "Azure Environment::Infrastructure::Compute::Kubernetes Cluster": "Kubernetes Cluster",
+  "Azure Environment::Infrastructure::Compute::Container Registry": "Container Registry",
+  "Azure Environment::Infrastructure::Identity::Active Directory": "Active Directory",
+  "Azure Environment::Application Layer::App Services": "App Services",
+  "Azure Environment::Application Layer::App Service Plans": "App Service Plans",
+  "Azure Environment::SQL Database": "SQL Database",
+  "Azure Environment::DDoS Protection": "DDoS Protection",
+  "On-premises::Monitoring": "Monitoring",
+  "On-premises::Message Queue": "Message Queue",
+  "On-premises::IaC": "IaC"
+ },
+ "notes": []
+}

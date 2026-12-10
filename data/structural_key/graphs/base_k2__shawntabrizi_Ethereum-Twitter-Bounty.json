@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "User (Browser / Wallet)",
+  "Lite-server (localhost:3000)",
+  "Ganache (RPC: localhost:8545)",
+  "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty",
+  "TwitterOracle.sol oraclizeTweet() | getTweetText()",
+  "Oraclize.it (HTTP bridge)"
+ ],
+ "entity_nodes": [
+  "User (Browser / Wallet)",
+  "Lite-server (localhost:3000)",
+  "Ganache (RPC: localhost:8545)",
+  "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty",
+  "TwitterOracle.sol oraclizeTweet() | getTweetText()",
+  "Oraclize.it (HTTP bridge)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Ganache (RPC: localhost:8545)",
+   "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty"
+  ],
+  [
+   "Ganache (RPC: localhost:8545)",
+   "TwitterOracle.sol oraclizeTweet() | getTweetText()"
+  ],
+  [
+   "Lite-server (localhost:3000)",
+   "Ganache (RPC: localhost:8545)"
+  ],
+  [
+   "Oraclize.it (HTTP bridge)",
+   "TwitterOracle.sol oraclizeTweet() | getTweetText()"
+  ],
+  [
+   "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty",
+   "TwitterOracle.sol oraclizeTweet() | getTweetText()"
+  ],
+  [
+   "User (Browser / Wallet)",
+   "Lite-server (localhost:3000)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User (Browser / Wallet)": "User (Browser / Wallet)",
+  "Lite-server (localhost:3000)": "Lite-server (localhost:3000)",
+  "Ganache (RPC: localhost:8545)": "Ganache (RPC: localhost:8545)",
+  "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty": "TwitterBounty.sol createBounty | contribute | fulfillBounty | changePayout | closeBounty",
+  "TwitterOracle.sol oraclizeTweet() | getTweetText()": "TwitterOracle.sol oraclizeTweet() | getTweetText()",
+  "Oraclize.it (HTTP bridge)": "Oraclize.it (HTTP bridge)"
+ },
+ "notes": []
+}

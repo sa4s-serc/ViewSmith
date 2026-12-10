@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  "AI Platform Training Jobs",
+  "Logging Sink",
+  "AI Platform Log Topic",
+  "Cloud Function",
+  "Notification Topic"
+ ],
+ "entity_nodes": [
+  "AI Platform Training Jobs",
+  "Logging Sink",
+  "AI Platform Log Topic",
+  "Cloud Function",
+  "Notification Topic"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AI Platform Log Topic",
+   "Cloud Function"
+  ],
+  [
+   "AI Platform Training Jobs",
+   "Logging Sink"
+  ],
+  [
+   "Cloud Function",
+   "Notification Topic"
+  ],
+  [
+   "Logging Sink",
+   "AI Platform Log Topic"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AI Platform Training Jobs": "AI Platform Training Jobs",
+  "Logging Sink": "Logging Sink",
+  "AI Platform Log Topic": "AI Platform Log Topic",
+  "Cloud Function": "Cloud Function",
+  "Notification Topic": "Notification Topic"
+ },
+ "notes": []
+}

@@ -1,0 +1,113 @@
+{
+ "nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer",
+  "Infrastructure",
+  "Presentation Layer::UI Components",
+  "Presentation Layer::BLoC State Management",
+  "Domain Layer::Use Cases",
+  "Domain Layer::Entities",
+  "Data Layer::Repositories",
+  "Data Layer::Data Sources",
+  "Infrastructure::PostgreSQL",
+  "Infrastructure::Cache",
+  "Infrastructure::Firebase Auth",
+  "Infrastructure::Firebase RTDB",
+  "Infrastructure::Cloud Functions",
+  "Infrastructure::GraphQL API",
+  "Infrastructure::Error Monitoring"
+ ],
+ "entity_nodes": [
+  "Presentation Layer::UI Components",
+  "Presentation Layer::BLoC State Management",
+  "Domain Layer::Use Cases",
+  "Domain Layer::Entities",
+  "Data Layer::Repositories",
+  "Data Layer::Data Sources",
+  "Infrastructure::PostgreSQL",
+  "Infrastructure::Cache",
+  "Infrastructure::Firebase Auth",
+  "Infrastructure::Firebase RTDB",
+  "Infrastructure::Cloud Functions",
+  "Infrastructure::GraphQL API",
+  "Infrastructure::Error Monitoring"
+ ],
+ "grouping_nodes": [
+  "Presentation Layer",
+  "Domain Layer",
+  "Data Layer",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::Cache"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::Cloud Functions"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::Firebase Auth"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::Firebase RTDB"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::GraphQL API"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Infrastructure::PostgreSQL"
+  ],
+  [
+   "Data Layer::Repositories",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Data Layer::Repositories"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::Entities"
+  ],
+  [
+   "Presentation Layer::BLoC State Management",
+   "Domain Layer::Use Cases"
+  ],
+  [
+   "Presentation Layer::BLoC State Management",
+   "Infrastructure::Error Monitoring"
+  ],
+  [
+   "Presentation Layer::UI Components",
+   "Presentation Layer::BLoC State Management"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Presentation Layer": "Presentation Layer",
+  "Domain Layer": "Domain Layer",
+  "Data Layer": "Data Layer",
+  "Infrastructure": "Infrastructure",
+  "Presentation Layer::UI Components": "UI Components",
+  "Presentation Layer::BLoC State Management": "BLoC State Management",
+  "Domain Layer::Use Cases": "Use Cases",
+  "Domain Layer::Entities": "Entities",
+  "Data Layer::Repositories": "Repositories",
+  "Data Layer::Data Sources": "Data Sources",
+  "Infrastructure::PostgreSQL": "PostgreSQL",
+  "Infrastructure::Cache": "Cache",
+  "Infrastructure::Firebase Auth": "Firebase Auth",
+  "Infrastructure::Firebase RTDB": "Firebase RTDB",
+  "Infrastructure::Cloud Functions": "Cloud Functions",
+  "Infrastructure::GraphQL API": "GraphQL API",
+  "Infrastructure::Error Monitoring": "Error Monitoring"
+ },
+ "notes": []
+}

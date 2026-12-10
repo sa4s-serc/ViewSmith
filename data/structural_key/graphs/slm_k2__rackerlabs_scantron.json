@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  "Console server",
+  "PostgreSQL",
+  "Engine server",
+  "NFS file share",
+  "Scantron API client",
+  "Redis job queue",
+  "nmap / masscan",
+  "Users",
+  "Email (Postfix)"
+ ],
+ "entity_nodes": [
+  "Console server",
+  "PostgreSQL",
+  "Engine server",
+  "NFS file share",
+  "Scantron API client",
+  "Redis job queue",
+  "nmap / masscan",
+  "Users",
+  "Email (Postfix)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Console server",
+   "Email (Postfix)"
+  ],
+  [
+   "Console server",
+   "Engine server"
+  ],
+  [
+   "Console server",
+   "PostgreSQL"
+  ],
+  [
+   "Console server",
+   "Redis job queue"
+  ],
+  [
+   "Engine server",
+   "NFS file share"
+  ],
+  [
+   "Engine server",
+   "nmap / masscan"
+  ],
+  [
+   "Scantron API client",
+   "Console server"
+  ],
+  [
+   "Scantron API client",
+   "Email (Postfix)"
+  ],
+  [
+   "Scantron API client",
+   "NFS file share"
+  ],
+  [
+   "Scantron API client",
+   "PostgreSQL"
+  ],
+  [
+   "Scantron API client",
+   "Redis job queue"
+  ],
+  [
+   "Scantron API client",
+   "nmap / masscan"
+  ],
+  [
+   "Users",
+   "Console server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Console server": "Console server",
+  "PostgreSQL": "PostgreSQL",
+  "Engine server": "Engine server",
+  "NFS file share": "NFS file share",
+  "Scantron API client": "Scantron API client",
+  "Redis job queue": "Redis job queue",
+  "nmap / masscan": "nmap / masscan",
+  "Users": "Users",
+  "Email (Postfix)": "Email (Postfix)"
+ },
+ "notes": []
+}

@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "Dashboard Service",
+  "Worker Service",
+  "External Services",
+  "End User",
+  "Dashboard Service::Flask Dashboard",
+  "Dashboard Service::Gunicorn WSGI",
+  "Dashboard Service::MongoDB",
+  "Dashboard Service::ZooKeeper",
+  "Worker Service::Worker Service",
+  "Worker Service::Model Storage",
+  "Worker Service::ZooKeeper",
+  "Worker Service::Celery Worker",
+  "External Services::Docker Container",
+  "External Services::Redis Cache"
+ ],
+ "entity_nodes": [
+  "End User",
+  "Dashboard Service::Flask Dashboard",
+  "Dashboard Service::Gunicorn WSGI",
+  "Dashboard Service::MongoDB",
+  "Dashboard Service::ZooKeeper",
+  "Worker Service::Worker Service",
+  "Worker Service::Model Storage",
+  "Worker Service::ZooKeeper",
+  "Worker Service::Celery Worker",
+  "External Services::Docker Container",
+  "External Services::Redis Cache"
+ ],
+ "grouping_nodes": [
+  "Dashboard Service",
+  "Worker Service",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Dashboard Service::Flask Dashboard",
+   "Dashboard Service::Gunicorn WSGI"
+  ],
+  [
+   "Dashboard Service::Flask Dashboard",
+   "Dashboard Service::MongoDB"
+  ],
+  [
+   "Dashboard Service::Flask Dashboard",
+   "Dashboard Service::ZooKeeper"
+  ],
+  [
+   "Dashboard Service::Flask Dashboard",
+   "Worker Service::Worker Service"
+  ],
+  [
+   "Dashboard Service::MongoDB",
+   "Worker Service::Model Storage"
+  ],
+  [
+   "Dashboard Service::ZooKeeper",
+   "Worker Service::ZooKeeper"
+  ],
+  [
+   "End User",
+   "Dashboard Service::Flask Dashboard"
+  ],
+  [
+   "End User",
+   "Worker Service::Worker Service"
+  ],
+  [
+   "Worker Service::Worker Service",
+   "External Services::Docker Container"
+  ],
+  [
+   "Worker Service::Worker Service",
+   "External Services::Redis Cache"
+  ],
+  [
+   "Worker Service::Worker Service",
+   "Worker Service::Celery Worker"
+  ],
+  [
+   "Worker Service::Worker Service",
+   "Worker Service::Model Storage"
+  ],
+  [
+   "Worker Service::Worker Service",
+   "Worker Service::ZooKeeper"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Dashboard Service": "Dashboard Service",
+  "Worker Service": "Worker Service",
+  "External Services": "External Services",
+  "End User": "End User",
+  "Dashboard Service::Flask Dashboard": "Flask Dashboard",
+  "Dashboard Service::Gunicorn WSGI": "Gunicorn WSGI",
+  "Dashboard Service::MongoDB": "MongoDB",
+  "Dashboard Service::ZooKeeper": "ZooKeeper",
+  "Worker Service::Worker Service": "Worker Service",
+  "Worker Service::Model Storage": "Model Storage",
+  "Worker Service::ZooKeeper": "ZooKeeper",
+  "Worker Service::Celery Worker": "Celery Worker",
+  "External Services::Docker Container": "Docker Container",
+  "External Services::Redis Cache": "Redis Cache"
+ },
+ "notes": []
+}

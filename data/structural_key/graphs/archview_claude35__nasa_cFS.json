@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Core System Components",
+  "Lab Applications",
+  "CI/CD & Quality",
+  "Core System Components::Core Flight Executive (cFE) Microkernel Architecture",
+  "Core System Components::OS Abstraction Layer (OSAL)",
+  "Core System Components::Platform Support Package (PSP)",
+  "Lab Applications::Event Services",
+  "Lab Applications::Command Services",
+  "Lab Applications::Telemetry Services",
+  "Lab Applications::Time Services",
+  "CI/CD & Quality::Static Analysis CodeQL/MISRA",
+  "CI/CD & Quality::Testing Unit/Functional",
+  "CI/CD & Quality::Build System CMake"
+ ],
+ "entity_nodes": [
+  "Core System Components::Core Flight Executive (cFE) Microkernel Architecture",
+  "Core System Components::OS Abstraction Layer (OSAL)",
+  "Core System Components::Platform Support Package (PSP)",
+  "Lab Applications::Event Services",
+  "Lab Applications::Command Services",
+  "Lab Applications::Telemetry Services",
+  "Lab Applications::Time Services",
+  "CI/CD & Quality::Static Analysis CodeQL/MISRA",
+  "CI/CD & Quality::Testing Unit/Functional",
+  "CI/CD & Quality::Build System CMake"
+ ],
+ "grouping_nodes": [
+  "Core System Components",
+  "Lab Applications",
+  "CI/CD & Quality"
+ ],
+ "edges": [
+  [
+   "CI/CD & Quality::Static Analysis CodeQL/MISRA",
+   "CI/CD & Quality::Testing Unit/Functional"
+  ],
+  [
+   "CI/CD & Quality::Testing Unit/Functional",
+   "CI/CD & Quality::Build System CMake"
+  ],
+  [
+   "Core System Components::Core Flight Executive (cFE) Microkernel Architecture",
+   "Core System Components::OS Abstraction Layer (OSAL)"
+  ],
+  [
+   "Core System Components::OS Abstraction Layer (OSAL)",
+   "Core System Components::Platform Support Package (PSP)"
+  ],
+  [
+   "Lab Applications::Command Services",
+   "Core System Components::Core Flight Executive (cFE) Microkernel Architecture"
+  ],
+  [
+   "Lab Applications::Event Services",
+   "Core System Components::Core Flight Executive (cFE) Microkernel Architecture"
+  ],
+  [
+   "Lab Applications::Telemetry Services",
+   "Core System Components::Core Flight Executive (cFE) Microkernel Architecture"
+  ],
+  [
+   "Lab Applications::Time Services",
+   "Core System Components::Core Flight Executive (cFE) Microkernel Architecture"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core System Components": "Core System Components",
+  "Lab Applications": "Lab Applications",
+  "CI/CD & Quality": "CI/CD & Quality",
+  "Core System Components::Core Flight Executive (cFE) Microkernel Architecture": "Core Flight Executive (cFE) Microkernel Architecture",
+  "Core System Components::OS Abstraction Layer (OSAL)": "OS Abstraction Layer (OSAL)",
+  "Core System Components::Platform Support Package (PSP)": "Platform Support Package (PSP)",
+  "Lab Applications::Event Services": "Event Services",
+  "Lab Applications::Command Services": "Command Services",
+  "Lab Applications::Telemetry Services": "Telemetry Services",
+  "Lab Applications::Time Services": "Time Services",
+  "CI/CD & Quality::Static Analysis CodeQL/MISRA": "Static Analysis CodeQL/MISRA",
+  "CI/CD & Quality::Testing Unit/Functional": "Testing Unit/Functional",
+  "CI/CD & Quality::Build System CMake": "Build System CMake"
+ },
+ "notes": []
+}

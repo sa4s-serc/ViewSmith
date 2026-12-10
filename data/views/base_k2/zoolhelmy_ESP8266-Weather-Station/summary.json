@@ -1,0 +1,34 @@
+{
+ "summary": "# ESP8266-Weather-Station Repository — Technical Report\n\n## Overview\nThis repository documents a fully operational DIY weather station centered on an **ESP8266 (NodeMCU)** microcontroller, deployed in a Bangalore, India home environment. The system integrates embedded firmware, an **OpenWRT router** statistics pipeline, and **ThingSpeak** cloud connectivity, providing a reusable template for low-cost IoT environmental monitoring.\n\n---\n\n## Sensor Suite\nFive sensors feed data from a single ESP8266 (80KB RAM):\n\n| Sensor | Interface | Measured Quantity |\n|---|---|---|\n| DHT22 (D8) | Digital | Temperature (primary) & humidity |\n| BMP180 (I²C) | I²C | Secondary temperature, pressure, altitude |\n| ML8511 (A0) | Analog | UVA/UVB radiation + DUV index |\n| MQ135 (A0) | Analog | Gas/VOC detection (CO₂, NH₃, S, C₆H₆) |\n| KY-037 (A0) | Analog | Sound/noise level |\n\n**Design constraint:** ESP8266 provides only one analog pin (A0). The MQ135 and KY-037 were prioritized over analog multiplexing for a later version, with analog noise and VOC publishing currently **commented out** in firmware.\n\n---\n\n## Communication & Publishing\n- **MQTT** publishes to two destinations simultaneously:\n  - OpenWRT local Mosquitto broker (`192.168.2.1:1883`)\n  - ThingSpeak cloud IoT channel (API key placeholder)\n- **HTTP web server** (port 80, no authentication) serves an ad-hoc HTML readings page\n- **NTP time sync** via `time.google.com` with GMT+5.5 timezone conversion\n- **LED heartbeat** — 5000ms double-blink pattern\n- **Publish interval:** 30 seconds for both MQTT destinations\n\n**Published topics:** `weather/temperature`, `weather/temperature2`, `weather/feelslike`, `weather/humid`, `weather/uv`, `weather/duv`, `weather/press`, `weather/presssea`, `weather/alt`, `weather/altreal` (noise/VOC disabled).\n\n---\n\n## Repository Structure\n\n| File | Role |\n|---|---|\n| `firmware/ESP8266-Weather-Station.ino` | Core firmware — WiFi/HTTP/NTP/MQTT setup, sensor reading, publishing, HTML generation |\n| `data/*.txt` | Sample sensor snapshots (e.g., 20.80°C, 84.80% humidity, 0.69 UV) |\n| `scripts/etc/collectd/mosquitto-subscribe.sh` | Collects MQTT messages via `mosquitto_sub` into `/etc/collectd/data/*.txt` |\n| `scripts/etc/collectd/collectd-rrdtool-publish.sh` | Converts saved values to RRDTool via `PUTVAL`; resets files each cycle |\n| `scripts/etc/collectd/rrdtool-graph-github.sh` | Generates graphs; pushes PNGs to GitHub on daily cron |\n| `scripts/etc/init.d/mosquitto-subscribe` | OpenWRT initscript for the subscriber service |\n| `scripts/www/luci-static/resources/statistics/rrdtool/definitions/exec.js` | LuCI dashboard graph definitions (temp, humidity, UV, DUV, pressure, altitude) |\n| `images/` | Generated daily graphs and photos linked in README |\n\n---\n\n## Architecture: Three-Tier Data Pipeline\n```\n[ESP8266] →(MQTT)→ [OpenWRT Router: mosquitto_sub collector] → files\n                                            →(PUTVAL)→ RRDTool .rrd\n                                            ├──→ LuCI dashboard (exec.js)\n                                            └──→ rrdtool-graph → GitHub (daily cron)\n```\nThis design **isolates the ESP8266** from network infrastructure — the router's LuCI interface provides independent local monitoring without cloud dependency, while ThingSpeak offers remote tracking. Dual MQTT publishing creates redundancy, though only one can operate at a time on a single ESP8266.\n\n---\n\n## Firmware Patterns\n1. **Lightweight MVC** — data acquisition (getters), transport (publishers), presentation (SendHTML)\n2. **Ordered singleton initialization:** WiFi → HTTP → NTP → Mosquitto MQTT → ThingSpeak MQTT → sensors\n3. **Non-blocking 30-second polling** via `millis()`-based intervals\n4. **Retry-with-backoff** reconnect for Mosquitto (`ESP8266-<hex>` random client IDs)\n5. **Template HTML** built via string concatenation\n\n---\n\n## Critical Issues & Code Smells\n1. **Buffer overflow (critical):** `char PublishTopicArr[PublishTopic.length()];` lacks `+1` for null terminator, yet `toCharArray(..., length+1)` writes 32+ bytes to a 32-byte array → heap corruption. Must be `PublishTopicArr[PublishTopic.length() + 1]` before hardware deployment.\n2. **Memory fragility on ESP8266 (80KB):** `SendHTML` receives 13 `String` arguments, each re-allocated, plus a long HTML buffer — risks heap fragmentation.\n3. **Uninitialized analog reads:** `getNoise()`/`getVOC()` read the A0 pin while publishing is commented out → garbage values in the web page.\n4. **Dead data:** `press*.txt`, `alt*.txt` sample files read as 0.00 (ThingSpeak only writes fields 1–6); humidity and UV calibration factor (0.005901288) is hardcoded from a local weather channel.\n5. **Hardcoded credentials:** `ssid`, `password = \"xxxxx\"`, broker IP, ThingSpeak key require editing.\n6. **Base64 favicon embedded** in HTML template — bloats the .ino with binary data.\n7. **DHT22 double-read:** `readTemperature()` called twice per cycle.\n\n---\n\n## Security Considerations\n- Plain-text MQTT (no TLS) to a private `192.168.2.1` LAN broker — acceptable for LAN scope\n- **HTTP server on port 80 with no authentication** — any LAN device can read all sensor data\n- WiFi credentials are hardcoded (typical for LAN IoT)\n\n---\n\n## Summary\nThe repository is a **complete, operational IoT weather station** whose standout value lies in its cleanly separated **data pipeline architecture** (MQTT → file staging → RRDTool → LuCI/GitHub graphs), documented end-to-end and independent of cloud services. For reuse, port the OpenWRT collection layer first, and **fix the Mosquitto buffer overflow before flashing any firmware**.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 19758,
+ "completion_tokens": 3440,
+ "calls": 2,
+ "seconds": 5730.239,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

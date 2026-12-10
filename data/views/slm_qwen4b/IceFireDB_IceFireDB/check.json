@@ -1,0 +1,24 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 7,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": false
+ },
+ "fixes": [
+  "drop PubSub Subsystem: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (11 arrows for 7 nodes): dropped 'P2P Network Subsystem' -imports-> 'Data Access & Storage Layer'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'P2P Network Subsystem' -imports-> 'Coordination & Logic Layer'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Presentation & API Layer' -imports-> 'P2P Network Subsystem'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Data Access & Storage Layer' -uses-> 'External Data Store: Object Storage'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'P2P Network Subsystem' -uses-> 'External Data Store: Object Storage'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Presentation & API Layer' -uses-> 'IPFS Decentralized Storage'",
+  "V2 budget (11 arrows for 7 nodes): dropped 'Coordination & Logic Layer' -uses-> 'IPFS Decentralized Storage'"
+ ]
+}

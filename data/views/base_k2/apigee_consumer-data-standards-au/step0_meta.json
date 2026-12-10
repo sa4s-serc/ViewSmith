@@ -1,0 +1,72 @@
+{
+ "key": "apigee_consumer-data-standards-au",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 8,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 8 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 9,
+ "summary_seconds": 29457.268,
+ "summary_prompt_tokens": 334704,
+ "summary_completion_tokens": 19913,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 15948.232,
+ "codegen_prompt_tokens": 66270,
+ "codegen_completion_tokens": 3658,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_1.py\", line 8, in <module>\n    from diagrams.onprem.analytics import Grafana\nImportError: cannot import name 'Grafana' from 'diagrams.onprem.analytics' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/analytics.py)\n",
+   "prompt_tokens": 21171,
+   "completion_tokens": 1134,
+   "seconds": 7734.94
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_2.py\", line 12, in <module>\n    from diagrams.aws.general import S3\nImportError: cannot import name 'S3' from 'diagrams.aws.general' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/general.py)\n",
+   "prompt_tokens": 22469,
+   "completion_tokens": 1300,
+   "seconds": 4663.588
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/apigee_consumer-data-standards-au/attempt_3.py\", line 14, in <module>\n    from diagrams.cloud import Cloud\nModuleNotFoundError: No module named 'diagrams.cloud'\n",
+   "prompt_tokens": 22630,
+   "completion_tokens": 1224,
+   "seconds": 3549.704
+  }
+ ]
+}

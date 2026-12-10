@@ -1,0 +1,137 @@
+{
+ "nodes": [
+  "Web Interface",
+  "API Layer",
+  "Queue Management",
+  "Real-time Communication",
+  "Download Services",
+  "Storage",
+  "Scheduling",
+  "User",
+  "Web Interface::Bottle Web Server",
+  "Web Interface::Authentication",
+  "Web Interface::HTML Templates",
+  "Web Interface::Static Files",
+  "API Layer::REST API",
+  "Queue Management::Download Queue",
+  "Queue Management::Download Worker",
+  "Real-time Communication::WebSocket Server",
+  "Download Services::yt-dlp",
+  "Download Services::youtube-dl",
+  "Storage::Download Folder",
+  "Storage::Auth.json",
+  "Scheduling::Update Scheduler"
+ ],
+ "entity_nodes": [
+  "User",
+  "Web Interface::Bottle Web Server",
+  "Web Interface::Authentication",
+  "Web Interface::HTML Templates",
+  "Web Interface::Static Files",
+  "API Layer::REST API",
+  "Queue Management::Download Queue",
+  "Queue Management::Download Worker",
+  "Real-time Communication::WebSocket Server",
+  "Download Services::yt-dlp",
+  "Download Services::youtube-dl",
+  "Storage::Download Folder",
+  "Storage::Auth.json",
+  "Scheduling::Update Scheduler"
+ ],
+ "grouping_nodes": [
+  "Web Interface",
+  "API Layer",
+  "Queue Management",
+  "Real-time Communication",
+  "Download Services",
+  "Storage",
+  "Scheduling"
+ ],
+ "edges": [
+  [
+   "API Layer::REST API",
+   "Queue Management::Download Queue"
+  ],
+  [
+   "Queue Management::Download Queue",
+   "Queue Management::Download Worker"
+  ],
+  [
+   "Queue Management::Download Worker",
+   "Download Services::youtube-dl"
+  ],
+  [
+   "Queue Management::Download Worker",
+   "Download Services::yt-dlp"
+  ],
+  [
+   "Queue Management::Download Worker",
+   "Storage::Download Folder"
+  ],
+  [
+   "Real-time Communication::WebSocket Server",
+   "User"
+  ],
+  [
+   "Scheduling::Update Scheduler",
+   "Download Services::youtube-dl"
+  ],
+  [
+   "Scheduling::Update Scheduler",
+   "Download Services::yt-dlp"
+  ],
+  [
+   "User",
+   "API Layer::REST API"
+  ],
+  [
+   "User",
+   "Web Interface::Bottle Web Server"
+  ],
+  [
+   "Web Interface::Authentication",
+   "Storage::Auth.json"
+  ],
+  [
+   "Web Interface::Bottle Web Server",
+   "Real-time Communication::WebSocket Server"
+  ],
+  [
+   "Web Interface::Bottle Web Server",
+   "Web Interface::Authentication"
+  ],
+  [
+   "Web Interface::Bottle Web Server",
+   "Web Interface::HTML Templates"
+  ],
+  [
+   "Web Interface::Bottle Web Server",
+   "Web Interface::Static Files"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Web Interface": "Web Interface",
+  "API Layer": "API Layer",
+  "Queue Management": "Queue Management",
+  "Real-time Communication": "Real-time Communication",
+  "Download Services": "Download Services",
+  "Storage": "Storage",
+  "Scheduling": "Scheduling",
+  "User": "User",
+  "Web Interface::Bottle Web Server": "Bottle Web Server",
+  "Web Interface::Authentication": "Authentication",
+  "Web Interface::HTML Templates": "HTML Templates",
+  "Web Interface::Static Files": "Static Files",
+  "API Layer::REST API": "REST API",
+  "Queue Management::Download Queue": "Download Queue",
+  "Queue Management::Download Worker": "Download Worker",
+  "Real-time Communication::WebSocket Server": "WebSocket Server",
+  "Download Services::yt-dlp": "yt-dlp",
+  "Download Services::youtube-dl": "youtube-dl",
+  "Storage::Download Folder": "Download Folder",
+  "Storage::Auth.json": "Auth.json",
+  "Scheduling::Update Scheduler": "Update Scheduler"
+ },
+ "notes": []
+}

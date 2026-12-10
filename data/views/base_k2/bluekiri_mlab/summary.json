@@ -1,0 +1,36 @@
+{
+ "summary": "# bluekiri_mlab Repository — Consolidated Analysis Report\n\n## Overview\n\n`bluekiri_mlab` (V5, 2018) is an early-stage **ML model management and serving platform** built by Bluekiri's BigData Team. It pairs a **dashboard** (Flask + Swagger UI web UI) with **worker** services (Falcon/gunicorn REST API serving pickled ML models), coordinated through **Apache ZooKeeper** for worker registration/model activation and **MongoDB** as the shared persistence layer. Distributed via `docker-compose.yml` (3 ZooKeeper replicas, MongoDB, dashboard, worker, nginx proxy).\n\n### License & Stack\n- **GNU AGPLv3** with OpenSSL linking exception (copyleft compliance required)\n- Python 3.5-era pinned deps (Flask 0.12, mongoengine 0.14, kazoo, Falcon, Flask-Security, dill)\n- Frontend: React 15.6.2, webpack-bundled, vendored third-party assets (no npm at deploy time)\n\n---\n\n## System Architecture\n\n### Two-Service Design\n\n| Component | Stack | Role |\n|-----------|-------|------|\n| **dashboard/** | Flask + Flask-Admin | Web UI, model CRUD, worker orchestration, model activation/deactivation, A/B testing |\n| **worker/** | Falcon + gunicorn | Serves pickled ML models via REST; watches model changes via ZooKeeper |\n| **ZooKeeper** | — | Worker registry (`/mlab/workers/<host>/model`), heartbeat `/up` nodes, model-change fanout |\n| **MongoDB** | mongoengine | Users/roles, tokens, models, logs, messages, workers |\n| **nginx** | — | Reverse proxy for dashboard and worker static assets |\n\n### Worker Lifecycle & Model Serving\n1. Worker boots; creates ephemeral ZooKeeper `/up` node; gunicorn `on_starting` waits for it before registering.\n2. Workers register with host IP, instance count; dashboard's `WorkersListenerEventImp` tracks availability/up-down.\n3. `ModelRepositoryImp` (singleton) holds current model; on ZooKeeper `DataWatch` fire (`ModelChangeListenerImp`), all workers receive the model ID, switch models, and write state back.\n4. Incoming inference hits `/api/mlmodel`; if no model loaded, errors are logged to MongoDB and sent via SMTP (`SendMailImp`) to relevant users/topics.\n5. Models serialized with `dill` (`bin/picklelize_model/model.p`).\n\n---\n\n## Dashboard Architecture (Clean / Hexagonal)\n\n```\ndomain/  (entities, repository interfaces, interactor interfaces)\napplication/  (concrete repositories/interactors — Mongo/ZK/LDAP implementations)\n```\n\n- **Repository pattern**: every concern gets a dedicated `*_imp` implementation (models, workers, logs, messages, LDAP, MongoSecurity).\n- **DI wiring** in `dashboard/app.py`: concrete implementations injected into interactors (orchestration, messaging, user privileges).\n- **Flask-Admin CRUD** views (home, models, users/roles, API tokens, publisher, messages, logs) with a **metaclass `ViewSecurityListeners`** that dynamically gates views by `cls.has_<role>_role()` using `exec`.\n- **REST API**: `POST /api/mlmodel` for uploads with bearer-token verification against MongoDB `Token` collection.\n- **Time-based model timeline** (vis.js) rendering model events (\"new model\", \"activate\") from MongoDB logs.\n\n---\n\n## Frontend Assets (Vendored)\n\nMultiple large **minified webpack bundles** ship in the repo — these are pre-built third-party/vendor code, not hand-written project logic:\n\n| Bundle | Location | Contents |\n|--------|----------|----------|\n| **Swagger UI** (`swagger-ui.js`, `swagger-ui-bundle.js`, standalone preset + CSS + source maps) | `worker/src/worker/static/swagger/` | Full OAS2/OAS3 doc viewer: request/response preview, Try It Out, OAuth2/API key/basic auth flows, models, errors, online validator badge; serves `swagger.yaml` (health check + `GET /mlmodel`) |\n| **React/Redux dashboard JS** (`dashboard/static/mlab/js`) | `dashboard/` | vis.js timeline + graph + hammer.js gesture layer; Publisher CRUD via AJAX (`publisherview.js`); AdminLTE 2.3.8; vis-network; Markdown/CommonMark renderers; `json-patch-duplex` (RFC 6902); lodash, moment, js-yaml, sanitize-html, autolinkify, prop-types, redux-toolkit |\n| **CommonMark + cheerio + acorn/JSX parser + browser helpers** | `dashboard/` frontend | Markdown→HTML/XML with XSS mitigation (`HtmlRenderer` blocks `javascript:`/`vbscript:`/`file:` URLs) |\n\nKey integrations: `publisherview.js` performs model/worker/group management via query-parameter AJAX against worker routes (e.g., `/worker`, `/groups`, `change_model`), then follows `data[\"go\"]` redirects. `home.js` transforms MongoDB log events (`ts.$date`, `model_name`) into vis.js timeline datasets. A hardcoded `zookeper` (typo) key in `base.js`'s `/dashboard/info` response is preserved in the backend contract.\n\n---\n\n## Notable Observations\n\n1. **Partial/stub implementations** indicate an unfinished framework: e.g., `WorkersListenerEventImp`, `UsersPrivilegesImp.can_change_models` (always returns `True`, real logic commented out), and various `NotImplementedError` repository stubs. Some commented-out bulk methods (`get_all_workers()`).\n2. **Known bugs/codename smells**: Flask-Security `get_user()` misuse in `_send_welcome_message`; misspellings (`DummyModelController`, `unpeckilizing`, `model_error`/`modal_load`); typo `zookeper` in the dashboard info contract.\n3. **Security posture**: `SECRET_KEY` weak default (`12345678901`); LDAP password env vars; secrets injected via env in compose; AGPLv3 obligations for network-interacting derivatives.\n4. **Test infrastructure**: unit tests exist for `mongo_repository.get_concat_mongo_uri` (trailing-slash and query-param edge cases); tox configured for Python 3.5; test dirs pruned via MANIFEST.in.\n5. **Docker deployment**: Alpine-based worker container (gunicorn entrypoint, `WORKER_INSTANCES` for GIL-based process scaling); three-tier nginx routing (`client → nginx → worker:9090 → gunicorn`); mongo init scripts for schema seeding.\n\n**Bottom line**: a production-ready-looking but early-stage, partially stubbed ML model management platform — clean-architecture Python services with a heavy vendored frontend (Swagger UI + React dashboard) and ZooKeeper/MongoDB coordination, licensed AGPLv3.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 29,
+ "adapted": [
+  "3 chunks of 50000 words split into 29 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 1073271,
+ "completion_tokens": 37070,
+ "calls": 30,
+ "seconds": 29306.262,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

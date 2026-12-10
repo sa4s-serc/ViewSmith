@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "Plugin-based Manipulators",
+  "CLI Entry Point (src/index.ts) Parses arguments & initiates upgrade",
+  "Runner (src/runner.ts) Orchestrates upgrade process",
+  "Parser (src/parser.ts) Parses TypeScript project",
+  "Error Detector (src/error_detectors/*.ts) Detects compiler errors",
+  "Manipulator (src/manipulators/*.ts) Applies code fixes",
+  "Emitter (src/emitters/*.ts) Writes modified code",
+  "Logger (src/loggers/*.ts) Handles message output",
+  "Types (src/types.ts) Shared types & interfaces",
+  "Utilities (src/util/*.ts) Shared helper functions",
+  "Plugin-based Manipulators::NoImplicitReturns Manipulator",
+  "Plugin-based Manipulators::StrictNullChecks Manipulator",
+  "Plugin-based Manipulators::NoImplicitAny Manipulator"
+ ],
+ "entity_nodes": [
+  "CLI Entry Point (src/index.ts) Parses arguments & initiates upgrade",
+  "Runner (src/runner.ts) Orchestrates upgrade process",
+  "Parser (src/parser.ts) Parses TypeScript project",
+  "Error Detector (src/error_detectors/*.ts) Detects compiler errors",
+  "Manipulator (src/manipulators/*.ts) Applies code fixes",
+  "Emitter (src/emitters/*.ts) Writes modified code",
+  "Logger (src/loggers/*.ts) Handles message output",
+  "Types (src/types.ts) Shared types & interfaces",
+  "Utilities (src/util/*.ts) Shared helper functions",
+  "Plugin-based Manipulators::NoImplicitReturns Manipulator",
+  "Plugin-based Manipulators::StrictNullChecks Manipulator",
+  "Plugin-based Manipulators::NoImplicitAny Manipulator"
+ ],
+ "grouping_nodes": [
+  "Plugin-based Manipulators"
+ ],
+ "edges": [
+  [
+   "CLI Entry Point (src/index.ts) Parses arguments & initiates upgrade",
+   "Runner (src/runner.ts) Orchestrates upgrade process"
+  ],
+  [
+   "Emitter (src/emitters/*.ts) Writes modified code",
+   "Types (src/types.ts) Shared types & interfaces"
+  ],
+  [
+   "Error Detector (src/error_detectors/*.ts) Detects compiler errors",
+   "Types (src/types.ts) Shared types & interfaces"
+  ],
+  [
+   "Error Detector (src/error_detectors/*.ts) Detects compiler errors",
+   "Utilities (src/util/*.ts) Shared helper functions"
+  ],
+  [
+   "Logger (src/loggers/*.ts) Handles message output",
+   "Types (src/types.ts) Shared types & interfaces"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts) Applies code fixes",
+   "Plugin-based Manipulators::NoImplicitAny Manipulator"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts) Applies code fixes",
+   "Plugin-based Manipulators::NoImplicitReturns Manipulator"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts) Applies code fixes",
+   "Plugin-based Manipulators::StrictNullChecks Manipulator"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts) Applies code fixes",
+   "Types (src/types.ts) Shared types & interfaces"
+  ],
+  [
+   "Manipulator (src/manipulators/*.ts) Applies code fixes",
+   "Utilities (src/util/*.ts) Shared helper functions"
+  ],
+  [
+   "Parser (src/parser.ts) Parses TypeScript project",
+   "Types (src/types.ts) Shared types & interfaces"
+  ],
+  [
+   "Parser (src/parser.ts) Parses TypeScript project",
+   "Utilities (src/util/*.ts) Shared helper functions"
+  ],
+  [
+   "Runner (src/runner.ts) Orchestrates upgrade process",
+   "Emitter (src/emitters/*.ts) Writes modified code"
+  ],
+  [
+   "Runner (src/runner.ts) Orchestrates upgrade process",
+   "Error Detector (src/error_detectors/*.ts) Detects compiler errors"
+  ],
+  [
+   "Runner (src/runner.ts) Orchestrates upgrade process",
+   "Logger (src/loggers/*.ts) Handles message output"
+  ],
+  [
+   "Runner (src/runner.ts) Orchestrates upgrade process",
+   "Manipulator (src/manipulators/*.ts) Applies code fixes"
+  ],
+  [
+   "Runner (src/runner.ts) Orchestrates upgrade process",
+   "Parser (src/parser.ts) Parses TypeScript project"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Plugin-based Manipulators": "Plugin-based Manipulators",
+  "CLI Entry Point (src/index.ts) Parses arguments & initiates upgrade": "CLI Entry Point (src/index.ts) Parses arguments & initiates upgrade",
+  "Runner (src/runner.ts) Orchestrates upgrade process": "Runner (src/runner.ts) Orchestrates upgrade process",
+  "Parser (src/parser.ts) Parses TypeScript project": "Parser (src/parser.ts) Parses TypeScript project",
+  "Error Detector (src/error_detectors/*.ts) Detects compiler errors": "Error Detector (src/error_detectors/*.ts) Detects compiler errors",
+  "Manipulator (src/manipulators/*.ts) Applies code fixes": "Manipulator (src/manipulators/*.ts) Applies code fixes",
+  "Emitter (src/emitters/*.ts) Writes modified code": "Emitter (src/emitters/*.ts) Writes modified code",
+  "Logger (src/loggers/*.ts) Handles message output": "Logger (src/loggers/*.ts) Handles message output",
+  "Types (src/types.ts) Shared types & interfaces": "Types (src/types.ts) Shared types & interfaces",
+  "Utilities (src/util/*.ts) Shared helper functions": "Utilities (src/util/*.ts) Shared helper functions",
+  "Plugin-based Manipulators::NoImplicitReturns Manipulator": "NoImplicitReturns Manipulator",
+  "Plugin-based Manipulators::StrictNullChecks Manipulator": "StrictNullChecks Manipulator",
+  "Plugin-based Manipulators::NoImplicitAny Manipulator": "NoImplicitAny Manipulator"
+ },
+ "notes": []
+}

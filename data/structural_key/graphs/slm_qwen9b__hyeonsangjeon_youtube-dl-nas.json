@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "YouTube-DL-NAS Queue Server",
+  "YouTube-DL-NAS Queue Server::Security Gateway",
+  "YouTube-DL-NAS Queue Server::Download Metadata Store",
+  "YouTube-DL-NAS Queue Server::WebSocket Gateway",
+  "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+  "yt-dlp Download Engine",
+  "External User / Client"
+ ],
+ "entity_nodes": [
+  "YouTube-DL-NAS Queue Server::Security Gateway",
+  "YouTube-DL-NAS Queue Server::Download Metadata Store",
+  "YouTube-DL-NAS Queue Server::WebSocket Gateway",
+  "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+  "yt-dlp Download Engine",
+  "External User / Client"
+ ],
+ "grouping_nodes": [
+  "YouTube-DL-NAS Queue Server"
+ ],
+ "edges": [
+  [
+   "External User / Client",
+   "YouTube-DL-NAS Queue Server::Security Gateway"
+  ],
+  [
+   "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+   "YouTube-DL-NAS Queue Server::Download Metadata Store"
+  ],
+  [
+   "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+   "YouTube-DL-NAS Queue Server::WebSocket Gateway"
+  ],
+  [
+   "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)",
+   "yt-dlp Download Engine"
+  ],
+  [
+   "YouTube-DL-NAS Queue Server::Security Gateway",
+   "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "YouTube-DL-NAS Queue Server": "YouTube-DL-NAS Queue Server",
+  "YouTube-DL-NAS Queue Server::Security Gateway": "Security Gateway",
+  "YouTube-DL-NAS Queue Server::Download Metadata Store": "Download Metadata Store",
+  "YouTube-DL-NAS Queue Server::WebSocket Gateway": "WebSocket Gateway",
+  "YouTube-DL-NAS Queue Server::Python Web Server (Bottle)": "Python Web Server (Bottle)",
+  "yt-dlp Download Engine": "yt-dlp Download Engine",
+  "External User / Client": "External User / Client"
+ },
+ "notes": []
+}

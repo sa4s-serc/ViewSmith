@@ -1,0 +1,72 @@
+{
+ "key": "serverdevcamp_camp4_quadcore",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 6,
+ "summary_chunks": 60,
+ "summary_adapted": [
+  "6 chunks of 50000 words split into 60 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 61,
+ "summary_seconds": 39747.368,
+ "summary_prompt_tokens": 2013493,
+ "summary_completion_tokens": 58058,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 9324.743,
+ "codegen_prompt_tokens": 61965,
+ "codegen_completion_tokens": 1918,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_1.py\", line 160, in <module>\n    legend.node(\"legend_client\", \"Client\", fillcolor=COLOR_CLIENT)\n    ^^^^^^^^^^^\nAttributeError: '_GeneratorContextManager' object has no attribute 'node'\n",
+   "prompt_tokens": 19945,
+   "completion_tokens": 1862,
+   "seconds": 4426.396
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_2.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 21945,
+   "completion_tokens": 26,
+   "seconds": 2662.431
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_3.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20075,
+   "completion_tokens": 30,
+   "seconds": 2235.916
+  }
+ ]
+}

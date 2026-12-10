@@ -1,0 +1,126 @@
+{
+ "nodes": [
+  "host",
+  "cloud",
+  "layer",
+  "host::Next.js",
+  "host::User",
+  "cloud::AWS SNS",
+  "cloud::GraphQL",
+  "cloud::CDKStackCode",
+  "cloud::DynamoDB",
+  "cloud::AWS Lambda",
+  "cloud::Vercel",
+  "cloud::AWS IAM",
+  "cloud::CDKTest",
+  "cloud::npm",
+  "cloud::TypeScript",
+  "layer::AppPages"
+ ],
+ "entity_nodes": [
+  "host::Next.js",
+  "host::User",
+  "cloud::AWS SNS",
+  "cloud::GraphQL",
+  "cloud::CDKStackCode",
+  "cloud::DynamoDB",
+  "cloud::AWS Lambda",
+  "cloud::Vercel",
+  "cloud::AWS IAM",
+  "cloud::CDKTest",
+  "cloud::npm",
+  "cloud::TypeScript",
+  "layer::AppPages"
+ ],
+ "grouping_nodes": [
+  "host",
+  "cloud",
+  "layer"
+ ],
+ "edges": [
+  [
+   "cloud::AWS Lambda",
+   "cloud::DynamoDB"
+  ],
+  [
+   "cloud::AWS SNS",
+   "cloud::GraphQL"
+  ],
+  [
+   "cloud::CDKStackCode",
+   "cloud::AWS IAM"
+  ],
+  [
+   "cloud::CDKStackCode",
+   "cloud::AWS SNS"
+  ],
+  [
+   "cloud::CDKStackCode",
+   "cloud::CDKTest"
+  ],
+  [
+   "cloud::CDKStackCode",
+   "cloud::DynamoDB"
+  ],
+  [
+   "cloud::CDKStackCode",
+   "cloud::TypeScript"
+  ],
+  [
+   "cloud::GraphQL",
+   "cloud::AWS Lambda"
+  ],
+  [
+   "cloud::GraphQL",
+   "cloud::AWS SNS"
+  ],
+  [
+   "cloud::GraphQL",
+   "cloud::DynamoDB"
+  ],
+  [
+   "host::Next.js",
+   "cloud::TypeScript"
+  ],
+  [
+   "host::Next.js",
+   "cloud::Vercel"
+  ],
+  [
+   "host::Next.js",
+   "cloud::npm"
+  ],
+  [
+   "host::Next.js",
+   "layer::AppPages"
+  ],
+  [
+   "host::User",
+   "host::Next.js"
+  ],
+  [
+   "layer::AppPages",
+   "cloud::GraphQL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "cloud": "cloud",
+  "layer": "layer",
+  "host::Next.js": "Next.js",
+  "host::User": "User",
+  "cloud::AWS SNS": "AWS SNS",
+  "cloud::GraphQL": "GraphQL",
+  "cloud::CDKStackCode": "CDKStackCode",
+  "cloud::DynamoDB": "DynamoDB",
+  "cloud::AWS Lambda": "AWS Lambda",
+  "cloud::Vercel": "Vercel",
+  "cloud::AWS IAM": "AWS IAM",
+  "cloud::CDKTest": "CDKTest",
+  "cloud::npm": "npm",
+  "cloud::TypeScript": "TypeScript",
+  "layer::AppPages": "AppPages"
+ },
+ "notes": []
+}

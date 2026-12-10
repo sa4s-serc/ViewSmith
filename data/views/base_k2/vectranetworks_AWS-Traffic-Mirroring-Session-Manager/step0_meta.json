@@ -1,0 +1,70 @@
+{
+ "key": "vectranetworks_AWS-Traffic-Mirroring-Session-Manager",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5434.586,
+ "summary_prompt_tokens": 16167,
+ "summary_completion_tokens": 2568,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4828.021,
+ "codegen_prompt_tokens": 60939,
+ "codegen_completion_tokens": 6382,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_1.py\", line 231\n    ```\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19112,
+   "completion_tokens": 3881,
+   "seconds": 3568.936
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_2.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22547,
+   "completion_tokens": 58,
+   "seconds": 364.388
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/vectranetworks_AWS-Traffic-Mirroring-Session-Manager/attempt_3.py\", line 47, in <module>\n    tap_edge = dot.edge(tap, models_pkg, label=\"delegates to\", color=\"#2563eb\", penwidth=\"2\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/_tools.py\", line 171, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/dot.py\", line 232, in edge\n    tail_name = self._quote_edge(tail_name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/graphviz/quoting.py\", line 105, in quote_edge\n    node, _, rest = identifier.partition(':')\n                    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'partition'\n",
+   "prompt_tokens": 19280,
+   "completion_tokens": 2443,
+   "seconds": 894.697
+  }
+ ]
+}

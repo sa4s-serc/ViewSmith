@@ -1,0 +1,102 @@
+{
+ "nodes": [
+  "Scanning Engines",
+  "Console (Web Front-end)",
+  "REST API (Django REST Framework)",
+  "Scan Scheduler (django-recurrence)",
+  "Redis Queue",
+  "Database",
+  "NFS Storage",
+  "Scanning Engines::Engine 1",
+  "Scanning Engines::Engine 2",
+  "Scanning Engines::Engine 3",
+  "Scan Results Processor",
+  "Big Data Analytics"
+ ],
+ "entity_nodes": [
+  "Console (Web Front-end)",
+  "REST API (Django REST Framework)",
+  "Scan Scheduler (django-recurrence)",
+  "Redis Queue",
+  "Database",
+  "NFS Storage",
+  "Scanning Engines::Engine 1",
+  "Scanning Engines::Engine 2",
+  "Scanning Engines::Engine 3",
+  "Scan Results Processor",
+  "Big Data Analytics"
+ ],
+ "grouping_nodes": [
+  "Scanning Engines"
+ ],
+ "edges": [
+  [
+   "Console (Web Front-end)",
+   "REST API (Django REST Framework)"
+  ],
+  [
+   "NFS Storage",
+   "Scan Results Processor"
+  ],
+  [
+   "REST API (Django REST Framework)",
+   "Database"
+  ],
+  [
+   "REST API (Django REST Framework)",
+   "Scan Scheduler (django-recurrence)"
+  ],
+  [
+   "Redis Queue",
+   "Scanning Engines::Engine 1"
+  ],
+  [
+   "Redis Queue",
+   "Scanning Engines::Engine 2"
+  ],
+  [
+   "Redis Queue",
+   "Scanning Engines::Engine 3"
+  ],
+  [
+   "Scan Results Processor",
+   "Big Data Analytics"
+  ],
+  [
+   "Scan Scheduler (django-recurrence)",
+   "Database"
+  ],
+  [
+   "Scan Scheduler (django-recurrence)",
+   "Redis Queue"
+  ],
+  [
+   "Scanning Engines::Engine 1",
+   "NFS Storage"
+  ],
+  [
+   "Scanning Engines::Engine 2",
+   "NFS Storage"
+  ],
+  [
+   "Scanning Engines::Engine 3",
+   "NFS Storage"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Scanning Engines": "Scanning Engines",
+  "Console (Web Front-end)": "Console (Web Front-end)",
+  "REST API (Django REST Framework)": "REST API (Django REST Framework)",
+  "Scan Scheduler (django-recurrence)": "Scan Scheduler (django-recurrence)",
+  "Redis Queue": "Redis Queue",
+  "Database": "Database",
+  "NFS Storage": "NFS Storage",
+  "Scanning Engines::Engine 1": "Engine 1",
+  "Scanning Engines::Engine 2": "Engine 2",
+  "Scanning Engines::Engine 3": "Engine 3",
+  "Scan Results Processor": "Scan Results Processor",
+  "Big Data Analytics": "Big Data Analytics"
+ },
+ "notes": []
+}

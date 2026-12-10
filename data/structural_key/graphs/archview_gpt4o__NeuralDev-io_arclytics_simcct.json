@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "React Client",
+  "Flask-based SimCCT Service",
+  "MongoDB",
+  "Redis",
+  "Celery Worker",
+  "Fluentd Logger",
+  "Elasticsearch",
+  "Kibana Dashboard",
+  "API Gateway"
+ ],
+ "entity_nodes": [
+  "React Client",
+  "Flask-based SimCCT Service",
+  "MongoDB",
+  "Redis",
+  "Celery Worker",
+  "Fluentd Logger",
+  "Elasticsearch",
+  "Kibana Dashboard",
+  "API Gateway"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "Flask-based SimCCT Service"
+  ],
+  [
+   "Elasticsearch",
+   "Kibana Dashboard"
+  ],
+  [
+   "Flask-based SimCCT Service",
+   "Celery Worker"
+  ],
+  [
+   "Flask-based SimCCT Service",
+   "Fluentd Logger"
+  ],
+  [
+   "Flask-based SimCCT Service",
+   "MongoDB"
+  ],
+  [
+   "Flask-based SimCCT Service",
+   "Redis"
+  ],
+  [
+   "Fluentd Logger",
+   "Elasticsearch"
+  ],
+  [
+   "React Client",
+   "API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "React Client": "React Client",
+  "Flask-based SimCCT Service": "Flask-based SimCCT Service",
+  "MongoDB": "MongoDB",
+  "Redis": "Redis",
+  "Celery Worker": "Celery Worker",
+  "Fluentd Logger": "Fluentd Logger",
+  "Elasticsearch": "Elasticsearch",
+  "Kibana Dashboard": "Kibana Dashboard",
+  "API Gateway": "API Gateway"
+ },
+ "notes": []
+}

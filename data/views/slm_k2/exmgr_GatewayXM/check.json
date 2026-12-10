@@ -1,0 +1,18 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V1 dropped containment arrow 'Eclipse Kura' -hosts (bundle)-> 'Kura Thingsboard Gateway bundle'",
+  "V1 dropped containment arrow 'Kura Thingsboard Gateway bundle' -contains (component)-> 'ChannelRecord'",
+  "V8 reversed 'Kura Thingsboard Gateway bundle' -creates Thingsboard devices-> 'AssetService': upper layers use lower ones"
+ ]
+}

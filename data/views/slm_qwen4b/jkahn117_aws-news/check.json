@@ -1,0 +1,28 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 13,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Infrastructure Manager: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (20 arrows for 13 nodes): dropped 'Content Serving Function' -manages API config-> 'AWS CloudFormation'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'ElastiCache Article Integration Function' -resolves cached content-> 'Amazon S3'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'ElastiCache Article Integration Function' -listens to content events-> 'Amazon EventBridge'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'ElastiCache Article Integration Function' -manages cache config-> 'AWS CloudFormation'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'ElastiCache Article Integration Function' -syncs cache data-> 'Content Store'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Next.js Frontend' -fetches article content-> 'Content Store'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Next.js Frontend' -fetches images-> 'Amazon S3'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Next.js Frontend' -manages frontend config-> 'AWS CloudFormation'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Analytics Stream Processor Function' -enriches user data-> 'Amazon DynamoDB (Blogs Table)'",
+  "V2 budget (20 arrows for 13 nodes): dropped 'Analytics Stream Processor Function' -logs interaction data-> 'Amazon S3'"
+ ]
+}

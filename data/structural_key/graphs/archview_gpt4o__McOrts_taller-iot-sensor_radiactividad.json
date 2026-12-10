@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "ESP8266",
+  "Geiger Counter Module",
+  "MQTT Broker",
+  "Node-RED",
+  "GMC.MAP",
+  "Docker",
+  "Arduino IDE",
+  "Visualization & Storage",
+  "MQTT Commands"
+ ],
+ "entity_nodes": [
+  "ESP8266",
+  "Geiger Counter Module",
+  "MQTT Broker",
+  "Node-RED",
+  "GMC.MAP",
+  "Docker",
+  "Arduino IDE",
+  "Visualization & Storage",
+  "MQTT Commands"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Docker",
+   "Visualization & Storage"
+  ],
+  [
+   "ESP8266",
+   "Arduino IDE"
+  ],
+  [
+   "ESP8266",
+   "Geiger Counter Module"
+  ],
+  [
+   "Geiger Counter Module",
+   "MQTT Broker"
+  ],
+  [
+   "MQTT Broker",
+   "Docker"
+  ],
+  [
+   "MQTT Broker",
+   "MQTT Commands"
+  ],
+  [
+   "MQTT Broker",
+   "Node-RED"
+  ],
+  [
+   "Node-RED",
+   "GMC.MAP"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP8266": "ESP8266",
+  "Geiger Counter Module": "Geiger Counter Module",
+  "MQTT Broker": "MQTT Broker",
+  "Node-RED": "Node-RED",
+  "GMC.MAP": "GMC.MAP",
+  "Docker": "Docker",
+  "Arduino IDE": "Arduino IDE",
+  "Visualization & Storage": "Visualization & Storage",
+  "MQTT Commands": "MQTT Commands"
+ },
+ "notes": []
+}

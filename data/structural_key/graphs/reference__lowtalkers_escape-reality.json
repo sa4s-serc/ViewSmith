@@ -1,0 +1,64 @@
+{
+ "nodes": [
+  "WEB CLIENT",
+  "AWS S3",
+  "WEB SERVER",
+  "REDIS CACHE",
+  "DATABASE"
+ ],
+ "entity_nodes": [
+  "WEB CLIENT",
+  "AWS S3",
+  "WEB SERVER",
+  "REDIS CACHE",
+  "DATABASE"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AWS S3",
+   "WEB CLIENT"
+  ],
+  [
+   "AWS S3",
+   "WEB SERVER"
+  ],
+  [
+   "DATABASE",
+   "REDIS CACHE"
+  ],
+  [
+   "REDIS CACHE",
+   "DATABASE"
+  ],
+  [
+   "REDIS CACHE",
+   "WEB SERVER"
+  ],
+  [
+   "WEB CLIENT",
+   "WEB SERVER"
+  ],
+  [
+   "WEB SERVER",
+   "AWS S3"
+  ],
+  [
+   "WEB SERVER",
+   "REDIS CACHE"
+  ],
+  [
+   "WEB SERVER",
+   "WEB CLIENT"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "WEB CLIENT": "WEB CLIENT",
+  "AWS S3": "AWS S3",
+  "WEB SERVER": "WEB SERVER",
+  "REDIS CACHE": "REDIS CACHE",
+  "DATABASE": "DATABASE"
+ },
+ "notes": []
+}

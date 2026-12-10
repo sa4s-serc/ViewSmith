@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "tap.py (Main Entry Point)",
+  "config_vpc.py (VPC Configuration)",
+  "blacklist.py / whitelist.py (Instance Lists)",
+  "ec2_api_client.py (EC2 API Abstraction)",
+  "spile_tapper.py (Instance Discovery & Session Management)",
+  "spile.py (Session Management)",
+  "tag_config.py (Tag Management)",
+  "nlb_factory.py (NLB Creation)",
+  "nlb_target_factory.py (Mirror Target Creation)"
+ ],
+ "entity_nodes": [
+  "tap.py (Main Entry Point)",
+  "config_vpc.py (VPC Configuration)",
+  "blacklist.py / whitelist.py (Instance Lists)",
+  "ec2_api_client.py (EC2 API Abstraction)",
+  "spile_tapper.py (Instance Discovery & Session Management)",
+  "spile.py (Session Management)",
+  "tag_config.py (Tag Management)",
+  "nlb_factory.py (NLB Creation)",
+  "nlb_target_factory.py (Mirror Target Creation)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "spile.py (Session Management)",
+   "tag_config.py (Tag Management)"
+  ],
+  [
+   "spile_tapper.py (Instance Discovery & Session Management)",
+   "ec2_api_client.py (EC2 API Abstraction)"
+  ],
+  [
+   "spile_tapper.py (Instance Discovery & Session Management)",
+   "nlb_factory.py (NLB Creation)"
+  ],
+  [
+   "spile_tapper.py (Instance Discovery & Session Management)",
+   "nlb_target_factory.py (Mirror Target Creation)"
+  ],
+  [
+   "spile_tapper.py (Instance Discovery & Session Management)",
+   "spile.py (Session Management)"
+  ],
+  [
+   "tap.py (Main Entry Point)",
+   "blacklist.py / whitelist.py (Instance Lists)"
+  ],
+  [
+   "tap.py (Main Entry Point)",
+   "config_vpc.py (VPC Configuration)"
+  ],
+  [
+   "tap.py (Main Entry Point)",
+   "spile_tapper.py (Instance Discovery & Session Management)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "tap.py (Main Entry Point)": "tap.py (Main Entry Point)",
+  "config_vpc.py (VPC Configuration)": "config_vpc.py (VPC Configuration)",
+  "blacklist.py / whitelist.py (Instance Lists)": "blacklist.py / whitelist.py (Instance Lists)",
+  "ec2_api_client.py (EC2 API Abstraction)": "ec2_api_client.py (EC2 API Abstraction)",
+  "spile_tapper.py (Instance Discovery & Session Management)": "spile_tapper.py (Instance Discovery & Session Management)",
+  "spile.py (Session Management)": "spile.py (Session Management)",
+  "tag_config.py (Tag Management)": "tag_config.py (Tag Management)",
+  "nlb_factory.py (NLB Creation)": "nlb_factory.py (NLB Creation)",
+  "nlb_target_factory.py (Mirror Target Creation)": "nlb_target_factory.py (Mirror Target Creation)"
+ },
+ "notes": []
+}

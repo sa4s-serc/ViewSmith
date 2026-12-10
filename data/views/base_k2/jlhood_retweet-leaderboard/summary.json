@@ -1,0 +1,34 @@
+{
+ "summary": "# Retweet Leaderboard Application — Consolidated Analysis Report\n\n## Overview\nThe Retweet Leaderboard is a serverless AWS application that continuously maintains a real-time Twitter retweet leaderboard using AWS Lambda, DynamoDB, and API Gateway (deployed via AWS SAM / Serverless Application Repository). The architecture is event-driven, stateless, and entirely serverless, with a browser-based UI polling a lightweight API endpoint for live rank updates.\n\n## Architecture Overview\n\nThe system is built around three core layers:\n\n| Layer | Technology | Responsibility |\n|-------|-----------|----------------|\n| Event Ingestion | `aws-serverless-twitter-event-source` → `TweetProcessor` Lambda | Consumes tweet JSON events from Twitter's stream |\n| State Storage | DynamoDB (`Leaderboard` table) | Single-record persistence of the complete leaderboard map |\n| API & UI | API Gateway + `GetLeaderboard` Lambda + HTML5/JS UI | Serves paginated leaderboard to a browser UI that polls every 3 seconds |\n\nKey architectural principles: stateless Lambda handlers, a single DynamoDB table, optimistic concurrency control via a version attribute, and dependency injection via Dagger 2 to avoid constructor boilerplate.\n\n## Data Flow\n\n1. **Tweet Ingestion**: The `TweetProcessor` Lambda receives a `List<String>` of tweet JSON payloads. Each payload is parsed by the `Tweet` wrapper class, which extracts the tweet ID, username, retweet count, and favorite count, and **filters out** native retweets and quote tweets — only **native tweets with ≥1 retweet** are eligible to appear on the leaderboard.\n\n2. **Leaderboard Update**: The `TweetProcessorHandler` delegates to `TweetProcessor.accept()`, a functional filter/map pipeline over tweet streams. Each accepted tweet is handed to the `Leaderboard` state manager, which:\n   - Loads the current state from DynamoDB (with optimistic locking on the version attribute),\n   - Applies the new score via `RetweetCountComparator` (sorting by retweet count descending, favorites as tiebreaker),\n   - Preserves the existing record if the new score is not strictly better (`isBetterScore` logic),\n   - Persists the updated map back atomically.\n\n3. **API Serving**: `GetLeaderboardHandler` exposes a `GET /leaderboard` endpoint on API Gateway with CORS enabled. It accepts an optional `limit` query parameter (3–100, default 10) and returns top-ranked entries as Gson-serialized `RetweetCount` objects: `{ username, retweetCount, favoriteCount }`. The `RetweetCountComparator` orders results by retweets descending with favorites as tiebreaker; rank is simply the 1-based array index. The UI (Semantic UI + jQuery) polls the endpoint every 3 seconds and renders rank-based colors.\n\n## Component Breakdown\n\n- **`app.template.yml`** — Single AWS SAM template defining both Lambdas (Java 8, shared shaded jar), the API Gateway event, and the `Leaderboard` DynamoDB table (a Serverless SimpleTable).\n- **`Tweet.java`** — Data access/wrapping layer for raw Twitter JSON events.\n- **`TweetProcessor.java`** / **`TweetProcessorHandler.java`** — Eligibility filtering and the Lambda entry point.\n- **`Leaderboard.java`** — Core state manager handling DynamoDB read/write, version-based optimistic locking, and update conflict resolution.\n- **`RetweetCountComparator.java`** — Sort strategy implementing the ranking policy.\n- **`GetLeaderboardHandler.java`** — API Gateway handler with CORS and query-parameter handling.\n- **`ui/leaderboard.html`** — Self-contained browser UI using Semantic UI and jQuery.\n- **`pom.xml`** — Maven build with Java 8, Lombok, Dagger 2 (DI), Gson, Guava, DynamoDB SDK, and Mockito/JUnit for testing.\n\n## Design Patterns & Notable Notes\n\n- **Patterns used**: Comparator pattern for ranking, interface-based event types (`RequestHandler`), Dagger 2 dependency injection, single-responsibility decomposition (handlers / processors / repositories), and optimistic locking via DynamoDB's version attribute.\n- **State Model**: The `Leaderboard` table is a **single-record table** — one \"board\" record holding a Gson-serialized map of username → `{retweetCount, favoriteCount}`. This is simple and cost-efficient but has throughput trade-offs since every update rewrites the full map; the README recommends increasing the upstream `BatchSize` to amortize write costs.\n- **Deployment**: One SAM template deploys the entire stack — two functions, one REST API, one table — with both Lambdas running off the same shaded jar.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 7803,
+ "completion_tokens": 1847,
+ "calls": 2,
+ "seconds": 5149.662,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

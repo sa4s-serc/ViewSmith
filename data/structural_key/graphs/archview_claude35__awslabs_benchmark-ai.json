@@ -1,0 +1,129 @@
+{
+ "nodes": [
+  "Frontend",
+  "Core Services",
+  "Core Services::Kubernetes Cluster",
+  "Storage & Messaging",
+  "Frontend::API Gateway",
+  "Frontend::Auth",
+  "Core Services::BAI-BFF (Clojure)",
+  "Core Services::Kubernetes Cluster::K8s Control",
+  "Core Services::Kubernetes Cluster::Executor",
+  "Core Services::Kubernetes Cluster::Watcher",
+  "Core Services::Kubernetes Cluster::Fetcher",
+  "Core Services::Kubernetes Cluster::Metrics",
+  "Storage & Messaging::Job Queue",
+  "Storage & Messaging::Event Bus",
+  "Storage & Messaging::Data Storage",
+  "Storage & Messaging::State DB",
+  "Storage & Messaging::Monitoring"
+ ],
+ "entity_nodes": [
+  "Frontend::API Gateway",
+  "Frontend::Auth",
+  "Core Services::BAI-BFF (Clojure)",
+  "Core Services::Kubernetes Cluster::K8s Control",
+  "Core Services::Kubernetes Cluster::Executor",
+  "Core Services::Kubernetes Cluster::Watcher",
+  "Core Services::Kubernetes Cluster::Fetcher",
+  "Core Services::Kubernetes Cluster::Metrics",
+  "Storage & Messaging::Job Queue",
+  "Storage & Messaging::Event Bus",
+  "Storage & Messaging::Data Storage",
+  "Storage & Messaging::State DB",
+  "Storage & Messaging::Monitoring"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "Core Services",
+  "Core Services::Kubernetes Cluster",
+  "Storage & Messaging"
+ ],
+ "edges": [
+  [
+   "Core Services::BAI-BFF (Clojure)",
+   "Storage & Messaging::Job Queue"
+  ],
+  [
+   "Core Services::BAI-BFF (Clojure)",
+   "Storage & Messaging::State DB"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Executor",
+   "Core Services::Kubernetes Cluster::Fetcher"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Executor",
+   "Storage & Messaging::Event Bus"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Fetcher",
+   "Storage & Messaging::Data Storage"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::K8s Control",
+   "Core Services::Kubernetes Cluster::Executor"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::K8s Control",
+   "Core Services::Kubernetes Cluster::Fetcher"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::K8s Control",
+   "Core Services::Kubernetes Cluster::Metrics"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::K8s Control",
+   "Core Services::Kubernetes Cluster::Watcher"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Metrics",
+   "Storage & Messaging::Monitoring"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Watcher",
+   "Storage & Messaging::Monitoring"
+  ],
+  [
+   "Core Services::Kubernetes Cluster::Watcher",
+   "Storage & Messaging::State DB"
+  ],
+  [
+   "Frontend::API Gateway",
+   "Core Services::BAI-BFF (Clojure)"
+  ],
+  [
+   "Frontend::API Gateway",
+   "Frontend::Auth"
+  ],
+  [
+   "Storage & Messaging::Event Bus",
+   "Core Services::Kubernetes Cluster::Watcher"
+  ],
+  [
+   "Storage & Messaging::Job Queue",
+   "Core Services::Kubernetes Cluster::Executor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "Core Services": "Core Services",
+  "Core Services::Kubernetes Cluster": "Kubernetes Cluster",
+  "Storage & Messaging": "Storage & Messaging",
+  "Frontend::API Gateway": "API Gateway",
+  "Frontend::Auth": "Auth",
+  "Core Services::BAI-BFF (Clojure)": "BAI-BFF (Clojure)",
+  "Core Services::Kubernetes Cluster::K8s Control": "K8s Control",
+  "Core Services::Kubernetes Cluster::Executor": "Executor",
+  "Core Services::Kubernetes Cluster::Watcher": "Watcher",
+  "Core Services::Kubernetes Cluster::Fetcher": "Fetcher",
+  "Core Services::Kubernetes Cluster::Metrics": "Metrics",
+  "Storage & Messaging::Job Queue": "Job Queue",
+  "Storage & Messaging::Event Bus": "Event Bus",
+  "Storage & Messaging::Data Storage": "Data Storage",
+  "Storage & Messaging::State DB": "State DB",
+  "Storage & Messaging::Monitoring": "Monitoring"
+ },
+ "notes": []
+}

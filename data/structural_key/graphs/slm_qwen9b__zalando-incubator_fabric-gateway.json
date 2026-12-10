@@ -1,0 +1,152 @@
+{
+ "nodes": [
+  "Control Plane",
+  "Data Plane",
+  "Infrastructure",
+  "Testing & Validation",
+  "Custom Resource Definition (CRD)",
+  "Deployment Resources",
+  "Control Plane::Fabric Gateway Operator",
+  "Control Plane::Admission Controller",
+  "Control Plane::Metacontroller",
+  "Control Plane::Synch Hook",
+  "Data Plane::Backend Services",
+  "Data Plane::Skipper",
+  "Data Plane::Ingress Controller",
+  "Infrastructure::Kubernetes Cluster",
+  "Infrastructure::Zalando IAM Service",
+  "Infrastructure::TLS Certificate Authority",
+  "Testing & Validation::Test Framework",
+  "Testing & Validation::E2E"
+ ],
+ "entity_nodes": [
+  "Custom Resource Definition (CRD)",
+  "Deployment Resources",
+  "Control Plane::Fabric Gateway Operator",
+  "Control Plane::Admission Controller",
+  "Control Plane::Metacontroller",
+  "Control Plane::Synch Hook",
+  "Data Plane::Backend Services",
+  "Data Plane::Skipper",
+  "Data Plane::Ingress Controller",
+  "Infrastructure::Kubernetes Cluster",
+  "Infrastructure::Zalando IAM Service",
+  "Infrastructure::TLS Certificate Authority",
+  "Testing & Validation::Test Framework",
+  "Testing & Validation::E2E"
+ ],
+ "grouping_nodes": [
+  "Control Plane",
+  "Data Plane",
+  "Infrastructure",
+  "Testing & Validation"
+ ],
+ "edges": [
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Control Plane::Admission Controller"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Control Plane::Synch Hook"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Custom Resource Definition (CRD)"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Deployment Resources"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Infrastructure::Kubernetes Cluster"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Infrastructure::TLS Certificate Authority"
+  ],
+  [
+   "Control Plane::Fabric Gateway Operator",
+   "Infrastructure::Zalando IAM Service"
+  ],
+  [
+   "Control Plane::Metacontroller",
+   "Custom Resource Definition (CRD)"
+  ],
+  [
+   "Control Plane::Metacontroller",
+   "Data Plane::Ingress Controller"
+  ],
+  [
+   "Control Plane::Metacontroller",
+   "Deployment Resources"
+  ],
+  [
+   "Control Plane::Metacontroller",
+   "Infrastructure::Zalando IAM Service"
+  ],
+  [
+   "Control Plane::Synch Hook",
+   "Control Plane::Metacontroller"
+  ],
+  [
+   "Data Plane::Ingress Controller",
+   "Data Plane::Skipper"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Custom Resource Definition (CRD)"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Data Plane::Ingress Controller"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Deployment Resources"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Infrastructure::Kubernetes Cluster"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Infrastructure::TLS Certificate Authority"
+  ],
+  [
+   "Data Plane::Skipper",
+   "Infrastructure::Zalando IAM Service"
+  ],
+  [
+   "Testing & Validation::E2E",
+   "Infrastructure::Zalando IAM Service"
+  ],
+  [
+   "Testing & Validation::Test Framework",
+   "Infrastructure::Zalando IAM Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Control Plane": "Control Plane",
+  "Data Plane": "Data Plane",
+  "Infrastructure": "Infrastructure",
+  "Testing & Validation": "Testing & Validation",
+  "Custom Resource Definition (CRD)": "Custom Resource Definition (CRD)",
+  "Deployment Resources": "Deployment Resources",
+  "Control Plane::Fabric Gateway Operator": "Fabric Gateway Operator",
+  "Control Plane::Admission Controller": "Admission Controller",
+  "Control Plane::Metacontroller": "Metacontroller",
+  "Control Plane::Synch Hook": "Synch Hook",
+  "Data Plane::Backend Services": "Backend Services",
+  "Data Plane::Skipper": "Skipper",
+  "Data Plane::Ingress Controller": "Ingress Controller",
+  "Infrastructure::Kubernetes Cluster": "Kubernetes Cluster",
+  "Infrastructure::Zalando IAM Service": "Zalando IAM Service",
+  "Infrastructure::TLS Certificate Authority": "TLS Certificate Authority",
+  "Testing & Validation::Test Framework": "Test Framework",
+  "Testing & Validation::E2E": "E2E"
+ },
+ "notes": []
+}

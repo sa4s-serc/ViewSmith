@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  "Redis Cache",
+  "MySQL Database",
+  "Nginx Gateway",
+  "Adaptive Load Balance",
+  "BookSys",
+  "RobotChat",
+  "User",
+  "Email_Mass",
+  "ZooKeeper Registry"
+ ],
+ "entity_nodes": [
+  "Redis Cache",
+  "MySQL Database",
+  "Nginx Gateway",
+  "Adaptive Load Balance",
+  "BookSys",
+  "RobotChat",
+  "User",
+  "Email_Mass",
+  "ZooKeeper Registry"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Adaptive Load Balance",
+   "BookSys"
+  ],
+  [
+   "Adaptive Load Balance",
+   "MySQL Database"
+  ],
+  [
+   "Adaptive Load Balance",
+   "Redis Cache"
+  ],
+  [
+   "Adaptive Load Balance",
+   "RobotChat"
+  ],
+  [
+   "Adaptive Load Balance",
+   "ZooKeeper Registry"
+  ],
+  [
+   "BookSys",
+   "MySQL Database"
+  ],
+  [
+   "BookSys",
+   "Redis Cache"
+  ],
+  [
+   "BookSys",
+   "ZooKeeper Registry"
+  ],
+  [
+   "Nginx Gateway",
+   "Adaptive Load Balance"
+  ],
+  [
+   "RobotChat",
+   "Redis Cache"
+  ],
+  [
+   "RobotChat",
+   "ZooKeeper Registry"
+  ],
+  [
+   "User",
+   "Nginx Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Redis Cache": "Redis Cache",
+  "MySQL Database": "MySQL Database",
+  "Nginx Gateway": "Nginx Gateway",
+  "Adaptive Load Balance": "Adaptive Load Balance",
+  "BookSys": "BookSys",
+  "RobotChat": "RobotChat",
+  "User": "User",
+  "Email_Mass": "Email_Mass",
+  "ZooKeeper Registry": "ZooKeeper Registry"
+ },
+ "notes": []
+}

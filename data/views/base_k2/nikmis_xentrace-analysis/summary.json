@@ -1,0 +1,34 @@
+{
+ "summary": "# xentrace-analysis Repository Report\n\n## Overview\n\nThe **xentrace-analysis** repository is a lightweight, extensible performance analysis framework for Xen virtualized environments. It consists of two primary components: a **Reader** that parses xentrace log files into C data structures, and a **handler-based analysis framework** that enables developers to build custom performance analysis tools without modifying core framework code.\n\n---\n\n## Core Architecture\n\n### Decoupled Framework and Plugin Design\n- The reader core contains **no hardcoded analysis logic** — all tools live in the `examples/` directory as standalone binaries\n- Tools link against the shared reader library via `vpath` for `src/` headers, using `Externals.h` for cross-component declarations\n- A top-level `xa` driver (`Xentrace-analysis.c`) wraps xentrace collection and dispatches to the appropriate analysis binary\n- The framework follows a **template-method lifecycle pattern**: `EventHandler` structs implement `init()`, `process_event()`, and `finalize()` methods\n\n### Pre-sorted Event Processing\n- Since xentrace logs are not globally time-ordered, `Reader.c` loads all events and **`qsort`s them once by timestamp (`ns`)** before replaying in a loop (`sort_events_by_ns`)\n- **Lost record detection** is heuristic: when the same CPU skips events, `lastNs` is updated to flag gaps\n- Events capture `cpu`, `event_id`, `ns` (nanosecond timestamp), `tsc`, and up to 5 data fields\n\n### 32-bit Target\n- Everything compiles with **`-m32`**, targeting a 32-bit Xen environment context\n\n---\n\n## Core Components\n\n| Component | Role |\n|-----------|------|\n| `src/Reader.c` | Main analysis loop; sorts events by timestamp, dispatches handlers, tracks CPU statistics via `CpuList` |\n| `src/Event.c` | Binary event parsing from the `cpu + t_rec` record format |\n| `src/EventHandler.c` | Handler registration by `event_id` and dispatch via list traversal |\n| `src/CpuList.c` | Per-CPU timing list; computes total/average time per CPU |\n| Shared headers (`include/`) | `Event.h`, `EventHandler.h`, `CpuList.h`, `Reader.h`, `Macros.h`, `Trace.h`, `list.h`, plus event ID constants |\n\n### Handler Framework Details\n- Handlers register by `event_id` through `evh_register_handler()`; dispatch uses per-event `list_head` arrays iterated with `list_for_each_entry_safe` (Composite/Multi-List pattern)\n- Handler objects (`struct EventHandler`) are data-pointer holders with the lifecycle methods above\n\n---\n\n## Analysis Tools (`examples/`)\n\n| Example | Function |\n|---------|----------|\n| `trap` | Counts traps in the log (reference implementation) |\n| `cpu_time_sharing` | CPU utilization per physical CPU, domain, and VCPU |\n| `cpu_wait` | CPU scheduling latency — pairs `switch` events with `wake` events |\n| `xen_dom_time_sharing` | Hypervisor vs. guest time breakdown |\n| `blk_io_queues` | Disk I/O queue blocked/unblocked state analysis |\n| `xen_stats` | Event/exception/interrupt/hypercall statistics |\n\n### Notable Analysis Logic\n- **CPU Time Sharing**: Accumulates runtimes keyed by `(domain, vcpu)` using a 2D array `DomVcpuTimes[25][MAX_VCPUS+1]`, then computes utilization percentages in `finalize()`. Captures last runtimes via `switch_infprev_handler`\n- **CPU Wait**: Computes scheduling wait time as `sched_ns - wake_ns` by pairing `switch` events with `wake` events; outputs a console histogram with `NUM_SAMPLES` buckets\n- **Disk I/O Queues**: State machines in `Queue_state.c`/`Wait_state.c` track BLOCKED/UNBLOCKED/UNKNOWN states; handles \"lost records\" by inferring time from the event preceding the gap (`get_ev_before_lost_records_ns`)\n- **Xen Stats**: Generic event-counting framework in `Common.c` with per-event-type keys and reset-on-lost-records logic\n\n### Design Patterns in Action\n- **Strategy/Lifecycle**: EventHandler template-method pattern for analysis code\n- **Command Pattern (pseudo)**: The `xa` driver maps option strings (`cpu-util`, `sched-lat`, `xen-time`, `disk-queue`, `stats`) to prebuilt executables\n- **Proxy/Facade**: `Common.c` abstracts per-event-type counting behind a single interface\n- **Signal Handling**: Interactive filename confirmation uses `sigsuspend` to block SIGINT during collection\n\n---\n\n## Caveats and Code Quality\n\n- **Placeholder code exists**: Several unused declarations (e.g., `get_last_back_rqunblock_ns`), and some `print_line` calls lack visible headers in context\n- **Duplicated examples**: `cpu_wait` and `cpu_time_sharing` share substantial code; `cpu_wait` uses `switch_infprev.c` as plain data holders while `cpu_time_sharing` implements more elaborate state — the framework appears to have evolved between these two\n- **Legacy artifacts**: `domain_wake.c` contains an explicit \"Why doesn't this thing work?\" comment about a commented-out memset variant in `domain_wake_reset()`\n- **Bug-prone logic**: The `xa` driver's log-deletion confirmation loop uses inverted `while(!stat(...))` logic, indicating a potential correctness issue\n- **Documentation**: `doc/design-outline.txt` describes the reader-library + handler-plugin architecture; `doc/cpu-wait-analysis.txt` defines the wait-time metric",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 52064,
+ "completion_tokens": 2706,
+ "calls": 2,
+ "seconds": 28481.018,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

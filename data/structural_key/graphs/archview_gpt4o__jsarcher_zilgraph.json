@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "Zilcrawler (Data Acquisition)",
+  "Elasticsearch (Data Lake)",
+  "MongoDB (Data Warehouse)",
+  "Bokeh Frontend (Visualization)",
+  "Nginx (Reverse Proxy)",
+  "Zilgraph Oracle (Early Stage)"
+ ],
+ "entity_nodes": [
+  "Zilcrawler (Data Acquisition)",
+  "Elasticsearch (Data Lake)",
+  "MongoDB (Data Warehouse)",
+  "Bokeh Frontend (Visualization)",
+  "Nginx (Reverse Proxy)",
+  "Zilgraph Oracle (Early Stage)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Bokeh Frontend (Visualization)",
+   "Nginx (Reverse Proxy)"
+  ],
+  [
+   "Elasticsearch (Data Lake)",
+   "MongoDB (Data Warehouse)"
+  ],
+  [
+   "MongoDB (Data Warehouse)",
+   "Bokeh Frontend (Visualization)"
+  ],
+  [
+   "Zilcrawler (Data Acquisition)",
+   "Elasticsearch (Data Lake)"
+  ],
+  [
+   "Zilgraph Oracle (Early Stage)",
+   "Elasticsearch (Data Lake)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Zilcrawler (Data Acquisition)": "Zilcrawler (Data Acquisition)",
+  "Elasticsearch (Data Lake)": "Elasticsearch (Data Lake)",
+  "MongoDB (Data Warehouse)": "MongoDB (Data Warehouse)",
+  "Bokeh Frontend (Visualization)": "Bokeh Frontend (Visualization)",
+  "Nginx (Reverse Proxy)": "Nginx (Reverse Proxy)",
+  "Zilgraph Oracle (Early Stage)": "Zilgraph Oracle (Early Stage)"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are named and recognizable icons are used for Flink, Kafka, Elasticsearch and Twitter, with numbered edge labels. However, the mix of plain boxes and icons is uneven, and labels like 'imports from' (frontend-website -> tweet-map-frontend, tweet-map-frontend -> kafka/twitter) are vague and confusing as data flows."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures Twitter, tweet collector, Kafka, Flink and Elasticsearch, plus a REST API server querying Elasticsearch. Missing Kibana (geographical heat map), the Angular Tweet Trends frontend connected via the RESTful API, the Kubernetes boundary, and Flink's parse/filter/transform role; an unclear tweet-map-frontend/frontend-website pair is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The core pipeline (Twitter -> collector -> Kafka -> Flink -> Elasticsearch <- REST API) aligns with the ground truth, though several arrow directions are reversed relative to data flow (collector -> twitter, flink -> kafka as 'reads from'). Node styling mixes icons and boxes inconsistently, and the frontend side diverges from the ground truth's Angular/Kibana consumers."
+  }
+}

@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  "Gateway Layer",
+  "Core Library",
+  "External Services",
+  "External Clients",
+  "Gateway Layer::NettyGatewayServer",
+  "Gateway Layer::ProducerManager",
+  "Gateway Layer::ConsumerManager",
+  "Gateway Layer::Netty Transport Layer",
+  "Gateway Layer::HTTP Callback Handler",
+  "Core Library::Src",
+  "External Services::RocketMQ Nameserver",
+  "External Services::RocketMQ Broker",
+  "External Clients::Client"
+ ],
+ "entity_nodes": [
+  "Gateway Layer::NettyGatewayServer",
+  "Gateway Layer::ProducerManager",
+  "Gateway Layer::ConsumerManager",
+  "Gateway Layer::Netty Transport Layer",
+  "Gateway Layer::HTTP Callback Handler",
+  "Core Library::Src",
+  "External Services::RocketMQ Nameserver",
+  "External Services::RocketMQ Broker",
+  "External Clients::Client"
+ ],
+ "grouping_nodes": [
+  "Gateway Layer",
+  "Core Library",
+  "External Services",
+  "External Clients"
+ ],
+ "edges": [
+  [
+   "External Clients::Client",
+   "Gateway Layer::NettyGatewayServer"
+  ],
+  [
+   "Gateway Layer::ConsumerManager",
+   "External Services::RocketMQ Broker"
+  ],
+  [
+   "Gateway Layer::ConsumerManager",
+   "External Services::RocketMQ Nameserver"
+  ],
+  [
+   "Gateway Layer::ConsumerManager",
+   "Gateway Layer::NettyGatewayServer"
+  ],
+  [
+   "Gateway Layer::HTTP Callback Handler",
+   "Core Library::Src"
+  ],
+  [
+   "Gateway Layer::Netty Transport Layer",
+   "Core Library::Src"
+  ],
+  [
+   "Gateway Layer::NettyGatewayServer",
+   "Gateway Layer::ConsumerManager"
+  ],
+  [
+   "Gateway Layer::NettyGatewayServer",
+   "Gateway Layer::HTTP Callback Handler"
+  ],
+  [
+   "Gateway Layer::NettyGatewayServer",
+   "Gateway Layer::Netty Transport Layer"
+  ],
+  [
+   "Gateway Layer::NettyGatewayServer",
+   "Gateway Layer::ProducerManager"
+  ],
+  [
+   "Gateway Layer::ProducerManager",
+   "Core Library::Src"
+  ],
+  [
+   "Gateway Layer::ProducerManager",
+   "External Services::RocketMQ Broker"
+  ],
+  [
+   "Gateway Layer::ProducerManager",
+   "External Services::RocketMQ Nameserver"
+  ],
+  [
+   "Gateway Layer::ProducerManager",
+   "Gateway Layer::NettyGatewayServer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Gateway Layer": "Gateway Layer",
+  "Core Library": "Core Library",
+  "External Services": "External Services",
+  "External Clients": "External Clients",
+  "Gateway Layer::NettyGatewayServer": "NettyGatewayServer",
+  "Gateway Layer::ProducerManager": "ProducerManager",
+  "Gateway Layer::ConsumerManager": "ConsumerManager",
+  "Gateway Layer::Netty Transport Layer": "Netty Transport Layer",
+  "Gateway Layer::HTTP Callback Handler": "HTTP Callback Handler",
+  "Core Library::Src": "Src",
+  "External Services::RocketMQ Nameserver": "RocketMQ Nameserver",
+  "External Services::RocketMQ Broker": "RocketMQ Broker",
+  "External Clients::Client": "Client"
+ },
+ "notes": []
+}

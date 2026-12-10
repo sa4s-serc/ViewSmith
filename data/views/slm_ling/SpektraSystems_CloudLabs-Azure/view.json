@@ -1,0 +1,241 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Azure Portal",
+   "kind": "external_service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Storage Account",
+   "kind": "external_service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Log Analytics",
+   "kind": "database",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Security Gateway",
+   "kind": "external_service",
+   "parent": 9,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Grafana",
+   "kind": "service",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Function App",
+   "kind": "server",
+   "parent": 11,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "AKS",
+   "kind": "deployment_resource",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "SQL Server",
+   "kind": "database",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "g9",
+   "name": "external_service",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 10,
+   "key": "g10",
+   "name": "database",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 11,
+   "key": "g11",
+   "name": "service",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  },
+  {
+   "n": 12,
+   "key": "g12",
+   "name": "deployment_resource",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true,
+   "group": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 4,
+   "kind": "uses",
+   "label": "access control",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "kind": "uses",
+   "label": "data persistence",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "relational data storage",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "kind": "uses",
+   "label": "centralized log storage",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "kind": "uses",
+   "label": "dashboard and analytics",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "data consumption",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 4,
+   "label": "access control"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "access control"
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "label": "data persistence"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "relational data storage"
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "label": "centralized log storage"
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "label": "dashboard and analytics"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "data consumption"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "data operations"
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "label": "data operations"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "log ingestion"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "nodes": [
+  "AWS Cloud",
+  "AWS Cloud::Application Layer",
+  "AWS Cloud::Application Layer::Auto Scaling Group",
+  "AWS Cloud::Data Layer",
+  "Users",
+  "Internet",
+  "AWS Cloud::CDN",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server N",
+  "AWS Cloud::Data Layer::Question Database",
+  "AWS Cloud::Data Layer::File Storage",
+  "AWS Cloud::Monitoring",
+  "AWS Cloud::Security & Access"
+ ],
+ "entity_nodes": [
+  "Users",
+  "Internet",
+  "AWS Cloud::CDN",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server N",
+  "AWS Cloud::Data Layer::Question Database",
+  "AWS Cloud::Data Layer::File Storage",
+  "AWS Cloud::Monitoring",
+  "AWS Cloud::Security & Access"
+ ],
+ "grouping_nodes": [
+  "AWS Cloud",
+  "AWS Cloud::Application Layer",
+  "AWS Cloud::Application Layer::Auto Scaling Group",
+  "AWS Cloud::Data Layer"
+ ],
+ "edges": [
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1",
+   "AWS Cloud::Data Layer::File Storage"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1",
+   "AWS Cloud::Data Layer::Question Database"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2",
+   "AWS Cloud::Data Layer::File Storage"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2",
+   "AWS Cloud::Data Layer::Question Database"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server N",
+   "AWS Cloud::Data Layer::File Storage"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server N",
+   "AWS Cloud::Data Layer::Question Database"
+  ],
+  [
+   "AWS Cloud::CDN",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1"
+  ],
+  [
+   "AWS Cloud::CDN",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2"
+  ],
+  [
+   "AWS Cloud::CDN",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server N"
+  ],
+  [
+   "AWS Cloud::Monitoring",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1"
+  ],
+  [
+   "AWS Cloud::Monitoring",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2"
+  ],
+  [
+   "AWS Cloud::Monitoring",
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server N"
+  ],
+  [
+   "AWS Cloud::Monitoring",
+   "AWS Cloud::Data Layer::File Storage"
+  ],
+  [
+   "AWS Cloud::Monitoring",
+   "AWS Cloud::Data Layer::Question Database"
+  ],
+  [
+   "Internet",
+   "AWS Cloud::CDN"
+  ],
+  [
+   "Users",
+   "Internet"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1",
+   "AWS Cloud::Security & Access"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2",
+   "AWS Cloud::Security & Access"
+  ],
+  [
+   "AWS Cloud::Application Layer::Auto Scaling Group::App Server N",
+   "AWS Cloud::Security & Access"
+  ],
+  [
+   "AWS Cloud::Data Layer::File Storage",
+   "AWS Cloud::Security & Access"
+  ],
+  [
+   "AWS Cloud::Data Layer::Question Database",
+   "AWS Cloud::Security & Access"
+  ]
+ ],
+ "labels": {
+  "AWS Cloud": "AWS Cloud",
+  "AWS Cloud::Application Layer": "Application Layer",
+  "AWS Cloud::Application Layer::Auto Scaling Group": "Auto Scaling Group",
+  "AWS Cloud::Data Layer": "Data Layer",
+  "Users": "Users",
+  "Internet": "Internet",
+  "AWS Cloud::CDN": "CDN",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 1": "App Server 1",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server 2": "App Server 2",
+  "AWS Cloud::Application Layer::Auto Scaling Group::App Server N": "App Server N",
+  "AWS Cloud::Data Layer::Question Database": "Question Database",
+  "AWS Cloud::Data Layer::File Storage": "File Storage",
+  "AWS Cloud::Monitoring": "Monitoring",
+  "AWS Cloud::Security & Access": "Security & Access"
+ },
+ "notes": []
+}

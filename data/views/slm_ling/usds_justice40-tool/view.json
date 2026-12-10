@@ -1,0 +1,390 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Data Store",
+   "kind": "database",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Map Visualization",
+   "kind": "function",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "External Services",
+   "kind": "external_service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "ETL Pipeline",
+   "kind": "function",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Data Sources",
+   "kind": "external_service",
+   "parent": 12,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Client Application",
+   "kind": "actor",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Comparison Tool",
+   "kind": "service",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Web Client",
+   "kind": "actor",
+   "parent": 10,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Data Serving",
+   "kind": "service",
+   "parent": 2,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "ExtractTransformLoad",
+   "kind": "function",
+   "parent": 4,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "Score Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "Geolocation",
+   "kind": "external_service",
+   "parent": 5,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "ingest data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "kind": "uses",
+   "label": "store processed data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "use",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "kind": "uses",
+   "label": "store scores",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "kind": "uses",
+   "label": "use",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "kind": "uses",
+   "label": "consume",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "kind": "uses",
+   "label": "serve",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 15,
+   "kind": "uses",
+   "label": "use",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "kind": "uses",
+   "label": "use",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "kind": "uses",
+   "label": "import",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "kind": "uses",
+   "label": "serve",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "kind": "uses",
+   "label": "interact",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "kind": "uses",
+   "label": "interact",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 5,
+   "to": 4,
+   "label": "ingest data"
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "label": "store processed data"
+  },
+  {
+   "from": 4,
+   "to": 12,
+   "label": "import"
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "label": "import"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "label": "use"
+  },
+  {
+   "from": 12,
+   "to": 1,
+   "label": "store scores"
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "import"
+  },
+  {
+   "from": 12,
+   "to": 5,
+   "label": "use"
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "label": "consume"
+  },
+  {
+   "from": 10,
+   "to": 1,
+   "label": "serve"
+  },
+  {
+   "from": 10,
+   "to": 15,
+   "label": "use"
+  },
+  {
+   "from": 10,
+   "to": 3,
+   "label": "use"
+  },
+  {
+   "from": 2,
+   "to": 10,
+   "label": "import"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "import"
+  },
+  {
+   "from": 2,
+   "to": 11,
+   "label": "import"
+  },
+  {
+   "from": 10,
+   "to": 7,
+   "label": "serve"
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "label": "interact"
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "label": "interact"
+  }
+ ]
+}

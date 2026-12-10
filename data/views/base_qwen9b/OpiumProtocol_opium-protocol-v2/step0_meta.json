@@ -1,0 +1,71 @@
+{
+ "key": "OpiumProtocol_opium-protocol-v2",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 2,
+ "summary_chunks": 5,
+ "summary_adapted": [
+  "2 chunks of 50000 words split into 5 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 6,
+ "summary_seconds": 14946.876,
+ "summary_prompt_tokens": 181863,
+ "summary_completion_tokens": 11674,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6551.317,
+ "codegen_prompt_tokens": 61569,
+ "codegen_completion_tokens": 2668,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/OpiumProtocol_opium-protocol-v2/attempt_1.py\", line 41\n    user >> proxy_factory : \"Deploy via CREATE2 (Predictable)\"\n    ^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 19866,
+   "completion_tokens": 736,
+   "seconds": 2994.533
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/OpiumProtocol_opium-protocol-v2/attempt_2.py\", line 55\n    user >> proxy_factory : \"Deploy via CREATE2 (Predictable)\"\n    ^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 20737,
+   "completion_tokens": 965,
+   "seconds": 1971.806
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/OpiumProtocol_opium-protocol-v2/attempt_3.py\", line 57\n    user >> proxy_factory : \"Deploy via CREATE2 (Predictable)\"\n    ^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: illegal target for annotation\n",
+   "prompt_tokens": 20966,
+   "completion_tokens": 967,
+   "seconds": 1584.978
+  }
+ ]
+}

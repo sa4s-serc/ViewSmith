@@ -1,0 +1,60 @@
+{
+ "key": "jkahn117_aws-news",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "renderer": "icons",
+ "rendered": true,
+ "seconds": {
+  "A": 0.111,
+  "B": 0.0,
+  "C": 2938.241,
+  "D": 0.02,
+  "E_links": 0.02,
+  "E_model": 995.903,
+  "F": 0.001,
+  "G": 1.535,
+  "DEFG": 997.479,
+  "total_wall": 5840.516
+ },
+ "step_c_usage": {
+  "think_prompt_tokens": 15216,
+  "think_completion_tokens": 1252,
+  "json_prompt_tokens": 16603,
+  "json_completion_tokens": 3012,
+  "prompt_tokens": 31819,
+  "completion_tokens": 4264,
+  "reasks": 0,
+  "step_a_seconds": 0.111,
+  "step_c_seconds": 2938.241,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "step_e_usage": {
+  "think_prompt_tokens": 2309,
+  "think_completion_tokens": 690,
+  "json_prompt_tokens": 3062,
+  "json_completion_tokens": 1081,
+  "prompt_tokens": 5371,
+  "completion_tokens": 1771,
+  "reask": false,
+  "thought_cut_in_thinking": false,
+  "json_cut_in_thinking": false,
+  "max_tokens_capped": null,
+  "seconds": 995.903,
+  "model": "Qwen/Qwen3.5-9B"
+ },
+ "total_view_prompt_tokens": 37190,
+ "total_view_completion_tokens": 6035
+}

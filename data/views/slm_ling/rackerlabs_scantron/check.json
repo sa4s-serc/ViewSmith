@@ -1,0 +1,20 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 9,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Postfix: no connections and no files",
+  "drop NFS (Network File Share): no connections and no files",
+  "drop SSH (Secure Communication): no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (14 arrows for 9 nodes): dropped 'Client' -uses-> 'Ansible'"
+ ]
+}

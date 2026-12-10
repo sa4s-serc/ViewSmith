@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clean layout centered on the BTCPay Server Instance with a legend, clearly named components and labeled edges; few crossings. Minor oddities: 'Electrum' is drawn as a client icon, and edge labels like 'behind' are terse."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth depicts the btcpayserver-docker tooling: btcpay-update.sh, btcpay-setup.sh, btcpay-up/down.sh, Docker-Compose-Generator, BTCPAYGEN environment variables, .env file, docker-compose.generated.yml, extensibility/docker fragments, tooling (bitcoin-cli.sh), third-party plugins (Librepatron, Quickbooks, Woocommerce, Shitcoins), nginx templates, Docker Hub and the CircleCI multi-arch image build (ARM32v7, AMD64, Raspberry Pi, Qemu). The generated diagram has only loose overlaps (WooCommerce, NGINX, Docker) and omits all scripts, configuration and build pipeline, adding runtime services (Bitcoin Core, NBXplorer, LND, Tor, Lightning Network, Shopify, Electrum, Users)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Internally consistent styling with a legend, but structurally and semantically misaligned: a runtime dependency view of a BTCPay server rather than the ground truth's deployment-scripts, compose-generation and image-build flow."
+  }
+}

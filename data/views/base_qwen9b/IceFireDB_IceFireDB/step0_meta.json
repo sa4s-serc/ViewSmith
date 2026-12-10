@@ -1,0 +1,72 @@
+{
+ "key": "IceFireDB_IceFireDB",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 180,
+ "summary_chunks": 639,
+ "summary_adapted": [
+  "180 chunks of 50000 words split into 639 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 656,
+ "summary_seconds": 73393.535,
+ "summary_prompt_tokens": 26986429,
+ "summary_completion_tokens": 956607,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4633.794,
+ "codegen_prompt_tokens": 67168,
+ "codegen_completion_tokens": 9146,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IceFireDB_IceFireDB/attempt_1.py\", line 68\n    from diagrams.generic.network -> WebRTC\n                                  ^^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19579,
+   "completion_tokens": 4096,
+   "seconds": 2222.22
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IceFireDB_IceFireDB/attempt_2.py\", line 469\n    from diagrams.generic.network import\n                                        ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23795,
+   "completion_tokens": 4096,
+   "seconds": 2183.235
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/IceFireDB_IceFireDB/attempt_3.py\", line 3, in <module>\n    from diagrams.onprem.database import BadgerDB, SQLite\nImportError: cannot import name 'BadgerDB' from 'diagrams.onprem.database' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/database.py)\n",
+   "prompt_tokens": 23794,
+   "completion_tokens": 954,
+   "seconds": 228.339
+  }
+ ]
+}

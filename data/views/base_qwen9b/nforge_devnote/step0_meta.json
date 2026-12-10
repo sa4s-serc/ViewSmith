@@ -1,0 +1,71 @@
+{
+ "key": "nforge_devnote",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 5,
+ "summary_chunks": 14,
+ "summary_adapted": [
+  "5 chunks of 50000 words split into 14 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 15,
+ "summary_seconds": 14689.339,
+ "summary_prompt_tokens": 577454,
+ "summary_completion_tokens": 22968,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 5658.683,
+ "codegen_prompt_tokens": 59619,
+ "codegen_completion_tokens": 1433,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/nforge_devnote/attempt_1.py\", line 3, in <module>\n    from diagrams.onprem.language import JavaScript, Coffeescript\nModuleNotFoundError: No module named 'diagrams.onprem.language'\n",
+   "prompt_tokens": 19476,
+   "completion_tokens": 462,
+   "seconds": 2863.657
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/nforge_devnote/attempt_2.py\", line 4, in <module>\n    from diagrams.onprem.webserver import Nginx\nModuleNotFoundError: No module named 'diagrams.onprem.webserver'\n",
+   "prompt_tokens": 20075,
+   "completion_tokens": 455,
+   "seconds": 1656.685
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/nforge_devnote/attempt_3.py\", line 30\n    with Cluster(\"Storage Engine (GitFS)\")\n                                          ^\nSyntaxError: expected ':'\n",
+   "prompt_tokens": 20068,
+   "completion_tokens": 516,
+   "seconds": 1138.341
+  }
+ ]
+}

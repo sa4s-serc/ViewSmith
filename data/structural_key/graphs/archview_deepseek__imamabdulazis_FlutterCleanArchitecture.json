@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Mobile App",
+  "Backend Services",
+  "Backend Services::Application Layer",
+  "Backend Services::Domain Layer",
+  "Backend Services::Data Layer",
+  "User",
+  "Mobile App::Flutter App",
+  "Mobile App::Presentation Layer (UI Components, BLoCs)",
+  "Backend Services::API Gateway",
+  "Backend Services::Application Layer::Flask App",
+  "Backend Services::Application Layer::Celery Worker",
+  "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)",
+  "Backend Services::Data Layer::PostgreSQL",
+  "Backend Services::Data Layer::Redis Cache"
+ ],
+ "entity_nodes": [
+  "User",
+  "Mobile App::Flutter App",
+  "Mobile App::Presentation Layer (UI Components, BLoCs)",
+  "Backend Services::API Gateway",
+  "Backend Services::Application Layer::Flask App",
+  "Backend Services::Application Layer::Celery Worker",
+  "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)",
+  "Backend Services::Data Layer::PostgreSQL",
+  "Backend Services::Data Layer::Redis Cache"
+ ],
+ "grouping_nodes": [
+  "Mobile App",
+  "Backend Services",
+  "Backend Services::Application Layer",
+  "Backend Services::Domain Layer",
+  "Backend Services::Data Layer"
+ ],
+ "edges": [
+  [
+   "Backend Services::API Gateway",
+   "Backend Services::Application Layer::Flask App"
+  ],
+  [
+   "Backend Services::Application Layer::Celery Worker",
+   "Backend Services::Data Layer::PostgreSQL"
+  ],
+  [
+   "Backend Services::Application Layer::Celery Worker",
+   "Backend Services::Data Layer::Redis Cache"
+  ],
+  [
+   "Backend Services::Application Layer::Flask App",
+   "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)"
+  ],
+  [
+   "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)",
+   "Backend Services::Application Layer::Celery Worker"
+  ],
+  [
+   "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)",
+   "Backend Services::Data Layer::PostgreSQL"
+  ],
+  [
+   "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)",
+   "Backend Services::Data Layer::Redis Cache"
+  ],
+  [
+   "Mobile App::Flutter App",
+   "Mobile App::Presentation Layer (UI Components, BLoCs)"
+  ],
+  [
+   "Mobile App::Presentation Layer (UI Components, BLoCs)",
+   "Backend Services::API Gateway"
+  ],
+  [
+   "User",
+   "Mobile App::Flutter App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Mobile App": "Mobile App",
+  "Backend Services": "Backend Services",
+  "Backend Services::Application Layer": "Application Layer",
+  "Backend Services::Domain Layer": "Domain Layer",
+  "Backend Services::Data Layer": "Data Layer",
+  "User": "User",
+  "Mobile App::Flutter App": "Flutter App",
+  "Mobile App::Presentation Layer (UI Components, BLoCs)": "Presentation Layer (UI Components, BLoCs)",
+  "Backend Services::API Gateway": "API Gateway",
+  "Backend Services::Application Layer::Flask App": "Flask App",
+  "Backend Services::Application Layer::Celery Worker": "Celery Worker",
+  "Backend Services::Domain Layer::Business Logic (Use Cases, Entities)": "Business Logic (Use Cases, Entities)",
+  "Backend Services::Data Layer::PostgreSQL": "PostgreSQL",
+  "Backend Services::Data Layer::Redis Cache": "Redis Cache"
+ },
+ "notes": []
+}

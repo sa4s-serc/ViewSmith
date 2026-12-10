@@ -1,0 +1,132 @@
+{
+ "nodes": [
+  "Frontend",
+  "API Gateway",
+  "Authentication",
+  "Microservices",
+  "Microservices::Product Service",
+  "Microservices::Order Service",
+  "Microservices::User Service",
+  "Microservices::Payment Service",
+  "Customer",
+  "Frontend::CDN",
+  "Frontend::DNS",
+  "API Gateway::API Gateway",
+  "Authentication::Cognito",
+  "Microservices::Product Service::Product Service",
+  "Microservices::Product Service::Product DB",
+  "Microservices::Product Service::Redis Cache",
+  "Microservices::Order Service::Order Service",
+  "Microservices::Order Service::Order DB",
+  "Microservices::User Service::User Service",
+  "Microservices::User Service::User DB",
+  "Microservices::Payment Service::Payment Service",
+  "Microservices::Payment Service::Payment Queue"
+ ],
+ "entity_nodes": [
+  "Customer",
+  "Frontend::CDN",
+  "Frontend::DNS",
+  "API Gateway::API Gateway",
+  "Authentication::Cognito",
+  "Microservices::Product Service::Product Service",
+  "Microservices::Product Service::Product DB",
+  "Microservices::Product Service::Redis Cache",
+  "Microservices::Order Service::Order Service",
+  "Microservices::Order Service::Order DB",
+  "Microservices::User Service::User Service",
+  "Microservices::User Service::User DB",
+  "Microservices::Payment Service::Payment Service",
+  "Microservices::Payment Service::Payment Queue"
+ ],
+ "grouping_nodes": [
+  "Frontend",
+  "API Gateway",
+  "Authentication",
+  "Microservices",
+  "Microservices::Product Service",
+  "Microservices::Order Service",
+  "Microservices::User Service",
+  "Microservices::Payment Service"
+ ],
+ "edges": [
+  [
+   "API Gateway::API Gateway",
+   "Authentication::Cognito"
+  ],
+  [
+   "API Gateway::API Gateway",
+   "Microservices::Order Service::Order Service"
+  ],
+  [
+   "API Gateway::API Gateway",
+   "Microservices::Payment Service::Payment Service"
+  ],
+  [
+   "API Gateway::API Gateway",
+   "Microservices::Product Service::Product Service"
+  ],
+  [
+   "API Gateway::API Gateway",
+   "Microservices::User Service::User Service"
+  ],
+  [
+   "Customer",
+   "Frontend::DNS"
+  ],
+  [
+   "Frontend::CDN",
+   "API Gateway::API Gateway"
+  ],
+  [
+   "Frontend::DNS",
+   "Frontend::CDN"
+  ],
+  [
+   "Microservices::Order Service::Order Service",
+   "Microservices::Order Service::Order DB"
+  ],
+  [
+   "Microservices::Payment Service::Payment Service",
+   "Microservices::Payment Service::Payment Queue"
+  ],
+  [
+   "Microservices::Product Service::Product Service",
+   "Microservices::Product Service::Product DB"
+  ],
+  [
+   "Microservices::Product Service::Product Service",
+   "Microservices::Product Service::Redis Cache"
+  ],
+  [
+   "Microservices::User Service::User Service",
+   "Microservices::User Service::User DB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend": "Frontend",
+  "API Gateway": "API Gateway",
+  "Authentication": "Authentication",
+  "Microservices": "Microservices",
+  "Microservices::Product Service": "Product Service",
+  "Microservices::Order Service": "Order Service",
+  "Microservices::User Service": "User Service",
+  "Microservices::Payment Service": "Payment Service",
+  "Customer": "Customer",
+  "Frontend::CDN": "CDN",
+  "Frontend::DNS": "DNS",
+  "API Gateway::API Gateway": "API Gateway",
+  "Authentication::Cognito": "Cognito",
+  "Microservices::Product Service::Product Service": "Product Service",
+  "Microservices::Product Service::Product DB": "Product DB",
+  "Microservices::Product Service::Redis Cache": "Redis Cache",
+  "Microservices::Order Service::Order Service": "Order Service",
+  "Microservices::Order Service::Order DB": "Order DB",
+  "Microservices::User Service::User Service": "User Service",
+  "Microservices::User Service::User DB": "User DB",
+  "Microservices::Payment Service::Payment Service": "Payment Service",
+  "Microservices::Payment Service::Payment Queue": "Payment Queue"
+ },
+ "notes": []
+}

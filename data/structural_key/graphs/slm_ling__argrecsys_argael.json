@@ -1,0 +1,189 @@
+{
+ "nodes": [
+  "Configuration",
+  "Application",
+  "Data Management",
+  "Configuration::Documentation",
+  "Configuration::External Systems",
+  "Application::ArgaelForm",
+  "Application::IOManager",
+  "Application::DataManager",
+  "Application::ReportFormatter",
+  "Application::InitParams",
+  "Data Management::Data Stores",
+  "Data Management::Connectors",
+  "Data Management::Resources"
+ ],
+ "entity_nodes": [
+  "Configuration::Documentation",
+  "Configuration::External Systems",
+  "Application::ArgaelForm",
+  "Application::IOManager",
+  "Application::DataManager",
+  "Application::ReportFormatter",
+  "Application::InitParams",
+  "Data Management::Data Stores",
+  "Data Management::Connectors",
+  "Data Management::Resources"
+ ],
+ "grouping_nodes": [
+  "Configuration",
+  "Application",
+  "Data Management"
+ ],
+ "edges": [
+  [
+   "Application::ArgaelForm",
+   "Application::DataManager"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Application::IOManager"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Configuration"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Configuration::Documentation"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Configuration::External Systems"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Data Management::Connectors"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Data Management::Data Stores"
+  ],
+  [
+   "Application::ArgaelForm",
+   "Data Management::Resources"
+  ],
+  [
+   "Application::DataManager",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Application::DataManager",
+   "Application::IOManager"
+  ],
+  [
+   "Application::DataManager",
+   "Data Management::Connectors"
+  ],
+  [
+   "Application::DataManager",
+   "Data Management::Data Stores"
+  ],
+  [
+   "Application::IOManager",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Application::IOManager",
+   "Application::DataManager"
+  ],
+  [
+   "Application::IOManager",
+   "Application::ReportFormatter"
+  ],
+  [
+   "Application::InitParams",
+   "Configuration"
+  ],
+  [
+   "Application::InitParams",
+   "Data Management::Connectors"
+  ],
+  [
+   "Application::InitParams",
+   "Data Management::Data Stores"
+  ],
+  [
+   "Application::InitParams",
+   "Data Management::Resources"
+  ],
+  [
+   "Application::ReportFormatter",
+   "Application::IOManager"
+  ],
+  [
+   "Application::ReportFormatter",
+   "Configuration"
+  ],
+  [
+   "Configuration",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Configuration",
+   "Application::InitParams"
+  ],
+  [
+   "Configuration",
+   "Application::ReportFormatter"
+  ],
+  [
+   "Configuration::Documentation",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Configuration::External Systems",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Data Management::Connectors",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Data Management::Connectors",
+   "Application::DataManager"
+  ],
+  [
+   "Data Management::Connectors",
+   "Application::InitParams"
+  ],
+  [
+   "Data Management::Data Stores",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Data Management::Data Stores",
+   "Application::DataManager"
+  ],
+  [
+   "Data Management::Data Stores",
+   "Application::InitParams"
+  ],
+  [
+   "Data Management::Resources",
+   "Application::ArgaelForm"
+  ],
+  [
+   "Data Management::Resources",
+   "Application::InitParams"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Configuration": "Configuration",
+  "Application": "Application",
+  "Data Management": "Data Management",
+  "Configuration::Documentation": "Documentation",
+  "Configuration::External Systems": "External Systems",
+  "Application::ArgaelForm": "ArgaelForm",
+  "Application::IOManager": "IOManager",
+  "Application::DataManager": "DataManager",
+  "Application::ReportFormatter": "ReportFormatter",
+  "Application::InitParams": "InitParams",
+  "Data Management::Data Stores": "Data Stores",
+  "Data Management::Connectors": "Connectors",
+  "Data Management::Resources": "Resources"
+ },
+ "notes": []
+}

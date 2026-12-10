@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+autonumber
+hide footbox
+actor "User/Admin" as E6
+participant "anubis-setup" as E1 <<client>>
+participant "EKS" as E5 <<subsystem>>
+participant "S3 (Dataset Cache)" as E15 <<database>>
+participant "CodeBuild" as E16 <<external service>>
+participant "BFF (Backend-for-Frontend)" as E12 <<service>>
+participant "Executor" as E2 <<service>>
+participant "Kafka" as E3 <<queue>>
+participant "SageMaker" as E4 <<external service>>
+participant "Watcher" as E8 <<service>>
+participant "CloudWatch" as E13 <<external service>>
+participant "Grafana" as E14 <<external service>>
+participant "Metrics Pusher" as E9 <<service>>
+participant "Elasticsearch" as E10 <<database>>
+participant "Prometheus" as E11 <<database>>
+participant "Fetcher" as E7 <<service>>
+E6 -> E1 : initiates setup
+E1 -> E5 : provisions cluster
+E1 -> E15 : configures cache
+E1 -> E16 : configures cicd
+E6 -> E1 : submits benchmark
+E1 -> E12 : routes requests
+E12 -> E2 : submits workload
+E2 -> E15 : fetches datasets
+E2 -> E3 : publishes events
+E2 -> E4 : runs workloads
+E8 -> E3 : consumes events
+E8 -> E4 : monitors health
+E8 -> E13 : exports alerts
+E8 -> E14 : visualizes status
+E9 -> E3 : streams metrics
+E9 -> E10 : stores logs
+E9 -> E11 : stores timeseries
+E9 -> E13 : exports metrics
+E16 -> E5 : deploys infrastructure
+E16 -> E15 : deploys artifacts
+E16 -> E2 : deploys services
+@enduml

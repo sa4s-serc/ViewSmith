@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  "Server Components",
+  "Server (Message Proxy, Config Management)",
+  "Client (Transaction Management)",
+  "Registry (Zookeeper)",
+  "Message Broker (RocketMQ)",
+  "Data Store (MySQL, Redis)",
+  "Server Components::Config Manager",
+  "Server Components::Scheduled Service Manager",
+  "Server Components::Message Resend Service",
+  "Server Components::Server Controller"
+ ],
+ "entity_nodes": [
+  "Server (Message Proxy, Config Management)",
+  "Client (Transaction Management)",
+  "Registry (Zookeeper)",
+  "Message Broker (RocketMQ)",
+  "Data Store (MySQL, Redis)",
+  "Server Components::Config Manager",
+  "Server Components::Scheduled Service Manager",
+  "Server Components::Message Resend Service",
+  "Server Components::Server Controller"
+ ],
+ "grouping_nodes": [
+  "Server Components"
+ ],
+ "edges": [
+  [
+   "Client (Transaction Management)",
+   "Server (Message Proxy, Config Management)"
+  ],
+  [
+   "Message Broker (RocketMQ)",
+   "Client (Transaction Management)"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Data Store (MySQL, Redis)"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Message Broker (RocketMQ)"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Registry (Zookeeper)"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Server Components::Config Manager"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Server Components::Message Resend Service"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Server Components::Scheduled Service Manager"
+  ],
+  [
+   "Server (Message Proxy, Config Management)",
+   "Server Components::Server Controller"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Server Components": "Server Components",
+  "Server (Message Proxy, Config Management)": "Server (Message Proxy, Config Management)",
+  "Client (Transaction Management)": "Client (Transaction Management)",
+  "Registry (Zookeeper)": "Registry (Zookeeper)",
+  "Message Broker (RocketMQ)": "Message Broker (RocketMQ)",
+  "Data Store (MySQL, Redis)": "Data Store (MySQL, Redis)",
+  "Server Components::Config Manager": "Config Manager",
+  "Server Components::Scheduled Service Manager": "Scheduled Service Manager",
+  "Server Components::Message Resend Service": "Message Resend Service",
+  "Server Components::Server Controller": "Server Controller"
+ },
+ "notes": []
+}

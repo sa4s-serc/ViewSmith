@@ -1,0 +1,35 @@
+{
+ "summary": "The `zalando-incubator_fabric-gateway` repository is a Kubernetes-based API Gateway operator that manages fabric-gateway instances using the Kubernetes Operator pattern with CRDs. It is built in Scala/SBT and provides a complete lifecycle management system for the Fabric Gateway.\n\n## Core Architecture\n\nThe repository is organized into several layers:\n\n- **Operator Layer** (`src/main/scala/ie/zalando/fabric/gateway/`): The core Scala implementation including `Boot.scala` (application entry point), `AppConfig.scala` (configuration management using pureconfig), `FeatureFlags.scala` (environment-specific feature toggling), `HttpsContext.scala` (TLS context management), and `IngressDerivationChain.scala` (the engine for generating Skipper routes from gateway resources).\n- **Domain Layer** (`src/main/scala/ie/zalando/fabric/gateway/models/`): Data models such as `GatewayMeta`, `GatewayStatus`, `ValidationDomain`, and `SynchDomain` for synchronizing Kubernetes API state with Ingress.\n- **Web Layer** (`src/main/scala/ie/zalando/fabric/gateway/web/`): REST API endpoints (`/synch`, `/validate`, `/health`), JSON marshalling (`JsonModels.scala`), tracing (`TracingSupport.scala`), and HTTPS context configuration.\n- **Service Layer** (`src/main/scala/ie/zalando/fabric/gateway/service/`): Business logic for route derivation, validation (`ResourcePersistenceValidations.scala`), StackSet operations, and zero-downtime ingress transitions.\n\nThe operator implements the Kubernetes Operator pattern with CRD-based resource management, using the `k8s.io/client-go` framework, and follows a reactive architecture with `Future` and `Source`/`Sink` for asynchronous processing.\n\n## Key Functionalities\n\n**FabricGateway CRD** defines the API configuration with deeply nested properties:\n- `x-fabric-service` — list of service providers (host, serviceName, servicePort)\n- `x-fabric-admins` — list of UIDs with full API access\n- `x-fabric-whitelist` — list of UIDs allowed to access the API\n- `x-fabric-cors-support` — CORS configuration\n- `x-fabric-privileges` — scopes tied to tokens\n- `x-fabric-ratelimits` — default and per-UID rate limits\n- `x-fabric-static-response` — static responses\n- `x-external-service-provider` — integration with external stacks (StackSets)\n- `x-fabric-compression-support` — response compression\n- `x-fabric-employee-access` — employee whitelisting\n\n**StackSet Integration** enables multi-cluster deployments and versioned hosts via `apiVersion: zalando.org/v1`. The operator supports both static (direct service definition) and dynamic (StackSet/StackSetController) service management.\n\n**Security Features** include:\n- Token-based authentication with token info forwarding\n- OAuth2 token validation\n- TLS enforcement via Load Balancer redirect (308 Permanent Redirect)\n- Rate limiting (global and per-service/per-user)\n- Service whitelisting and employee whitelisting\n\n## Testing Infrastructure\n\nThe repository includes:\n- **Unit tests** (`src/test/scala/`) — spec-based tests for authentication, CORS, rate limiting, service whitelisting\n- **Integration tests** (`src/it/scala/`) — API validation tests\n- **E2E tests** (`src/e2e/scala/`) — end-to-end tests using ScalaTest and WireMock\n- **Docker images** (`docker/svc/Dockerfile`, `docker/e2e/Dockerfile`) for service and e2e testing\n\n## Deployment and CI/CD\n\n- **Kubernetes manifests** in `deploy/operator/apply/`, `deploy/e2e-test-resources/apply/`, and `deploy/test-app/apply/`\n- **CI/CD pipeline** (`delivery.yaml`) with Build, Deploy, and E2E stages\n- **Documentation site** built with MkDocs (`make-site.sh`) featuring search, navigation, and responsive design\n\n## Notable Design Patterns\n\n- **Operator Pattern**: CRD-based resource management with reconciliation loops\n- **Feature Flags**: Environment-specific feature toggling via `FeatureFlags.scala`\n- **Composable Path Matching**: Path rules for exact, dynamic, wildcard (`*`), multi-segment wildcards (`**`), and leading/trailing slash handling\n- **Domain-Driven Design**: Core types map directly to Kubernetes API objects\n- **Functional Programming**: Use of `Validated`, `Future`, `Option`, and `Source`/`Sink` patterns\n- **Monocle Lenses**: Type-safe, composable field access (`Lenses.scala`)\n- **Strategy Pattern**: Different feature derivations implemented as trait classes (`GatewayFeatureDerivation`)\n\nThe repository provides a comprehensive, production-ready Fabric Gateway operator with strong support for Kubernetes operations, multi-cluster deployments, and security-critical API management.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 3,
+ "chunks": 31,
+ "adapted": [
+  "3 chunks of 50000 words split into 31 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 676045,
+ "completion_tokens": 35395,
+ "calls": 32,
+ "seconds": 5058.718,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

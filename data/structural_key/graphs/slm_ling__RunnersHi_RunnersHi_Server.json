@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "Client",
+  "Database",
+  "Service",
+  "Real-time Communication",
+  "Client::User Client",
+  "Database::MySQL Database",
+  "Database::Pool",
+  "Service::Game Service",
+  "Service::Data Collection",
+  "Real-time Communication::Socket.io"
+ ],
+ "entity_nodes": [
+  "Client::User Client",
+  "Database::MySQL Database",
+  "Database::Pool",
+  "Service::Game Service",
+  "Service::Data Collection",
+  "Real-time Communication::Socket.io"
+ ],
+ "grouping_nodes": [
+  "Client",
+  "Database",
+  "Service",
+  "Real-time Communication"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Database::Pool"
+  ],
+  [
+   "Client",
+   "Service::Data Collection"
+  ],
+  [
+   "Client::User Client",
+   "Database::MySQL Database"
+  ],
+  [
+   "Client::User Client",
+   "Database::Pool"
+  ],
+  [
+   "Client::User Client",
+   "Real-time Communication::Socket.io"
+  ],
+  [
+   "Client::User Client",
+   "Service::Data Collection"
+  ],
+  [
+   "Client::User Client",
+   "Service::Game Service"
+  ],
+  [
+   "Service::Data Collection",
+   "Client"
+  ],
+  [
+   "Service::Game Service",
+   "Client"
+  ],
+  [
+   "Service::Game Service",
+   "Service::Data Collection"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "Database": "Database",
+  "Service": "Service",
+  "Real-time Communication": "Real-time Communication",
+  "Client::User Client": "User Client",
+  "Database::MySQL Database": "MySQL Database",
+  "Database::Pool": "Pool",
+  "Service::Game Service": "Game Service",
+  "Service::Data Collection": "Data Collection",
+  "Real-time Communication::Socket.io": "Socket.io"
+ },
+ "notes": []
+}

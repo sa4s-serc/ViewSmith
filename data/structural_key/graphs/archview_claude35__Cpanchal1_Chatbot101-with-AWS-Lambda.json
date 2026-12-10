@@ -1,0 +1,55 @@
+{
+ "nodes": [
+  "AWS Cloud",
+  "External Services",
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Joke Bot Lambda",
+  "AWS Cloud::Events",
+  "External Services::Webex Teams",
+  "External Services::icanhazdadjoke API"
+ ],
+ "entity_nodes": [
+  "AWS Cloud::API Gateway",
+  "AWS Cloud::Joke Bot Lambda",
+  "AWS Cloud::Events",
+  "External Services::Webex Teams",
+  "External Services::icanhazdadjoke API"
+ ],
+ "grouping_nodes": [
+  "AWS Cloud",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "AWS Cloud::API Gateway",
+   "AWS Cloud::Joke Bot Lambda"
+  ],
+  [
+   "AWS Cloud::Events",
+   "AWS Cloud::Joke Bot Lambda"
+  ],
+  [
+   "AWS Cloud::Joke Bot Lambda",
+   "External Services::Webex Teams"
+  ],
+  [
+   "AWS Cloud::Joke Bot Lambda",
+   "External Services::icanhazdadjoke API"
+  ],
+  [
+   "External Services::Webex Teams",
+   "AWS Cloud::API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Cloud": "AWS Cloud",
+  "External Services": "External Services",
+  "AWS Cloud::API Gateway": "API Gateway",
+  "AWS Cloud::Joke Bot Lambda": "Joke Bot Lambda",
+  "AWS Cloud::Events": "Events",
+  "External Services::Webex Teams": "Webex Teams",
+  "External Services::icanhazdadjoke API": "icanhazdadjoke API"
+ },
+ "notes": []
+}

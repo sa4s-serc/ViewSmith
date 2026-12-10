@@ -1,0 +1,73 @@
+{
+ "nodes": [
+  "Client",
+  "Gateway::Netty Producer Server",
+  "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "Gateway::Subscription Watcher",
+  "Gateway::ZK/Nacos/Etcd",
+  "Gateway::Consumer Processor",
+  "Client #2",
+  "RocketMQ",
+  "Gateway"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Gateway::Netty Producer Server",
+  "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "Gateway::Subscription Watcher",
+  "Gateway::ZK/Nacos/Etcd",
+  "Gateway::Consumer Processor",
+  "Client #2",
+  "RocketMQ"
+ ],
+ "grouping_nodes": [
+  "Gateway"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Gateway::Netty Producer Server"
+  ],
+  [
+   "Gateway::Consumer Processor",
+   "Client #2"
+  ],
+  [
+   "Gateway::Consumer Processor",
+   "RocketMQ"
+  ],
+  [
+   "Gateway::Netty Producer Server",
+   "RocketMQ"
+  ],
+  [
+   "Gateway::Subscription Watcher",
+   "Gateway::Consumer Processor"
+  ],
+  [
+   "Gateway::Subscription Watcher",
+   "Gateway::Netty Producer Server"
+  ],
+  [
+   "Gateway::ZK/Nacos/Etcd",
+   "Gateway::Subscription Watcher"
+  ],
+  [
+   "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+   "Gateway::ZK/Nacos/Etcd"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "Gateway::Netty Producer Server": "Netty Producer Server",
+  "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]": "[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "Gateway::Subscription Watcher": "Subscription Watcher",
+  "Gateway::ZK/Nacos/Etcd": "ZK/Nacos/Etcd",
+  "Gateway::Consumer Processor": "Consumer Processor",
+  "Client #2": "Client",
+  "RocketMQ": "RocketMQ",
+  "Gateway": "Gateway"
+ },
+ "notes": []
+}

@@ -1,0 +1,34 @@
+{
+ "summary": "# Qubes OS CTAP Proxy — Repository Analysis Report\n\n## Overview\n\nThe **qubes-app-u2f** repository implements a Qubes OS proxy that securely forwards CTAP (FIDO2/U2F) authentication traffic over qrexec between a browser domain and a USB host domain, enforcing per-qube isolation according to a documented threat model. It supports both CTAP1 (U2F) and CTAP2 (FIDO2) protocols via `python-fido2`.\n\n## Architecture: Three-Tier Proxy Design\n\nThe system follows a **frontend proxy → qrexec → backend service** pattern:\n\n1. **Frontend** (`qctap_proxy.py`): A daemon running in the browser domain that emulates a CTAPHID HID device using pure-Python UHID (`qubesctap/client/uhid.py`) with ctypes. It speaks CTAPHID to the browser (Chrome/Firefox) and dispatches inbound commands (`handle_ctaphid_msg` → CTAP1, `handle_ctaphid_cbor` → CTAP2).\n\n2. **Forwarder**: The `CTAPHIDQrexecDevice` class spawns `qrexec-client-vm <vm> <rpcname>` to reach backend services. qrexec policy (`qubes-rpc-policy/`) restricts calls to `@anyvm → sys-usb` with `user=root`. A return code of 126 maps to `APDU.USE_NOT_SATISFIED`, causing the browser to time out gracefully.\n\n3. **Backend** (`qubesctap/sys_usb/`): Console tools (`qctap_get_info`, `qctap_make_credential`, `qctap_get_assertion`, `qctap_client_pin`, `qctap_dump`) running in the sys-usb domain receive raw requests on stdin, fan them out through a device mux (`mux.py`, with `DEVICE_TIMEOUT=5s`, retry timeout 30s), and write responses to stdout.\n\n## Core Protocols\n\n| Layer | Implementation | Key Mechanisms |\n|---|---|---|\n| **CTAP1** | `qubesctap/ctap1.py` | Metaclass `CommandAPDUMeta` registers commands by APDU INS byte; `CommandAPDU.__new__` dispatches; `from_bytes` validates extended length and trailing garbage, raising `WRONG_DATA` on truncation |\n| **CTAP2** | `qubesctap/ctap2.py` | Frozen dataclass commands (`Info`, `GetInfo`, `MakeCredential`, `GetAssertion`, `ClientPIN`) registered via `@Ctap2RequestRegister.add`; CBOR `to_dict`/`from_dict` mapping |\n| **Abstraction** | `qubesctap/protocol.py` | `RequestWrapper`/`ResponseWrapper` unifies APDU (byte-stuffed) and CBOR (status-prefixed `\\x00`) behind one interface with invalid-request handling and allow-list trimming |\n\nNotably, `CborRequestWrapper.execute` tries CTAP2 first and gracefully falls back to CTAP1 (`USE_NOT_SATISFIED`) for devices lacking CTAP2 support.\n\n## Security Mechanisms\n\n- **Per-qube credential isolation**: The CREDID argument is the first 128 bits of SHA-256 over the credential ID (via `qubesctap/util.py`'s `qrexec_arg`). A key-handle allow-list travels as qrexec arguments (e.g., `u2f.Authenticate+<sha256[:32]>`) and is enforced in `qctap_get_assertion.py` by trimming `GetAssertion.allow_list` before forwarding.\n- **qrexec policy**: `qubes-rpc-policy/` restricts access to `sys-usb` with `user=root`; an advanced registration mechanism (`qctap_make_credential` with `Policy.RegisterArgument`) allows credential discovery.\n- **Optional disabling**: `/etc/qubes/ctap1-disable` and `ctap2-disable` marker files control feature availability.\n\n## Important Files\n\n| File | Role |\n|---|---|\n| `qubesctap/protocol.py` | Core request/response wrappers, APDU/CBOR parsing, allow-list trimming |\n| `qubesctap/client/hidemu.py` | Generic CTAPHID device emulation: channel reassembly (`CTAPHIDChannel`), fragmentation, command dispatch |\n| `qubesctap/client/qctap_proxy.py` | Main proxy daemon with qrexec forwarding and PIN-capability probing (`_pin_allowed`) |\n| `qubesctap/client/uhid.py` | Pure-Python UHID virtual device via ctypes; handles `/dev/uhid` events, bus enumeration (defaults to BLUETOOTH for hidapi), report-descriptor normalization |\n| `qubesctap/sys_usb/mux.py` | Request fan-out across discovered HID devices with timeout/retry |\n| `qubesctap/util.py` | `qrexec_arg` (SHA-256 truncation), raw ctypes descriptor access, `SystemDNotifyProtocol` |\n| `qubes-rpc/` | Shell wrappers to `setup.py`-generated console scripts in `/usr/bin/qctap-*` |\n| `Documentation/qrexec-transport.rst`, `example-authenticate.rst` | Formal transport spec (defines `u2f.Register`, `u2f.Authenticate+CREDID`, `ctap.GetInfo`, `ctap.ClientPin`, `ctap.vnd.VENDOR.COMMAND`) and annotated end-to-end transaction capture |\n\n## Design Patterns\n\n- **Metaclass-based dispatch** for CTAP1 APDU commands and CTAP2 registry entries.\n- **Wrapper decoupling**: HIDI layer never sees protocol details; CTAP1/CTAP2 share one interface.\n- **Defensive parsing** with truncation/garbage checks raising `WRONG_DATA`.\n- **Testing without hardware**: Context-manager stdout mocking (`tests/conftest.py`'s `mocked_stdio`) plus stub CBOR/APDU fixtures.\n- **Immutability**: Frozen dataclasses for CTAP2; allow-list mutation via rebuilding `GetAssertion`.\n- **Logging**: syslog-to-AUTH convention in sys_usb (`NOTSET` verbosity when `qubes-ctap-debug-enable` exists).\n\nThe repository provides a complete, tested implementation bridging modern FIDO2 authentication with Qubes OS's strong security architecture.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 57287,
+ "completion_tokens": 2962,
+ "calls": 2,
+ "seconds": 28472.461,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

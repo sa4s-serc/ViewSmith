@@ -1,0 +1,69 @@
+{
+ "key": "RunnersHi_RunnersHi_Server",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5060.614,
+ "summary_prompt_tokens": 20251,
+ "summary_completion_tokens": 3729,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2827.393,
+ "codegen_prompt_tokens": 61065,
+ "codegen_completion_tokens": 3671,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/RunnersHi_RunnersHi_Server/attempt_1.py\", line 65\n    runner_app ~~~ internet\n               ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 19457,
+   "completion_tokens": 1176,
+   "seconds": 904.152
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/RunnersHi_RunnersHi_Server/attempt_2.py\", line 68\n    mobile_app ~~~ public_internet\n               ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20750,
+   "completion_tokens": 1282,
+   "seconds": 922.878
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/RunnersHi_RunnersHi_Server/attempt_3.py\", line 61\n    mobile_app ~~~ public_internet\n               ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 20858,
+   "completion_tokens": 1213,
+   "seconds": 1000.363
+  }
+ ]
+}

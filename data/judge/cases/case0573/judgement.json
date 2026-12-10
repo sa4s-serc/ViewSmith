@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uses clear Azure icons with labels grouped into named layers, but edges are unlabeled, duplicate arrows from Application Gateway to WAF are confusing, and the edge from AD Connect to Kerberos API crosses group boundaries ambiguously."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the user, Bot channels (Skype, Teams, Web Chat), TLS certificate/https bot DNS endpoint, DNS, AGW-Subnet and BOT-AppService; adds many elements absent from the ground truth (WAF, API Management, Kerberos API, Azure AD, AD Connect, On-Premises network)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon and grouping styles are uniform, but the structure diverges from the ground truth's simple linear flow user -> Bot Service -> Application Gateway in a VNet -> App Service; here Virtual Network is a node on-premises and the Bot Service sits behind the gateway."
+  }
+}

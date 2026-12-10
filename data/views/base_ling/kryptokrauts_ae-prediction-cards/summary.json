@@ -1,0 +1,35 @@
+{
+ "summary": "# Repository Analysis: PredictionCards on Aeternity\n\n## Overview\n\nPredictionCards is a hybrid of NFT art and prediction markets built on the Aeternity blockchain. Users \"rent\" NFTs representing prediction outcomes (e.g., \"lower\" or \"higher\"), and ownership transfers to the longest HODL holder at resolution. The system comprises a smart contract, an oracle service, a process prediction service, and a React frontend.\n\n---\n\n## Smart Contract Layer\n\n**`contract/PredictionCards.aes`** — The main Sophia smart contract with all state management, entrypoints, and event declarations.\n\n**`contract/interface/PredictionCardsInterface.aes`** — Type-safe interface for contract calls.\n\n**Key Contract Functions:**\n- **`rent_nft`** — Validates balance, checks time left, updates HODL duration for the renter.\n- **`process_oracle_response`** — Determines the winning NFT, transfers ownership to the longest HODL holder, distributes rewards.\n- **`claim`** — Allows the winning renter to claim their share of collected rent.\n\n**State Model:**\n- `record` types for `prediction`, `state`, and `nft_balance` enforce structured data.\n- Clear states: `CREATED → ACTIVE → CLOSED → ORACLE_PROCESSED`.\n- **Option types** (`option(oracle_query)`, `option(int)`) handle optional fields (e.g., missing oracle queries or winning NFT IDs).\n- **Event-driven** — `Mint` and `Transfer` events are emitted on state changes.\n- **Dry-run instances** via `getDryRunInstance()` for frontend reads.\n- **Caller identity** — functions accept `Call.caller` rather than a direct `caller` parameter.\n\n**AENS Integration:**\n- The `predictioncards.chain` AENS name points to the deployed contract address, enabling dynamic contract resolution.\n\n---\n\n## Oracle Service Layer\n\n**`oracle-service/src/main`** — Java-based oracle service that polls for and resolves OracleQueryTx.\n\n**Oracle Query Lifecycle:**\n`OracleRegisterTransactionModel` → `OracleQueryTransactionModel` → `OracleRespondTransactionModel` → `OracleQueryResult`\n\n**`PredictionOracle.java`** — Scheduled job (`checkForQueryAndRespond`) that:\n- Checks for oracle queries via `ChainInteraction`\n- Parses queries (ticker, predicted price, date)\n- Fetches real-time price from Coingecko API\n- Determines outcome (`higher` or `lower_or_equal`)\n- Sends oracle response back\n\n**`checkOracleExpired`** — Scheduled job that extends oracle TTL.\n\n---\n\n## Process Prediction Service Layer\n\n**`ChainInteraction.java`** — Core blockchain interaction layer connecting to Aeternity network.\n- Manages AENS name registration/updates\n- Handles Oracle communication (checking queries, responding, extending TTL)\n- Implements blockchain transaction waiting with retry logic\n- Maintains a `predictionIdQueryMap` to track oracle queries ↔ prediction mapping\n- Provides helper methods: `registerOracle`, `extendOracle`, `fundAddress`, transaction handling\n\n**`ProcessPrediction.java`** — Spring Boot application with scheduled tasks orchestrating the prediction resolution pipeline:\n- `askOracle()` — Periodically asks the oracle to resolve prediction outcomes\n- `processOracleResponse()` — Processes resolved oracle responses\n- `extendName()` — Ready to enable for automatic AENS name extension\n\n**`ServiceConfig.java`** — Spring `@Component` configuration class injected via `@Value` annotations. Loads all environment properties (compiler URL, base URL, network, VM settings, oracle config, scheduling delays, user addresses).\n\n**`PredictionOracle.java`** (contract reading) — Reads `PredictionCards` contract to get closed predictions and check oracle state.\n\n---\n\n## Frontend Layer\n\n**`frontend/src/App.tsx`** — React app entry point with routing.\n**`frontend/src/common/aeternity/WalletClient.ts`** — Wallet integration using Superhero Wallet via `@aeternity/aepp-sdk`.\n**`frontend/src/common/api/PredictionCards.api.ts`** — API layer that generates contract calls dynamically.\n**`frontend/src/state.ts`** — Redux store initialization.\n\n**Frontend Architecture:**\n- Three-layer: Presentation (React + TypeScript + Redux + styled-components), Smart Contract (Aeternity/Sophia), Oracle + Orchestration (Java)\n- Uses `aepp-sdk-js` to consume contract data\n- `getDryRunInstance()` for simulation\n\n---\n\n## Key Design Patterns\n\n1. **Service Configuration Pattern** — Spring `@Component` + `@Value` for externalized configuration\n2. **Scheduled Task Pattern** — `@Scheduled` annotations for periodic execution with configurable intervals\n3. **Repository Pattern** — `ChainInteraction` manages a map of prediction IDs to Oracle queries\n4. **Contract-Abstraction Pattern** — `ChainInteraction` abstracts direct contract calls\n5. **State Management Pattern** — In-memory state management for oracle query IDs and prediction responses\n\n---\n\n## Data Flow Summary\n\n1. **Oracle Service** queries `ChainInteraction` → `PredictionCards` contract → fetches real-time price → determines outcome → responds to oracle\n2. **Process Prediction Service** polls `ChainInteraction` → checks for closed predictions → triggers oracle → processes responses → updates state\n3. **Frontend** displays predictions and manages user interaction via React components\n\n---\n\n## Next Step\n\nThe analysis continues with additional files including `WalletClient.ts` (wallet connectivity), `PredictionCards.api.ts` (API client layer), and the full test suite. The next section covers the frontend structure, state management, and test configurations.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 2,
+ "adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 71574,
+ "completion_tokens": 3301,
+ "calls": 3,
+ "seconds": 4382.619,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

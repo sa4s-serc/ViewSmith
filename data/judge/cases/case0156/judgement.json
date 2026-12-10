@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uses standard AWS icons with clear names, but edges are unlabeled (no invokes/reads/writes/GET /leaderboard), the Twitter event source is shown as a person icon, and the API Gateway arrow points to the Web Client rather than from it, which is confusing."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "All main components are present (UI/Web Client, API Gateway, GetLeaderboard and TweetProcessor Lambdas, DynamoDB Leaderboard table, Twitter event source), but the client-to-API direction is wrong, GetLeaderboard is shown writing to rather than reading from the table, edge labels are missing, and the retweet-leaderboard stack boundary is absent."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon style is uniform and the two flows (event source -> TweetProcessor -> table; client -> API -> GetLeaderboard -> table) broadly match the ground truth, but edge directions and the lack of grouping reduce semantic alignment."
+  }
+}

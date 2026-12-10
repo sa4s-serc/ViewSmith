@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "User Interface Layer",
+  "Application Layer",
+  "Data Layer",
+  "Data Layer::Storage",
+  "User Interface Layer::Users",
+  "User Interface Layer::ArgaelForm GUI",
+  "Application Layer::ARGAEL Application",
+  "Application Layer::Report Generator",
+  "Data Layer::Storage::Users & Config",
+  "Data Layer::Storage::Proposals & Comments",
+  "Data Layer::Event Queue"
+ ],
+ "entity_nodes": [
+  "User Interface Layer::Users",
+  "User Interface Layer::ArgaelForm GUI",
+  "Application Layer::ARGAEL Application",
+  "Application Layer::Report Generator",
+  "Data Layer::Storage::Users & Config",
+  "Data Layer::Storage::Proposals & Comments",
+  "Data Layer::Event Queue"
+ ],
+ "grouping_nodes": [
+  "User Interface Layer",
+  "Application Layer",
+  "Data Layer",
+  "Data Layer::Storage"
+ ],
+ "edges": [
+  [
+   "Application Layer::ARGAEL Application",
+   "Application Layer::Report Generator"
+  ],
+  [
+   "Application Layer::ARGAEL Application",
+   "Data Layer::Event Queue"
+  ],
+  [
+   "Application Layer::ARGAEL Application",
+   "Data Layer::Storage::Proposals & Comments"
+  ],
+  [
+   "Application Layer::ARGAEL Application",
+   "Data Layer::Storage::Users & Config"
+  ],
+  [
+   "Application Layer::Report Generator",
+   "Data Layer::Storage::Proposals & Comments"
+  ],
+  [
+   "Data Layer::Event Queue",
+   "Application Layer::Report Generator"
+  ],
+  [
+   "User Interface Layer::ArgaelForm GUI",
+   "Application Layer::ARGAEL Application"
+  ],
+  [
+   "User Interface Layer::Users",
+   "User Interface Layer::ArgaelForm GUI"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User Interface Layer": "User Interface Layer",
+  "Application Layer": "Application Layer",
+  "Data Layer": "Data Layer",
+  "Data Layer::Storage": "Storage",
+  "User Interface Layer::Users": "Users",
+  "User Interface Layer::ArgaelForm GUI": "ArgaelForm GUI",
+  "Application Layer::ARGAEL Application": "ARGAEL Application",
+  "Application Layer::Report Generator": "Report Generator",
+  "Data Layer::Storage::Users & Config": "Users & Config",
+  "Data Layer::Storage::Proposals & Comments": "Proposals & Comments",
+  "Data Layer::Event Queue": "Event Queue"
+ },
+ "notes": []
+}

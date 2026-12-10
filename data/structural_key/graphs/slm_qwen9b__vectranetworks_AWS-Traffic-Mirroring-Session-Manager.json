@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Session Mirror Blacklist",
+  "Session Mirror Config VPC",
+  "Vectra Cognito Detect",
+  "Network Load Balancer (NLB)",
+  "AWS SDK (boto3)",
+  "Traffic Mirror Target",
+  "Tap Engine",
+  "Amazon EC2"
+ ],
+ "entity_nodes": [
+  "Session Mirror Blacklist",
+  "Session Mirror Config VPC",
+  "Vectra Cognito Detect",
+  "Network Load Balancer (NLB)",
+  "AWS SDK (boto3)",
+  "Traffic Mirror Target",
+  "Tap Engine",
+  "Amazon EC2"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Network Load Balancer (NLB)",
+   "Session Mirror Blacklist"
+  ],
+  [
+   "Session Mirror Blacklist",
+   "AWS SDK (boto3)"
+  ],
+  [
+   "Session Mirror Blacklist",
+   "Amazon EC2"
+  ],
+  [
+   "Session Mirror Config VPC",
+   "Network Load Balancer (NLB)"
+  ],
+  [
+   "Session Mirror Config VPC",
+   "Session Mirror Blacklist"
+  ],
+  [
+   "Session Mirror Config VPC",
+   "Tap Engine"
+  ],
+  [
+   "Tap Engine",
+   "AWS SDK (boto3)"
+  ],
+  [
+   "Tap Engine",
+   "Amazon EC2"
+  ],
+  [
+   "Tap Engine",
+   "Network Load Balancer (NLB)"
+  ],
+  [
+   "Tap Engine",
+   "Session Mirror Blacklist"
+  ],
+  [
+   "Tap Engine",
+   "Traffic Mirror Target"
+  ],
+  [
+   "Tap Engine",
+   "Vectra Cognito Detect"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Session Mirror Blacklist": "Session Mirror Blacklist",
+  "Session Mirror Config VPC": "Session Mirror Config VPC",
+  "Vectra Cognito Detect": "Vectra Cognito Detect",
+  "Network Load Balancer (NLB)": "Network Load Balancer (NLB)",
+  "AWS SDK (boto3)": "AWS SDK (boto3)",
+  "Traffic Mirror Target": "Traffic Mirror Target",
+  "Tap Engine": "Tap Engine",
+  "Amazon EC2": "Amazon EC2"
+ },
+ "notes": []
+}

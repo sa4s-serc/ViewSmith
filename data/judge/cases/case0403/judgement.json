@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Recognizable icons and labeled groups, but many orthogonal connectors run in parallel and cross, with edge labels (fetch, export, status, metrics, update) floating far from their edges so it is hard to tell which label belongs to which line."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth is a sequence diagram of Client, SageMaker, ECS and S3: fit() call, download inputs from S3, run image/mount data, copy and exec python on ECS, upload outputs to S3, and client fetching output. None of Client, SageMaker or ECS appear and the message sequence is absent; only a generic Data Storage bucket vaguely matches S3. Many unrelated elements (API Gateway, Auth, Kubernetes pods, Lambda BFF, event bus, job queue, state DB) are added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icon styling is internally uniform, but the diagram is a component deployment view of a different system rather than the ground truth's interaction sequence; structure and semantics are not aligned."
+  }
+}

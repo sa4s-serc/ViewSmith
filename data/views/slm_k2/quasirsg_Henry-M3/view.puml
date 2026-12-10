@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+autonumber
+hide footbox
+actor "Browser (client)" as E2
+participant "Demo" as E9 <<subsystem>>
+participant "Express package" as E1 <<server>>
+participant "Routes (myapp/routes/index.js)" as E4 <<service>>
+participant "GET Route Handler" as E7 <<function>>
+participant "capitalize" as E8 <<function>>
+participant "Error Handler" as E3 <<subsystem>>
+participant "nodemon" as E6 <<server>>
+participant "Static Files" as E5 <<subsystem>>
+E2 -> E9 : requests demo page
+E2 -> E1 : requests pages
+E1 -> E4 : dispatches to routes
+E4 -> E1 : uses Express
+E4 -> E7 : dispatches to handler
+E7 -> E8 : invokes helper
+E3 -> E4 : imports routes
+E3 -> E8 : imports helper
+E3 -> E1 : uses Express
+E6 -> E1 : supervises/restarts
+E1 -> E5 : serves static assets
+@enduml

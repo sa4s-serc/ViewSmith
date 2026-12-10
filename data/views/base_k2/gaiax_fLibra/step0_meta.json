@@ -1,0 +1,50 @@
+{
+ "key": "gaiax_fLibra",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": true,
+ "image": "flibra.png",
+ "attempts_used": 1,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 28429.811,
+ "summary_prompt_tokens": 30977,
+ "summary_completion_tokens": 2858,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 8437.695,
+ "codegen_prompt_tokens": 19374,
+ "codegen_completion_tokens": 1060,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": true,
+   "finish_reason": "stop",
+   "outputs": [
+    "flibra.png"
+   ],
+   "image": "flibra.png",
+   "error": "",
+   "prompt_tokens": 19374,
+   "completion_tokens": 1060,
+   "seconds": 8437.695
+  }
+ ]
+}

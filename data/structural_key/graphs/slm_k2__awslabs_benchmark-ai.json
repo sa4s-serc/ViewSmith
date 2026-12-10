@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  "anubis client",
+  "BFF (backend-for-frontend) service",
+  "fetcher",
+  "executor",
+  "Kafka (MSK)",
+  "watcher",
+  "Elasticsearch",
+  "CloudWatch",
+  "Prometheus"
+ ],
+ "entity_nodes": [
+  "anubis client",
+  "BFF (backend-for-frontend) service",
+  "fetcher",
+  "executor",
+  "Kafka (MSK)",
+  "watcher",
+  "Elasticsearch",
+  "CloudWatch",
+  "Prometheus"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "BFF (backend-for-frontend) service",
+   "executor"
+  ],
+  [
+   "BFF (backend-for-frontend) service",
+   "fetcher"
+  ],
+  [
+   "anubis client",
+   "BFF (backend-for-frontend) service"
+  ],
+  [
+   "executor",
+   "CloudWatch"
+  ],
+  [
+   "executor",
+   "Elasticsearch"
+  ],
+  [
+   "executor",
+   "Kafka (MSK)"
+  ],
+  [
+   "executor",
+   "Prometheus"
+  ],
+  [
+   "fetcher",
+   "CloudWatch"
+  ],
+  [
+   "fetcher",
+   "Kafka (MSK)"
+  ],
+  [
+   "watcher",
+   "CloudWatch"
+  ],
+  [
+   "watcher",
+   "Kafka (MSK)"
+  ],
+  [
+   "watcher",
+   "Prometheus"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "anubis client": "anubis client",
+  "BFF (backend-for-frontend) service": "BFF (backend-for-frontend) service",
+  "fetcher": "fetcher",
+  "executor": "executor",
+  "Kafka (MSK)": "Kafka (MSK)",
+  "watcher": "watcher",
+  "Elasticsearch": "Elasticsearch",
+  "CloudWatch": "CloudWatch",
+  "Prometheus": "Prometheus"
+ },
+ "notes": []
+}

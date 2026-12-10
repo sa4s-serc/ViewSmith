@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "External Data Sources",
+  "Ingestion & Processing Layer",
+  "Core Calculation Service",
+  "API & Access Layer",
+  "Data Persistence",
+  "Deployment & Infrastructure",
+  "External Data Sources::GitLab CI/CD",
+  "External Data Sources::Prometheus",
+  "Ingestion & Processing Layer::Ingestion Service",
+  "Ingestion & Processing Layer::Daos",
+  "Ingestion & Processing Layer::Models",
+  "Core Calculation Service::Dora Backend Service",
+  "API & Access Layer::api_gateway",
+  "Data Persistence::MongoDB",
+  "Deployment & Infrastructure::Kind Cluster",
+  "Deployment & Infrastructure::docker_compose"
+ ],
+ "entity_nodes": [
+  "External Data Sources::GitLab CI/CD",
+  "External Data Sources::Prometheus",
+  "Ingestion & Processing Layer::Ingestion Service",
+  "Ingestion & Processing Layer::Daos",
+  "Ingestion & Processing Layer::Models",
+  "Core Calculation Service::Dora Backend Service",
+  "API & Access Layer::api_gateway",
+  "Data Persistence::MongoDB",
+  "Deployment & Infrastructure::Kind Cluster",
+  "Deployment & Infrastructure::docker_compose"
+ ],
+ "grouping_nodes": [
+  "External Data Sources",
+  "Ingestion & Processing Layer",
+  "Core Calculation Service",
+  "API & Access Layer",
+  "Data Persistence",
+  "Deployment & Infrastructure"
+ ],
+ "edges": [
+  [
+   "API & Access Layer::api_gateway",
+   "External Data Sources::GitLab CI/CD"
+  ],
+  [
+   "Core Calculation Service::Dora Backend Service",
+   "API & Access Layer::api_gateway"
+  ],
+  [
+   "Core Calculation Service::Dora Backend Service",
+   "Data Persistence::MongoDB"
+  ],
+  [
+   "Core Calculation Service::Dora Backend Service",
+   "Deployment & Infrastructure::Kind Cluster"
+  ],
+  [
+   "Core Calculation Service::Dora Backend Service",
+   "External Data Sources::GitLab CI/CD"
+  ],
+  [
+   "Core Calculation Service::Dora Backend Service",
+   "External Data Sources::Prometheus"
+  ],
+  [
+   "Deployment & Infrastructure::docker_compose",
+   "Core Calculation Service::Dora Backend Service"
+  ],
+  [
+   "Deployment & Infrastructure::docker_compose",
+   "Data Persistence::MongoDB"
+  ],
+  [
+   "External Data Sources::GitLab CI/CD",
+   "Ingestion & Processing Layer::Ingestion Service"
+  ],
+  [
+   "External Data Sources::Prometheus",
+   "Ingestion & Processing Layer::Ingestion Service"
+  ],
+  [
+   "Ingestion & Processing Layer::Daos",
+   "Data Persistence::MongoDB"
+  ],
+  [
+   "Ingestion & Processing Layer::Daos",
+   "Ingestion & Processing Layer::Models"
+  ],
+  [
+   "Ingestion & Processing Layer::Ingestion Service",
+   "Data Persistence::MongoDB"
+  ],
+  [
+   "Ingestion & Processing Layer::Ingestion Service",
+   "Ingestion & Processing Layer::Daos"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Data Sources": "External Data Sources",
+  "Ingestion & Processing Layer": "Ingestion & Processing Layer",
+  "Core Calculation Service": "Core Calculation Service",
+  "API & Access Layer": "API & Access Layer",
+  "Data Persistence": "Data Persistence",
+  "Deployment & Infrastructure": "Deployment & Infrastructure",
+  "External Data Sources::GitLab CI/CD": "GitLab CI/CD",
+  "External Data Sources::Prometheus": "Prometheus",
+  "Ingestion & Processing Layer::Ingestion Service": "Ingestion Service",
+  "Ingestion & Processing Layer::Daos": "Daos",
+  "Ingestion & Processing Layer::Models": "Models",
+  "Core Calculation Service::Dora Backend Service": "Dora Backend Service",
+  "API & Access Layer::api_gateway": "api_gateway",
+  "Data Persistence::MongoDB": "MongoDB",
+  "Deployment & Infrastructure::Kind Cluster": "Kind Cluster",
+  "Deployment & Infrastructure::docker_compose": "docker_compose"
+ },
+ "notes": []
+}

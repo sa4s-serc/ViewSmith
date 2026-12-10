@@ -1,0 +1,58 @@
+{
+ "nodes": [
+  "Message Queue Layer",
+  "Data Persistence Layer",
+  "Tarzan Server",
+  "Client",
+  "Message Queue Layer::RocketMQ",
+  "Data Persistence Layer::Cache",
+  "Data Persistence Layer::MySQL",
+  "Data Persistence Layer::Data Store"
+ ],
+ "entity_nodes": [
+  "Tarzan Server",
+  "Client",
+  "Message Queue Layer::RocketMQ",
+  "Data Persistence Layer::Cache",
+  "Data Persistence Layer::MySQL",
+  "Data Persistence Layer::Data Store"
+ ],
+ "grouping_nodes": [
+  "Message Queue Layer",
+  "Data Persistence Layer"
+ ],
+ "edges": [
+  [
+   "Client",
+   "Tarzan Server"
+  ],
+  [
+   "Tarzan Server",
+   "Data Persistence Layer::Cache"
+  ],
+  [
+   "Tarzan Server",
+   "Data Persistence Layer::Data Store"
+  ],
+  [
+   "Tarzan Server",
+   "Data Persistence Layer::MySQL"
+  ],
+  [
+   "Tarzan Server",
+   "Message Queue Layer::RocketMQ"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Message Queue Layer": "Message Queue Layer",
+  "Data Persistence Layer": "Data Persistence Layer",
+  "Tarzan Server": "Tarzan Server",
+  "Client": "Client",
+  "Message Queue Layer::RocketMQ": "RocketMQ",
+  "Data Persistence Layer::Cache": "Cache",
+  "Data Persistence Layer::MySQL": "MySQL",
+  "Data Persistence Layer::Data Store": "Data Store"
+ },
+ "notes": []
+}

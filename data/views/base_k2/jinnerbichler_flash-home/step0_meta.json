@@ -1,0 +1,70 @@
+{
+ "key": "jinnerbichler_flash-home",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 5612.022,
+ "summary_prompt_tokens": 14412,
+ "summary_completion_tokens": 3021,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4494.023,
+ "codegen_prompt_tokens": 63854,
+ "codegen_completion_tokens": 5689,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jinnerbichler_flash-home/attempt_1.py\", line 1\n    Since the architecture is built on MQTT and IOTA Flash Channels with Home Assistant as the user-facing layer, I'll use on-prem nodes and IoT nodes from the diagrams library to represent the coffee client, broker, channels, and the UI components. The provided import list doesn't include a dedicated MQTT node, so I'll use the closest on-prem queue node for the broker and represent the Tangle infrastructure with a database node.\n                                                                                                                                                                                                                                                                                                                              ^\nSyntaxError: unterminated string literal (detected at line 1)\n",
+   "prompt_tokens": 19516,
+   "completion_tokens": 4096,
+   "seconds": 3799.064
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jinnerbichler_flash-home/attempt_2.py\", line 23, in <module>\n    tangle_note = tangle.note(\n                  ^^^^^^^^^^^\nAttributeError: 'Postgresql' object has no attribute 'note'\n",
+   "prompt_tokens": 23810,
+   "completion_tokens": 883,
+   "seconds": 453.572
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/jinnerbichler_flash-home/attempt_3.py\", line 49, in <module>\n    ha.add(state_listener)\n    ^^^^^^\nAttributeError: 'Nginx' object has no attribute 'add'\n",
+   "prompt_tokens": 20528,
+   "completion_tokens": 710,
+   "seconds": 241.387
+  }
+ ]
+}

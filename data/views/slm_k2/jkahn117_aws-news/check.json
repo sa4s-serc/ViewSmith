@@ -1,0 +1,32 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 12,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V5 reversed 'AWS AppSync (GraphQL API)' -managed by Amplify-> 'Amplify Console' as -manages Amplify->",
+  "V5 reversed 'Pinpoint' -managed by Amplify-> 'Amplify Console' as -manages Amplify->",
+  "V5 reversed 'AWS AppSync (GraphQL API)' -managed by Amplify-> 'Amplify Console' as -manages Amplify->",
+  "V5 reversed 'Pinpoint' -managed by Amplify-> 'Amplify Console' as -manages Amplify->",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Pinpoint' -store interaction artifacts-> 'S3 Content Bucket'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Pinpoint' -stream analytics-> 'ElastiCache (Redis)'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Analytics Stream Processor' -write analytics to Redis-> 'ElastiCache (Redis)'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Lambda (Content Serving)' -fetch article metadata-> 'DynamoDB (Articles/Blogs tables)'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Lambda (Content Serving)' -fetch cached articles-> 'ElastiCache (Redis)'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'LoadBlogs State Machine' -fetch blog content-> 'S3 Content Bucket'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Frontend (Next.js / React)' -hosted static site-> 'Amplify Console'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Ingestion Lambda Functions' -deployed via Amplify-> 'Amplify Console'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Amplify Console' -manages Amplify-> 'AWS AppSync (GraphQL API)'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Lambda (Content Serving)' -deployed via Amplify-> 'Amplify Console'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Amplify Console' -manages Amplify-> 'Pinpoint'",
+  "V2 budget (18 arrows for 12 nodes): dropped 'Analytics Stream Processor' -deployed via Amplify-> 'Amplify Console'"
+ ]
+}

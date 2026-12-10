@@ -1,0 +1,141 @@
+{
+ "nodes": [
+  "User/Admin",
+  "anubis-setup",
+  "EKS",
+  "S3 (Dataset Cache)",
+  "CodeBuild",
+  "BFF (Backend-for-Frontend)",
+  "Executor",
+  "Kafka",
+  "SageMaker",
+  "Watcher",
+  "CloudWatch",
+  "Grafana",
+  "Metrics Pusher",
+  "Elasticsearch",
+  "Prometheus",
+  "Fetcher"
+ ],
+ "entity_nodes": [
+  "User/Admin",
+  "anubis-setup",
+  "EKS",
+  "S3 (Dataset Cache)",
+  "CodeBuild",
+  "BFF (Backend-for-Frontend)",
+  "Executor",
+  "Kafka",
+  "SageMaker",
+  "Watcher",
+  "CloudWatch",
+  "Grafana",
+  "Metrics Pusher",
+  "Elasticsearch",
+  "Prometheus",
+  "Fetcher"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "BFF (Backend-for-Frontend)",
+   "Executor"
+  ],
+  [
+   "CodeBuild",
+   "EKS"
+  ],
+  [
+   "CodeBuild",
+   "Executor"
+  ],
+  [
+   "CodeBuild",
+   "S3 (Dataset Cache)"
+  ],
+  [
+   "Executor",
+   "Kafka"
+  ],
+  [
+   "Executor",
+   "S3 (Dataset Cache)"
+  ],
+  [
+   "Executor",
+   "SageMaker"
+  ],
+  [
+   "Metrics Pusher",
+   "CloudWatch"
+  ],
+  [
+   "Metrics Pusher",
+   "Elasticsearch"
+  ],
+  [
+   "Metrics Pusher",
+   "Kafka"
+  ],
+  [
+   "Metrics Pusher",
+   "Prometheus"
+  ],
+  [
+   "User/Admin",
+   "anubis-setup"
+  ],
+  [
+   "Watcher",
+   "CloudWatch"
+  ],
+  [
+   "Watcher",
+   "Grafana"
+  ],
+  [
+   "Watcher",
+   "Kafka"
+  ],
+  [
+   "Watcher",
+   "SageMaker"
+  ],
+  [
+   "anubis-setup",
+   "BFF (Backend-for-Frontend)"
+  ],
+  [
+   "anubis-setup",
+   "CodeBuild"
+  ],
+  [
+   "anubis-setup",
+   "EKS"
+  ],
+  [
+   "anubis-setup",
+   "S3 (Dataset Cache)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User/Admin": "User/Admin",
+  "anubis-setup": "anubis-setup",
+  "EKS": "EKS",
+  "S3 (Dataset Cache)": "S3 (Dataset Cache)",
+  "CodeBuild": "CodeBuild",
+  "BFF (Backend-for-Frontend)": "BFF (Backend-for-Frontend)",
+  "Executor": "Executor",
+  "Kafka": "Kafka",
+  "SageMaker": "SageMaker",
+  "Watcher": "Watcher",
+  "CloudWatch": "CloudWatch",
+  "Grafana": "Grafana",
+  "Metrics Pusher": "Metrics Pusher",
+  "Elasticsearch": "Elasticsearch",
+  "Prometheus": "Prometheus",
+  "Fetcher": "Fetcher"
+ },
+ "notes": []
+}

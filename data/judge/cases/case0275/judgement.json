@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Few nodes and readable labels, but nesting is misleading (Oracle Service and Smart Contract shown inside Process Prediction Service, all inside Frontend) and Wallet Client is disconnected."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Missing the User, IPFS, the aeternity blockchain container and the frontend's interactions (create prediction, rent NFT, dry-run reads, load GIFs); the process-prediction-service polling and oracle query/response flows are absent; adds AENS and Wallet Client not in ground truth."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth places two off-chain services and the frontend around a central blockchain-hosted contract; generated collapses everything into the frontend with the contract nested inside a service, contradicting that structure."
+  }
+}

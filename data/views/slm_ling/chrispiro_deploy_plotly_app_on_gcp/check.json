@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 8,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop gcloud_app_deploy: no connections and no files",
+  "drop vertex_ai_notebooks: no connections and no files"
+ ],
+ "tidy": [
+  "V1 dropped containment arrow 'Dash App' -deployed on-> 'app_engine'",
+  "V1 dropped containment step 'Dash App' -deployed on-> 'app_engine'"
+ ]
+}

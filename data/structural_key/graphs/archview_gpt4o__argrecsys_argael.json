@@ -1,0 +1,163 @@
+{
+ "nodes": [
+  "ARGAEL Application",
+  "Data Storage",
+  "Data Processing",
+  "User",
+  "ARGAEL Application::ARGAEL",
+  "ARGAEL Application::GUI",
+  "ARGAEL Application::IO Manager",
+  "ARGAEL Application::Data Manager",
+  "ARGAEL Application::Report Formatter",
+  "Data Storage::JSONL Data",
+  "Data Storage::CSV Data",
+  "Data Storage::HTML Templates",
+  "Data Processing::Argument Annotation",
+  "Data Processing::Annotation Evaluation",
+  "Data Processing::Argument Models",
+  "Version Control",
+  "CI/CD",
+  "Monitoring",
+  "Logging",
+  "Config Management",
+  "Containerization",
+  "Web Server",
+  "Event Queue"
+ ],
+ "entity_nodes": [
+  "User",
+  "ARGAEL Application::ARGAEL",
+  "ARGAEL Application::GUI",
+  "ARGAEL Application::IO Manager",
+  "ARGAEL Application::Data Manager",
+  "ARGAEL Application::Report Formatter",
+  "Data Storage::JSONL Data",
+  "Data Storage::CSV Data",
+  "Data Storage::HTML Templates",
+  "Data Processing::Argument Annotation",
+  "Data Processing::Annotation Evaluation",
+  "Data Processing::Argument Models",
+  "Version Control",
+  "CI/CD",
+  "Monitoring",
+  "Logging",
+  "Config Management",
+  "Containerization",
+  "Web Server",
+  "Event Queue"
+ ],
+ "grouping_nodes": [
+  "ARGAEL Application",
+  "Data Storage",
+  "Data Processing"
+ ],
+ "edges": [
+  [
+   "ARGAEL Application::ARGAEL",
+   "ARGAEL Application::IO Manager"
+  ],
+  [
+   "ARGAEL Application::Data Manager",
+   "ARGAEL Application::Report Formatter"
+  ],
+  [
+   "ARGAEL Application::GUI",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "ARGAEL Application::IO Manager",
+   "ARGAEL Application::Data Manager"
+  ],
+  [
+   "ARGAEL Application::IO Manager",
+   "Data Storage::CSV Data"
+  ],
+  [
+   "ARGAEL Application::IO Manager",
+   "Data Storage::JSONL Data"
+  ],
+  [
+   "ARGAEL Application::Report Formatter",
+   "Data Storage::HTML Templates"
+  ],
+  [
+   "CI/CD",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "Config Management",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "Containerization",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "Data Processing::Annotation Evaluation",
+   "ARGAEL Application::IO Manager"
+  ],
+  [
+   "Data Processing::Argument Annotation",
+   "Data Processing::Annotation Evaluation"
+  ],
+  [
+   "Data Processing::Argument Models",
+   "Data Processing::Annotation Evaluation"
+  ],
+  [
+   "Event Queue",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "Logging",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "Monitoring",
+   "ARGAEL Application::ARGAEL"
+  ],
+  [
+   "User",
+   "ARGAEL Application::GUI"
+  ],
+  [
+   "User",
+   "Web Server"
+  ],
+  [
+   "Version Control",
+   "CI/CD"
+  ],
+  [
+   "Web Server",
+   "ARGAEL Application::ARGAEL"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ARGAEL Application": "ARGAEL Application",
+  "Data Storage": "Data Storage",
+  "Data Processing": "Data Processing",
+  "User": "User",
+  "ARGAEL Application::ARGAEL": "ARGAEL",
+  "ARGAEL Application::GUI": "GUI",
+  "ARGAEL Application::IO Manager": "IO Manager",
+  "ARGAEL Application::Data Manager": "Data Manager",
+  "ARGAEL Application::Report Formatter": "Report Formatter",
+  "Data Storage::JSONL Data": "JSONL Data",
+  "Data Storage::CSV Data": "CSV Data",
+  "Data Storage::HTML Templates": "HTML Templates",
+  "Data Processing::Argument Annotation": "Argument Annotation",
+  "Data Processing::Annotation Evaluation": "Annotation Evaluation",
+  "Data Processing::Argument Models": "Argument Models",
+  "Version Control": "Version Control",
+  "CI/CD": "CI/CD",
+  "Monitoring": "Monitoring",
+  "Logging": "Logging",
+  "Config Management": "Config Management",
+  "Containerization": "Containerization",
+  "Web Server": "Web Server",
+  "Event Queue": "Event Queue"
+ },
+ "notes": []
+}

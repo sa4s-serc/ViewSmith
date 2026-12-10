@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam monochrome true
+component "Layer 7 Gateway" as E8 <<subsystem>> {
+  node "Nginx" as E1
+}
+component "Application Service" as E9 <<subsystem>> {
+  component "fcgi-function" as E4 <<service>>
+}
+component "Initialization Subsystem" as E10 <<subsystem>> {
+  component "ffunc_main" as E3 <<function>>
+}
+component "Concurrency Subsystem" as E11 <<subsystem>> {
+  component "ffunc_thread_worker" as E5 <<function>>
+}
+component "Request Processing Subsystem" as E12 <<subsystem>> {
+  component "getProfile" as E6 <<function>>
+  component "handle_request" as E7 <<function>>
+}
+component "Protocol Layer" as E13 <<subsystem>> {
+  component "FastCGI" as E2 <<external service>>
+}
+E1 ..> E4 : "forwards HTTP to FastCGI"
+E4 ..> E3 : "initializes and configures"
+E3 ..> E5 : "creates thread pool"
+E5 ..> E7 : "dispatches request"
+E7 ..> E6 : "executes business logic"
+E5 ..> E1 : "uses protocol"
+E5 ..> E2 : "uses protocol"
+E4 ..> E1 : "uses protocol"
+E6 ..> E1 : "uses protocol"
+@enduml

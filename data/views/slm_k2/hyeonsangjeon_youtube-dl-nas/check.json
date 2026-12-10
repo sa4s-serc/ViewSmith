@@ -1,0 +1,20 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 8,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [],
+ "tidy": [
+  "V1 dropped containment arrow 'Download Worker (download_manager / dl_worker)' -executes within container-> 'NAS Docker Container (web queue server)'",
+  "V1 dropped containment arrow 'Scheduler (daily yt-dlp update)' -runs inside container-> 'NAS Docker Container (web queue server)'",
+  "V1 dropped containment step 'Download Worker (download_manager / dl_worker)' -executes within container-> 'NAS Docker Container (web queue server)'",
+  "V1 dropped containment step 'Scheduler (daily yt-dlp update)' -runs inside container-> 'NAS Docker Container (web queue server)'"
+ ]
+}

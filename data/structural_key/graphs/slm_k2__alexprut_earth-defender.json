@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "client",
+  "server",
+  "data",
+  "infrastructure",
+  "client::Browser (game client)",
+  "client::Three.js",
+  "client::Bower",
+  "server::WebServer",
+  "server::Erlang Game Server",
+  "data::Global Room State",
+  "infrastructure::DNS / Load Balancer"
+ ],
+ "entity_nodes": [
+  "client::Browser (game client)",
+  "client::Three.js",
+  "client::Bower",
+  "server::WebServer",
+  "server::Erlang Game Server",
+  "data::Global Room State",
+  "infrastructure::DNS / Load Balancer"
+ ],
+ "grouping_nodes": [
+  "client",
+  "server",
+  "data",
+  "infrastructure"
+ ],
+ "edges": [
+  [
+   "client::Bower",
+   "client::Browser (game client)"
+  ],
+  [
+   "client::Browser (game client)",
+   "client::Bower"
+  ],
+  [
+   "client::Browser (game client)",
+   "client::Three.js"
+  ],
+  [
+   "client::Browser (game client)",
+   "infrastructure::DNS / Load Balancer"
+  ],
+  [
+   "client::Browser (game client)",
+   "server::Erlang Game Server"
+  ],
+  [
+   "client::Browser (game client)",
+   "server::WebServer"
+  ],
+  [
+   "client::Three.js",
+   "client::Browser (game client)"
+  ],
+  [
+   "data::Global Room State",
+   "server::Erlang Game Server"
+  ],
+  [
+   "infrastructure::DNS / Load Balancer",
+   "client::Browser (game client)"
+  ],
+  [
+   "infrastructure::DNS / Load Balancer",
+   "server::WebServer"
+  ],
+  [
+   "server::Erlang Game Server",
+   "client::Browser (game client)"
+  ],
+  [
+   "server::Erlang Game Server",
+   "data::Global Room State"
+  ],
+  [
+   "server::WebServer",
+   "client::Browser (game client)"
+  ],
+  [
+   "server::WebServer",
+   "infrastructure::DNS / Load Balancer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "server": "server",
+  "data": "data",
+  "infrastructure": "infrastructure",
+  "client::Browser (game client)": "Browser (game client)",
+  "client::Three.js": "Three.js",
+  "client::Bower": "Bower",
+  "server::WebServer": "WebServer",
+  "server::Erlang Game Server": "Erlang Game Server",
+  "data::Global Room State": "Global Room State",
+  "infrastructure::DNS / Load Balancer": "DNS / Load Balancer"
+ },
+ "notes": []
+}

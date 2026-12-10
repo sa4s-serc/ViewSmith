@@ -1,0 +1,33 @@
+{
+ "summary": "\n\n# Karura Repository Overview\n\n## Summary\n\nKarura is a machine learning platform for Kintone that provides a prediction engine, model training backend, and user-facing application. It integrates with Kintone records to enable automated data analysis and machine learning operations.\n\n## Architecture Overview\n\nThe repository is organized into three main components:\n\n- **Karura Server** — The Python backend handling prediction, model training, and data processing.\n- **Karura Kintone Plugin** — Client-side code that enables UI interaction within Kintone.\n- **Karura Master App** — The user-facing application that orchestrates end-to-end workflows.\n\nThe server uses **Tornado** for REST-based endpoints (`/train`, `/predict`), exposing a clean client-server communication interface.\n\n## Key Functionalities\n\n- **Data Loading** — Retrieves records from a Kintone app by specifying an app ID.\n- **Feature Engineering** — Utilizes `scikit-learn`'s `SelectKBest` for automatic feature selection, with categorical features handled via encoding.\n- **Normalization** — Applies per-field mean/std scaling on input features.\n- **Model Building** — Trains models using `scikit-learn` (SVM, regression) and evaluates them.\n- **Model Persistence** — Models and field configurations are serialized to JSON and saved to the local filesystem.\n- **Prediction** — Returns single predictions per call; no batch prediction is supported without API modification.\n\n## Key Components\n\n### Server\n\n| File | Role |\n|------|------|\n| `environment.py` | Loads Kintone credentials from `env.json` or environment variables |\n| `core/dataset.py` | Loads data from Kintone |\n| `core/evaluation.py` | Defines evaluation messages |\n| `core/feature_builder.py` | Performs feature selection using `SelectKBest` |\n| `core/field_manager.py` | Manages field definitions and normalizes features |\n| `core/model_builder.py` | Builds models (SVM, regression) and evaluates them |\n| `core/model_manager.py` | Handles model saving/loading via `joblib` |\n| `server/app.py` | Tornado request handlers for train, predict, ping |\n\n### Kintone Plugin\n\n- `client-plugin/js/karura.client.js` — Event listeners for record editing and prediction execution via `kintone.proxy`\n- `client-plugin/css/karura.client.css` — Prediction UI styling\n- `master-app/karura.master.js` — Master app logic for UI, training initiation, and results display\n- `master-app/karura.master.css` — Master app styling\n\n## Notable Limitations\n\n- **No batch prediction** — Requires API modification to support multiple predictions in a single call.\n- **No streaming** — Simple HTTP requests are used for training and prediction; a WebSocket-like mechanism is documented for progress updates.\n- **Manual setup** — Requires creation of an `env.json` file with credentials or setting environment variables.\n\n## Summary\n\nKarura provides a streamlined ML pipeline integrated with Kintone. The server handles data loading, feature engineering, model training, and prediction, while the plugin and master app deliver a user-friendly experience. The architecture emphasizes service abstraction, state persistence, and clean REST endpoints. The main limitations involve the lack of batch prediction and streaming support.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 14565,
+ "completion_tokens": 1543,
+ "calls": 2,
+ "seconds": 221.753,
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

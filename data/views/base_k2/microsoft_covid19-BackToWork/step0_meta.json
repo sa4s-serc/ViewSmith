@@ -1,0 +1,72 @@
+{
+ "key": "microsoft_covid19-BackToWork",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 4,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 4 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 5,
+ "summary_seconds": 28599.222,
+ "summary_prompt_tokens": 125905,
+ "summary_completion_tokens": 5196,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 17302.214,
+ "codegen_prompt_tokens": 63538,
+ "codegen_completion_tokens": 4645,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/microsoft_covid19-BackToWork/attempt_1.py\", line 1\n    Since the metadata did not include the `diagrams` import list, I will use the most appropriate available icons from the standard `diagrams` library for this Azure-based architecture. The available import string in the prompt is extensive, and I'll use icons relevant to the described system: Healthcare Bot, Azure Functions, Azure SQL Database, Power BI, Teams, and SendGrid.\n                                                                                                                                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n",
+   "prompt_tokens": 19534,
+   "completion_tokens": 527,
+   "seconds": 8093.829
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/microsoft_covid19-BackToWork/attempt_2.py\", line 6\n    - **Architecture style**: Three-tier (Bot → Functions → SQL), backend-for-frontend\n                                              ^\nSyntaxError: invalid character '→' (U+2192)\n",
+   "prompt_tokens": 20246,
+   "completion_tokens": 4096,
+   "seconds": 6550.363
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/microsoft_covid19-BackToWork/attempt_3.py\", line 1\n    <ifm|tool_calls>\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 23758,
+   "completion_tokens": 22,
+   "seconds": 2658.022
+  }
+ ]
+}

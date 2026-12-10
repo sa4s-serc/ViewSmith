@@ -1,0 +1,170 @@
+{
+ "nodes": [
+  "host",
+  "cloud",
+  "cluster",
+  "layer",
+  "host::redis",
+  "host::client",
+  "host::simcct",
+  "host::jupyter",
+  "host::fluent-react",
+  "host::client-https",
+  "host::swagger",
+  "host::hostvm-configurer",
+  "cloud::cloud-builders-dc",
+  "cloud::kubernetes",
+  "cluster::nginx",
+  "layer::arclytics-ingress",
+  "layer::simcct-secure-ingress",
+  "layer::elasticsearch",
+  "layer::mongodb",
+  "layer::celery-worker"
+ ],
+ "entity_nodes": [
+  "host::redis",
+  "host::client",
+  "host::simcct",
+  "host::jupyter",
+  "host::fluent-react",
+  "host::client-https",
+  "host::swagger",
+  "host::hostvm-configurer",
+  "cloud::cloud-builders-dc",
+  "cloud::kubernetes",
+  "cluster::nginx",
+  "layer::arclytics-ingress",
+  "layer::simcct-secure-ingress",
+  "layer::elasticsearch",
+  "layer::mongodb",
+  "layer::celery-worker"
+ ],
+ "grouping_nodes": [
+  "host",
+  "cloud",
+  "cluster",
+  "layer"
+ ],
+ "edges": [
+  [
+   "cloud::cloud-builders-dc",
+   "cloud::kubernetes"
+  ],
+  [
+   "cloud::cloud-builders-dc",
+   "host::client-https"
+  ],
+  [
+   "cloud::cloud-builders-dc",
+   "host::simcct"
+  ],
+  [
+   "cloud::cloud-builders-dc",
+   "layer::arclytics-ingress"
+  ],
+  [
+   "cloud::cloud-builders-dc",
+   "layer::elasticsearch"
+  ],
+  [
+   "cloud::cloud-builders-dc",
+   "layer::simcct-secure-ingress"
+  ],
+  [
+   "host::client",
+   "layer::arclytics-ingress"
+  ],
+  [
+   "host::fluent-react",
+   "host::client-https"
+  ],
+  [
+   "host::hostvm-configurer",
+   "layer::arclytics-ingress"
+  ],
+  [
+   "host::jupyter",
+   "host::client-https"
+  ],
+  [
+   "host::jupyter",
+   "host::simcct"
+  ],
+  [
+   "host::jupyter",
+   "layer::arclytics-ingress"
+  ],
+  [
+   "host::jupyter",
+   "layer::mongodb"
+  ],
+  [
+   "host::jupyter",
+   "layer::simcct-secure-ingress"
+  ],
+  [
+   "host::redis",
+   "cluster::nginx"
+  ],
+  [
+   "host::redis",
+   "host::client-https"
+  ],
+  [
+   "host::redis",
+   "layer::arclytics-ingress"
+  ],
+  [
+   "host::simcct",
+   "cloud::kubernetes"
+  ],
+  [
+   "host::simcct",
+   "cluster::nginx"
+  ],
+  [
+   "host::simcct",
+   "host::client-https"
+  ],
+  [
+   "host::simcct",
+   "layer::elasticsearch"
+  ],
+  [
+   "host::simcct",
+   "layer::mongodb"
+  ],
+  [
+   "host::simcct",
+   "layer::simcct-secure-ingress"
+  ],
+  [
+   "host::swagger",
+   "host::client-https"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "cloud": "cloud",
+  "cluster": "cluster",
+  "layer": "layer",
+  "host::redis": "redis",
+  "host::client": "client",
+  "host::simcct": "simcct",
+  "host::jupyter": "jupyter",
+  "host::fluent-react": "fluent-react",
+  "host::client-https": "client-https",
+  "host::swagger": "swagger",
+  "host::hostvm-configurer": "hostvm-configurer",
+  "cloud::cloud-builders-dc": "cloud-builders-dc",
+  "cloud::kubernetes": "kubernetes",
+  "cluster::nginx": "nginx",
+  "layer::arclytics-ingress": "arclytics-ingress",
+  "layer::simcct-secure-ingress": "simcct-secure-ingress",
+  "layer::elasticsearch": "elasticsearch",
+  "layer::mongodb": "mongodb",
+  "layer::celery-worker": "celery-worker"
+ },
+ "notes": []
+}

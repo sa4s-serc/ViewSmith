@@ -1,0 +1,69 @@
+{
+ "key": "andersonkmi_credit-card-bindb-service-aws",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 2326.679,
+ "summary_prompt_tokens": 1535,
+ "summary_completion_tokens": 2568,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1681.035,
+ "codegen_prompt_tokens": 58560,
+ "codegen_completion_tokens": 2119,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/andersonkmi_credit-card-bindb-service-aws/attempt_1.py\", line 2, in <module>\n    from diagrams.aws.storage import S3, DynamoDB\nImportError: cannot import name 'DynamoDB' from 'diagrams.aws.storage' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/storage.py)\n",
+   "prompt_tokens": 18962,
+   "completion_tokens": 491,
+   "seconds": 378.588
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/andersonkmi_credit-card-bindb-service-aws/attempt_2.py\", line 5, in <module>\n    from diagrams.aws.integration import SQS, Kinesis\nImportError: cannot import name 'Kinesis' from 'diagrams.aws.integration' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/integration.py)\n",
+   "prompt_tokens": 19633,
+   "completion_tokens": 823,
+   "seconds": 707.824
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/andersonkmi_credit-card-bindb-service-aws/attempt_3.py\", line 4, in <module>\n    from diagrams.aws.network import APIGateway, Internet\nImportError: cannot import name 'Internet' from 'diagrams.aws.network' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/network.py)\n",
+   "prompt_tokens": 19965,
+   "completion_tokens": 805,
+   "seconds": 594.623
+  }
+ ]
+}

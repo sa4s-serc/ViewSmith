@@ -1,0 +1,86 @@
+{
+ "nodes": [
+  "client",
+  "server",
+  "data",
+  "external",
+  "client::Mobile Client (iOS/Android app)",
+  "client::User",
+  "server::Express API Server",
+  "server::Socket.io Real-Time Module",
+  "server::Controllers (Auth, Record, Ranking)",
+  "server::Auth API (login/register)",
+  "data::MySQL Database",
+  "external::jsonwebtoken"
+ ],
+ "entity_nodes": [
+  "client::Mobile Client (iOS/Android app)",
+  "client::User",
+  "server::Express API Server",
+  "server::Socket.io Real-Time Module",
+  "server::Controllers (Auth, Record, Ranking)",
+  "server::Auth API (login/register)",
+  "data::MySQL Database",
+  "external::jsonwebtoken"
+ ],
+ "grouping_nodes": [
+  "client",
+  "server",
+  "data",
+  "external"
+ ],
+ "edges": [
+  [
+   "client::Mobile Client (iOS/Android app)",
+   "server::Controllers (Auth, Record, Ranking)"
+  ],
+  [
+   "client::Mobile Client (iOS/Android app)",
+   "server::Express API Server"
+  ],
+  [
+   "client::User",
+   "client::Mobile Client (iOS/Android app)"
+  ],
+  [
+   "server::Auth API (login/register)",
+   "external::jsonwebtoken"
+  ],
+  [
+   "server::Controllers (Auth, Record, Ranking)",
+   "data::MySQL Database"
+  ],
+  [
+   "server::Express API Server",
+   "server::Auth API (login/register)"
+  ],
+  [
+   "server::Express API Server",
+   "server::Controllers (Auth, Record, Ranking)"
+  ],
+  [
+   "server::Express API Server",
+   "server::Socket.io Real-Time Module"
+  ],
+  [
+   "server::Socket.io Real-Time Module",
+   "client::Mobile Client (iOS/Android app)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "client": "client",
+  "server": "server",
+  "data": "data",
+  "external": "external",
+  "client::Mobile Client (iOS/Android app)": "Mobile Client (iOS/Android app)",
+  "client::User": "User",
+  "server::Express API Server": "Express API Server",
+  "server::Socket.io Real-Time Module": "Socket.io Real-Time Module",
+  "server::Controllers (Auth, Record, Ranking)": "Controllers (Auth, Record, Ranking)",
+  "server::Auth API (login/register)": "Auth API (login/register)",
+  "data::MySQL Database": "MySQL Database",
+  "external::jsonwebtoken": "jsonwebtoken"
+ },
+ "notes": []
+}

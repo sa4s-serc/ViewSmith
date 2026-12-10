@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Nginx/Apache FastCGI Server",
+  "ffunc_handler",
+  "ffunc_config_t",
+  "ffunc_pool",
+  "ffunc_session_t",
+  "Function Handlers",
+  "Container Runtime",
+  "Database (Optional)"
+ ],
+ "entity_nodes": [
+  "Nginx/Apache FastCGI Server",
+  "ffunc_handler",
+  "ffunc_config_t",
+  "ffunc_pool",
+  "ffunc_session_t",
+  "Function Handlers",
+  "Container Runtime",
+  "Database (Optional)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Function Handlers",
+   "Database (Optional)"
+  ],
+  [
+   "Nginx/Apache FastCGI Server",
+   "ffunc_handler"
+  ],
+  [
+   "ffunc_config_t",
+   "ffunc_handler"
+  ],
+  [
+   "ffunc_handler",
+   "Function Handlers"
+  ],
+  [
+   "ffunc_pool",
+   "ffunc_handler"
+  ],
+  [
+   "ffunc_session_t",
+   "ffunc_handler"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Container Runtime",
+   "Function Handlers"
+  ]
+ ],
+ "labels": {
+  "Nginx/Apache FastCGI Server": "Nginx/Apache FastCGI Server",
+  "ffunc_handler": "ffunc_handler",
+  "ffunc_config_t": "ffunc_config_t",
+  "ffunc_pool": "ffunc_pool",
+  "ffunc_session_t": "ffunc_session_t",
+  "Function Handlers": "Function Handlers",
+  "Container Runtime": "Container Runtime",
+  "Database (Optional)": "Database (Optional)"
+ },
+ "notes": []
+}

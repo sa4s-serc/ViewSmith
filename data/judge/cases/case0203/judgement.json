@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes are labeled and a legend is provided, but the layout is scattered with crossing edges (e.g. Interface Adapters -> Frameworks and Drivers crossing others), the layering is not visually evident, and app-specific classes (AppRepositoryImpl, LanguageBloc, MenuScreen) are mixed with abstract layer names."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The four ground-truth layers (Entities, Use Cases, Interface Adapters, Frameworks & Drivers) appear, but Controllers, Presenters, Gateways, Web/UI/DB/Devices/External Interfaces and the flow-of-control detail (Controller, Use Case Input/Output Ports, Interactor, Presenter) are missing; extra Facebook REST API, Mobile Device and User are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform and the Use Cases -> Entities inward dependency matches, but Interface Adapters is a group while other layers are single nodes, and AppRepositoryImpl sits outside all layers, so the concentric dependency rule of the ground truth is only partly reflected."
+  }
+}

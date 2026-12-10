@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  "Oracle Cloud Infrastructure",
+  "Oracle Cloud Infrastructure::Confluent Platform",
+  "Oracle Cloud Infrastructure::Confluent Platform::Zookeeper",
+  "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+  "Oracle Cloud Infrastructure::Confluent Platform::Schema Registry",
+  "Oracle Cloud Infrastructure::Confluent Platform::REST Proxy",
+  "Oracle Cloud Infrastructure::Confluent Platform::Connect",
+  "Oracle Cloud Infrastructure::Confluent Platform::KSQL",
+  "Oracle Cloud Infrastructure::Confluent Platform::Control Center",
+  "Oracle Cloud Infrastructure::Autonomous DB"
+ ],
+ "entity_nodes": [
+  "Oracle Cloud Infrastructure::Confluent Platform::Zookeeper",
+  "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+  "Oracle Cloud Infrastructure::Confluent Platform::Schema Registry",
+  "Oracle Cloud Infrastructure::Confluent Platform::REST Proxy",
+  "Oracle Cloud Infrastructure::Confluent Platform::Connect",
+  "Oracle Cloud Infrastructure::Confluent Platform::KSQL",
+  "Oracle Cloud Infrastructure::Confluent Platform::Control Center",
+  "Oracle Cloud Infrastructure::Autonomous DB"
+ ],
+ "grouping_nodes": [
+  "Oracle Cloud Infrastructure",
+  "Oracle Cloud Infrastructure::Confluent Platform"
+ ],
+ "edges": [
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Connect",
+   "Oracle Cloud Infrastructure::Autonomous DB"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+   "Oracle Cloud Infrastructure::Confluent Platform::Connect"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+   "Oracle Cloud Infrastructure::Confluent Platform::Control Center"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+   "Oracle Cloud Infrastructure::Confluent Platform::KSQL"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+   "Oracle Cloud Infrastructure::Confluent Platform::REST Proxy"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker",
+   "Oracle Cloud Infrastructure::Confluent Platform::Schema Registry"
+  ],
+  [
+   "Oracle Cloud Infrastructure::Confluent Platform::Zookeeper",
+   "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Oracle Cloud Infrastructure": "Oracle Cloud Infrastructure",
+  "Oracle Cloud Infrastructure::Confluent Platform": "Confluent Platform",
+  "Oracle Cloud Infrastructure::Confluent Platform::Zookeeper": "Zookeeper",
+  "Oracle Cloud Infrastructure::Confluent Platform::Kafka Broker": "Kafka Broker",
+  "Oracle Cloud Infrastructure::Confluent Platform::Schema Registry": "Schema Registry",
+  "Oracle Cloud Infrastructure::Confluent Platform::REST Proxy": "REST Proxy",
+  "Oracle Cloud Infrastructure::Confluent Platform::Connect": "Connect",
+  "Oracle Cloud Infrastructure::Confluent Platform::KSQL": "KSQL",
+  "Oracle Cloud Infrastructure::Confluent Platform::Control Center": "Control Center",
+  "Oracle Cloud Infrastructure::Autonomous DB": "Autonomous DB"
+ },
+ "notes": []
+}

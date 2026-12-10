@@ -1,0 +1,96 @@
+{
+ "nodes": [
+  "Web Application",
+  "Database Layer",
+  "Sandbox Environment",
+  "Cloud Services",
+  "Users",
+  "Web Application::API Server",
+  "Web Application::Socket.IO",
+  "Database Layer::MySQL",
+  "Database Layer::InfluxDB",
+  "Database Layer::Redis",
+  "Sandbox Environment::Docker",
+  "Cloud Services::S3",
+  "Cloud Services::CloudFront",
+  "Cloud Services::CloudWatch"
+ ],
+ "entity_nodes": [
+  "Users",
+  "Web Application::API Server",
+  "Web Application::Socket.IO",
+  "Database Layer::MySQL",
+  "Database Layer::InfluxDB",
+  "Database Layer::Redis",
+  "Sandbox Environment::Docker",
+  "Cloud Services::S3",
+  "Cloud Services::CloudFront",
+  "Cloud Services::CloudWatch"
+ ],
+ "grouping_nodes": [
+  "Web Application",
+  "Database Layer",
+  "Sandbox Environment",
+  "Cloud Services"
+ ],
+ "edges": [
+  [
+   "Sandbox Environment::Docker",
+   "Cloud Services::CloudFront"
+  ],
+  [
+   "Sandbox Environment::Docker",
+   "Cloud Services::CloudWatch"
+  ],
+  [
+   "Sandbox Environment::Docker",
+   "Cloud Services::S3"
+  ],
+  [
+   "Users",
+   "Web Application::API Server"
+  ],
+  [
+   "Users",
+   "Web Application::Socket.IO"
+  ],
+  [
+   "Web Application::API Server",
+   "Database Layer::InfluxDB"
+  ],
+  [
+   "Web Application::API Server",
+   "Database Layer::MySQL"
+  ],
+  [
+   "Web Application::API Server",
+   "Database Layer::Redis"
+  ],
+  [
+   "Web Application::API Server",
+   "Sandbox Environment::Docker"
+  ],
+  [
+   "Web Application::Socket.IO",
+   "Database Layer::Redis"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Web Application": "Web Application",
+  "Database Layer": "Database Layer",
+  "Sandbox Environment": "Sandbox Environment",
+  "Cloud Services": "Cloud Services",
+  "Users": "Users",
+  "Web Application::API Server": "API Server",
+  "Web Application::Socket.IO": "Socket.IO",
+  "Database Layer::MySQL": "MySQL",
+  "Database Layer::InfluxDB": "InfluxDB",
+  "Database Layer::Redis": "Redis",
+  "Sandbox Environment::Docker": "Docker",
+  "Cloud Services::S3": "S3",
+  "Cloud Services::CloudFront": "CloudFront",
+  "Cloud Services::CloudWatch": "CloudWatch"
+ },
+ "notes": []
+}

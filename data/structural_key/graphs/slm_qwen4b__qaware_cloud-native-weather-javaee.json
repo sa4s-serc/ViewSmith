@@ -1,0 +1,79 @@
+{
+ "nodes": [
+  "Application Server",
+  "Infrastructure Layer",
+  "External Systems",
+  "Application Server::Interface Adapters",
+  "Application Server::Entities",
+  "Application Server::Use Cases",
+  "Infrastructure Layer::Frameworks and Drivers",
+  "External Systems::PostgreSQL Database",
+  "External Systems::OpenWeatherMap",
+  "External Systems::Kubernetes",
+  "External Systems::Payara Micro"
+ ],
+ "entity_nodes": [
+  "Application Server::Interface Adapters",
+  "Application Server::Entities",
+  "Application Server::Use Cases",
+  "Infrastructure Layer::Frameworks and Drivers",
+  "External Systems::PostgreSQL Database",
+  "External Systems::OpenWeatherMap",
+  "External Systems::Kubernetes",
+  "External Systems::Payara Micro"
+ ],
+ "grouping_nodes": [
+  "Application Server",
+  "Infrastructure Layer",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Application Server::Entities",
+   "External Systems::OpenWeatherMap"
+  ],
+  [
+   "Application Server::Entities",
+   "External Systems::PostgreSQL Database"
+  ],
+  [
+   "Application Server::Interface Adapters",
+   "Application Server::Use Cases"
+  ],
+  [
+   "Application Server::Use Cases",
+   "External Systems::OpenWeatherMap"
+  ],
+  [
+   "Application Server::Use Cases",
+   "External Systems::PostgreSQL Database"
+  ],
+  [
+   "Infrastructure Layer::Frameworks and Drivers",
+   "External Systems::Kubernetes"
+  ],
+  [
+   "Infrastructure Layer::Frameworks and Drivers",
+   "External Systems::OpenWeatherMap"
+  ],
+  [
+   "Infrastructure Layer::Frameworks and Drivers",
+   "External Systems::PostgreSQL Database"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Server": "Application Server",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "External Systems": "External Systems",
+  "Application Server::Interface Adapters": "Interface Adapters",
+  "Application Server::Entities": "Entities",
+  "Application Server::Use Cases": "Use Cases",
+  "Infrastructure Layer::Frameworks and Drivers": "Frameworks and Drivers",
+  "External Systems::PostgreSQL Database": "PostgreSQL Database",
+  "External Systems::OpenWeatherMap": "OpenWeatherMap",
+  "External Systems::Kubernetes": "Kubernetes",
+  "External Systems::Payara Micro": "Payara Micro"
+ },
+ "notes": []
+}

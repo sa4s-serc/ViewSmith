@@ -1,0 +1,65 @@
+{
+ "nodes": [
+  "BTCPay Server",
+  "Bitcoin Core (bitcoind)",
+  "Postgresql",
+  "NBXplorer",
+  "User (Admin)",
+  "nginx",
+  "LND",
+  "ElectrumX"
+ ],
+ "entity_nodes": [
+  "BTCPay Server",
+  "Bitcoin Core (bitcoind)",
+  "Postgresql",
+  "NBXplorer",
+  "User (Admin)",
+  "nginx",
+  "LND",
+  "ElectrumX"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "BTCPay Server",
+   "ElectrumX"
+  ],
+  [
+   "BTCPay Server",
+   "LND"
+  ],
+  [
+   "BTCPay Server",
+   "NBXplorer"
+  ],
+  [
+   "BTCPay Server",
+   "Postgresql"
+  ],
+  [
+   "NBXplorer",
+   "Bitcoin Core (bitcoind)"
+  ],
+  [
+   "User (Admin)",
+   "BTCPay Server"
+  ],
+  [
+   "nginx",
+   "BTCPay Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "BTCPay Server": "BTCPay Server",
+  "Bitcoin Core (bitcoind)": "Bitcoin Core (bitcoind)",
+  "Postgresql": "Postgresql",
+  "NBXplorer": "NBXplorer",
+  "User (Admin)": "User (Admin)",
+  "nginx": "nginx",
+  "LND": "LND",
+  "ElectrumX": "ElectrumX"
+ },
+ "notes": []
+}

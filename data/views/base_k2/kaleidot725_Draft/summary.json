@@ -1,0 +1,34 @@
+{
+ "summary": "# Draft (MVI Architecture Android App) — Repository Analysis\n\n## Overview\n\n**Draft** is a note-taking Android application built with a modern, layered architecture: Jetpack Compose for UI, **Orbit MVI** for state management, **Koin** for dependency injection, Room for persistence, and a multi-module clean architecture. The app allows users to create, rename, delete, and edit notes organized into notebooks, with animated navigation between notebook selection, memo grid, and memo detail editors.\n\n---\n\n## Core Features\n\n- **Notebook Management**: Create, rename, and delete notebooks. Deletion uses a confirmation dialog, then navigates back to the notebook list via undo-pattern backstack management.\n- **Memo Management**: Create memos with a rich text editor (based on the `text-editor-compose` module), rename memos, and delete them with confirmation dialogs.\n- **Smooth MVI Navigation**: Seamlessly flows between notebook selection → memo grid → memo detail editor, with animated transitions and programmatic navigation.\n- **Persistence**: Room database with reactive `Flow`-based repositories; changes propagate automatically to UI state.\n- **Theming**: Light/dark mode toggling via `values-night/` resources.\n\n---\n\n## Repository Structure\n\n| Module | Path | Responsibility |\n|--------|------|----------------|\n| App (presentation) | `src/app/` | Compose screens, ViewModels, navigation, DI wiring |\n| Domain | `src/domain/` | Use cases (Create/Update/Delete/Get for notebooks & memos) |\n| Data | `src/data/` | Room DAOs, repositories, Koin data module |\n| Text editor | Submodule | Rich text editing library for memos |\n\n---\n\n## Key Files\n\n| File | Role |\n|------|------|\n| `EmomemoApp.kt` | Application class; wires all Koin modules (app, domain, data) |\n| `DataModule.kt` | Koin DI wiring for Room database and repositories |\n| `Destination.kt` | Sealed class hierarchy defining all navigation routes, with `createRoute(id)` / `getArgumentId()` helpers |\n| `MainViewModel.kt` | Hub ViewModel orchestrating notebook selection and memo lists |\n| `AddMemoState`, `MemoDetailState`, `SideEffect` classes | Immutable UI state and navigation events per screen |\n\n---\n\n## Architecture\n\n### Clean Architecture Layers\n```\nApp (UI, ViewModels, DI) → Domain (use cases) → Data (DAOs, Room)\n```\n\n### MVI Pattern (Orbit)\n- **State classes** (`AddMemoState`, `MemoDetailState`, etc.) hold immutable UI state.\n- **SideEffect sealed classes** carry UI-level events such as navigation actions.\n- **ViewModels** use Orbit's `ContainerHost` DSL: `intent { }`, `reduce { }`, and `postSideEffect { }`. For example, `refresh()` first sets `isLoading = true`, then loads data and reduces state again with the fetched list — a minor redundancy where the loading flag is toggled twice.\n\n### Dependency Injection (Koin)\nThree modules are declared in `EmomemoApp.kt`:\n- `appModule`: ViewModels, including a `getNavComposeViewModel()` extension for retrieving them from Compose.\n- `domainModule`: All use cases (factories).\n- `dataModule`: Room DB singleton and repositories.\n\n### Navigation\nRoutes are defined as a **sealed class** in `Destination.kt` for exhaustive type safety. Navigation is programmatic via Koin ViewModels and explicit `navigate()` calls with `popBackStack` patterns for dialogs.\n\n### Text Editing\nThe memo editor integrates `text-editor-compose` with multi-line selection, `EditorMenus` for line copy/delete, and keyboard show/hide and clipboard integration via `LocalClipboardManager`.\n\n---\n\n## Notable Patterns\n\n- **Orbit MVI**: Single-source-of-truth, reactive `stateFlow` / `sideEffectFlow` bindings in Compose.\n- **Koin DI**: Type-safe, factory-based binding with clear layer separation.\n- **Clean Architecture**: Strict boundaries; use cases encapsulate business logic.\n- **Sealed Classes**: For navigation routes and UI state (compile-time exhaustiveness).\n- **Repetitive MVI boilerplate**: Every screen duplicates the ViewModel/State/SideEffect structure — consistent but verbose.\n- **Room with Flow**: Reactive database updates keep memo lists live.\n\n---\n\n## Observations & Risks\n\n- **Preview clutter**: `Preview` composables reference `SampleData.kt` (hardcoded test data). Acceptable for previews but the data should not be reachable from production code.\n- **Redundant state mutation**: `refresh()` toggles `isLoading` twice instead of a single intent handling both transitions.\n- **Inconsistent string resource**: `delete_memo_message` says \"notebook\" — likely a copy-paste error.\n- **Unused resources**: `ic_thinking.xml`, `ic_mic.xml`, `ic_send.xml`, and `licenses.yml` reference dependencies not yet wired into the UI.\n- **Hardcoded sample data** in production-adjacent code should be gated behind `Debug` flags or previews.\n\n---\n\n## Technical Stack\n\n- Jetpack Compose, Gradle 7.4, AndroidX/Jetifier\n- Orbit MVI framework\n- Koin (DI)\n- Room + Coroutines/Flow\n- Hilt-like structure replaced by manual Koin registration\n\n---\n\n## Summary\n\nDraft is a well-structured, MVI- and DI-driven note-taking app demonstrating clean Android architecture: Compose UI → Koin/Wrapper ViewModels → Domain use cases → Room Data layer. Core functionality is solid, with navigation handled safely through sealed routes. The primary cleanup areas are preview-data hygiene, minor MVI state redundancy, and a few orphaned resources — none of which block the app's architectural quality.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 53696,
+ "completion_tokens": 2343,
+ "calls": 2,
+ "seconds": 28467.201,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

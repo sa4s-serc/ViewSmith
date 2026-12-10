@@ -1,0 +1,64 @@
+{
+ "nodes": [
+  "Client Layer",
+  "API Gateway (Server)",
+  "Data Ingestion Pipeline",
+  "External Systems",
+  "Client Layer::User",
+  "API Gateway (Server)::GetLeaderboard",
+  "API Gateway (Server)::API Gateway",
+  "Data Ingestion Pipeline::TweetProcessor",
+  "Data Ingestion Pipeline::aws-serverless-twitter-event-source",
+  "External Systems::Twitter Search API"
+ ],
+ "entity_nodes": [
+  "Client Layer::User",
+  "API Gateway (Server)::GetLeaderboard",
+  "API Gateway (Server)::API Gateway",
+  "Data Ingestion Pipeline::TweetProcessor",
+  "Data Ingestion Pipeline::aws-serverless-twitter-event-source",
+  "External Systems::Twitter Search API"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "API Gateway (Server)",
+  "Data Ingestion Pipeline",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "API Gateway (Server)::API Gateway",
+   "API Gateway (Server)::GetLeaderboard"
+  ],
+  [
+   "API Gateway (Server)::GetLeaderboard",
+   "Data Ingestion Pipeline::aws-serverless-twitter-event-source"
+  ],
+  [
+   "Client Layer::User",
+   "API Gateway (Server)::API Gateway"
+  ],
+  [
+   "Data Ingestion Pipeline::TweetProcessor",
+   "External Systems::Twitter Search API"
+  ],
+  [
+   "Data Ingestion Pipeline::aws-serverless-twitter-event-source",
+   "Data Ingestion Pipeline::TweetProcessor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "API Gateway (Server)": "API Gateway (Server)",
+  "Data Ingestion Pipeline": "Data Ingestion Pipeline",
+  "External Systems": "External Systems",
+  "Client Layer::User": "User",
+  "API Gateway (Server)::GetLeaderboard": "GetLeaderboard",
+  "API Gateway (Server)::API Gateway": "API Gateway",
+  "Data Ingestion Pipeline::TweetProcessor": "TweetProcessor",
+  "Data Ingestion Pipeline::aws-serverless-twitter-event-source": "aws-serverless-twitter-event-source",
+  "External Systems::Twitter Search API": "Twitter Search API"
+ },
+ "notes": []
+}

@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "On-Premises Subsystem",
+  "Azure Bot Layer",
+  "Azure Hybrid Gateway Layer",
+  "Azure Infrastructure Layer",
+  "On-Premises Subsystem::Windows VM",
+  "Azure Bot Layer::Bot Application",
+  "Azure Bot Layer::Azure Application Gateway",
+  "Azure Bot Layer::External WAF/CDN",
+  "Azure Hybrid Gateway Layer::Azure API Management",
+  "Azure Hybrid Gateway Layer::Azure Application Proxy",
+  "Azure Infrastructure Layer::Virtual Network",
+  "Azure Infrastructure Layer::Resource Group"
+ ],
+ "entity_nodes": [
+  "On-Premises Subsystem::Windows VM",
+  "Azure Bot Layer::Bot Application",
+  "Azure Bot Layer::Azure Application Gateway",
+  "Azure Bot Layer::External WAF/CDN",
+  "Azure Hybrid Gateway Layer::Azure API Management",
+  "Azure Hybrid Gateway Layer::Azure Application Proxy",
+  "Azure Infrastructure Layer::Virtual Network",
+  "Azure Infrastructure Layer::Resource Group"
+ ],
+ "grouping_nodes": [
+  "On-Premises Subsystem",
+  "Azure Bot Layer",
+  "Azure Hybrid Gateway Layer",
+  "Azure Infrastructure Layer"
+ ],
+ "edges": [
+  [
+   "Azure Bot Layer::Bot Application",
+   "Azure Bot Layer::Azure Application Gateway"
+  ],
+  [
+   "Azure Bot Layer::Bot Application",
+   "Azure Bot Layer::External WAF/CDN"
+  ],
+  [
+   "Azure Hybrid Gateway Layer::Azure API Management",
+   "Azure Bot Layer::Azure Application Gateway"
+  ],
+  [
+   "On-Premises Subsystem::Windows VM",
+   "Azure Hybrid Gateway Layer::Azure API Management"
+  ],
+  [
+   "On-Premises Subsystem::Windows VM",
+   "Azure Hybrid Gateway Layer::Azure Application Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "On-Premises Subsystem": "On-Premises Subsystem",
+  "Azure Bot Layer": "Azure Bot Layer",
+  "Azure Hybrid Gateway Layer": "Azure Hybrid Gateway Layer",
+  "Azure Infrastructure Layer": "Azure Infrastructure Layer",
+  "On-Premises Subsystem::Windows VM": "Windows VM",
+  "Azure Bot Layer::Bot Application": "Bot Application",
+  "Azure Bot Layer::Azure Application Gateway": "Azure Application Gateway",
+  "Azure Bot Layer::External WAF/CDN": "External WAF/CDN",
+  "Azure Hybrid Gateway Layer::Azure API Management": "Azure API Management",
+  "Azure Hybrid Gateway Layer::Azure Application Proxy": "Azure Application Proxy",
+  "Azure Infrastructure Layer::Virtual Network": "Virtual Network",
+  "Azure Infrastructure Layer::Resource Group": "Resource Group"
+ },
+ "notes": []
+}

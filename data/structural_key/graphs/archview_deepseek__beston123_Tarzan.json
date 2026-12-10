@@ -1,0 +1,141 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Server Layer",
+  "Registry Layer",
+  "Message Queue Layer",
+  "Data Storage Layer",
+  "RPC Layer",
+  "Client Layer::Client",
+  "Server Layer::Server",
+  "Server Layer::Config Manager",
+  "Server Layer::Scheduled Service Manager",
+  "Server Layer::Message Resend Service",
+  "Server Layer::Server Controller",
+  "Registry Layer::Zookeeper Registry",
+  "Message Queue Layer::RocketMQ",
+  "Message Queue Layer::RocketMQ Message Notifier",
+  "Message Queue Layer::RocketMQ Transaction Checker",
+  "Data Storage Layer::RocketMQ Store Service",
+  "Data Storage Layer::MySQL Database",
+  "Data Storage Layer::Redis",
+  "RPC Layer::RPC Client",
+  "RPC Layer::RPC Server"
+ ],
+ "entity_nodes": [
+  "Client Layer::Client",
+  "Server Layer::Server",
+  "Server Layer::Config Manager",
+  "Server Layer::Scheduled Service Manager",
+  "Server Layer::Message Resend Service",
+  "Server Layer::Server Controller",
+  "Registry Layer::Zookeeper Registry",
+  "Message Queue Layer::RocketMQ",
+  "Message Queue Layer::RocketMQ Message Notifier",
+  "Message Queue Layer::RocketMQ Transaction Checker",
+  "Data Storage Layer::RocketMQ Store Service",
+  "Data Storage Layer::MySQL Database",
+  "Data Storage Layer::Redis",
+  "RPC Layer::RPC Client",
+  "RPC Layer::RPC Server"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Server Layer",
+  "Registry Layer",
+  "Message Queue Layer",
+  "Data Storage Layer",
+  "RPC Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::Client",
+   "RPC Layer::RPC Client"
+  ],
+  [
+   "Client Layer::Client",
+   "Server Layer::Server"
+  ],
+  [
+   "Data Storage Layer::RocketMQ Store Service",
+   "Data Storage Layer::MySQL Database"
+  ],
+  [
+   "Data Storage Layer::RocketMQ Store Service",
+   "Data Storage Layer::Redis"
+  ],
+  [
+   "Message Queue Layer::RocketMQ Message Notifier",
+   "Message Queue Layer::RocketMQ"
+  ],
+  [
+   "Message Queue Layer::RocketMQ Transaction Checker",
+   "Message Queue Layer::RocketMQ"
+  ],
+  [
+   "Server Layer::Message Resend Service",
+   "Message Queue Layer::RocketMQ"
+  ],
+  [
+   "Server Layer::Scheduled Service Manager",
+   "Data Storage Layer::Redis"
+  ],
+  [
+   "Server Layer::Server",
+   "Data Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "Server Layer::Server",
+   "Message Queue Layer::RocketMQ"
+  ],
+  [
+   "Server Layer::Server",
+   "RPC Layer::RPC Server"
+  ],
+  [
+   "Server Layer::Server",
+   "Registry Layer::Zookeeper Registry"
+  ],
+  [
+   "Server Layer::Server",
+   "Server Layer::Config Manager"
+  ],
+  [
+   "Server Layer::Server",
+   "Server Layer::Message Resend Service"
+  ],
+  [
+   "Server Layer::Server",
+   "Server Layer::Scheduled Service Manager"
+  ],
+  [
+   "Server Layer::Server",
+   "Server Layer::Server Controller"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Server Layer": "Server Layer",
+  "Registry Layer": "Registry Layer",
+  "Message Queue Layer": "Message Queue Layer",
+  "Data Storage Layer": "Data Storage Layer",
+  "RPC Layer": "RPC Layer",
+  "Client Layer::Client": "Client",
+  "Server Layer::Server": "Server",
+  "Server Layer::Config Manager": "Config Manager",
+  "Server Layer::Scheduled Service Manager": "Scheduled Service Manager",
+  "Server Layer::Message Resend Service": "Message Resend Service",
+  "Server Layer::Server Controller": "Server Controller",
+  "Registry Layer::Zookeeper Registry": "Zookeeper Registry",
+  "Message Queue Layer::RocketMQ": "RocketMQ",
+  "Message Queue Layer::RocketMQ Message Notifier": "RocketMQ Message Notifier",
+  "Message Queue Layer::RocketMQ Transaction Checker": "RocketMQ Transaction Checker",
+  "Data Storage Layer::RocketMQ Store Service": "RocketMQ Store Service",
+  "Data Storage Layer::MySQL Database": "MySQL Database",
+  "Data Storage Layer::Redis": "Redis",
+  "RPC Layer::RPC Client": "RPC Client",
+  "RPC Layer::RPC Server": "RPC Server"
+ },
+ "notes": []
+}

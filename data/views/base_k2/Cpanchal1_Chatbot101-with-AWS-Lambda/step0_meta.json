@@ -1,0 +1,70 @@
+{
+ "key": "Cpanchal1_Chatbot101-with-AWS-Lambda",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 4850.483,
+ "summary_prompt_tokens": 5378,
+ "summary_completion_tokens": 1359,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 4311.395,
+ "codegen_prompt_tokens": 57572,
+ "codegen_completion_tokens": 722,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Cpanchal1_Chatbot101-with-AWS-Lambda/attempt_1.py\", line 7, in <module>\n    from diagrams.onprem.analytics import Webex\nImportError: cannot import name 'Webex' from 'diagrams.onprem.analytics' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/analytics.py)\n",
+   "prompt_tokens": 18901,
+   "completion_tokens": 251,
+   "seconds": 1457.316
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Cpanchal1_Chatbot101-with-AWS-Lambda/attempt_2.py\", line 10, in <module>\n    with Diagram(\"Chatbot101 — Webex Teams Serverless Chatbot\", show=False, direction=\"top-to-bottom\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 132, in __init__\n    raise ValueError(f'\"{direction}\" is not a valid direction')\nValueError: \"top-to-bottom\" is not a valid direction\n",
+   "prompt_tokens": 19322,
+   "completion_tokens": 230,
+   "seconds": 1697.648
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/Cpanchal1_Chatbot101-with-AWS-Lambda/attempt_3.py\", line 20, in <module>\n    user >> \"mentions bot (webhook)\" >> teams\n    ~~~~~^^~~~~~~~~~~~~~~~~~~~~~~~~~\n  File \"<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py\", line 373, in __rshift__\n    other.forward = True\n    ^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'forward'\n",
+   "prompt_tokens": 19349,
+   "completion_tokens": 241,
+   "seconds": 1156.431
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A clean top-down pipeline with recognizable icons, descriptive names and numbered, labeled edges (Twitter -> Tweet Collector -> Kafka -> Flink -> Elasticsearch -> REST API/Kibana -> Angular) that is easy to follow; only the floating User and Kubernetes nodes are unclear."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "All ground truth components are present (Twitter, Java Tweet Collector, Kafka, Flink, Elasticsearch, Kibana, Spring Boot REST API, Angular, Kubernetes). However, Kubernetes is an unconnected node rather than a boundary around the collector and REST API, the bidirectional query/REST links are shown one-way, and an unconnected User node is added; descriptors like Tweet Trends and Geographical Heat Map are missing."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is mostly uniform, though icons and plain boxes are mixed. The data flow matches the ground truth well, but the structural grouping of collector and Spring Boot inside the Kubernetes cluster is lost."
+  }
+}

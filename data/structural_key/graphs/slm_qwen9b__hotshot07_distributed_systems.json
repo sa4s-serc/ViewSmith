@@ -1,0 +1,98 @@
+{
+ "nodes": [
+  "Kubernetes Cluster",
+  "Data Layer",
+  "Kubernetes Cluster::React Frontend",
+  "Kubernetes Cluster::Auth Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service",
+  "Kubernetes Cluster::View Test Results Service",
+  "Kubernetes Cluster::Account Service",
+  "Athlete Availability Service",
+  "Tester",
+  "Admin",
+  "Data Layer::DynamoDB",
+  "Data Layer::WADA"
+ ],
+ "entity_nodes": [
+  "Kubernetes Cluster::React Frontend",
+  "Kubernetes Cluster::Auth Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service",
+  "Kubernetes Cluster::View Test Results Service",
+  "Kubernetes Cluster::Account Service",
+  "Athlete Availability Service",
+  "Tester",
+  "Admin",
+  "Data Layer::DynamoDB",
+  "Data Layer::WADA"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster",
+  "Data Layer"
+ ],
+ "edges": [
+  [
+   "Admin",
+   "Kubernetes Cluster::React Frontend"
+  ],
+  [
+   "Athlete Availability Service",
+   "Kubernetes Cluster::React Frontend"
+  ],
+  [
+   "Kubernetes Cluster::Account Service",
+   "Data Layer::DynamoDB"
+  ],
+  [
+   "Kubernetes Cluster::Account Service",
+   "Data Layer::WADA"
+  ],
+  [
+   "Kubernetes Cluster::React Frontend",
+   "Kubernetes Cluster::View Test Results Service"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "Data Layer::DynamoDB"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "Data Layer::WADA"
+  ],
+  [
+   "Kubernetes Cluster::Schedule Athlete Test Service",
+   "Kubernetes Cluster::Account Service"
+  ],
+  [
+   "Kubernetes Cluster::View Test Results Service",
+   "Data Layer::DynamoDB"
+  ],
+  [
+   "Kubernetes Cluster::View Test Results Service",
+   "Data Layer::WADA"
+  ],
+  [
+   "Kubernetes Cluster::View Test Results Service",
+   "Kubernetes Cluster::Auth Service"
+  ],
+  [
+   "Tester",
+   "Kubernetes Cluster::React Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Data Layer": "Data Layer",
+  "Kubernetes Cluster::React Frontend": "React Frontend",
+  "Kubernetes Cluster::Auth Service": "Auth Service",
+  "Kubernetes Cluster::Schedule Athlete Test Service": "Schedule Athlete Test Service",
+  "Kubernetes Cluster::View Test Results Service": "View Test Results Service",
+  "Kubernetes Cluster::Account Service": "Account Service",
+  "Athlete Availability Service": "Athlete Availability Service",
+  "Tester": "Tester",
+  "Admin": "Admin",
+  "Data Layer::DynamoDB": "DynamoDB",
+  "Data Layer::WADA": "WADA"
+ },
+ "notes": []
+}

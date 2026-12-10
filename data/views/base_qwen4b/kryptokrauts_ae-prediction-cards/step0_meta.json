@@ -1,0 +1,71 @@
+{
+ "key": "kryptokrauts_ae-prediction-cards",
+ "model_tag": "qwen3-5-4b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-4B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 2,
+ "summary_adapted": [
+  "1 chunks of 50000 words split into 2 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 3,
+ "summary_seconds": 3607.039,
+ "summary_prompt_tokens": 69898,
+ "summary_completion_tokens": 5648,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1242.534,
+ "codegen_prompt_tokens": 62311,
+ "codegen_completion_tokens": 3253,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_1.py\", line 1, in <module>\n    from diagrams import Cluster, Diagram, Box\nImportError: cannot import name 'Box' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19931,
+   "completion_tokens": 1084,
+   "seconds": 426.463
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_2.py\", line 2, in <module>\n    from diagrams.aws.general import Client, Internet\nImportError: cannot import name 'Internet' from 'diagrams.aws.general' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/general.py)\n",
+   "prompt_tokens": 21189,
+   "completion_tokens": 1085,
+   "seconds": 390.866
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-4b-bf16-nothink/baseline/kryptokrauts_ae-prediction-cards/attempt_3.py\", line 3, in <module>\n    from diagrams.programming.language import Java, TypeScript, Sophia\nImportError: cannot import name 'Sophia' from 'diagrams.programming.language' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/programming/language.py)\n",
+   "prompt_tokens": 21191,
+   "completion_tokens": 1084,
+   "seconds": 425.205
+  }
+ ]
+}

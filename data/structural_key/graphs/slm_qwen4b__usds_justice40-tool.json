@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "External Data Sources",
+  "Infrastructure & Actors",
+  "Processing Layer",
+  "Data Stores",
+  "Presentation Layer",
+  "External Data Sources::Geoplatform",
+  "External Data Sources::Census Data Source",
+  "Infrastructure & Actors::USDS",
+  "Infrastructure & Actors::CEQ",
+  "Processing Layer::Data Pipeline Service",
+  "Processing Layer::Methodology Engine",
+  "Processing Layer::Processing Filters (ETL Steps)",
+  "Data Stores::Raw Data Store",
+  "Data Stores::Data Warehouse / Tile Store",
+  "Presentation Layer::Client Frontend",
+  "Presentation Layer::Visualization Library"
+ ],
+ "entity_nodes": [
+  "External Data Sources::Geoplatform",
+  "External Data Sources::Census Data Source",
+  "Infrastructure & Actors::USDS",
+  "Infrastructure & Actors::CEQ",
+  "Processing Layer::Data Pipeline Service",
+  "Processing Layer::Methodology Engine",
+  "Processing Layer::Processing Filters (ETL Steps)",
+  "Data Stores::Raw Data Store",
+  "Data Stores::Data Warehouse / Tile Store",
+  "Presentation Layer::Client Frontend",
+  "Presentation Layer::Visualization Library"
+ ],
+ "grouping_nodes": [
+  "External Data Sources",
+  "Infrastructure & Actors",
+  "Processing Layer",
+  "Data Stores",
+  "Presentation Layer"
+ ],
+ "edges": [
+  [
+   "External Data Sources::Census Data Source",
+   "Processing Layer::Data Pipeline Service"
+  ],
+  [
+   "External Data Sources::Census Data Source",
+   "Processing Layer::Methodology Engine"
+  ],
+  [
+   "External Data Sources::Census Data Source",
+   "Processing Layer::Processing Filters (ETL Steps)"
+  ],
+  [
+   "Infrastructure & Actors::CEQ",
+   "External Data Sources::Geoplatform"
+  ],
+  [
+   "Infrastructure & Actors::USDS",
+   "Processing Layer::Data Pipeline Service"
+  ],
+  [
+   "Infrastructure & Actors::USDS",
+   "Processing Layer::Processing Filters (ETL Steps)"
+  ],
+  [
+   "Presentation Layer::Client Frontend",
+   "Data Stores::Data Warehouse / Tile Store"
+  ],
+  [
+   "Presentation Layer::Client Frontend",
+   "Data Stores::Raw Data Store"
+  ],
+  [
+   "Presentation Layer::Client Frontend",
+   "External Data Sources::Geoplatform"
+  ],
+  [
+   "Presentation Layer::Client Frontend",
+   "Presentation Layer::Visualization Library"
+  ],
+  [
+   "Processing Layer::Data Pipeline Service",
+   "Data Stores::Data Warehouse / Tile Store"
+  ],
+  [
+   "Processing Layer::Data Pipeline Service",
+   "Data Stores::Raw Data Store"
+  ],
+  [
+   "Processing Layer::Methodology Engine",
+   "Data Stores::Data Warehouse / Tile Store"
+  ],
+  [
+   "Processing Layer::Methodology Engine",
+   "External Data Sources::Census Data Source"
+  ],
+  [
+   "Processing Layer::Methodology Engine",
+   "Presentation Layer::Client Frontend"
+  ],
+  [
+   "Processing Layer::Processing Filters (ETL Steps)",
+   "Presentation Layer::Visualization Library"
+  ],
+  [
+   "Processing Layer::Processing Filters (ETL Steps)",
+   "Processing Layer::Data Pipeline Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Data Sources": "External Data Sources",
+  "Infrastructure & Actors": "Infrastructure & Actors",
+  "Processing Layer": "Processing Layer",
+  "Data Stores": "Data Stores",
+  "Presentation Layer": "Presentation Layer",
+  "External Data Sources::Geoplatform": "Geoplatform",
+  "External Data Sources::Census Data Source": "Census Data Source",
+  "Infrastructure & Actors::USDS": "USDS",
+  "Infrastructure & Actors::CEQ": "CEQ",
+  "Processing Layer::Data Pipeline Service": "Data Pipeline Service",
+  "Processing Layer::Methodology Engine": "Methodology Engine",
+  "Processing Layer::Processing Filters (ETL Steps)": "Processing Filters (ETL Steps)",
+  "Data Stores::Raw Data Store": "Raw Data Store",
+  "Data Stores::Data Warehouse / Tile Store": "Data Warehouse / Tile Store",
+  "Presentation Layer::Client Frontend": "Client Frontend",
+  "Presentation Layer::Visualization Library": "Visualization Library"
+ },
+ "notes": []
+}

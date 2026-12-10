@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  "Text Detection (EAST, PSENet, TextSnake)",
+  "Text Recognition (CRNN, MORAN, GRCNN)",
+  "Super Resolution (DocumentSRModel)",
+  "Data Handling (Loaders, Augmentation)",
+  "Training Engine",
+  "Post Processing (NMS, Filtering)",
+  "Configuration (YAML)",
+  "Custom Operations (ROIAlign, RROIAlign)"
+ ],
+ "entity_nodes": [
+  "Text Detection (EAST, PSENet, TextSnake)",
+  "Text Recognition (CRNN, MORAN, GRCNN)",
+  "Super Resolution (DocumentSRModel)",
+  "Data Handling (Loaders, Augmentation)",
+  "Training Engine",
+  "Post Processing (NMS, Filtering)",
+  "Configuration (YAML)",
+  "Custom Operations (ROIAlign, RROIAlign)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Configuration (YAML)",
+   "Training Engine"
+  ],
+  [
+   "Custom Operations (ROIAlign, RROIAlign)",
+   "Text Detection (EAST, PSENet, TextSnake)"
+  ],
+  [
+   "Custom Operations (ROIAlign, RROIAlign)",
+   "Text Recognition (CRNN, MORAN, GRCNN)"
+  ],
+  [
+   "Data Handling (Loaders, Augmentation)",
+   "Super Resolution (DocumentSRModel)"
+  ],
+  [
+   "Data Handling (Loaders, Augmentation)",
+   "Text Detection (EAST, PSENet, TextSnake)"
+  ],
+  [
+   "Data Handling (Loaders, Augmentation)",
+   "Text Recognition (CRNN, MORAN, GRCNN)"
+  ],
+  [
+   "Post Processing (NMS, Filtering)",
+   "Text Recognition (CRNN, MORAN, GRCNN)"
+  ],
+  [
+   "Super Resolution (DocumentSRModel)",
+   "Text Detection (EAST, PSENet, TextSnake)"
+  ],
+  [
+   "Text Detection (EAST, PSENet, TextSnake)",
+   "Post Processing (NMS, Filtering)"
+  ],
+  [
+   "Training Engine",
+   "Super Resolution (DocumentSRModel)"
+  ],
+  [
+   "Training Engine",
+   "Text Detection (EAST, PSENet, TextSnake)"
+  ],
+  [
+   "Training Engine",
+   "Text Recognition (CRNN, MORAN, GRCNN)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Text Detection (EAST, PSENet, TextSnake)": "Text Detection (EAST, PSENet, TextSnake)",
+  "Text Recognition (CRNN, MORAN, GRCNN)": "Text Recognition (CRNN, MORAN, GRCNN)",
+  "Super Resolution (DocumentSRModel)": "Super Resolution (DocumentSRModel)",
+  "Data Handling (Loaders, Augmentation)": "Data Handling (Loaders, Augmentation)",
+  "Training Engine": "Training Engine",
+  "Post Processing (NMS, Filtering)": "Post Processing (NMS, Filtering)",
+  "Configuration (YAML)": "Configuration (YAML)",
+  "Custom Operations (ROIAlign, RROIAlign)": "Custom Operations (ROIAlign, RROIAlign)"
+ },
+ "notes": []
+}

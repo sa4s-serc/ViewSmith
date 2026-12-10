@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  "Frontend Layer",
+  "Context Layer",
+  "Blockchain Layer",
+  "Storage Layer",
+  "External Services",
+  "User",
+  "Frontend Layer::Next.js App",
+  "Frontend Layer::React Components",
+  "Context Layer::NFT Context",
+  "Blockchain Layer::Ethereum/Polygon",
+  "Blockchain Layer::NFTMarketplace.sol",
+  "Storage Layer::IPFS Storage",
+  "Storage Layer::Metadata DB",
+  "External Services::Metamask Wallet",
+  "External Services::Web3 Provider"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend Layer::Next.js App",
+  "Frontend Layer::React Components",
+  "Context Layer::NFT Context",
+  "Blockchain Layer::Ethereum/Polygon",
+  "Blockchain Layer::NFTMarketplace.sol",
+  "Storage Layer::IPFS Storage",
+  "Storage Layer::Metadata DB",
+  "External Services::Metamask Wallet",
+  "External Services::Web3 Provider"
+ ],
+ "grouping_nodes": [
+  "Frontend Layer",
+  "Context Layer",
+  "Blockchain Layer",
+  "Storage Layer",
+  "External Services"
+ ],
+ "edges": [
+  [
+   "Blockchain Layer::Ethereum/Polygon",
+   "Blockchain Layer::NFTMarketplace.sol"
+  ],
+  [
+   "Blockchain Layer::NFTMarketplace.sol",
+   "Storage Layer::IPFS Storage"
+  ],
+  [
+   "Context Layer::NFT Context",
+   "Blockchain Layer::NFTMarketplace.sol"
+  ],
+  [
+   "Context Layer::NFT Context",
+   "Storage Layer::IPFS Storage"
+  ],
+  [
+   "Context Layer::NFT Context",
+   "Storage Layer::Metadata DB"
+  ],
+  [
+   "External Services::Metamask Wallet",
+   "External Services::Web3 Provider"
+  ],
+  [
+   "External Services::Web3 Provider",
+   "Blockchain Layer::Ethereum/Polygon"
+  ],
+  [
+   "Frontend Layer::Next.js App",
+   "Context Layer::NFT Context"
+  ],
+  [
+   "Frontend Layer::Next.js App",
+   "Frontend Layer::React Components"
+  ],
+  [
+   "User",
+   "External Services::Metamask Wallet"
+  ],
+  [
+   "User",
+   "Frontend Layer::Next.js App"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Layer": "Frontend Layer",
+  "Context Layer": "Context Layer",
+  "Blockchain Layer": "Blockchain Layer",
+  "Storage Layer": "Storage Layer",
+  "External Services": "External Services",
+  "User": "User",
+  "Frontend Layer::Next.js App": "Next.js App",
+  "Frontend Layer::React Components": "React Components",
+  "Context Layer::NFT Context": "NFT Context",
+  "Blockchain Layer::Ethereum/Polygon": "Ethereum/Polygon",
+  "Blockchain Layer::NFTMarketplace.sol": "NFTMarketplace.sol",
+  "Storage Layer::IPFS Storage": "IPFS Storage",
+  "Storage Layer::Metadata DB": "Metadata DB",
+  "External Services::Metamask Wallet": "Metamask Wallet",
+  "External Services::Web3 Provider": "Web3 Provider"
+ },
+ "notes": []
+}

@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "Docker Compose Environment",
+  "Vulnerable Target Environment",
+  "SecHack365 Documentation Service",
+  "Scan State & Payloads Store",
+  "Docker Compose Environment::PyJailBreak Web Client",
+  "Docker Compose Environment::uWSGI Application Server",
+  "Docker Compose Environment::Nginx Reverse Proxy",
+  "User"
+ ],
+ "entity_nodes": [
+  "Vulnerable Target Environment",
+  "SecHack365 Documentation Service",
+  "Scan State & Payloads Store",
+  "Docker Compose Environment::PyJailBreak Web Client",
+  "Docker Compose Environment::uWSGI Application Server",
+  "Docker Compose Environment::Nginx Reverse Proxy",
+  "User"
+ ],
+ "grouping_nodes": [
+  "Docker Compose Environment"
+ ],
+ "edges": [
+  [
+   "Docker Compose Environment::Nginx Reverse Proxy",
+   "Docker Compose Environment::uWSGI Application Server"
+  ],
+  [
+   "Docker Compose Environment::PyJailBreak Web Client",
+   "Docker Compose Environment::Nginx Reverse Proxy"
+  ],
+  [
+   "Docker Compose Environment::PyJailBreak Web Client",
+   "Docker Compose Environment::uWSGI Application Server"
+  ],
+  [
+   "Docker Compose Environment::PyJailBreak Web Client",
+   "Scan State & Payloads Store"
+  ],
+  [
+   "Docker Compose Environment::PyJailBreak Web Client",
+   "SecHack365 Documentation Service"
+  ],
+  [
+   "Docker Compose Environment::PyJailBreak Web Client",
+   "Vulnerable Target Environment"
+  ],
+  [
+   "User",
+   "Docker Compose Environment::PyJailBreak Web Client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Docker Compose Environment": "Docker Compose Environment",
+  "Vulnerable Target Environment": "Vulnerable Target Environment",
+  "SecHack365 Documentation Service": "SecHack365 Documentation Service",
+  "Scan State & Payloads Store": "Scan State & Payloads Store",
+  "Docker Compose Environment::PyJailBreak Web Client": "PyJailBreak Web Client",
+  "Docker Compose Environment::uWSGI Application Server": "uWSGI Application Server",
+  "Docker Compose Environment::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "User": "User"
+ },
+ "notes": []
+}

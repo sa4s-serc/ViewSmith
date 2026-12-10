@@ -1,0 +1,107 @@
+{
+ "nodes": [
+  "Client",
+  "Model Server (model_server)",
+  "Data Server (data_server)",
+  "portfolio_explorer",
+  "MongoDB",
+  "risk_visualizer",
+  "Open Risk Models API",
+  "simulation_engine",
+  "portfolio_creator",
+  "Client::client",
+  "Client::Python Client"
+ ],
+ "entity_nodes": [
+  "Model Server (model_server)",
+  "Data Server (data_server)",
+  "portfolio_explorer",
+  "MongoDB",
+  "risk_visualizer",
+  "Open Risk Models API",
+  "simulation_engine",
+  "portfolio_creator",
+  "Client::client",
+  "Client::Python Client"
+ ],
+ "grouping_nodes": [
+  "Client"
+ ],
+ "edges": [
+  [
+   "Client::Python Client",
+   "Model Server (model_server)"
+  ],
+  [
+   "Client::client",
+   "Model Server (model_server)"
+  ],
+  [
+   "Client::client",
+   "Open Risk Models API"
+  ],
+  [
+   "MongoDB",
+   "Data Server (data_server)"
+  ],
+  [
+   "portfolio_creator",
+   "Data Server (data_server)"
+  ],
+  [
+   "portfolio_creator",
+   "MongoDB"
+  ],
+  [
+   "portfolio_explorer",
+   "Data Server (data_server)"
+  ],
+  [
+   "portfolio_explorer",
+   "MongoDB"
+  ],
+  [
+   "risk_visualizer",
+   "Data Server (data_server)"
+  ],
+  [
+   "risk_visualizer",
+   "Model Server (model_server)"
+  ],
+  [
+   "risk_visualizer",
+   "MongoDB"
+  ],
+  [
+   "risk_visualizer",
+   "Open Risk Models API"
+  ],
+  [
+   "simulation_engine",
+   "Data Server (data_server)"
+  ],
+  [
+   "simulation_engine",
+   "Model Server (model_server)"
+  ],
+  [
+   "simulation_engine",
+   "MongoDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "Model Server (model_server)": "Model Server (model_server)",
+  "Data Server (data_server)": "Data Server (data_server)",
+  "portfolio_explorer": "portfolio_explorer",
+  "MongoDB": "MongoDB",
+  "risk_visualizer": "risk_visualizer",
+  "Open Risk Models API": "Open Risk Models API",
+  "simulation_engine": "simulation_engine",
+  "portfolio_creator": "portfolio_creator",
+  "Client::client": "client",
+  "Client::Python Client": "Python Client"
+ },
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "key": "Azure_AzureStack-QuickStart-Templates",
+ "model_tag": "ling-3-0-tiny-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 4,
+ "summary_chunks": 22,
+ "summary_adapted": [
+  "4 chunks of 50000 words split into 22 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 23,
+ "summary_seconds": 5813.253,
+ "summary_prompt_tokens": 878796,
+ "summary_completion_tokens": 43369,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 2377.986,
+ "codegen_prompt_tokens": 74952,
+ "codegen_completion_tokens": 6858,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 22975,
+   "completion_tokens": 4096,
+   "seconds": 1525.326
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_2.py\", line 1, in <module>\n    from diagrams.aws.compute import EC2, VM, VMSS, VMScaleSet, VPC, Subnet\nImportError: cannot import name 'VM' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py)\n",
+   "prompt_tokens": 27200,
+   "completion_tokens": 1607,
+   "seconds": 494.41
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/ling-3-0-tiny-bf16-nothink/baseline/Azure_AzureStack-QuickStart-Templates/attempt_3.py\", line 1, in <module>\n    from diagrams.aws.compute import EC2, VM, VMSS, VMScaleSet, VPC, Subnet\nImportError: cannot import name 'VM' from 'diagrams.aws.compute' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/aws/compute.py)\n",
+   "prompt_tokens": 24777,
+   "completion_tokens": 1155,
+   "seconds": 358.25
+  }
+ ]
+}

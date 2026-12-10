@@ -1,0 +1,52 @@
+{
+ "nodes": [
+  "Object Storage (S3, GCS, etc.)",
+  "Foundry::Store",
+  "Foundry::Furnace",
+  "Foundry::Gateway",
+  "AUR",
+  "Foundry"
+ ],
+ "entity_nodes": [
+  "Object Storage (S3, GCS, etc.)",
+  "Foundry::Store",
+  "Foundry::Furnace",
+  "Foundry::Gateway",
+  "AUR"
+ ],
+ "grouping_nodes": [
+  "Foundry"
+ ],
+ "edges": [
+  [
+   "Foundry::Furnace",
+   "AUR"
+  ],
+  [
+   "Foundry::Furnace",
+   "Object Storage (S3, GCS, etc.)"
+  ],
+  [
+   "Foundry::Gateway",
+   "Foundry::Furnace"
+  ],
+  [
+   "Foundry::Gateway",
+   "Foundry::Store"
+  ],
+  [
+   "Foundry::Store",
+   "Object Storage (S3, GCS, etc.)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Object Storage (S3, GCS, etc.)": "Object Storage (S3, GCS, etc.)",
+  "Foundry::Store": "Store",
+  "Foundry::Furnace": "Furnace",
+  "Foundry::Gateway": "Gateway",
+  "AUR": "AUR",
+  "Foundry": "Foundry"
+ },
+ "notes": []
+}

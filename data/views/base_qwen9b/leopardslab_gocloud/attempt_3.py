@@ -1,0 +1,139 @@
+from diagrams import Cluster, Diagram
+from diagrams.programming.flowchart import Process, StartEnd, InputOutput
+from diagrams.programming.language import Go
+from diagrams.aws.compute import EC2
+from diagrams.aws.network import Route53, ELB
+from diagrams.aws.ml import Kinesis
+from diagrams.aws.security import IAM
+from diagrams.azure.compute import VM
+from diagrams.gcp.compute import GCE, GKE
+from diagrams.digitalocean.compute import Droplet
+from diagrams.onprem.iac import Terraform, Ansible
+from diagrams.onprem.database import Cassandra
+from diagrams.onprem.monitoring import Prometheus
+from diagrams.k8s.controlplane import APIServer
+from diagrams.k8s.compute import Deployment
+from diagrams.k8s.network import Service
+
+with Diagram("leopardslab_gocloud: Cloud Abstraction Layer", show=False, direction="TB", rankdir="TB"):
+    
+    # User/Developer Layer
+    user = StartEnd("Developer/Application")
+    go_code = Process("Go Application Logic")
+    flask_app = Process("Flask/FastAPI App")
+
+    # Infrastructure as Code & Provisioning
+    with Cluster("IaC & Orchestration"):
+        terraform = Terraform("Terraform")
+        ansible = Ansible("Ansible")
+
+    # Core Abstraction Library (The Facade Pattern)
+    with Cluster("gocloud Core (Facade Pattern)"):
+        core_lib = Process("gocloud.go (Facade)")
+        factory = Process("CloudProvider Factory")
+        strategy = Process("Auth/Signing Strategy")
+        
+        # Interfaces defined
+        compute_iface = Process("Compute Interface")
+        storage_iface = Process("Storage Interface")
+        dns_iface = Process("DNS Interface")
+        container_iface = Process("Container Interface")
+        
+        # Internal Data Handling (Trade-off: map[string]interface{})
+        dynamic_data = Process("map[string]interface{}")
+        
+        # Builder Pattern Implementation
+        builder = Process("Request Builder")
+
+    # Provider Implementations (Strategy & Adapter Patterns)
+    with Cluster("Provider Implementations (Strategy/Adapter)"):
+        # AWS
+        aws_provider = EC2("AWS Provider")
+        aws_auth = Process("AWS SigV4/V2 Auth")
+        
+        # Google
+        gcp_provider = GCE("GCP Provider")
+        gcp_auth = Process("GCP OAuth2/JWT Auth")
+        
+        # Alibaba
+        ali_provider = EC2("AliCloud Provider")
+        ali_auth = Process("AliCloud HMAC Auth")
+        
+        # DigitalOcean
+        do_provider = Droplet("DigitalOcean Provider")
+        
+        # Vultr (Mapped to EC2 for diagram clarity)
+        vultr_provider = EC2("Vultr Provider")
+        
+        # OpenStack/Rackspace (Stub/Partial)
+        openstack_provider = Process("OpenStack/Rackspace (Stub)")
+
+    # Standardized Responses & Parsers
+    parsers = Cluster("Response Normalization & Parsing")
+    resp_parser = Process("Response Parser (resp.go)")
+
+    # Infrastructure Targets (Where the abstraction points to)
+    with Cluster("Target Cloud Infrastructure"):
+        aws_infra = EC2("AWS EC2/Volumes")
+        gcp_infra = GCE("GCP Compute")
+        gke_infra = GKE("GKE Clusters")
+        oci_infra = VM("OCI VM")
+        ali_infra = EC2("AliCloud ECS")
+        do_infra = Droplet("DO Droplets")
+
+    # Monitoring & Observability
+    monitoring = Cluster("Monitoring & Observability")
+    prometheus = Prometheus("Prometheus")
+    logs = Process("Centralized Logs")
+
+    # High-level connections
+    user -> go_code
+    go_code -> flask_app
+    flask_app -> terraform
+
+    terraform -> core_lib
+    ansible -> core_lib
+
+    core_lib -> factory
+    factory -> [aws_provider, gcp_provider, ali_provider, do_provider, vultr_provider, openstack_provider]
+
+    core_lib -> strategy
+    strategy -> [aws_auth, gcp_auth, ali_auth]
+
+    core_lib -> compute_iface
+    core_lib -> storage_iface
+    core_lib -> dns_iface
+    core_lib -> container_iface
+
+    # Internal wiring of the core library
+    compute_iface -> dynamic_data
+    storage_iface -> dynamic_data
+    dns_iface -> dynamic_data
+    container_iface -> dynamic_data
+    dynamic_data -> builder
+    builder -> [aws_provider, gcp_provider, ali_provider]
+
+    # Adapter/Response flow
+    [aws_provider, gcp_provider, ali_provider] -> resp_parser
+    resp_parser -> dynamic_data
+
+    # Output flow
+    dynamic_data -> flask_app
+
+    # Infrastructure to Monitoring
+    [aws_infra, gcp_infra, oci_infra] -> prometheus
+    [aws_infra, gcp_infra, oci_infra] -> logs
+
+    # Kubernetes Representation (for GKE/EKS/ACK)
+    with Cluster("Container Orchestration (Kubernetes)"):
+        k8s_api = APIServer("K8s API Server")
+        k8s_deploy = Deployment("App Deployment")
+        k8s_svc = Service("K8s Service")
+        k8s_pv = Deployment("Persistent Volume")
+        k8s_daemon = Deployment("Daemon Set")
+
+        gke_infra -> k8s_api
+        k8s_api -> k8s_deploy
+        k8s_deploy -> k8s_svc
+        k8s_pv -> gke_infra
+        k8s_daemon -> k8s_api

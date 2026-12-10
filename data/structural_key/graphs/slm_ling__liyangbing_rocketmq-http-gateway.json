@@ -1,0 +1,128 @@
+{
+ "nodes": [
+  "host",
+  "cloud",
+  "Subscription",
+  "host::Message Producer Manager",
+  "host::Gateway Server",
+  "host::Client",
+  "host::Transport Layer",
+  "host::Message Content",
+  "host::Response Encoder",
+  "host::Message Consumer",
+  "host::Request Processor",
+  "host::HTTP Headers",
+  "host::Src",
+  "cloud::RocketMQ Nameserver"
+ ],
+ "entity_nodes": [
+  "Subscription",
+  "host::Message Producer Manager",
+  "host::Gateway Server",
+  "host::Client",
+  "host::Transport Layer",
+  "host::Message Content",
+  "host::Response Encoder",
+  "host::Message Consumer",
+  "host::Request Processor",
+  "host::HTTP Headers",
+  "host::Src",
+  "cloud::RocketMQ Nameserver"
+ ],
+ "grouping_nodes": [
+  "host",
+  "cloud"
+ ],
+ "edges": [
+  [
+   "host::Client",
+   "host::Transport Layer"
+  ],
+  [
+   "host::Message Consumer",
+   "Subscription"
+  ],
+  [
+   "host::Message Consumer",
+   "cloud::RocketMQ Nameserver"
+  ],
+  [
+   "host::Message Consumer",
+   "host::Gateway Server"
+  ],
+  [
+   "host::Message Consumer",
+   "host::Response Encoder"
+  ],
+  [
+   "host::Message Consumer",
+   "host::Transport Layer"
+  ],
+  [
+   "host::Message Producer Manager",
+   "cloud::RocketMQ Nameserver"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Gateway Server"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::HTTP Headers"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Message Content"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Request Processor"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Response Encoder"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Src"
+  ],
+  [
+   "host::Message Producer Manager",
+   "host::Transport Layer"
+  ],
+  [
+   "host::Request Processor",
+   "cloud::RocketMQ Nameserver"
+  ],
+  [
+   "host::Request Processor",
+   "host::Gateway Server"
+  ],
+  [
+   "host::Request Processor",
+   "host::HTTP Headers"
+  ],
+  [
+   "host::Request Processor",
+   "host::Transport Layer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "host": "host",
+  "cloud": "cloud",
+  "Subscription": "Subscription",
+  "host::Message Producer Manager": "Message Producer Manager",
+  "host::Gateway Server": "Gateway Server",
+  "host::Client": "Client",
+  "host::Transport Layer": "Transport Layer",
+  "host::Message Content": "Message Content",
+  "host::Response Encoder": "Response Encoder",
+  "host::Message Consumer": "Message Consumer",
+  "host::Request Processor": "Request Processor",
+  "host::HTTP Headers": "HTTP Headers",
+  "host::Src": "Src",
+  "cloud::RocketMQ Nameserver": "RocketMQ Nameserver"
+ },
+ "notes": []
+}

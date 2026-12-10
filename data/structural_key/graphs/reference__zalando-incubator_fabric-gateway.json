@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  "kubectl",
+  "Kubernetes API Server",
+  "Ingress Skipper Config",
+  "Metacontroller",
+  "Gateway Operator HTTP Service::Gateway Operator Admission Controller",
+  "Gateway Operator HTTP Service::Gateway Operator Ingress Derivation",
+  "Gateway Operator HTTP Service"
+ ],
+ "entity_nodes": [
+  "kubectl",
+  "Kubernetes API Server",
+  "Ingress Skipper Config",
+  "Metacontroller",
+  "Gateway Operator HTTP Service::Gateway Operator Admission Controller",
+  "Gateway Operator HTTP Service::Gateway Operator Ingress Derivation"
+ ],
+ "grouping_nodes": [
+  "Gateway Operator HTTP Service"
+ ],
+ "edges": [
+  [
+   "Kubernetes API Server",
+   "Gateway Operator HTTP Service::Gateway Operator Admission Controller"
+  ],
+  [
+   "Kubernetes API Server",
+   "Ingress Skipper Config"
+  ],
+  [
+   "Kubernetes API Server",
+   "Metacontroller"
+  ],
+  [
+   "Metacontroller",
+   "Gateway Operator HTTP Service::Gateway Operator Ingress Derivation"
+  ],
+  [
+   "Metacontroller",
+   "Kubernetes API Server"
+  ],
+  [
+   "kubectl",
+   "Kubernetes API Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "kubectl": "kubectl",
+  "Kubernetes API Server": "Kubernetes API Server",
+  "Ingress Skipper Config": "Ingress Skipper Config",
+  "Metacontroller": "Metacontroller",
+  "Gateway Operator HTTP Service::Gateway Operator Admission Controller": "Gateway Operator Admission Controller",
+  "Gateway Operator HTTP Service::Gateway Operator Ingress Derivation": "Gateway Operator Ingress Derivation",
+  "Gateway Operator HTTP Service": "Gateway Operator HTTP Service"
+ },
+ "notes": []
+}

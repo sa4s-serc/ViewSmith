@@ -1,0 +1,180 @@
+{
+ "nodes": [
+  "ESP Alarm Clock [Main Application]",
+  "Display Subsystem [IL033 e-Paper + SPI]",
+  "Timekeeping [SNTP + WiFi]",
+  "WiFi Connectivity [Auto-Reconnect + NTP]",
+  "Alarm System [Potentiometer + Button]",
+  "Audio Playback [MP3 + I2S]",
+  "Potentiometer [ADC + NVS]",
+  "SD Card Storage [JSON + PCM]",
+  "FreeRTOS Logic [Task Isolation + Queues]",
+  "main.c [Application Entry]",
+  "CMakeLists [Build System]",
+  "alarm.c/h [Core Control]",
+  "display.c/h [Render Task]",
+  "epd.c/h [SPI Driver]",
+  "image.c/h [Image Abstraction]",
+  "images.c/h [External Assets]",
+  "network.c/h [WiFi + SNTP]",
+  "pot.c/h [ADC + NVS]",
+  "sound.c/h [I2S Audio]",
+  "storage.c/h [NVS + SD]",
+  "scripts/encode_images.py [Image Generation]"
+ ],
+ "entity_nodes": [
+  "ESP Alarm Clock [Main Application]",
+  "Display Subsystem [IL033 e-Paper + SPI]",
+  "Timekeeping [SNTP + WiFi]",
+  "WiFi Connectivity [Auto-Reconnect + NTP]",
+  "Alarm System [Potentiometer + Button]",
+  "Audio Playback [MP3 + I2S]",
+  "Potentiometer [ADC + NVS]",
+  "SD Card Storage [JSON + PCM]",
+  "FreeRTOS Logic [Task Isolation + Queues]",
+  "main.c [Application Entry]",
+  "CMakeLists [Build System]",
+  "alarm.c/h [Core Control]",
+  "display.c/h [Render Task]",
+  "epd.c/h [SPI Driver]",
+  "image.c/h [Image Abstraction]",
+  "images.c/h [External Assets]",
+  "network.c/h [WiFi + SNTP]",
+  "pot.c/h [ADC + NVS]",
+  "sound.c/h [I2S Audio]",
+  "storage.c/h [NVS + SD]",
+  "scripts/encode_images.py [Image Generation]"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Alarm System [Potentiometer + Button]",
+   "Audio Playback [MP3 + I2S]"
+  ],
+  [
+   "Alarm System [Potentiometer + Button]",
+   "FreeRTOS Logic [Task Isolation + Queues]"
+  ],
+  [
+   "Alarm System [Potentiometer + Button]",
+   "Potentiometer [ADC + NVS]"
+  ],
+  [
+   "Audio Playback [MP3 + I2S]",
+   "sound.c/h [I2S Audio]"
+  ],
+  [
+   "CMakeLists [Build System]",
+   "main.c [Application Entry]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "Alarm System [Potentiometer + Button]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "Audio Playback [MP3 + I2S]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "Display Subsystem [IL033 e-Paper + SPI]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "Potentiometer [ADC + NVS]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "SD Card Storage [JSON + PCM]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "Timekeeping [SNTP + WiFi]"
+  ],
+  [
+   "FreeRTOS Logic [Task Isolation + Queues]",
+   "WiFi Connectivity [Auto-Reconnect + NTP]"
+  ],
+  [
+   "Potentiometer [ADC + NVS]",
+   "storage.c/h [NVS + SD]"
+  ],
+  [
+   "SD Card Storage [JSON + PCM]",
+   "Audio Playback [MP3 + I2S]"
+  ],
+  [
+   "SD Card Storage [JSON + PCM]",
+   "storage.c/h [NVS + SD]"
+  ],
+  [
+   "Timekeeping [SNTP + WiFi]",
+   "network.c/h [WiFi + SNTP]"
+  ],
+  [
+   "WiFi Connectivity [Auto-Reconnect + NTP]",
+   "network.c/h [WiFi + SNTP]"
+  ],
+  [
+   "display.c/h [Render Task]",
+   "FreeRTOS Logic [Task Isolation + Queues]"
+  ],
+  [
+   "display.c/h [Render Task]",
+   "alarm.c/h [Core Control]"
+  ],
+  [
+   "display.c/h [Render Task]",
+   "epd.c/h [SPI Driver]"
+  ],
+  [
+   "display.c/h [Render Task]",
+   "image.c/h [Image Abstraction]"
+  ],
+  [
+   "image.c/h [Image Abstraction]",
+   "epd.c/h [SPI Driver]"
+  ],
+  [
+   "main.c [Application Entry]",
+   "FreeRTOS Logic [Task Isolation + Queues]"
+  ],
+  [
+   "network.c/h [WiFi + SNTP]",
+   "Timekeeping [SNTP + WiFi]"
+  ],
+  [
+   "scripts/encode_images.py [Image Generation]",
+   "image.c/h [Image Abstraction]"
+  ],
+  [
+   "sound.c/h [I2S Audio]",
+   "SD Card Storage [JSON + PCM]"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP Alarm Clock [Main Application]": "ESP Alarm Clock [Main Application]",
+  "Display Subsystem [IL033 e-Paper + SPI]": "Display Subsystem [IL033 e-Paper + SPI]",
+  "Timekeeping [SNTP + WiFi]": "Timekeeping [SNTP + WiFi]",
+  "WiFi Connectivity [Auto-Reconnect + NTP]": "WiFi Connectivity [Auto-Reconnect + NTP]",
+  "Alarm System [Potentiometer + Button]": "Alarm System [Potentiometer + Button]",
+  "Audio Playback [MP3 + I2S]": "Audio Playback [MP3 + I2S]",
+  "Potentiometer [ADC + NVS]": "Potentiometer [ADC + NVS]",
+  "SD Card Storage [JSON + PCM]": "SD Card Storage [JSON + PCM]",
+  "FreeRTOS Logic [Task Isolation + Queues]": "FreeRTOS Logic [Task Isolation + Queues]",
+  "main.c [Application Entry]": "main.c [Application Entry]",
+  "CMakeLists [Build System]": "CMakeLists [Build System]",
+  "alarm.c/h [Core Control]": "alarm.c/h [Core Control]",
+  "display.c/h [Render Task]": "display.c/h [Render Task]",
+  "epd.c/h [SPI Driver]": "epd.c/h [SPI Driver]",
+  "image.c/h [Image Abstraction]": "image.c/h [Image Abstraction]",
+  "images.c/h [External Assets]": "images.c/h [External Assets]",
+  "network.c/h [WiFi + SNTP]": "network.c/h [WiFi + SNTP]",
+  "pot.c/h [ADC + NVS]": "pot.c/h [ADC + NVS]",
+  "sound.c/h [I2S Audio]": "sound.c/h [I2S Audio]",
+  "storage.c/h [NVS + SD]": "storage.c/h [NVS + SD]",
+  "scripts/encode_images.py [Image Generation]": "scripts/encode_images.py [Image Generation]"
+ },
+ "notes": []
+}

@@ -1,0 +1,95 @@
+{
+ "nodes": [
+  "databases",
+  "cloud",
+  "deployment",
+  "Sandbox (Docker containers)",
+  "Bunny Code Frontend",
+  "Bunny Code Backend (Node.js/Express)",
+  "databases::MySQL Database",
+  "databases::Redis Cache",
+  "databases::InfluxDB Time-Series Database",
+  "cloud::S3 Object Storage",
+  "deployment::nginx Reverse Proxy"
+ ],
+ "entity_nodes": [
+  "Sandbox (Docker containers)",
+  "Bunny Code Frontend",
+  "Bunny Code Backend (Node.js/Express)",
+  "databases::MySQL Database",
+  "databases::Redis Cache",
+  "databases::InfluxDB Time-Series Database",
+  "cloud::S3 Object Storage",
+  "deployment::nginx Reverse Proxy"
+ ],
+ "grouping_nodes": [
+  "databases",
+  "cloud",
+  "deployment"
+ ],
+ "edges": [
+  [
+   "Bunny Code Backend (Node.js/Express)",
+   "Sandbox (Docker containers)"
+  ],
+  [
+   "Bunny Code Backend (Node.js/Express)",
+   "cloud::S3 Object Storage"
+  ],
+  [
+   "Bunny Code Backend (Node.js/Express)",
+   "databases::InfluxDB Time-Series Database"
+  ],
+  [
+   "Bunny Code Backend (Node.js/Express)",
+   "databases::MySQL Database"
+  ],
+  [
+   "Bunny Code Backend (Node.js/Express)",
+   "databases::Redis Cache"
+  ],
+  [
+   "Bunny Code Frontend",
+   "Bunny Code Backend (Node.js/Express)"
+  ],
+  [
+   "Bunny Code Frontend",
+   "databases::MySQL Database"
+  ],
+  [
+   "Sandbox (Docker containers)",
+   "cloud::S3 Object Storage"
+  ],
+  [
+   "Sandbox (Docker containers)",
+   "databases::InfluxDB Time-Series Database"
+  ],
+  [
+   "Sandbox (Docker containers)",
+   "databases::MySQL Database"
+  ],
+  [
+   "Sandbox (Docker containers)",
+   "databases::Redis Cache"
+  ],
+  [
+   "Sandbox (Docker containers)",
+   "deployment::nginx Reverse Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "databases": "databases",
+  "cloud": "cloud",
+  "deployment": "deployment",
+  "Sandbox (Docker containers)": "Sandbox (Docker containers)",
+  "Bunny Code Frontend": "Bunny Code Frontend",
+  "Bunny Code Backend (Node.js/Express)": "Bunny Code Backend (Node.js/Express)",
+  "databases::MySQL Database": "MySQL Database",
+  "databases::Redis Cache": "Redis Cache",
+  "databases::InfluxDB Time-Series Database": "InfluxDB Time-Series Database",
+  "cloud::S3 Object Storage": "S3 Object Storage",
+  "deployment::nginx Reverse Proxy": "nginx Reverse Proxy"
+ },
+ "notes": []
+}

@@ -1,0 +1,102 @@
+{
+ "nodes": [
+  "Cloud Infrastructure",
+  "On-Premises Environment",
+  "External Services",
+  "Actors",
+  "Cloud Infrastructure::Azure API Management",
+  "Cloud Infrastructure::Bot Service Application",
+  "Cloud Infrastructure::Microsoft App ID",
+  "Cloud Infrastructure::Application Gateway",
+  "Cloud Infrastructure::Azure Virtual Network",
+  "Cloud Infrastructure::Azure Active Directory",
+  "Cloud Infrastructure::Public IP Address",
+  "On-Premises Environment::On-Premises IIS Server",
+  "On-Premises Environment::Application Proxy",
+  "On-Premises Environment::Kerberos Authentication",
+  "External Services::Let's Encrypt (acme-dns)",
+  "Actors::User"
+ ],
+ "entity_nodes": [
+  "Cloud Infrastructure::Azure API Management",
+  "Cloud Infrastructure::Bot Service Application",
+  "Cloud Infrastructure::Microsoft App ID",
+  "Cloud Infrastructure::Application Gateway",
+  "Cloud Infrastructure::Azure Virtual Network",
+  "Cloud Infrastructure::Azure Active Directory",
+  "Cloud Infrastructure::Public IP Address",
+  "On-Premises Environment::On-Premises IIS Server",
+  "On-Premises Environment::Application Proxy",
+  "On-Premises Environment::Kerberos Authentication",
+  "External Services::Let's Encrypt (acme-dns)",
+  "Actors::User"
+ ],
+ "grouping_nodes": [
+  "Cloud Infrastructure",
+  "On-Premises Environment",
+  "External Services",
+  "Actors"
+ ],
+ "edges": [
+  [
+   "Actors::User",
+   "Cloud Infrastructure::Azure API Management"
+  ],
+  [
+   "Actors::User",
+   "Cloud Infrastructure::Bot Service Application"
+  ],
+  [
+   "Cloud Infrastructure::Application Gateway",
+   "Cloud Infrastructure::Azure Virtual Network"
+  ],
+  [
+   "Cloud Infrastructure::Bot Service Application",
+   "Cloud Infrastructure::Azure Active Directory"
+  ],
+  [
+   "Cloud Infrastructure::Bot Service Application",
+   "Cloud Infrastructure::Microsoft App ID"
+  ],
+  [
+   "Cloud Infrastructure::Public IP Address",
+   "Cloud Infrastructure::Application Gateway"
+  ],
+  [
+   "External Services::Let's Encrypt (acme-dns)",
+   "Cloud Infrastructure::Application Gateway"
+  ],
+  [
+   "On-Premises Environment::Application Proxy",
+   "Cloud Infrastructure::Azure API Management"
+  ],
+  [
+   "On-Premises Environment::On-Premises IIS Server",
+   "On-Premises Environment::Application Proxy"
+  ],
+  [
+   "On-Premises Environment::On-Premises IIS Server",
+   "On-Premises Environment::Kerberos Authentication"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud Infrastructure": "Cloud Infrastructure",
+  "On-Premises Environment": "On-Premises Environment",
+  "External Services": "External Services",
+  "Actors": "Actors",
+  "Cloud Infrastructure::Azure API Management": "Azure API Management",
+  "Cloud Infrastructure::Bot Service Application": "Bot Service Application",
+  "Cloud Infrastructure::Microsoft App ID": "Microsoft App ID",
+  "Cloud Infrastructure::Application Gateway": "Application Gateway",
+  "Cloud Infrastructure::Azure Virtual Network": "Azure Virtual Network",
+  "Cloud Infrastructure::Azure Active Directory": "Azure Active Directory",
+  "Cloud Infrastructure::Public IP Address": "Public IP Address",
+  "On-Premises Environment::On-Premises IIS Server": "On-Premises IIS Server",
+  "On-Premises Environment::Application Proxy": "Application Proxy",
+  "On-Premises Environment::Kerberos Authentication": "Kerberos Authentication",
+  "External Services::Let's Encrypt (acme-dns)": "Let's Encrypt (acme-dns)",
+  "Actors::User": "User"
+ },
+ "notes": []
+}

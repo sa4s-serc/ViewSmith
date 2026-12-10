@@ -1,0 +1,70 @@
+{
+ "key": "yuwen123441_NVMeAutomation",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 1,
+ "summary_chunks": 1,
+ "summary_adapted": [],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 2,
+ "summary_seconds": 8818.55,
+ "summary_prompt_tokens": 47197,
+ "summary_completion_tokens": 1777,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 6627.136,
+ "codegen_prompt_tokens": 58823,
+ "codegen_completion_tokens": 2074,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/yuwen123441_NVMeAutomation/attempt_1.py\", line 2, in <module>\n    from diagrams.onprem.client import Browser\nImportError: cannot import name 'Browser' from 'diagrams.onprem.client' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/client.py)\n",
+   "prompt_tokens": 19067,
+   "completion_tokens": 591,
+   "seconds": 2989.006
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/yuwen123441_NVMeAutomation/attempt_2.py\", line 2, in <module>\n    from diagrams.onprem.client import Browser\nImportError: cannot import name 'Browser' from 'diagrams.onprem.client' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/onprem/client.py)\n",
+   "prompt_tokens": 19819,
+   "completion_tokens": 708,
+   "seconds": 1898.674
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/yuwen123441_NVMeAutomation/attempt_3.py\", line 3, in <module>\n    from diagrams.onprem.lib import C, Python, Base\nModuleNotFoundError: No module named 'diagrams.onprem.lib'\n",
+   "prompt_tokens": 19937,
+   "completion_tokens": 775,
+   "seconds": 1739.456
+  }
+ ]
+}

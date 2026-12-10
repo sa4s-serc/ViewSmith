@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Layout is readable with numbered, labeled edges, but several nodes are code-level names (counter, gauge, summary, stream, wonko.kafka.consume, wonko.export.prometheus.create) that are metric types or functions rather than system components, and computer icons for 'counter' and 'stream' are misleading."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Kafka, wonko-client, a Wonko consumer, Prometheus and PagerDuty are present, but the client applications (Eccentrica, Krikkit), the wonko-events/wonko-alerts topics, and the Email and Slack alert channels are missing; extra nodes (admin, web-server, metric types) are added. Prometheus is not connected to the Wonko consumer as in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The core flow client -> Kafka -> Wonko -> alerting/Prometheus is preserved, but abstraction levels are mixed (services alongside functions and metric types), styling of nodes varies arbitrarily (icons vs boxes, different colors), and Prometheus is a disconnected branch fed by web-server instead of the Wonko service."
+  }
+}

@@ -1,0 +1,154 @@
+{
+ "nodes": [
+  "control_flow",
+  "control_flow::Kubernetes Deployment",
+  "control_flow::CRD Schema Validation",
+  "control_flow::Metacontroller",
+  "control_flow::Feature Flags",
+  "control_flow::Gateway Operator Service",
+  "control_flow::Fabric Gateway CRD",
+  "control_flow::Skipper Router",
+  "control_flow::Admission Controller",
+  "control_flow::Test Application",
+  "control_flow::StackSet",
+  "control_flow::Rate Limiting",
+  "control_flow::Authentication",
+  "control_flow::Authorization",
+  "control_flow::Service Whitelisting",
+  "control_flow::Plaintext Request Rejection"
+ ],
+ "entity_nodes": [
+  "control_flow::Kubernetes Deployment",
+  "control_flow::CRD Schema Validation",
+  "control_flow::Metacontroller",
+  "control_flow::Feature Flags",
+  "control_flow::Gateway Operator Service",
+  "control_flow::Fabric Gateway CRD",
+  "control_flow::Skipper Router",
+  "control_flow::Admission Controller",
+  "control_flow::Test Application",
+  "control_flow::StackSet",
+  "control_flow::Rate Limiting",
+  "control_flow::Authentication",
+  "control_flow::Authorization",
+  "control_flow::Service Whitelisting",
+  "control_flow::Plaintext Request Rejection"
+ ],
+ "grouping_nodes": [
+  "control_flow"
+ ],
+ "edges": [
+  [
+   "control_flow::Admission Controller",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Authentication",
+   "control_flow::Rate Limiting"
+  ],
+  [
+   "control_flow::Authorization",
+   "control_flow::Rate Limiting"
+  ],
+  [
+   "control_flow::CRD Schema Validation",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Fabric Gateway CRD",
+   "control_flow::Admission Controller"
+  ],
+  [
+   "control_flow::Feature Flags",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Gateway Operator Service",
+   "control_flow::Metacontroller"
+  ],
+  [
+   "control_flow::Kubernetes Deployment",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Metacontroller",
+   "control_flow::Fabric Gateway CRD"
+  ],
+  [
+   "control_flow::Plaintext Request Rejection",
+   "control_flow::Rate Limiting"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Authentication"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Authorization"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Fabric Gateway CRD"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Feature Flags"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Plaintext Request Rejection"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Service Whitelisting"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::StackSet"
+  ],
+  [
+   "control_flow::Rate Limiting",
+   "control_flow::Test Application"
+  ],
+  [
+   "control_flow::Service Whitelisting",
+   "control_flow::Rate Limiting"
+  ],
+  [
+   "control_flow::Skipper Router",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::StackSet",
+   "control_flow::Gateway Operator Service"
+  ],
+  [
+   "control_flow::Test Application",
+   "control_flow::Gateway Operator Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "control_flow": "control_flow",
+  "control_flow::Kubernetes Deployment": "Kubernetes Deployment",
+  "control_flow::CRD Schema Validation": "CRD Schema Validation",
+  "control_flow::Metacontroller": "Metacontroller",
+  "control_flow::Feature Flags": "Feature Flags",
+  "control_flow::Gateway Operator Service": "Gateway Operator Service",
+  "control_flow::Fabric Gateway CRD": "Fabric Gateway CRD",
+  "control_flow::Skipper Router": "Skipper Router",
+  "control_flow::Admission Controller": "Admission Controller",
+  "control_flow::Test Application": "Test Application",
+  "control_flow::StackSet": "StackSet",
+  "control_flow::Rate Limiting": "Rate Limiting",
+  "control_flow::Authentication": "Authentication",
+  "control_flow::Authorization": "Authorization",
+  "control_flow::Service Whitelisting": "Service Whitelisting",
+  "control_flow::Plaintext Request Rejection": "Plaintext Request Rejection"
+ },
+ "notes": []
+}

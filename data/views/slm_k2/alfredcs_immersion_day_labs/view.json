@@ -1,0 +1,295 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Amazon S3",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "ML Developer (User)",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Amazon CloudWatch",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "IAM Role",
+   "kind": "deployment_resource",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "SageMaker Training Job",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Real-time Inference Endpoint",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "SageMaker Studio / Notebook Instance",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "SageMaker Inference Endpoint",
+   "kind": "server",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "SageMaker Pipelines",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 2,
+   "to": 7,
+   "kind": "uses",
+   "label": "runs example notebooks",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "kind": "uses",
+   "label": "trains models",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "kind": "uses",
+   "label": "reads datasets, writes model artifacts",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "kind": "uses",
+   "label": "deploys trained model",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "deploys and monitors endpoints",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "serves online predictions",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "stores model artifacts and training data",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "kind": "uses",
+   "label": "collects endpoint metrics and logs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "grants training permissions",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "grants inference permissions",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "orchestrates data preprocessing",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "kind": "uses",
+   "label": "orchestrates end-to-end workflows",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "collects workflow metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "kind": "uses",
+   "label": "runs pipeline workflows",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 7,
+   "label": "runs example notebooks"
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "label": "trains models"
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "label": "reads datasets, writes model artifacts"
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "label": "deploys trained model"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "deploys and monitors endpoints"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "serves online predictions"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "stores model artifacts and training data"
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "label": "collects endpoint metrics and logs"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "grants training permissions"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "grants inference permissions"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "orchestrates data preprocessing"
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "label": "orchestrates end-to-end workflows"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "collects workflow metrics"
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "label": "runs pipeline workflows"
+  }
+ ]
+}

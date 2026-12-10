@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  "Compute & Container Layer",
+  "External Services & Monitoring",
+  "Data & Storage",
+  "Infrastructure Layer",
+  "Compute & Container Layer::Compute Layer (VMs & Containers)",
+  "Compute & Container Layer::Azure Kubernetes Service (AKS)",
+  "External Services & Monitoring::Azure Monitor",
+  "External Services & Monitoring::Log Analytics Workspace",
+  "External Services & Monitoring::Application Insights",
+  "External Services & Monitoring::CloudLabs.AI",
+  "External Services & Monitoring::Azure Portal",
+  "External Services & Monitoring::Azure Migrate Service",
+  "Data & Storage::Data Access Layer",
+  "Data & Storage::Storage Layer"
+ ],
+ "entity_nodes": [
+  "Infrastructure Layer",
+  "Compute & Container Layer::Compute Layer (VMs & Containers)",
+  "Compute & Container Layer::Azure Kubernetes Service (AKS)",
+  "External Services & Monitoring::Azure Monitor",
+  "External Services & Monitoring::Log Analytics Workspace",
+  "External Services & Monitoring::Application Insights",
+  "External Services & Monitoring::CloudLabs.AI",
+  "External Services & Monitoring::Azure Portal",
+  "External Services & Monitoring::Azure Migrate Service",
+  "Data & Storage::Data Access Layer",
+  "Data & Storage::Storage Layer"
+ ],
+ "grouping_nodes": [
+  "Compute & Container Layer",
+  "External Services & Monitoring",
+  "Data & Storage"
+ ],
+ "edges": [
+  [
+   "External Services & Monitoring::Application Insights",
+   "External Services & Monitoring::Log Analytics Workspace"
+  ],
+  [
+   "External Services & Monitoring::Azure Migrate Service",
+   "Compute & Container Layer::Azure Kubernetes Service (AKS)"
+  ],
+  [
+   "External Services & Monitoring::Azure Migrate Service",
+   "Compute & Container Layer::Compute Layer (VMs & Containers)"
+  ],
+  [
+   "External Services & Monitoring::Azure Migrate Service",
+   "External Services & Monitoring::Azure Monitor"
+  ],
+  [
+   "External Services & Monitoring::Azure Migrate Service",
+   "External Services & Monitoring::Azure Portal"
+  ],
+  [
+   "External Services & Monitoring::Azure Migrate Service",
+   "External Services & Monitoring::CloudLabs.AI"
+  ],
+  [
+   "External Services & Monitoring::Azure Monitor",
+   "External Services & Monitoring::Log Analytics Workspace"
+  ],
+  [
+   "External Services & Monitoring::Azure Portal",
+   "Data & Storage::Data Access Layer"
+  ],
+  [
+   "External Services & Monitoring::Azure Portal",
+   "Data & Storage::Storage Layer"
+  ],
+  [
+   "Infrastructure Layer",
+   "Compute & Container Layer::Azure Kubernetes Service (AKS)"
+  ],
+  [
+   "Infrastructure Layer",
+   "Compute & Container Layer::Compute Layer (VMs & Containers)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Compute & Container Layer": "Compute & Container Layer",
+  "External Services & Monitoring": "External Services & Monitoring",
+  "Data & Storage": "Data & Storage",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Compute & Container Layer::Compute Layer (VMs & Containers)": "Compute Layer (VMs & Containers)",
+  "Compute & Container Layer::Azure Kubernetes Service (AKS)": "Azure Kubernetes Service (AKS)",
+  "External Services & Monitoring::Azure Monitor": "Azure Monitor",
+  "External Services & Monitoring::Log Analytics Workspace": "Log Analytics Workspace",
+  "External Services & Monitoring::Application Insights": "Application Insights",
+  "External Services & Monitoring::CloudLabs.AI": "CloudLabs.AI",
+  "External Services & Monitoring::Azure Portal": "Azure Portal",
+  "External Services & Monitoring::Azure Migrate Service": "Azure Migrate Service",
+  "Data & Storage::Data Access Layer": "Data Access Layer",
+  "Data & Storage::Storage Layer": "Storage Layer"
+ },
+ "notes": []
+}

@@ -1,0 +1,163 @@
+{
+ "nodes": [
+  "Subsystem",
+  "Subsystem::Layer Management",
+  "Subsystem::Scriptables",
+  "Subsystem::Infrastructure",
+  "Subsystem::Infrastructure::Runtime Data",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer",
+  "Subsystem::Layer Management::Displays",
+  "Subsystem::Layer Management::Canvas 2D",
+  "Subsystem::Scriptables::Inputs",
+  "Subsystem::Scriptables::Business Logic Layer",
+  "Subsystem::Infrastructure::Runtime Data::Audio Handling",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::Project Structure",
+  "Subsystem::Infrastructure::Runtime Data::File System Context"
+ ],
+ "entity_nodes": [
+  "Subsystem::Layer Management::Displays",
+  "Subsystem::Layer Management::Canvas 2D",
+  "Subsystem::Scriptables::Inputs",
+  "Subsystem::Scriptables::Business Logic Layer",
+  "Subsystem::Infrastructure::Runtime Data::Audio Handling",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::Project Structure",
+  "Subsystem::Infrastructure::Runtime Data::File System Context"
+ ],
+ "grouping_nodes": [
+  "Subsystem",
+  "Subsystem::Layer Management",
+  "Subsystem::Scriptables",
+  "Subsystem::Infrastructure",
+  "Subsystem::Infrastructure::Runtime Data",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer"
+ ],
+ "edges": [
+  [
+   "Subsystem::Infrastructure::Runtime Data::Audio Handling",
+   "Subsystem::Infrastructure::Runtime Data::File System Context"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Audio Handling",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::File System Context",
+   "Subsystem::Infrastructure::Runtime Data::Audio Handling"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::File System Context",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::File System Context",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::File System Context",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::File System Context",
+   "Subsystem::Layer Management::Displays"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer",
+   "Subsystem::Infrastructure::Runtime Data::Audio Handling"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer",
+   "Subsystem::Infrastructure::Runtime Data::File System Context"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel",
+   "Subsystem::Infrastructure::Runtime Data::File System Context"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel",
+   "Subsystem::Layer Management::Displays"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel",
+   "Subsystem::Scriptables::Business Logic Layer"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::Project Structure",
+   "Subsystem::Layer Management::Displays"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+   "Subsystem::Infrastructure::Runtime Data::File System Context"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+   "Subsystem::Layer Management::Canvas 2D"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+   "Subsystem::Layer Management::Displays"
+  ],
+  [
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders",
+   "Subsystem::Scriptables::Business Logic Layer"
+  ],
+  [
+   "Subsystem::Layer Management::Canvas 2D",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders"
+  ],
+  [
+   "Subsystem::Layer Management::Canvas 2D",
+   "Subsystem::Scriptables::Business Logic Layer"
+  ],
+  [
+   "Subsystem::Layer Management::Displays",
+   "Subsystem::Infrastructure::Runtime Data::File System Context"
+  ],
+  [
+   "Subsystem::Layer Management::Displays",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel"
+  ],
+  [
+   "Subsystem::Layer Management::Displays",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::Project Structure"
+  ],
+  [
+   "Subsystem::Layer Management::Displays",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders"
+  ],
+  [
+   "Subsystem::Scriptables::Business Logic Layer",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel"
+  ],
+  [
+   "Subsystem::Scriptables::Business Logic Layer",
+   "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders"
+  ],
+  [
+   "Subsystem::Scriptables::Business Logic Layer",
+   "Subsystem::Layer Management::Canvas 2D"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Subsystem": "Subsystem",
+  "Subsystem::Layer Management": "Layer Management",
+  "Subsystem::Scriptables": "Scriptables",
+  "Subsystem::Infrastructure": "Infrastructure",
+  "Subsystem::Infrastructure::Runtime Data": "Runtime Data",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer": "Presentation Layer",
+  "Subsystem::Layer Management::Displays": "Displays",
+  "Subsystem::Layer Management::Canvas 2D": "Canvas 2D",
+  "Subsystem::Scriptables::Inputs": "Inputs",
+  "Subsystem::Scriptables::Business Logic Layer": "Business Logic Layer",
+  "Subsystem::Infrastructure::Runtime Data::Audio Handling": "Audio Handling",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::BroadcastChannel": "BroadcastChannel",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::WebGPU Shaders": "WebGPU Shaders",
+  "Subsystem::Infrastructure::Runtime Data::Presentation Layer::Project Structure": "Project Structure",
+  "Subsystem::Infrastructure::Runtime Data::File System Context": "File System Context"
+ },
+ "notes": []
+}

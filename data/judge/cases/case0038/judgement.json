@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Simple, uncluttered layout with clearly named components, labeled numbered edges and a clear cloud boundary. Minor issue: a User actor is drawn but connected to nothing."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "TweetProcessor writing to DynamoDB, the Leaderboard API, the UI client and the event source invoking TweetProcessor (as TwitterSearchPoller) are present. However, the GetLeaderboard Lambda between the API Gateway and DynamoDB is missing (the API queries DynamoDB directly), the GET /leaderboard detail is absent, the event source is placed inside the cloud boundary rather than outside the retweet-leaderboard app, and an unconnected User is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform and the overall flow (event source → processor → table ← API ← UI) matches the ground truth, but it does not distinguish service types (API Gateway vs. Lambda) as the ground truth does, and collapses the API Gateway/GetLeaderboard pair into one component."
+  }
+}

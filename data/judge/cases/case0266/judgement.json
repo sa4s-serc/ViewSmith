@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A clean top-down flow with descriptive labels on every edge (Produce Events, Consume Events, Trigger Alerts) and a legend explaining node shapes; easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Krikkit, Eccentrica, Kafka, Wonko, Prometheus and PagerDuty are present with the correct flow, but the Wonko-Client libraries, the wonko-events/wonko-alerts topics, the Email and Slack alert channels, and the bidirectional Wonko-Prometheus link are missing; an extra HTTP API node is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Structure matches the ground truth (producers -> Kafka -> Wonko -> outputs) and shapes follow the legend, but Prometheus is green although the legend has no such category, HTTP API uses an unlegended dashed style, and all edges are dotted without distinction."
+  }
+}

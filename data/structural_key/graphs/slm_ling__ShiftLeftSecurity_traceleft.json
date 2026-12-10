@@ -1,0 +1,54 @@
+{
+ "nodes": [
+  "traceleft",
+  "traceleft::event_aggregator",
+  "traceleft::battery",
+  "traceleft::config",
+  "traceleft::metrics_echoserver",
+  "traceleft::event_channel",
+  "traceleft::build_process",
+  "cli"
+ ],
+ "entity_nodes": [
+  "traceleft::event_aggregator",
+  "traceleft::battery",
+  "traceleft::config",
+  "traceleft::metrics_echoserver",
+  "traceleft::event_channel",
+  "traceleft::build_process",
+  "cli"
+ ],
+ "grouping_nodes": [
+  "traceleft"
+ ],
+ "edges": [
+  [
+   "cli",
+   "traceleft::build_process"
+  ],
+  [
+   "cli",
+   "traceleft::config"
+  ],
+  [
+   "cli",
+   "traceleft::event_aggregator"
+  ],
+  [
+   "cli",
+   "traceleft::event_channel"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "traceleft": "traceleft",
+  "traceleft::event_aggregator": "event_aggregator",
+  "traceleft::battery": "battery",
+  "traceleft::config": "config",
+  "traceleft::metrics_echoserver": "metrics_echoserver",
+  "traceleft::event_channel": "event_channel",
+  "traceleft::build_process": "build_process",
+  "cli": "cli"
+ },
+ "notes": []
+}

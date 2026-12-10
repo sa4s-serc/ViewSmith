@@ -1,0 +1,89 @@
+{
+ "nodes": [
+  "Host",
+  "Cloud",
+  "Database",
+  "Infrastructure",
+  "Host::Backend Server",
+  "Host::nginx",
+  "Host::Frontend Application",
+  "Cloud::External Services",
+  "Cloud::Docker Infrastructure",
+  "Cloud::External APIs",
+  "Database::MySQL Database",
+  "Database::Redis Cache",
+  "Infrastructure::Sandbox Environment"
+ ],
+ "entity_nodes": [
+  "Host::Backend Server",
+  "Host::nginx",
+  "Host::Frontend Application",
+  "Cloud::External Services",
+  "Cloud::Docker Infrastructure",
+  "Cloud::External APIs",
+  "Database::MySQL Database",
+  "Database::Redis Cache",
+  "Infrastructure::Sandbox Environment"
+ ],
+ "grouping_nodes": [
+  "Host",
+  "Cloud",
+  "Database",
+  "Infrastructure"
+ ],
+ "edges": [
+  [
+   "Cloud::External Services",
+   "Host::Backend Server"
+  ],
+  [
+   "Host::Backend Server",
+   "Cloud::Docker Infrastructure"
+  ],
+  [
+   "Host::Backend Server",
+   "Cloud::External APIs"
+  ],
+  [
+   "Host::Backend Server",
+   "Database::MySQL Database"
+  ],
+  [
+   "Host::Backend Server",
+   "Database::Redis Cache"
+  ],
+  [
+   "Host::Backend Server",
+   "Host::nginx"
+  ],
+  [
+   "Host::Backend Server",
+   "Infrastructure::Sandbox Environment"
+  ],
+  [
+   "Host::Frontend Application",
+   "Host::Backend Server"
+  ],
+  [
+   "Host::nginx",
+   "Host::Frontend Application"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Host": "Host",
+  "Cloud": "Cloud",
+  "Database": "Database",
+  "Infrastructure": "Infrastructure",
+  "Host::Backend Server": "Backend Server",
+  "Host::nginx": "nginx",
+  "Host::Frontend Application": "Frontend Application",
+  "Cloud::External Services": "External Services",
+  "Cloud::Docker Infrastructure": "Docker Infrastructure",
+  "Cloud::External APIs": "External APIs",
+  "Database::MySQL Database": "MySQL Database",
+  "Database::Redis Cache": "Redis Cache",
+  "Infrastructure::Sandbox Environment": "Sandbox Environment"
+ },
+ "notes": []
+}

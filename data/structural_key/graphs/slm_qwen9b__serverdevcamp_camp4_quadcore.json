@@ -1,0 +1,137 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Gateway & Auth Layer",
+  "Data Ingestion Layer",
+  "Data Processing Layer",
+  "Storage Layer",
+  "Client Layer::BTSDeck (Frontend)",
+  "Client Layer::User (Client)",
+  "Gateway & Auth Layer::AuthServer",
+  "Gateway & Auth Layer::API Gateway",
+  "Data Ingestion Layer::DataPipeline",
+  "Data Ingestion Layer::Twitter API",
+  "Data Processing Layer::DataTrendProcessing",
+  "Data Processing Layer::DataSending",
+  "Storage Layer::Cassandra Database",
+  "Storage Layer::MySQL Database",
+  "Storage Layer::Redis Cache",
+  "Storage Layer::Kafka Queue"
+ ],
+ "entity_nodes": [
+  "Client Layer::BTSDeck (Frontend)",
+  "Client Layer::User (Client)",
+  "Gateway & Auth Layer::AuthServer",
+  "Gateway & Auth Layer::API Gateway",
+  "Data Ingestion Layer::DataPipeline",
+  "Data Ingestion Layer::Twitter API",
+  "Data Processing Layer::DataTrendProcessing",
+  "Data Processing Layer::DataSending",
+  "Storage Layer::Cassandra Database",
+  "Storage Layer::MySQL Database",
+  "Storage Layer::Redis Cache",
+  "Storage Layer::Kafka Queue"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Gateway & Auth Layer",
+  "Data Ingestion Layer",
+  "Data Processing Layer",
+  "Storage Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "Gateway & Auth Layer::API Gateway"
+  ],
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "Storage Layer::Kafka Queue"
+  ],
+  [
+   "Client Layer::BTSDeck (Frontend)",
+   "Storage Layer::Redis Cache"
+  ],
+  [
+   "Client Layer::User (Client)",
+   "Client Layer::BTSDeck (Frontend)"
+  ],
+  [
+   "Data Ingestion Layer::DataPipeline",
+   "Data Ingestion Layer::Twitter API"
+  ],
+  [
+   "Data Ingestion Layer::DataPipeline",
+   "Storage Layer::Cassandra Database"
+  ],
+  [
+   "Data Ingestion Layer::DataPipeline",
+   "Storage Layer::Kafka Queue"
+  ],
+  [
+   "Data Ingestion Layer::DataPipeline",
+   "Storage Layer::MySQL Database"
+  ],
+  [
+   "Data Processing Layer::DataSending",
+   "Storage Layer::MySQL Database"
+  ],
+  [
+   "Data Processing Layer::DataSending",
+   "Storage Layer::Redis Cache"
+  ],
+  [
+   "Data Processing Layer::DataTrendProcessing",
+   "Storage Layer::Cassandra Database"
+  ],
+  [
+   "Data Processing Layer::DataTrendProcessing",
+   "Storage Layer::Kafka Queue"
+  ],
+  [
+   "Data Processing Layer::DataTrendProcessing",
+   "Storage Layer::MySQL Database"
+  ],
+  [
+   "Data Processing Layer::DataTrendProcessing",
+   "Storage Layer::Redis Cache"
+  ],
+  [
+   "Gateway & Auth Layer::API Gateway",
+   "Data Processing Layer::DataSending"
+  ],
+  [
+   "Gateway & Auth Layer::API Gateway",
+   "Gateway & Auth Layer::AuthServer"
+  ],
+  [
+   "Gateway & Auth Layer::AuthServer",
+   "Storage Layer::MySQL Database"
+  ],
+  [
+   "Gateway & Auth Layer::AuthServer",
+   "Storage Layer::Redis Cache"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Gateway & Auth Layer": "Gateway & Auth Layer",
+  "Data Ingestion Layer": "Data Ingestion Layer",
+  "Data Processing Layer": "Data Processing Layer",
+  "Storage Layer": "Storage Layer",
+  "Client Layer::BTSDeck (Frontend)": "BTSDeck (Frontend)",
+  "Client Layer::User (Client)": "User (Client)",
+  "Gateway & Auth Layer::AuthServer": "AuthServer",
+  "Gateway & Auth Layer::API Gateway": "API Gateway",
+  "Data Ingestion Layer::DataPipeline": "DataPipeline",
+  "Data Ingestion Layer::Twitter API": "Twitter API",
+  "Data Processing Layer::DataTrendProcessing": "DataTrendProcessing",
+  "Data Processing Layer::DataSending": "DataSending",
+  "Storage Layer::Cassandra Database": "Cassandra Database",
+  "Storage Layer::MySQL Database": "MySQL Database",
+  "Storage Layer::Redis Cache": "Redis Cache",
+  "Storage Layer::Kafka Queue": "Kafka Queue"
+ },
+ "notes": []
+}

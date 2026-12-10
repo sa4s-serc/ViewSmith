@@ -1,0 +1,36 @@
+{
+ "summary": "# Benchmark AI (awslabs/benchmark-ai): Consolidated Repository Analysis\n\n## Overview\n\n**Benchmark AI (\"Anubis\")** is a client–server framework for running machine learning benchmarks (training, inference, distributed) on AWS infrastructure, with declarative TOML descriptors, Kubernetes-native orchestration, and Kafka-mediated event flow. Components include a Clojure backend (BAI BFF), Python microservices, SageMaker integration, and Terraform-provisioned AWS infrastructure.\n\n---\n\n## Architecture\n\nThe system is a **distributed microservices, event-driven pipeline** (Kafka backbone; `BAI_APP_BFF` → `BAI_APP_FETCHER` → `BAI_APP_EXECUTOR` → `BAI_APP_STATUS`, plus command topics `CMD_SUBMIT`/`CMD_RETURN`). Kafka keys are `client_id` to preserve per-client ordering; all events are JSON with immutable `action_id`, millis timestamps, and `visited[]` provenance. The descriptor (TOML) is the canonical, versioned artifact.\n\n---\n\n## Core Services & Responsibilities\n\n**Client tooling**\n- **`anubis` CLI** (bash + embedded `client-lib` Python): submits descriptors, polls status, pulls logs. Event protocol: base64+sha1 doc, `X-Service-Version` handshake.\n- **`client-lib`**: `benchmarkai.emit()` metrics library (stdout default / FIFO mode via `BENCHMARK_AI` env vars).\n- **`blackbox-tests`**: e2e test suite (BaiClient, `generator_status_messages`, expected service visited sequence: anubis-client → bai-bff → fetcher-dispatcher → executor → watcher).\n\n**BFF (`bai-bff`, Clojure/HTTP)**\n- Central REST API: `POST /api/job/descriptor`, `GET /api/job/:client-id/:action-id?since=`, results, cancel, `/ready` + `/lively` probes, script serving.\n- In-memory eventbus with DynamoDB status/store indexing; Kafka producer/sink (topic allowlist), consumer (topic→handler dispatch). **Auth stubbed out** (`:authenticated false`); version check only compares major version.\n\n**Fetcher pipeline**\n- **`fetcher-dispatcher`**: consumes `BAI_APP_FETCHER`, orchestrates downloads; central coordination via **ZooKeeper ephemeral nodes** (`/downloads/{client_id}/{action_id}`, `DistributedRWLockManager`, cancellation with `BadVersionError` retry).\n- **`fetcher-job` (worker)**: initContainer-style downloader supporting HTTP/S3 with MD5/ETag skip logic, temp-file + hashing, retry with exponential backoff (5 retries).\n- **Preflight `SizeEstimator`** (HTTP HEAD via pycurl; S3 listing) sizes download volumes.\n\n**Executor pipeline** (descriptor → K8s manifests, `transpiler/` + Jinja2 templates)\n- **Strategies**: `single_node` (Job), `horovod` (Kubeflow MPIJob), `inference` (Job + inference-server Job + Service + lock-triggered client Job), `scheduled` (CronJob).\n- Puller init-containers (`benchmarkai/puller`) stage S3 data/scripts into subPaths; scripts-exchange via ConfigMaps; metrics-pusher/extractor sidecars share `/tmp/benchmark-ai/fifo` (no true K8s sidecars → watch-pod-then-delete pattern).\n- Golden regression fixtures (`test_reader_regressions/`) snapshot transpiler output. **Issues**: typo `mountPath: /bai/scipts` in horovod template.\n\n**Watcher** — polls K8s/SageMaker jobs via daemon threads, three-phase status inference (job→pod→container), emits `BAI_APP_STATUS` events; final state expected = `METRICS_AVAILABLE` in tests.\n\n**sm-executor** — SageMaker variant of executor: descriptor → TF/MXNet estimators (factory pattern), Horovod/MPI conditional distribution, temp source dirs + S3 script downloads, auto-scaled training volumes (1.1 safety factor), cancellation workaround, CloudWatch metrics merge. Notable packaging bug (`find_packages()` without `src`).\n\n**Other**\n- **`metrics-extractor`**: parses pod logs with base64-decoded regex patterns from descriptor metrics → `emit()`.\n- **`metrics-pusher`**: FIFO reader + backend abstraction (stdout/Kafka `BAI_METRICS`/Elasticsearch); env-driven config.\n- **`cloudwatch-exporter`**: Kafka → `put_metric_data` (namespace `ANUBIS/METRICS`, 10-dim limit) + CloudWatch dashboards.\n- **`job-status-trigger`**: K8s job watcher triggering shell commands at target states with 30s disappearance grace.\n- **`puller`**: bash S3 downloader initContainer (awscli/bsdtar, set -e, \"ugly hack\" prefix detection).\n- **`baictl` / `anubis-setup`**: driver-pattern bash tooling (create/destroy/sync infra, port-forward Grafana/Prometheus) over Terraform (EKS autoscaling, MSK, ZK, ES, DynamoDB, S3, IAM).\n- **Infra pipeline**: `bin/build-and-deploy-all-services` (\"poor man's pipeline\"), root Makefile, kustomize overlays (devo/local/mock-infra/prod), Dockerfiles from `etc/Dockerfile-service`.\n\n---\n\n## Cross-Cutting Patterns\n\n1. **Descriptor-driven**: TOML → validated schema (`descriptor_schema.json` / dataclasses) → typed Kafka events → generated K8s resources. \"Single document origin point.\"\n2. **Kafka-observer model**: `KafkaService` with immutable callback lists (`handle_event`+`cleanup`), deserializer poison-pill (`None`) semantics; `KafkaCommandCallback` dispatches via method signatures.\n3. **Event sourcing + immutable events**: hashable dataclasses, versioned state transitions.\n4. **Shared library (`kafka-utils`)**: events, `KafkaService`, descriptor parsing, execution callbacks/engines, S3/HTTP I/O, k8s test client (wait-for-pod primitives), ZK locks, SageMaker error helpers.\n5. **Build/plugin Makefile pattern**: shared `base-common.mk`/`python-common.mk`/`docker-common.mk`/`deploy-common.mk`; conda envs, `black --line-length=120`, kustomize templating (`@@TOKEN@@` → sed).\n6. **Kubernetes lifecycle workarounds**: watch-pod-then-kill; `emptyDir` fifo as intra-pod IPC; init-container pullers.\n\n---\n\n## Key Observations / Issues\n\n- **Pre-production rough edges**: auth stubbed, hardcoded config (`version=\"0.6.2\"`, allowlists), Python 2 remnants (`test_config.py` implicit import), typos (`/bai/scipts`, `requierements.txt`, `kakfa_producer`), `extract_metric()` broken slicing.\n- **Python 3.7 era, Docker 1.14 kubectl/kustomize**; dependency drift in executor/fetcher (kazoo, kafka-python 1.4.6).\n- **Tight coupling**: `job-status-trigger` imports from `watcher`; `content.dst` assigned post-fetch (race risk); ZK watchers unbounded.\n- **Known HACKs** (documented in code): null-field removal workaround in `BaiClient`, `set -e` in puller, CodePipeline security-group destroy workaround, `producer_topic: NO_TOPIC` mock hack, `?delay=3600` for \"slow download\" tests.\n- **Deployment topology**: `devo` (base) / `local` (kind, mock-infra, pull_policy=Never) / `prod` (replicas=3); CI via CodePipeline with DynamoDB-backed remote state.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 4,
+ "chunks": 12,
+ "adapted": [
+  "4 chunks of 50000 words split into 12 to fit 65536 tokens"
+ ],
+ "prompt_tokens": 438698,
+ "completion_tokens": 22468,
+ "calls": 13,
+ "seconds": 28851.34,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}

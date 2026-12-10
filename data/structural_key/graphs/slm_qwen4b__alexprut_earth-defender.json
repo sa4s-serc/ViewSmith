@@ -1,0 +1,67 @@
+{
+ "nodes": [
+  "Client Layer",
+  "Server Layer",
+  "Client Layer::DNS",
+  "Client Layer::Client (Browser)",
+  "Server Layer::GlobalStateStore",
+  "Server Layer::WebServer",
+  "Server Layer::GameServer"
+ ],
+ "entity_nodes": [
+  "Client Layer::DNS",
+  "Client Layer::Client (Browser)",
+  "Server Layer::GlobalStateStore",
+  "Server Layer::WebServer",
+  "Server Layer::GameServer"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Server Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::Client (Browser)",
+   "Client Layer::DNS"
+  ],
+  [
+   "Client Layer::Client (Browser)",
+   "Server Layer::GameServer"
+  ],
+  [
+   "Client Layer::Client (Browser)",
+   "Server Layer::WebServer"
+  ],
+  [
+   "Client Layer::DNS",
+   "Client Layer::Client (Browser)"
+  ],
+  [
+   "Server Layer::GameServer",
+   "Client Layer::Client (Browser)"
+  ],
+  [
+   "Server Layer::GameServer",
+   "Server Layer::GlobalStateStore"
+  ],
+  [
+   "Server Layer::GlobalStateStore",
+   "Server Layer::GameServer"
+  ],
+  [
+   "Server Layer::WebServer",
+   "Client Layer::Client (Browser)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer": "Client Layer",
+  "Server Layer": "Server Layer",
+  "Client Layer::DNS": "DNS",
+  "Client Layer::Client (Browser)": "Client (Browser)",
+  "Server Layer::GlobalStateStore": "GlobalStateStore",
+  "Server Layer::WebServer": "WebServer",
+  "Server Layer::GameServer": "GameServer"
+ },
+ "notes": []
+}

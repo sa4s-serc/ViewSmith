@@ -1,0 +1,454 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "anubis-setup",
+   "kind": "client",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "Executor",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Kafka",
+   "kind": "queue",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "SageMaker",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "EKS",
+   "kind": "subsystem",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "User/Admin",
+   "kind": "actor",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Fetcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Watcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Metrics Pusher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Prometheus",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 12,
+   "key": "c12",
+   "name": "BFF (Backend-for-Frontend)",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 13,
+   "key": "c13",
+   "name": "CloudWatch",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 14,
+   "key": "c14",
+   "name": "Grafana",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 15,
+   "key": "c15",
+   "name": "S3 (Dataset Cache)",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 16,
+   "key": "c16",
+   "name": "CodeBuild",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 6,
+   "to": 1,
+   "kind": "uses",
+   "label": "initiates_setup",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "kind": "uses",
+   "label": "provisions_cluster",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "kind": "uses",
+   "label": "configures_cache",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 16,
+   "kind": "uses",
+   "label": "configures_cicd",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "kind": "uses",
+   "label": "routes_requests",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 12,
+   "to": 2,
+   "kind": "uses",
+   "label": "submits_workload",
+   "basis": "docs",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 2,
+   "to": 15,
+   "kind": "uses",
+   "label": "fetches_datasets",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "kind": "uses",
+   "label": "publishes_events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "kind": "uses",
+   "label": "runs_workloads",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "kind": "uses",
+   "label": "consumes_events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "kind": "uses",
+   "label": "monitors_health",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 13,
+   "kind": "uses",
+   "label": "exports_alerts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 8,
+   "to": 14,
+   "kind": "uses",
+   "label": "visualizes_status",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "kind": "uses",
+   "label": "streams_metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "uses",
+   "label": "stores_logs",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "kind": "uses",
+   "label": "stores_timeseries",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "kind": "uses",
+   "label": "exports_metrics",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 16,
+   "to": 5,
+   "kind": "uses",
+   "label": "deploys_infrastructure",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  },
+  {
+   "from": 16,
+   "to": 15,
+   "kind": "uses",
+   "label": "deploys_artifacts",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 16,
+   "to": 2,
+   "kind": "uses",
+   "label": "deploys_services",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false
+  }
+ ],
+ "steps": [
+  {
+   "from": 6,
+   "to": 1,
+   "label": "initiates_setup"
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "label": "provisions_cluster"
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "label": "configures_cache"
+  },
+  {
+   "from": 1,
+   "to": 16,
+   "label": "configures_cicd"
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "label": "submits_benchmark"
+  },
+  {
+   "from": 1,
+   "to": 12,
+   "label": "routes_requests"
+  },
+  {
+   "from": 12,
+   "to": 2,
+   "label": "submits_workload"
+  },
+  {
+   "from": 2,
+   "to": 15,
+   "label": "fetches_datasets"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "publishes_events"
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "runs_workloads"
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "label": "consumes_events"
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "label": "monitors_health"
+  },
+  {
+   "from": 8,
+   "to": 13,
+   "label": "exports_alerts"
+  },
+  {
+   "from": 8,
+   "to": 14,
+   "label": "visualizes_status"
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "label": "streams_metrics"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "label": "stores_logs"
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "label": "stores_timeseries"
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "label": "exports_metrics"
+  },
+  {
+   "from": 16,
+   "to": 5,
+   "label": "deploys_infrastructure"
+  },
+  {
+   "from": 16,
+   "to": 15,
+   "label": "deploys_artifacts"
+  },
+  {
+   "from": 16,
+   "to": 2,
+   "label": "deploys_services"
+  }
+ ]
+}

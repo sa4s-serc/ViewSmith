@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Clear hub-and-spoke layout around cFE with descriptive component names and labeled edges, no crossings. Labels sit slightly off their curves and 'loads application' is repeated, but the diagram is easy to read."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth is a CI workflow view: cFS Bundle triggering CodeQL Analysis, Static Analysis and Format Check (with Format Check feeding back to the bundle), and these feeding cFS Reuse and Submodules Reuse. None of these workflows appear; the generated diagram instead shows cFE runtime apps (CI, HK, HS, FM, CFDP, etc.), OSAL, PSP and table tools."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is uniform internally, but the diagram is structurally and semantically misaligned with the ground truth: a flight-software runtime decomposition rather than the bundle → analysis/check → reuse workflow structure."
+  }
+}

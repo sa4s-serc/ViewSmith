@@ -1,0 +1,51 @@
+{
+ "nodes": [
+  "S3",
+  "Kinesis/SQS",
+  "AWS Lambda (CSV Ingestion)",
+  "AWS Lambda (Data Processing)",
+  "DynamoDB",
+  "API Gateway"
+ ],
+ "entity_nodes": [
+  "S3",
+  "Kinesis/SQS",
+  "AWS Lambda (CSV Ingestion)",
+  "AWS Lambda (Data Processing)",
+  "DynamoDB",
+  "API Gateway"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "AWS Lambda (Data Processing)"
+  ],
+  [
+   "AWS Lambda (CSV Ingestion)",
+   "AWS Lambda (Data Processing)"
+  ],
+  [
+   "AWS Lambda (Data Processing)",
+   "DynamoDB"
+  ],
+  [
+   "Kinesis/SQS",
+   "AWS Lambda (CSV Ingestion)"
+  ],
+  [
+   "S3",
+   "Kinesis/SQS"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "S3": "S3",
+  "Kinesis/SQS": "Kinesis/SQS",
+  "AWS Lambda (CSV Ingestion)": "AWS Lambda (CSV Ingestion)",
+  "AWS Lambda (Data Processing)": "AWS Lambda (Data Processing)",
+  "DynamoDB": "DynamoDB",
+  "API Gateway": "API Gateway"
+ },
+ "notes": []
+}

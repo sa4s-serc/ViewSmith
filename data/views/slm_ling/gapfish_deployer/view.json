@@ -1,0 +1,322 @@
+{
+ "dynamic": true,
+ "elements": [
+  {
+   "n": 1,
+   "key": "c1",
+   "name": "Configuration",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 2,
+   "key": "c2",
+   "name": "depctl CLI",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 3,
+   "key": "c3",
+   "name": "Deployer Service",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 4,
+   "key": "c4",
+   "name": "Event Stream Logger",
+   "kind": "database",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 5,
+   "key": "c5",
+   "name": "Kube Resource Fetcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 6,
+   "key": "c6",
+   "name": "Kubernetes Infrastructure",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 7,
+   "key": "c7",
+   "name": "Git Commander",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 8,
+   "key": "c8",
+   "name": "Repository Fetcher",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 9,
+   "key": "c9",
+   "name": "Deploy Server Creator",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 10,
+   "key": "c10",
+   "name": "Config Loader",
+   "kind": "service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  },
+  {
+   "n": 11,
+   "key": "c11",
+   "name": "Base64 Encoder",
+   "kind": "external_service",
+   "parent": 0,
+   "files": [],
+   "aliases": [],
+   "defined": true
+  }
+ ],
+ "relations": [
+  {
+   "from": 1,
+   "to": 10,
+   "kind": "uses",
+   "label": "loads config",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "kind": "uses",
+   "label": "logs events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "kind": "uses",
+   "label": "subscribes events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": false,
+   "both": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "kind": "uses",
+   "label": "manages k8s resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "kind": "uses",
+   "label": "handles git operations",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "kind": "uses",
+   "label": "fetches k8s resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "kind": "uses",
+   "label": "fetches k8s resources",
+   "basis": "code",
+   "code_link": false,
+   "code_dir": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "kind": "uses",
+   "label": "logs events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "kind": "uses",
+   "label": "uses depctl",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "kind": "uses",
+   "label": "uses config",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "kind": "uses",
+   "label": "logs events",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "kind": "uses",
+   "label": "manages k8s resources",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "kind": "uses",
+   "label": "encodes artifacts",
+   "basis": "code",
+   "code_link": true,
+   "code_dir": true
+  }
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 10,
+   "label": "loads config"
+  },
+  {
+   "from": 10,
+   "to": 4,
+   "label": "logs events"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "label": "subscribes events"
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "label": "manages k8s resources"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "label": "handles git operations"
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "label": "fetches k8s resources"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "logs deployment events"
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "fetches k8s resources"
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "label": "logs events"
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "label": "uses depctl"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "label": "uses config"
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "label": "logs events"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "manages k8s resources"
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "label": "encodes artifacts"
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "label": "logs events"
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "label": "manages k8s resources"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "label": "uses k8s"
+  }
+ ]
+}

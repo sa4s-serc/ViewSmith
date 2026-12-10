@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": true,
+  "size": true,
+  "size_n": 10,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "steps": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Ec2ApiClient: no connections and no files",
+  "drop SapFilter: no connections and no files",
+  "drop TagConfig: no connections and no files",
+  "drop ENI Manager: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (15 arrows for 10 nodes): dropped 'Config Tools' -interactive tools for VPC, blacklist,-> 'VPCConfig'",
+  "V2 budget (15 arrows for 10 nodes): dropped 'session_mirror_tap' -creates Traffic Mirroring Filters for-> 'Vectra Cognito Detect'"
+ ]
+}

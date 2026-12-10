@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "arrows": true,
+  "connected": false,
+  "size": true,
+  "size_n": 14,
+  "types": true,
+  "grounded": true,
+  "labels": true,
+  "nesting": true
+ },
+ "fixes": [
+  "drop Users Service: no connections and no files",
+  "drop Celery Worker: no connections and no files"
+ ],
+ "tidy": [
+  "V2 budget (21 arrows for 14 nodes): dropped 'Fluentd Daemon' -uses-> 'Nginx Gateway'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Fluentd Daemon' -uses-> 'Kubernetes Cluster'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'MongoDB'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'Redis Cluster'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'Elasticsearch'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'Nginx Gateway'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'Kibana'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Scheduler' -uses-> 'Kubernetes Cluster'",
+  "V2 budget (21 arrows for 14 nodes): dropped 'Dask Worker' -uses-> 'Redis Cluster'"
+ ]
+}

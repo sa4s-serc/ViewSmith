@@ -1,0 +1,72 @@
+{
+ "key": "rackerlabs_scantron",
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 3,
+ "summary_chunks": 11,
+ "summary_adapted": [
+  "3 chunks of 50000 words split into 11 to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 12,
+ "summary_seconds": 28090.42,
+ "summary_prompt_tokens": 435014,
+ "summary_completion_tokens": 10325,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 18525.473,
+ "codegen_prompt_tokens": 56213,
+ "codegen_completion_tokens": 5338,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/rackerlabs_scantron/attempt_1.py\", line 56\n    alb >>|\"HTTPS 443 (ACM SSL) |->|\" nginx <<|\"HTTP 8000 |->|\" django_server\n          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 18245,
+   "completion_tokens": 603,
+   "seconds": 8306.799
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/rackerlabs_scantron/attempt_2.py\", line 57\n    alb >>| \"HTTPS 443 (ACM SSL)\" >> acm\n          ^\nSyntaxError: invalid syntax\n",
+   "prompt_tokens": 18971,
+   "completion_tokens": 639,
+   "seconds": 4850.233
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "length",
+   "outputs": [],
+   "image": null,
+   "error": "  File \"<run-root>/runs/experiment_20261127/k2-horizon-7b-bf16-nothink/baseline/rackerlabs_scantron/attempt_3.py\", line 503\n    postgres = PostgreSQL(\"PostgreSQL Database\\n\n                          ^\nSyntaxError: unterminated string literal (detected at line 503)\n",
+   "prompt_tokens": 18997,
+   "completion_tokens": 4096,
+   "seconds": 5368.441
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "key": "serverdevcamp_camp4_quadcore",
+ "model_tag": "qwen3-5-9b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": null,
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "success": false,
+ "image": null,
+ "attempts_used": 3,
+ "summary_chunks_original": 6,
+ "summary_chunks": 92,
+ "summary_adapted": [
+  "6 chunks of 50000 words split into 92 to fit 65536 tokens",
+  "merged in 2 rounds to fit 65536 tokens"
+ ],
+ "summary_merge_finish_reason": "stop",
+ "summary_calls": 95,
+ "summary_seconds": 8936.41,
+ "summary_prompt_tokens": 2682193,
+ "summary_completion_tokens": 116654,
+ "codegen_max_tokens": 4096,
+ "codegen_seconds": 1138.204,
+ "codegen_prompt_tokens": 60309,
+ "codegen_completion_tokens": 2785,
+ "run_python": "<run-root>/.venv-baseline/bin/python",
+ "attempts": [
+  {
+   "attempt": 1,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_1.py\", line 1, in <module>\n    from diagrams import Block, Cluster, Diagram, User\nImportError: cannot import name 'Block' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 19384,
+   "completion_tokens": 852,
+   "seconds": 555.983
+  },
+  {
+   "attempt": 2,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_2.py\", line 1, in <module>\n    from diagrams import Cluster, Diagram, User\nImportError: cannot import name 'User' from 'diagrams' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/__init__.py)\n",
+   "prompt_tokens": 20409,
+   "completion_tokens": 961,
+   "seconds": 453.027
+  },
+  {
+   "attempt": 3,
+   "success": false,
+   "finish_reason": "stop",
+   "outputs": [],
+   "image": null,
+   "error": "Traceback (most recent call last):\n  File \"<run-root>/runs/experiment_20261127/qwen3-5-9b-bf16-nothink/baseline/serverdevcamp_camp4_quadcore/attempt_3.py\", line 5, in <module>\n    from diagrams.generic import cloud\nImportError: cannot import name 'cloud' from 'diagrams.generic' (<run-root>/.venv-baseline/lib/python3.12/site-packages/diagrams/generic/__init__.py)\n",
+   "prompt_tokens": 20516,
+   "completion_tokens": 972,
+   "seconds": 129.194
+  }
+ ]
+}

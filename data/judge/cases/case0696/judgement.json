@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Readable two-group layout with clear labels, but 'Python Environment' is an isolated unconnected node, Jupyter Notebook is not linked to the robmob library, and all edges are double-headed so direction is ambiguous."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes Jupyter Notebook, robmob library, onboard computer, ROS and Kobuki robot. Missing the Kobuki driver and rosbridge websocket server, the USB connection and websocket connection, and the Wi-Fi router/network; robmob connects directly to the robot rather than via rosbridge/ROS/driver. Adds a User actor not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform styling and a client-side vs robot-side split that broadly mirrors the student PC vs onboard computer split, but the layered chain (Notebook -> robmob -> websocket -> rosbridge -> ROS -> driver -> USB -> robot) is not preserved and the robot is placed inside the robot-side group rather than as an external platform."
+  }
+}

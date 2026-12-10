@@ -1,0 +1,34 @@
+{
+ "summary": "# Earth Defender — Repository Analysis Report\n\n## 1. Overview\n\n**Earth Defender** is a distributed soft real-time 3D multiplayer space defense game. The client is a JavaScript/WebGL application built with **Three.js**, and the server is written in **Erlang**, using **Cowboy** (HTTP/WebSocket) and **Jiffy** for JSON encoding. It follows a **master–slave replication architecture** for redundancy.\n\n## 2. Core Game Mechanics\n\n- First-person spaceship controls (WASD move, Space to shoot).\n- 200 meteorites spawn randomly and drift toward Earth at a configurable speed.\n- Earth health starts at 1000, decreasing by 100 per impact; game ends at 0.\n- Each destroyed meteorite scores 10 points.\n- The scene includes decorative sun and moon lights (point-light shaders on Earth).\n\n## 3. Multiplayer Architecture\n\n| Property | Detail |\n|---|---|\n| Topology | Master–slave cluster with central arbitration |\n| P2P | Not possible (browser WebSocket constraint); clients go through the master |\n| Failover | Automatic master takeover via bully-style election (highest node name) using Erlang process monitors |\n| Connection | Clients connect only to the master; `servers_list` broadcasts available slaves |\n| Heartbeat | Ping/pong with exponential backoff reconnection (5 attempts) |\n| Room lifecycle | Create room → join room → leave room → cleanup |\n\n### Client → Server Messages\n\n`rooms_list`, `room_add`, `room_join`, `action_ship_move`, `action_ship_shoot`, `game_ship_position`, `game_master_asteroids_position`, `action_earth_collision`, `ping`, `game_reconnect`\n\n### Server → Client Messages\n\n`rooms_list`, `player_id`, `room_id`, `room_players_number`, `game_life`, `asteroid_position_set`, `ship_position_set`, `ship_shoot`, `servers_list`, `servers_list_redirect`, `remove_ship_scene`, `pong`\n\n## 4. Component Roles\n\n### Client\n\n| File | Role |\n|---|---|\n| `client/js/game.js` | Game class: logic + render loop |\n| `client/js/gameClient.js` | WebSocket connection, event queue, heartbeat |\n| `client/js/gameDOMHandler.js` | DOM manipulation (stats, room list, messages) |\n| `client/js/gameElements.js` | Three.js entities (Earth, Moon, Sun, Ship, Bullet, Meteorite) |\n| `client/js/main.js` | Initialization entry point |\n| `client/index.html` | Main page with embedded GLSL shaders |\n\n### Server\n\n| File | Role |\n|---|---|\n| `earth_defender_app.erl` | Application start; configures Cowboy + supervisor |\n| `earth_defender_sup.erl` | One-for-one supervisor for `local_rooms_state` |\n| `local_rooms_state.erl` | Global registry of rooms and slaves; master role; broadcasts |\n| `websocket_handler.erl` | Cowboy WS protocol: connect, rooms, messages |\n| `room.erl` | Per-room game logic, scoring, entity sync |\n| `player.erl` | Per-player proxy process forwarding to client WebSocket |\n| `slave_handler.erl` | Slave: connects to master, receives `set_state` snapshots |\n| `monitors.erl` | Process monitors; detects slave/master deaths |\n| `utils.erl` | Config helpers, UUIDs, logging |\n| `config.hrl` | Game constants (ports, speeds, debug flag) |\n\n## 5. Key Architectural Patterns\n\n- **Observer**: `local_rooms_state` broadcasts players and slaves via `broadcast_players` / `broadcast_slaves`.\n- **Proxy**: The `player` process proxies room messages to the client's WebSocket.\n- **State Machine**: `room` handles player add/remove, asteroid collision, ship movement.\n- **Strategy (light)**: Master/slave behavior branches on `State#state.role`.\n- **Singleton**: `local_rooms_state` registered globally via `gen_server:start_link({local, ?MODULE}, ...)`, accessed via `whereis/1`.\n- **Decoupled rendering**: Thin server, fat client; server arbitrates/positions ships, client renders.\n\n## 6. Design Decisions & Trade-offs\n\n- **AP over CP (CAP)**: Prioritizes availability during partitions; consistency is sacrificed.\n- **Server-arbrated ship positions**: Server decides each ship position after a move to prevent lost updates.\n- **Last-joiner scores collisions**: Avoids double-scoring from message delays.\n- **UUIDs over PIDs**: PIDs change on crash; UUIDs stay stable.\n- **Single master bottleneck**: Simple; scalability would require a \"Scaled Master-Slave\" design.\n- **Exponential-backoff reconnect**: 5 attempts with growing interval.\n\n## 7. Known Issues\n\n- **Inconsistent naming**: `game_reconnect` handled differently in code vs. docs; `game_reconnect` is sent with no data in client connect.\n- **Stale documentation references**: Mentions `websocket_app.erl`, `ws_handler.erl`, `global_room_state.erl` (actual: `websocket_handler.erl`, `local_rooms_state.erl`).\n- **Incomplete room-join flow**: Docs describe it; code differs.\n- **Hardcoded server URL**: `localhost:8888/websocket` in `main.js`; `slave_handler:connect_to_master()` requires manual configuration.\n- **No auth** on WebSocket; no input validation on messages (malformed-message risk).\n- **No client clock sync**: Known consistency gap.\n- **Typo inconsistencies**: e.g., \"mutiplayer\", \"Metreorietes\".\n- **Unclear scope of the \"Erlang\" section** in the client architecture diagram.\n\n## 8. Future Directions\n\n- Consistent distributed snapshots (Lamport algorithm) instead of ad-hoc master-to-slave snapshot.\n- Time-synchronized clocks across clients.\n- Scaled Master–Slave architecture for higher throughput.\n- Completion of the room-join protocol and documentation cleanup.",
+ "merge_finish_reason": "stop",
+ "chunks_original": 1,
+ "chunks": 1,
+ "adapted": [],
+ "prompt_tokens": 32612,
+ "completion_tokens": 3081,
+ "calls": 2,
+ "seconds": 7640.815,
+ "model_tag": "k2-horizon-7b-bf16-nothink",
+ "call_identity": {
+  "backend": "vllm",
+  "model": "IFM/K2-Horizon-7B",
+  "thinking": false,
+  "think_budget": 0,
+  "sampling": {
+   "top_k": 40,
+   "top_p": 0.95,
+   "min_p": 0.05
+  },
+  "reasoning_effort": "high",
+  "k2_off": "empty closed think block",
+  "max_model_len": 65536
+ },
+ "seed": 20261108,
+ "sampling": {
+  "summary": {
+   "top_p": 0.95,
+   "top_k": 40
+  },
+  "view": {}
+ }
+}
