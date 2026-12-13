@@ -8,11 +8,6 @@ Miryala Sathvika · Karthik Vaidhyanathan
 
 Software Engineering Research Center (SERC), IIIT Hyderabad, India
 
-<!-- Badges: add once available
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
-[![Data: see DATA_LICENSES](https://img.shields.io/badge/Data-see%20DATA__LICENSES-lightgrey.svg)](DATA_LICENSES.md)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](#reproducing-the-results)
 
 </div>
@@ -24,12 +19,6 @@ without a model, a GPU or an API key. Each system generated one view per reposit
 an aligner matched every generated view to its reference view; the package re-scores these logged outcomes, so the
 whole reproduction is deterministic and takes about 30 minutes on a laptop. It also contains the complete code of ViewSmith, to
 generate views for your own repositories with any OpenAI-compatible model server.
-
-<!-- TODO: add the approach figure (figures/approach.pdf or .svg) once the final Canva export exists -->
-
-## Abstract
-
-<!-- TODO: paste the final abstract -->
 
 ## Research Questions
 
@@ -147,12 +136,13 @@ Tested with Python 3.13 and the pinned versions in `requirements.txt`. All rando
 | `results/judge_key/scores.json`, `summary.json` | the ratings per repository and system; means, tests per criterion, judge consistency |
 | `results/structural_key/rows.json`, `summary.json` | the structural metrics per view; their means |
 | `results/pairs12.json` | the 12 ViewSmith–ArchView pairs on LLM Quality and the structural metrics (not printed in the paper) |
-| `results/judge_archview_slm_key/` | the ratings of the 14 views drawn by ArchView on SLMs (separate blind batch) |
+| `results/judge_archview_slm_key/` | the ratings of the 17 views drawn by ArchView on SLMs (separate blind batch) |
 | `results/archview_slm.json` | ArchView on SLMs: outcome of every drawing attempt (Fig. 2); means and rating counts of all 11 systems with SSIM (Fig. 3, Table III); ViewSmith vs. ArchView on the same SLM (RQ1 text) and the SSIM pairs |
+| `results/claude_code.json`, `claude_code_haiku.json` | Claude Code with Claude 3.5 Sonnet and with Claude Haiku 4.5 (third and fourth blind batches): ratings, structural metrics, SSIM, judge drift against the main batch |
 | `results/tables/` | the result tables as CSV, with unrounded values |
 
-A run passes when every number of the paper equals its recomputed value as printed, and the eight result files equal
-those in `results/expected/`. 366 numbers are checked, including those in the running text. One of them counts
+A run passes when every number of the paper equals its recomputed value as printed, and the ten result files equal
+those in `results/expected/`. 400 numbers are checked, including those in the running text. One of them counts
 words in the judges' justifications (the share of clarity comments about crossing, tangled or overlapping edges); its
 keyword rule is `CROSSING` in `reproduce.py`.
 
@@ -160,20 +150,4 @@ keyword rule is `CROSSING` in `reproduce.py`.
 
 See [`data/README.md`](data/README.md). The reference images are not shipped: they belong to the repositories they come
 from, and `data/sample.csv` gives the URL of each. The reference graphs extracted from them are shipped, since the
-structural metrics are computed from them.
-
-## Licence
-
-<!-- TODO: choose the licence of the code and of our data (MemSwap used MIT). -->
-Third-party material keeps its own licence: see [`DATA_LICENSES.md`](DATA_LICENSES.md).
-
-## Citation
-
-```bibtex
-@inproceedings{sathvika2027viewsmith,
-  title     = {ViewSmith: Architecture View Generation with Local Small Language Models},
-  author    = {Sathvika, Miryala and Vaidhyanathan, Karthik},
-  year      = {2027},
-  note      = {Under review}
-}
-```
+structural metrics are computed from them. Where each part of the data comes from, and its licence: [`DATA_LICENSES.md`](DATA_LICENSES.md).
