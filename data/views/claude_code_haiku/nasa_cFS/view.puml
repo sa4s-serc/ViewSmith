@@ -1,0 +1,50 @@
+@startuml
+
+title NASA cFS - General System Architecture
+
+package "Core Flight Framework" {
+    component [cFE\nCore Flight Executive] as cFE
+    component [Event Services] as ES
+    component [Command Handler] as CMD
+    component [Telemetry Manager] as TELEM
+}
+
+package "OS Abstraction & Platform" {
+    component [OSAL\nOperating System\nAbstraction Layer] as OSAL
+    component [PSP\nPlatform Support\nPackage] as PSP
+}
+
+package "Applications" {
+    component [Lab Applications] as LAB
+    component [Mission Applications] as MISSION
+}
+
+package "Build & Development Tools" {
+    component [CMake Build System] as BUILD
+    component [Host Tools] as TOOLS
+}
+
+package "Quality & Validation" {
+    component [Static Analysis] as ANALYSIS
+    component [Unit Testing] as UNIT
+    component [Functional Testing] as FUNC
+}
+
+cFE --> OSAL : depends on
+OSAL --> PSP : provides abstraction
+ES --> cFE : integrated service
+CMD --> cFE : integrated service
+TELEM --> cFE : integrated service
+
+LAB --> cFE : uses services
+MISSION --> cFE : uses services
+
+BUILD --> TOOLS : drives
+TOOLS --> cFE : configures/deploys
+BUILD --> cFE : builds
+
+ANALYSIS --> cFE : validates code
+UNIT --> cFE : tests components
+FUNC --> cFE : validates behavior
+
+@enduml

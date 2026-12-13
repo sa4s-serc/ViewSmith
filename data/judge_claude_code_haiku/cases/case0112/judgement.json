@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components have descriptive names and are grouped into tiers (Web, API & Service, Job Queue, Engine, Data). However, many long curved crossing connectors (e.g. the Execute Scans and Store Results edges, plus the dashed Ansible deploy lines) clutter the layout."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes Nginx, Django, PostgreSQL, NFS storage for results/targets, the REST API and engines. It is missing the SSH/SSL tunnel between engine and console, the firewalls, TCP 22/80/443 ingress, uWSGI, /static, and scan targets. It adds Ansible, a Redis queue, a scheduler, email and big-data integration not shown in the ground truth. Engine-to-console communication is shown via Redis rather than a tunnel to /api."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Component and package notation is consistent, and the console/engine split is roughly preserved. However, the web flow is inverted (Web Console Django -> Nginx rather than Nginx -> uWSGI -> Django), and the network-security structure of the ground truth is not reflected."
+  }
+}

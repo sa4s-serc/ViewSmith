@@ -1,0 +1,349 @@
+{
+ "nodes": [
+  "Capture System::Audio Capture",
+  "Capture System::MIDI Capture",
+  "Display & Rendering::DisplayWorker",
+  "Display & Rendering::DisplayWorker::Canvas Manager",
+  "Display & Rendering::DisplayWorker::Layer Renderer",
+  "Display & Rendering::DisplayWorker::Script Executor",
+  "Display & Rendering::Layers::Canvas2DLayer",
+  "Display & Rendering::Layers::Layer Factory",
+  "Display & Rendering::Layers::ThreeJSLayer",
+  "Display & Rendering::ScriptRunner",
+  "Display & Rendering::Scriptable",
+  "Capture Page",
+  "Command Palette",
+  "Display Page",
+  "HTTP/WebSocket",
+  "Utilities & Communication::Asset Manager",
+  "Utilities & Communication::Com Module",
+  "Utilities & Communication::Com Module::Event Bus",
+  "Utilities & Communication::Com Module::Message Passing",
+  "Utilities & Communication::Math Tools",
+  "Utilities & Communication::Misc Tools",
+  "VS Code API::Event Emitter",
+  "VS Code API::Extension Context",
+  "VS Code Extension::Commands::Command Registry",
+  "VS Code Extension::Redux Store",
+  "VS Code Extension::VFExtension",
+  "VS Code Extension::VFExtension::Command Handler",
+  "VS Code Extension::VFExtension::State Manager",
+  "VS Code Extension::VFExtension::Webview Manager",
+  "VS Code Extension::WebServer",
+  "VS Code Extension::WebServer::HTTP Server",
+  "VS Code Extension::WebServer::Socket Manager",
+  "VS Code Extension::WebServer::State Broadcaster",
+  "Webviews (UI Panels)::AudioView",
+  "Webviews (UI Panels)::ControlView",
+  "Webviews (UI Panels)::DisplaysView",
+  "Webviews (UI Panels)::TimelineView",
+  "Webviews (UI Panels)::Webview Redux Store",
+  "Display & Rendering::Layers",
+  "Capture System",
+  "Display & Rendering",
+  "Utilities & Communication",
+  "VS Code API",
+  "VS Code Extension",
+  "Webviews (UI Panels)",
+  "VS Code Extension::Commands"
+ ],
+ "entity_nodes": [
+  "Capture System::Audio Capture",
+  "Capture System::MIDI Capture",
+  "Display & Rendering::DisplayWorker",
+  "Display & Rendering::DisplayWorker::Canvas Manager",
+  "Display & Rendering::DisplayWorker::Layer Renderer",
+  "Display & Rendering::DisplayWorker::Script Executor",
+  "Display & Rendering::Layers::Canvas2DLayer",
+  "Display & Rendering::Layers::Layer Factory",
+  "Display & Rendering::Layers::ThreeJSLayer",
+  "Display & Rendering::ScriptRunner",
+  "Display & Rendering::Scriptable",
+  "Capture Page",
+  "Command Palette",
+  "Display Page",
+  "HTTP/WebSocket",
+  "Utilities & Communication::Asset Manager",
+  "Utilities & Communication::Com Module",
+  "Utilities & Communication::Com Module::Event Bus",
+  "Utilities & Communication::Com Module::Message Passing",
+  "Utilities & Communication::Math Tools",
+  "Utilities & Communication::Misc Tools",
+  "VS Code API::Event Emitter",
+  "VS Code API::Extension Context",
+  "VS Code Extension::Commands::Command Registry",
+  "VS Code Extension::Redux Store",
+  "VS Code Extension::VFExtension",
+  "VS Code Extension::VFExtension::Command Handler",
+  "VS Code Extension::VFExtension::State Manager",
+  "VS Code Extension::VFExtension::Webview Manager",
+  "VS Code Extension::WebServer",
+  "VS Code Extension::WebServer::HTTP Server",
+  "VS Code Extension::WebServer::Socket Manager",
+  "VS Code Extension::WebServer::State Broadcaster",
+  "Webviews (UI Panels)::AudioView",
+  "Webviews (UI Panels)::ControlView",
+  "Webviews (UI Panels)::DisplaysView",
+  "Webviews (UI Panels)::TimelineView",
+  "Webviews (UI Panels)::Webview Redux Store"
+ ],
+ "grouping_nodes": [
+  "Display & Rendering::Layers",
+  "Capture System",
+  "Display & Rendering",
+  "Utilities & Communication",
+  "VS Code API",
+  "VS Code Extension",
+  "Webviews (UI Panels)",
+  "VS Code Extension::Commands"
+ ],
+ "edges": [
+  [
+   "Capture System::Audio Capture",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Capture System::Audio Capture",
+   "VS Code Extension::WebServer"
+  ],
+  [
+   "Capture System::MIDI Capture",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Capture System::MIDI Capture",
+   "VS Code Extension::WebServer"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Display & Rendering::Layers::Canvas2DLayer"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Display & Rendering::Layers::Layer Factory"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Display & Rendering::Layers::ThreeJSLayer"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Display & Rendering::ScriptRunner"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Utilities & Communication::Asset Manager"
+  ],
+  [
+   "Display & Rendering::DisplayWorker",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Display & Rendering::Layers::Canvas2DLayer",
+   "Utilities & Communication::Math Tools"
+  ],
+  [
+   "Display & Rendering::Layers::Layer Factory",
+   "Display & Rendering::Layers::Canvas2DLayer"
+  ],
+  [
+   "Display & Rendering::Layers::Layer Factory",
+   "Display & Rendering::Layers::ThreeJSLayer"
+  ],
+  [
+   "Display & Rendering::Layers::ThreeJSLayer",
+   "Utilities & Communication::Math Tools"
+  ],
+  [
+   "Display & Rendering::ScriptRunner",
+   "Display & Rendering::Scriptable"
+  ],
+  [
+   "Display & Rendering::ScriptRunner",
+   "Utilities & Communication::Math Tools"
+  ],
+  [
+   "Display & Rendering::ScriptRunner",
+   "Utilities & Communication::Misc Tools"
+  ],
+  [
+   "Display & Rendering::Scriptable",
+   "Utilities & Communication::Asset Manager"
+  ],
+  [
+   "Display & Rendering::Scriptable",
+   "Utilities & Communication::Misc Tools"
+  ],
+  [
+   "Utilities & Communication::Com Module",
+   "Webviews (UI Panels)::Webview Redux Store"
+  ],
+  [
+   "VS Code Extension::Redux Store",
+   "VS Code Extension::VFExtension"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "Utilities & Communication::Asset Manager"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "VS Code API::Extension Context"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "VS Code Extension::Commands::Command Registry"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "VS Code Extension::Redux Store"
+  ],
+  [
+   "VS Code Extension::VFExtension",
+   "VS Code Extension::WebServer"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Capture System::Audio Capture"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Capture System::MIDI Capture"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Display & Rendering::DisplayWorker"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "VS Code API::Event Emitter"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "VS Code Extension::Redux Store"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Webviews (UI Panels)::AudioView"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Webviews (UI Panels)::ControlView"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Webviews (UI Panels)::DisplaysView"
+  ],
+  [
+   "VS Code Extension::WebServer",
+   "Webviews (UI Panels)::TimelineView"
+  ],
+  [
+   "Webviews (UI Panels)::AudioView",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Webviews (UI Panels)::ControlView",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Webviews (UI Panels)::DisplaysView",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Webviews (UI Panels)::TimelineView",
+   "Utilities & Communication::Com Module"
+  ],
+  [
+   "Webviews (UI Panels)::Webview Redux Store",
+   "Webviews (UI Panels)::AudioView"
+  ],
+  [
+   "Webviews (UI Panels)::Webview Redux Store",
+   "Webviews (UI Panels)::ControlView"
+  ],
+  [
+   "Webviews (UI Panels)::Webview Redux Store",
+   "Webviews (UI Panels)::DisplaysView"
+  ],
+  [
+   "Webviews (UI Panels)::Webview Redux Store",
+   "Webviews (UI Panels)::TimelineView"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Capture Page",
+   "HTTP/WebSocket"
+  ],
+  [
+   "Command Palette",
+   "VS Code Extension::VFExtension"
+  ],
+  [
+   "Display Page",
+   "HTTP/WebSocket"
+  ],
+  [
+   "HTTP/WebSocket",
+   "VS Code Extension::WebServer"
+  ]
+ ],
+ "labels": {
+  "Capture System::Audio Capture": "Audio Capture",
+  "Capture System::MIDI Capture": "MIDI Capture",
+  "Display & Rendering::DisplayWorker": "DisplayWorker",
+  "Display & Rendering::DisplayWorker::Canvas Manager": "Canvas Manager",
+  "Display & Rendering::DisplayWorker::Layer Renderer": "Layer Renderer",
+  "Display & Rendering::DisplayWorker::Script Executor": "Script Executor",
+  "Display & Rendering::Layers::Canvas2DLayer": "Canvas2DLayer",
+  "Display & Rendering::Layers::Layer Factory": "Layer Factory",
+  "Display & Rendering::Layers::ThreeJSLayer": "ThreeJSLayer",
+  "Display & Rendering::ScriptRunner": "ScriptRunner",
+  "Display & Rendering::Scriptable": "Scriptable",
+  "Capture Page": "Capture Page",
+  "Command Palette": "Command Palette",
+  "Display Page": "Display Page",
+  "HTTP/WebSocket": "HTTP/WebSocket",
+  "Utilities & Communication::Asset Manager": "Asset Manager",
+  "Utilities & Communication::Com Module": "Com Module",
+  "Utilities & Communication::Com Module::Event Bus": "Event Bus",
+  "Utilities & Communication::Com Module::Message Passing": "Message Passing",
+  "Utilities & Communication::Math Tools": "Math Tools",
+  "Utilities & Communication::Misc Tools": "Misc Tools",
+  "VS Code API::Event Emitter": "Event Emitter",
+  "VS Code API::Extension Context": "Extension Context",
+  "VS Code Extension::Commands::Command Registry": "Command Registry",
+  "VS Code Extension::Redux Store": "Redux Store",
+  "VS Code Extension::VFExtension": "VFExtension",
+  "VS Code Extension::VFExtension::Command Handler": "Command Handler",
+  "VS Code Extension::VFExtension::State Manager": "State Manager",
+  "VS Code Extension::VFExtension::Webview Manager": "Webview Manager",
+  "VS Code Extension::WebServer": "WebServer",
+  "VS Code Extension::WebServer::HTTP Server": "HTTP Server",
+  "VS Code Extension::WebServer::Socket Manager": "Socket Manager",
+  "VS Code Extension::WebServer::State Broadcaster": "State Broadcaster",
+  "Webviews (UI Panels)::AudioView": "AudioView",
+  "Webviews (UI Panels)::ControlView": "ControlView",
+  "Webviews (UI Panels)::DisplaysView": "DisplaysView",
+  "Webviews (UI Panels)::TimelineView": "TimelineView",
+  "Webviews (UI Panels)::Webview Redux Store": "Webview Redux Store",
+  "Display & Rendering::Layers": "Layers",
+  "Capture System": "Capture System",
+  "Display & Rendering": "Display & Rendering",
+  "Utilities & Communication": "Utilities & Communication",
+  "VS Code API": "VS Code API",
+  "VS Code Extension": "VS Code Extension",
+  "Webviews (UI Panels)": "Webviews (UI Panels)",
+  "VS Code Extension::Commands": "Commands"
+ },
+ "notes": []
+}

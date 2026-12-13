@@ -1,0 +1,329 @@
+{
+ "nodes": [
+  "Apigee API Management Platform::API Proxies::Admin - Get Metrics",
+  "Apigee API Management Platform::API Proxies::Admin - Metadata Update",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+  "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)",
+  "Apigee API Management Platform::API Proxies::Discovery API",
+  "Apigee API Management Platform::API Proxies::Dynamic Client Registration",
+  "Apigee API Management Platform::API Proxies::OIDC Proxy",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Configuration Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Consent Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Token Data",
+  "Apigee API Management Platform::Data Stores::Mock Data Store",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Accounts",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Products",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Transactions",
+  "Apigee API Management Platform::Hosted Targets::Mock OIDC Provider\\n(node-oidc-provider)",
+  "Apigee API Management Platform::Shared Flows::JWT Verification",
+  "Apigee API Management Platform::Shared Flows::Pagination",
+  "Apigee API Management Platform::Shared Flows::Request Header Checking",
+  "Apigee API Management Platform::Shared Flows::Request Parameter Validation",
+  "Apigee API Management Platform::Shared Flows::Traffic Threshold",
+  "External Systems::Banking Backend Systems",
+  "External Systems::CDR Register",
+  "External Systems::Client Applications",
+  "External Systems::OIDC Provider",
+  "Google Cloud Platform::Apigee Analytics API",
+  "Google Cloud Platform::Cloud Datastore",
+  "Google Cloud Platform::Metrics Service\\n(App Engine)",
+  "Apigee API Management Platform::API Proxies",
+  "Apigee API Management Platform::Data Stores",
+  "Apigee API Management Platform::Hosted Targets",
+  "Apigee API Management Platform::Shared Flows",
+  "Apigee API Management Platform",
+  "External Systems",
+  "Google Cloud Platform"
+ ],
+ "entity_nodes": [
+  "Apigee API Management Platform::API Proxies::Admin - Get Metrics",
+  "Apigee API Management Platform::API Proxies::Admin - Metadata Update",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+  "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)",
+  "Apigee API Management Platform::API Proxies::Discovery API",
+  "Apigee API Management Platform::API Proxies::Dynamic Client Registration",
+  "Apigee API Management Platform::API Proxies::OIDC Proxy",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Configuration Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Consent Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Token Data",
+  "Apigee API Management Platform::Data Stores::Mock Data Store",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Accounts",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Products",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Transactions",
+  "Apigee API Management Platform::Hosted Targets::Mock OIDC Provider\\n(node-oidc-provider)",
+  "Apigee API Management Platform::Shared Flows::JWT Verification",
+  "Apigee API Management Platform::Shared Flows::Pagination",
+  "Apigee API Management Platform::Shared Flows::Request Header Checking",
+  "Apigee API Management Platform::Shared Flows::Request Parameter Validation",
+  "Apigee API Management Platform::Shared Flows::Traffic Threshold",
+  "External Systems::Banking Backend Systems",
+  "External Systems::CDR Register",
+  "External Systems::Client Applications",
+  "External Systems::OIDC Provider",
+  "Google Cloud Platform::Apigee Analytics API",
+  "Google Cloud Platform::Cloud Datastore",
+  "Google Cloud Platform::Metrics Service\\n(App Engine)"
+ ],
+ "grouping_nodes": [
+  "Apigee API Management Platform::API Proxies",
+  "Apigee API Management Platform::Data Stores",
+  "Apigee API Management Platform::Hosted Targets",
+  "Apigee API Management Platform::Shared Flows",
+  "Apigee API Management Platform",
+  "External Systems",
+  "Google Cloud Platform"
+ ],
+ "edges": [
+  [
+   "Apigee API Management Platform::API Proxies::Admin - Get Metrics",
+   "Google Cloud Platform::Metrics Service\\n(App Engine)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Data Stores::Mock Data Store"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Shared Flows::JWT Verification"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Shared Flows::Pagination"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Shared Flows::Request Header Checking"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Shared Flows::Request Parameter Validation"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Apigee API Management Platform::Shared Flows::Traffic Threshold"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "External Systems::Banking Backend Systems"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts",
+   "Google Cloud Platform::Apigee Analytics API"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Data Stores::Mock Data Store"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Shared Flows::JWT Verification"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Shared Flows::Pagination"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Shared Flows::Request Header Checking"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Shared Flows::Request Parameter Validation"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Apigee API Management Platform::Shared Flows::Traffic Threshold"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "External Systems::Banking Backend Systems"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products",
+   "Google Cloud Platform::Apigee Analytics API"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Data Stores::Mock Data Store"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Shared Flows::JWT Verification"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Shared Flows::Pagination"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Shared Flows::Request Header Checking"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Shared Flows::Request Parameter Validation"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Apigee API Management Platform::Shared Flows::Traffic Threshold"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "External Systems::Banking Backend Systems"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions",
+   "Google Cloud Platform::Apigee Analytics API"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)",
+   "Apigee API Management Platform::Shared Flows::JWT Verification"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)",
+   "Apigee API Management Platform::Shared Flows::Request Header Checking"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Discovery API",
+   "Apigee API Management Platform::Shared Flows::Request Header Checking"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Discovery API",
+   "Apigee API Management Platform::Shared Flows::Traffic Threshold"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::Dynamic Client Registration",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "Apigee API Management Platform::Hosted Targets::Mock OIDC Provider\\n(node-oidc-provider)"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "Apigee API Management Platform::Shared Flows::JWT Verification"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "External Systems::OIDC Provider"
+  ],
+  [
+   "Apigee API Management Platform::API Proxies::OIDC Proxy",
+   "Google Cloud Platform::Apigee Analytics API"
+  ],
+  [
+   "External Systems::CDR Register",
+   "Apigee API Management Platform::API Proxies::Admin - Get Metrics"
+  ],
+  [
+   "External Systems::CDR Register",
+   "Apigee API Management Platform::API Proxies::Admin - Metadata Update"
+  ],
+  [
+   "External Systems::CDR Register",
+   "Apigee API Management Platform::API Proxies::Dynamic Client Registration"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Products"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::Discovery API"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::Dynamic Client Registration"
+  ],
+  [
+   "External Systems::Client Applications",
+   "Apigee API Management Platform::API Proxies::OIDC Proxy"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service\\n(App Engine)",
+   "Google Cloud Platform::Apigee Analytics API"
+  ],
+  [
+   "Google Cloud Platform::Metrics Service\\n(App Engine)",
+   "Google Cloud Platform::Cloud Datastore"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Apigee API Management Platform::API Proxies::Admin - Get Metrics": "Admin - Get Metrics",
+  "Apigee API Management Platform::API Proxies::Admin - Metadata Update": "Admin - Metadata Update",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Accounts": "CDS Banking - Get Accounts",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Products": "CDS Banking - Get Products",
+  "Apigee API Management Platform::API Proxies::CDS Banking - Get Transactions": "CDS Banking - Get Transactions",
+  "Apigee API Management Platform::API Proxies::Consent Management (ConsentMgmtWithKVM)": "Consent Management (ConsentMgmtWithKVM)",
+  "Apigee API Management Platform::API Proxies::Discovery API": "Discovery API",
+  "Apigee API Management Platform::API Proxies::Dynamic Client Registration": "Dynamic Client Registration",
+  "Apigee API Management Platform::API Proxies::OIDC Proxy": "OIDC Proxy",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)": "Key Value Maps (KVM)",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Configuration Data": "Configuration Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Consent Data": "Consent Data",
+  "Apigee API Management Platform::Data Stores::Key Value Maps (KVM)::Token Data": "Token Data",
+  "Apigee API Management Platform::Data Stores::Mock Data Store": "Mock Data Store",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Accounts": "Mock Accounts",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Products": "Mock Products",
+  "Apigee API Management Platform::Data Stores::Mock Data Store::Mock Transactions": "Mock Transactions",
+  "Apigee API Management Platform::Hosted Targets::Mock OIDC Provider\\n(node-oidc-provider)": "Mock OIDC Provider\\n(node-oidc-provider)",
+  "Apigee API Management Platform::Shared Flows::JWT Verification": "JWT Verification",
+  "Apigee API Management Platform::Shared Flows::Pagination": "Pagination",
+  "Apigee API Management Platform::Shared Flows::Request Header Checking": "Request Header Checking",
+  "Apigee API Management Platform::Shared Flows::Request Parameter Validation": "Request Parameter Validation",
+  "Apigee API Management Platform::Shared Flows::Traffic Threshold": "Traffic Threshold",
+  "External Systems::Banking Backend Systems": "Banking Backend Systems",
+  "External Systems::CDR Register": "CDR Register",
+  "External Systems::Client Applications": "Client Applications",
+  "External Systems::OIDC Provider": "OIDC Provider",
+  "Google Cloud Platform::Apigee Analytics API": "Apigee Analytics API",
+  "Google Cloud Platform::Cloud Datastore": "Cloud Datastore",
+  "Google Cloud Platform::Metrics Service\\n(App Engine)": "Metrics Service\\n(App Engine)",
+  "Apigee API Management Platform::API Proxies": "API Proxies",
+  "Apigee API Management Platform::Data Stores": "Data Stores",
+  "Apigee API Management Platform::Hosted Targets": "Hosted Targets",
+  "Apigee API Management Platform::Shared Flows": "Shared Flows",
+  "Apigee API Management Platform": "Apigee API Management Platform",
+  "External Systems": "External Systems",
+  "Google Cloud Platform": "Google Cloud Platform"
+ },
+ "notes": []
+}

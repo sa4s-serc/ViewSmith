@@ -1,0 +1,151 @@
+{
+ "nodes": [
+  "OpenWeatherMap API",
+  "PostgreSQL Database",
+  "PayaraMicroWeather Application::Configuration Management",
+  "PayaraMicroWeather Application::Configuration Management::Environment Variables",
+  "PayaraMicroWeather Application::Configuration Management::MicroProfile Config",
+  "PayaraMicroWeather Application::Data Access Layer",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeather",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository",
+  "PayaraMicroWeather Application::External API Integration",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMap Client",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector",
+  "PayaraMicroWeather Application::Health Monitoring",
+  "PayaraMicroWeather Application::Health Monitoring::/health/live",
+  "PayaraMicroWeather Application::Health Monitoring::/health/ready",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherLivenessCheck",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherReadinessCheck",
+  "PayaraMicroWeather Application::Metrics",
+  "PayaraMicroWeather Application::Metrics::/metrics",
+  "PayaraMicroWeather Application::REST API Layer",
+  "PayaraMicroWeather Application::REST API Layer::HTTP /api/weather",
+  "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource",
+  "PayaraMicroWeather Application::Service Layer",
+  "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService",
+  "PayaraMicroWeather Application"
+ ],
+ "entity_nodes": [
+  "OpenWeatherMap API",
+  "PostgreSQL Database",
+  "PayaraMicroWeather Application::Configuration Management",
+  "PayaraMicroWeather Application::Configuration Management::Environment Variables",
+  "PayaraMicroWeather Application::Configuration Management::MicroProfile Config",
+  "PayaraMicroWeather Application::Data Access Layer",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeather",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository",
+  "PayaraMicroWeather Application::External API Integration",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMap Client",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector",
+  "PayaraMicroWeather Application::Health Monitoring",
+  "PayaraMicroWeather Application::Health Monitoring::/health/live",
+  "PayaraMicroWeather Application::Health Monitoring::/health/ready",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherLivenessCheck",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherReadinessCheck",
+  "PayaraMicroWeather Application::Metrics",
+  "PayaraMicroWeather Application::Metrics::/metrics",
+  "PayaraMicroWeather Application::REST API Layer",
+  "PayaraMicroWeather Application::REST API Layer::HTTP /api/weather",
+  "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource",
+  "PayaraMicroWeather Application::Service Layer",
+  "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService"
+ ],
+ "grouping_nodes": [
+  "PayaraMicroWeather Application"
+ ],
+ "edges": [
+  [
+   "PayaraMicroWeather Application::Configuration Management::MicroProfile Config",
+   "PayaraMicroWeather Application::Configuration Management::Environment Variables"
+  ],
+  [
+   "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository",
+   "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeather"
+  ],
+  [
+   "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository",
+   "PostgreSQL Database"
+  ],
+  [
+   "PayaraMicroWeather Application::External API Integration::OpenWeatherMap Client",
+   "OpenWeatherMap API"
+  ],
+  [
+   "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector",
+   "PayaraMicroWeather Application::Configuration Management::MicroProfile Config"
+  ],
+  [
+   "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector",
+   "PayaraMicroWeather Application::External API Integration::OpenWeatherMap Client"
+  ],
+  [
+   "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherLivenessCheck",
+   "PostgreSQL Database"
+  ],
+  [
+   "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherReadinessCheck",
+   "PostgreSQL Database"
+  ],
+  [
+   "PayaraMicroWeather Application::Metrics::/metrics",
+   "PostgreSQL Database"
+  ],
+  [
+   "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource",
+   "PayaraMicroWeather Application::Configuration Management::MicroProfile Config"
+  ],
+  [
+   "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource",
+   "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService"
+  ],
+  [
+   "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService",
+   "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository"
+  ],
+  [
+   "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService",
+   "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "PayaraMicroWeather Application::Health Monitoring::/health/live",
+   "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherLivenessCheck"
+  ],
+  [
+   "PayaraMicroWeather Application::Health Monitoring::/health/ready",
+   "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherReadinessCheck"
+  ],
+  [
+   "PayaraMicroWeather Application::REST API Layer::HTTP /api/weather",
+   "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource"
+  ]
+ ],
+ "labels": {
+  "OpenWeatherMap API": "OpenWeatherMap API",
+  "PostgreSQL Database": "PostgreSQL Database",
+  "PayaraMicroWeather Application::Configuration Management": "Configuration Management",
+  "PayaraMicroWeather Application::Configuration Management::Environment Variables": "Environment Variables",
+  "PayaraMicroWeather Application::Configuration Management::MicroProfile Config": "MicroProfile Config",
+  "PayaraMicroWeather Application::Data Access Layer": "Data Access Layer",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeather": "PayaraMicroWeather",
+  "PayaraMicroWeather Application::Data Access Layer::PayaraMicroWeatherRepository": "PayaraMicroWeatherRepository",
+  "PayaraMicroWeather Application::External API Integration": "External API Integration",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMap Client": "OpenWeatherMap Client",
+  "PayaraMicroWeather Application::External API Integration::OpenWeatherMapConnector": "OpenWeatherMapConnector",
+  "PayaraMicroWeather Application::Health Monitoring": "Health Monitoring",
+  "PayaraMicroWeather Application::Health Monitoring::/health/live": "/health/live",
+  "PayaraMicroWeather Application::Health Monitoring::/health/ready": "/health/ready",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherLivenessCheck": "PayaraMicroWeatherLivenessCheck",
+  "PayaraMicroWeather Application::Health Monitoring::PayaraMicroWeatherReadinessCheck": "PayaraMicroWeatherReadinessCheck",
+  "PayaraMicroWeather Application::Metrics": "Metrics",
+  "PayaraMicroWeather Application::Metrics::/metrics": "/metrics",
+  "PayaraMicroWeather Application::REST API Layer": "REST API Layer",
+  "PayaraMicroWeather Application::REST API Layer::HTTP /api/weather": "HTTP /api/weather",
+  "PayaraMicroWeather Application::REST API Layer::PayaraMicroWeatherResource": "PayaraMicroWeatherResource",
+  "PayaraMicroWeather Application::Service Layer": "Service Layer",
+  "PayaraMicroWeather Application::Service Layer::PayaraMicroWeatherService": "PayaraMicroWeatherService",
+  "PayaraMicroWeather Application": "PayaraMicroWeather Application"
+ },
+ "notes": []
+}

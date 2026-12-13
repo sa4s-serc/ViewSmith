@@ -1,0 +1,136 @@
+{
+ "nodes": [
+  "Azure Cloud Platform::API Management Deployment::Application Proxy Connector",
+  "Azure Cloud Platform::API Management Deployment::Azure API Management",
+  "Azure Cloud Platform::Azure Identity Services::Azure AD Connect Agent",
+  "Azure Cloud Platform::Azure Identity Services::Azure Active Directory",
+  "Azure Cloud Platform::Bot Application Deployment::Azure App Service",
+  "Azure Cloud Platform::Bot Application Deployment::Bot Framework Application",
+  "Azure Cloud Platform::Gateway and Security::Application Gateway",
+  "Azure Cloud Platform::Gateway and Security::SSL/TLS Lets Encrypt",
+  "Azure Cloud Platform::Gateway and Security::Web Application Firewall",
+  "Internet/External Network::End Users and API Clients",
+  "On-Premises Environment::API Infrastructure::IIS Web Server",
+  "On-Premises Environment::API Infrastructure::Kerberos Secured API",
+  "On-Premises Environment::Identity Infrastructure::On-Premises Active Directory",
+  "Azure Cloud Platform::API Management Deployment",
+  "Azure Cloud Platform::Azure Identity Services",
+  "Azure Cloud Platform::Bot Application Deployment",
+  "Azure Cloud Platform::Gateway and Security",
+  "Azure Cloud Platform",
+  "Internet/External Network",
+  "On-Premises Environment",
+  "On-Premises Environment::API Infrastructure",
+  "On-Premises Environment::Identity Infrastructure"
+ ],
+ "entity_nodes": [
+  "Azure Cloud Platform::API Management Deployment::Application Proxy Connector",
+  "Azure Cloud Platform::API Management Deployment::Azure API Management",
+  "Azure Cloud Platform::Azure Identity Services::Azure AD Connect Agent",
+  "Azure Cloud Platform::Azure Identity Services::Azure Active Directory",
+  "Azure Cloud Platform::Bot Application Deployment::Azure App Service",
+  "Azure Cloud Platform::Bot Application Deployment::Bot Framework Application",
+  "Azure Cloud Platform::Gateway and Security::Application Gateway",
+  "Azure Cloud Platform::Gateway and Security::SSL/TLS Lets Encrypt",
+  "Azure Cloud Platform::Gateway and Security::Web Application Firewall",
+  "Internet/External Network::End Users and API Clients",
+  "On-Premises Environment::API Infrastructure::IIS Web Server",
+  "On-Premises Environment::API Infrastructure::Kerberos Secured API",
+  "On-Premises Environment::Identity Infrastructure::On-Premises Active Directory"
+ ],
+ "grouping_nodes": [
+  "Azure Cloud Platform::API Management Deployment",
+  "Azure Cloud Platform::Azure Identity Services",
+  "Azure Cloud Platform::Bot Application Deployment",
+  "Azure Cloud Platform::Gateway and Security",
+  "Azure Cloud Platform",
+  "Internet/External Network",
+  "On-Premises Environment",
+  "On-Premises Environment::API Infrastructure",
+  "On-Premises Environment::Identity Infrastructure"
+ ],
+ "edges": [
+  [
+   "Azure Cloud Platform::API Management Deployment::Application Proxy Connector",
+   "On-Premises Environment::API Infrastructure::Kerberos Secured API"
+  ],
+  [
+   "Azure Cloud Platform::API Management Deployment::Azure API Management",
+   "Azure Cloud Platform::API Management Deployment::Application Proxy Connector"
+  ],
+  [
+   "Azure Cloud Platform::API Management Deployment::Azure API Management",
+   "Azure Cloud Platform::Azure Identity Services::Azure Active Directory"
+  ],
+  [
+   "Azure Cloud Platform::Azure Identity Services::Azure AD Connect Agent",
+   "On-Premises Environment::Identity Infrastructure::On-Premises Active Directory"
+  ],
+  [
+   "Azure Cloud Platform::Azure Identity Services::Azure Active Directory",
+   "Azure Cloud Platform::Azure Identity Services::Azure AD Connect Agent"
+  ],
+  [
+   "Azure Cloud Platform::Bot Application Deployment::Azure App Service",
+   "Azure Cloud Platform::Azure Identity Services::Azure Active Directory"
+  ],
+  [
+   "Azure Cloud Platform::Bot Application Deployment::Azure App Service",
+   "Azure Cloud Platform::Bot Application Deployment::Bot Framework Application"
+  ],
+  [
+   "Azure Cloud Platform::Bot Application Deployment::Azure App Service",
+   "Azure Cloud Platform::Gateway and Security::SSL/TLS Lets Encrypt"
+  ],
+  [
+   "Azure Cloud Platform::Gateway and Security::Application Gateway",
+   "Azure Cloud Platform::Bot Application Deployment::Azure App Service"
+  ],
+  [
+   "Azure Cloud Platform::Gateway and Security::Application Gateway",
+   "Azure Cloud Platform::Gateway and Security::Web Application Firewall"
+  ],
+  [
+   "Internet/External Network::End Users and API Clients",
+   "Azure Cloud Platform::API Management Deployment::Azure API Management"
+  ],
+  [
+   "Internet/External Network::End Users and API Clients",
+   "Azure Cloud Platform::Gateway and Security::Application Gateway"
+  ],
+  [
+   "On-Premises Environment::API Infrastructure::Kerberos Secured API",
+   "On-Premises Environment::API Infrastructure::IIS Web Server"
+  ],
+  [
+   "On-Premises Environment::API Infrastructure::Kerberos Secured API",
+   "On-Premises Environment::Identity Infrastructure::On-Premises Active Directory"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Azure Cloud Platform::API Management Deployment::Application Proxy Connector": "Application Proxy Connector",
+  "Azure Cloud Platform::API Management Deployment::Azure API Management": "Azure API Management",
+  "Azure Cloud Platform::Azure Identity Services::Azure AD Connect Agent": "Azure AD Connect Agent",
+  "Azure Cloud Platform::Azure Identity Services::Azure Active Directory": "Azure Active Directory",
+  "Azure Cloud Platform::Bot Application Deployment::Azure App Service": "Azure App Service",
+  "Azure Cloud Platform::Bot Application Deployment::Bot Framework Application": "Bot Framework Application",
+  "Azure Cloud Platform::Gateway and Security::Application Gateway": "Application Gateway",
+  "Azure Cloud Platform::Gateway and Security::SSL/TLS Lets Encrypt": "SSL/TLS Lets Encrypt",
+  "Azure Cloud Platform::Gateway and Security::Web Application Firewall": "Web Application Firewall",
+  "Internet/External Network::End Users and API Clients": "End Users and API Clients",
+  "On-Premises Environment::API Infrastructure::IIS Web Server": "IIS Web Server",
+  "On-Premises Environment::API Infrastructure::Kerberos Secured API": "Kerberos Secured API",
+  "On-Premises Environment::Identity Infrastructure::On-Premises Active Directory": "On-Premises Active Directory",
+  "Azure Cloud Platform::API Management Deployment": "API Management Deployment",
+  "Azure Cloud Platform::Azure Identity Services": "Azure Identity Services",
+  "Azure Cloud Platform::Bot Application Deployment": "Bot Application Deployment",
+  "Azure Cloud Platform::Gateway and Security": "Gateway and Security",
+  "Azure Cloud Platform": "Azure Cloud Platform",
+  "Internet/External Network": "Internet/External Network",
+  "On-Premises Environment": "On-Premises Environment",
+  "On-Premises Environment::API Infrastructure": "API Infrastructure",
+  "On-Premises Environment::Identity Infrastructure": "Identity Infrastructure"
+ },
+ "notes": []
+}

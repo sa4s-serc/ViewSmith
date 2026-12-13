@@ -1,0 +1,152 @@
+{
+ "nodes": [
+  "DBCompiler Layer::CSDatabase",
+  "DBCompiler Layer::DBBridge",
+  "DBCompiler Layer::ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer",
+  "DBCompiler Layer::Pile",
+  "DBEngine Layer::DBAllocator",
+  "DBEngine Layer::DBLock",
+  "DBEngine Layer::DBTransaction",
+  "DBEngine Layer::FileManager",
+  "DBEngine Layer::TableManager",
+  "DBInterface Layer::DBConnectionPool",
+  "DBInterface Layer::DBController",
+  "Utilities::DBCommonUtils",
+  "Utilities::DBObject",
+  "DBCompiler Layer",
+  "DBEngine Layer",
+  "DBInterface Layer",
+  "Utilities"
+ ],
+ "entity_nodes": [
+  "DBCompiler Layer::CSDatabase",
+  "DBCompiler Layer::DBBridge",
+  "DBCompiler Layer::ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer",
+  "DBCompiler Layer::Pile",
+  "DBEngine Layer::DBAllocator",
+  "DBEngine Layer::DBLock",
+  "DBEngine Layer::DBTransaction",
+  "DBEngine Layer::FileManager",
+  "DBEngine Layer::TableManager",
+  "DBInterface Layer::DBConnectionPool",
+  "DBInterface Layer::DBController",
+  "Utilities::DBCommonUtils",
+  "Utilities::DBObject"
+ ],
+ "grouping_nodes": [
+  "DBCompiler Layer",
+  "DBEngine Layer",
+  "DBInterface Layer",
+  "Utilities"
+ ],
+ "edges": [
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::DBAllocator"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::DBLock"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::DBTransaction"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::FileManager"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::TableManager"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "Utilities::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBCompiler Layer::DBBridge",
+   "DBCompiler Layer::CSDatabase"
+  ],
+  [
+   "DBCompiler Layer::DBBridge",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBCompiler Layer::ISyntaxParser",
+   "DBCompiler Layer::Pile"
+  ],
+  [
+   "DBCompiler Layer::ISyntaxParser",
+   "Utilities::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::ISyntaxParser",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBCompiler Layer::LexicalAnalyzer",
+   "DBCompiler Layer::ISyntaxParser"
+  ],
+  [
+   "DBCompiler Layer::LexicalAnalyzer",
+   "Utilities::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::LexicalAnalyzer",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBCompiler Layer::Pile",
+   "DBCompiler Layer::CSDatabase"
+  ],
+  [
+   "DBEngine Layer::FileManager",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "Utilities::DBObject"
+  ],
+  [
+   "DBInterface Layer::DBConnectionPool",
+   "DBCompiler Layer::DBBridge"
+  ],
+  [
+   "DBInterface Layer::DBController",
+   "DBInterface Layer::DBConnectionPool"
+  ],
+  [
+   "DBInterface Layer::DBController",
+   "Utilities::DBObject"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DBCompiler Layer::CSDatabase": "CSDatabase",
+  "DBCompiler Layer::DBBridge": "DBBridge",
+  "DBCompiler Layer::ISyntaxParser": "ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer": "LexicalAnalyzer",
+  "DBCompiler Layer::Pile": "Pile",
+  "DBEngine Layer::DBAllocator": "DBAllocator",
+  "DBEngine Layer::DBLock": "DBLock",
+  "DBEngine Layer::DBTransaction": "DBTransaction",
+  "DBEngine Layer::FileManager": "FileManager",
+  "DBEngine Layer::TableManager": "TableManager",
+  "DBInterface Layer::DBConnectionPool": "DBConnectionPool",
+  "DBInterface Layer::DBController": "DBController",
+  "Utilities::DBCommonUtils": "DBCommonUtils",
+  "Utilities::DBObject": "DBObject",
+  "DBCompiler Layer": "DBCompiler Layer",
+  "DBEngine Layer": "DBEngine Layer",
+  "DBInterface Layer": "DBInterface Layer",
+  "Utilities": "Utilities"
+ },
+ "notes": []
+}

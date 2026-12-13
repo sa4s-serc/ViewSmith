@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "DA14531_Embedded_Device::BLE Stack",
+  "DA14531_Embedded_Device::GPIO Driver",
+  "DA14531_Embedded_Device::Memory Manager",
+  "DA14531_Embedded_Device::SPI Driver",
+  "DA14531_Embedded_Device::UART Driver",
+  "DA14531_Embedded_Device::iBeacon Firmware",
+  "External_Hardware::PCB Module",
+  "External_Hardware::SPI Flash Memory",
+  "Mobile_Client_Deployment::Nodle Mobile App",
+  "Nodle_Cloud_Infrastructure::Beacon Data Repository",
+  "Nodle_Cloud_Infrastructure::Cloud Backend Service",
+  "Nodle_Cloud_Infrastructure::REST API Gateway",
+  "DA14531_Embedded_Device",
+  "External_Hardware",
+  "Mobile_Client_Deployment",
+  "Nodle_Cloud_Infrastructure"
+ ],
+ "entity_nodes": [
+  "DA14531_Embedded_Device::BLE Stack",
+  "DA14531_Embedded_Device::GPIO Driver",
+  "DA14531_Embedded_Device::Memory Manager",
+  "DA14531_Embedded_Device::SPI Driver",
+  "DA14531_Embedded_Device::UART Driver",
+  "DA14531_Embedded_Device::iBeacon Firmware",
+  "External_Hardware::PCB Module",
+  "External_Hardware::SPI Flash Memory",
+  "Mobile_Client_Deployment::Nodle Mobile App",
+  "Nodle_Cloud_Infrastructure::Beacon Data Repository",
+  "Nodle_Cloud_Infrastructure::Cloud Backend Service",
+  "Nodle_Cloud_Infrastructure::REST API Gateway"
+ ],
+ "grouping_nodes": [
+  "DA14531_Embedded_Device",
+  "External_Hardware",
+  "Mobile_Client_Deployment",
+  "Nodle_Cloud_Infrastructure"
+ ],
+ "edges": [
+  [
+   "DA14531_Embedded_Device::SPI Driver",
+   "External_Hardware::SPI Flash Memory"
+  ],
+  [
+   "DA14531_Embedded_Device::iBeacon Firmware",
+   "DA14531_Embedded_Device::BLE Stack"
+  ],
+  [
+   "DA14531_Embedded_Device::iBeacon Firmware",
+   "DA14531_Embedded_Device::GPIO Driver"
+  ],
+  [
+   "DA14531_Embedded_Device::iBeacon Firmware",
+   "DA14531_Embedded_Device::Memory Manager"
+  ],
+  [
+   "DA14531_Embedded_Device::iBeacon Firmware",
+   "DA14531_Embedded_Device::SPI Driver"
+  ],
+  [
+   "DA14531_Embedded_Device::iBeacon Firmware",
+   "DA14531_Embedded_Device::UART Driver"
+  ],
+  [
+   "External_Hardware::SPI Flash Memory",
+   "External_Hardware::PCB Module"
+  ],
+  [
+   "Mobile_Client_Deployment::Nodle Mobile App",
+   "Nodle_Cloud_Infrastructure::REST API Gateway"
+  ],
+  [
+   "Nodle_Cloud_Infrastructure::Cloud Backend Service",
+   "External_Hardware::SPI Flash Memory"
+  ],
+  [
+   "Nodle_Cloud_Infrastructure::Cloud Backend Service",
+   "Nodle_Cloud_Infrastructure::Beacon Data Repository"
+  ],
+  [
+   "Nodle_Cloud_Infrastructure::REST API Gateway",
+   "Nodle_Cloud_Infrastructure::Cloud Backend Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "DA14531_Embedded_Device::BLE Stack": "BLE Stack",
+  "DA14531_Embedded_Device::GPIO Driver": "GPIO Driver",
+  "DA14531_Embedded_Device::Memory Manager": "Memory Manager",
+  "DA14531_Embedded_Device::SPI Driver": "SPI Driver",
+  "DA14531_Embedded_Device::UART Driver": "UART Driver",
+  "DA14531_Embedded_Device::iBeacon Firmware": "iBeacon Firmware",
+  "External_Hardware::PCB Module": "PCB Module",
+  "External_Hardware::SPI Flash Memory": "SPI Flash Memory",
+  "Mobile_Client_Deployment::Nodle Mobile App": "Nodle Mobile App",
+  "Nodle_Cloud_Infrastructure::Beacon Data Repository": "Beacon Data Repository",
+  "Nodle_Cloud_Infrastructure::Cloud Backend Service": "Cloud Backend Service",
+  "Nodle_Cloud_Infrastructure::REST API Gateway": "REST API Gateway",
+  "DA14531_Embedded_Device": "DA14531_Embedded_Device",
+  "External_Hardware": "External_Hardware",
+  "Mobile_Client_Deployment": "Mobile_Client_Deployment",
+  "Nodle_Cloud_Infrastructure": "Nodle_Cloud_Infrastructure"
+ },
+ "notes": []
+}

@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  "External Client",
+  "API Gateway",
+  "Lambda Ingestion (CSV Processor)",
+  "S3 (CSV Storage)",
+  "SQS (Message Queue)",
+  "Lambda Processor (BIN Transformer)",
+  "DynamoDB (BIN Data Store)"
+ ],
+ "entity_nodes": [
+  "External Client",
+  "API Gateway",
+  "Lambda Ingestion (CSV Processor)",
+  "S3 (CSV Storage)",
+  "SQS (Message Queue)",
+  "Lambda Processor (BIN Transformer)",
+  "DynamoDB (BIN Data Store)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "External Client"
+  ],
+  [
+   "API Gateway",
+   "Lambda Ingestion (CSV Processor)"
+  ],
+  [
+   "DynamoDB (BIN Data Store)",
+   "Lambda Processor (BIN Transformer)"
+  ],
+  [
+   "External Client",
+   "API Gateway"
+  ],
+  [
+   "Lambda Ingestion (CSV Processor)",
+   "API Gateway"
+  ],
+  [
+   "Lambda Ingestion (CSV Processor)",
+   "Lambda Ingestion (CSV Processor)"
+  ],
+  [
+   "Lambda Ingestion (CSV Processor)",
+   "S3 (CSV Storage)"
+  ],
+  [
+   "Lambda Ingestion (CSV Processor)",
+   "SQS (Message Queue)"
+  ],
+  [
+   "Lambda Processor (BIN Transformer)",
+   "DynamoDB (BIN Data Store)"
+  ],
+  [
+   "Lambda Processor (BIN Transformer)",
+   "Lambda Processor (BIN Transformer)"
+  ],
+  [
+   "Lambda Processor (BIN Transformer)",
+   "SQS (Message Queue)"
+  ],
+  [
+   "S3 (CSV Storage)",
+   "Lambda Ingestion (CSV Processor)"
+  ],
+  [
+   "SQS (Message Queue)",
+   "Lambda Ingestion (CSV Processor)"
+  ],
+  [
+   "SQS (Message Queue)",
+   "Lambda Processor (BIN Transformer)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Client": "External Client",
+  "API Gateway": "API Gateway",
+  "Lambda Ingestion (CSV Processor)": "Lambda Ingestion (CSV Processor)",
+  "S3 (CSV Storage)": "S3 (CSV Storage)",
+  "SQS (Message Queue)": "SQS (Message Queue)",
+  "Lambda Processor (BIN Transformer)": "Lambda Processor (BIN Transformer)",
+  "DynamoDB (BIN Data Store)": "DynamoDB (BIN Data Store)"
+ },
+ "notes": []
+}

@@ -1,0 +1,64 @@
+{
+ "nodes": [
+  "Webex Teams Room",
+  "API Gateway",
+  "Lambda Function",
+  "Joke API (icanhazdadjoke.com)",
+  "Webex Teams API"
+ ],
+ "entity_nodes": [
+  "Webex Teams Room",
+  "API Gateway",
+  "Lambda Function",
+  "Joke API (icanhazdadjoke.com)",
+  "Webex Teams API"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "Lambda Function"
+  ],
+  [
+   "API Gateway",
+   "Webex Teams Room"
+  ],
+  [
+   "Joke API (icanhazdadjoke.com)",
+   "Lambda Function"
+  ],
+  [
+   "Lambda Function",
+   "API Gateway"
+  ],
+  [
+   "Lambda Function",
+   "Joke API (icanhazdadjoke.com)"
+  ],
+  [
+   "Lambda Function",
+   "Webex Teams API"
+  ],
+  [
+   "Webex Teams API",
+   "Lambda Function"
+  ],
+  [
+   "Webex Teams API",
+   "Webex Teams Room"
+  ],
+  [
+   "Webex Teams Room",
+   "API Gateway"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Webex Teams Room": "Webex Teams Room",
+  "API Gateway": "API Gateway",
+  "Lambda Function": "Lambda Function",
+  "Joke API (icanhazdadjoke.com)": "Joke API (icanhazdadjoke.com)",
+  "Webex Teams API": "Webex Teams API"
+ },
+ "notes": []
+}

@@ -1,0 +1,462 @@
+{
+ "nodes": [
+  "Application Entry::app.dart",
+  "Application Entry::main.dart",
+  "Application Entry::routes.dart",
+  "Configuration::Dark Theme",
+  "Configuration::English",
+  "Configuration::Indonesian",
+  "Configuration::Light Theme",
+  "Configuration::Localization",
+  "Configuration::Theme Manager",
+  "Core Layer::Device Connection Manager",
+  "Core Layer::Device Services",
+  "Core Layer::DioConnectivityRequestRetrier",
+  "Core Layer::Error Handling",
+  "Core Layer::Exception",
+  "Core Layer::Failure",
+  "Core Layer::HttpClient",
+  "Core Layer::HttpRetrier",
+  "Core Layer::Networking",
+  "Core Layer::Push Notification Handler",
+  "Core Layer::RetryOnConnectionChangeInterceptor",
+  "Core Layer::SentryExceptions",
+  "Core Layer::Use Case Abstraction",
+  "Data Layer::AppRepository Implementation",
+  "Data Layer::BindingDataSourceFactory",
+  "Data Layer::Data Sources",
+  "Data Layer::Local Data Source",
+  "Data Layer::Models",
+  "Data Layer::Remote Data Source",
+  "Data Layer::Repository Implementations",
+  "Data Layer::UserRepository Implementation",
+  "Dependency Injection::InjectionContainer",
+  "Dependency Injection::get_it",
+  "Domain Layer::AppRepository Interface",
+  "Domain Layer::CheckBindStatusUsecase",
+  "Domain Layer::Entities",
+  "Domain Layer::GetPreferredLanguageUseCase",
+  "Domain Layer::LoginUseCase",
+  "Domain Layer::Repository Interfaces",
+  "Domain Layer::UpdateLanguageUseCase",
+  "Domain Layer::Use Cases",
+  "Domain Layer::UserRepository Interface",
+  "External Services::Dio",
+  "External Services::Firebase Messaging",
+  "External Services::Sentry",
+  "External Services::SharedPreferences",
+  "Presentation Layer::BLoC State Management",
+  "Presentation Layer::HomeScreen",
+  "Presentation Layer::LoginScreen",
+  "Presentation Layer::MenuScreen",
+  "Presentation Layer::Navigation",
+  "Presentation Layer::Screens",
+  "Presentation Layer::UI Components",
+  "Application Entry",
+  "Configuration",
+  "Core Layer",
+  "Data Layer",
+  "Dependency Injection",
+  "Domain Layer",
+  "External Services",
+  "Presentation Layer"
+ ],
+ "entity_nodes": [
+  "Application Entry::app.dart",
+  "Application Entry::main.dart",
+  "Application Entry::routes.dart",
+  "Configuration::Dark Theme",
+  "Configuration::English",
+  "Configuration::Indonesian",
+  "Configuration::Light Theme",
+  "Configuration::Localization",
+  "Configuration::Theme Manager",
+  "Core Layer::Device Connection Manager",
+  "Core Layer::Device Services",
+  "Core Layer::DioConnectivityRequestRetrier",
+  "Core Layer::Error Handling",
+  "Core Layer::Exception",
+  "Core Layer::Failure",
+  "Core Layer::HttpClient",
+  "Core Layer::HttpRetrier",
+  "Core Layer::Networking",
+  "Core Layer::Push Notification Handler",
+  "Core Layer::RetryOnConnectionChangeInterceptor",
+  "Core Layer::SentryExceptions",
+  "Core Layer::Use Case Abstraction",
+  "Data Layer::AppRepository Implementation",
+  "Data Layer::BindingDataSourceFactory",
+  "Data Layer::Data Sources",
+  "Data Layer::Local Data Source",
+  "Data Layer::Models",
+  "Data Layer::Remote Data Source",
+  "Data Layer::Repository Implementations",
+  "Data Layer::UserRepository Implementation",
+  "Dependency Injection::InjectionContainer",
+  "Dependency Injection::get_it",
+  "Domain Layer::AppRepository Interface",
+  "Domain Layer::CheckBindStatusUsecase",
+  "Domain Layer::Entities",
+  "Domain Layer::GetPreferredLanguageUseCase",
+  "Domain Layer::LoginUseCase",
+  "Domain Layer::Repository Interfaces",
+  "Domain Layer::UpdateLanguageUseCase",
+  "Domain Layer::Use Cases",
+  "Domain Layer::UserRepository Interface",
+  "External Services::Dio",
+  "External Services::Firebase Messaging",
+  "External Services::Sentry",
+  "External Services::SharedPreferences",
+  "Presentation Layer::BLoC State Management",
+  "Presentation Layer::HomeScreen",
+  "Presentation Layer::LoginScreen",
+  "Presentation Layer::MenuScreen",
+  "Presentation Layer::Navigation",
+  "Presentation Layer::Screens",
+  "Presentation Layer::UI Components"
+ ],
+ "grouping_nodes": [
+  "Application Entry",
+  "Configuration",
+  "Core Layer",
+  "Data Layer",
+  "Dependency Injection",
+  "Domain Layer",
+  "External Services",
+  "Presentation Layer"
+ ],
+ "edges": [
+  [
+   "Application Entry::app.dart",
+   "Application Entry::routes.dart"
+  ],
+  [
+   "Application Entry::app.dart",
+   "Configuration::Localization"
+  ],
+  [
+   "Application Entry::app.dart",
+   "Configuration::Theme Manager"
+  ],
+  [
+   "Application Entry::app.dart",
+   "Presentation Layer::BLoC State Management"
+  ],
+  [
+   "Application Entry::main.dart",
+   "Application Entry::app.dart"
+  ],
+  [
+   "Application Entry::main.dart",
+   "Dependency Injection::InjectionContainer"
+  ],
+  [
+   "Application Entry::routes.dart",
+   "Presentation Layer::Screens"
+  ],
+  [
+   "Configuration::Localization",
+   "Configuration::English"
+  ],
+  [
+   "Configuration::Localization",
+   "Configuration::Indonesian"
+  ],
+  [
+   "Configuration::Localization",
+   "External Services::SharedPreferences"
+  ],
+  [
+   "Configuration::Theme Manager",
+   "Configuration::Dark Theme"
+  ],
+  [
+   "Configuration::Theme Manager",
+   "Configuration::Light Theme"
+  ],
+  [
+   "Configuration::Theme Manager",
+   "External Services::SharedPreferences"
+  ],
+  [
+   "Core Layer::Device Services",
+   "Core Layer::Device Connection Manager"
+  ],
+  [
+   "Core Layer::Device Services",
+   "Core Layer::Push Notification Handler"
+  ],
+  [
+   "Core Layer::Device Services",
+   "External Services::Firebase Messaging"
+  ],
+  [
+   "Core Layer::Error Handling",
+   "Core Layer::Exception"
+  ],
+  [
+   "Core Layer::Error Handling",
+   "Core Layer::Failure"
+  ],
+  [
+   "Core Layer::Error Handling",
+   "Core Layer::SentryExceptions"
+  ],
+  [
+   "Core Layer::Error Handling",
+   "External Services::Sentry"
+  ],
+  [
+   "Core Layer::Networking",
+   "Core Layer::DioConnectivityRequestRetrier"
+  ],
+  [
+   "Core Layer::Networking",
+   "Core Layer::HttpClient"
+  ],
+  [
+   "Core Layer::Networking",
+   "Core Layer::HttpRetrier"
+  ],
+  [
+   "Core Layer::Networking",
+   "Core Layer::RetryOnConnectionChangeInterceptor"
+  ],
+  [
+   "Core Layer::Networking",
+   "External Services::Dio"
+  ],
+  [
+   "Data Layer::AppRepository Implementation",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Data Layer::BindingDataSourceFactory",
+   "Data Layer::Local Data Source"
+  ],
+  [
+   "Data Layer::BindingDataSourceFactory",
+   "Data Layer::Remote Data Source"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Core Layer::Networking"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Data Layer::BindingDataSourceFactory"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Data Layer::Local Data Source"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "Data Layer::Remote Data Source"
+  ],
+  [
+   "Data Layer::Data Sources",
+   "External Services::SharedPreferences"
+  ],
+  [
+   "Data Layer::Local Data Source",
+   "Data Layer::Models"
+  ],
+  [
+   "Data Layer::Remote Data Source",
+   "Data Layer::Models"
+  ],
+  [
+   "Data Layer::Repository Implementations",
+   "Data Layer::AppRepository Implementation"
+  ],
+  [
+   "Data Layer::Repository Implementations",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Data Layer::Repository Implementations",
+   "Data Layer::UserRepository Implementation"
+  ],
+  [
+   "Data Layer::Repository Implementations",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Data Layer::UserRepository Implementation",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Core Layer::Device Services"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Core Layer::Error Handling"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Core Layer::Networking"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Data Layer::Data Sources"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Data Layer::Repository Implementations"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Dependency Injection::get_it"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Domain Layer::Use Cases"
+  ],
+  [
+   "Dependency Injection::InjectionContainer",
+   "Presentation Layer::BLoC State Management"
+  ],
+  [
+   "Domain Layer::CheckBindStatusUsecase",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Domain Layer::GetPreferredLanguageUseCase",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Domain Layer::LoginUseCase",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Domain Layer::Repository Interfaces",
+   "Domain Layer::AppRepository Interface"
+  ],
+  [
+   "Domain Layer::Repository Interfaces",
+   "Domain Layer::UserRepository Interface"
+  ],
+  [
+   "Domain Layer::UpdateLanguageUseCase",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::CheckBindStatusUsecase"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::Entities"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::GetPreferredLanguageUseCase"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::LoginUseCase"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::Repository Interfaces"
+  ],
+  [
+   "Domain Layer::Use Cases",
+   "Domain Layer::UpdateLanguageUseCase"
+  ],
+  [
+   "Presentation Layer::BLoC State Management",
+   "Domain Layer::Use Cases"
+  ],
+  [
+   "Presentation Layer::BLoC State Management",
+   "Presentation Layer::UI Components"
+  ],
+  [
+   "Presentation Layer::Screens",
+   "Presentation Layer::HomeScreen"
+  ],
+  [
+   "Presentation Layer::Screens",
+   "Presentation Layer::LoginScreen"
+  ],
+  [
+   "Presentation Layer::Screens",
+   "Presentation Layer::MenuScreen"
+  ],
+  [
+   "Presentation Layer::UI Components",
+   "Presentation Layer::Navigation"
+  ],
+  [
+   "Presentation Layer::UI Components",
+   "Presentation Layer::Screens"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Entry::app.dart": "app.dart",
+  "Application Entry::main.dart": "main.dart",
+  "Application Entry::routes.dart": "routes.dart",
+  "Configuration::Dark Theme": "Dark Theme",
+  "Configuration::English": "English",
+  "Configuration::Indonesian": "Indonesian",
+  "Configuration::Light Theme": "Light Theme",
+  "Configuration::Localization": "Localization",
+  "Configuration::Theme Manager": "Theme Manager",
+  "Core Layer::Device Connection Manager": "Device Connection Manager",
+  "Core Layer::Device Services": "Device Services",
+  "Core Layer::DioConnectivityRequestRetrier": "DioConnectivityRequestRetrier",
+  "Core Layer::Error Handling": "Error Handling",
+  "Core Layer::Exception": "Exception",
+  "Core Layer::Failure": "Failure",
+  "Core Layer::HttpClient": "HttpClient",
+  "Core Layer::HttpRetrier": "HttpRetrier",
+  "Core Layer::Networking": "Networking",
+  "Core Layer::Push Notification Handler": "Push Notification Handler",
+  "Core Layer::RetryOnConnectionChangeInterceptor": "RetryOnConnectionChangeInterceptor",
+  "Core Layer::SentryExceptions": "SentryExceptions",
+  "Core Layer::Use Case Abstraction": "Use Case Abstraction",
+  "Data Layer::AppRepository Implementation": "AppRepository Implementation",
+  "Data Layer::BindingDataSourceFactory": "BindingDataSourceFactory",
+  "Data Layer::Data Sources": "Data Sources",
+  "Data Layer::Local Data Source": "Local Data Source",
+  "Data Layer::Models": "Models",
+  "Data Layer::Remote Data Source": "Remote Data Source",
+  "Data Layer::Repository Implementations": "Repository Implementations",
+  "Data Layer::UserRepository Implementation": "UserRepository Implementation",
+  "Dependency Injection::InjectionContainer": "InjectionContainer",
+  "Dependency Injection::get_it": "get_it",
+  "Domain Layer::AppRepository Interface": "AppRepository Interface",
+  "Domain Layer::CheckBindStatusUsecase": "CheckBindStatusUsecase",
+  "Domain Layer::Entities": "Entities",
+  "Domain Layer::GetPreferredLanguageUseCase": "GetPreferredLanguageUseCase",
+  "Domain Layer::LoginUseCase": "LoginUseCase",
+  "Domain Layer::Repository Interfaces": "Repository Interfaces",
+  "Domain Layer::UpdateLanguageUseCase": "UpdateLanguageUseCase",
+  "Domain Layer::Use Cases": "Use Cases",
+  "Domain Layer::UserRepository Interface": "UserRepository Interface",
+  "External Services::Dio": "Dio",
+  "External Services::Firebase Messaging": "Firebase Messaging",
+  "External Services::Sentry": "Sentry",
+  "External Services::SharedPreferences": "SharedPreferences",
+  "Presentation Layer::BLoC State Management": "BLoC State Management",
+  "Presentation Layer::HomeScreen": "HomeScreen",
+  "Presentation Layer::LoginScreen": "LoginScreen",
+  "Presentation Layer::MenuScreen": "MenuScreen",
+  "Presentation Layer::Navigation": "Navigation",
+  "Presentation Layer::Screens": "Screens",
+  "Presentation Layer::UI Components": "UI Components",
+  "Application Entry": "Application Entry",
+  "Configuration": "Configuration",
+  "Core Layer": "Core Layer",
+  "Data Layer": "Data Layer",
+  "Dependency Injection": "Dependency Injection",
+  "Domain Layer": "Domain Layer",
+  "External Services": "External Services",
+  "Presentation Layer": "Presentation Layer"
+ },
+ "notes": []
+}

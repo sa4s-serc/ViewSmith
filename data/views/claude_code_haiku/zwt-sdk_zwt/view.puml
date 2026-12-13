@@ -1,0 +1,136 @@
+@startuml ZWT_SDK_Architecture
+
+skinparam componentStyle uml2
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor #E1F5FF
+    BorderColor #0097A7
+}
+
+package "ZWT Common API" #F5F5F5 {
+
+    package "Core UI Components" {
+        component [ZwtComponent] <<abstract>>
+        component [ZwtContainer] <<interface>>
+        component [ZwtFrame]
+        component [ZwtPanel]
+        component [ZwtLabel]
+        component [ZwtButton]
+    }
+
+    package "Graphics & Drawing" {
+        component [ZwtGraphics] <<abstract>>
+        component [ZwtDrawing]
+    }
+
+    package "Input & Events" {
+        component [ZwtKeyboard] <<abstract>>
+        component [EventDispatcher]
+    }
+
+    package "Layout Management" {
+        component [ZwtLayout] <<interface>>
+    }
+
+    package "Menu System" {
+        component [ZwtMenu]
+        component [ZwtMenuItem]
+        component [ZwtMenuContainer] <<interface>>
+        component [ZwtMenuListener] <<interface>>
+        component [ZwtMenuItemListener] <<interface>>
+    }
+
+    package "Styling & Theme" {
+        component [ZwtColor]
+        component [ZwtFont]
+    }
+
+    package "Background Rendering" {
+        component [ZwtFloor] <<abstract>>
+        component [ZwtTransparentFloor]
+        component [ZwtRoundFloor]
+    }
+}
+
+package "Platform Implementations" #FFF3E0 {
+
+    package "Java SE (src-se)" {
+        component [SEGraphicsImpl]
+        component [SEKeyboardImpl]
+        component [SEFrameImpl]
+    }
+
+    package "Java ME (src-me)" {
+        component [MEGraphicsImpl]
+        component [MEKeyboardImpl]
+        component [MEFrameImpl]
+    }
+
+    package "Android (src-android)" {
+        component [AndroidGraphicsImpl]
+        component [AndroidKeyboardImpl]
+        component [AndroidFrameImpl]
+        component [AndroidMenuImpl]
+        component [NokiaCompactKeyboard]
+    }
+}
+
+' Component Hierarchy
+ZwtComponent --|> ZwtFrame : extends
+ZwtComponent --|> ZwtPanel : extends
+ZwtComponent --|> ZwtLabel : extends
+ZwtComponent --|> ZwtButton : extends
+ZwtComponent --|> ZwtMenu : extends
+
+' Floor hierarchy
+ZwtFloor --|> ZwtTransparentFloor : extends
+ZwtFloor --|> ZwtRoundFloor : extends
+
+' Container relationships
+ZwtFrame --> ZwtContainer : implements
+ZwtPanel --> ZwtContainer : implements
+ZwtContainer --> ZwtComponent : contains *
+
+' Layout usage
+ZwtFrame --> ZwtLayout : uses
+ZwtPanel --> ZwtLayout : uses
+ZwtContainer --> ZwtLayout : uses
+
+' Graphics and drawing
+ZwtFrame --> ZwtGraphics : uses
+ZwtGraphics --> ZwtDrawing : delegates
+
+' Input handling
+ZwtFrame --> ZwtKeyboard : uses
+ZwtFrame --> EventDispatcher : uses
+
+' Styling
+ZwtComponent --> ZwtColor : uses
+ZwtComponent --> ZwtFont : uses
+ZwtComponent --> ZwtFloor : uses
+
+' Menu relationships
+ZwtMenu --> ZwtMenuContainer : implements
+ZwtMenu --> ZwtMenuItem : contains *
+ZwtMenu --> ZwtMenuListener : notifies
+ZwtMenuItem --> ZwtMenuItemListener : notifies
+
+' Platform Bridge Pattern
+ZwtGraphics ..|> SEGraphicsImpl : binds SE
+ZwtGraphics ..|> MEGraphicsImpl : binds ME
+ZwtGraphics ..|> AndroidGraphicsImpl : binds Android
+
+ZwtKeyboard ..|> SEKeyboardImpl : binds SE
+ZwtKeyboard ..|> MEKeyboardImpl : binds ME
+ZwtKeyboard ..|> AndroidKeyboardImpl : binds Android
+
+ZwtFrame ..|> SEFrameImpl : binds SE
+ZwtFrame ..|> MEFrameImpl : binds ME
+ZwtFrame ..|> AndroidFrameImpl : binds Android
+
+ZwtMenu ..|> AndroidMenuImpl : Android impl
+
+' Android-specific
+AndroidKeyboardImpl --> NokiaCompactKeyboard : uses
+
+@enduml

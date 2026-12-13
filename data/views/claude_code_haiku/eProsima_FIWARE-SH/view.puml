@@ -1,0 +1,64 @@
+@startuml
+participant IS as "Integration\nService"
+participant SH as "System\nHandle"  
+participant PUB as "Publisher"
+participant CONN as "NGSIV2\nConnector"
+participant LISTEN as "Listener"
+participant SUB as "Subscriber"
+participant FCB as "FIWARE\nContext Broker"
+
+== Publish Data to FIWARE ==
+IS ->> SH: publish(data, topic)
+activate SH
+SH ->> PUB: forward_data(data)
+activate PUB
+PUB ->> CONN: convert_to_ngsiv2(xtypes_data)
+activate CONN
+CONN ->> FCB: HTTP POST /v2/entities
+activate FCB
+FCB ->> FCB: Update entity state
+FCB -->> CONN: HTTP 200 OK
+deactivate FCB
+CONN -->> PUB: conversion_success
+deactivate CONN
+PUB -->> SH: publish_complete
+deactivate PUB
+SH -->> IS: acknowledgment
+deactivate SH
+
+== Subscribe to FIWARE ==
+IS ->> SH: subscribe(topic)
+activate SH
+SH ->> SUB: add_subscription(topic)
+activate SUB
+SUB ->> CONN: register_subscription(topic_mapping)
+activate CONN
+CONN ->> FCB: HTTP POST /v2/subscriptions
+activate FCB
+FCB ->> FCB: Register subscription\nwith notification endpoint
+FCB -->> CONN: subscription_id
+deactivate FCB
+CONN -->> SUB: subscription_registered
+deactivate CONN
+SUB -->> SH: subscription_active
+deactivate SUB
+SH -->> IS: subscribe_acknowledged
+deactivate SH
+
+== Receive Notification from FIWARE ==
+FCB ->> LISTEN: HTTP POST /notify\n(NGSIv2 JSON payload)
+activate LISTEN
+LISTEN ->> SUB: on_notification(json_data)
+activate SUB
+SUB ->> CONN: convert_from_ngsiv2(json_data)
+activate CONN
+CONN ->> CONN: Parse JSON format\nconvert to xtypes
+CONN -->> SUB: xtypes_converted_data
+deactivate CONN
+SUB ->> SH: data_received(data, topic)
+deactivate SUB
+activate SH
+SH ->> IS: callback(data, topic)
+deactivate SH
+deactivate LISTEN
+@enduml

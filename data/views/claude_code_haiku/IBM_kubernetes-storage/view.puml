@@ -1,0 +1,79 @@
+@startuml IBM_kubernetes-storage_deployment
+title Kubernetes Storage Deployment and Scheduling Flow
+
+participant "CI/CD System\n(GitHub Actions)" as CICD
+participant "Kubernetes\nAPI Server" as API
+participant "Scheduler" as SCHEDULER
+participant "Kubelet\n(on Node)" as KUBELET
+participant "Container\nRuntime" as RUNTIME
+participant "Storage\nProvisioner" as PROVISIONER
+participant "IBM Cloud\nStorage Service" as IBMCLOUD
+participant "Guestbook\nApplication" as APP
+
+CICD -> API: 1. Submit Deployment\n(Guestbook YAML manifest)
+activate API
+
+API -> API: 2. Create Deployment\nand Pod objects in etcd
+
+SCHEDULER -> API: 3. Watch unscheduled Pods
+activate SCHEDULER
+
+API -> SCHEDULER: 4. Pod pending scheduling\ndetected
+
+SCHEDULER -> SCHEDULER: 5. Evaluate node resources\nand storage constraints
+
+SCHEDULER -> API: 6. Bind Pod to Node\n(create Pod.spec.nodeName)
+deactivate SCHEDULER
+
+API -> KUBELET: 7. Pod assignment\nnotification
+
+activate KUBELET
+
+KUBELET -> API: 8. Watch PersistentVolumeClaim\nrequests
+
+activate PROVISIONER
+KUBELET -> PROVISIONER: 9. PersistentVolumeClaim\nneeds storage
+
+PROVISIONER -> API: 10. PersistentVolume\nrequest
+
+PROVISIONER -> IBMCLOUD: 11. Provision Block/Object\nStorage resource
+
+activate IBMCLOUD
+
+IBMCLOUD -> PROVISIONER: 12. Storage provisioned\nand accessible
+
+deactivate IBMCLOUD
+
+PROVISIONER -> API: 13. Register PersistentVolume
+
+API -> KUBELET: 14. PV bound to PVC
+
+KUBELET -> RUNTIME: 15. Pull container image\nand prepare container
+
+activate RUNTIME
+
+RUNTIME -> RUNTIME: 16. Mount PersistentVolume\nto container filesystem
+
+RUNTIME -> APP: 17. Start Guestbook\ncontainer
+
+activate APP
+
+APP -> APP: 18. Initialize application\nwith mounted storage
+
+APP -> KUBELET: 19. Ready status signal
+
+deactivate PROVISIONER
+
+KUBELET -> API: 20. Update Pod status\nto Running
+
+deactivate RUNTIME
+
+deactivate KUBELET
+
+API -> CICD: 21. Deployment\nsuccess confirmation
+
+deactivate APP
+
+deactivate API
+
+@enduml

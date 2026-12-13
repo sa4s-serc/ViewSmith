@@ -1,0 +1,100 @@
+@startuml Policy Guru Chatbot - Deployment and Connectivity
+
+participant "User" as User
+participant "Chainlit\nFrontend" as Frontend
+participant "Langchain\nAgent" as Agent
+participant "Qdrant\nVector DB" as Qdrant
+participant "OpenAI\nAPI (LLM)" as LLM
+participant "Google\nSearch API" as Google
+participant "Data\nPreloader" as Preloader
+participant "S3\nStorage" as S3
+
+autonumber
+
+== System Initialization & Deployment ==
+
+Preloader -> Preloader: Start data preloader service
+activate Preloader
+Preloader -> Qdrant: Establish connection\n(TCP handshake)
+activate Qdrant
+Qdrant --> Preloader: Connection established
+Preloader -> S3: Authenticate with AWS credentials
+activate S3
+S3 --> Preloader: Authentication successful
+
+Preloader -> S3: Download policy PDFs\n(batch request)
+S3 --> Preloader: Stream PDF documents
+Preloader -> Preloader: Process documents\n(split chunks, generate embeddings)
+Preloader -> Qdrant: Bulk load embeddings\ninto vector collections
+Qdrant --> Preloader: Acknowledge storage\n(indexed successfully)
+deactivate S3
+
+Frontend -> Qdrant: Establish connection\n(on startup)
+Qdrant --> Frontend: Connection ready
+Frontend -> LLM: Verify API connectivity\n(test connection)
+LLM --> Frontend: API available
+
+deactivate Preloader
+deactivate Qdrant
+
+== Runtime: User Query Processing ==
+
+User -> Frontend: Send chat message
+activate Frontend
+Frontend -> Agent: Forward user query\n+ conversation context
+activate Agent
+
+Agent -> LLM: Call LLM to determine\nwhich tool to use
+activate LLM
+LLM --> Agent: Return tool decision\n(policy_search | web_search | greeting)
+deactivate LLM
+
+alt Tool Selection: Policy Search
+  Agent -> Qdrant: Vector semantic search\nfor policy chunks
+  activate Qdrant
+  Qdrant --> Agent: Return top-k\nrelevant policy documents
+  deactivate Qdrant
+  
+else Tool Selection: Web Search
+  Agent -> Google: Search for related news\n+ insurance context
+  activate Google
+  Google --> Agent: Return search results\n(links + summaries)
+  deactivate Google
+  
+else Tool Selection: Greeting
+  Agent -> Agent: Generate greeting response\n(no external call)
+end
+
+Agent -> LLM: Call LLM to generate\nfinal response
+activate LLM
+LLM --> Agent: Return generated answer
+deactivate LLM
+
+Agent --> Frontend: Send formatted response
+deactivate Agent
+Frontend --> User: Display response in chat
+deactivate Frontend
+
+== Feedback Collection ==
+
+User -> Frontend: Provide feedback\n(thumbs up/down)
+activate Frontend
+Frontend -> Frontend: Store feedback locally\nor send to backend
+note over Frontend
+  Feedback mechanism for\nmodel improvement
+end note
+deactivate Frontend
+
+== Service Monitoring & Health ==
+
+Preloader -> Preloader: Health check endpoint\n(periodic)
+note over Preloader
+  Monitors data preloader\nservice availability
+end note
+
+Qdrant -> Qdrant: Maintain vector indices\n(background tasks)
+note over Qdrant
+  Ensures database responsiveness\nfor semantic search
+end note
+
+@enduml

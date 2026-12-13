@@ -1,0 +1,96 @@
+@startuml
+participant "Client" as Client
+participant "Express Server\n(app.js)" as Server
+participant "Auth Middleware" as AuthMW
+participant "Auth Controller" as AuthCtrl
+participant "User Model" as UserModel
+participant "Socket.IO Module" as SocketIO
+participant "Matching Model" as MatchModel
+participant "Record Model" as RecordModel
+participant "Ranking Model" as RankModel
+participant "MySQL Database\n(promise-mysql)" as DB
+
+== User Authentication Flow ==
+Client ->> Server: POST /auth/login (credentials)
+Server ->> AuthCtrl: handleLogin()
+AuthCtrl ->> UserModel: findUserByEmail()
+UserModel ->> DB: SELECT * FROM users WHERE email=?
+DB -->> UserModel: user record
+UserModel -->> AuthCtrl: user data
+AuthCtrl ->> AuthCtrl: validatePassword(bcrypt)
+AuthCtrl ->> AuthCtrl: generateJWT()
+AuthCtrl -->> Server: success + JWT token
+Server ->> Server: formatResponse()
+Server -->> Client: 200 OK + token
+
+== Real-time Matching Flow ==
+Client ->> SocketIO: socket.emit('joinMatch', {level, time, gender})
+SocketIO ->> SocketIO: validateJWT()
+SocketIO ->> MatchModel: findOpponent()
+MatchModel ->> DB: SELECT * FROM waiting_runners WHERE level=? AND gender_pref=?
+DB -->> MatchModel: available runners
+MatchModel ->> MatchModel: matchingAlgorithm()
+MatchModel -->> SocketIO: opponent found
+SocketIO ->> SocketIO: createRoom()
+SocketIO ->> SocketIO: emit 'matchFound' + room details
+SocketIO -->> Client: 'matchFound' event with room
+
+== Running Session - Data Collection ==
+Client ->> SocketIO: socket.emit('runningData', {lat, lng, distance, time})
+note right of SocketIO
+  Real-time data updates
+  from runner's device
+end note
+SocketIO ->> SocketIO: validateData()
+SocketIO ->> RecordModel: storeRunningData()
+RecordModel ->> DB: INSERT INTO running_sessions (lat, lng, distance, time, pace)
+DB -->> RecordModel: data stored + session_id
+RecordModel -->> SocketIO: acknowledgement
+SocketIO ->> SocketIO: broadcast to matched runner
+SocketIO -->> Client: data confirmed
+
+== Running Session - Completion ==
+Client ->> SocketIO: socket.emit('runComplete', {totalDistance, totalTime, result})
+SocketIO ->> RecordModel: storeRunRecord()
+RecordModel ->> DB: INSERT INTO records (user_id, opponent_id, distance, time, result, pace)
+DB -->> RecordModel: record_id
+RecordModel ->> MatchModel: updateMatchResult()
+MatchModel ->> DB: UPDATE matches SET result=?, winner_id=? WHERE match_id=?
+DB -->> MatchModel: updated
+MatchModel ->> MatchModel: calculateBadges()
+MatchModel ->> DB: INSERT INTO badges IF earned
+DB -->> MatchModel: badge status
+RecordModel -->> SocketIO: session complete
+SocketIO -->> Client: 'sessionComplete' + results
+
+== Leaderboard Query ==
+Client ->> Server: GET /ranking/top-runners
+Server ->> AuthMW: verifyJWT()
+AuthMW -->> Server: token valid
+Server ->> RankModel: getTopRunnersByMonth()
+RankModel ->> DB: SELECT user_id, wins, avg_pace, longest_distance FROM records WHERE MONTH(created_at)=CURRENT_MONTH() GROUP BY user_id ORDER BY wins DESC LIMIT 10
+DB -->> RankModel: ranking data
+RankModel ->> DB: SELECT * FROM users WHERE user_id IN (...)
+DB -->> RankModel: user profiles
+RankModel -->> Server: ranking list + profiles
+Server ->> Server: formatResponse()
+Server -->> Client: 200 OK + leaderboard
+
+== Badge Achievement ==
+Client ->> SocketIO: socket.emit('trackAchievement', {record_id})
+SocketIO ->> RecordModel: checkBadgeEligibility()
+RecordModel ->> DB: SELECT COUNT(*) FROM records WHERE user_id=? AND result='win'
+DB -->> RecordModel: win count
+RecordModel ->> RecordModel: evaluateBadgeRules()
+RecordModel ->> DB: INSERT INTO user_badges (user_id, badge_type, created_at)
+DB -->> RecordModel: badge awarded
+RecordModel -->> SocketIO: badge data
+SocketIO -->> Client: 'badgeEarned' event
+
+== Error Handling ==
+Client ->> Server: Invalid request
+Server ->> Server: ErrorHandler middleware
+Server ->> Server: formatErrorResponse()
+Server -->> Client: 400/401/500 + error message
+
+@enduml

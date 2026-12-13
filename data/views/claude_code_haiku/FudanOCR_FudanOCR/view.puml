@@ -1,0 +1,172 @@
+@startuml FudanOCR_ComponentArchitecture
+
+title FudanOCR - Component Architecture
+
+package "Configuration & Registry" {
+    component [YAML Config Files] as Config
+    component [Registry Manager] as Registry
+    component [Model Factory] as ModelFactory
+}
+
+package "Data Processing Layer" {
+    component [Dataset Definitions\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)] as Datasets
+    component [Data Loaders] as DataLoaders
+    component [Data Augmentation\n(imgaug, torchvision)] as Augmentation
+    component [Preprocessing Pipeline] as Preprocessing
+    component [LMDB Dataset Maker] as LMDBMaker
+}
+
+package "Text Detection Models" {
+    component [EAST] as EAST
+    component [AdvancedEAST] as AdvEAST
+    component [PSENet] as PSENet
+    component [PixelLink] as PixelLink
+    component [TextSnake] as TextSnake
+    component [LSN] as LSN
+}
+
+package "Text Recognition Models" {
+    component [CRNN] as CRNN
+    component [MORAN/MORAN_V2] as MORAN
+    component [GRCNN] as GRCNN
+    component [DAN] as DAN
+    component [HARN] as HARN
+    component [SAR] as SAR
+    component [RARE] as RARE
+    component [CAPSOCR] as CAPSOCR
+}
+
+package "Model Components & Infrastructure" {
+    component [Backbones\n(Feature Extractors)] as Backbones
+    component [Feature Pyramid\nNetworks (FPN)] as FPN
+    component [RPN/RRPN] as RPN
+    component [ROI Heads] as ROIHeads
+    component [DocumentSR Model] as DocumentSR
+}
+
+package "Custom Operations & Losses" {
+    component [ROIAlign] as ROIAlign
+    component [RROIAlign\n(Rotated ROIAlign)] as RROIAlign
+    component [ROIPool] as ROIPool
+    component [FrozenBatchNorm2d] as FrozenBN
+    component [Custom Loss Functions] as CustomLoss
+}
+
+package "Post-Processing" {
+    component [NMS Module\n(CPU/CUDA Optimized)] as NMS
+    component [Confidence Filtering] as ConfFilter
+    component [Geometric Constraints] as GeoConstraints
+    component [PSE Post-processing] as PSEPost
+}
+
+package "Training & Evaluation Engine" {
+    component [Training Loop Engine] as TrainingEngine
+    component [Evaluation Metrics\n(Precision, Recall, F-measure,\nLevenshtein, IoU)] as EvalMetrics
+    component [Early Stopping] as EarlyStopping
+    component [Template Method Trainer] as TrainerTemplate
+}
+
+package "Deep Learning Frameworks" {
+    component [PyTorch Backend] as PyTorch
+    component [TensorFlow Backend] as TensorFlow
+}
+
+package "Main Entry Point" {
+    component [Training Scripts\n(main.py, train_*.py)] as MainEntry
+}
+
+Config --> TrainingEngine : provides hyperparameters
+Config --> Registry : defines available components
+Registry --> ModelFactory
+ModelFactory --> EAST
+ModelFactory --> CRNN
+ModelFactory --> DocumentSR
+
+Datasets --> DataLoaders
+DataLoaders --> Augmentation
+Augmentation --> Preprocessing
+Preprocessing --> TrainingEngine : data batches
+LMDBMaker --> Datasets
+
+TrainingEngine --> EAST
+TrainingEngine --> AdvEAST
+TrainingEngine --> PSENet
+TrainingEngine --> PixelLink
+TrainingEngine --> TextSnake
+TrainingEngine --> LSN
+TrainingEngine --> CRNN
+TrainingEngine --> MORAN
+TrainingEngine --> GRCNN
+TrainingEngine --> DAN
+TrainingEngine --> HARN
+TrainingEngine --> SAR
+TrainingEngine --> RARE
+TrainingEngine --> CAPSOCR
+
+EAST --> Backbones
+AdvEAST --> Backbones
+PSENet --> Backbones
+TextSnake --> Backbones
+PixelLink --> Backbones
+LSN --> Backbones
+CRNN --> Backbones
+MORAN --> Backbones
+GRCNN --> Backbones
+DAN --> Backbones
+HARN --> Backbones
+SAR --> Backbones
+RARE --> Backbones
+CAPSOCR --> Backbones
+
+EAST --> FPN
+AdvEAST --> FPN
+PSENet --> FPN
+TextSnake --> FPN
+
+EAST --> RPN
+AdvEAST --> RRPN
+TextSnake --> RRPN
+PSENet --> RPN
+
+CRNN --> ROIHeads
+DAN --> ROIHeads
+GRCNN --> ROIHeads
+HARN --> ROIHeads
+
+Backbones --> CustomLoss
+ROIHeads --> CustomLoss
+
+ROIAlign --> PyTorch
+RROIAlign --> PyTorch
+ROIPool --> PyTorch
+FrozenBN --> PyTorch
+
+TrainingEngine --> PyTorch
+TrainingEngine --> TensorFlow
+
+EAST --> NMS
+AdvEAST --> NMS
+PSENet --> NMS
+TextSnake --> NMS
+PixelLink --> NMS
+LSN --> NMS
+
+NMS --> ConfFilter
+NMS --> GeoConstraints
+PSENet --> PSEPost
+
+ConfFilter --> EvalMetrics
+GeoConstraints --> EvalMetrics
+PSEPost --> EvalMetrics
+
+TrainingEngine --> EvalMetrics
+TrainingEngine --> EarlyStopping
+EarlyStopping --> EvalMetrics
+
+MainEntry --> TrainerTemplate
+TrainerTemplate --> TrainingEngine
+
+DocumentSR --> Backbones
+TrainingEngine -.-> DocumentSR : optional
+
+@enduml

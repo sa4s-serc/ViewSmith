@@ -1,0 +1,71 @@
+@startuml
+title Benchmark AI - Job Execution Control Flow
+
+actor User
+participant "bai-bff\n(HTTP API)" as bff
+participant "Event Bus\n(Kafka)" as kafka
+participant "executor" as executor
+participant "Kubernetes\nCluster" as k8s
+participant "watcher" as watcher
+participant "metrics-pusher\n(sidecar)" as mp
+participant "metrics-extractor" as me
+
+User -> bff: 1: Submit benchmark job\n(TOML descriptor)
+activate bff
+note over bff: Validate descriptor
+bff -> kafka: 2: Publish job submission event
+deactivate bff
+
+activate kafka
+kafka -> executor: 3: Deliver job submission event
+deactivate kafka
+
+activate executor
+note over executor: Translate TOML to\nKubernetes resources
+executor -> k8s: 4: Create Kubernetes resources\n(Jobs, ConfigMaps, Services, MPIJobs)
+deactivate executor
+
+activate k8s
+note over k8s: Benchmark job execution begins
+k8s -> k8s: 5: Execute benchmark container
+
+k8s -> mp: 6: Start metrics-pusher sidecar
+activate mp
+note over mp: Collect metrics from job
+
+mp -> kafka: 7: Publish metrics events
+deactivate mp
+
+k8s -> watcher: 8: Notify job state change
+deactivate k8s
+
+activate watcher
+loop Until job completes
+  watcher -> k8s: 9: Poll/watch job status
+  activate k8s
+  k8s --> watcher: Job status (running/completed/failed)
+  deactivate k8s
+  
+  watcher -> kafka: 10: Publish status update event
+end
+deactivate watcher
+
+activate kafka
+note over kafka: Job completion event in Kafka
+kafka -> me: 11: Deliver metrics for processing
+deactivate kafka
+
+activate me
+note over me: Extract metrics from pod logs
+me -> kafka: 12: Publish extracted metrics
+deactivate me
+
+activate kafka
+kafka -> bff: 13: Deliver job completion/status events
+deactivate kafka
+
+activate bff
+note over bff: Update job state and cache
+bff -> User: 14: Return job status and results\n(HTTP response)
+deactivate bff
+@enduml

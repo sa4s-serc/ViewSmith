@@ -1,0 +1,93 @@
+@startuml LwM2M-Blockchain-System
+
+package "Frontend Layer" {
+  component [Anomaly Detection App\n(Angular)] as AnomalyApp
+  component [Management App\n(Angular)] as MgmtApp
+  
+  component [ClientComponent] as ClientComp
+  component [AnomalyComponent] as AnomalyComp
+  component [LoginComponent] as LoginComp
+}
+
+package "Backend Layer" {
+  component [ClientController] as ClientCtrl
+  component [AnomalyController] as AnomalyCtrl
+  component [UserController] as UserCtrl
+  component [LoginController] as LoginCtrl
+  
+  component [ClientService] as ClientSvc
+  component [AnomalyService] as AnomalySvc
+  component [UserService] as UserSvc
+  component [BlockchainService] as BlockchainSvc
+  
+  component [Web3j Wrapper] as Web3j
+  component [Data Beans/Models] as DataBeans
+}
+
+package "Smart Contracts & Ethereum" {
+  component [UserStore Contract] as UserStore
+  component [ClientStore Contract] as ClientStore
+  component [AnomalyStore Contract] as AnomalyStore
+  component [Ethereum Node] as EthNode
+}
+
+package "LwM2M Components" {
+  component [LwM2M Server\n(Leshan)] as LwM2MServer
+  component [Bootstrap Server] as BootstrapServer
+  component [LwM2M Client\n(IoT Device)] as LwM2MClient
+}
+
+' Frontend Component Hierarchy
+ClientComp ..> AnomalyApp : contains
+AnomalyComp ..> AnomalyApp : contains
+LoginComp ..> AnomalyApp : contains
+
+' Frontend to Backend - HTTP REST API Connections
+AnomalyApp --> ClientCtrl : HTTP REST\nfetch clients
+AnomalyApp --> AnomalyCtrl : HTTP REST\nreport anomalies
+MgmtApp --> ClientCtrl : HTTP REST\nmanage clients
+MgmtApp --> UserCtrl : HTTP REST\nmanage users
+MgmtApp --> LoginCtrl : HTTP REST\nauthenticate
+
+' Controller to Service Layer Delegation
+ClientCtrl --> ClientSvc : invoke
+AnomalyCtrl --> AnomalySvc : invoke
+UserCtrl --> UserSvc : invoke
+LoginCtrl --> UserSvc : invoke
+
+ClientCtrl --> DataBeans : exchange
+AnomalyCtrl --> DataBeans : exchange
+UserCtrl --> DataBeans : exchange
+
+' Service to BlockchainService Control Flow
+ClientSvc --> BlockchainSvc : store/retrieve client
+AnomalySvc --> BlockchainSvc : store/retrieve anomaly
+UserSvc --> BlockchainSvc : store/retrieve user
+
+' BlockchainService to Web3j Interaction
+BlockchainSvc --> Web3j : invoke contracts
+
+' Web3j to Smart Contracts
+Web3j --> UserStore : deploy/interact
+Web3j --> ClientStore : deploy/interact
+Web3j --> AnomalyStore : deploy/interact
+
+' Smart Contracts to Ethereum Network
+UserStore -.-> EthNode : state storage
+ClientStore -.-> EthNode : state storage
+AnomalyStore -.-> EthNode : state storage
+
+' LwM2M Bootstrap Configuration Flow
+BootstrapServer --> ClientStore : read client\nconfiguration
+BootstrapServer --> UserStore : verify user\nauthentication
+BootstrapServer --> LwM2MServer : configure with\nbootstrap data
+
+' LwM2M Monitoring and Control
+LwM2MServer --> LwM2MClient : CoAP\nmonitor & control
+LwM2MClient --> LwM2MServer : CoAP\nsend measurements
+
+' Anomaly Detection Data Flow
+LwM2MServer --> AnomalySvc : send device\ndata for analysis
+AnomalySvc --> AnomalyStore : store detected\nanomalies
+
+@enduml

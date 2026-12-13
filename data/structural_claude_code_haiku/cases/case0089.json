@@ -1,0 +1,32 @@
+{
+ "view_context": "Repository Name: hotshot07/distributed_systems; Concern: deployment; Behavior: static, dynamic; Granularity: medium; Components Nature: services, servers, DBs, clients; Connectors Nature: control_flow, data_flow; Architecture Scope: entire; Architectural Styles: microservices; Nested Components?: y",
+ "reference_entities": {
+  "r1": "User",
+  "r2": "Kubernetes Cluster::Nginx",
+  "r3": "Kubernetes Cluster::UI",
+  "r4": "Kubernetes Cluster::Authentication Service",
+  "r5": "Kubernetes Cluster::Accounts Service",
+  "r6": "Kubernetes Cluster::Athlete Availability Service",
+  "r7": "Kubernetes Cluster::Schedule Test Service",
+  "r8": "Kubernetes Cluster::View Test Results Service",
+  "r9": "Auth",
+  "r10": "User Profile",
+  "r11": "Country ADO",
+  "r12": "Athlete Availability",
+  "r13": "Test Results"
+ },
+ "generated_entities": {
+  "p1": "AWS Managed Services::DynamoDB\\n(Data Storage)",
+  "p2": "Build & Deployment Pipeline::DockerHub Registry",
+  "p3": "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)",
+  "p4": "Build & Deployment Pipeline::GitHub Repository",
+  "p5": "Client Layer::React Frontend\\n(Web UI)",
+  "p6": "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+  "p7": "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)",
+  "p8": "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)",
+  "p9": "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)",
+  "p10": "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)",
+  "p11": "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)",
+  "p12": "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+ }
+}

@@ -1,0 +1,81 @@
+@startuml FluxSurfer_ComponentDiagram
+
+package "Quantum System" {
+    component [QuantumSystem]
+    component [State]
+    component [Edge]
+
+    QuantumSystem --> State : contains
+    QuantumSystem --> Edge : contains
+}
+
+package "Solver Framework" {
+    interface "Solver" as Solver_IF
+    interface "SingleStepScheme" as Scheme_IF
+
+    component [ODE_Solver]
+    component [SingleStepODESolver]
+    component [MonteCarloWanderer]
+    component [EulerForward]
+    component [RichardsonSolver]
+
+    ODE_Solver --|> Solver_IF
+    SingleStepODESolver --|> Solver_IF
+    MonteCarloWanderer --|> Solver_IF
+
+    EulerForward --|> Scheme_IF
+    RichardsonSolver --|> Scheme_IF
+
+    SingleStepODESolver --> Scheme_IF : uses
+}
+
+package "Experiment & Parallelization" {
+    component [Experiment]
+    component [WorkSource]
+
+    Experiment --> Solver_IF : executes
+    Experiment --> QuantumSystem : simulates
+    Experiment --> WorkSource : manages
+}
+
+package "Data Management" {
+    interface "DataSet" as DataSet_IF
+    component [DataStorage]
+
+    DataStorage --|> DataSet_IF
+    Experiment --> DataSet_IF : writes
+}
+
+package "Storage Formats" {
+    component [GraphML_Files]
+    component [JSON_Metadata]
+    component [CSV_Metadata]
+
+    DataStorage --> GraphML_Files
+    DataStorage --> JSON_Metadata
+    DataStorage --> CSV_Metadata
+}
+
+package "Utilities" {
+    component [PhysicalFormulas]
+    component [XMLParser]
+    component [BinaryUtility]
+
+    PhysicalFormulas --> Solver_IF : provides constants
+}
+
+package "Analysis Tools (Python)" {
+    component [fileUtility_py]
+    component [quantities_py]
+    component [plotChargeCurve_py]
+    component [menu_py]
+    component [binaryNumberUtility_py]
+
+    fileUtility_py --> XMLParser : parses GraphML
+    quantities_py --> fileUtility_py : uses
+    plotChargeCurve_py --> quantities_py : visualizes
+    menu_py -.-> fileUtility_py : coordinates
+    binaryNumberUtility_py --> BinaryUtility : wraps
+}
+
+@enduml

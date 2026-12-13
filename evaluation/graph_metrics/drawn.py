@@ -205,7 +205,7 @@ def parse_python(path, image=None):
 R2A_SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                            'external', 'r2abench', 'extracted', 'R2ABench', 'evaluation_script')
 SEQ_DECL = re.compile(r'^\s*(participant|actor|boundary|control|entity|database|collections|queue)\s+'
-                      r'("([^"]*)"|[\w.$-]+)(?:\s+as\s+([\w.$-]+))?', re.I)
+                      r'("([^"]*)"|(?![-<.])[\w.$-]+)(?:\s+as\s+([\w.$-]+))?(?!\S)', re.I)  # not a message line such as 'Queue -> X'
 SEQ_MSG = re.compile(r'^\s*([\w.$-]+|"[^"]+")\s*(<?-+>{1,2}|<{1,2}-+>?|<?\.+>{1,2}|-+[x\\/]|<-+)\s*([\w.$-]+|"[^"]+")\s*(?::\s*(.*))?$')
 
 

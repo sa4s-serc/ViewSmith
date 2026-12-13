@@ -1,0 +1,165 @@
+@startuml GPSLogger_Connectivity_Architecture
+
+title GPSLogger - Connectivity Architecture
+
+package "Location Acquisition" {
+  component "GPS Provider" as GPSProv
+  component "Network Provider" as NetProv
+  component "Passive Provider" as PassProv
+}
+
+package "Core Service" {
+  component "GpsLoggingService" as GLS
+  component "GeneralLocationListener" as GenLocList
+  component "Accelerometer Sensor" as AccelSens
+}
+
+package "Data Storage & Formatting" {
+  component "FileLoggerFactory" as FLFactory
+  component "GPXLogger" as GPXLog
+  component "KMLLogger" as KMLLog
+  component "CSVLogger" as CSVLog
+  component "GeoJSONLogger" as GeoJSONLog
+  component "NMEALogger" as NMEALog
+}
+
+package "Upload & Connectivity" {
+  component "WorkManager" as WM
+  component "FileSenderFactory" as FSFactory
+  component "GoogleDriveWorker" as GDWrk
+  component "GoogleDriveManager" as GDMgr
+  component "DropboxWorker" as DBWrk
+  component "DropboxManager" as DBMgr
+  component "SFTPWorker" as SFTPWrk
+  component "SFTPManager" as SFTPMgr
+  component "FTPWorker" as FTPWrk
+  component "FTPManager" as FTPMgr
+  component "OwnCloudWorker" as OCWrk
+  component "OwnCloudManager" as OCMgr
+  component "EmailWorker" as EmailWrk
+  component "EmailManager" as EmailMgr
+  component "HTTPCustomWorker" as HTTPWrk
+  component "HTTPCustomManager" as HTTPMgr
+  component "OSMWorker" as OSMWrk
+  component "OSMManager" as OSMMgr
+}
+
+package "Authentication" {
+  component "OAuth2Manager" as OAuth2
+  component "CertificateValidator" as CertVal
+  component "CredentialStore" as CredStore
+}
+
+package "Configuration & Preferences" {
+  component "SharedPreferences" as SharedPref
+  component "PreferenceHelper" as PrefHelper
+  component "AppSettings" as AppSettings
+}
+
+package "UI & Control" {
+  component "GpsMainActivity" as MainAct
+  component "MainPreferenceActivity" as PrefAct
+  component "LocationDisplayViews" as LocViews
+}
+
+package "Integration & Background" {
+  component "NotificationManager" as NotifMgr
+  component "TaskerReceiver" as TaskerRcv
+  component "ContentProvider" as ContentProv
+}
+
+package "External Services" {
+  component "OpenStreetMap API" as OSM_API
+  component "Google Drive API" as GD_API
+  component "Dropbox API" as DB_API
+  component "SFTP Server" as SFTP_SRV
+  component "FTP Server" as FTP_SRV
+  component "OwnCloud Server" as OC_SRV
+  component "Email Server" as Email_SRV
+  component "Custom HTTP Endpoint" as HTTP_SRV
+}
+
+GPSProv --> GenLocList : location
+NetProv --> GenLocList : location
+PassProv --> GenLocList : location
+
+GenLocList --> GLS : GPS events
+AccelSens --> GLS : motion events
+
+GLS --> FLFactory : log location
+FLFactory --> GPXLog : create
+FLFactory --> KMLLog : create
+FLFactory --> CSVLog : create
+FLFactory --> GeoJSONLog : create
+FLFactory --> NMEALog : create
+
+GPXLog --> WM : formatted data
+KMLLog --> WM : formatted data
+CSVLog --> WM : formatted data
+GeoJSONLog --> WM : formatted data
+NMEALog --> WM : formatted data
+
+WM --> FSFactory : schedule upload
+FSFactory --> GDWrk : create
+FSFactory --> DBWrk : create
+FSFactory --> SFTPWrk : create
+FSFactory --> FTPWrk : create
+FSFactory --> OCWrk : create
+FSFactory --> EmailWrk : create
+FSFactory --> HTTPWrk : create
+FSFactory --> OSMWrk : create
+
+GDWrk --> GDMgr : delegate
+DBWrk --> DBMgr : delegate
+SFTPWrk --> SFTPMgr : delegate
+FTPWrk --> FTPMgr : delegate
+OCWrk --> OCMgr : delegate
+EmailWrk --> EmailMgr : delegate
+HTTPWrk --> HTTPMgr : delegate
+OSMWrk --> OSMMgr : delegate
+
+GDMgr --> OAuth2 : authenticate
+DBMgr --> OAuth2 : authenticate
+OSMMgr --> OAuth2 : authenticate
+SFTPMgr --> CredStore : credentials
+FTPMgr --> CredStore : credentials
+OCMgr --> CredStore : credentials
+EmailMgr --> CredStore : credentials
+HTTPMgr --> CredStore : headers
+
+GDMgr --> CertVal : validate
+DBMgr --> CertVal : validate
+SFTPMgr --> CertVal : validate
+FTPMgr --> CertVal : validate
+OCMgr --> CertVal : validate
+EmailMgr --> CertVal : validate
+HTTPMgr --> CertVal : validate
+
+GDMgr --> GD_API : upload
+DBMgr --> DB_API : upload
+OSMMgr --> OSM_API : upload
+SFTPMgr --> SFTP_SRV : upload
+FTPMgr --> FTP_SRV : upload
+OCMgr --> OC_SRV : upload
+EmailMgr --> Email_SRV : send
+HTTPMgr --> HTTP_SRV : POST
+
+PrefHelper --> SharedPref : read/write
+AppSettings --> PrefHelper : access
+GLS --> PrefHelper : config
+FSFactory --> PrefHelper : config
+WM --> PrefHelper : config
+MainAct --> PrefHelper : access
+PrefAct --> PrefHelper : access
+OAuth2 --> PrefHelper : store
+CredStore --> PrefHelper : store
+
+MainAct --> GLS : control
+PrefAct --> AppSettings : configure
+LocViews --> GLS : display
+
+GLS --> NotifMgr : notify
+GLS --> TaskerRcv : external commands
+ContentProv --> GLS : query data
+
+@enduml

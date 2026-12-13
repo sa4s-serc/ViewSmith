@@ -1,0 +1,93 @@
+{
+ "nodes": [
+  "User",
+  "bai-bff (HTTP API)",
+  "Event Bus (Kafka)",
+  "executor",
+  "Kubernetes Cluster",
+  "watcher",
+  "metrics-pusher (sidecar)",
+  "metrics-extractor"
+ ],
+ "entity_nodes": [
+  "User",
+  "bai-bff (HTTP API)",
+  "Event Bus (Kafka)",
+  "executor",
+  "Kubernetes Cluster",
+  "watcher",
+  "metrics-pusher (sidecar)",
+  "metrics-extractor"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Event Bus (Kafka)",
+   "bai-bff (HTTP API)"
+  ],
+  [
+   "Event Bus (Kafka)",
+   "executor"
+  ],
+  [
+   "Event Bus (Kafka)",
+   "metrics-extractor"
+  ],
+  [
+   "Kubernetes Cluster",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Kubernetes Cluster",
+   "metrics-pusher (sidecar)"
+  ],
+  [
+   "Kubernetes Cluster",
+   "watcher"
+  ],
+  [
+   "User",
+   "bai-bff (HTTP API)"
+  ],
+  [
+   "bai-bff (HTTP API)",
+   "Event Bus (Kafka)"
+  ],
+  [
+   "bai-bff (HTTP API)",
+   "User"
+  ],
+  [
+   "executor",
+   "Kubernetes Cluster"
+  ],
+  [
+   "metrics-extractor",
+   "Event Bus (Kafka)"
+  ],
+  [
+   "metrics-pusher (sidecar)",
+   "Event Bus (Kafka)"
+  ],
+  [
+   "watcher",
+   "Event Bus (Kafka)"
+  ],
+  [
+   "watcher",
+   "Kubernetes Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "bai-bff (HTTP API)": "bai-bff (HTTP API)",
+  "Event Bus (Kafka)": "Event Bus (Kafka)",
+  "executor": "executor",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "watcher": "watcher",
+  "metrics-pusher (sidecar)": "metrics-pusher (sidecar)",
+  "metrics-extractor": "metrics-extractor"
+ },
+ "notes": []
+}

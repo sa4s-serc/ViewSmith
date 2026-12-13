@@ -1,0 +1,26 @@
+{
+ "view_context": "Repository Name: Taymindis/fcgi-function; Concern: control_flow; Behavior: static; Granularity: low; Components Nature: functions, classes; Connectors Nature: control_flow; Architecture Scope: part; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "fastcgi_param FN_HANDLER call_function_a;",
+  "r2": "fastcgi_param FN_HANDLER call_function_b;",
+  "r3": "Nginx Server::Location Directive",
+  "r4": "Nginx Server::Location Directive #2",
+  "r5": "C/C++ Fcgi Function Executable Service",
+  "r6": "FFUNC call_function_a(ffunc_session_t * session) { ... } FFUNC call_function_b(ffunc_session_t * session) { ... }"
+ },
+ "generated_entities": {
+  "p1": "Web Server\\n(Nginx/Apache)",
+  "p2": "fcgiapp Library",
+  "p3": "User Application::Function Mapping\\nDefinitions",
+  "p4": "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)",
+  "p5": "User Application::User Main\\n(ffunc_main)",
+  "p6": "ffunc Framework::API Interface\\n(ffunc.h)",
+  "p7": "ffunc Framework::Configuration\\n(ffunc_config_t)",
+  "p8": "ffunc Framework::Function Mapper\\n(ffunc_init)",
+  "p9": "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+  "p10": "ffunc Framework::Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)",
+  "p11": "ffunc Framework::Request Handler\\n(handle_request)",
+  "p12": "ffunc Framework::Socket Handler\\n(hook_socket)",
+  "p13": "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)"
+ }
+}

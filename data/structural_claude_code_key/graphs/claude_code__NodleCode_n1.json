@@ -1,0 +1,255 @@
+{
+ "nodes": [
+  "Application Tier::Mobile Device",
+  "Application Tier::Mobile Device::Nodle Mobile App",
+  "Application Tier::Mobile Device::Nodle Mobile App::Beacon Detector",
+  "Application Tier::Mobile Device::Nodle Mobile App::Data Relay",
+  "Application Tier::Mobile Device::Nodle Mobile App::Location Services",
+  "Client Tools::Client Machine",
+  "Client Tools::Client Machine::getBeaconInformation.py",
+  "Data Tier (Cloud)::Nodle Cloud",
+  "Data Tier (Cloud)::Nodle Cloud::Authentication Service",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Beacon Attributes",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Fleet Information",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Location Data",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Storage Service",
+  "Data Tier (Cloud)::Nodle Cloud::REST API",
+  "Development Environment::Development PC",
+  "Development Environment::Development PC::Build Tools",
+  "Development Environment::Development PC::Keil uVision IDE",
+  "Development Environment::Development PC::SDK 6.0",
+  "Device Tier::Dialog DA14531 Dev Kit",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash::Beacon Data\\n(UUID, Major, Minor)",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::GPIO",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::SPI",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::UART",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::BLE Stack",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Configuration",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Peripheral Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Platform Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h",
+  "Device Tier::Nodle PCB Hardware",
+  "Device Tier::Nodle PCB Hardware::Bottom Copper Layer (GBL)",
+  "Device Tier::Nodle PCB Hardware::Mechanical Layers (GM1/13/15)",
+  "Device Tier::Nodle PCB Hardware::Solder Mask (GTS/GBS)",
+  "Device Tier::Nodle PCB Hardware::Top Copper Layer (GTL)",
+  "Manufacturing::PCB Manufacturing",
+  "Manufacturing::PCB Manufacturing::DRC Rules",
+  "Manufacturing::PCB Manufacturing::Gerber Files",
+  "Manufacturing::PCB Manufacturing::NC Drill Files",
+  "Application Tier",
+  "Client Tools",
+  "Data Tier (Cloud)",
+  "Development Environment",
+  "Device Tier",
+  "Manufacturing"
+ ],
+ "entity_nodes": [
+  "Application Tier::Mobile Device",
+  "Application Tier::Mobile Device::Nodle Mobile App",
+  "Application Tier::Mobile Device::Nodle Mobile App::Beacon Detector",
+  "Application Tier::Mobile Device::Nodle Mobile App::Data Relay",
+  "Application Tier::Mobile Device::Nodle Mobile App::Location Services",
+  "Client Tools::Client Machine",
+  "Client Tools::Client Machine::getBeaconInformation.py",
+  "Data Tier (Cloud)::Nodle Cloud",
+  "Data Tier (Cloud)::Nodle Cloud::Authentication Service",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Beacon Attributes",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Fleet Information",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Location Data",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Storage Service",
+  "Data Tier (Cloud)::Nodle Cloud::REST API",
+  "Development Environment::Development PC",
+  "Development Environment::Development PC::Build Tools",
+  "Development Environment::Development PC::Keil uVision IDE",
+  "Development Environment::Development PC::SDK 6.0",
+  "Device Tier::Dialog DA14531 Dev Kit",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash::Beacon Data\\n(UUID, Major, Minor)",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::GPIO",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::SPI",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::UART",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::BLE Stack",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Configuration",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Peripheral Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Platform Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h",
+  "Device Tier::Nodle PCB Hardware",
+  "Device Tier::Nodle PCB Hardware::Bottom Copper Layer (GBL)",
+  "Device Tier::Nodle PCB Hardware::Mechanical Layers (GM1/13/15)",
+  "Device Tier::Nodle PCB Hardware::Solder Mask (GTS/GBS)",
+  "Device Tier::Nodle PCB Hardware::Top Copper Layer (GTL)",
+  "Manufacturing::PCB Manufacturing",
+  "Manufacturing::PCB Manufacturing::DRC Rules",
+  "Manufacturing::PCB Manufacturing::Gerber Files",
+  "Manufacturing::PCB Manufacturing::NC Drill Files"
+ ],
+ "grouping_nodes": [
+  "Application Tier",
+  "Client Tools",
+  "Data Tier (Cloud)",
+  "Development Environment",
+  "Device Tier",
+  "Manufacturing"
+ ],
+ "edges": [
+  [
+   "Application Tier::Mobile Device::Nodle Mobile App::Beacon Detector",
+   "Application Tier::Mobile Device::Nodle Mobile App::Data Relay"
+  ],
+  [
+   "Application Tier::Mobile Device::Nodle Mobile App::Beacon Detector",
+   "Application Tier::Mobile Device::Nodle Mobile App::Location Services"
+  ],
+  [
+   "Application Tier::Mobile Device::Nodle Mobile App::Data Relay",
+   "Data Tier (Cloud)::Nodle Cloud::REST API"
+  ],
+  [
+   "Client Tools::Client Machine::getBeaconInformation.py",
+   "Data Tier (Cloud)::Nodle Cloud::Authentication Service"
+  ],
+  [
+   "Client Tools::Client Machine::getBeaconInformation.py",
+   "Data Tier (Cloud)::Nodle Cloud::REST API"
+  ],
+  [
+   "Data Tier (Cloud)::Nodle Cloud::Authentication Service",
+   "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Fleet Information"
+  ],
+  [
+   "Data Tier (Cloud)::Nodle Cloud::Beacon Storage Service",
+   "Data Tier (Cloud)::Nodle Cloud::Beacon Database"
+  ],
+  [
+   "Data Tier (Cloud)::Nodle Cloud::REST API",
+   "Data Tier (Cloud)::Nodle Cloud::Authentication Service"
+  ],
+  [
+   "Data Tier (Cloud)::Nodle Cloud::REST API",
+   "Data Tier (Cloud)::Nodle Cloud::Beacon Storage Service"
+  ],
+  [
+   "Development Environment::Development PC::Build Tools",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware"
+  ],
+  [
+   "Development Environment::Development PC::Keil uVision IDE",
+   "Development Environment::Development PC::SDK 6.0"
+  ],
+  [
+   "Development Environment::Development PC::SDK 6.0",
+   "Development Environment::Development PC::Build Tools"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit",
+   "Application Tier::Mobile Device::Nodle Mobile App"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::SPI",
+   "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware",
+   "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware",
+   "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware",
+   "Device Tier::Nodle PCB Hardware"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Configuration",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::BLE Stack"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Configuration",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Peripheral Drivers",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Platform Drivers"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::BLE Stack"
+  ],
+  [
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h",
+   "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Peripheral Drivers"
+  ],
+  [
+   "Manufacturing::PCB Manufacturing::DRC Rules",
+   "Manufacturing::PCB Manufacturing::Gerber Files"
+  ],
+  [
+   "Manufacturing::PCB Manufacturing::Gerber Files",
+   "Device Tier::Nodle PCB Hardware"
+  ],
+  [
+   "Manufacturing::PCB Manufacturing::NC Drill Files",
+   "Device Tier::Nodle PCB Hardware"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Tier::Mobile Device": "Mobile Device",
+  "Application Tier::Mobile Device::Nodle Mobile App": "Nodle Mobile App",
+  "Application Tier::Mobile Device::Nodle Mobile App::Beacon Detector": "Beacon Detector",
+  "Application Tier::Mobile Device::Nodle Mobile App::Data Relay": "Data Relay",
+  "Application Tier::Mobile Device::Nodle Mobile App::Location Services": "Location Services",
+  "Client Tools::Client Machine": "Client Machine",
+  "Client Tools::Client Machine::getBeaconInformation.py": "getBeaconInformation.py",
+  "Data Tier (Cloud)::Nodle Cloud": "Nodle Cloud",
+  "Data Tier (Cloud)::Nodle Cloud::Authentication Service": "Authentication Service",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database": "Beacon Database",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Beacon Attributes": "Beacon Attributes",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Fleet Information": "Fleet Information",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Database::Location Data": "Location Data",
+  "Data Tier (Cloud)::Nodle Cloud::Beacon Storage Service": "Beacon Storage Service",
+  "Data Tier (Cloud)::Nodle Cloud::REST API": "REST API",
+  "Development Environment::Development PC": "Development PC",
+  "Development Environment::Development PC::Build Tools": "Build Tools",
+  "Development Environment::Development PC::Keil uVision IDE": "Keil uVision IDE",
+  "Development Environment::Development PC::SDK 6.0": "SDK 6.0",
+  "Device Tier::Dialog DA14531 Dev Kit": "Dialog DA14531 Dev Kit",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash": "External SPI Flash",
+  "Device Tier::Dialog DA14531 Dev Kit::External SPI Flash::Beacon Data\\n(UUID, Major, Minor)": "Beacon Data\\n(UUID, Major, Minor)",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals": "Hardware Peripherals",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::GPIO": "GPIO",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::SPI": "SPI",
+  "Device Tier::Dialog DA14531 Dev Kit::Hardware Peripherals::UART": "UART",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware": "iBeacon Firmware",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::BLE Stack": "BLE Stack",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Configuration": "Configuration",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Peripheral Drivers": "Peripheral Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::Platform Drivers": "Platform Drivers",
+  "Device Tier::Dialog DA14531 Dev Kit::iBeacon Firmware::ibeacon.c/h": "ibeacon.c/h",
+  "Device Tier::Nodle PCB Hardware": "Nodle PCB Hardware",
+  "Device Tier::Nodle PCB Hardware::Bottom Copper Layer (GBL)": "Bottom Copper Layer (GBL)",
+  "Device Tier::Nodle PCB Hardware::Mechanical Layers (GM1/13/15)": "Mechanical Layers (GM1/13/15)",
+  "Device Tier::Nodle PCB Hardware::Solder Mask (GTS/GBS)": "Solder Mask (GTS/GBS)",
+  "Device Tier::Nodle PCB Hardware::Top Copper Layer (GTL)": "Top Copper Layer (GTL)",
+  "Manufacturing::PCB Manufacturing": "PCB Manufacturing",
+  "Manufacturing::PCB Manufacturing::DRC Rules": "DRC Rules",
+  "Manufacturing::PCB Manufacturing::Gerber Files": "Gerber Files",
+  "Manufacturing::PCB Manufacturing::NC Drill Files": "NC Drill Files",
+  "Application Tier": "Application Tier",
+  "Client Tools": "Client Tools",
+  "Data Tier (Cloud)": "Data Tier (Cloud)",
+  "Development Environment": "Development Environment",
+  "Device Tier": "Device Tier",
+  "Manufacturing": "Manufacturing"
+ },
+ "notes": []
+}

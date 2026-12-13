@@ -1,0 +1,34 @@
+{
+ "view_context": "Repository Name: alexprut/earth-defender; Concern: connectivity; Behavior: static; Granularity: high; Components Nature: servers, clients, network_components; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client (browser)",
+  "r2": "Client (browser) #2",
+  "r3": "Client (browser) #3",
+  "r4": "DNS",
+  "r5": "WebServer (game assets, html css, js, ...)",
+  "r6": "WebServer (game assets, html css, js, ...) #2",
+  "r7": "[unlabelled boundary]::Server Master (erlang)",
+  "r8": "[unlabelled boundary]::Server Slave (erlang)",
+  "r9": "[unlabelled boundary]::Server Slave (erlang) #2"
+ },
+ "generated_entities": {
+  "p1": "Client Layer::Game Engine",
+  "p2": "Client Layer::GameClient\\n(WebSocket)",
+  "p3": "Client Layer::GameDOMHandler",
+  "p4": "Client Layer::GameElements\\nFactory",
+  "p5": "Client Layer::Light Manager",
+  "p6": "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)",
+  "p7": "Client Layer::TextureLoader\\n(Singleton)",
+  "p8": "Distributed System::Erlang Cluster Mesh",
+  "p9": "Network Communication::WebSocket Protocol",
+  "p10": "Server Layer::Connection Handling::websocket_handler",
+  "p11": "Server Layer::Game Logic::local_rooms_state",
+  "p12": "Server Layer::Game Logic::player",
+  "p13": "Server Layer::Game Logic::room",
+  "p14": "Server Layer::Infrastructure & Utilities::monitor_mesh",
+  "p15": "Server Layer::Infrastructure & Utilities::slave_handler",
+  "p16": "Server Layer::Infrastructure & Utilities::utils",
+  "p17": "Server Layer::earth_defender_app",
+  "p18": "Server Layer::earth_defender_sup\\n(Supervisor)"
+ }
+}

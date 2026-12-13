@@ -1,0 +1,189 @@
+{
+ "nodes": [
+  "User/Developer",
+  "Data Source (Kaggle)",
+  "Training Script (train_model.py)",
+  "MLflow Tracking Server",
+  "MLflow Model Registry",
+  "Prefect Orchestrator",
+  "Batch Prediction Service",
+  "Database (MongoDB)",
+  "Evidently Monitoring Service",
+  "Prometheus",
+  "Grafana Dashboard",
+  "Docker Registry"
+ ],
+ "entity_nodes": [
+  "User/Developer",
+  "Data Source (Kaggle)",
+  "Training Script (train_model.py)",
+  "MLflow Tracking Server",
+  "MLflow Model Registry",
+  "Prefect Orchestrator",
+  "Batch Prediction Service",
+  "Database (MongoDB)",
+  "Evidently Monitoring Service",
+  "Prometheus",
+  "Grafana Dashboard",
+  "Docker Registry"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Batch Prediction Service",
+   "Batch Prediction Service"
+  ],
+  [
+   "Batch Prediction Service",
+   "Database (MongoDB)"
+  ],
+  [
+   "Batch Prediction Service",
+   "Evidently Monitoring Service"
+  ],
+  [
+   "Data Source (Kaggle)",
+   "Training Script (train_model.py)"
+  ],
+  [
+   "Database (MongoDB)",
+   "Batch Prediction Service"
+  ],
+  [
+   "Database (MongoDB)",
+   "Docker Registry"
+  ],
+  [
+   "Database (MongoDB)",
+   "Evidently Monitoring Service"
+  ],
+  [
+   "Database (MongoDB)",
+   "Training Script (train_model.py)"
+  ],
+  [
+   "Docker Registry",
+   "Database (MongoDB)"
+  ],
+  [
+   "Docker Registry",
+   "Docker Registry"
+  ],
+  [
+   "Evidently Monitoring Service",
+   "Database (MongoDB)"
+  ],
+  [
+   "Evidently Monitoring Service",
+   "Evidently Monitoring Service"
+  ],
+  [
+   "Evidently Monitoring Service",
+   "Prometheus"
+  ],
+  [
+   "Evidently Monitoring Service",
+   "User/Developer"
+  ],
+  [
+   "Grafana Dashboard",
+   "Evidently Monitoring Service"
+  ],
+  [
+   "Grafana Dashboard",
+   "Grafana Dashboard"
+  ],
+  [
+   "Grafana Dashboard",
+   "Prometheus"
+  ],
+  [
+   "Grafana Dashboard",
+   "User/Developer"
+  ],
+  [
+   "MLflow Model Registry",
+   "MLflow Model Registry"
+  ],
+  [
+   "MLflow Model Registry",
+   "Prefect Orchestrator"
+  ],
+  [
+   "MLflow Model Registry",
+   "Training Script (train_model.py)"
+  ],
+  [
+   "MLflow Tracking Server",
+   "Training Script (train_model.py)"
+  ],
+  [
+   "Prefect Orchestrator",
+   "Batch Prediction Service"
+  ],
+  [
+   "Prefect Orchestrator",
+   "MLflow Model Registry"
+  ],
+  [
+   "Prefect Orchestrator",
+   "Prefect Orchestrator"
+  ],
+  [
+   "Prometheus",
+   "Grafana Dashboard"
+  ],
+  [
+   "Prometheus",
+   "Prometheus"
+  ],
+  [
+   "Training Script (train_model.py)",
+   "Data Source (Kaggle)"
+  ],
+  [
+   "Training Script (train_model.py)",
+   "Database (MongoDB)"
+  ],
+  [
+   "Training Script (train_model.py)",
+   "MLflow Model Registry"
+  ],
+  [
+   "Training Script (train_model.py)",
+   "MLflow Tracking Server"
+  ],
+  [
+   "Training Script (train_model.py)",
+   "Training Script (train_model.py)"
+  ],
+  [
+   "User/Developer",
+   "Docker Registry"
+  ],
+  [
+   "User/Developer",
+   "Grafana Dashboard"
+  ],
+  [
+   "User/Developer",
+   "Training Script (train_model.py)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User/Developer": "User/Developer",
+  "Data Source (Kaggle)": "Data Source (Kaggle)",
+  "Training Script (train_model.py)": "Training Script (train_model.py)",
+  "MLflow Tracking Server": "MLflow Tracking Server",
+  "MLflow Model Registry": "MLflow Model Registry",
+  "Prefect Orchestrator": "Prefect Orchestrator",
+  "Batch Prediction Service": "Batch Prediction Service",
+  "Database (MongoDB)": "Database (MongoDB)",
+  "Evidently Monitoring Service": "Evidently Monitoring Service",
+  "Prometheus": "Prometheus",
+  "Grafana Dashboard": "Grafana Dashboard",
+  "Docker Registry": "Docker Registry"
+ },
+ "notes": []
+}

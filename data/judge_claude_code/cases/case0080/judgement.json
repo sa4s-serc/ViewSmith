@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are well named and grouped into labelled packages (Applications, cFE, OSAL, PSP, CI/CD Pipeline, Tools). However, the diagram is very large and dense, with many long crossing dashed edges to external cFE/OSAL interfaces, which hurts readability."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows the cFS Bundle workflow: CodeQL Analysis, Static Analysis and Format Check feeding the reusable workflows cFS Reuse and Submodules Reuse. The generated diagram merges CodeQL into Static Analysis and has Code Formatting, but omits cFS Reuse and Submodules Reuse and all of their connections. It also adds a large unrelated runtime architecture (cFE services, OSAL, PSP, operating systems, hardware, lab apps, tools)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "UML component notation is used uniformly. But the diagram is a layered flight-software runtime view, structurally and semantically misaligned with the ground truth's small CI workflow graph of bundle -> checks -> reuse workflows."
+  }
+}

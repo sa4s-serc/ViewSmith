@@ -1,0 +1,62 @@
+@startuml
+participant Client
+participant Express_Server
+participant Middleware_Pipeline
+participant Route_Handler
+participant Async_Operation
+participant Promise_Handler
+participant Response_Generator
+
+Client ->> Express_Server: HTTP Request (GET/POST/etc)
+activate Express_Server
+
+Express_Server ->> Middleware_Pipeline: Execute Middleware Chain
+activate Middleware_Pipeline
+
+Middleware_Pipeline ->> Middleware_Pipeline: body-parser\nParse Request Body
+Middleware_Pipeline ->> Middleware_Pipeline: Check Headers\nAuthentication
+Middleware_Pipeline -->> Express_Server: Call Next Middleware
+
+Express_Server ->> Route_Handler: Route Matched\nHandler Called
+activate Route_Handler
+
+Route_Handler ->> Route_Handler: Extract Query/Body Data
+Route_Handler ->> Async_Operation: Initiate Async Task\n(DB Query/File I/O/etc)
+activate Async_Operation
+
+Async_Operation ->> Promise_Handler: Create Promise Object
+activate Promise_Handler
+
+Promise_Handler -->> Async_Operation: Return Promise (Pending State)
+
+Async_Operation -->> Route_Handler: Promise Object
+deactivate Async_Operation
+
+Route_Handler ->> Promise_Handler: Attach .then() Handler\nfor Success Path
+Route_Handler ->> Promise_Handler: Attach .catch() Handler\nfor Error Path
+
+Promise_Handler ->> Promise_Handler: Async Operation Completes\n(Resolve/Reject)
+
+alt Promise Resolved
+    Promise_Handler -->> Route_Handler: .then() Callback Triggered\nwith Fulfilled Value
+else Promise Rejected
+    Promise_Handler -->> Route_Handler: .catch() Callback Triggered\nwith Error
+end
+
+deactivate Promise_Handler
+
+Route_Handler ->> Response_Generator: Format Response Data\n(JSON/HTML/etc)
+activate Response_Generator
+
+Response_Generator ->> Response_Generator: Set Status Code\nSet Headers
+Response_Generator -->> Route_Handler: Response Object Ready
+deactivate Response_Generator
+
+Route_Handler -->> Express_Server: Send Response
+deactivate Route_Handler
+
+Express_Server ->> Client: HTTP Response\n(Status + Headers + Body)
+deactivate Middleware_Pipeline
+deactivate Express_Server
+
+@enduml

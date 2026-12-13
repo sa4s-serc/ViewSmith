@@ -1,0 +1,60 @@
+@startuml
+
+package "Xen Performance Analysis System" {
+
+  package "Data Capture" {
+    component [xentrace] as xentrace
+    component [Trace_File] as trace_file
+  }
+
+  package "Core Processing Engine" {
+    component [Xentrace-analysis.c] as main_entry
+    component [Reader] as reader
+    component [Event] as event_comp
+    component [EventHandler] as event_handler
+    component [Trace.h] as trace_defs
+    component [list.h] as list_comp
+  }
+
+  package "Analysis Tools" {
+    component [cpu_time_sharing] as cpu_time
+    component [cpu_wait] as cpu_wait
+    component [xen_dom_time_sharing] as xen_dom
+    component [blk_io_queues] as blk_io
+    component [xen_stats] as xen_stats
+    component [trap] as trap
+    component [Common_Handlers] as common
+  }
+
+  ' Data capture and initialization
+  main_entry --> xentrace : spawns
+  main_entry --> reader : manages
+
+  ' Primary data flow: trace file reading and event parsing
+  xentrace --> trace_file : generates trace data
+  trace_file --> reader : provides events
+  reader --> event_comp : parses events
+  reader --> trace_defs : uses
+
+  ' Event storage and handling
+  event_comp --> trace_defs : references event IDs
+  event_comp --> list_comp : uses linked lists
+  reader --> list_comp : uses for buffering
+
+  ' Event handler registration and dispatch
+  reader --> event_handler : registers handlers
+  event_handler --> event_comp : retrieves events
+  event_handler --> list_comp : manages handler registry
+
+  ' Handler dispatch to analysis modules
+  event_handler --> cpu_time : dispatches events
+  event_handler --> cpu_wait : dispatches events
+  event_handler --> xen_dom : dispatches events
+  event_handler --> blk_io : dispatches events
+  event_handler --> xen_stats : dispatches events
+  event_handler --> trap : dispatches events
+  event_handler --> common : dispatches events
+
+}
+
+@enduml

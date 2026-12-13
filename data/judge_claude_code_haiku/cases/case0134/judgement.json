@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A clear top-down pipeline with named layers, descriptive component names, labelled edges and helpful notes. Only the long dashed note connector to the frontend is slightly distracting."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Twitter streaming, Tweet Collector, Kafka, Flink (parse/filter/transform), Elasticsearch, the Spring Boot REST API and the Angular frontend are all present with correct flows. Missing are Kibana with its geographical heat map and the Kubernetes boundary as a visual element (Kubernetes is mentioned only in notes)."
+  },
+  "Consistency": {
+    "rating": "Meets Expectations",
+    "justification": "Uniform component, package and note notation. The data flow and structure closely match the ground truth (Twitter -> collector -> Kafka -> Flink -> Elasticsearch <-> REST API <-> Angular)."
+  }
+}

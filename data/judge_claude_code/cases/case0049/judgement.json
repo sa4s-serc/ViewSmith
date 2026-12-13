@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Dozens of long, crossing connectors loop around and through packages, with overlapping labels ('wraps', 'tests', 'documents depends on'), some edges unlabelled, and arrows running off to the right margin. The diagram is very hard to read despite reasonably named components."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Some ground truth blocks appear (applications, DSP blocks such as sequence gate, correlation and error correction, pycorrsounder, GNU Radio). Missing are the layered stack with the Operating System layer (SDR driver, Python library, clock), the SDR hardware devices, the multiple processing units, and several DSP blocks (normalization, channel characterization, meta information). Many extras are added (build, docs, testing, SWIG)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Component and package notation is uniform, but solid, dashed and red dashed connectors are mixed without a clear convention. The ground truth is a clean layered stack per processing unit, which the generated dependency graph only loosely reflects."
+  }
+}

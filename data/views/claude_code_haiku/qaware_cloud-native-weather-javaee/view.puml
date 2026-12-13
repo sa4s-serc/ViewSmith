@@ -1,0 +1,64 @@
+@startuml cloud-native-weather-javaee-components
+
+package "PayaraMicroWeather Application" {
+    
+    component "REST API Layer" {
+        component "PayaraMicroWeatherResource" as apiResource
+        interface "HTTP /api/weather" as weatherAPI
+    }
+    
+    component "Service Layer" {
+        component "PayaraMicroWeatherService" as weatherService
+    }
+    
+    component "Data Access Layer" {
+        component "PayaraMicroWeatherRepository" as repository
+        component "PayaraMicroWeather" as entity
+    }
+    
+    component "External API Integration" {
+        component "OpenWeatherMapConnector" as connector
+        interface "OpenWeatherMap Client" as owmClient
+    }
+    
+    component "Health Monitoring" {
+        component "PayaraMicroWeatherLivenessCheck" as liveness
+        component "PayaraMicroWeatherReadinessCheck" as readiness
+        interface "/health/live" as liveEndpoint
+        interface "/health/ready" as readyEndpoint
+    }
+    
+    component "Configuration Management" {
+        component "MicroProfile Config" as mpConfig
+        component "Environment Variables" as envVars
+    }
+    
+    component "Metrics" {
+        interface "/metrics" as metricsEndpoint
+    }
+}
+
+database "PostgreSQL Database" as postgres
+
+cloud "OpenWeatherMap API" as owmapi
+
+weatherAPI -down- apiResource
+apiResource -down-> weatherService : uses
+weatherService -down-> repository : queries
+weatherService -right-> connector : calls
+repository -down-> entity : manages
+repository -down-> postgres : JDBC
+connector -down-> owmClient : implements
+owmClient -right-> owmapi : HTTP calls
+
+liveness -.-> postgres : checks
+readiness -.-> postgres : checks
+liveEndpoint -up- liveness
+readyEndpoint -up- readiness
+
+mpConfig -left-> envVars : reads
+connector -.-> mpConfig : uses configuration
+apiResource -.-> mpConfig : uses configuration
+metricsEndpoint -.> postgres : observes
+
+@enduml

@@ -1,0 +1,34 @@
+{
+ "view_context": "Repository Name: onprem/foundry; Concern: general; Behavior: static; Granularity: high; Components Nature: sub-systems; Connectors Nature: dependencies; Architecture Scope: part; Architectural Styles: NA; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Object Storage (S3, GCS, etc.)",
+  "r2": "Foundry::Store",
+  "r3": "Foundry::Furnace",
+  "r4": "Foundry::Gateway",
+  "r5": "AUR"
+ },
+ "generated_entities": {
+  "p1": "Builder System::Builder Interface",
+  "p2": "Builder System::BuilderWithMetrics",
+  "p3": "Builder System::MakepkgBuilder",
+  "p4": "Builder System::NoOpBuilder",
+  "p5": "Client Layer::gRPC Clients",
+  "p6": "External Systems::Arch Build System\\n(makepkg)",
+  "p7": "External Systems::Arch User Repository\\n(AUR)",
+  "p8": "External Systems::Object Storage\\n(Bucket)",
+  "p9": "Foundry Application::Configuration",
+  "p10": "Foundry Application::Logging",
+  "p11": "Foundry Application::Main Application",
+  "p12": "Furnace Core::Build Queue\\n(Channel)",
+  "p13": "Furnace Core::Build Scheduler",
+  "p14": "Furnace Core::Furnace Service",
+  "p15": "Furnace Core::Package Map\\n(pkgMap)",
+  "p16": "Furnace Core::Worker Pool",
+  "p17": "Monitoring & Health::Health Checks",
+  "p18": "Monitoring & Health::Internal HTTP Server",
+  "p19": "Monitoring & Health::Prometheus Metrics",
+  "p20": "Monitoring & Health::pprof Profiling",
+  "p21": "gRPC Interface::Furnace Proto\\n(furnacepb)",
+  "p22": "gRPC Interface::gRPC Server"
+ }
+}

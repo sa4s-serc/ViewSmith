@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icons and group labels are clear, but some edge labels float away from their arrows (e.g. 'manage SageMaker lifecycle', 'execute on'), edges overlap, and the purpose of several pods is not obvious from the layout."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Ground truth shows Client, SageMaker, ECS and S3 with the fit call, input download, run image/copy/exec python, upload outputs and output retrieval. The generated diagram has only an sm-executor (SageMaker) node and lacks Client, ECS, S3 and all those interactions, while adding many unrelated components (Terraform, Kafka, Grafana, CodePipeline, multiple pods)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icon styling is internally consistent, but the diagram is a broad system deployment overview rather than the ground truth's SageMaker training sequence, so it is structurally and semantically misaligned."
+  }
+}

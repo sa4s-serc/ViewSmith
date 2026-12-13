@@ -1,0 +1,123 @@
+{
+ "nodes": [
+  "Web Server\\n(Nginx/Apache)",
+  "fcgiapp Library",
+  "User Application::Function Mapping\\nDefinitions",
+  "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)",
+  "User Application::User Main\\n(ffunc_main)",
+  "ffunc Framework::API Interface\\n(ffunc.h)",
+  "ffunc Framework::Configuration\\n(ffunc_config_t)",
+  "ffunc Framework::Function Mapper\\n(ffunc_init)",
+  "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+  "ffunc Framework::Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)",
+  "ffunc Framework::Request Handler\\n(handle_request)",
+  "ffunc Framework::Socket Handler\\n(hook_socket)",
+  "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)",
+  "User Application",
+  "ffunc Framework"
+ ],
+ "entity_nodes": [
+  "Web Server\\n(Nginx/Apache)",
+  "fcgiapp Library",
+  "User Application::Function Mapping\\nDefinitions",
+  "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)",
+  "User Application::User Main\\n(ffunc_main)",
+  "ffunc Framework::API Interface\\n(ffunc.h)",
+  "ffunc Framework::Configuration\\n(ffunc_config_t)",
+  "ffunc Framework::Function Mapper\\n(ffunc_init)",
+  "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+  "ffunc Framework::Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)",
+  "ffunc Framework::Request Handler\\n(handle_request)",
+  "ffunc Framework::Socket Handler\\n(hook_socket)",
+  "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)"
+ ],
+ "grouping_nodes": [
+  "User Application",
+  "ffunc Framework"
+ ],
+ "edges": [
+  [
+   "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)",
+   "ffunc Framework::Request Handler\\n(handle_request)"
+  ],
+  [
+   "User Application::User Main\\n(ffunc_main)",
+   "User Application::Function Mapping\\nDefinitions"
+  ],
+  [
+   "User Application::User Main\\n(ffunc_main)",
+   "ffunc Framework::Configuration\\n(ffunc_config_t)"
+  ],
+  [
+   "Web Server\\n(Nginx/Apache)",
+   "fcgiapp Library"
+  ],
+  [
+   "fcgiapp Library",
+   "Web Server\\n(Nginx/Apache)"
+  ],
+  [
+   "fcgiapp Library",
+   "ffunc Framework::Socket Handler\\n(hook_socket)"
+  ],
+  [
+   "ffunc Framework::Function Mapper\\n(ffunc_init)",
+   "User Application::Function Mapping\\nDefinitions"
+  ],
+  [
+   "ffunc Framework::Function Mapper\\n(ffunc_init)",
+   "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)"
+  ],
+  [
+   "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+   "User Application::User Main\\n(ffunc_main)"
+  ],
+  [
+   "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+   "ffunc Framework::Function Mapper\\n(ffunc_init)"
+  ],
+  [
+   "ffunc Framework::Main Entry Point\\n(ffunc.c::main)",
+   "ffunc Framework::Socket Handler\\n(hook_socket)"
+  ],
+  [
+   "ffunc Framework::Request Handler\\n(handle_request)",
+   "fcgiapp Library"
+  ],
+  [
+   "ffunc Framework::Request Handler\\n(handle_request)",
+   "ffunc Framework::Function Mapper\\n(ffunc_init)"
+  ],
+  [
+   "ffunc Framework::Request Handler\\n(handle_request)",
+   "ffunc Framework::Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)"
+  ],
+  [
+   "ffunc Framework::Socket Handler\\n(hook_socket)",
+   "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)"
+  ],
+  [
+   "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)",
+   "ffunc Framework::Request Handler\\n(handle_request)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Web Server\\n(Nginx/Apache)": "Web Server\\n(Nginx/Apache)",
+  "fcgiapp Library": "fcgiapp Library",
+  "User Application::Function Mapping\\nDefinitions": "Function Mapping\\nDefinitions",
+  "User Application::Handler Functions\\n(getProfile, postProfile,\\npostError)": "Handler Functions\\n(getProfile, postProfile,\\npostError)",
+  "User Application::User Main\\n(ffunc_main)": "User Main\\n(ffunc_main)",
+  "ffunc Framework::API Interface\\n(ffunc.h)": "API Interface\\n(ffunc.h)",
+  "ffunc Framework::Configuration\\n(ffunc_config_t)": "Configuration\\n(ffunc_config_t)",
+  "ffunc Framework::Function Mapper\\n(ffunc_init)": "Function Mapper\\n(ffunc_init)",
+  "ffunc Framework::Main Entry Point\\n(ffunc.c::main)": "main)",
+  "ffunc Framework::Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)": "Memory Pool Manager\\n(ffunc_create_pool,\\nffunc_destroy_pool)",
+  "ffunc Framework::Request Handler\\n(handle_request)": "Request Handler\\n(handle_request)",
+  "ffunc Framework::Socket Handler\\n(hook_socket)": "Socket Handler\\n(hook_socket)",
+  "ffunc Framework::Thread Pool Manager\\n(ffunc_thread_worker)": "Thread Pool Manager\\n(ffunc_thread_worker)",
+  "User Application": "User Application",
+  "ffunc Framework": "ffunc Framework"
+ },
+ "notes": []
+}

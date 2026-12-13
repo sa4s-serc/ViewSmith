@@ -1,0 +1,41 @@
+@startuml
+skinparam componentStyle uml
+title NodleCode_n1 - Deployment Architecture
+
+package "DA14531_Embedded_Device" {
+    component [iBeacon Firmware] as IB_FW
+    component [BLE Stack] as BLE
+    component [GPIO Driver] as GPIO
+    component [UART Driver] as UART
+    component [SPI Driver] as SPI
+    component [Memory Manager] as MEM
+}
+
+package "External_Hardware" {
+    database [SPI Flash Memory] as FLASH
+    component [PCB Module] as PCB
+}
+
+package "Mobile_Client_Deployment" {
+    component [Nodle Mobile App] as MOBILE
+}
+
+package "Nodle_Cloud_Infrastructure" {
+    component [REST API Gateway] as API
+    component [Cloud Backend Service] as BACKEND
+    database [Beacon Data Repository] as DB
+}
+
+IB_FW --> BLE : uses
+IB_FW --> GPIO : uses
+IB_FW --> UART : uses
+IB_FW --> SPI : uses
+IB_FW --> MEM : uses
+SPI --> FLASH : communicates via SPI
+FLASH --> PCB : mounted on
+MOBILE --> API : HTTP/REST calls
+API --> BACKEND : internal routing
+BACKEND --> DB : persists beacon data
+BACKEND -.-> FLASH : reads configuration
+
+@enduml

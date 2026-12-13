@@ -1,0 +1,123 @@
+{
+ "nodes": [
+  "Application Logic Layer::FSM\\nController",
+  "Application Logic Layer::Inverse\\nKinematics",
+  "Application Logic Layer::OCR\\nPipeline",
+  "Application Logic Layer::Robot\\nControl",
+  "Cloud Services Layer::Speech-to-Text\\nService",
+  "I/O & Configuration Layer::Audio\\nRecorder",
+  "I/O & Configuration Layer::Simulation\\nConstants",
+  "Presentation Layer::Unity\\nEnvironment",
+  "Presentation Layer::Web\\nInterface",
+  "Simulation/Physics Layer::CoppeliaSim\\nSimulation",
+  "Application Logic Layer",
+  "Cloud Services Layer",
+  "I/O & Configuration Layer",
+  "Presentation Layer",
+  "Simulation/Physics Layer"
+ ],
+ "entity_nodes": [
+  "Application Logic Layer::FSM\\nController",
+  "Application Logic Layer::Inverse\\nKinematics",
+  "Application Logic Layer::OCR\\nPipeline",
+  "Application Logic Layer::Robot\\nControl",
+  "Cloud Services Layer::Speech-to-Text\\nService",
+  "I/O & Configuration Layer::Audio\\nRecorder",
+  "I/O & Configuration Layer::Simulation\\nConstants",
+  "Presentation Layer::Unity\\nEnvironment",
+  "Presentation Layer::Web\\nInterface",
+  "Simulation/Physics Layer::CoppeliaSim\\nSimulation"
+ ],
+ "grouping_nodes": [
+  "Application Logic Layer",
+  "Cloud Services Layer",
+  "I/O & Configuration Layer",
+  "Presentation Layer",
+  "Simulation/Physics Layer"
+ ],
+ "edges": [
+  [
+   "Application Logic Layer::FSM\\nController",
+   "Application Logic Layer::Robot\\nControl"
+  ],
+  [
+   "Application Logic Layer::Inverse\\nKinematics",
+   "Simulation/Physics Layer::CoppeliaSim\\nSimulation"
+  ],
+  [
+   "Application Logic Layer::OCR\\nPipeline",
+   "Application Logic Layer::Robot\\nControl"
+  ],
+  [
+   "Application Logic Layer::Robot\\nControl",
+   "Application Logic Layer::FSM\\nController"
+  ],
+  [
+   "Application Logic Layer::Robot\\nControl",
+   "Application Logic Layer::Inverse\\nKinematics"
+  ],
+  [
+   "Application Logic Layer::Robot\\nControl",
+   "I/O & Configuration Layer::Simulation\\nConstants"
+  ],
+  [
+   "Application Logic Layer::Robot\\nControl",
+   "Simulation/Physics Layer::CoppeliaSim\\nSimulation"
+  ],
+  [
+   "Cloud Services Layer::Speech-to-Text\\nService",
+   "Application Logic Layer::Robot\\nControl"
+  ],
+  [
+   "I/O & Configuration Layer::Audio\\nRecorder",
+   "Presentation Layer::Web\\nInterface"
+  ],
+  [
+   "Presentation Layer::Unity\\nEnvironment",
+   "Application Logic Layer::Robot\\nControl"
+  ],
+  [
+   "Presentation Layer::Unity\\nEnvironment",
+   "Simulation/Physics Layer::CoppeliaSim\\nSimulation"
+  ],
+  [
+   "Presentation Layer::Web\\nInterface",
+   "Application Logic Layer::Robot\\nControl"
+  ],
+  [
+   "Presentation Layer::Web\\nInterface",
+   "Cloud Services Layer::Speech-to-Text\\nService"
+  ],
+  [
+   "Presentation Layer::Web\\nInterface",
+   "I/O & Configuration Layer::Audio\\nRecorder"
+  ],
+  [
+   "Simulation/Physics Layer::CoppeliaSim\\nSimulation",
+   "Application Logic Layer::OCR\\nPipeline"
+  ],
+  [
+   "Simulation/Physics Layer::CoppeliaSim\\nSimulation",
+   "Application Logic Layer::Robot\\nControl"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Logic Layer::FSM\\nController": "FSM\\nController",
+  "Application Logic Layer::Inverse\\nKinematics": "Inverse\\nKinematics",
+  "Application Logic Layer::OCR\\nPipeline": "OCR\\nPipeline",
+  "Application Logic Layer::Robot\\nControl": "Robot\\nControl",
+  "Cloud Services Layer::Speech-to-Text\\nService": "Speech-to-Text\\nService",
+  "I/O & Configuration Layer::Audio\\nRecorder": "Audio\\nRecorder",
+  "I/O & Configuration Layer::Simulation\\nConstants": "Simulation\\nConstants",
+  "Presentation Layer::Unity\\nEnvironment": "Unity\\nEnvironment",
+  "Presentation Layer::Web\\nInterface": "Web\\nInterface",
+  "Simulation/Physics Layer::CoppeliaSim\\nSimulation": "CoppeliaSim\\nSimulation",
+  "Application Logic Layer": "Application Logic Layer",
+  "Cloud Services Layer": "Cloud Services Layer",
+  "I/O & Configuration Layer": "I/O & Configuration Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Simulation/Physics Layer": "Simulation/Physics Layer"
+ },
+ "notes": []
+}

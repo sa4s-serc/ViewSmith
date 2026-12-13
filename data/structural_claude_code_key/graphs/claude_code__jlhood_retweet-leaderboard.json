@@ -1,0 +1,146 @@
+{
+ "nodes": [
+  "Twitter User",
+  "Twitter Event Source (aws-serverless-twitter-event-source)",
+  "TweetProcessorHandler (Lambda)",
+  "TweetProcessor",
+  "Tweet",
+  "RetweetCountComparator",
+  "Leaderboard",
+  "DynamoDB (Leaderboard Table)",
+  "API Gateway",
+  "GetLeaderboardHandler (Lambda)",
+  "Web Browser (UI)"
+ ],
+ "entity_nodes": [
+  "Twitter User",
+  "Twitter Event Source (aws-serverless-twitter-event-source)",
+  "TweetProcessorHandler (Lambda)",
+  "TweetProcessor",
+  "Tweet",
+  "RetweetCountComparator",
+  "Leaderboard",
+  "DynamoDB (Leaderboard Table)",
+  "API Gateway",
+  "GetLeaderboardHandler (Lambda)",
+  "Web Browser (UI)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "GetLeaderboardHandler (Lambda)"
+  ],
+  [
+   "API Gateway",
+   "Web Browser (UI)"
+  ],
+  [
+   "DynamoDB (Leaderboard Table)",
+   "Leaderboard"
+  ],
+  [
+   "GetLeaderboardHandler (Lambda)",
+   "API Gateway"
+  ],
+  [
+   "GetLeaderboardHandler (Lambda)",
+   "GetLeaderboardHandler (Lambda)"
+  ],
+  [
+   "GetLeaderboardHandler (Lambda)",
+   "Leaderboard"
+  ],
+  [
+   "Leaderboard",
+   "DynamoDB (Leaderboard Table)"
+  ],
+  [
+   "Leaderboard",
+   "GetLeaderboardHandler (Lambda)"
+  ],
+  [
+   "Leaderboard",
+   "Leaderboard"
+  ],
+  [
+   "Leaderboard",
+   "RetweetCountComparator"
+  ],
+  [
+   "Leaderboard",
+   "TweetProcessor"
+  ],
+  [
+   "RetweetCountComparator",
+   "Leaderboard"
+  ],
+  [
+   "RetweetCountComparator",
+   "RetweetCountComparator"
+  ],
+  [
+   "Tweet",
+   "Tweet"
+  ],
+  [
+   "Tweet",
+   "TweetProcessor"
+  ],
+  [
+   "TweetProcessor",
+   "Leaderboard"
+  ],
+  [
+   "TweetProcessor",
+   "Tweet"
+  ],
+  [
+   "TweetProcessor",
+   "TweetProcessor"
+  ],
+  [
+   "TweetProcessor",
+   "TweetProcessorHandler (Lambda)"
+  ],
+  [
+   "TweetProcessorHandler (Lambda)",
+   "TweetProcessor"
+  ],
+  [
+   "TweetProcessorHandler (Lambda)",
+   "Twitter Event Source (aws-serverless-twitter-event-source)"
+  ],
+  [
+   "Twitter Event Source (aws-serverless-twitter-event-source)",
+   "TweetProcessorHandler (Lambda)"
+  ],
+  [
+   "Twitter User",
+   "Twitter Event Source (aws-serverless-twitter-event-source)"
+  ],
+  [
+   "Web Browser (UI)",
+   "API Gateway"
+  ],
+  [
+   "Web Browser (UI)",
+   "Web Browser (UI)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Twitter User": "Twitter User",
+  "Twitter Event Source (aws-serverless-twitter-event-source)": "Twitter Event Source (aws-serverless-twitter-event-source)",
+  "TweetProcessorHandler (Lambda)": "TweetProcessorHandler (Lambda)",
+  "TweetProcessor": "TweetProcessor",
+  "Tweet": "Tweet",
+  "RetweetCountComparator": "RetweetCountComparator",
+  "Leaderboard": "Leaderboard",
+  "DynamoDB (Leaderboard Table)": "DynamoDB (Leaderboard Table)",
+  "API Gateway": "API Gateway",
+  "GetLeaderboardHandler (Lambda)": "GetLeaderboardHandler (Lambda)",
+  "Web Browser (UI)": "Web Browser (UI)"
+ },
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The generated diagram is clean and readable with descriptive labels (e.g., 'Transpiler (typewriter)', 'Stream Library (rivulet)'), but it reduces the system to a hub with four generic 'uses' edges, conveying little about how the parts relate."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Many ground-truth elements are missing: TypeScript Interface, User Application, Generated Application, Platform-Specific Drivers, Platform Libraries, and the TypeScript/C/PIO groupings. Relations such as 'provided by', 'configured by', 'implements', 'consumes' are absent, and the AmnisIO Configurator is recast as a CLI."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform, but the structure diverges from the ground truth: internal components (Gyrus, Rivulet, PlatformIO, TypeWriter) are placed under 'External Services' and arrows point from the hub outward, the reverse of the ground truth's 'provided by' dependencies into the Configurator."
+  }
+}

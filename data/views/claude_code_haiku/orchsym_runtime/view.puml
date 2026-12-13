@@ -1,0 +1,100 @@
+@startuml
+!theme plain
+
+package "Orchsym Runtime - Core Dataflow Engine" {
+    component [FlowController] as FC
+    component [ProcessScheduler] as PS
+    component [ProcessSession] as PSESS
+    component [FlowFile] as FF
+    component [Connection] as CONN
+}
+
+package "Flow Management" {
+    component [Process Groups] as PG
+    component [StandardFlowService] as SFS
+    component [FlowSynchronizer] as FSY
+    component [FlowFileQueue] as FFQ
+}
+
+package "Data Persistence & State" {
+    component [FlowFile Repository] as FFR
+    component [Content Repository] as CR
+    component [Provenance Repository] as PR
+    component [StateManagerProvider] as SMP
+}
+
+package "Services & Configuration" {
+    component [ControllerServiceProvider] as CSP
+    component [SSLContextService] as SSL
+}
+
+package "REST API & Communication" {
+    component [REST API] as API
+    component [DTOs/Entities] as DTO
+    component [Site-to-Site] as S2S
+}
+
+package "Security & Authorization" {
+    component [Login Identity Provider] as LIP
+    component [Authorizer] as AUTH
+    component [KeyStore/TrustStore] as KTS
+}
+
+package "Clustering & Coordination" {
+    component [ClusterCoordinator] as CC
+    component [Heartbeat Mechanism] as HB
+    component [ZooKeeper] as ZK
+}
+
+package "User Interface" {
+    component [Web UI] as WUI
+    component [AngularJS/jQuery] as UI_FW
+}
+
+package "Extensibility & Integration" {
+    component [NAR Bundles] as NAR
+    component [Custom Processors] as CP
+    component [External Integrations] as EXT
+}
+
+package "Orchsym Customizations" {
+    component [Branding Extension] as BE
+    component [Usage Data Collection] as UDC
+}
+
+FC --> PS : manages execution
+FC --> PSESS : provides context
+FC --> PG : coordinates
+FC --> FFQ : manages queue
+PS --> PSESS : schedules
+PSESS --> FF : operates on
+FF --> CONN : flows through
+CONN --> FFQ : queues data
+SFS --> PG : manages
+SFS --> FFR : persists config
+FSY --> SFS : synchronizes
+FFQ --> FFR : stores references
+FFR --> CR : references content
+FFR --> PR : logs lineage
+CSP --> SFS : provides services
+SMP --> FFR : manages state
+API --> DTO : transfers data
+API --> SFS : controls flow
+API --> WUI : serves
+S2S --> CONN : transfers data
+LIP --> AUTH : authenticates
+AUTH --> API : authorizes access
+KTS --> SSL : secures
+S2S --> SSL : uses
+CC --> ZK : elects via
+HB --> CC : updates state
+HB --> SFS : synchronizes
+WUI --> UI_FW : built with
+WUI --> API : communicates
+NAR --> CP : contains
+CP --> PSESS : executes in
+EXT --> CP : integrates via
+BE --> FC : customizes
+UDC --> SFS : monitors
+
+@enduml

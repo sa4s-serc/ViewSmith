@@ -1,0 +1,300 @@
+{
+ "nodes": [
+  "Application Platforms::Active\\nDirectory",
+  "Application Platforms::Docker\\nSwarm",
+  "Application Platforms::Ethereum\\nBlockchain",
+  "Application Platforms::Hadoop\\nCluster",
+  "Application Platforms::Mesos +\\nMarathon",
+  "Application Platforms::RDS\\nFarm",
+  "Application Platforms::SQL Server\\nHA",
+  "Application Platforms::Service\\nFabric",
+  "Compute Resources::Storage\\nResources",
+  "Compute Resources::VM\\nExtensions",
+  "Compute Resources::Virtual\\nMachines",
+  "Deployment Orchestration::ARM Templates",
+  "Deployment Orchestration::Config Files\\n(YAML, XML)",
+  "Deployment Orchestration::Parameter\\nConfiguration",
+  "Deployment Orchestration::PowerShell\\nAutomation",
+  "Deployment Orchestration::Shell Script\\nAutomation",
+  "Deployment Targets::Azure Stack\\n(On-Premises)",
+  "Deployment Targets::Public Azure\\n(Cloud)",
+  "Network & Connectivity::Load\\nBalancers",
+  "Network & Connectivity::Subnets &\\nRouting",
+  "Network & Connectivity::VPN\\nConnections",
+  "Network & Connectivity::Virtual\\nNetworks",
+  "Quality Assurance::Performance\\nTesting",
+  "Quality Assurance::Validation\\nScripts",
+  "Security & Secrets Management::Azure\\nKey Vault",
+  "Security & Secrets Management::Certificate\\nManagement",
+  "Security & Secrets Management::NSG\\nPolicies",
+  "Application Platforms",
+  "Compute Resources",
+  "Deployment Orchestration",
+  "Deployment Targets",
+  "Network & Connectivity",
+  "Quality Assurance",
+  "Security & Secrets Management"
+ ],
+ "entity_nodes": [
+  "Application Platforms::Active\\nDirectory",
+  "Application Platforms::Docker\\nSwarm",
+  "Application Platforms::Ethereum\\nBlockchain",
+  "Application Platforms::Hadoop\\nCluster",
+  "Application Platforms::Mesos +\\nMarathon",
+  "Application Platforms::RDS\\nFarm",
+  "Application Platforms::SQL Server\\nHA",
+  "Application Platforms::Service\\nFabric",
+  "Compute Resources::Storage\\nResources",
+  "Compute Resources::VM\\nExtensions",
+  "Compute Resources::Virtual\\nMachines",
+  "Deployment Orchestration::ARM Templates",
+  "Deployment Orchestration::Config Files\\n(YAML, XML)",
+  "Deployment Orchestration::Parameter\\nConfiguration",
+  "Deployment Orchestration::PowerShell\\nAutomation",
+  "Deployment Orchestration::Shell Script\\nAutomation",
+  "Deployment Targets::Azure Stack\\n(On-Premises)",
+  "Deployment Targets::Public Azure\\n(Cloud)",
+  "Network & Connectivity::Load\\nBalancers",
+  "Network & Connectivity::Subnets &\\nRouting",
+  "Network & Connectivity::VPN\\nConnections",
+  "Network & Connectivity::Virtual\\nNetworks",
+  "Quality Assurance::Performance\\nTesting",
+  "Quality Assurance::Validation\\nScripts",
+  "Security & Secrets Management::Azure\\nKey Vault",
+  "Security & Secrets Management::Certificate\\nManagement",
+  "Security & Secrets Management::NSG\\nPolicies"
+ ],
+ "grouping_nodes": [
+  "Application Platforms",
+  "Compute Resources",
+  "Deployment Orchestration",
+  "Deployment Targets",
+  "Network & Connectivity",
+  "Quality Assurance",
+  "Security & Secrets Management"
+ ],
+ "edges": [
+  [
+   "Application Platforms::Ethereum\\nBlockchain",
+   "Network & Connectivity::VPN\\nConnections"
+  ],
+  [
+   "Compute Resources::Storage\\nResources",
+   "Compute Resources::Virtual\\nMachines"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Active\\nDirectory"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Docker\\nSwarm"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Ethereum\\nBlockchain"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Hadoop\\nCluster"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Mesos +\\nMarathon"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::RDS\\nFarm"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::SQL Server\\nHA"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Application Platforms::Service\\nFabric"
+  ],
+  [
+   "Compute Resources::Virtual\\nMachines",
+   "Compute Resources::VM\\nExtensions"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Compute Resources::Storage\\nResources"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Compute Resources::Virtual\\nMachines"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Deployment Orchestration::Parameter\\nConfiguration"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Deployment Orchestration::PowerShell\\nAutomation"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Deployment Orchestration::Shell Script\\nAutomation"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Deployment Targets::Azure Stack\\n(On-Premises)"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Deployment Targets::Public Azure\\n(Cloud)"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Network & Connectivity::Load\\nBalancers"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Network & Connectivity::Subnets &\\nRouting"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Network & Connectivity::VPN\\nConnections"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Network & Connectivity::Virtual\\nNetworks"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Security & Secrets Management::Azure\\nKey Vault"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Security & Secrets Management::Certificate\\nManagement"
+  ],
+  [
+   "Deployment Orchestration::ARM Templates",
+   "Security & Secrets Management::NSG\\nPolicies"
+  ],
+  [
+   "Deployment Orchestration::Config Files\\n(YAML, XML)",
+   "Application Platforms::Docker\\nSwarm"
+  ],
+  [
+   "Deployment Orchestration::Config Files\\n(YAML, XML)",
+   "Application Platforms::Ethereum\\nBlockchain"
+  ],
+  [
+   "Deployment Orchestration::Config Files\\n(YAML, XML)",
+   "Application Platforms::Hadoop\\nCluster"
+  ],
+  [
+   "Deployment Orchestration::Parameter\\nConfiguration",
+   "Deployment Orchestration::PowerShell\\nAutomation"
+  ],
+  [
+   "Deployment Orchestration::Parameter\\nConfiguration",
+   "Deployment Orchestration::Shell Script\\nAutomation"
+  ],
+  [
+   "Deployment Orchestration::PowerShell\\nAutomation",
+   "Compute Resources::VM\\nExtensions"
+  ],
+  [
+   "Deployment Orchestration::PowerShell\\nAutomation",
+   "Security & Secrets Management::Azure\\nKey Vault"
+  ],
+  [
+   "Deployment Orchestration::Shell Script\\nAutomation",
+   "Compute Resources::VM\\nExtensions"
+  ],
+  [
+   "Deployment Orchestration::Shell Script\\nAutomation",
+   "Security & Secrets Management::Azure\\nKey Vault"
+  ],
+  [
+   "Network & Connectivity::Load\\nBalancers",
+   "Application Platforms::Docker\\nSwarm"
+  ],
+  [
+   "Network & Connectivity::Load\\nBalancers",
+   "Application Platforms::RDS\\nFarm"
+  ],
+  [
+   "Network & Connectivity::Load\\nBalancers",
+   "Compute Resources::Virtual\\nMachines"
+  ],
+  [
+   "Network & Connectivity::Subnets &\\nRouting",
+   "Compute Resources::Virtual\\nMachines"
+  ],
+  [
+   "Network & Connectivity::VPN\\nConnections",
+   "Network & Connectivity::Virtual\\nNetworks"
+  ],
+  [
+   "Network & Connectivity::Virtual\\nNetworks",
+   "Network & Connectivity::Subnets &\\nRouting"
+  ],
+  [
+   "Quality Assurance::Performance\\nTesting",
+   "Compute Resources::Virtual\\nMachines"
+  ],
+  [
+   "Quality Assurance::Validation\\nScripts",
+   "Deployment Orchestration::ARM Templates"
+  ],
+  [
+   "Quality Assurance::Validation\\nScripts",
+   "Deployment Targets::Azure Stack\\n(On-Premises)"
+  ],
+  [
+   "Quality Assurance::Validation\\nScripts",
+   "Deployment Targets::Public Azure\\n(Cloud)"
+  ],
+  [
+   "Security & Secrets Management::NSG\\nPolicies",
+   "Network & Connectivity::Subnets &\\nRouting"
+  ],
+  [
+   "Security & Secrets Management::NSG\\nPolicies",
+   "Network & Connectivity::Virtual\\nNetworks"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Application Platforms::Active\\nDirectory": "Active\\nDirectory",
+  "Application Platforms::Docker\\nSwarm": "Docker\\nSwarm",
+  "Application Platforms::Ethereum\\nBlockchain": "Ethereum\\nBlockchain",
+  "Application Platforms::Hadoop\\nCluster": "Hadoop\\nCluster",
+  "Application Platforms::Mesos +\\nMarathon": "Mesos +\\nMarathon",
+  "Application Platforms::RDS\\nFarm": "RDS\\nFarm",
+  "Application Platforms::SQL Server\\nHA": "SQL Server\\nHA",
+  "Application Platforms::Service\\nFabric": "Service\\nFabric",
+  "Compute Resources::Storage\\nResources": "Storage\\nResources",
+  "Compute Resources::VM\\nExtensions": "VM\\nExtensions",
+  "Compute Resources::Virtual\\nMachines": "Virtual\\nMachines",
+  "Deployment Orchestration::ARM Templates": "ARM Templates",
+  "Deployment Orchestration::Config Files\\n(YAML, XML)": "Config Files\\n(YAML, XML)",
+  "Deployment Orchestration::Parameter\\nConfiguration": "Parameter\\nConfiguration",
+  "Deployment Orchestration::PowerShell\\nAutomation": "PowerShell\\nAutomation",
+  "Deployment Orchestration::Shell Script\\nAutomation": "Shell Script\\nAutomation",
+  "Deployment Targets::Azure Stack\\n(On-Premises)": "Azure Stack\\n(On-Premises)",
+  "Deployment Targets::Public Azure\\n(Cloud)": "Public Azure\\n(Cloud)",
+  "Network & Connectivity::Load\\nBalancers": "Load\\nBalancers",
+  "Network & Connectivity::Subnets &\\nRouting": "Subnets &\\nRouting",
+  "Network & Connectivity::VPN\\nConnections": "VPN\\nConnections",
+  "Network & Connectivity::Virtual\\nNetworks": "Virtual\\nNetworks",
+  "Quality Assurance::Performance\\nTesting": "Performance\\nTesting",
+  "Quality Assurance::Validation\\nScripts": "Validation\\nScripts",
+  "Security & Secrets Management::Azure\\nKey Vault": "Azure\\nKey Vault",
+  "Security & Secrets Management::Certificate\\nManagement": "Certificate\\nManagement",
+  "Security & Secrets Management::NSG\\nPolicies": "NSG\\nPolicies",
+  "Application Platforms": "Application Platforms",
+  "Compute Resources": "Compute Resources",
+  "Deployment Orchestration": "Deployment Orchestration",
+  "Deployment Targets": "Deployment Targets",
+  "Network & Connectivity": "Network & Connectivity",
+  "Quality Assurance": "Quality Assurance",
+  "Security & Secrets Management": "Security & Secrets Management"
+ },
+ "notes": []
+}

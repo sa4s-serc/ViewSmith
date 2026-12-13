@@ -1,0 +1,464 @@
+{
+ "nodes": [
+  "Communication Layer::HTTP/2 Transport",
+  "Communication Layer::Interceptors",
+  "Communication Layer::Load Balancer",
+  "Communication Layer::Stream Handler",
+  "Communication Layer::gRPC Client",
+  "Communication Layer::gRPC Server",
+  "Cryptography & Security::BLAKE2b",
+  "Cryptography & Security::ChaCha20Poly1305",
+  "Cryptography & Security::Curve25519",
+  "Cryptography & Security::HKDF",
+  "Cryptography & Security::Poly1305",
+  "Cryptography & Security::Random Generator",
+  "Cryptography & Security::SHA-3",
+  "Cryptography & Security::SecretBox",
+  "Backend MySQL",
+  "MySQL Protocol",
+  "Redis Protocol",
+  "IceFireDB Core::Data Structures Manager",
+  "IceFireDB Core::Global Config",
+  "IceFireDB Core::IceFireDB Database",
+  "IceFireDB Core::Redis Protocol Layer",
+  "IceFireDB Core::Server Commands",
+  "IceFireDB Core::Uhaha Raft Consensus",
+  "IceFireDB-SQLProxy::Authentication",
+  "IceFireDB-SQLProxy::Config Manager",
+  "IceFireDB-SQLProxy::Connection Pool",
+  "IceFireDB-SQLProxy::MySQL Proxy",
+  "IceFireDB-SQLProxy::Query Cache",
+  "IceFireDB-SQLProxy::SQL Agent",
+  "IceFireDB-SQLProxy::Write Batcher",
+  "Observability::Auto Instrumentation",
+  "Observability::Exporters",
+  "Observability::Logs SDK",
+  "Observability::Metrics SDK",
+  "Observability::OpenTelemetry API",
+  "Observability::Tracing SDK",
+  "P2P Network Layer::Data Sync",
+  "P2P Network Layer::Peer Discovery",
+  "P2P Network Layer::libp2p Core",
+  "Protocol Buffers::Code Generator",
+  "Protocol Buffers::Message Serializer",
+  "Protocol Buffers::Proto Definitions",
+  "Protocol Buffers::Reflection API",
+  "Protocol Buffers::Well-Known Types",
+  "Storage Backends::BoltDB",
+  "Storage Backends::LevelDB",
+  "Storage Backends::Storage Interface",
+  "Storage Engines::CRDT Store",
+  "Storage Engines::HybridDB Store",
+  "Storage Engines::IPFS Store",
+  "Storage Engines::LevelDB Store",
+  "Storage Engines::OSS Store",
+  "Storage Engines::Storage Driver Interface",
+  "Tooling & Build::AST Manipulation",
+  "Tooling & Build::Code Formatter",
+  "Tooling & Build::Package Manager",
+  "Tooling & Build::System Calls",
+  "Communication Layer",
+  "Cryptography & Security",
+  "IceFireDB Core",
+  "IceFireDB-SQLProxy",
+  "Observability",
+  "P2P Network Layer",
+  "Protocol Buffers",
+  "Storage Backends",
+  "Storage Engines",
+  "Tooling & Build"
+ ],
+ "entity_nodes": [
+  "Communication Layer::HTTP/2 Transport",
+  "Communication Layer::Interceptors",
+  "Communication Layer::Load Balancer",
+  "Communication Layer::Stream Handler",
+  "Communication Layer::gRPC Client",
+  "Communication Layer::gRPC Server",
+  "Cryptography & Security::BLAKE2b",
+  "Cryptography & Security::ChaCha20Poly1305",
+  "Cryptography & Security::Curve25519",
+  "Cryptography & Security::HKDF",
+  "Cryptography & Security::Poly1305",
+  "Cryptography & Security::Random Generator",
+  "Cryptography & Security::SHA-3",
+  "Cryptography & Security::SecretBox",
+  "Backend MySQL",
+  "MySQL Protocol",
+  "Redis Protocol",
+  "IceFireDB Core::Data Structures Manager",
+  "IceFireDB Core::Global Config",
+  "IceFireDB Core::IceFireDB Database",
+  "IceFireDB Core::Redis Protocol Layer",
+  "IceFireDB Core::Server Commands",
+  "IceFireDB Core::Uhaha Raft Consensus",
+  "IceFireDB-SQLProxy::Authentication",
+  "IceFireDB-SQLProxy::Config Manager",
+  "IceFireDB-SQLProxy::Connection Pool",
+  "IceFireDB-SQLProxy::MySQL Proxy",
+  "IceFireDB-SQLProxy::Query Cache",
+  "IceFireDB-SQLProxy::SQL Agent",
+  "IceFireDB-SQLProxy::Write Batcher",
+  "Observability::Auto Instrumentation",
+  "Observability::Exporters",
+  "Observability::Logs SDK",
+  "Observability::Metrics SDK",
+  "Observability::OpenTelemetry API",
+  "Observability::Tracing SDK",
+  "P2P Network Layer::Data Sync",
+  "P2P Network Layer::Peer Discovery",
+  "P2P Network Layer::libp2p Core",
+  "Protocol Buffers::Code Generator",
+  "Protocol Buffers::Message Serializer",
+  "Protocol Buffers::Proto Definitions",
+  "Protocol Buffers::Reflection API",
+  "Protocol Buffers::Well-Known Types",
+  "Storage Backends::BoltDB",
+  "Storage Backends::LevelDB",
+  "Storage Backends::Storage Interface",
+  "Storage Engines::CRDT Store",
+  "Storage Engines::HybridDB Store",
+  "Storage Engines::IPFS Store",
+  "Storage Engines::LevelDB Store",
+  "Storage Engines::OSS Store",
+  "Storage Engines::Storage Driver Interface",
+  "Tooling & Build::AST Manipulation",
+  "Tooling & Build::Code Formatter",
+  "Tooling & Build::Package Manager",
+  "Tooling & Build::System Calls"
+ ],
+ "grouping_nodes": [
+  "Communication Layer",
+  "Cryptography & Security",
+  "IceFireDB Core",
+  "IceFireDB-SQLProxy",
+  "Observability",
+  "P2P Network Layer",
+  "Protocol Buffers",
+  "Storage Backends",
+  "Storage Engines",
+  "Tooling & Build"
+ ],
+ "edges": [
+  [
+   "Communication Layer::gRPC Client",
+   "Communication Layer::HTTP/2 Transport"
+  ],
+  [
+   "Communication Layer::gRPC Client",
+   "Communication Layer::Interceptors"
+  ],
+  [
+   "Communication Layer::gRPC Client",
+   "Communication Layer::Load Balancer"
+  ],
+  [
+   "Communication Layer::gRPC Client",
+   "Observability::Metrics SDK"
+  ],
+  [
+   "Communication Layer::gRPC Client",
+   "Protocol Buffers::Message Serializer"
+  ],
+  [
+   "Communication Layer::gRPC Server",
+   "Communication Layer::HTTP/2 Transport"
+  ],
+  [
+   "Communication Layer::gRPC Server",
+   "Communication Layer::Interceptors"
+  ],
+  [
+   "Communication Layer::gRPC Server",
+   "Communication Layer::Stream Handler"
+  ],
+  [
+   "Communication Layer::gRPC Server",
+   "Observability::Tracing SDK"
+  ],
+  [
+   "Communication Layer::gRPC Server",
+   "Protocol Buffers::Message Serializer"
+  ],
+  [
+   "Cryptography & Security::ChaCha20Poly1305",
+   "Cryptography & Security::Poly1305"
+  ],
+  [
+   "Cryptography & Security::HKDF",
+   "Cryptography & Security::SHA-3"
+  ],
+  [
+   "Cryptography & Security::SecretBox",
+   "Cryptography & Security::ChaCha20Poly1305"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "IceFireDB Core::Data Structures Manager"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "IceFireDB Core::Global Config"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "IceFireDB Core::Redis Protocol Layer"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "IceFireDB Core::Server Commands"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "IceFireDB Core::Uhaha Raft Consensus"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "Observability::Auto Instrumentation"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "Protocol Buffers::Message Serializer"
+  ],
+  [
+   "IceFireDB Core::IceFireDB Database",
+   "Storage Backends::Storage Interface"
+  ],
+  [
+   "IceFireDB Core::Redis Protocol Layer",
+   "IceFireDB Core::Data Structures Manager"
+  ],
+  [
+   "IceFireDB Core::Uhaha Raft Consensus",
+   "Communication Layer::gRPC Client"
+  ],
+  [
+   "IceFireDB Core::Uhaha Raft Consensus",
+   "Communication Layer::gRPC Server"
+  ],
+  [
+   "IceFireDB-SQLProxy::Authentication",
+   "Cryptography & Security::BLAKE2b"
+  ],
+  [
+   "IceFireDB-SQLProxy::Connection Pool",
+   "Backend MySQL"
+  ],
+  [
+   "IceFireDB-SQLProxy::Connection Pool",
+   "Cryptography & Security::ChaCha20Poly1305"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "Communication Layer::gRPC Client"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::Authentication"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::Config Manager"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::Connection Pool"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::Query Cache"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::SQL Agent"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "IceFireDB-SQLProxy::Write Batcher"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "Observability::Auto Instrumentation"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "P2P Network Layer::libp2p Core"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "Protocol Buffers::Message Serializer"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "Storage Engines::Storage Driver Interface"
+  ],
+  [
+   "IceFireDB-SQLProxy::SQL Agent",
+   "P2P Network Layer::Data Sync"
+  ],
+  [
+   "IceFireDB-SQLProxy::SQL Agent",
+   "P2P Network Layer::Peer Discovery"
+  ],
+  [
+   "Observability::Auto Instrumentation",
+   "Observability::OpenTelemetry API"
+  ],
+  [
+   "Observability::Logs SDK",
+   "Observability::Exporters"
+  ],
+  [
+   "Observability::Metrics SDK",
+   "Observability::Exporters"
+  ],
+  [
+   "Observability::OpenTelemetry API",
+   "Observability::Logs SDK"
+  ],
+  [
+   "Observability::OpenTelemetry API",
+   "Observability::Metrics SDK"
+  ],
+  [
+   "Observability::OpenTelemetry API",
+   "Observability::Tracing SDK"
+  ],
+  [
+   "Observability::Tracing SDK",
+   "Observability::Exporters"
+  ],
+  [
+   "P2P Network Layer::libp2p Core",
+   "P2P Network Layer::Data Sync"
+  ],
+  [
+   "P2P Network Layer::libp2p Core",
+   "P2P Network Layer::Peer Discovery"
+  ],
+  [
+   "Protocol Buffers::Code Generator",
+   "Protocol Buffers::Message Serializer"
+  ],
+  [
+   "Protocol Buffers::Message Serializer",
+   "Protocol Buffers::Reflection API"
+  ],
+  [
+   "Protocol Buffers::Message Serializer",
+   "Protocol Buffers::Well-Known Types"
+  ],
+  [
+   "Protocol Buffers::Proto Definitions",
+   "Protocol Buffers::Code Generator"
+  ],
+  [
+   "Storage Backends::BoltDB",
+   "Storage Backends::Storage Interface"
+  ],
+  [
+   "Storage Backends::LevelDB",
+   "Storage Backends::Storage Interface"
+  ],
+  [
+   "Storage Engines::CRDT Store",
+   "Storage Engines::Storage Driver Interface"
+  ],
+  [
+   "Storage Engines::HybridDB Store",
+   "Storage Engines::Storage Driver Interface"
+  ],
+  [
+   "Storage Engines::IPFS Store",
+   "Storage Engines::Storage Driver Interface"
+  ],
+  [
+   "Storage Engines::LevelDB Store",
+   "Storage Engines::Storage Driver Interface"
+  ],
+  [
+   "Storage Engines::OSS Store",
+   "Storage Engines::Storage Driver Interface"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "IceFireDB Core::Redis Protocol Layer",
+   "Redis Protocol"
+  ],
+  [
+   "IceFireDB-SQLProxy::MySQL Proxy",
+   "MySQL Protocol"
+  ]
+ ],
+ "labels": {
+  "Communication Layer::HTTP/2 Transport": "HTTP/2 Transport",
+  "Communication Layer::Interceptors": "Interceptors",
+  "Communication Layer::Load Balancer": "Load Balancer",
+  "Communication Layer::Stream Handler": "Stream Handler",
+  "Communication Layer::gRPC Client": "gRPC Client",
+  "Communication Layer::gRPC Server": "gRPC Server",
+  "Cryptography & Security::BLAKE2b": "BLAKE2b",
+  "Cryptography & Security::ChaCha20Poly1305": "ChaCha20Poly1305",
+  "Cryptography & Security::Curve25519": "Curve25519",
+  "Cryptography & Security::HKDF": "HKDF",
+  "Cryptography & Security::Poly1305": "Poly1305",
+  "Cryptography & Security::Random Generator": "Random Generator",
+  "Cryptography & Security::SHA-3": "SHA-3",
+  "Cryptography & Security::SecretBox": "SecretBox",
+  "Backend MySQL": "Backend MySQL",
+  "MySQL Protocol": "MySQL Protocol",
+  "Redis Protocol": "Redis Protocol",
+  "IceFireDB Core::Data Structures Manager": "Data Structures Manager",
+  "IceFireDB Core::Global Config": "Global Config",
+  "IceFireDB Core::IceFireDB Database": "IceFireDB Database",
+  "IceFireDB Core::Redis Protocol Layer": "Redis Protocol Layer",
+  "IceFireDB Core::Server Commands": "Server Commands",
+  "IceFireDB Core::Uhaha Raft Consensus": "Uhaha Raft Consensus",
+  "IceFireDB-SQLProxy::Authentication": "Authentication",
+  "IceFireDB-SQLProxy::Config Manager": "Config Manager",
+  "IceFireDB-SQLProxy::Connection Pool": "Connection Pool",
+  "IceFireDB-SQLProxy::MySQL Proxy": "MySQL Proxy",
+  "IceFireDB-SQLProxy::Query Cache": "Query Cache",
+  "IceFireDB-SQLProxy::SQL Agent": "SQL Agent",
+  "IceFireDB-SQLProxy::Write Batcher": "Write Batcher",
+  "Observability::Auto Instrumentation": "Auto Instrumentation",
+  "Observability::Exporters": "Exporters",
+  "Observability::Logs SDK": "Logs SDK",
+  "Observability::Metrics SDK": "Metrics SDK",
+  "Observability::OpenTelemetry API": "OpenTelemetry API",
+  "Observability::Tracing SDK": "Tracing SDK",
+  "P2P Network Layer::Data Sync": "Data Sync",
+  "P2P Network Layer::Peer Discovery": "Peer Discovery",
+  "P2P Network Layer::libp2p Core": "libp2p Core",
+  "Protocol Buffers::Code Generator": "Code Generator",
+  "Protocol Buffers::Message Serializer": "Message Serializer",
+  "Protocol Buffers::Proto Definitions": "Proto Definitions",
+  "Protocol Buffers::Reflection API": "Reflection API",
+  "Protocol Buffers::Well-Known Types": "Well-Known Types",
+  "Storage Backends::BoltDB": "BoltDB",
+  "Storage Backends::LevelDB": "LevelDB",
+  "Storage Backends::Storage Interface": "Storage Interface",
+  "Storage Engines::CRDT Store": "CRDT Store",
+  "Storage Engines::HybridDB Store": "HybridDB Store",
+  "Storage Engines::IPFS Store": "IPFS Store",
+  "Storage Engines::LevelDB Store": "LevelDB Store",
+  "Storage Engines::OSS Store": "OSS Store",
+  "Storage Engines::Storage Driver Interface": "Storage Driver Interface",
+  "Tooling & Build::AST Manipulation": "AST Manipulation",
+  "Tooling & Build::Code Formatter": "Code Formatter",
+  "Tooling & Build::Package Manager": "Package Manager",
+  "Tooling & Build::System Calls": "System Calls",
+  "Communication Layer": "Communication Layer",
+  "Cryptography & Security": "Cryptography & Security",
+  "IceFireDB Core": "IceFireDB Core",
+  "IceFireDB-SQLProxy": "IceFireDB-SQLProxy",
+  "Observability": "Observability",
+  "P2P Network Layer": "P2P Network Layer",
+  "Protocol Buffers": "Protocol Buffers",
+  "Storage Backends": "Storage Backends",
+  "Storage Engines": "Storage Engines",
+  "Tooling & Build": "Tooling & Build"
+ },
+ "notes": []
+}

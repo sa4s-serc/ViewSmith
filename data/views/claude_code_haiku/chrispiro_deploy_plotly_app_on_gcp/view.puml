@@ -1,0 +1,83 @@
+@startuml
+participant Developer
+participant "GCP App Engine" as AppEngine
+participant "app.yaml" as Config
+participant "requirements.txt" as Requirements
+participant "dash_app.py" as DashApp
+participant "load_data.py" as LoadData
+participant "create_charts.py" as CreateCharts
+participant BigQuery
+participant "Cloud Storage" as CloudStorage
+participant "Web Server" as WebServer
+participant User
+
+Developer -> AppEngine: Deploy application
+activate AppEngine
+
+AppEngine -> Config: Read configuration
+activate Config
+Config --> AppEngine: Return app settings\n(runtime, scaling, resources)
+deactivate Config
+
+AppEngine -> Requirements: Resolve dependencies
+activate Requirements
+Requirements --> AppEngine: Install Python packages\n(pandas, plotly, dash, google-cloud-*)
+deactivate Requirements
+
+AppEngine -> DashApp: Initialize Dash application
+activate DashApp
+
+DashApp -> LoadData: Load data
+activate LoadData
+
+LoadData -> BigQuery: Query datasets
+activate BigQuery
+BigQuery --> LoadData: Return query results
+deactivate BigQuery
+
+LoadData -> CloudStorage: Fetch data files
+activate CloudStorage
+CloudStorage --> LoadData: Return file contents
+deactivate CloudStorage
+
+LoadData --> DashApp: Data loaded successfully
+deactivate LoadData
+
+DashApp -> CreateCharts: Create visualizations
+activate CreateCharts
+CreateCharts --> DashApp: Return Plotly figures
+deactivate CreateCharts
+
+DashApp -> WebServer: Register routes
+activate WebServer
+WebServer --> DashApp: Routes registered
+deactivate WebServer
+
+DashApp --> AppEngine: Application ready
+deactivate DashApp
+
+AppEngine -> WebServer: Start web server
+activate WebServer
+WebServer --> AppEngine: Listening on port
+deactivate WebServer
+
+deactivate AppEngine
+
+User -> AppEngine: HTTP request\n(access web app)
+activate AppEngine
+
+AppEngine -> DashApp: Route request
+activate DashApp
+
+DashApp -> DashApp: Render page with charts
+DashApp --> AppEngine: Return HTML + JSON
+deactivate DashApp
+
+AppEngine --> User: Return interactive dashboard
+deactivate AppEngine
+
+activate User
+User -> User: Display visualizations
+deactivate User
+
+@enduml

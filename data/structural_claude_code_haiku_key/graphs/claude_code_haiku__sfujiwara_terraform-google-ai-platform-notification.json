@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  "AI Platform Training Job",
+  "Cloud Logging",
+  "Logging Sink",
+  "ai_platform_log Pub/Sub Topic",
+  "Cloud Function",
+  "notification Pub/Sub Topic",
+  "Subscriber"
+ ],
+ "entity_nodes": [
+  "AI Platform Training Job",
+  "Cloud Logging",
+  "Logging Sink",
+  "ai_platform_log Pub/Sub Topic",
+  "Cloud Function",
+  "notification Pub/Sub Topic",
+  "Subscriber"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AI Platform Training Job",
+   "Cloud Logging"
+  ],
+  [
+   "Cloud Function",
+   "Cloud Function"
+  ],
+  [
+   "Cloud Function",
+   "notification Pub/Sub Topic"
+  ],
+  [
+   "Cloud Logging",
+   "Logging Sink"
+  ],
+  [
+   "Logging Sink",
+   "ai_platform_log Pub/Sub Topic"
+  ],
+  [
+   "Subscriber",
+   "Subscriber"
+  ],
+  [
+   "ai_platform_log Pub/Sub Topic",
+   "Cloud Function"
+  ],
+  [
+   "notification Pub/Sub Topic",
+   "Subscriber"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AI Platform Training Job": "AI Platform Training Job",
+  "Cloud Logging": "Cloud Logging",
+  "Logging Sink": "Logging Sink",
+  "ai_platform_log Pub/Sub Topic": "ai_platform_log Pub/Sub Topic",
+  "Cloud Function": "Cloud Function",
+  "notification Pub/Sub Topic": "notification Pub/Sub Topic",
+  "Subscriber": "Subscriber"
+ },
+ "notes": []
+}

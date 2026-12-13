@@ -1,0 +1,238 @@
+{
+ "nodes": [
+  "External Services::Google Search API",
+  "External Services::RateMyProfessor API",
+  "External Services::UTD Course Catalog",
+  "External Services::UTD Websites",
+  "External Services",
+  "User",
+  "Google Cloud Platform::Cloud Run Container",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::Content Filter",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::Session Management",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::main.py",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::Prompts",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::ZeroShotAgent",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::DefinitionLookup",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::RateMyProfessor",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::HTMLParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::PDFParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor",
+  "Google Cloud Platform::MongoDB Atlas",
+  "Google Cloud Platform::MongoDB Atlas::Chat History",
+  "Google Cloud Platform::MongoDB Atlas::Session Store",
+  "Google Cloud Platform::Vertex AI",
+  "Google Cloud Platform::Vertex AI::Filter LLM",
+  "Google Cloud Platform::Vertex AI::PaLM 2 LLM",
+  "Google Cloud Platform"
+ ],
+ "entity_nodes": [
+  "External Services::Google Search API",
+  "External Services::RateMyProfessor API",
+  "External Services::UTD Course Catalog",
+  "External Services::UTD Websites",
+  "External Services",
+  "User",
+  "Google Cloud Platform::Cloud Run Container",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::Content Filter",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::Session Management",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::main.py",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::Prompts",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::ZeroShotAgent",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::DefinitionLookup",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::RateMyProfessor",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::HTMLParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::PDFParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor",
+  "Google Cloud Platform::MongoDB Atlas",
+  "Google Cloud Platform::MongoDB Atlas::Chat History",
+  "Google Cloud Platform::MongoDB Atlas::Session Store",
+  "Google Cloud Platform::Vertex AI",
+  "Google Cloud Platform::Vertex AI::Filter LLM",
+  "Google Cloud Platform::Vertex AI::PaLM 2 LLM"
+ ],
+ "grouping_nodes": [
+  "Google Cloud Platform"
+ ],
+ "edges": [
+  [
+   "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference",
+   "Google Cloud Platform::Cloud Run Container::CompassUTD Core::Content Filter"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference",
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::CompassUTD Core::Content Filter",
+   "Google Cloud Platform::Vertex AI::Filter LLM"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints",
+   "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints",
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::Session Management"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::Session Management",
+   "Google Cloud Platform::MongoDB Atlas::Session Store"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::main.py",
+   "Google Cloud Platform::MongoDB Atlas::Chat History"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent",
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent",
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::ZeroShotAgent"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent",
+   "Google Cloud Platform::Vertex AI::PaLM 2 LLM"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::DefinitionLookup"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::RateMyProfessor"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit",
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::ZeroShotAgent",
+   "Google Cloud Platform::Cloud Run Container::LangChain Layer::Prompts"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::DefinitionLookup",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::RateMyProfessor",
+   "External Services::RateMyProfessor API"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse",
+   "External Services::Google Search API"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree",
+   "External Services::Google Search API"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral",
+   "External Services::Google Search API"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer",
+   "External Services::UTD Course Catalog"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer",
+   "External Services::UTD Websites"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::HTMLParser"
+  ],
+  [
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor",
+   "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::PDFParser"
+  ],
+  [
+   "User",
+   "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Services::Google Search API": "Google Search API",
+  "External Services::RateMyProfessor API": "RateMyProfessor API",
+  "External Services::UTD Course Catalog": "UTD Course Catalog",
+  "External Services::UTD Websites": "UTD Websites",
+  "External Services": "External Services",
+  "User": "User",
+  "Google Cloud Platform::Cloud Run Container": "Cloud Run Container",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core": "CompassUTD Core",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::CompassInference": "CompassInference",
+  "Google Cloud Platform::Cloud Run Container::CompassUTD Core::Content Filter": "Content Filter",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application": "FastAPI Application",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::API Endpoints": "API Endpoints",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::Session Management": "Session Management",
+  "Google Cloud Platform::Cloud Run Container::FastAPI Application::main.py": "main.py",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer": "LangChain Layer",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassAgent": "CompassAgent",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::CompassToolkit": "CompassToolkit",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::Prompts": "Prompts",
+  "Google Cloud Platform::Cloud Run Container::LangChain Layer::ZeroShotAgent": "ZeroShotAgent",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer": "Tools Layer",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::DefinitionLookup": "DefinitionLookup",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::RateMyProfessor": "RateMyProfessor",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchCourse": "SearchCourse",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchDegree": "SearchDegree",
+  "Google Cloud Platform::Cloud Run Container::Tools Layer::SearchGeneral": "SearchGeneral",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer": "Web Scraping Layer",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::HTMLParser": "HTMLParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::PDFParser": "PDFParser",
+  "Google Cloud Platform::Cloud Run Container::Web Scraping Layer::TextExtractor": "TextExtractor",
+  "Google Cloud Platform::MongoDB Atlas": "MongoDB Atlas",
+  "Google Cloud Platform::MongoDB Atlas::Chat History": "Chat History",
+  "Google Cloud Platform::MongoDB Atlas::Session Store": "Session Store",
+  "Google Cloud Platform::Vertex AI": "Vertex AI",
+  "Google Cloud Platform::Vertex AI::Filter LLM": "Filter LLM",
+  "Google Cloud Platform::Vertex AI::PaLM 2 LLM": "PaLM 2 LLM",
+  "Google Cloud Platform": "Google Cloud Platform"
+ },
+ "notes": []
+}

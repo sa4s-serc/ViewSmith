@@ -1,0 +1,82 @@
+@startuml Justice40_DataFlow_Sequence
+participant "Data Sources" as DS
+participant "Datasource Layer" as DL
+participant "ETL Runner" as ETL
+participant "Extract Module" as EM
+participant "Transform Module" as TM
+participant "Data Validation" as DV
+participant "Score Runner" as SR
+participant "S3 Storage" as S3
+participant "Map Tile Generator" as MTG
+participant "Client Application" as CA
+participant "Frontend (React)" as FE
+
+DS ->> DL: Provide data (Census, FEMA, EPA, First Street)
+activate DL
+DL ->> DL: Handle file, API, ZIP sources
+DL ->> ETL: Return data sources
+deactivate DL
+
+ETL ->> EM: Initiate Extract phase
+activate EM
+EM ->> EM: Retrieve data from multiple sources
+EM ->> EM: Load into DataFrame
+EM ->> TM: Pass raw data
+deactivate EM
+
+activate TM
+TM ->> TM: Transform data structure
+TM ->> TM: Normalize values
+TM ->> TM: Merge datasets
+TM ->> DV: Send transformed data
+deactivate TM
+
+activate DV
+DV ->> DV: Validate missing values
+DV ->> DV: Check for duplicates
+DV ->> DV: Verify data types
+DV ->> DV: Ensure data integrity
+DV ->> SR: Pass validated data
+deactivate DV
+
+activate SR
+SR ->> SR: Calculate ScoreA
+SR ->> SR: Calculate ScoreB
+SR ->> SR: Calculate ScoreN/ScoreF variants
+SR ->> SR: Identify disadvantaged communities
+SR ->> SR: Apply pre-defined thresholds
+SR ->> S3: Store scoring results
+deactivate SR
+
+activate S3
+S3 ->> S3: Persist GeoJSON with scores
+S3 ->> MTG: Provide GeoJSON data
+deactivate S3
+
+activate MTG
+MTG ->> MTG: Extract features for tiles
+MTG ->> MTG: Generate tiles at multiple zoom levels
+MTG ->> MTG: Include tribal land areas
+MTG ->> MTG: Invoke tippecanoe
+MTG ->> CA: Deliver tile data
+deactivate MTG
+
+activate CA
+CA ->> CA: Prepare data for client
+CA ->> CA: Format for map visualization
+CA ->> CA: Configure accessibility features
+CA ->> CA: Setup i18n data
+CA ->> FE: Send processed results
+deactivate CA
+
+activate FE
+FE ->> FE: Render J40Map component
+FE ->> FE: Enable map interactions
+FE ->> FE: Display MapInfoPanel
+FE ->> FE: Show AreaDetail information
+FE ->> FE: Support data download
+FE ->> FE: Apply internationalization
+FE ->> FE: Display on CEJST website
+deactivate FE
+
+@enduml

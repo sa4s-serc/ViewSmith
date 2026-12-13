@@ -1,0 +1,83 @@
+@startuml
+title BTCPay Server Documentation Repository - Deployment Architecture
+
+package "Documentation Platform" {
+  component [VuePress\nSite Generator] as vuepress
+  component [Content Files\n(Markdown)] as content
+  component [Theme & UI\nComponents] as theme
+  component [Configuration\n(config.js)] as docconfig
+}
+
+package "Build & Deployment Pipeline" {
+  component [GitHub Actions\nWorkflow] as github_actions
+  component [Setup Dependencies\n(setup-deps.sh)] as setup_deps
+  component [Redirect Generator\n(create-redirects.js)] as redirects
+  component [Markdown Preprocessor] as preprocessor
+}
+
+package "Installation & Configuration Tools" {
+  component [btcpay-setup.sh] as btcpay_setup
+  component [RPi4 Install Script] as rpi_install
+  component [Environment\nConfiguration] as env_config
+}
+
+package "Deployment Methods" {
+  component [Docker\nContainer] as docker
+  component [Azure Cloud] as azure
+  component [LunaNode Cloud] as lunanode
+  component [Manual\nInstallation] as manual
+  component [Hardware\nDeployment] as hardware
+}
+
+package "Core Backend Services" {
+  component [Bitcoin Core] as btc_core
+  component [NBXplorer\n(Indexer)] as nbxplorer
+  component [Lightning Node\n(LND)] as lnd
+}
+
+package "Integration & Extension Layer" {
+  component [Greenfield API] as greenfield_api
+  component [BitPay API] as bitpay_api
+  component [Plugin System] as plugins
+}
+
+content --> vuepress : provides
+docconfig --> vuepress : configures
+vuepress --> theme : uses
+vuepress --> github_actions : published by
+
+setup_deps --> vuepress : prepares
+preprocessor --> content : processes
+redirects --> vuepress : manages URLs
+
+github_actions --> docker : builds
+github_actions --> setup_deps : runs
+github_actions --> preprocessor : runs
+
+btcpay_setup --> docker : deploys via
+btcpay_setup --> manual : guides
+btcpay_setup --> env_config : manages
+
+rpi_install --> hardware : targets
+rpi_install --> docker : configures
+
+docker --> btc_core : contains
+docker --> nbxplorer : contains
+docker --> lnd : contains
+docker --> greenfield_api : hosts
+docker --> plugins : hosts
+
+azure --> docker : runs instances
+lunanode --> docker : runs instances
+manual --> btc_core : requires
+manual --> nbxplorer : requires
+manual --> lnd : requires
+hardware --> docker : runs
+
+greenfield_api --> btc_core : communicates with
+greenfield_api --> nbxplorer : communicates with
+greenfield_api --> lnd : communicates with
+bitpay_api --> greenfield_api : integrates
+plugins --> greenfield_api : extends
+
+@enduml

@@ -1,0 +1,148 @@
+@startuml BytomServerSequence
+title Bytom Server: Performance & Deployment Sequence Diagram
+
+participant Client
+participant GRPC
+participant Auth
+participant TxBuilder
+participant TxValidator
+participant VM
+participant TxPool
+participant Miner
+participant Chain
+participant Storage
+participant P2P
+participant PeerNode
+participant Netsync
+
+== PHASE 1: Transaction Submission & Validation ==
+
+Client ->> GRPC: SubmitTransaction(tx_data, token)
+activate GRPC
+
+GRPC ->> Auth: ValidateToken(token)
+activate Auth
+Auth -->> GRPC: Valid
+deactivate Auth
+
+GRPC ->> TxBuilder: BuildTransaction(actions)
+activate TxBuilder
+TxBuilder -->> GRPC: Transaction
+deactivate TxBuilder
+
+GRPC ->> TxValidator: ValidateTransaction(tx)
+activate TxValidator
+
+TxValidator ->> VM: ExecuteScript(opcodes)
+activate VM
+note right of VM: VM Execution - Performance Impact
+VM -->> TxValidator: Result
+deactivate VM
+
+TxValidator ->> Chain: CheckUTXOs(inputs)
+activate Chain
+Chain -->> TxValidator: Valid
+deactivate Chain
+
+TxValidator ->> TxValidator: VerifyGas & Value
+note right of TxValidator: Memoized Gas Check
+
+TxValidator -->> GRPC: Valid
+deactivate TxValidator
+
+GRPC ->> TxPool: AddTransaction(tx)
+activate TxPool
+TxPool ->> Storage: CacheTransaction(txid)
+activate Storage
+Storage -->> TxPool: OK
+deactivate Storage
+TxPool -->> GRPC: Queued
+deactivate TxPool
+
+GRPC -->> Client: OK
+deactivate GRPC
+
+== PHASE 2: Mining Block Creation ==
+
+Miner ->> TxPool: GetPendingTransactions()
+activate Miner
+activate TxPool
+TxPool -->> Miner: TxList
+deactivate TxPool
+
+Miner ->> Chain: CreateBlockTemplate(txlist)
+activate Chain
+note right of Miner: CPU Mining - Tensority Algorithm
+Chain -->> Miner: BlockTemplate
+deactivate Chain
+
+Miner ->> Miner: SolveProof(template)
+loop Until Valid PoW
+Miner ->> Miner: ComputeTensority(nonce)
+note right of Miner: BOTTLENECK: Hash Computation
+end
+
+Miner ->> Chain: SubmitBlock(solved_block)
+activate Chain
+Chain ->> Chain: ValidateBlock()
+Chain ->> Storage: StoreBlock(block)
+activate Storage
+note right of Storage: State Update: UTXO, TX Index
+Storage -->> Chain: OK
+deactivate Storage
+
+Chain ->> TxPool: RemoveTransactions(block_txlist)
+activate TxPool
+TxPool -->> Chain: OK
+deactivate TxPool
+
+Chain -->> Miner: Accepted
+deactivate Chain
+deactivate Miner
+
+== PHASE 3: Deployment & Synchronization ==
+
+Chain ->> P2P: BroadcastBlock(block)
+activate P2P
+note right of P2P: Peer Discovery, Routing, NaCl encryption
+
+loop For Each Connected Peer
+P2P ->> PeerNode: SendBlock(block_data)
+activate PeerNode
+PeerNode -->> P2P: Received
+deactivate PeerNode
+end
+
+P2P -->> Chain: Done
+deactivate P2P
+
+loop For Each Remote Peer
+PeerNode ->> Netsync: ReceiveBlock(block)
+activate Netsync
+note right of Netsync: Block Synchronization Handler
+
+Netsync ->> Chain: ValidateReceivedBlock(block)
+activate Chain
+Chain ->> Chain: VerifyConsensus()
+Chain -->> Netsync: Result
+deactivate Chain
+
+alt Block Valid
+Netsync ->> Storage: PersistBlock(block)
+activate Storage
+note right of Storage: State Sync: UTXO Update
+Storage -->> Netsync: OK
+deactivate Storage
+Netsync -->> PeerNode: Processed
+else Block Invalid
+Netsync -->> PeerNode: Rejected
+end
+
+deactivate Netsync
+end
+
+note over Chain, Storage
+  Block finalized and deployed to network
+end note
+
+@enduml

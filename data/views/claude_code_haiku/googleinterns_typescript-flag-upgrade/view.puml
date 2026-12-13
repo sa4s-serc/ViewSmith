@@ -1,0 +1,97 @@
+@startuml
+
+package "TypeScript Flag Upgrade Tool" {
+  
+  [CLI] as cli
+  [Runner] as runner
+  
+  package "Project Analysis" {
+    [Project] as project
+    [Parser] as parser
+  }
+  
+  package "Error Detection" {
+    [ErrorDetector] as errorDetector
+    [ProdErrorDetector] as prodErrorDetector
+  }
+  
+  package "Code Manipulation\n(Strategy Pattern)" {
+    [Manipulator] as manipulator
+    [NoImplicitReturnsManipulator] as noImplicitReturns
+    [StrictNullChecksManipulator] as strictNullChecks
+    [StrictPropertyInitManipulator] as strictPropertyInit
+    [NoImplicitAnyManipulator] as noImplicitAny
+  }
+  
+  package "Output Strategies\n(Factory Pattern)" {
+    [Emitter] as emitter
+    [InPlaceEmitter] as inPlaceEmitter
+    [OutOfPlaceEmitter] as outOfPlaceEmitter
+  }
+  
+  package "Logging Strategies" {
+    [Logger] as logger
+    [ConsoleLogger] as consoleLogger
+    [StubLogger] as stubLogger
+  }
+  
+  [Utils] as utils
+  [Tests] as tests
+  
+  cli --> runner : initiates
+  runner --> project : creates
+  runner --> parser : uses
+  runner --> errorDetector : uses
+  runner --> manipulator : uses
+  runner --> emitter : creates
+  runner --> logger : creates
+  
+  parser --> project : analyzes
+  
+  errorDetector --> prodErrorDetector : extends
+  
+  manipulator --> noImplicitReturns : encapsulates
+  manipulator --> strictNullChecks : encapsulates
+  manipulator --> strictPropertyInit : encapsulates
+  manipulator --> noImplicitAny : encapsulates
+  
+  emitter --> inPlaceEmitter : factory
+  emitter --> outOfPlaceEmitter : factory
+  
+  logger --> consoleLogger : factory
+  logger --> stubLogger : factory
+  
+  manipulator --> utils : uses
+  errorDetector --> utils : uses
+  parser --> utils : uses
+  
+  tests --> runner : tests
+  tests --> manipulator : tests
+  tests --> errorDetector : tests
+}
+
+note right of runner
+  Orchestrates the upgrade process
+  Coordinates all components
+  Uses dependency injection
+end note
+
+note right of manipulator
+  Strategy Pattern
+  Encapsulates fixing algorithms
+  for different compiler flags
+end note
+
+note right of emitter
+  Factory Pattern
+  Creates appropriate emitter
+  based on configuration
+end note
+
+note right of errorDetector
+  Template Method Pattern
+  Base class with extension points
+  for different error types
+end note
+
+@enduml

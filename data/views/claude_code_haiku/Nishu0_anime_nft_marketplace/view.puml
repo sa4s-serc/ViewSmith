@@ -1,0 +1,72 @@
+@startuml
+participant User
+participant Browser as "Frontend\n(React/Next.js)"
+participant NFTContext
+participant MetaMask
+participant SmartContract as "Smart Contract\n(NFTMarketplace.sol)"
+participant IPFS
+participant Blockchain as "Blockchain\n(Ethereum)"
+
+== Wallet Connection ==
+User -> Browser: Connect Wallet
+Browser -> MetaMask: Request Connection
+MetaMask -> User: Show Permission Dialog
+User -> MetaMask: Approve Connection
+MetaMask -> Browser: Return Account
+Browser -> NFTContext: Set User Account
+
+== NFT Creation ==
+User -> Browser: Upload Image & Metadata
+Browser -> IPFS: Upload Image
+IPFS -> Browser: Return Image URI
+Browser -> NFTContext: Call createNFT(metadata)
+NFTContext -> MetaMask: Request Sign Transaction
+MetaMask -> User: Show Transaction Details
+User -> MetaMask: Approve Transaction
+NFTContext -> SmartContract: Call mint(URI)
+SmartContract -> Blockchain: Mint NFT Token
+Blockchain -> SmartContract: Confirm Transaction
+SmartContract -> NFTContext: Return Token ID
+NFTContext -> Browser: NFT Created Successfully
+Browser -> User: Display Created NFT
+
+== NFT Listing ==
+User -> Browser: Select NFT to List
+Browser -> NFTContext: Call createSale(tokenId, price)
+NFTContext -> MetaMask: Request Sign Transaction
+MetaMask -> User: Show Transaction Details
+User -> MetaMask: Approve Transaction
+NFTContext -> SmartContract: Call listNFT(tokenId, price)
+SmartContract -> Blockchain: Create Listing
+Blockchain -> SmartContract: Confirm Transaction
+SmartContract -> NFTContext: Listing Created
+NFTContext -> Browser: Refresh NFT List
+Browser -> User: NFT Listed for Sale
+
+== Fetch NFTs ==
+User -> Browser: View Marketplace/My NFTs
+Browser -> NFTContext: Call fetchNFTs()
+NFTContext -> SmartContract: Query NFT Listings
+SmartContract -> NFTContext: Return NFT Data
+NFTContext -> Browser: Return NFT Array
+Browser -> User: Display NFTs
+
+== NFT Purchase ==
+User -> Browser: Select NFT to Buy
+Browser -> NFTContext: Fetch NFT Details
+NFTContext -> SmartContract: Query NFT Listing
+SmartContract -> NFTContext: Return Price & Owner
+NFTContext -> Browser: Display NFT Details
+User -> Browser: Confirm Purchase
+Browser -> NFTContext: Call buyNft(tokenId)
+NFTContext -> MetaMask: Request Sign Transaction
+MetaMask -> User: Show Transaction Details
+User -> MetaMask: Approve Transaction
+NFTContext -> SmartContract: Call buyNFT(tokenId)
+SmartContract -> Blockchain: Transfer Ownership & Funds
+Blockchain -> SmartContract: Confirm Transaction
+SmartContract -> NFTContext: Purchase Successful
+NFTContext -> Browser: Update User NFTs
+Browser -> User: Purchase Confirmed
+
+@enduml

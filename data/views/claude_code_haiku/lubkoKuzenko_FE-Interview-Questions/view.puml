@@ -1,0 +1,92 @@
+@startuml FE-Interview-Questions Component Diagram
+
+package "FE Interview Questions Repository" {
+
+    component "Question Database" as QDB <<database>>
+
+    package "Topic Organization" {
+        component "HTML Topic" as HTML
+        component "CSS Topic" as CSS
+        component "JavaScript Topic" as JS
+        component "TypeScript Topic" as TS
+        component "Angular Topic" as ANG
+        component "React Topic" as REACT
+        component "Redux Topic" as REDUX
+        component "Data Structures" as DS
+        component "Web Fundamentals" as WEB
+        component "Coding Questions" as CQ
+        component "Testing Questions" as TEST
+    }
+
+    package "Content Layer" {
+        component "Question Content" as QContent
+        component "Answer Content" as AContent
+        component "Code Snippets" as CodeSnip
+    }
+
+    package "Implementation Examples" {
+        component "React Components\n(App.js, etc)" as ReactComp
+        component "Redux Patterns\n(actions.js, reducers.js)" as ReduxComp
+        component "Angular Examples" as AngularComp
+        component "Component Composition" as CompComp
+    }
+
+    package "Reference Materials" {
+        component "External Resource Links" as ExtLinks
+        component "Design Pattern Docs\n(HOC, Render Props, etc)" as DesignPatterns
+        component "Best Practices Guide" as BestPrac
+    }
+
+    package "Documentation" {
+        component "Root README" as RootREADME
+        component "Topic README Files" as TopicREADME
+        component "LICENSE" as License
+    }
+
+    QDB --> HTML : contains
+    QDB --> CSS : contains
+    QDB --> JS : contains
+    QDB --> TS : contains
+    QDB --> ANG : contains
+    QDB --> REACT : contains
+    QDB --> REDUX : contains
+    QDB --> DS : contains
+    QDB --> WEB : contains
+    QDB --> CQ : contains
+    QDB --> TEST : contains
+
+    HTML --> QContent : uses
+    CSS --> QContent : uses
+    JS --> QContent : uses
+    TS --> QContent : uses
+    ANG --> QContent : uses
+    REACT --> QContent : uses
+    REDUX --> QContent : uses
+    DS --> QContent : uses
+    WEB --> QContent : uses
+    CQ --> QContent : uses
+    TEST --> QContent : uses
+
+    QContent --> AContent : references
+    QContent --> CodeSnip : includes
+
+    REACT --> ReactComp : demonstrates
+    REDUX --> ReduxComp : demonstrates
+    ANG --> AngularComp : demonstrates
+    REACT --> CompComp : teaches
+
+    AContent --> ExtLinks : links to
+    AContent --> DesignPatterns : references
+    AContent --> BestPrac : provides
+
+    TopicREADME --> QDB : indexes
+    RootREADME --> QDB : describes
+
+    JS --> CodeSnip : provides
+    REACT --> CodeSnip : provides
+    REDUX --> CodeSnip : provides
+    ANG --> CodeSnip : provides
+
+}
+
+@enduml

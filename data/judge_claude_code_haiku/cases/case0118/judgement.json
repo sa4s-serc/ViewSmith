@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components and data flows are clearly labelled in a mostly top-down layout. However, the diagram is much busier than the ground truth, mixes file names (index.js, bot.js, botdisplay.js) with services, and has a long looping 'email input' edge back to Azure Bot Service."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Includes the Azure Bot Service, bot channels (Emulator, Webchat, Email), bot code, configuration, and an auth credentials DB that roughly corresponds to the Customer Login Pin DB. There is no clear equivalent of the Customer Experience (feedback) DB; Azure SQL/Conversation Data DB are not identified as feedback storage, and the Microsoft App Id & password are not explicit. It adds many components absent from the ground truth (NLP, Power BI, Fuzzy Matcher, formatters)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Component notation is uniform, but the ground truth is a simple resource view (Bot Service linked to two databases). The generated diagram is a detailed internal data-flow view, so it is only partially aligned structurally."
+  }
+}

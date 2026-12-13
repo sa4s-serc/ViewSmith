@@ -1,0 +1,182 @@
+{
+ "nodes": [
+  "Android Application (Client)::CameraActivity",
+  "Android Application (Client)::CameraPreview",
+  "Android Application (Client)::ImageUploadTask",
+  "Android Application (Client)::MainActivity",
+  "Android Application (Client)::ResultActivity",
+  "Android Application (Client)::SurfaceOverlay",
+  "Android Application (Client)::UI Resources::activity_camera.xml",
+  "Android Application (Client)::UI Resources::activity_main.xml",
+  "Android Application (Client)::UI Resources::activity_result.xml",
+  "Android Application (Client)::UI Resources::strings.xml",
+  "Data Layer::Synthetic Graph Images",
+  "Data Layer::Training Data",
+  "Flask Server (Backend)::cn.py",
+  "Flask Server (Backend)::generate_data.py",
+  "Flask Server (Backend)::graph_classifier.py",
+  "Flask Server (Backend)::graph_images.py",
+  "Flask Server (Backend)::server.py",
+  "Camera API",
+  "HTTP REST API",
+  "Neural Network::TensorFlow CNN Model",
+  "Android Application (Client)::UI Resources",
+  "Android Application (Client)",
+  "Data Layer",
+  "Flask Server (Backend)",
+  "Neural Network"
+ ],
+ "entity_nodes": [
+  "Android Application (Client)::CameraActivity",
+  "Android Application (Client)::CameraPreview",
+  "Android Application (Client)::ImageUploadTask",
+  "Android Application (Client)::MainActivity",
+  "Android Application (Client)::ResultActivity",
+  "Android Application (Client)::SurfaceOverlay",
+  "Android Application (Client)::UI Resources::activity_camera.xml",
+  "Android Application (Client)::UI Resources::activity_main.xml",
+  "Android Application (Client)::UI Resources::activity_result.xml",
+  "Android Application (Client)::UI Resources::strings.xml",
+  "Data Layer::Synthetic Graph Images",
+  "Data Layer::Training Data",
+  "Flask Server (Backend)::cn.py",
+  "Flask Server (Backend)::generate_data.py",
+  "Flask Server (Backend)::graph_classifier.py",
+  "Flask Server (Backend)::graph_images.py",
+  "Flask Server (Backend)::server.py",
+  "Camera API",
+  "HTTP REST API",
+  "Neural Network::TensorFlow CNN Model"
+ ],
+ "grouping_nodes": [
+  "Android Application (Client)::UI Resources",
+  "Android Application (Client)",
+  "Data Layer",
+  "Flask Server (Backend)",
+  "Neural Network"
+ ],
+ "edges": [
+  [
+   "Android Application (Client)::CameraActivity",
+   "Android Application (Client)::CameraPreview"
+  ],
+  [
+   "Android Application (Client)::CameraActivity",
+   "Android Application (Client)::ImageUploadTask"
+  ],
+  [
+   "Android Application (Client)::CameraActivity",
+   "Android Application (Client)::SurfaceOverlay"
+  ],
+  [
+   "Android Application (Client)::CameraActivity",
+   "Android Application (Client)::UI Resources::activity_camera.xml"
+  ],
+  [
+   "Android Application (Client)::ImageUploadTask",
+   "Android Application (Client)::ResultActivity"
+  ],
+  [
+   "Android Application (Client)::ImageUploadTask",
+   "Flask Server (Backend)::server.py"
+  ],
+  [
+   "Android Application (Client)::MainActivity",
+   "Android Application (Client)::CameraActivity"
+  ],
+  [
+   "Android Application (Client)::MainActivity",
+   "Android Application (Client)::UI Resources::activity_main.xml"
+  ],
+  [
+   "Android Application (Client)::ResultActivity",
+   "Android Application (Client)::UI Resources::activity_result.xml"
+  ],
+  [
+   "Android Application (Client)::ResultActivity",
+   "Android Application (Client)::UI Resources::strings.xml"
+  ],
+  [
+   "Android Application (Client)::ResultActivity",
+   "Flask Server (Backend)::server.py"
+  ],
+  [
+   "Data Layer::Synthetic Graph Images",
+   "Flask Server (Backend)::graph_images.py"
+  ],
+  [
+   "Data Layer::Training Data",
+   "Flask Server (Backend)::graph_images.py"
+  ],
+  [
+   "Flask Server (Backend)::cn.py",
+   "Neural Network::TensorFlow CNN Model"
+  ],
+  [
+   "Flask Server (Backend)::generate_data.py",
+   "Data Layer::Synthetic Graph Images"
+  ],
+  [
+   "Flask Server (Backend)::graph_classifier.py",
+   "Neural Network::TensorFlow CNN Model"
+  ],
+  [
+   "Flask Server (Backend)::graph_images.py",
+   "Data Layer::Training Data"
+  ],
+  [
+   "Flask Server (Backend)::graph_images.py",
+   "Neural Network::TensorFlow CNN Model"
+  ],
+  [
+   "Flask Server (Backend)::server.py",
+   "Android Application (Client)::ImageUploadTask"
+  ],
+  [
+   "Flask Server (Backend)::server.py",
+   "Flask Server (Backend)::graph_classifier.py"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Android Application (Client)::CameraActivity",
+   "Camera API"
+  ],
+  [
+   "Android Application (Client)::ImageUploadTask",
+   "HTTP REST API"
+  ],
+  [
+   "Flask Server (Backend)::server.py",
+   "HTTP REST API"
+  ]
+ ],
+ "labels": {
+  "Android Application (Client)::CameraActivity": "CameraActivity",
+  "Android Application (Client)::CameraPreview": "CameraPreview",
+  "Android Application (Client)::ImageUploadTask": "ImageUploadTask",
+  "Android Application (Client)::MainActivity": "MainActivity",
+  "Android Application (Client)::ResultActivity": "ResultActivity",
+  "Android Application (Client)::SurfaceOverlay": "SurfaceOverlay",
+  "Android Application (Client)::UI Resources::activity_camera.xml": "activity_camera.xml",
+  "Android Application (Client)::UI Resources::activity_main.xml": "activity_main.xml",
+  "Android Application (Client)::UI Resources::activity_result.xml": "activity_result.xml",
+  "Android Application (Client)::UI Resources::strings.xml": "strings.xml",
+  "Data Layer::Synthetic Graph Images": "Synthetic Graph Images",
+  "Data Layer::Training Data": "Training Data",
+  "Flask Server (Backend)::cn.py": "cn.py",
+  "Flask Server (Backend)::generate_data.py": "generate_data.py",
+  "Flask Server (Backend)::graph_classifier.py": "graph_classifier.py",
+  "Flask Server (Backend)::graph_images.py": "graph_images.py",
+  "Flask Server (Backend)::server.py": "server.py",
+  "Camera API": "Camera API",
+  "HTTP REST API": "HTTP REST API",
+  "Neural Network::TensorFlow CNN Model": "TensorFlow CNN Model",
+  "Android Application (Client)::UI Resources": "UI Resources",
+  "Android Application (Client)": "Android Application (Client)",
+  "Data Layer": "Data Layer",
+  "Flask Server (Backend)": "Flask Server (Backend)",
+  "Neural Network": "Neural Network"
+ },
+ "notes": []
+}

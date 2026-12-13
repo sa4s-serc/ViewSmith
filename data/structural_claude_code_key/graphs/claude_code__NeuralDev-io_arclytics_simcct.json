@@ -1,0 +1,362 @@
+{
+ "nodes": [
+  "CI/CD::Bitbucket Pipelines",
+  "CI/CD::Google Cloud Build",
+  "Container Registry::Docker Images",
+  "Data Layer::MongoDB",
+  "Data Layer::MongoDB::Alloy Data",
+  "Data Layer::MongoDB::Simulation Data",
+  "Data Layer::MongoDB::User Data",
+  "Data Layer::Redis",
+  "Data Layer::Redis::Cache",
+  "Data Layer::Redis::Celery Queue",
+  "Data Layer::Redis::Session Store",
+  "Development Tools::Docker Compose",
+  "Development Tools::Skaffold",
+  "Development Tools::arc_cli.sh",
+  "Administrator",
+  "CI/CD",
+  "Container Registry",
+  "Data Layer",
+  "Development Tools",
+  "End User",
+  "Environment Variables",
+  "Kubernetes Cluster",
+  "Kubernetes YAML",
+  "Kubernetes Cluster::Arclytics Service Pod",
+  "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice",
+  "Kubernetes Cluster::Arclytics Service Pod::Elastic APM Agent",
+  "Kubernetes Cluster::Celery Worker Pod",
+  "Kubernetes Cluster::Celery Worker Pod::Celery Worker",
+  "Kubernetes Cluster::Celery Worker Pod::Task Queue Handler",
+  "Kubernetes Cluster::Frontend Pod",
+  "Kubernetes Cluster::Frontend Pod::Nginx",
+  "Kubernetes Cluster::Frontend Pod::React Client",
+  "Kubernetes Cluster::Frontend Pod::React Client::API Helpers",
+  "Kubernetes Cluster::Frontend Pod::React Client::Plotly Charts",
+  "Kubernetes Cluster::Frontend Pod::React Client::React Router",
+  "Kubernetes Cluster::Frontend Pod::React Client::Redux Store",
+  "Kubernetes Cluster::Jupyter Service Pod",
+  "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server",
+  "Kubernetes Cluster::Logging Pod",
+  "Kubernetes Cluster::Logging Pod::Fluentd",
+  "Kubernetes Cluster::Monitoring Pod",
+  "Kubernetes Cluster::Monitoring Pod::Elastic APM Server",
+  "Kubernetes Cluster::Monitoring Pod::Elasticsearch",
+  "Kubernetes Cluster::Monitoring Pod::Kibana",
+  "Kubernetes Cluster::SimCCT Service Pod",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::API Routes",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Middleware",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Schemas",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::User Management",
+  "Kubernetes Cluster::SimCCT Service Pod::Swagger Documentation",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_logging Library",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_simulation Package"
+ ],
+ "entity_nodes": [
+  "CI/CD::Bitbucket Pipelines",
+  "CI/CD::Google Cloud Build",
+  "Container Registry::Docker Images",
+  "Data Layer::MongoDB",
+  "Data Layer::MongoDB::Alloy Data",
+  "Data Layer::MongoDB::Simulation Data",
+  "Data Layer::MongoDB::User Data",
+  "Data Layer::Redis",
+  "Data Layer::Redis::Cache",
+  "Data Layer::Redis::Celery Queue",
+  "Data Layer::Redis::Session Store",
+  "Development Tools::Docker Compose",
+  "Development Tools::Skaffold",
+  "Development Tools::arc_cli.sh",
+  "Administrator",
+  "CI/CD",
+  "Container Registry",
+  "Data Layer",
+  "Development Tools",
+  "End User",
+  "Environment Variables",
+  "Kubernetes Cluster",
+  "Kubernetes YAML",
+  "Kubernetes Cluster::Arclytics Service Pod",
+  "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice",
+  "Kubernetes Cluster::Arclytics Service Pod::Elastic APM Agent",
+  "Kubernetes Cluster::Celery Worker Pod",
+  "Kubernetes Cluster::Celery Worker Pod::Celery Worker",
+  "Kubernetes Cluster::Celery Worker Pod::Task Queue Handler",
+  "Kubernetes Cluster::Frontend Pod",
+  "Kubernetes Cluster::Frontend Pod::Nginx",
+  "Kubernetes Cluster::Frontend Pod::React Client",
+  "Kubernetes Cluster::Frontend Pod::React Client::API Helpers",
+  "Kubernetes Cluster::Frontend Pod::React Client::Plotly Charts",
+  "Kubernetes Cluster::Frontend Pod::React Client::React Router",
+  "Kubernetes Cluster::Frontend Pod::React Client::Redux Store",
+  "Kubernetes Cluster::Jupyter Service Pod",
+  "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server",
+  "Kubernetes Cluster::Logging Pod",
+  "Kubernetes Cluster::Logging Pod::Fluentd",
+  "Kubernetes Cluster::Monitoring Pod",
+  "Kubernetes Cluster::Monitoring Pod::Elastic APM Server",
+  "Kubernetes Cluster::Monitoring Pod::Elasticsearch",
+  "Kubernetes Cluster::Monitoring Pod::Kibana",
+  "Kubernetes Cluster::SimCCT Service Pod",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::API Routes",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Middleware",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Schemas",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::User Management",
+  "Kubernetes Cluster::SimCCT Service Pod::Swagger Documentation",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_logging Library",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_simulation Package"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Administrator",
+   "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server"
+  ],
+  [
+   "Administrator",
+   "Kubernetes Cluster::Monitoring Pod::Kibana"
+  ],
+  [
+   "CI/CD",
+   "Container Registry::Docker Images"
+  ],
+  [
+   "CI/CD::Bitbucket Pipelines",
+   "CI/CD::Google Cloud Build"
+  ],
+  [
+   "CI/CD::Google Cloud Build",
+   "Container Registry"
+  ],
+  [
+   "Container Registry",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Development Tools::Docker Compose",
+   "Container Registry::Docker Images"
+  ],
+  [
+   "Development Tools::Skaffold",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Development Tools::arc_cli.sh",
+   "Development Tools::Docker Compose"
+  ],
+  [
+   "Development Tools::arc_cli.sh",
+   "Development Tools::Skaffold"
+  ],
+  [
+   "End User",
+   "Kubernetes Cluster::Frontend Pod::Nginx"
+  ],
+  [
+   "Environment Variables",
+   "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice"
+  ],
+  [
+   "Environment Variables",
+   "Kubernetes Cluster::Celery Worker Pod::Celery Worker"
+  ],
+  [
+   "Environment Variables",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice",
+   "Kubernetes Cluster::Logging Pod::Fluentd"
+  ],
+  [
+   "Kubernetes Cluster::Arclytics Service Pod::Elastic APM Agent",
+   "Kubernetes Cluster::Monitoring Pod::Elastic APM Server"
+  ],
+  [
+   "Kubernetes Cluster::Celery Worker Pod::Celery Worker",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Celery Worker Pod::Celery Worker",
+   "Data Layer::Redis::Celery Queue"
+  ],
+  [
+   "Kubernetes Cluster::Celery Worker Pod::Celery Worker",
+   "Kubernetes Cluster::Logging Pod::Fluentd"
+  ],
+  [
+   "Kubernetes Cluster::Celery Worker Pod::Task Queue Handler",
+   "Kubernetes Cluster::SimCCT Service Pod::arc_simulation Package"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Pod::Nginx",
+   "Kubernetes Cluster::Frontend Pod::React Client"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Pod::React Client",
+   "Kubernetes Cluster::Frontend Pod::React Client::API Helpers"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Pod::React Client::API Helpers",
+   "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Pod::React Client::API Helpers",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application"
+  ],
+  [
+   "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application"
+  ],
+  [
+   "Kubernetes Cluster::Logging Pod::Fluentd",
+   "Kubernetes Cluster::Monitoring Pod::Elasticsearch"
+  ],
+  [
+   "Kubernetes Cluster::Monitoring Pod::Elastic APM Server",
+   "Kubernetes Cluster::Monitoring Pod::Elasticsearch"
+  ],
+  [
+   "Kubernetes Cluster::Monitoring Pod::Elasticsearch",
+   "Kubernetes Cluster::Monitoring Pod::Kibana"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Data Layer::MongoDB"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Data Layer::Redis"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Data Layer::Redis::Celery Queue"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Kubernetes Cluster::Arclytics Service Pod::Elastic APM Agent"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Kubernetes Cluster::Logging Pod::Fluentd"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::User Management"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application",
+   "Kubernetes Cluster::SimCCT Service Pod::arc_logging Library"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::API Routes",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Middleware",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Middleware"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Schemas"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources",
+   "Kubernetes Cluster::SimCCT Service Pod::arc_simulation Package"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::User Management",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service"
+  ],
+  [
+   "Kubernetes Cluster::SimCCT Service Pod::Swagger Documentation",
+   "Kubernetes Cluster::SimCCT Service Pod::Flask Application"
+  ],
+  [
+   "Kubernetes YAML",
+   "Kubernetes Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CI/CD::Bitbucket Pipelines": "Bitbucket Pipelines",
+  "CI/CD::Google Cloud Build": "Google Cloud Build",
+  "Container Registry::Docker Images": "Docker Images",
+  "Data Layer::MongoDB": "MongoDB",
+  "Data Layer::MongoDB::Alloy Data": "Alloy Data",
+  "Data Layer::MongoDB::Simulation Data": "Simulation Data",
+  "Data Layer::MongoDB::User Data": "User Data",
+  "Data Layer::Redis": "Redis",
+  "Data Layer::Redis::Cache": "Cache",
+  "Data Layer::Redis::Celery Queue": "Celery Queue",
+  "Data Layer::Redis::Session Store": "Session Store",
+  "Development Tools::Docker Compose": "Docker Compose",
+  "Development Tools::Skaffold": "Skaffold",
+  "Development Tools::arc_cli.sh": "arc_cli.sh",
+  "Administrator": "Administrator",
+  "CI/CD": "CI/CD",
+  "Container Registry": "Container Registry",
+  "Data Layer": "Data Layer",
+  "Development Tools": "Development Tools",
+  "End User": "End User",
+  "Environment Variables": "Environment Variables",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes YAML": "Kubernetes YAML",
+  "Kubernetes Cluster::Arclytics Service Pod": "Arclytics Service Pod",
+  "Kubernetes Cluster::Arclytics Service Pod::Analytics Microservice": "Analytics Microservice",
+  "Kubernetes Cluster::Arclytics Service Pod::Elastic APM Agent": "Elastic APM Agent",
+  "Kubernetes Cluster::Celery Worker Pod": "Celery Worker Pod",
+  "Kubernetes Cluster::Celery Worker Pod::Celery Worker": "Celery Worker",
+  "Kubernetes Cluster::Celery Worker Pod::Task Queue Handler": "Task Queue Handler",
+  "Kubernetes Cluster::Frontend Pod": "Frontend Pod",
+  "Kubernetes Cluster::Frontend Pod::Nginx": "Nginx",
+  "Kubernetes Cluster::Frontend Pod::React Client": "React Client",
+  "Kubernetes Cluster::Frontend Pod::React Client::API Helpers": "API Helpers",
+  "Kubernetes Cluster::Frontend Pod::React Client::Plotly Charts": "Plotly Charts",
+  "Kubernetes Cluster::Frontend Pod::React Client::React Router": "React Router",
+  "Kubernetes Cluster::Frontend Pod::React Client::Redux Store": "Redux Store",
+  "Kubernetes Cluster::Jupyter Service Pod": "Jupyter Service Pod",
+  "Kubernetes Cluster::Jupyter Service Pod::Jupyter Notebook Server": "Jupyter Notebook Server",
+  "Kubernetes Cluster::Logging Pod": "Logging Pod",
+  "Kubernetes Cluster::Logging Pod::Fluentd": "Fluentd",
+  "Kubernetes Cluster::Monitoring Pod": "Monitoring Pod",
+  "Kubernetes Cluster::Monitoring Pod::Elastic APM Server": "Elastic APM Server",
+  "Kubernetes Cluster::Monitoring Pod::Elasticsearch": "Elasticsearch",
+  "Kubernetes Cluster::Monitoring Pod::Kibana": "Kibana",
+  "Kubernetes Cluster::SimCCT Service Pod": "SimCCT Service Pod",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application": "Flask Application",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::API Routes": "API Routes",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Authentication Service": "Authentication Service",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Middleware": "Middleware",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::REST Resources": "REST Resources",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::Schemas": "Schemas",
+  "Kubernetes Cluster::SimCCT Service Pod::Flask Application::User Management": "User Management",
+  "Kubernetes Cluster::SimCCT Service Pod::Swagger Documentation": "Swagger Documentation",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_logging Library": "arc_logging Library",
+  "Kubernetes Cluster::SimCCT Service Pod::arc_simulation Package": "arc_simulation Package"
+ },
+ "notes": []
+}

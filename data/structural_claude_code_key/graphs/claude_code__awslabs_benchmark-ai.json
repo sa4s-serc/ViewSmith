@@ -1,0 +1,209 @@
+{
+ "nodes": [
+  "User",
+  "bai-bff (Backend For Frontend)",
+  "Kafka Event Bus",
+  "fetcher-dispatcher",
+  "fetcher",
+  "executor",
+  "sm-executor",
+  "watcher",
+  "Kubernetes Cluster",
+  "SageMaker",
+  "metrics-pusher (sidecar)",
+  "metrics-extractor (sidecar)",
+  "cloudwatch-exporter",
+  "CloudWatch",
+  "ZooKeeper",
+  "S3 / HTTP"
+ ],
+ "entity_nodes": [
+  "User",
+  "bai-bff (Backend For Frontend)",
+  "Kafka Event Bus",
+  "fetcher-dispatcher",
+  "fetcher",
+  "executor",
+  "sm-executor",
+  "watcher",
+  "Kubernetes Cluster",
+  "SageMaker",
+  "metrics-pusher (sidecar)",
+  "metrics-extractor (sidecar)",
+  "cloudwatch-exporter",
+  "CloudWatch",
+  "ZooKeeper",
+  "S3 / HTTP"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Kafka Event Bus",
+   "bai-bff (Backend For Frontend)"
+  ],
+  [
+   "Kafka Event Bus",
+   "cloudwatch-exporter"
+  ],
+  [
+   "Kafka Event Bus",
+   "executor"
+  ],
+  [
+   "Kafka Event Bus",
+   "fetcher-dispatcher"
+  ],
+  [
+   "Kafka Event Bus",
+   "sm-executor"
+  ],
+  [
+   "Kubernetes Cluster",
+   "Kubernetes Cluster"
+  ],
+  [
+   "Kubernetes Cluster",
+   "fetcher"
+  ],
+  [
+   "Kubernetes Cluster",
+   "fetcher-dispatcher"
+  ],
+  [
+   "Kubernetes Cluster",
+   "metrics-extractor (sidecar)"
+  ],
+  [
+   "Kubernetes Cluster",
+   "metrics-pusher (sidecar)"
+  ],
+  [
+   "Kubernetes Cluster",
+   "watcher"
+  ],
+  [
+   "S3 / HTTP",
+   "fetcher"
+  ],
+  [
+   "SageMaker",
+   "watcher"
+  ],
+  [
+   "User",
+   "bai-bff (Backend For Frontend)"
+  ],
+  [
+   "ZooKeeper",
+   "fetcher"
+  ],
+  [
+   "bai-bff (Backend For Frontend)",
+   "Kafka Event Bus"
+  ],
+  [
+   "bai-bff (Backend For Frontend)",
+   "User"
+  ],
+  [
+   "bai-bff (Backend For Frontend)",
+   "bai-bff (Backend For Frontend)"
+  ],
+  [
+   "cloudwatch-exporter",
+   "CloudWatch"
+  ],
+  [
+   "executor",
+   "Kafka Event Bus"
+  ],
+  [
+   "executor",
+   "Kubernetes Cluster"
+  ],
+  [
+   "executor",
+   "executor"
+  ],
+  [
+   "fetcher",
+   "Kafka Event Bus"
+  ],
+  [
+   "fetcher",
+   "Kubernetes Cluster"
+  ],
+  [
+   "fetcher",
+   "S3 / HTTP"
+  ],
+  [
+   "fetcher",
+   "ZooKeeper"
+  ],
+  [
+   "fetcher-dispatcher",
+   "Kubernetes Cluster"
+  ],
+  [
+   "fetcher-dispatcher",
+   "ZooKeeper"
+  ],
+  [
+   "metrics-extractor (sidecar)",
+   "metrics-pusher (sidecar)"
+  ],
+  [
+   "metrics-pusher (sidecar)",
+   "Kafka Event Bus"
+  ],
+  [
+   "sm-executor",
+   "Kafka Event Bus"
+  ],
+  [
+   "sm-executor",
+   "SageMaker"
+  ],
+  [
+   "sm-executor",
+   "sm-executor"
+  ],
+  [
+   "watcher",
+   "Kafka Event Bus"
+  ],
+  [
+   "watcher",
+   "Kubernetes Cluster"
+  ],
+  [
+   "watcher",
+   "SageMaker"
+  ],
+  [
+   "watcher",
+   "watcher"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "bai-bff (Backend For Frontend)": "bai-bff (Backend For Frontend)",
+  "Kafka Event Bus": "Kafka Event Bus",
+  "fetcher-dispatcher": "fetcher-dispatcher",
+  "fetcher": "fetcher",
+  "executor": "executor",
+  "sm-executor": "sm-executor",
+  "watcher": "watcher",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "SageMaker": "SageMaker",
+  "metrics-pusher (sidecar)": "metrics-pusher (sidecar)",
+  "metrics-extractor (sidecar)": "metrics-extractor (sidecar)",
+  "cloudwatch-exporter": "cloudwatch-exporter",
+  "CloudWatch": "CloudWatch",
+  "ZooKeeper": "ZooKeeper",
+  "S3 / HTTP": "S3 / HTTP"
+ },
+ "notes": []
+}

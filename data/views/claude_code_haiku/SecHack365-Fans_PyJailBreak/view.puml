@@ -1,0 +1,135 @@
+@startuml PyJailBreak Component Diagram - Deployment & Control Flow
+!define FRONTEND_COLOR #E1F5FF
+!define STATE_COLOR #FFF9C4
+!define API_COLOR #F3E5F5
+!define BACKEND_COLOR #E8F5E9
+
+skinparam component {
+    BackgroundColor<<frontend>> FRONTEND_COLOR
+    BackgroundColor<<state>> STATE_COLOR
+    BackgroundColor<<api>> API_COLOR
+    BackgroundColor<<backend>> BACKEND_COLOR
+    BorderColor #333333
+}
+
+skinparam arrow {
+    Color #333333
+    FontColor #333333
+}
+
+package "Frontend Deployment (Next.js/React)" as FrontendDeploy {
+    package "Pages" {
+        component [index.tsx] as IndexPage <<frontend>>
+        component [_app.tsx] as AppComponent <<frontend>>
+        component [openapi.tsx] as OpenAPIPage <<frontend>>
+    }
+    
+    package "UI Components" {
+        component [RequestForm.tsx] as RequestForm <<frontend>>
+        component [DialogEditor.tsx] as DialogEditor <<frontend>>
+        component [DataGridFooters.tsx] as DataGridFooters <<frontend>>
+        component [statusChip.tsx] as StatusChip <<frontend>>
+        component [Layout Components] as Layout <<frontend>>
+    }
+    
+    package "Utilities & Helpers" {
+        component [importFile.tsx] as ImportFile <<frontend>>
+        component [downloadFile.ts] as DownloadFile <<frontend>>
+        component [payloads.ts] as DefaultPayloads <<frontend>>
+    }
+}
+
+package "State Management Layer (Redux)" as StateLayer {
+    component [Redux Store] as ReduxStore <<state>>
+    component [payloadsSlice.ts] as PayloadsSlice <<state>>
+    component [emulateSlice.ts] as EmulateSlice <<state>>
+    component [endPointsSlice.ts] as EndpointsSlice <<state>>
+    component [dialogSlice.ts] as DialogSlice <<state>>
+    component [PayloadsT.ts] as PayloadsType <<state>>
+    component [statusChipT.ts] as StatusChipType <<state>>
+}
+
+package "API Communication Layer" as APILayer {
+    component [ExecuteAttack.tsx] as ExecuteAttack <<api>>
+    component [API Client] as APIClient <<api>>
+}
+
+package "External Documentation" as ExtDocs {
+    component [Swagger UI] as SwaggerUI <<frontend>>
+    component [swagger.yaml] as SwaggerYAML <<frontend>>
+}
+
+package "Backend Deployment" as BackendDeploy {
+    component [PyJailBreak API] as PyJailBreakAPI <<backend>>
+    component [Scan Engine] as ScanEngine <<backend>>
+    component [Vulnerable Servers] as VulnerableServers <<backend>>
+}
+
+AppComponent --> ReduxStore : provides\nProvider
+IndexPage --> RequestForm : renders
+OpenAPIPage --> SwaggerUI : displays
+
+RequestForm --> PayloadsSlice : dispatch\nactions
+RequestForm --> EndpointsSlice : dispatch\nactions
+RequestForm --> EmulateSlice : subscribe
+RequestForm --> StatusChip : displays
+
+DialogEditor --> DialogSlice : dispatch\nactions
+DialogEditor --> PayloadsSlice : updates
+
+DataGridFooters --> ImportFile : triggers
+DataGridFooters --> DownloadFile : triggers
+
+ImportFile --> PayloadsSlice : import\npayloads
+DownloadFile --> PayloadsSlice : export\npayloads
+DefaultPayloads --> PayloadsSlice : initial\nstate
+
+PayloadsSlice --> ReduxStore : registered
+EmulateSlice --> ReduxStore : registered
+EndpointsSlice --> ReduxStore : registered
+DialogSlice --> ReduxStore : registered
+
+PayloadsSlice --> PayloadsType : uses\ntypes
+StatusChip --> StatusChipType : uses\ntypes
+
+RequestForm --> ExecuteAttack : triggers\nscan\nexecution
+ExecuteAttack --> APIClient : HTTP\nrequests
+
+APIClient --> PyJailBreakAPI : POST/GET\nrequests
+
+PyJailBreakAPI --> ScanEngine : orchestrates\nscans
+ScanEngine --> VulnerableServers : targets\nservers
+
+PyJailBreakAPI --> APIClient : responses
+
+SwaggerUI --> SwaggerYAML : documents
+SwaggerUI --> PyJailBreakAPI : interactive\nAPI docs
+
+note right of FrontendDeploy
+  Deployment: GitHub Pages
+  Build: Next.js SSR/SSG
+  Framework: React 18+
+end note
+
+note right of StateLayer
+  State Management:
+  Redux Toolkit
+  Centralized store
+  for UI state
+end note
+
+note right of APILayer
+  API Communication:
+  HTTP Client
+  Scan execution
+  Result retrieval
+end note
+
+note right of BackendDeploy
+  Deployment: 
+  REST API Server
+  Scan execution
+  Vulnerable apps
+end note
+
+@enduml

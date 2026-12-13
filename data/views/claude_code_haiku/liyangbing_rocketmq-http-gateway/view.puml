@@ -1,0 +1,156 @@
+@startuml RocketMQ HTTP Gateway Component Diagram
+!define COMPONENT_COLOR #E1F5FE
+!define INTERFACE_COLOR #FFF3E0
+!define EXTERNAL_COLOR #F3E5F5
+!define INTERNAL_COLOR #E8F5E9
+
+skinparam componentStyle uml2
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor COMPONENT_COLOR
+    BorderColor #01579B
+    ArrowColor #0277BD
+    FontColor #000000
+}
+skinparam interface {
+    BackgroundColor INTERFACE_COLOR
+    BorderColor #E65100
+    FontColor #000000
+}
+skinparam package {
+    BackgroundColor #FAFAFA
+    BorderColor #424242
+    FontColor #212121
+}
+
+' =======================
+' EXTERNAL SYSTEMS
+' =======================
+component "HTTP Clients" as HTTPClients <<external>>
+component "RocketMQ Cluster" as RocketMQCluster <<external>>
+component "HTTP Callback\nEndpoints" as CallbackEndpoints <<external>>
+
+' =======================
+' GATEWAY SYSTEM
+' =======================
+package "RocketMQ HTTP Gateway" {
+    
+    ' Transport Layer
+    package "Transport Layer (Netty)" {
+        component "Netty Server\n(Connection Listener)" as NettyServer
+        component "RequestDecoder" as ReqDecoder
+        component "RequestValidator" as ReqValidator
+        component "ResponseEncoder" as RespEncoder
+        component "NettyConnectionManager" as ConnManager
+        component "GatewayLoggingHandler" as LogHandler
+        
+        interface "Channel Interface" as ChannelIface
+        interface "HTTP Request Interface" as ReqIface
+        interface "HTTP Response Interface" as RespIface
+    }
+    
+    ' Processor Layer
+    package "Processor Layer" {
+        component "ProduceMessageProcessor" as ProduceProcessor
+        component "ProducerManager" as ProdManager
+        component "ConsumerManager" as ConsManager
+        component "HttpMessageListener\nConcurrently" as MsgListener
+        component "HttpExecutor" as HttpExec
+        component "SubscriptionChangeWatcher" as SubWatcher
+        component "Subscription Registry" as SubRegistry
+        
+        interface "Message Processing" as MsgProcIface
+        interface "Producer Interface" as ProdIface
+        interface "Consumer Interface" as ConsIface
+        interface "Callback Interface" as CallbackIface
+    }
+    
+    ' Common Layer
+    package "Common Layer" {
+        component "Service Base" as ServiceBase
+        component "HttpClients Factory" as HttpFactory
+        component "Configuration\nManager" as ConfigMgr
+    }
+}
+
+' =======================
+' CONNECTIVITY FLOWS
+' =======================
+
+' Inbound HTTP Connections
+HTTPClients -down-> NettyServer : "HTTP Request\n(TCP)"
+NettyServer -down-> ChannelIface : "establish"
+ChannelIface -down-> ReqDecoder : "incoming data"
+ReqDecoder -down-> ReqIface : "decoded message"
+ReqIface -down-> ReqValidator : "validate"
+
+' Request Processing Flow
+ReqValidator -right-> ProduceProcessor : "HTTP to Message\nProduction Request"
+ProduceProcessor -down-> MsgProcIface : "process"
+
+' Producer Path - Connectivity to RocketMQ
+ProduceProcessor -down-> ProdManager : "send message"
+ProdManager -down-> ProdIface : "produce"
+ProdIface -down-> RocketMQCluster : "TCP Connection\n(RocketMQ Protocol)"
+RocketMQCluster -left-> HTTPClients : "ACK Response"
+
+' Response Encoding
+ProdManager -up-> RespEncoder : "response data"
+RespEncoder -up-> RespIface : "encoded response"
+RespIface -up-> NettyServer : "HTTP Response"
+NettyServer -up-> HTTPClients : "HTTP 200/Error"
+
+' Consumer Path - Connectivity from RocketMQ
+RocketMQCluster -down-> ConsManager : "Subscribe Messages\n(TCP Connection)"
+ConsManager -down-> ConsIface : "consume"
+ConsIface -down-> MsgListener : "message events"
+MsgListener -right-> HttpExec : "trigger callback"
+HttpExec -down-> CallbackIface : "execute"
+
+' HTTP Callback Connections
+HttpExec -down-> HttpFactory : "get HTTP client"
+HttpFactory -down-> CallbackEndpoints : "HTTP POST\n(TCP Connection)"
+CallbackEndpoints -up-> MsgListener : "callback response"
+
+' Subscription Management
+SubWatcher -right-> SubRegistry : "monitor changes"
+SubRegistry -down-> ProdManager : "subscription\nconfig"
+SubRegistry -down-> ConsManager : "subscription\nconfig"
+
+' Configuration & Lifecycle
+ConfigMgr -down-> NettyServer : "gateway config"
+ConfigMgr -down-> ProdManager : "producer config"
+ConfigMgr -down-> ConsManager : "consumer config"
+
+ServiceBase <|-- ProdManager : "lifecycle\nmanagement"
+ServiceBase <|-- ConsManager : "lifecycle\nmanagement"
+ServiceBase <|-- HttpExec : "lifecycle\nmanagement"
+ServiceBase <|-- NettyServer : "lifecycle\nmanagement"
+
+' Connection Management
+ConnManager -down-> ChannelIface : "manage channel\nlifecycle"
+LogHandler -down-> ChannelIface : "log events"
+
+' Annotation for connectivity patterns
+note right of RocketMQCluster
+  **Connectivity Patterns:**
+  - Producer: TCP to RocketMQ Broker
+  - Consumer: Long poll/TCP subscription
+  - Naming Server: Bootstrap discovery
+end note
+
+note left of CallbackEndpoints
+  **HTTP Callback Pattern:**
+  - POST requests to consumer endpoints
+  - Connection pooling via HttpClients
+  - Retry mechanisms (configured)
+end note
+
+note top of NettyServer
+  **Gateway Entry Points:**
+  - Listens on configured TCP port
+  - Netty-based async processing
+  - Channel per client connection
+end note
+
+@enduml

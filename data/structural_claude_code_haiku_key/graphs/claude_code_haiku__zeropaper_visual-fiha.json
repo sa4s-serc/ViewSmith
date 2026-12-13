@@ -1,0 +1,203 @@
+{
+ "nodes": [
+  "Communication & Commands::Com Module",
+  "Communication & Commands::Commands",
+  "Display & Rendering Engine::Canvas2DLayer",
+  "Display & Rendering Engine::DisplayWorker",
+  "Display & Rendering Engine::Layer Manager",
+  "Display & Rendering Engine::ThreeJSLayer",
+  "External Systems::Audio Input",
+  "External Systems::Display Output",
+  "External Systems::MIDI Input",
+  "External Systems::VS Code API",
+  "Input Capture::Capture",
+  "Script Execution & State::ScriptRunner",
+  "Script Execution & State::Scriptable",
+  "User Interface - Webviews::AudioView",
+  "User Interface - Webviews::ControlView",
+  "User Interface - Webviews::DisplaysView",
+  "User Interface - Webviews::TimelineView",
+  "VS Code Extension Core::Redux Store",
+  "VS Code Extension Core::VFExtension",
+  "VS Code Extension Core::WebServer",
+  "Communication & Commands",
+  "Display & Rendering Engine",
+  "External Systems",
+  "Input Capture",
+  "Script Execution & State",
+  "User Interface - Webviews",
+  "VS Code Extension Core"
+ ],
+ "entity_nodes": [
+  "Communication & Commands::Com Module",
+  "Communication & Commands::Commands",
+  "Display & Rendering Engine::Canvas2DLayer",
+  "Display & Rendering Engine::DisplayWorker",
+  "Display & Rendering Engine::Layer Manager",
+  "Display & Rendering Engine::ThreeJSLayer",
+  "External Systems::Audio Input",
+  "External Systems::Display Output",
+  "External Systems::MIDI Input",
+  "External Systems::VS Code API",
+  "Input Capture::Capture",
+  "Script Execution & State::ScriptRunner",
+  "Script Execution & State::Scriptable",
+  "User Interface - Webviews::AudioView",
+  "User Interface - Webviews::ControlView",
+  "User Interface - Webviews::DisplaysView",
+  "User Interface - Webviews::TimelineView",
+  "VS Code Extension Core::Redux Store",
+  "VS Code Extension Core::VFExtension",
+  "VS Code Extension Core::WebServer"
+ ],
+ "grouping_nodes": [
+  "Communication & Commands",
+  "Display & Rendering Engine",
+  "External Systems",
+  "Input Capture",
+  "Script Execution & State",
+  "User Interface - Webviews",
+  "VS Code Extension Core"
+ ],
+ "edges": [
+  [
+   "Communication & Commands::Com Module",
+   "VS Code Extension Core::VFExtension"
+  ],
+  [
+   "Communication & Commands::Com Module",
+   "VS Code Extension Core::WebServer"
+  ],
+  [
+   "Communication & Commands::Commands",
+   "External Systems::VS Code API"
+  ],
+  [
+   "Display & Rendering Engine::DisplayWorker",
+   "Display & Rendering Engine::Layer Manager"
+  ],
+  [
+   "Display & Rendering Engine::DisplayWorker",
+   "Script Execution & State::ScriptRunner"
+  ],
+  [
+   "Display & Rendering Engine::Layer Manager",
+   "Display & Rendering Engine::Canvas2DLayer"
+  ],
+  [
+   "Display & Rendering Engine::Layer Manager",
+   "Display & Rendering Engine::ThreeJSLayer"
+  ],
+  [
+   "Input Capture::Capture",
+   "External Systems::Audio Input"
+  ],
+  [
+   "Input Capture::Capture",
+   "External Systems::MIDI Input"
+  ],
+  [
+   "Script Execution & State::ScriptRunner",
+   "Script Execution & State::Scriptable"
+  ],
+  [
+   "Script Execution & State::Scriptable",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "User Interface - Webviews::AudioView",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "User Interface - Webviews::ControlView",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "User Interface - Webviews::DisplaysView",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "User Interface - Webviews::TimelineView",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "Communication & Commands::Commands"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "External Systems::VS Code API"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "Input Capture::Capture"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "User Interface - Webviews::AudioView"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "User Interface - Webviews::ControlView"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "User Interface - Webviews::DisplaysView"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "User Interface - Webviews::TimelineView"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "VS Code Extension Core::Redux Store"
+  ],
+  [
+   "VS Code Extension Core::VFExtension",
+   "VS Code Extension Core::WebServer"
+  ],
+  [
+   "VS Code Extension Core::WebServer",
+   "Communication & Commands::Com Module"
+  ],
+  [
+   "VS Code Extension Core::WebServer",
+   "Display & Rendering Engine::DisplayWorker"
+  ],
+  [
+   "VS Code Extension Core::WebServer",
+   "External Systems::Display Output"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Communication & Commands::Com Module": "Com Module",
+  "Communication & Commands::Commands": "Commands",
+  "Display & Rendering Engine::Canvas2DLayer": "Canvas2DLayer",
+  "Display & Rendering Engine::DisplayWorker": "DisplayWorker",
+  "Display & Rendering Engine::Layer Manager": "Layer Manager",
+  "Display & Rendering Engine::ThreeJSLayer": "ThreeJSLayer",
+  "External Systems::Audio Input": "Audio Input",
+  "External Systems::Display Output": "Display Output",
+  "External Systems::MIDI Input": "MIDI Input",
+  "External Systems::VS Code API": "VS Code API",
+  "Input Capture::Capture": "Capture",
+  "Script Execution & State::ScriptRunner": "ScriptRunner",
+  "Script Execution & State::Scriptable": "Scriptable",
+  "User Interface - Webviews::AudioView": "AudioView",
+  "User Interface - Webviews::ControlView": "ControlView",
+  "User Interface - Webviews::DisplaysView": "DisplaysView",
+  "User Interface - Webviews::TimelineView": "TimelineView",
+  "VS Code Extension Core::Redux Store": "Redux Store",
+  "VS Code Extension Core::VFExtension": "VFExtension",
+  "VS Code Extension Core::WebServer": "WebServer",
+  "Communication & Commands": "Communication & Commands",
+  "Display & Rendering Engine": "Display & Rendering Engine",
+  "External Systems": "External Systems",
+  "Input Capture": "Input Capture",
+  "Script Execution & State": "Script Execution & State",
+  "User Interface - Webviews": "User Interface - Webviews",
+  "VS Code Extension Core": "VS Code Extension Core"
+ },
+ "notes": []
+}

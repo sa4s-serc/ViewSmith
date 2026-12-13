@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Messages are clearly labelled and the request/response flow can be followed, but the diagram is long and technical (Promise_Handler, .then()/.catch(), middleware internals). It does not clearly convey the simple synchronous-vs-asynchronous contrast the ground truth illustrates."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth contrasts two scenarios with Process A and Process B: synchronous (A waits for the response) and asynchronous (A continues working, then gets the response). The generated diagram has no synchronous case, no Process A/B pair and no 'wait' vs 'continue working' distinction. It adds many Express/Promise-specific participants absent from the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Like the ground truth it uses UML sequence notation with activation bars, applied uniformly. Semantically it describes a specific Express request pipeline rather than the generic sync/async comparison, so it is only loosely aligned with the ground truth."
+  }
+}

@@ -1,0 +1,168 @@
+{
+ "nodes": [
+  "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+  "Application Services::DataSending\\n(WebSocket)",
+  "Application Services::UserActivity\\n(Follow/Feed)",
+  "Authentication Layer::AuthFront\\n(BFF)",
+  "Authentication Layer::AuthServer\\n(JWT Auth)",
+  "Client Layer::React Frontend",
+  "Data Pipeline Layer::DataPipeline\\n(Ingestion)",
+  "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)",
+  "Data Stores::Cassandra\\n(Tweets & Analytics)",
+  "Data Stores::MongoDB\\n(User Data)",
+  "Data Stores::Redis\\n(Refresh Tokens\\n& Socket Tokens)",
+  "External Services::Email Service",
+  "External Services::Twitter API",
+  "Message Broker::Kafka\\n(Event Stream)",
+  "API Layer",
+  "Application Services",
+  "Authentication Layer",
+  "Client Layer",
+  "Data Pipeline Layer",
+  "Data Stores",
+  "External Services",
+  "Message Broker"
+ ],
+ "entity_nodes": [
+  "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+  "Application Services::DataSending\\n(WebSocket)",
+  "Application Services::UserActivity\\n(Follow/Feed)",
+  "Authentication Layer::AuthFront\\n(BFF)",
+  "Authentication Layer::AuthServer\\n(JWT Auth)",
+  "Client Layer::React Frontend",
+  "Data Pipeline Layer::DataPipeline\\n(Ingestion)",
+  "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)",
+  "Data Stores::Cassandra\\n(Tweets & Analytics)",
+  "Data Stores::MongoDB\\n(User Data)",
+  "Data Stores::Redis\\n(Refresh Tokens\\n& Socket Tokens)",
+  "External Services::Email Service",
+  "External Services::Twitter API",
+  "Message Broker::Kafka\\n(Event Stream)"
+ ],
+ "grouping_nodes": [
+  "API Layer",
+  "Application Services",
+  "Authentication Layer",
+  "Client Layer",
+  "Data Pipeline Layer",
+  "Data Stores",
+  "External Services",
+  "Message Broker"
+ ],
+ "edges": [
+  [
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+   "Application Services::DataSending\\n(WebSocket)"
+  ],
+  [
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+   "Application Services::UserActivity\\n(Follow/Feed)"
+  ],
+  [
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+   "Authentication Layer::AuthFront\\n(BFF)"
+  ],
+  [
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)",
+   "Client Layer::React Frontend"
+  ],
+  [
+   "Application Services::DataSending\\n(WebSocket)",
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)"
+  ],
+  [
+   "Application Services::DataSending\\n(WebSocket)",
+   "Data Stores::Cassandra\\n(Tweets & Analytics)"
+  ],
+  [
+   "Application Services::DataSending\\n(WebSocket)",
+   "Data Stores::Redis\\n(Refresh Tokens\\n& Socket Tokens)"
+  ],
+  [
+   "Application Services::UserActivity\\n(Follow/Feed)",
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)"
+  ],
+  [
+   "Application Services::UserActivity\\n(Follow/Feed)",
+   "Data Stores::Cassandra\\n(Tweets & Analytics)"
+  ],
+  [
+   "Authentication Layer::AuthFront\\n(BFF)",
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)"
+  ],
+  [
+   "Authentication Layer::AuthFront\\n(BFF)",
+   "Authentication Layer::AuthServer\\n(JWT Auth)"
+  ],
+  [
+   "Authentication Layer::AuthServer\\n(JWT Auth)",
+   "Authentication Layer::AuthFront\\n(BFF)"
+  ],
+  [
+   "Authentication Layer::AuthServer\\n(JWT Auth)",
+   "Data Stores::MongoDB\\n(User Data)"
+  ],
+  [
+   "Authentication Layer::AuthServer\\n(JWT Auth)",
+   "Data Stores::Redis\\n(Refresh Tokens\\n& Socket Tokens)"
+  ],
+  [
+   "Authentication Layer::AuthServer\\n(JWT Auth)",
+   "External Services::Email Service"
+  ],
+  [
+   "Client Layer::React Frontend",
+   "API Layer::API Gateway\\n(Spring Cloud Gateway)"
+  ],
+  [
+   "Data Pipeline Layer::DataPipeline\\n(Ingestion)",
+   "Message Broker::Kafka\\n(Event Stream)"
+  ],
+  [
+   "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)",
+   "Data Stores::Cassandra\\n(Tweets & Analytics)"
+  ],
+  [
+   "Data Stores::Cassandra\\n(Tweets & Analytics)",
+   "Application Services::DataSending\\n(WebSocket)"
+  ],
+  [
+   "Data Stores::Cassandra\\n(Tweets & Analytics)",
+   "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)"
+  ],
+  [
+   "External Services::Twitter API",
+   "Data Pipeline Layer::DataPipeline\\n(Ingestion)"
+  ],
+  [
+   "Message Broker::Kafka\\n(Event Stream)",
+   "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Layer::API Gateway\\n(Spring Cloud Gateway)": "API Gateway\\n(Spring Cloud Gateway)",
+  "Application Services::DataSending\\n(WebSocket)": "DataSending\\n(WebSocket)",
+  "Application Services::UserActivity\\n(Follow/Feed)": "UserActivity\\n(Follow/Feed)",
+  "Authentication Layer::AuthFront\\n(BFF)": "AuthFront\\n(BFF)",
+  "Authentication Layer::AuthServer\\n(JWT Auth)": "AuthServer\\n(JWT Auth)",
+  "Client Layer::React Frontend": "React Frontend",
+  "Data Pipeline Layer::DataPipeline\\n(Ingestion)": "DataPipeline\\n(Ingestion)",
+  "Data Pipeline Layer::DataProcessing\\n(Spark Analytics)": "DataProcessing\\n(Spark Analytics)",
+  "Data Stores::Cassandra\\n(Tweets & Analytics)": "Cassandra\\n(Tweets & Analytics)",
+  "Data Stores::MongoDB\\n(User Data)": "MongoDB\\n(User Data)",
+  "Data Stores::Redis\\n(Refresh Tokens\\n& Socket Tokens)": "Redis\\n(Refresh Tokens\\n& Socket Tokens)",
+  "External Services::Email Service": "Email Service",
+  "External Services::Twitter API": "Twitter API",
+  "Message Broker::Kafka\\n(Event Stream)": "Kafka\\n(Event Stream)",
+  "API Layer": "API Layer",
+  "Application Services": "Application Services",
+  "Authentication Layer": "Authentication Layer",
+  "Client Layer": "Client Layer",
+  "Data Pipeline Layer": "Data Pipeline Layer",
+  "Data Stores": "Data Stores",
+  "External Services": "External Services",
+  "Message Broker": "Message Broker"
+ },
+ "notes": []
+}

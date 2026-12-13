@@ -1,0 +1,90 @@
+@startuml CompassUTD_Deployment_Architecture
+
+skinparam componentStyle uml2
+skinparam backgroundColor #FFFFFF
+skinparam linetype ortho
+
+package "Google Cloud Run\n(Container Deployment)" {
+    
+    package "API Layer" {
+        component [FastAPI\nWeb Server] as api
+        component [Session Manager\n(Cookie-based)] as session_mgr
+    }
+    
+    package "Inference & Orchestration Layer" {
+        component [CompassUTD\nInference Engine] as inference
+        component [Input Filter\n(LLM-based)] as filter
+        component [Langchain\nAgent] as agent
+        component [ZeroShot Agent\nConfig] as agent_config
+    }
+    
+    package "Tool Layer" {
+        component [CompassToolkit\n(Factory Pattern)] as toolkit
+        
+        package "Search & Retrieval Tools" {
+            component [Search Course\nTool] as search_course
+            component [Search Degree\nTool] as search_degree
+            component [Search General\nTool] as search_general
+            component [Definition Lookup\n(TextBlob)] as definition
+        }
+        
+        package "Professor Rating Tools" {
+            component [RateMyProfessor\nTool] as rmp_tool
+        }
+    }
+    
+    package "Data Processing Layer" {
+        component [Web Scraper\nModule] as webscraper
+        component [Text Extractor\n(HTML/PDF)] as text_extractor
+    }
+}
+
+package "Google Cloud Platform" {
+    component [Vertex AI\n(PaLM 2 LLM)] as vertex_ai
+    database [MongoDB\n(Chat History)] as mongodb
+}
+
+package "Third-Party APIs" {
+    component [Google\nSearch API] as google_search_api
+    component [RateMyProfessor\nAPI] as rmp_api
+}
+
+' Internal Component Relationships
+
+api --> session_mgr
+api --> inference
+
+inference --> filter
+inference --> agent
+agent --> agent_config
+agent --> toolkit
+
+toolkit --> search_course
+toolkit --> search_degree
+toolkit --> search_general
+toolkit --> definition
+toolkit --> rmp_tool
+
+search_course --> text_extractor
+search_degree --> text_extractor
+search_general --> text_extractor
+text_extractor --> webscraper
+
+' External Service Dependencies
+
+filter --> vertex_ai
+agent --> vertex_ai
+inference --> vertex_ai
+
+session_mgr --> mongodb
+api --> mongodb
+
+search_course --> google_search_api
+search_degree --> google_search_api
+search_general --> google_search_api
+definition --> google_search_api
+webscraper --> google_search_api
+
+rmp_tool --> rmp_api
+
+@enduml

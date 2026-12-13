@@ -1,0 +1,372 @@
+{
+ "nodes": [
+  "Background Job Layer::CustomURLWorker",
+  "Background Job Layer::DropboxWorker",
+  "Background Job Layer::EmailWorker",
+  "Background Job Layer::FTPWorker",
+  "Background Job Layer::GoogleDriveWorker",
+  "Background Job Layer::SFTPWorker",
+  "Background Job Layer::WorkManager",
+  "Configuration Layer::AppSettings",
+  "Configuration Layer::PreferenceHelper",
+  "Configuration Layer::Session",
+  "Core Service Layer::EventBus",
+  "Core Service Layer::GeneralLocationListener",
+  "Core Service Layer::GpsLoggingService",
+  "Data Processing Layer::CSVLogger",
+  "Data Processing Layer::FileLoggerFactory",
+  "Data Processing Layer::GPXLogger",
+  "Data Processing Layer::GeoJSONLogger",
+  "Data Processing Layer::KMLLogger",
+  "Data Processing Layer::NMEALogger",
+  "External Applications::ContentProvider",
+  "External Applications::TaskerReceiver",
+  "External Service Integration::CustomURLManager",
+  "External Service Integration::DropboxManager",
+  "External Service Integration::FileSender",
+  "External Service Integration::GoogleDriveManager",
+  "External Service Integration::OpenStreetMapManager",
+  "External Service Integration::OwnCloudManager",
+  "External Services::Custom HTTP/HTTPS",
+  "External Services::Dropbox API",
+  "External Services::Email Server",
+  "External Services::FTP/SFTP Server",
+  "External Services::Google Drive API",
+  "External Services::OpenStreetMap API",
+  "External Services::OwnCloud API",
+  "Platform Services::Accelerometer",
+  "Platform Services::FileStorage",
+  "Platform Services::LocationProviders",
+  "Platform Services::Notifications",
+  "UI Layer::GpsMainActivity",
+  "UI Layer::LogViewingUI",
+  "UI Layer::MainPreferenceActivity",
+  "Background Job Layer",
+  "Configuration Layer",
+  "Core Service Layer",
+  "Data Processing Layer",
+  "External Applications",
+  "External Service Integration",
+  "External Services",
+  "Platform Services",
+  "UI Layer"
+ ],
+ "entity_nodes": [
+  "Background Job Layer::CustomURLWorker",
+  "Background Job Layer::DropboxWorker",
+  "Background Job Layer::EmailWorker",
+  "Background Job Layer::FTPWorker",
+  "Background Job Layer::GoogleDriveWorker",
+  "Background Job Layer::SFTPWorker",
+  "Background Job Layer::WorkManager",
+  "Configuration Layer::AppSettings",
+  "Configuration Layer::PreferenceHelper",
+  "Configuration Layer::Session",
+  "Core Service Layer::EventBus",
+  "Core Service Layer::GeneralLocationListener",
+  "Core Service Layer::GpsLoggingService",
+  "Data Processing Layer::CSVLogger",
+  "Data Processing Layer::FileLoggerFactory",
+  "Data Processing Layer::GPXLogger",
+  "Data Processing Layer::GeoJSONLogger",
+  "Data Processing Layer::KMLLogger",
+  "Data Processing Layer::NMEALogger",
+  "External Applications::ContentProvider",
+  "External Applications::TaskerReceiver",
+  "External Service Integration::CustomURLManager",
+  "External Service Integration::DropboxManager",
+  "External Service Integration::FileSender",
+  "External Service Integration::GoogleDriveManager",
+  "External Service Integration::OpenStreetMapManager",
+  "External Service Integration::OwnCloudManager",
+  "External Services::Custom HTTP/HTTPS",
+  "External Services::Dropbox API",
+  "External Services::Email Server",
+  "External Services::FTP/SFTP Server",
+  "External Services::Google Drive API",
+  "External Services::OpenStreetMap API",
+  "External Services::OwnCloud API",
+  "Platform Services::Accelerometer",
+  "Platform Services::FileStorage",
+  "Platform Services::LocationProviders",
+  "Platform Services::Notifications",
+  "UI Layer::GpsMainActivity",
+  "UI Layer::LogViewingUI",
+  "UI Layer::MainPreferenceActivity"
+ ],
+ "grouping_nodes": [
+  "Background Job Layer",
+  "Configuration Layer",
+  "Core Service Layer",
+  "Data Processing Layer",
+  "External Applications",
+  "External Service Integration",
+  "External Services",
+  "Platform Services",
+  "UI Layer"
+ ],
+ "edges": [
+  [
+   "Background Job Layer::CustomURLWorker",
+   "External Service Integration::CustomURLManager"
+  ],
+  [
+   "Background Job Layer::DropboxWorker",
+   "External Service Integration::DropboxManager"
+  ],
+  [
+   "Background Job Layer::EmailWorker",
+   "External Service Integration::FileSender"
+  ],
+  [
+   "Background Job Layer::FTPWorker",
+   "External Service Integration::FileSender"
+  ],
+  [
+   "Background Job Layer::GoogleDriveWorker",
+   "External Service Integration::GoogleDriveManager"
+  ],
+  [
+   "Background Job Layer::SFTPWorker",
+   "External Service Integration::FileSender"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::CustomURLWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::DropboxWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::EmailWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::FTPWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::GoogleDriveWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Background Job Layer::SFTPWorker"
+  ],
+  [
+   "Background Job Layer::WorkManager",
+   "Configuration Layer::PreferenceHelper"
+  ],
+  [
+   "Configuration Layer::AppSettings",
+   "Configuration Layer::PreferenceHelper"
+  ],
+  [
+   "Configuration Layer::PreferenceHelper",
+   "Configuration Layer::Session"
+  ],
+  [
+   "Core Service Layer::GeneralLocationListener",
+   "Core Service Layer::GpsLoggingService"
+  ],
+  [
+   "Core Service Layer::GeneralLocationListener",
+   "Platform Services::Accelerometer"
+  ],
+  [
+   "Core Service Layer::GeneralLocationListener",
+   "Platform Services::LocationProviders"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Background Job Layer::WorkManager"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Configuration Layer::PreferenceHelper"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Core Service Layer::EventBus"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Core Service Layer::GeneralLocationListener"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Data Processing Layer::FileLoggerFactory"
+  ],
+  [
+   "Core Service Layer::GpsLoggingService",
+   "Platform Services::Notifications"
+  ],
+  [
+   "Data Processing Layer::CSVLogger",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Configuration Layer::PreferenceHelper"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Data Processing Layer::CSVLogger"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Data Processing Layer::GPXLogger"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Data Processing Layer::GeoJSONLogger"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Data Processing Layer::KMLLogger"
+  ],
+  [
+   "Data Processing Layer::FileLoggerFactory",
+   "Data Processing Layer::NMEALogger"
+  ],
+  [
+   "Data Processing Layer::GPXLogger",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "Data Processing Layer::GeoJSONLogger",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "Data Processing Layer::KMLLogger",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "Data Processing Layer::NMEALogger",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Applications::ContentProvider",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Applications::TaskerReceiver",
+   "Core Service Layer::GpsLoggingService"
+  ],
+  [
+   "External Service Integration::CustomURLManager",
+   "External Services::Custom HTTP/HTTPS"
+  ],
+  [
+   "External Service Integration::CustomURLManager",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Service Integration::DropboxManager",
+   "External Services::Dropbox API"
+  ],
+  [
+   "External Service Integration::DropboxManager",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Service Integration::FileSender",
+   "External Services::Email Server"
+  ],
+  [
+   "External Service Integration::FileSender",
+   "External Services::FTP/SFTP Server"
+  ],
+  [
+   "External Service Integration::FileSender",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Service Integration::GoogleDriveManager",
+   "External Services::Google Drive API"
+  ],
+  [
+   "External Service Integration::GoogleDriveManager",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "External Service Integration::OpenStreetMapManager",
+   "External Services::OpenStreetMap API"
+  ],
+  [
+   "External Service Integration::OwnCloudManager",
+   "External Services::OwnCloud API"
+  ],
+  [
+   "UI Layer::GpsMainActivity",
+   "Core Service Layer::EventBus"
+  ],
+  [
+   "UI Layer::GpsMainActivity",
+   "Core Service Layer::GpsLoggingService"
+  ],
+  [
+   "UI Layer::LogViewingUI",
+   "Platform Services::FileStorage"
+  ],
+  [
+   "UI Layer::MainPreferenceActivity",
+   "Configuration Layer::PreferenceHelper"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Background Job Layer::CustomURLWorker": "CustomURLWorker",
+  "Background Job Layer::DropboxWorker": "DropboxWorker",
+  "Background Job Layer::EmailWorker": "EmailWorker",
+  "Background Job Layer::FTPWorker": "FTPWorker",
+  "Background Job Layer::GoogleDriveWorker": "GoogleDriveWorker",
+  "Background Job Layer::SFTPWorker": "SFTPWorker",
+  "Background Job Layer::WorkManager": "WorkManager",
+  "Configuration Layer::AppSettings": "AppSettings",
+  "Configuration Layer::PreferenceHelper": "PreferenceHelper",
+  "Configuration Layer::Session": "Session",
+  "Core Service Layer::EventBus": "EventBus",
+  "Core Service Layer::GeneralLocationListener": "GeneralLocationListener",
+  "Core Service Layer::GpsLoggingService": "GpsLoggingService",
+  "Data Processing Layer::CSVLogger": "CSVLogger",
+  "Data Processing Layer::FileLoggerFactory": "FileLoggerFactory",
+  "Data Processing Layer::GPXLogger": "GPXLogger",
+  "Data Processing Layer::GeoJSONLogger": "GeoJSONLogger",
+  "Data Processing Layer::KMLLogger": "KMLLogger",
+  "Data Processing Layer::NMEALogger": "NMEALogger",
+  "External Applications::ContentProvider": "ContentProvider",
+  "External Applications::TaskerReceiver": "TaskerReceiver",
+  "External Service Integration::CustomURLManager": "CustomURLManager",
+  "External Service Integration::DropboxManager": "DropboxManager",
+  "External Service Integration::FileSender": "FileSender",
+  "External Service Integration::GoogleDriveManager": "GoogleDriveManager",
+  "External Service Integration::OpenStreetMapManager": "OpenStreetMapManager",
+  "External Service Integration::OwnCloudManager": "OwnCloudManager",
+  "External Services::Custom HTTP/HTTPS": "Custom HTTP/HTTPS",
+  "External Services::Dropbox API": "Dropbox API",
+  "External Services::Email Server": "Email Server",
+  "External Services::FTP/SFTP Server": "FTP/SFTP Server",
+  "External Services::Google Drive API": "Google Drive API",
+  "External Services::OpenStreetMap API": "OpenStreetMap API",
+  "External Services::OwnCloud API": "OwnCloud API",
+  "Platform Services::Accelerometer": "Accelerometer",
+  "Platform Services::FileStorage": "FileStorage",
+  "Platform Services::LocationProviders": "LocationProviders",
+  "Platform Services::Notifications": "Notifications",
+  "UI Layer::GpsMainActivity": "GpsMainActivity",
+  "UI Layer::LogViewingUI": "LogViewingUI",
+  "UI Layer::MainPreferenceActivity": "MainPreferenceActivity",
+  "Background Job Layer": "Background Job Layer",
+  "Configuration Layer": "Configuration Layer",
+  "Core Service Layer": "Core Service Layer",
+  "Data Processing Layer": "Data Processing Layer",
+  "External Applications": "External Applications",
+  "External Service Integration": "External Service Integration",
+  "External Services": "External Services",
+  "Platform Services": "Platform Services",
+  "UI Layer": "UI Layer"
+ },
+ "notes": []
+}

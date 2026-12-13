@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "The sequence diagram is clearly laid out with numbered, descriptive messages, notes and a loop frame; participants are named and annotated with their roles."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "None of the ground-truth participants (Client, SageMaker, ECS, S3) or interactions (estimator fit, download inputs, run image/copy/exec python, upload outputs, get output) appear. The diagram depicts an entirely different flow (Kafka, Kubernetes, executor, watcher, metrics services)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Although internally uniform and also a sequence diagram, it is semantically unrelated to the ground truth: different system, participants and message flow."
+  }
+}

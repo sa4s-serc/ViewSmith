@@ -1,0 +1,21 @@
+@startuml
+actor User
+participant "Home Assistant" as HA
+participant "Coffee Client" as CC
+participant "Flash Server\n(Coffee Machine)" as FSCM
+participant "Flash Server\n(Provider)" as FSP
+participant "IOTA Tangle" as Tangle
+
+User -> HA: Select brew coffee
+HA -> CC: MQTT: brew_coffee command
+CC -> FSCM: Initiate flash payment
+FSCM -> FSP: Send payment via channel
+FSP -> Tangle: Broadcast channel state update
+Tangle -> FSP: Confirm state update
+FSP -> FSCM: Acknowledge payment received
+FSCM -> CC: Payment confirmed
+CC -> CC: Simulate coffee brewing
+CC -> HA: MQTT: coffee_ready status
+HA -> User: Display coffee ready
+
+@enduml

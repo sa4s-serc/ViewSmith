@@ -1,0 +1,487 @@
+{
+ "nodes": [
+  "Authentication Mechanisms::JWT Auth",
+  "Authentication Mechanisms::Kerberos Auth",
+  "Authentication Mechanisms::LDAP Auth",
+  "Authentication Mechanisms::OpenID Connect",
+  "Authentication Mechanisms::X.509 Certificates",
+  "Cluster Management::ClusterCoordinator",
+  "Cluster Management::HTTP Request Replication",
+  "Cluster Management::Heartbeat Mechanism",
+  "Cluster Management::ZooKeeper",
+  "Controller Services::ControllerService",
+  "Controller Services::ControllerServiceProvider",
+  "Controller Services::SSLContextService",
+  "Data Format Processors::Avro Processors",
+  "Data Format Processors::File Validators",
+  "Data Format Processors::ORC Processors",
+  "Data Format Processors::XML Processors",
+  "Data Transfer::Load Balancer",
+  "Data Transfer::Site-to-Site HTTP",
+  "Extension & Integration::ExecuteScript",
+  "Extension & Integration::InvokeScriptedProcessor",
+  "Extension & Integration::NAR Bundle System",
+  "Extension & Integration::Schema Registry",
+  "External System Integrations::AMQP/RabbitMQ",
+  "External System Integrations::Apache Druid",
+  "External System Integrations::Apache Ignite",
+  "External System Integrations::Couchbase",
+  "External System Integrations::GCP Bundle",
+  "External System Integrations::Hadoop Bundle",
+  "External System Integrations::JMS",
+  "External System Integrations::Kafka Bundle",
+  "Flow Management::FlowFileQueue",
+  "Flow Management::FlowRegistry",
+  "Flow Management::FlowSynchronizer",
+  "Flow Management::StandardFlowService",
+  "NiFi Core Framework::Connection",
+  "NiFi Core Framework::FlowController",
+  "NiFi Core Framework::FlowFile",
+  "NiFi Core Framework::ProcessGroup",
+  "NiFi Core Framework::ProcessScheduler",
+  "NiFi Core Framework::ProcessSession",
+  "Orchsym Extensions::Branding Extension",
+  "Orchsym Extensions::Custom Bootstrap",
+  "Orchsym Extensions::Orchsym Login Provider",
+  "Orchsym Extensions::Usage Data Collection",
+  "REST API Layer::DTOs/Entities",
+  "REST API Layer::REST Resources",
+  "REST API Layer::Spring Configuration",
+  "Repository Layer::Content Repository",
+  "Repository Layer::FlowFile Repository",
+  "Repository Layer::Provenance Repository",
+  "Security & Authorization::Access Policies",
+  "Security & Authorization::Authorizer",
+  "Security & Authorization::Login Identity Provider",
+  "Security & Authorization::Sensitive Property Encryption",
+  "Security & Authorization::Spring Security",
+  "State Management::Local StateManager",
+  "State Management::StateManagerProvider",
+  "State Management::ZooKeeper StateManager",
+  "Storage Layer::Keystore/Truststore",
+  "Storage Layer::flow.xml.gz",
+  "User Interface::AngularJS Components",
+  "User Interface::Web UI",
+  "User Interface::jQuery Components",
+  "Authentication Mechanisms",
+  "Cluster Management",
+  "Controller Services",
+  "Data Format Processors",
+  "Data Transfer",
+  "Extension & Integration",
+  "External System Integrations",
+  "Flow Management",
+  "NiFi Core Framework",
+  "Orchsym Extensions",
+  "REST API Layer",
+  "Repository Layer",
+  "Security & Authorization",
+  "State Management",
+  "Storage Layer",
+  "User Interface"
+ ],
+ "entity_nodes": [
+  "Authentication Mechanisms::JWT Auth",
+  "Authentication Mechanisms::Kerberos Auth",
+  "Authentication Mechanisms::LDAP Auth",
+  "Authentication Mechanisms::OpenID Connect",
+  "Authentication Mechanisms::X.509 Certificates",
+  "Cluster Management::ClusterCoordinator",
+  "Cluster Management::HTTP Request Replication",
+  "Cluster Management::Heartbeat Mechanism",
+  "Cluster Management::ZooKeeper",
+  "Controller Services::ControllerService",
+  "Controller Services::ControllerServiceProvider",
+  "Controller Services::SSLContextService",
+  "Data Format Processors::Avro Processors",
+  "Data Format Processors::File Validators",
+  "Data Format Processors::ORC Processors",
+  "Data Format Processors::XML Processors",
+  "Data Transfer::Load Balancer",
+  "Data Transfer::Site-to-Site HTTP",
+  "Extension & Integration::ExecuteScript",
+  "Extension & Integration::InvokeScriptedProcessor",
+  "Extension & Integration::NAR Bundle System",
+  "Extension & Integration::Schema Registry",
+  "External System Integrations::AMQP/RabbitMQ",
+  "External System Integrations::Apache Druid",
+  "External System Integrations::Apache Ignite",
+  "External System Integrations::Couchbase",
+  "External System Integrations::GCP Bundle",
+  "External System Integrations::Hadoop Bundle",
+  "External System Integrations::JMS",
+  "External System Integrations::Kafka Bundle",
+  "Flow Management::FlowFileQueue",
+  "Flow Management::FlowRegistry",
+  "Flow Management::FlowSynchronizer",
+  "Flow Management::StandardFlowService",
+  "NiFi Core Framework::Connection",
+  "NiFi Core Framework::FlowController",
+  "NiFi Core Framework::FlowFile",
+  "NiFi Core Framework::ProcessGroup",
+  "NiFi Core Framework::ProcessScheduler",
+  "NiFi Core Framework::ProcessSession",
+  "Orchsym Extensions::Branding Extension",
+  "Orchsym Extensions::Custom Bootstrap",
+  "Orchsym Extensions::Orchsym Login Provider",
+  "Orchsym Extensions::Usage Data Collection",
+  "REST API Layer::DTOs/Entities",
+  "REST API Layer::REST Resources",
+  "REST API Layer::Spring Configuration",
+  "Repository Layer::Content Repository",
+  "Repository Layer::FlowFile Repository",
+  "Repository Layer::Provenance Repository",
+  "Security & Authorization::Access Policies",
+  "Security & Authorization::Authorizer",
+  "Security & Authorization::Login Identity Provider",
+  "Security & Authorization::Sensitive Property Encryption",
+  "Security & Authorization::Spring Security",
+  "State Management::Local StateManager",
+  "State Management::StateManagerProvider",
+  "State Management::ZooKeeper StateManager",
+  "Storage Layer::Keystore/Truststore",
+  "Storage Layer::flow.xml.gz",
+  "User Interface::AngularJS Components",
+  "User Interface::Web UI",
+  "User Interface::jQuery Components"
+ ],
+ "grouping_nodes": [
+  "Authentication Mechanisms",
+  "Cluster Management",
+  "Controller Services",
+  "Data Format Processors",
+  "Data Transfer",
+  "Extension & Integration",
+  "External System Integrations",
+  "Flow Management",
+  "NiFi Core Framework",
+  "Orchsym Extensions",
+  "REST API Layer",
+  "Repository Layer",
+  "Security & Authorization",
+  "State Management",
+  "Storage Layer",
+  "User Interface"
+ ],
+ "edges": [
+  [
+   "Cluster Management::ClusterCoordinator",
+   "Cluster Management::HTTP Request Replication"
+  ],
+  [
+   "Cluster Management::ClusterCoordinator",
+   "Cluster Management::Heartbeat Mechanism"
+  ],
+  [
+   "Cluster Management::ClusterCoordinator",
+   "Cluster Management::ZooKeeper"
+  ],
+  [
+   "Controller Services::ControllerServiceProvider",
+   "Controller Services::ControllerService"
+  ],
+  [
+   "Controller Services::ControllerServiceProvider",
+   "Controller Services::SSLContextService"
+  ],
+  [
+   "Controller Services::SSLContextService",
+   "Storage Layer::Keystore/Truststore"
+  ],
+  [
+   "Data Format Processors::Avro Processors",
+   "Extension & Integration::Schema Registry"
+  ],
+  [
+   "Data Transfer::Site-to-Site HTTP",
+   "Controller Services::SSLContextService"
+  ],
+  [
+   "Data Transfer::Site-to-Site HTTP",
+   "Data Transfer::Load Balancer"
+  ],
+  [
+   "Extension & Integration::ExecuteScript",
+   "NiFi Core Framework::ProcessSession"
+  ],
+  [
+   "Extension & Integration::InvokeScriptedProcessor",
+   "NiFi Core Framework::ProcessSession"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "Data Format Processors::Avro Processors"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "Data Format Processors::File Validators"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "Data Format Processors::ORC Processors"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "Data Format Processors::XML Processors"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::AMQP/RabbitMQ"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::Apache Druid"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::Apache Ignite"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::Couchbase"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::GCP Bundle"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::Hadoop Bundle"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::JMS"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "External System Integrations::Kafka Bundle"
+  ],
+  [
+   "Extension & Integration::NAR Bundle System",
+   "NiFi Core Framework::FlowController"
+  ],
+  [
+   "Flow Management::FlowFileQueue",
+   "NiFi Core Framework::Connection"
+  ],
+  [
+   "Flow Management::FlowRegistry",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "Flow Management::FlowSynchronizer",
+   "Cluster Management::ClusterCoordinator"
+  ],
+  [
+   "Flow Management::StandardFlowService",
+   "Flow Management::FlowSynchronizer"
+  ],
+  [
+   "Flow Management::StandardFlowService",
+   "Storage Layer::flow.xml.gz"
+  ],
+  [
+   "NiFi Core Framework::FlowController",
+   "Controller Services::ControllerServiceProvider"
+  ],
+  [
+   "NiFi Core Framework::FlowController",
+   "NiFi Core Framework::ProcessGroup"
+  ],
+  [
+   "NiFi Core Framework::FlowController",
+   "NiFi Core Framework::ProcessScheduler"
+  ],
+  [
+   "NiFi Core Framework::FlowController",
+   "Security & Authorization::Authorizer"
+  ],
+  [
+   "NiFi Core Framework::FlowController",
+   "State Management::StateManagerProvider"
+  ],
+  [
+   "NiFi Core Framework::ProcessGroup",
+   "Controller Services::ControllerService"
+  ],
+  [
+   "NiFi Core Framework::ProcessGroup",
+   "NiFi Core Framework::Connection"
+  ],
+  [
+   "NiFi Core Framework::ProcessScheduler",
+   "NiFi Core Framework::ProcessSession"
+  ],
+  [
+   "NiFi Core Framework::ProcessSession",
+   "NiFi Core Framework::FlowFile"
+  ],
+  [
+   "NiFi Core Framework::ProcessSession",
+   "Repository Layer::Content Repository"
+  ],
+  [
+   "NiFi Core Framework::ProcessSession",
+   "Repository Layer::FlowFile Repository"
+  ],
+  [
+   "NiFi Core Framework::ProcessSession",
+   "Repository Layer::Provenance Repository"
+  ],
+  [
+   "Orchsym Extensions::Custom Bootstrap",
+   "Orchsym Extensions::Branding Extension"
+  ],
+  [
+   "Orchsym Extensions::Orchsym Login Provider",
+   "Security & Authorization::Login Identity Provider"
+  ],
+  [
+   "Orchsym Extensions::Usage Data Collection",
+   "NiFi Core Framework::FlowController"
+  ],
+  [
+   "REST API Layer::REST Resources",
+   "NiFi Core Framework::FlowController"
+  ],
+  [
+   "REST API Layer::REST Resources",
+   "REST API Layer::DTOs/Entities"
+  ],
+  [
+   "REST API Layer::Spring Configuration",
+   "REST API Layer::REST Resources"
+  ],
+  [
+   "Security & Authorization::Authorizer",
+   "Security & Authorization::Access Policies"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Authentication Mechanisms::JWT Auth"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Authentication Mechanisms::Kerberos Auth"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Authentication Mechanisms::LDAP Auth"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Authentication Mechanisms::OpenID Connect"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Authentication Mechanisms::X.509 Certificates"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Security & Authorization::Spring Security"
+  ],
+  [
+   "State Management::StateManagerProvider",
+   "State Management::Local StateManager"
+  ],
+  [
+   "State Management::StateManagerProvider",
+   "State Management::ZooKeeper StateManager"
+  ],
+  [
+   "User Interface::Web UI",
+   "REST API Layer::REST Resources"
+  ],
+  [
+   "User Interface::Web UI",
+   "User Interface::AngularJS Components"
+  ],
+  [
+   "User Interface::Web UI",
+   "User Interface::jQuery Components"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Authentication Mechanisms::JWT Auth": "JWT Auth",
+  "Authentication Mechanisms::Kerberos Auth": "Kerberos Auth",
+  "Authentication Mechanisms::LDAP Auth": "LDAP Auth",
+  "Authentication Mechanisms::OpenID Connect": "OpenID Connect",
+  "Authentication Mechanisms::X.509 Certificates": "X.509 Certificates",
+  "Cluster Management::ClusterCoordinator": "ClusterCoordinator",
+  "Cluster Management::HTTP Request Replication": "HTTP Request Replication",
+  "Cluster Management::Heartbeat Mechanism": "Heartbeat Mechanism",
+  "Cluster Management::ZooKeeper": "ZooKeeper",
+  "Controller Services::ControllerService": "ControllerService",
+  "Controller Services::ControllerServiceProvider": "ControllerServiceProvider",
+  "Controller Services::SSLContextService": "SSLContextService",
+  "Data Format Processors::Avro Processors": "Avro Processors",
+  "Data Format Processors::File Validators": "File Validators",
+  "Data Format Processors::ORC Processors": "ORC Processors",
+  "Data Format Processors::XML Processors": "XML Processors",
+  "Data Transfer::Load Balancer": "Load Balancer",
+  "Data Transfer::Site-to-Site HTTP": "Site-to-Site HTTP",
+  "Extension & Integration::ExecuteScript": "ExecuteScript",
+  "Extension & Integration::InvokeScriptedProcessor": "InvokeScriptedProcessor",
+  "Extension & Integration::NAR Bundle System": "NAR Bundle System",
+  "Extension & Integration::Schema Registry": "Schema Registry",
+  "External System Integrations::AMQP/RabbitMQ": "AMQP/RabbitMQ",
+  "External System Integrations::Apache Druid": "Apache Druid",
+  "External System Integrations::Apache Ignite": "Apache Ignite",
+  "External System Integrations::Couchbase": "Couchbase",
+  "External System Integrations::GCP Bundle": "GCP Bundle",
+  "External System Integrations::Hadoop Bundle": "Hadoop Bundle",
+  "External System Integrations::JMS": "JMS",
+  "External System Integrations::Kafka Bundle": "Kafka Bundle",
+  "Flow Management::FlowFileQueue": "FlowFileQueue",
+  "Flow Management::FlowRegistry": "FlowRegistry",
+  "Flow Management::FlowSynchronizer": "FlowSynchronizer",
+  "Flow Management::StandardFlowService": "StandardFlowService",
+  "NiFi Core Framework::Connection": "Connection",
+  "NiFi Core Framework::FlowController": "FlowController",
+  "NiFi Core Framework::FlowFile": "FlowFile",
+  "NiFi Core Framework::ProcessGroup": "ProcessGroup",
+  "NiFi Core Framework::ProcessScheduler": "ProcessScheduler",
+  "NiFi Core Framework::ProcessSession": "ProcessSession",
+  "Orchsym Extensions::Branding Extension": "Branding Extension",
+  "Orchsym Extensions::Custom Bootstrap": "Custom Bootstrap",
+  "Orchsym Extensions::Orchsym Login Provider": "Orchsym Login Provider",
+  "Orchsym Extensions::Usage Data Collection": "Usage Data Collection",
+  "REST API Layer::DTOs/Entities": "DTOs/Entities",
+  "REST API Layer::REST Resources": "REST Resources",
+  "REST API Layer::Spring Configuration": "Spring Configuration",
+  "Repository Layer::Content Repository": "Content Repository",
+  "Repository Layer::FlowFile Repository": "FlowFile Repository",
+  "Repository Layer::Provenance Repository": "Provenance Repository",
+  "Security & Authorization::Access Policies": "Access Policies",
+  "Security & Authorization::Authorizer": "Authorizer",
+  "Security & Authorization::Login Identity Provider": "Login Identity Provider",
+  "Security & Authorization::Sensitive Property Encryption": "Sensitive Property Encryption",
+  "Security & Authorization::Spring Security": "Spring Security",
+  "State Management::Local StateManager": "Local StateManager",
+  "State Management::StateManagerProvider": "StateManagerProvider",
+  "State Management::ZooKeeper StateManager": "ZooKeeper StateManager",
+  "Storage Layer::Keystore/Truststore": "Keystore/Truststore",
+  "Storage Layer::flow.xml.gz": "flow.xml.gz",
+  "User Interface::AngularJS Components": "AngularJS Components",
+  "User Interface::Web UI": "Web UI",
+  "User Interface::jQuery Components": "jQuery Components",
+  "Authentication Mechanisms": "Authentication Mechanisms",
+  "Cluster Management": "Cluster Management",
+  "Controller Services": "Controller Services",
+  "Data Format Processors": "Data Format Processors",
+  "Data Transfer": "Data Transfer",
+  "Extension & Integration": "Extension & Integration",
+  "External System Integrations": "External System Integrations",
+  "Flow Management": "Flow Management",
+  "NiFi Core Framework": "NiFi Core Framework",
+  "Orchsym Extensions": "Orchsym Extensions",
+  "REST API Layer": "REST API Layer",
+  "Repository Layer": "Repository Layer",
+  "Security & Authorization": "Security & Authorization",
+  "State Management": "State Management",
+  "Storage Layer": "Storage Layer",
+  "User Interface": "User Interface"
+ },
+ "notes": []
+}

@@ -1,0 +1,426 @@
+{
+ "nodes": [
+  "Authentication Layer::AWS Auth",
+  "Authentication Layer::AliCloud Auth",
+  "Authentication Layer::Auth Manager",
+  "Authentication Layer::Azure Auth",
+  "Authentication Layer::DigitalOcean Auth",
+  "Authentication Layer::Google Auth",
+  "Authentication Layer::OpenStack Auth",
+  "Authentication Layer::Rackspace Auth",
+  "Authentication Layer::Vultr Auth",
+  "Client Layer::Application",
+  "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)",
+  "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)",
+  "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)",
+  "Cloud Provider Implementations::DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)",
+  "Cloud Provider Implementations::OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)",
+  "External Cloud Platforms::AWS Cloud\\n(us-east-1, etc.)",
+  "External Cloud Platforms::Alibaba Cloud\\n(cn-shanghai, etc.)",
+  "External Cloud Platforms::DigitalOcean\\n(nyc1, etc.)",
+  "External Cloud Platforms::Google Cloud\\n(us-central1, etc.)",
+  "External Cloud Platforms::Microsoft Azure\\n(eastus, etc.)",
+  "External Cloud Platforms::OpenStack",
+  "External Cloud Platforms::Rackspace",
+  "External Cloud Platforms::Vultr\\n(Newark, etc.)",
+  "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+  "GoCloud Core::Gocloud Interface\\n(main API entry point)",
+  "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)",
+  "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)",
+  "Service Components::Analytics Service\\n(BigQuery, Redshift)",
+  "Service Components::Compute Service",
+  "Service Components::Container Service\\n(GKE, AliCloud)",
+  "Service Components::DNS Service",
+  "Service Components::Database Service",
+  "Service Components::Load Balancer Service",
+  "Service Components::Machine Learning Service",
+  "Service Components::Notification Service\\n(SNS, Pub/Sub)",
+  "Service Components::Serverless Service",
+  "Service Components::Storage Service",
+  "Service Components::Stream Processing\\n(Kinesis, Dataflow)",
+  "Authentication Layer",
+  "Client Layer",
+  "Cloud Provider Implementations",
+  "External Cloud Platforms",
+  "GoCloud Core",
+  "Provider Abstraction Layer",
+  "Service Components"
+ ],
+ "entity_nodes": [
+  "Authentication Layer::AWS Auth",
+  "Authentication Layer::AliCloud Auth",
+  "Authentication Layer::Auth Manager",
+  "Authentication Layer::Azure Auth",
+  "Authentication Layer::DigitalOcean Auth",
+  "Authentication Layer::Google Auth",
+  "Authentication Layer::OpenStack Auth",
+  "Authentication Layer::Rackspace Auth",
+  "Authentication Layer::Vultr Auth",
+  "Client Layer::Application",
+  "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)",
+  "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)",
+  "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)",
+  "Cloud Provider Implementations::DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)",
+  "Cloud Provider Implementations::OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)",
+  "External Cloud Platforms::AWS Cloud\\n(us-east-1, etc.)",
+  "External Cloud Platforms::Alibaba Cloud\\n(cn-shanghai, etc.)",
+  "External Cloud Platforms::DigitalOcean\\n(nyc1, etc.)",
+  "External Cloud Platforms::Google Cloud\\n(us-central1, etc.)",
+  "External Cloud Platforms::Microsoft Azure\\n(eastus, etc.)",
+  "External Cloud Platforms::OpenStack",
+  "External Cloud Platforms::Rackspace",
+  "External Cloud Platforms::Vultr\\n(Newark, etc.)",
+  "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+  "GoCloud Core::Gocloud Interface\\n(main API entry point)",
+  "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)",
+  "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)",
+  "Service Components::Analytics Service\\n(BigQuery, Redshift)",
+  "Service Components::Compute Service",
+  "Service Components::Container Service\\n(GKE, AliCloud)",
+  "Service Components::DNS Service",
+  "Service Components::Database Service",
+  "Service Components::Load Balancer Service",
+  "Service Components::Machine Learning Service",
+  "Service Components::Notification Service\\n(SNS, Pub/Sub)",
+  "Service Components::Serverless Service",
+  "Service Components::Storage Service",
+  "Service Components::Stream Processing\\n(Kinesis, Dataflow)"
+ ],
+ "grouping_nodes": [
+  "Authentication Layer",
+  "Client Layer",
+  "Cloud Provider Implementations",
+  "External Cloud Platforms",
+  "GoCloud Core",
+  "Provider Abstraction Layer",
+  "Service Components"
+ ],
+ "edges": [
+  [
+   "Authentication Layer::AWS Auth",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Authentication Layer::AliCloud Auth",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::OpenStack Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::Rackspace Auth"
+  ],
+  [
+   "Authentication Layer::Auth Manager",
+   "Authentication Layer::Vultr Auth"
+  ],
+  [
+   "Authentication Layer::Azure Auth",
+   "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)"
+  ],
+  [
+   "Authentication Layer::DigitalOcean Auth",
+   "Cloud Provider Implementations::DigitalOcean Provider"
+  ],
+  [
+   "Authentication Layer::Google Auth",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Authentication Layer::OpenStack Auth",
+   "Cloud Provider Implementations::OpenStack Provider"
+  ],
+  [
+   "Authentication Layer::Rackspace Auth",
+   "Cloud Provider Implementations::Rackspace Provider"
+  ],
+  [
+   "Authentication Layer::Vultr Auth",
+   "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)"
+  ],
+  [
+   "Client Layer::Application",
+   "GoCloud Core::Gocloud Interface\\n(main API entry point)"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)",
+   "External Cloud Platforms::AWS Cloud\\n(us-east-1, etc.)"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)",
+   "External Cloud Platforms::Alibaba Cloud\\n(cn-shanghai, etc.)"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)",
+   "External Cloud Platforms::Microsoft Azure\\n(eastus, etc.)"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider",
+   "External Cloud Platforms::DigitalOcean\\n(nyc1, etc.)"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)",
+   "External Cloud Platforms::Google Cloud\\n(us-central1, etc.)"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider",
+   "External Cloud Platforms::OpenStack"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider",
+   "External Cloud Platforms::Rackspace"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)",
+   "External Cloud Platforms::Vultr\\n(Newark, etc.)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::DigitalOcean Provider"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::OpenStack Provider"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::Rackspace Provider"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)"
+  ],
+  [
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "GoCloud Core::Gocloud Interface\\n(main API entry point)",
+   "Authentication Layer::Auth Manager"
+  ],
+  [
+   "GoCloud Core::Gocloud Interface\\n(main API entry point)",
+   "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)"
+  ],
+  [
+   "Service Components::Analytics Service\\n(BigQuery, Redshift)",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)"
+  ],
+  [
+   "Service Components::Compute Service",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "Service Components::Container Service\\n(GKE, AliCloud)",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "Service Components::Container Service\\n(GKE, AliCloud)",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Container Service\\n(GKE, AliCloud)",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "Service Components::DNS Service",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "Service Components::Database Service",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Database Service",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Database Service",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ],
+  [
+   "Service Components::Load Balancer Service",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Load Balancer Service",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "Service Components::Load Balancer Service",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Load Balancer Service",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "Service Components::Machine Learning Service",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ],
+  [
+   "Service Components::Notification Service\\n(SNS, Pub/Sub)",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Notification Service\\n(SNS, Pub/Sub)",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Notification Service\\n(SNS, Pub/Sub)",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ],
+  [
+   "Service Components::Serverless Service",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Serverless Service",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Serverless Service",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ],
+  [
+   "Service Components::Storage Service",
+   "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)"
+  ],
+  [
+   "Service Components::Storage Service",
+   "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)"
+  ],
+  [
+   "Service Components::Storage Service",
+   "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)"
+  ],
+  [
+   "Service Components::Storage Service",
+   "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)"
+  ],
+  [
+   "Service Components::Storage Service",
+   "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)"
+  ],
+  [
+   "Service Components::Stream Processing\\n(Kinesis, Dataflow)",
+   "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Authentication Layer::AWS Auth": "AWS Auth",
+  "Authentication Layer::AliCloud Auth": "AliCloud Auth",
+  "Authentication Layer::Auth Manager": "Auth Manager",
+  "Authentication Layer::Azure Auth": "Azure Auth",
+  "Authentication Layer::DigitalOcean Auth": "DigitalOcean Auth",
+  "Authentication Layer::Google Auth": "Google Auth",
+  "Authentication Layer::OpenStack Auth": "OpenStack Auth",
+  "Authentication Layer::Rackspace Auth": "Rackspace Auth",
+  "Authentication Layer::Vultr Auth": "Vultr Auth",
+  "Client Layer::Application": "Application",
+  "Cloud Provider Implementations::AWS Provider\\n(EC2, S3, Lambda)": "AWS Provider\\n(EC2, S3, Lambda)",
+  "Cloud Provider Implementations::AliCloud Provider\\n(ECS, OSS)": "AliCloud Provider\\n(ECS, OSS)",
+  "Cloud Provider Implementations::Azure Provider\\n(VMs, Storage)": "Azure Provider\\n(VMs, Storage)",
+  "Cloud Provider Implementations::DigitalOcean Provider": "DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider\\n(GCE, GCS, GKE)": "Google Cloud Provider\\n(GCE, GCS, GKE)",
+  "Cloud Provider Implementations::OpenStack Provider": "OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider": "Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider\\n(Bare Metal, Cloud)": "Vultr Provider\\n(Bare Metal, Cloud)",
+  "External Cloud Platforms::AWS Cloud\\n(us-east-1, etc.)": "AWS Cloud\\n(us-east-1, etc.)",
+  "External Cloud Platforms::Alibaba Cloud\\n(cn-shanghai, etc.)": "Alibaba Cloud\\n(cn-shanghai, etc.)",
+  "External Cloud Platforms::DigitalOcean\\n(nyc1, etc.)": "DigitalOcean\\n(nyc1, etc.)",
+  "External Cloud Platforms::Google Cloud\\n(us-central1, etc.)": "Google Cloud\\n(us-central1, etc.)",
+  "External Cloud Platforms::Microsoft Azure\\n(eastus, etc.)": "Microsoft Azure\\n(eastus, etc.)",
+  "External Cloud Platforms::OpenStack": "OpenStack",
+  "External Cloud Platforms::Rackspace": "Rackspace",
+  "External Cloud Platforms::Vultr\\n(Newark, etc.)": "Vultr\\n(Newark, etc.)",
+  "GoCloud Core::CloudProvider Factory\\n(Runtime Provider Selection)": "CloudProvider Factory\\n(Runtime Provider Selection)",
+  "GoCloud Core::Gocloud Interface\\n(main API entry point)": "Gocloud Interface\\n(main API entry point)",
+  "Provider Abstraction Layer::Common Interface\\n(gocloudinterface)": "Common Interface\\n(gocloudinterface)",
+  "Provider Abstraction Layer::Extended Interface\\n(Service Definitions)": "Extended Interface\\n(Service Definitions)",
+  "Service Components::Analytics Service\\n(BigQuery, Redshift)": "Analytics Service\\n(BigQuery, Redshift)",
+  "Service Components::Compute Service": "Compute Service",
+  "Service Components::Container Service\\n(GKE, AliCloud)": "Container Service\\n(GKE, AliCloud)",
+  "Service Components::DNS Service": "DNS Service",
+  "Service Components::Database Service": "Database Service",
+  "Service Components::Load Balancer Service": "Load Balancer Service",
+  "Service Components::Machine Learning Service": "Machine Learning Service",
+  "Service Components::Notification Service\\n(SNS, Pub/Sub)": "Notification Service\\n(SNS, Pub/Sub)",
+  "Service Components::Serverless Service": "Serverless Service",
+  "Service Components::Storage Service": "Storage Service",
+  "Service Components::Stream Processing\\n(Kinesis, Dataflow)": "Stream Processing\\n(Kinesis, Dataflow)",
+  "Authentication Layer": "Authentication Layer",
+  "Client Layer": "Client Layer",
+  "Cloud Provider Implementations": "Cloud Provider Implementations",
+  "External Cloud Platforms": "External Cloud Platforms",
+  "GoCloud Core": "GoCloud Core",
+  "Provider Abstraction Layer": "Provider Abstraction Layer",
+  "Service Components": "Service Components"
+ },
+ "notes": []
+}

@@ -1,0 +1,310 @@
+{
+ "nodes": [
+  "AWS Cloud::DynamoDB",
+  "AWS Cloud::DynamoDB::Athletes Table",
+  "AWS Cloud::DynamoDB::Results Table",
+  "AWS Cloud::DynamoDB::Tests Table",
+  "AWS Cloud::DynamoDB::Users Table",
+  "CI/CD Pipeline::Docker Build",
+  "CI/CD Pipeline::GitHub Actions",
+  "Container Registry::DockerHub",
+  "Container Registry::DockerHub::Account Image",
+  "Container Registry::DockerHub::Auth Image",
+  "Container Registry::DockerHub::Availability Image",
+  "Container Registry::DockerHub::Frontend Image",
+  "Container Registry::DockerHub::Testing Image",
+  "AWS Cloud",
+  "CI/CD Pipeline",
+  "Container Registry",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Account Models",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::JWT Middleware",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Availability Models",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Testing Models",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::Material UI",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI",
+  "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+  "Kubernetes Cluster::Kubernetes Services::Account Service",
+  "Kubernetes Cluster::Kubernetes Services::Auth Service",
+  "Kubernetes Cluster::Kubernetes Services::Availability Service",
+  "Kubernetes Cluster::Kubernetes Services::Frontend Service",
+  "Kubernetes Cluster::Kubernetes Services::Testing Service",
+  "Kubernetes Cluster::Backend Services Layer",
+  "Kubernetes Cluster::Data Access Layer",
+  "Kubernetes Cluster::Frontend Layer",
+  "Kubernetes Cluster::Ingress",
+  "Kubernetes Cluster::Kubernetes Services"
+ ],
+ "entity_nodes": [
+  "AWS Cloud::DynamoDB",
+  "AWS Cloud::DynamoDB::Athletes Table",
+  "AWS Cloud::DynamoDB::Results Table",
+  "AWS Cloud::DynamoDB::Tests Table",
+  "AWS Cloud::DynamoDB::Users Table",
+  "CI/CD Pipeline::Docker Build",
+  "CI/CD Pipeline::GitHub Actions",
+  "Container Registry::DockerHub",
+  "Container Registry::DockerHub::Account Image",
+  "Container Registry::DockerHub::Auth Image",
+  "Container Registry::DockerHub::Availability Image",
+  "Container Registry::DockerHub::Frontend Image",
+  "Container Registry::DockerHub::Testing Image",
+  "AWS Cloud",
+  "CI/CD Pipeline",
+  "Container Registry",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Account Models",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::JWT Middleware",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Availability Models",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Testing Models",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::gunicorn",
+  "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::Material UI",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI",
+  "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+  "Kubernetes Cluster::Kubernetes Services::Account Service",
+  "Kubernetes Cluster::Kubernetes Services::Auth Service",
+  "Kubernetes Cluster::Kubernetes Services::Availability Service",
+  "Kubernetes Cluster::Kubernetes Services::Frontend Service",
+  "Kubernetes Cluster::Kubernetes Services::Testing Service"
+ ],
+ "grouping_nodes": [
+  "Kubernetes Cluster::Backend Services Layer",
+  "Kubernetes Cluster::Data Access Layer",
+  "Kubernetes Cluster::Frontend Layer",
+  "Kubernetes Cluster::Ingress",
+  "Kubernetes Cluster::Kubernetes Services"
+ ],
+ "edges": [
+  [
+   "CI/CD Pipeline::Docker Build",
+   "Container Registry::DockerHub"
+  ],
+  [
+   "CI/CD Pipeline::GitHub Actions",
+   "CI/CD Pipeline::Docker Build"
+  ],
+  [
+   "Container Registry::DockerHub",
+   "Kubernetes Cluster::Kubernetes Services::Account Service"
+  ],
+  [
+   "Container Registry::DockerHub",
+   "Kubernetes Cluster::Kubernetes Services::Auth Service"
+  ],
+  [
+   "Container Registry::DockerHub",
+   "Kubernetes Cluster::Kubernetes Services::Availability Service"
+  ],
+  [
+   "Container Registry::DockerHub",
+   "Kubernetes Cluster::Kubernetes Services::Frontend Service"
+  ],
+  [
+   "Container Registry::DockerHub",
+   "Kubernetes Cluster::Kubernetes Services::Testing Service"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Account Models"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::gunicorn",
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::JWT Middleware"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py",
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::gunicorn",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Availability Models"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::gunicorn",
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Testing Models"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py",
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler"
+  ],
+  [
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::gunicorn",
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py"
+  ],
+  [
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+   "AWS Cloud::DynamoDB::Athletes Table"
+  ],
+  [
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+   "AWS Cloud::DynamoDB::Results Table"
+  ],
+  [
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+   "AWS Cloud::DynamoDB::Tests Table"
+  ],
+  [
+   "Kubernetes Cluster::Data Access Layer::DynamoDB Handler",
+   "AWS Cloud::DynamoDB::Users Table"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI",
+   "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::Material UI"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI",
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller"
+  ],
+  [
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+   "Kubernetes Cluster::Kubernetes Services::Account Service"
+  ],
+  [
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+   "Kubernetes Cluster::Kubernetes Services::Auth Service"
+  ],
+  [
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+   "Kubernetes Cluster::Kubernetes Services::Availability Service"
+  ],
+  [
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+   "Kubernetes Cluster::Kubernetes Services::Frontend Service"
+  ],
+  [
+   "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller",
+   "Kubernetes Cluster::Kubernetes Services::Testing Service"
+  ],
+  [
+   "Kubernetes Cluster::Kubernetes Services::Account Service",
+   "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py"
+  ],
+  [
+   "Kubernetes Cluster::Kubernetes Services::Auth Service",
+   "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py"
+  ],
+  [
+   "Kubernetes Cluster::Kubernetes Services::Availability Service",
+   "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py"
+  ],
+  [
+   "Kubernetes Cluster::Kubernetes Services::Frontend Service",
+   "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI"
+  ],
+  [
+   "Kubernetes Cluster::Kubernetes Services::Testing Service",
+   "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Cloud::DynamoDB": "DynamoDB",
+  "AWS Cloud::DynamoDB::Athletes Table": "Athletes Table",
+  "AWS Cloud::DynamoDB::Results Table": "Results Table",
+  "AWS Cloud::DynamoDB::Tests Table": "Tests Table",
+  "AWS Cloud::DynamoDB::Users Table": "Users Table",
+  "CI/CD Pipeline::Docker Build": "Docker Build",
+  "CI/CD Pipeline::GitHub Actions": "GitHub Actions",
+  "Container Registry::DockerHub": "DockerHub",
+  "Container Registry::DockerHub::Account Image": "Account Image",
+  "Container Registry::DockerHub::Auth Image": "Auth Image",
+  "Container Registry::DockerHub::Availability Image": "Availability Image",
+  "Container Registry::DockerHub::Frontend Image": "Frontend Image",
+  "Container Registry::DockerHub::Testing Image": "Testing Image",
+  "AWS Cloud": "AWS Cloud",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Container Registry": "Container Registry",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)": "Account Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Account Models": "Account Models",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::Flask App\\napp.py": "Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Account Service Pod(s)::gunicorn": "gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)": "Auth Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::Flask App\\nauth.py": "Flask App\\nauth.py",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::JWT Middleware": "JWT Middleware",
+  "Kubernetes Cluster::Backend Services Layer::Auth Service Pod(s)::gunicorn": "gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)": "Availability Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Availability Models": "Availability Models",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::Flask App\\napp.py": "Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Availability Service Pod(s)::gunicorn": "gunicorn",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)": "Testing Service Pod(s)",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Flask App\\napp.py": "Flask App\\napp.py",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::Testing Models": "Testing Models",
+  "Kubernetes Cluster::Backend Services Layer::Testing Service Pod(s)::gunicorn": "gunicorn",
+  "Kubernetes Cluster::Data Access Layer::DynamoDB Handler": "DynamoDB Handler",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)": "Frontend Pod(s)",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::Material UI": "Material UI",
+  "Kubernetes Cluster::Frontend Layer::Frontend Pod(s)::React UI": "React UI",
+  "Kubernetes Cluster::Ingress::API Gateway/\\nIngress Controller": "API Gateway/\\nIngress Controller",
+  "Kubernetes Cluster::Kubernetes Services::Account Service": "Account Service",
+  "Kubernetes Cluster::Kubernetes Services::Auth Service": "Auth Service",
+  "Kubernetes Cluster::Kubernetes Services::Availability Service": "Availability Service",
+  "Kubernetes Cluster::Kubernetes Services::Frontend Service": "Frontend Service",
+  "Kubernetes Cluster::Kubernetes Services::Testing Service": "Testing Service",
+  "Kubernetes Cluster::Backend Services Layer": "Backend Services Layer",
+  "Kubernetes Cluster::Data Access Layer": "Data Access Layer",
+  "Kubernetes Cluster::Frontend Layer": "Frontend Layer",
+  "Kubernetes Cluster::Ingress": "Ingress",
+  "Kubernetes Cluster::Kubernetes Services": "Kubernetes Services"
+ },
+ "notes": []
+}

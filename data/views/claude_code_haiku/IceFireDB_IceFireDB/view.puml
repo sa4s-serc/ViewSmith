@@ -1,0 +1,107 @@
+@startuml IceFireDB_Architecture
+
+!define LAYER_COLOR #E1F5FF
+!define COMPONENT_COLOR #B3E5FC
+
+package "Redis-Compatible Database Core" as RedisCore {
+    component [Redis Protocol Handler] as RedisProto
+    component [Data Structures Manager] as DataStructures
+    component [Server Commands] as ServerCommands
+}
+
+package "Consensus & Persistence" as ConsensusLayer {
+    component [Raft Consensus (Uhaha)] as RaftConsensus
+    component [LevelDB Storage Backend] as LevelDB
+}
+
+package "SQL Proxy & Query Processing" as SQLProxyLayer {
+    component [MySQL Protocol Proxy] as MySQLProxy
+    component [Query Interceptor] as QueryInterceptor
+    component [Connection Pool] as ConnectionPool
+    component [Distributed P2P Network (libp2p)] as P2PNetwork
+}
+
+package "Storage Abstraction Layer" as StorageAbstraction {
+    component [Storage Engine Interface] as StorageInterface
+    component [Pluggable Storage Engines] as StorageEngines
+    component [Query Caching] as QueryCache
+    component [Metrics Collector] as MetricsCollector
+}
+
+package "RPC & Serialization" as CommunicationLayer {
+    component [gRPC Framework] as gRPC
+    component [Protocol Buffers] as ProtoBuf
+    component [HTTP/2 Transport] as HTTP2Transport
+}
+
+package "Security & Cryptography" as SecurityLayer {
+    component [Cryptography Library] as CryptoLib
+    component [Encryption Engine] as Encryption
+    component [Hashing & Key Management] as KeyManagement
+}
+
+package "Observability & Telemetry" as ObservabilityLayer {
+    component [OpenTelemetry API] as OTelAPI
+    component [Tracing SDK] as TracingSDK
+    component [Metrics SDK] as MetricsSDK
+    component [Logs SDK] as LogsSDK
+    component [Telemetry Exporters] as Exporters
+}
+
+package "System Integration" as SystemLayer {
+    component [Go System Calls (x/sys)] as SysCalls
+    component [Go Toolchain (x/tools)] as GoTools
+}
+
+' Redis Core relationships
+RedisProto --> DataStructures : manages
+DataStructures --> ServerCommands : provides
+ServerCommands --> RaftConsensus : coordinates
+
+' Consensus & Persistence
+RaftConsensus --> LevelDB : persists state
+DataStructures --> LevelDB : stores data
+
+' SQL Proxy relationships
+MySQLProxy --> QueryInterceptor : intercepts SQL
+QueryInterceptor --> ConnectionPool : queues queries
+P2PNetwork --> QueryInterceptor : synchronizes DML
+ConnectionPool --> RaftConsensus : connects to backend
+
+' Storage Abstraction
+QueryInterceptor --> StorageInterface : uses
+StorageInterface --> StorageEngines : abstracts
+QueryCache --> LevelDB : backend storage
+
+' Metrics
+QueryInterceptor --> MetricsCollector : monitored by
+MetricsCollector --> StorageInterface : measures
+
+' RPC & Communication
+gRPC --> ProtoBuf : serializes with
+ProtoBuf --> HTTP2Transport : transports over
+gRPC --> RaftConsensus : cluster communication
+gRPC --> ServerCommands : remote execution
+gRPC --> MySQLProxy : proxy communication
+
+' Security integration
+QueryInterceptor --> CryptoLib : uses encryption
+Encryption --> CryptoLib : part of
+KeyManagement --> CryptoLib : manages keys
+gRPC --> Encryption : secure RPC
+
+' Observability integration
+gRPC --> TracingSDK : traced by
+QueryInterceptor --> MetricsSDK : measured by
+RaftConsensus --> TracingSDK : consensus tracing
+TracingSDK --> OTelAPI : implements
+MetricsSDK --> OTelAPI : implements
+LogsSDK --> OTelAPI : implements
+Exporters --> OTelAPI : exports from
+
+' System level
+HTTP2Transport --> SysCalls : uses OS calls
+CryptoLib --> SysCalls : system level crypto
+GoTools --> ProtoBuf : code generation
+
+@enduml

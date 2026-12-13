@@ -1,0 +1,147 @@
+{
+ "nodes": [
+  "AWS Managed Services::DynamoDB\\n(Data Storage)",
+  "Build & Deployment Pipeline::DockerHub Registry",
+  "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)",
+  "Build & Deployment Pipeline::GitHub Repository",
+  "Client Layer::React Frontend\\n(Web UI)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing",
+  "AWS Managed Services",
+  "Build & Deployment Pipeline",
+  "Client Layer",
+  "Kubernetes Cluster (Production)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing",
+  "Kubernetes Cluster (Production)::Microservices Layer",
+  "Kubernetes Cluster (Production)::Service Infrastructure"
+ ],
+ "entity_nodes": [
+  "AWS Managed Services::DynamoDB\\n(Data Storage)",
+  "Build & Deployment Pipeline::DockerHub Registry",
+  "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)",
+  "Build & Deployment Pipeline::GitHub Repository",
+  "Client Layer::React Frontend\\n(Web UI)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+ ],
+ "grouping_nodes": [
+  "AWS Managed Services",
+  "Build & Deployment Pipeline",
+  "Client Layer",
+  "Kubernetes Cluster (Production)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing",
+  "Kubernetes Cluster (Production)::Microservices Layer",
+  "Kubernetes Cluster (Production)::Service Infrastructure"
+ ],
+ "edges": [
+  [
+   "Build & Deployment Pipeline::DockerHub Registry",
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)"
+  ],
+  [
+   "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)",
+   "Build & Deployment Pipeline::DockerHub Registry"
+  ],
+  [
+   "Build & Deployment Pipeline::GitHub Repository",
+   "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)"
+  ],
+  [
+   "Client Layer::React Frontend\\n(Web UI)",
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+   "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+   "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+   "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)",
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)",
+   "AWS Managed Services::DynamoDB\\n(Data Storage)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)",
+   "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)",
+   "AWS Managed Services::DynamoDB\\n(Data Storage)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)",
+   "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)",
+   "AWS Managed Services::DynamoDB\\n(Data Storage)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)",
+   "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)",
+   "AWS Managed Services::DynamoDB\\n(Data Storage)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)",
+   "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)",
+   "AWS Managed Services::DynamoDB\\n(Data Storage)"
+  ],
+  [
+   "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)",
+   "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AWS Managed Services::DynamoDB\\n(Data Storage)": "DynamoDB\\n(Data Storage)",
+  "Build & Deployment Pipeline::DockerHub Registry": "DockerHub Registry",
+  "Build & Deployment Pipeline::GitHub Actions\\n(CI/CD)": "GitHub Actions\\n(CI/CD)",
+  "Build & Deployment Pipeline::GitHub Repository": "GitHub Repository",
+  "Client Layer::React Frontend\\n(Web UI)": "React Frontend\\n(Web UI)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing::Kubernetes Ingress\\n(Load Balancer)": "Kubernetes Ingress\\n(Load Balancer)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Account Management\\n(Flask + Docker)": "Account Management\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Athlete Availability\\n(Flask + Docker)": "Athlete Availability\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Authentication Service\\n(Flask + Docker)": "Authentication Service\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Reporting\\n(Flask + Docker)": "Test Reporting\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Microservices Layer::Test Scheduling\\n(Flask + Docker)": "Test Scheduling\\n(Flask + Docker)",
+  "Kubernetes Cluster (Production)::Service Infrastructure::Kubernetes Service\\nDiscovery & Load Balancing": "Kubernetes Service\\nDiscovery & Load Balancing",
+  "AWS Managed Services": "AWS Managed Services",
+  "Build & Deployment Pipeline": "Build & Deployment Pipeline",
+  "Client Layer": "Client Layer",
+  "Kubernetes Cluster (Production)": "Kubernetes Cluster (Production)",
+  "Kubernetes Cluster (Production)::API Gateway & Routing": "API Gateway & Routing",
+  "Kubernetes Cluster (Production)::Microservices Layer": "Microservices Layer",
+  "Kubernetes Cluster (Production)::Service Infrastructure": "Service Infrastructure"
+ },
+ "notes": []
+}

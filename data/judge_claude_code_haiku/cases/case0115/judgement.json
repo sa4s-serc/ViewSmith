@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Layers (Presentation, Domain, Data, Core, External) are colour-coded and components have descriptive names with stereotypes. However, long curved cross-layer edges and several dashed 'injected' lines running down the right side reduce readability."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures entities, use cases, repository interface/implementation, presentation (BLoCs as controllers/presenters), and external frameworks (Firebase, Shared Preferences). It does not show the concentric dependency rule, or the use case input/output ports and interactor with presenter/controller flow of control. It adds app-specific elements (main.dart, routes, core utilities) not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation and stereotypes are applied uniformly, and the layering broadly maps to Clean Architecture's rings. However, the Core layer and the direct dependencies from presentation/data to external services and core deviate from the ground truth's inward-only dependency structure."
+  }
+}

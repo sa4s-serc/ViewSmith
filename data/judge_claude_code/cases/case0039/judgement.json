@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Packages and components are well named with labelled connectors, but the wide layout with many converging edges into BTCPay Server Core and long dashed note links makes it busy and hard to trace."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Most ground-truth elements of the btcpayserver-docker tooling are missing: btcpay-update.sh, btcpay-up/down.sh, Docker-Compose-Generator, docker-compose.generated.yml, .env file, BTCPAYGEN variables, build.sh, docker fragments, nginx template, Docker Hub, CircleCI multi-arch images (ARM32v7/AMD64/Qemu). Only btcpay-setup.sh, Raspberry Pi, WooCommerce and third-party plugins loosely overlap; much unrelated content (core services, APIs, docs site) is added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Notation is uniform internally, but the diagram shows a runtime/deployment-option architecture of BTCPay Server rather than the ground truth's script/compose-generation and image build pipeline, so it is not structurally or semantically aligned."
+  }
+}

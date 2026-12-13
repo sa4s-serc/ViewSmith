@@ -1,0 +1,63 @@
+@startuml
+package "Client Layer" {
+  component "React Frontend\n(Web UI)" as Frontend
+}
+
+package "Build & Deployment Pipeline" {
+  component "GitHub Repository" as GitRepo
+  component "GitHub Actions\n(CI/CD)" as CICD
+  component "DockerHub Registry" as DockerRegistry
+}
+
+package "Kubernetes Cluster (Production)" {
+  package "API Gateway & Routing" {
+    component "Kubernetes Ingress\n(Load Balancer)" as Ingress
+  }
+
+  package "Microservices Layer" {
+    component "Authentication Service\n(Flask + Docker)" as AuthService
+    component "Account Management\n(Flask + Docker)" as AccountService
+    component "Athlete Availability\n(Flask + Docker)" as AthleteService
+    component "Test Scheduling\n(Flask + Docker)" as SchedulingService
+    component "Test Reporting\n(Flask + Docker)" as ReportingService
+  }
+
+  package "Service Infrastructure" {
+    component "Kubernetes Service\nDiscovery & Load Balancing" as ServiceDiscovery
+  }
+}
+
+package "AWS Managed Services" {
+  component "DynamoDB\n(Data Storage)" as DynamoDB
+}
+
+' Deployment Pipeline Flows
+GitRepo --> CICD : Webhook trigger
+CICD --> DockerRegistry : Build & Push\nDocker Images
+DockerRegistry -.-> Ingress : Pull container\nimages on deploy
+
+' Client to API Gateway
+Frontend --> Ingress : HTTP/REST API Calls
+
+' API Gateway to Services
+Ingress --> AuthService : Routes auth\nrequests
+Ingress --> AccountService : Routes account\nrequests
+Ingress --> AthleteService : Routes athlete\nrequests
+Ingress --> SchedulingService : Routes scheduling\nrequests
+Ingress --> ReportingService : Routes reporting\nrequests
+
+' Inter-service Communication via Service Discovery
+AuthService -.-> ServiceDiscovery : Service\nlookup
+AccountService -.-> ServiceDiscovery : Service\nlookup
+AthleteService -.-> ServiceDiscovery : Service\nlookup
+SchedulingService -.-> ServiceDiscovery : Service\nlookup
+ReportingService -.-> ServiceDiscovery : Service\nlookup
+
+' Database Access
+AuthService --> DynamoDB : Query/Update
+AccountService --> DynamoDB : Query/Update
+AthleteService --> DynamoDB : Query/Update
+SchedulingService --> DynamoDB : Query/Update
+ReportingService --> DynamoDB : Query/Update
+
+@enduml

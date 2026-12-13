@@ -1,0 +1,125 @@
+@startuml oracle-quickstart_oci-confluent-architecture
+
+package "OCI Cloud Platform" {
+
+    package "Network & Security Layer" {
+        component [Virtual Network] as VNet
+        component [Subnets] as Subnets
+        component [Security Lists\n(Firewall Rules)] as SecLists
+    }
+
+    package "Compute & Storage Layer" {
+        component [OCI Compute Instances] as Compute
+        component [Block Volumes\n(Data Storage)] as BlockVols
+        component [Instance Metadata\n(Cloud-Init)] as CloudInit
+    }
+}
+
+package "Confluent Platform\n(Deployed Components)" {
+    component [Zookeeper] as ZK
+    component [Kafka Brokers] as Brokers
+    component [Schema Registry] as SchemaReg
+    component [REST Proxy] as RestProxy
+    component [Kafka Connect] as Connect
+    component [KSQL] as KSQL
+    component [Control Center\n(Enterprise Only)] as CtrlCenter
+}
+
+package "Infrastructure as Code" {
+    component [Terraform Modules\n(enterprise/community)] as TerraformModules
+    component [Network Config\n(network.tf)] as NetworkTF
+    component [Component Config\n(broker.tf, etc)] as ComponentTF
+    component [Terraform State] as TfState
+}
+
+package "Configuration & Deployment" {
+    component [Cloud-Init Scripts\n(user_data)] as Scripts
+    component [Install Script\n(install.sh)] as InstallScript
+    component [Component Scripts\n(broker.sh, zk.sh, etc)] as CompScripts
+    component [Disk Config\n(disks.sh)] as DiskConfig
+    component [Firewall Config\n(firewall.sh)] as FWScript
+}
+
+package "Oracle Services & Integrations" {
+    component [Oracle Object Storage\n(S3-Compatible API)] as ObjectStorage
+    component [Oracle ADW/ATP\n(Autonomous Database)] as Database
+    component [Wallet Files\n(SSL/TLS Certs)] as Wallet
+}
+
+'' === DEPLOYMENT RELATIONSHIPS ===
+TerraformModules --> NetworkTF : defines
+TerraformModules --> ComponentTF : defines
+TerraformModules --> TfState : updates
+
+NetworkTF --> VNet : provisions
+NetworkTF --> Subnets : creates
+NetworkTF --> SecLists : defines
+
+ComponentTF --> Compute : launches instances
+ComponentTF --> BlockVols : attaches
+ComponentTF --> CloudInit : injects user_data
+
+'' === BOOTSTRAP & CONFIGURATION ===
+Compute --> CloudInit : initializes with
+CloudInit --> Scripts : executes
+
+Scripts --> InstallScript : runs first
+InstallScript --> Brokers : installs Kafka
+InstallScript --> ZK : installs Zookeeper
+InstallScript --> SchemaReg : installs Schema Registry
+InstallScript --> Connect : installs Connect
+InstallScript --> RestProxy : installs REST Proxy
+InstallScript --> KSQL : installs KSQL
+InstallScript --> CtrlCenter : installs Control Center
+
+Scripts --> CompScripts : executes
+CompScripts --> ZK : starts service
+CompScripts --> Brokers : starts service
+CompScripts --> SchemaReg : starts service
+CompScripts --> RestProxy : starts service
+CompScripts --> Connect : starts service
+CompScripts --> KSQL : starts service
+CompScripts --> CtrlCenter : starts service
+
+Scripts --> DiskConfig : runs
+DiskConfig --> BlockVols : mounts & formats
+BlockVols --> Brokers : stores Kafka data
+
+Scripts --> FWScript : runs
+FWScript --> SecLists : configures kernel firewall
+
+'' === CONFLUENT INTERNAL RELATIONSHIPS ===
+ZK --> Brokers : provides coordination
+Brokers --> SchemaReg : publishes schemas via topics
+Brokers --> Connect : provides source/sink topics
+Brokers --> KSQL : provides streams
+RestProxy --> Brokers : routes HTTP requests
+CtrlCenter --> Brokers : monitors & manages
+
+'' === SECURITY ENFORCEMENT ===
+SecLists --> ZK : controls network access
+SecLists --> Brokers : controls network access
+SecLists --> SchemaReg : controls network access
+SecLists --> RestProxy : controls network access
+SecLists --> Connect : controls network access
+SecLists --> KSQL : controls network access
+SecLists --> Database : controls outbound access
+SecLists --> ObjectStorage : controls outbound access
+
+'' === HOSTING RELATIONSHIPS ===
+Subnets --> Compute : hosts
+Compute --> ZK : runs on
+Compute --> Brokers : runs on
+Compute --> SchemaReg : runs on
+Compute --> RestProxy : runs on
+Compute --> Connect : runs on
+Compute --> KSQL : runs on
+Compute --> CtrlCenter : runs on
+
+'' === EXTERNAL INTEGRATIONS ===
+Connect --> ObjectStorage : writes data via S3 API
+Connect --> Database : writes data via JDBC
+Database --> Wallet : uses for secure SSL connection
+Connect --> Wallet : references for JDBC SSL
+
+@enduml

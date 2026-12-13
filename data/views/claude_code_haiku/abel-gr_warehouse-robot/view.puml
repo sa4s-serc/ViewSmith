@@ -1,0 +1,47 @@
+@startuml
+package "Presentation Layer" {
+  component [Unity\nEnvironment]
+  component [Web\nInterface]
+}
+
+package "Application Logic Layer" {
+  component [Robot\nControl]
+  component [Inverse\nKinematics]
+  component [OCR\nPipeline]
+  component [FSM\nController]
+}
+
+package "Simulation/Physics Layer" {
+  component [CoppeliaSim\nSimulation]
+}
+
+package "Cloud Services Layer" {
+  component [Speech-to-Text\nService]
+}
+
+package "I/O & Configuration Layer" {
+  component [Audio\nRecorder]
+  component [Simulation\nConstants]
+}
+
+[Unity\nEnvironment] --|> [CoppeliaSim\nSimulation] : Remote API
+[Web\nInterface] --> [Audio\nRecorder] : Control
+[Audio\nRecorder] --> [Web\nInterface] : Audio Stream
+[Web\nInterface] --> [Speech-to-Text\nService] : Speech Data
+[Speech-to-Text\nService] --> [Robot\nControl] : Voice Commands
+[Web\nInterface] --> [Robot\nControl] : User Commands
+
+[Robot\nControl] --> [CoppeliaSim\nSimulation] : Control Signals
+[Robot\nControl] --> [Simulation\nConstants] : Configuration
+[Robot\nControl] --> [FSM\nController] : State Transitions
+[Robot\nControl] --> [Inverse\nKinematics] : Movement Calculations
+[Inverse\nKinematics] --> [CoppeliaSim\nSimulation] : Motor Commands
+
+[CoppeliaSim\nSimulation] --> [Robot\nControl] : Sensor Data
+[CoppeliaSim\nSimulation] --> [OCR\nPipeline] : Image Data
+[OCR\nPipeline] --> [Robot\nControl] : Object Recognition Results
+
+[Unity\nEnvironment] -.-> [Robot\nControl] : Visual Feedback
+[FSM\nController] -.-> [Robot\nControl] : State Management
+
+@enduml

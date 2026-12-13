@@ -1,0 +1,228 @@
+{
+ "nodes": [
+  "3D Rendering Core::Material\\nSystem",
+  "3D Rendering Core::Potree\\nPoint Cloud\\nRenderer",
+  "3D Rendering Core::Shader\\nSystem",
+  "3D Rendering Core::Three.js\\nScene Manager",
+  "3D Rendering Core::WebGL\\nRenderer",
+  "Camera & Input Control::Camera\\nControllers\\n(Orbit/FPS)",
+  "Data Acquisition & Parsing::CZML\\nParser",
+  "Data Acquisition & Parsing::LAS/LAZ\\nDecoder",
+  "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule",
+  "Data Processing Pipeline::Coordinate\\nTransform",
+  "Data Processing Pipeline::ICP\\nAlgorithm",
+  "Data Processing Pipeline::Point Cloud\\nProcessor",
+  "Data Sources::CZML\\nData Source",
+  "Data Sources::File I/O\\n(LAS/LAZ)",
+  "Data Sources::ROS\\nSensor Hub",
+  "Geometric Components::Billboard\\nGraphics",
+  "Geometric Components::Geometry\\nFactory",
+  "Geometric Components::Model\\nGraphics",
+  "Robotic System Integration::Command\\nExecutor",
+  "Robotic System Integration::Robot\\nController",
+  "Support Libraries::Bluebird\\nPromises",
+  "Support Libraries::Lodash\\nUtilities",
+  "Support Libraries::Matplotlib\\nVisualization",
+  "User Interface::React\\nComponents",
+  "User Interface::jQuery UI\\nControls",
+  "3D Rendering Core",
+  "Camera & Input Control",
+  "Data Acquisition & Parsing",
+  "Data Processing Pipeline",
+  "Data Sources",
+  "Geometric Components",
+  "Robotic System Integration",
+  "Support Libraries",
+  "User Interface"
+ ],
+ "entity_nodes": [
+  "3D Rendering Core::Material\\nSystem",
+  "3D Rendering Core::Potree\\nPoint Cloud\\nRenderer",
+  "3D Rendering Core::Shader\\nSystem",
+  "3D Rendering Core::Three.js\\nScene Manager",
+  "3D Rendering Core::WebGL\\nRenderer",
+  "Camera & Input Control::Camera\\nControllers\\n(Orbit/FPS)",
+  "Data Acquisition & Parsing::CZML\\nParser",
+  "Data Acquisition & Parsing::LAS/LAZ\\nDecoder",
+  "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule",
+  "Data Processing Pipeline::Coordinate\\nTransform",
+  "Data Processing Pipeline::ICP\\nAlgorithm",
+  "Data Processing Pipeline::Point Cloud\\nProcessor",
+  "Data Sources::CZML\\nData Source",
+  "Data Sources::File I/O\\n(LAS/LAZ)",
+  "Data Sources::ROS\\nSensor Hub",
+  "Geometric Components::Billboard\\nGraphics",
+  "Geometric Components::Geometry\\nFactory",
+  "Geometric Components::Model\\nGraphics",
+  "Robotic System Integration::Command\\nExecutor",
+  "Robotic System Integration::Robot\\nController",
+  "Support Libraries::Bluebird\\nPromises",
+  "Support Libraries::Lodash\\nUtilities",
+  "Support Libraries::Matplotlib\\nVisualization",
+  "User Interface::React\\nComponents",
+  "User Interface::jQuery UI\\nControls"
+ ],
+ "grouping_nodes": [
+  "3D Rendering Core",
+  "Camera & Input Control",
+  "Data Acquisition & Parsing",
+  "Data Processing Pipeline",
+  "Data Sources",
+  "Geometric Components",
+  "Robotic System Integration",
+  "Support Libraries",
+  "User Interface"
+ ],
+ "edges": [
+  [
+   "3D Rendering Core::Material\\nSystem",
+   "3D Rendering Core::WebGL\\nRenderer"
+  ],
+  [
+   "3D Rendering Core::Potree\\nPoint Cloud\\nRenderer",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "3D Rendering Core::Shader\\nSystem",
+   "3D Rendering Core::WebGL\\nRenderer"
+  ],
+  [
+   "3D Rendering Core::Three.js\\nScene Manager",
+   "3D Rendering Core::Material\\nSystem"
+  ],
+  [
+   "3D Rendering Core::Three.js\\nScene Manager",
+   "3D Rendering Core::Shader\\nSystem"
+  ],
+  [
+   "3D Rendering Core::WebGL\\nRenderer",
+   "User Interface::React\\nComponents"
+  ],
+  [
+   "Camera & Input Control::Camera\\nControllers\\n(Orbit/FPS)",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "Data Acquisition & Parsing::CZML\\nParser",
+   "Geometric Components::Geometry\\nFactory"
+  ],
+  [
+   "Data Acquisition & Parsing::LAS/LAZ\\nDecoder",
+   "Data Processing Pipeline::Point Cloud\\nProcessor"
+  ],
+  [
+   "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule",
+   "Data Processing Pipeline::Point Cloud\\nProcessor"
+  ],
+  [
+   "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule",
+   "Support Libraries::Matplotlib\\nVisualization"
+  ],
+  [
+   "Data Processing Pipeline::Coordinate\\nTransform",
+   "Data Processing Pipeline::ICP\\nAlgorithm"
+  ],
+  [
+   "Data Processing Pipeline::ICP\\nAlgorithm",
+   "3D Rendering Core::Potree\\nPoint Cloud\\nRenderer"
+  ],
+  [
+   "Data Processing Pipeline::Point Cloud\\nProcessor",
+   "Data Processing Pipeline::Coordinate\\nTransform"
+  ],
+  [
+   "Data Sources::CZML\\nData Source",
+   "Data Acquisition & Parsing::CZML\\nParser"
+  ],
+  [
+   "Data Sources::File I/O\\n(LAS/LAZ)",
+   "Data Acquisition & Parsing::LAS/LAZ\\nDecoder"
+  ],
+  [
+   "Data Sources::ROS\\nSensor Hub",
+   "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule"
+  ],
+  [
+   "Geometric Components::Billboard\\nGraphics",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "Geometric Components::Geometry\\nFactory",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "Geometric Components::Model\\nGraphics",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "Robotic System Integration::Command\\nExecutor",
+   "Data Sources::ROS\\nSensor Hub"
+  ],
+  [
+   "Robotic System Integration::Robot\\nController",
+   "Robotic System Integration::Command\\nExecutor"
+  ],
+  [
+   "Support Libraries::Bluebird\\nPromises",
+   "Data Acquisition & Parsing::CZML\\nParser"
+  ],
+  [
+   "Support Libraries::Bluebird\\nPromises",
+   "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule"
+  ],
+  [
+   "Support Libraries::Lodash\\nUtilities",
+   "3D Rendering Core::Three.js\\nScene Manager"
+  ],
+  [
+   "Support Libraries::Lodash\\nUtilities",
+   "Data Processing Pipeline::Point Cloud\\nProcessor"
+  ],
+  [
+   "User Interface::React\\nComponents",
+   "User Interface::jQuery UI\\nControls"
+  ],
+  [
+   "User Interface::jQuery UI\\nControls",
+   "Camera & Input Control::Camera\\nControllers\\n(Orbit/FPS)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "3D Rendering Core::Material\\nSystem": "Material\\nSystem",
+  "3D Rendering Core::Potree\\nPoint Cloud\\nRenderer": "Potree\\nPoint Cloud\\nRenderer",
+  "3D Rendering Core::Shader\\nSystem": "Shader\\nSystem",
+  "3D Rendering Core::Three.js\\nScene Manager": "Three.js\\nScene Manager",
+  "3D Rendering Core::WebGL\\nRenderer": "WebGL\\nRenderer",
+  "Camera & Input Control::Camera\\nControllers\\n(Orbit/FPS)": "Camera\\nControllers\\n(Orbit/FPS)",
+  "Data Acquisition & Parsing::CZML\\nParser": "CZML\\nParser",
+  "Data Acquisition & Parsing::LAS/LAZ\\nDecoder": "LAS/LAZ\\nDecoder",
+  "Data Acquisition & Parsing::Sensor\\nAcquisition\\nModule": "Sensor\\nAcquisition\\nModule",
+  "Data Processing Pipeline::Coordinate\\nTransform": "Coordinate\\nTransform",
+  "Data Processing Pipeline::ICP\\nAlgorithm": "ICP\\nAlgorithm",
+  "Data Processing Pipeline::Point Cloud\\nProcessor": "Point Cloud\\nProcessor",
+  "Data Sources::CZML\\nData Source": "CZML\\nData Source",
+  "Data Sources::File I/O\\n(LAS/LAZ)": "File I/O\\n(LAS/LAZ)",
+  "Data Sources::ROS\\nSensor Hub": "ROS\\nSensor Hub",
+  "Geometric Components::Billboard\\nGraphics": "Billboard\\nGraphics",
+  "Geometric Components::Geometry\\nFactory": "Geometry\\nFactory",
+  "Geometric Components::Model\\nGraphics": "Model\\nGraphics",
+  "Robotic System Integration::Command\\nExecutor": "Command\\nExecutor",
+  "Robotic System Integration::Robot\\nController": "Robot\\nController",
+  "Support Libraries::Bluebird\\nPromises": "Bluebird\\nPromises",
+  "Support Libraries::Lodash\\nUtilities": "Lodash\\nUtilities",
+  "Support Libraries::Matplotlib\\nVisualization": "Matplotlib\\nVisualization",
+  "User Interface::React\\nComponents": "React\\nComponents",
+  "User Interface::jQuery UI\\nControls": "jQuery UI\\nControls",
+  "3D Rendering Core": "3D Rendering Core",
+  "Camera & Input Control": "Camera & Input Control",
+  "Data Acquisition & Parsing": "Data Acquisition & Parsing",
+  "Data Processing Pipeline": "Data Processing Pipeline",
+  "Data Sources": "Data Sources",
+  "Geometric Components": "Geometric Components",
+  "Robotic System Integration": "Robotic System Integration",
+  "Support Libraries": "Support Libraries",
+  "User Interface": "User Interface"
+ },
+ "notes": []
+}

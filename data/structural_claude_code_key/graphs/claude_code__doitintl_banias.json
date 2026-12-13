@@ -1,0 +1,165 @@
+{
+ "nodes": [
+  "External Services::Docker Registry",
+  "External Services::Stackdriver\\nMonitoring",
+  "External Services::Travis CI",
+  "Frontend (Go Service)::Async Publisher\\n(GoPool)",
+  "Frontend (Go Service)::Configuration\\n(Viper)",
+  "Frontend (Go Service)::Event Batcher",
+  "Frontend (Go Service)::Event Validator\\n(Collector)",
+  "Frontend (Go Service)::HTTP API\\n/track endpoint",
+  "Frontend (Go Service)::Prometheus\\n/metrics",
+  "External Services",
+  "Google Cloud Platform",
+  "Web/Mobile Apps",
+  "Google Cloud Platform::BigQuery\\nDynamic Tables",
+  "Google Cloud Platform::BigQuery\\nError Table",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader",
+  "Google Cloud Platform::GCS Bucket\\nSchema Store",
+  "Google Cloud Platform::Google Pub/Sub\\nTopic",
+  "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)",
+  "Kubernetes Cluster::Service\\nLoad Balancer",
+  "Frontend (Go Service)",
+  "Kubernetes Cluster"
+ ],
+ "entity_nodes": [
+  "External Services::Docker Registry",
+  "External Services::Stackdriver\\nMonitoring",
+  "External Services::Travis CI",
+  "Frontend (Go Service)::Async Publisher\\n(GoPool)",
+  "Frontend (Go Service)::Configuration\\n(Viper)",
+  "Frontend (Go Service)::Event Batcher",
+  "Frontend (Go Service)::Event Validator\\n(Collector)",
+  "Frontend (Go Service)::HTTP API\\n/track endpoint",
+  "Frontend (Go Service)::Prometheus\\n/metrics",
+  "External Services",
+  "Google Cloud Platform",
+  "Web/Mobile Apps",
+  "Google Cloud Platform::BigQuery\\nDynamic Tables",
+  "Google Cloud Platform::BigQuery\\nError Table",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader",
+  "Google Cloud Platform::GCS Bucket\\nSchema Store",
+  "Google Cloud Platform::Google Pub/Sub\\nTopic",
+  "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)",
+  "Kubernetes Cluster::Service\\nLoad Balancer"
+ ],
+ "grouping_nodes": [
+  "Frontend (Go Service)",
+  "Kubernetes Cluster"
+ ],
+ "edges": [
+  [
+   "External Services::Docker Registry",
+   "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)"
+  ],
+  [
+   "External Services::Travis CI",
+   "External Services::Docker Registry"
+  ],
+  [
+   "Frontend (Go Service)::Async Publisher\\n(GoPool)",
+   "Google Cloud Platform::Google Pub/Sub\\nTopic"
+  ],
+  [
+   "Frontend (Go Service)::Configuration\\n(Viper)",
+   "Frontend (Go Service)::Async Publisher\\n(GoPool)"
+  ],
+  [
+   "Frontend (Go Service)::Configuration\\n(Viper)",
+   "Frontend (Go Service)::HTTP API\\n/track endpoint"
+  ],
+  [
+   "Frontend (Go Service)::Event Batcher",
+   "Frontend (Go Service)::Async Publisher\\n(GoPool)"
+  ],
+  [
+   "Frontend (Go Service)::Event Validator\\n(Collector)",
+   "Frontend (Go Service)::Event Batcher"
+  ],
+  [
+   "Frontend (Go Service)::HTTP API\\n/track endpoint",
+   "Frontend (Go Service)::Event Validator\\n(Collector)"
+  ],
+  [
+   "Frontend (Go Service)::Prometheus\\n/metrics",
+   "External Services::Stackdriver\\nMonitoring"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler",
+   "Google Cloud Platform::BigQuery\\nError Table"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)",
+   "Google Cloud Platform::BigQuery\\nDynamic Tables"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)",
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader",
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader",
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader"
+  ],
+  [
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader",
+   "Google Cloud Platform::GCS Bucket\\nSchema Store"
+  ],
+  [
+   "Google Cloud Platform::Google Pub/Sub\\nTopic",
+   "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader"
+  ],
+  [
+   "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)",
+   "Frontend (Go Service)::HTTP API\\n/track endpoint"
+  ],
+  [
+   "Kubernetes Cluster::Service\\nLoad Balancer",
+   "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)"
+  ],
+  [
+   "Web/Mobile Apps",
+   "Kubernetes Cluster::Service\\nLoad Balancer"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Services::Docker Registry": "Docker Registry",
+  "External Services::Stackdriver\\nMonitoring": "Stackdriver\\nMonitoring",
+  "External Services::Travis CI": "Travis CI",
+  "Frontend (Go Service)::Async Publisher\\n(GoPool)": "Async Publisher\\n(GoPool)",
+  "Frontend (Go Service)::Configuration\\n(Viper)": "Configuration\\n(Viper)",
+  "Frontend (Go Service)::Event Batcher": "Event Batcher",
+  "Frontend (Go Service)::Event Validator\\n(Collector)": "Event Validator\\n(Collector)",
+  "Frontend (Go Service)::HTTP API\\n/track endpoint": "HTTP API\\n/track endpoint",
+  "Frontend (Go Service)::Prometheus\\n/metrics": "Prometheus\\n/metrics",
+  "External Services": "External Services",
+  "Google Cloud Platform": "Google Cloud Platform",
+  "Web/Mobile Apps": "Web/Mobile Apps",
+  "Google Cloud Platform::BigQuery\\nDynamic Tables": "BigQuery\\nDynamic Tables",
+  "Google Cloud Platform::BigQuery\\nError Table": "BigQuery\\nError Table",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)": "Dataflow Pipeline\\n(Java)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler": "Error Handler",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)": "Event Mapper\\n(Strategy Pattern)",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader": "Message Reader",
+  "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader": "Schema Loader",
+  "Google Cloud Platform::GCS Bucket\\nSchema Store": "GCS Bucket\\nSchema Store",
+  "Google Cloud Platform::Google Pub/Sub\\nTopic": "Google Pub/Sub\\nTopic",
+  "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)": "Frontend Pods\\n(Autoscaling)",
+  "Kubernetes Cluster::Service\\nLoad Balancer": "Service\\nLoad Balancer",
+  "Frontend (Go Service)": "Frontend (Go Service)",
+  "Kubernetes Cluster": "Kubernetes Cluster"
+ },
+ "notes": []
+}

@@ -1,0 +1,201 @@
+{
+ "nodes": [
+  "Client Layer::Game Engine",
+  "Client Layer::GameClient\\n(WebSocket)",
+  "Client Layer::GameDOMHandler",
+  "Client Layer::GameElements\\nFactory",
+  "Client Layer::Light Manager",
+  "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)",
+  "Client Layer::TextureLoader\\n(Singleton)",
+  "Distributed System::Erlang Cluster Mesh",
+  "Network Communication::WebSocket Protocol",
+  "Server Layer::Connection Handling::websocket_handler",
+  "Server Layer::Game Logic::local_rooms_state",
+  "Server Layer::Game Logic::player",
+  "Server Layer::Game Logic::room",
+  "Server Layer::Infrastructure & Utilities::monitor_mesh",
+  "Server Layer::Infrastructure & Utilities::slave_handler",
+  "Server Layer::Infrastructure & Utilities::utils",
+  "Server Layer::earth_defender_app",
+  "Server Layer::earth_defender_sup\\n(Supervisor)",
+  "Client Layer",
+  "Distributed System",
+  "Network Communication",
+  "Server Layer",
+  "Server Layer::Connection Handling",
+  "Server Layer::Game Logic",
+  "Server Layer::Infrastructure & Utilities"
+ ],
+ "entity_nodes": [
+  "Client Layer::Game Engine",
+  "Client Layer::GameClient\\n(WebSocket)",
+  "Client Layer::GameDOMHandler",
+  "Client Layer::GameElements\\nFactory",
+  "Client Layer::Light Manager",
+  "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)",
+  "Client Layer::TextureLoader\\n(Singleton)",
+  "Distributed System::Erlang Cluster Mesh",
+  "Network Communication::WebSocket Protocol",
+  "Server Layer::Connection Handling::websocket_handler",
+  "Server Layer::Game Logic::local_rooms_state",
+  "Server Layer::Game Logic::player",
+  "Server Layer::Game Logic::room",
+  "Server Layer::Infrastructure & Utilities::monitor_mesh",
+  "Server Layer::Infrastructure & Utilities::slave_handler",
+  "Server Layer::Infrastructure & Utilities::utils",
+  "Server Layer::earth_defender_app",
+  "Server Layer::earth_defender_sup\\n(Supervisor)"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Distributed System",
+  "Network Communication",
+  "Server Layer",
+  "Server Layer::Connection Handling",
+  "Server Layer::Game Logic",
+  "Server Layer::Infrastructure & Utilities"
+ ],
+ "edges": [
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::GameClient\\n(WebSocket)"
+  ],
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::GameDOMHandler"
+  ],
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::GameElements\\nFactory"
+  ],
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::Light Manager"
+  ],
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)"
+  ],
+  [
+   "Client Layer::Game Engine",
+   "Client Layer::TextureLoader\\n(Singleton)"
+  ],
+  [
+   "Client Layer::GameClient\\n(WebSocket)",
+   "Network Communication::WebSocket Protocol"
+  ],
+  [
+   "Client Layer::GameClient\\n(WebSocket)",
+   "Server Layer::Connection Handling::websocket_handler"
+  ],
+  [
+   "Client Layer::GameElements\\nFactory",
+   "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)"
+  ],
+  [
+   "Client Layer::Light Manager",
+   "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)"
+  ],
+  [
+   "Client Layer::TextureLoader\\n(Singleton)",
+   "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)"
+  ],
+  [
+   "Network Communication::WebSocket Protocol",
+   "Server Layer::Connection Handling::websocket_handler"
+  ],
+  [
+   "Server Layer::Connection Handling::websocket_handler",
+   "Server Layer::Game Logic::player"
+  ],
+  [
+   "Server Layer::Connection Handling::websocket_handler",
+   "Server Layer::Game Logic::room"
+  ],
+  [
+   "Server Layer::Game Logic::player",
+   "Server Layer::Game Logic::local_rooms_state"
+  ],
+  [
+   "Server Layer::Game Logic::player",
+   "Server Layer::Infrastructure & Utilities::utils"
+  ],
+  [
+   "Server Layer::Game Logic::room",
+   "Server Layer::Game Logic::local_rooms_state"
+  ],
+  [
+   "Server Layer::Game Logic::room",
+   "Server Layer::Game Logic::player"
+  ],
+  [
+   "Server Layer::Game Logic::room",
+   "Server Layer::Infrastructure & Utilities::utils"
+  ],
+  [
+   "Server Layer::Infrastructure & Utilities::monitor_mesh",
+   "Distributed System::Erlang Cluster Mesh"
+  ],
+  [
+   "Server Layer::Infrastructure & Utilities::slave_handler",
+   "Server Layer::Infrastructure & Utilities::monitor_mesh"
+  ],
+  [
+   "Server Layer::earth_defender_app",
+   "Server Layer::earth_defender_sup\\n(Supervisor)"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Distributed System::Erlang Cluster Mesh"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Server Layer::Connection Handling::websocket_handler"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Server Layer::Game Logic::player"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Server Layer::Game Logic::room"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Server Layer::Infrastructure & Utilities::monitor_mesh"
+  ],
+  [
+   "Server Layer::earth_defender_sup\\n(Supervisor)",
+   "Server Layer::Infrastructure & Utilities::slave_handler"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer::Game Engine": "Game Engine",
+  "Client Layer::GameClient\\n(WebSocket)": "GameClient\\n(WebSocket)",
+  "Client Layer::GameDOMHandler": "GameDOMHandler",
+  "Client Layer::GameElements\\nFactory": "GameElements\\nFactory",
+  "Client Layer::Light Manager": "Light Manager",
+  "Client Layer::Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)": "Scene Objects\\n(Earth, Sun, Moon,\\nShip, Bullet, Meteorite)",
+  "Client Layer::TextureLoader\\n(Singleton)": "TextureLoader\\n(Singleton)",
+  "Distributed System::Erlang Cluster Mesh": "Erlang Cluster Mesh",
+  "Network Communication::WebSocket Protocol": "WebSocket Protocol",
+  "Server Layer::Connection Handling::websocket_handler": "websocket_handler",
+  "Server Layer::Game Logic::local_rooms_state": "local_rooms_state",
+  "Server Layer::Game Logic::player": "player",
+  "Server Layer::Game Logic::room": "room",
+  "Server Layer::Infrastructure & Utilities::monitor_mesh": "monitor_mesh",
+  "Server Layer::Infrastructure & Utilities::slave_handler": "slave_handler",
+  "Server Layer::Infrastructure & Utilities::utils": "utils",
+  "Server Layer::earth_defender_app": "earth_defender_app",
+  "Server Layer::earth_defender_sup\\n(Supervisor)": "earth_defender_sup\\n(Supervisor)",
+  "Client Layer": "Client Layer",
+  "Distributed System": "Distributed System",
+  "Network Communication": "Network Communication",
+  "Server Layer": "Server Layer",
+  "Server Layer::Connection Handling": "Connection Handling",
+  "Server Layer::Game Logic": "Game Logic",
+  "Server Layer::Infrastructure & Utilities": "Infrastructure & Utilities"
+ },
+ "notes": []
+}

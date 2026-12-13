@@ -1,0 +1,211 @@
+{
+ "nodes": [
+  "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+  "Ansible Automation::engine.yml\\nEngine Deployment\\nRoles: common, engine",
+  "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface",
+  "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication",
+  "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+  "Console Server::Django Application::Retention Manager\\nscan_retention.py\\nData Cleanup",
+  "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+  "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy",
+  "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan",
+  "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue",
+  "Big Data Analytics\\nCSV Data Consumer",
+  "Console Server",
+  "Email Service\\nAlerts & Notifications",
+  "External API Clients\\nscantron_api_client.py",
+  "NFS Server",
+  "Scanning Engine 1",
+  "Scanning Engine N",
+  "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage",
+  "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine 1::NFS Watcher\\nnfs_watcher.sh",
+  "Scanning Engine 1::masscan\\nPort Scanner",
+  "Scanning Engine 1::nmap\\nNetwork Scanner",
+  "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine N::masscan\\nPort Scanner",
+  "Scanning Engine N::nmap\\nNetwork Scanner",
+  "Console Server::Django Application",
+  "Ansible Automation"
+ ],
+ "entity_nodes": [
+  "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+  "Ansible Automation::engine.yml\\nEngine Deployment\\nRoles: common, engine",
+  "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface",
+  "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication",
+  "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+  "Console Server::Django Application::Retention Manager\\nscan_retention.py\\nData Cleanup",
+  "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+  "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy",
+  "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan",
+  "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue",
+  "Big Data Analytics\\nCSV Data Consumer",
+  "Console Server",
+  "Email Service\\nAlerts & Notifications",
+  "External API Clients\\nscantron_api_client.py",
+  "NFS Server",
+  "Scanning Engine 1",
+  "Scanning Engine N",
+  "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage",
+  "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine 1::NFS Watcher\\nnfs_watcher.sh",
+  "Scanning Engine 1::masscan\\nPort Scanner",
+  "Scanning Engine 1::nmap\\nNetwork Scanner",
+  "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine N::masscan\\nPort Scanner",
+  "Scanning Engine N::nmap\\nNetwork Scanner"
+ ],
+ "grouping_nodes": [
+  "Console Server::Django Application",
+  "Ansible Automation"
+ ],
+ "edges": [
+  [
+   "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+   "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface"
+  ],
+  [
+   "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+   "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy"
+  ],
+  [
+   "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console",
+   "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue"
+  ],
+  [
+   "Ansible Automation::engine.yml\\nEngine Deployment\\nRoles: common, engine",
+   "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor"
+  ],
+  [
+   "Ansible Automation::engine.yml\\nEngine Deployment\\nRoles: common, engine",
+   "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor"
+  ],
+  [
+   "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication",
+   "Email Service\\nAlerts & Notifications"
+  ],
+  [
+   "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+   "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue"
+  ],
+  [
+   "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage"
+  ],
+  [
+   "Console Server::Django Application::Retention Manager\\nscan_retention.py\\nData Cleanup",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+   "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan"
+  ],
+  [
+   "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+   "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue"
+  ],
+  [
+   "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage"
+  ],
+  [
+   "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy",
+   "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface"
+  ],
+  [
+   "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy",
+   "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication"
+  ],
+  [
+   "External API Clients\\nscantron_api_client.py",
+   "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy"
+  ],
+  [
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage",
+   "Big Data Analytics\\nCSV Data Consumer"
+  ],
+  [
+   "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+   "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication"
+  ],
+  [
+   "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage"
+  ],
+  [
+   "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+   "Scanning Engine 1::masscan\\nPort Scanner"
+  ],
+  [
+   "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor",
+   "Scanning Engine 1::nmap\\nNetwork Scanner"
+  ],
+  [
+   "Scanning Engine 1::NFS Watcher\\nnfs_watcher.sh",
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage"
+  ],
+  [
+   "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+   "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication"
+  ],
+  [
+   "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+   "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage"
+  ],
+  [
+   "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+   "Scanning Engine N::masscan\\nPort Scanner"
+  ],
+  [
+   "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor",
+   "Scanning Engine N::nmap\\nNetwork Scanner"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Ansible Automation::console.yml\\nConsole Deployment\\nRoles: common, console": "console.yml\\nConsole Deployment\\nRoles: common, console",
+  "Ansible Automation::engine.yml\\nEngine Deployment\\nRoles: common, engine": "engine.yml\\nEngine Deployment\\nRoles: common, engine",
+  "Console Server::Django Application::Django Web UI\\nMTV Pattern\\nUser Interface": "Django Web UI\\nMTV Pattern\\nUser Interface",
+  "Console Server::Django Application::REST API\\nDjango REST Framework\\nToken Authentication": "REST API\\nDjango REST Framework\\nToken Authentication",
+  "Console Server::Django Application::Result Processor\\nCSV Conversion\\nnmap/masscan to CSV": "Result Processor\\nCSV Conversion\\nnmap/masscan to CSV",
+  "Console Server::Django Application::Retention Manager\\nscan_retention.py\\nData Cleanup": "Retention Manager\\nscan_retention.py\\nData Cleanup",
+  "Console Server::Django Application::Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py": "Scan Scheduler\\ndjango-recurrence\\nscan_scheduler.py",
+  "Console Server::Nginx\\nSSL Termination\\nAPI Gateway/Proxy": "Nginx\\nSSL Termination\\nAPI Gateway/Proxy",
+  "Console Server::PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan": "PostgreSQL/MySQL\\nModels: Configuration\\nEngine, Site, Scan\\nScheduledScan",
+  "Console Server::Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue": "Redis Queue (RQ)\\nAsync Task Processing\\nJob Queue",
+  "Big Data Analytics\\nCSV Data Consumer": "Big Data Analytics\\nCSV Data Consumer",
+  "Console Server": "Console Server",
+  "Email Service\\nAlerts & Notifications": "Email Service\\nAlerts & Notifications",
+  "External API Clients\\nscantron_api_client.py": "External API Clients\\nscantron_api_client.py",
+  "NFS Server": "NFS Server",
+  "Scanning Engine 1": "Scanning Engine 1",
+  "Scanning Engine N": "Scanning Engine N",
+  "NFS Server::Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage": "Shared NFS Volume\\ntarget_files/\\nfor_bigdata_analytics/\\nScan Results Storage",
+  "Scanning Engine 1::Engine Service\\nengine.py\\nScan Executor": "Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine 1::NFS Watcher\\nnfs_watcher.sh": "NFS Watcher\\nnfs_watcher.sh",
+  "Scanning Engine 1::masscan\\nPort Scanner": "masscan\\nPort Scanner",
+  "Scanning Engine 1::nmap\\nNetwork Scanner": "nmap\\nNetwork Scanner",
+  "Scanning Engine N::Engine Service\\nengine.py\\nScan Executor": "Engine Service\\nengine.py\\nScan Executor",
+  "Scanning Engine N::masscan\\nPort Scanner": "masscan\\nPort Scanner",
+  "Scanning Engine N::nmap\\nNetwork Scanner": "nmap\\nNetwork Scanner",
+  "Console Server::Django Application": "Django Application",
+  "Ansible Automation": "Ansible Automation"
+ },
+ "notes": []
+}

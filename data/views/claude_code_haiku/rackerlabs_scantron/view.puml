@@ -1,0 +1,82 @@
+@startuml
+
+package "Web Tier" {
+  component [Web Console\nDjango] as console
+  component [Nginx\nReverse Proxy] as nginx
+}
+
+package "API & Service Tier" {
+  component [REST API\nDjango REST Framework] as api
+  component [Django Models\n(Config, Engine, Site, Scan)] as models
+  component [Scan Scheduler\n(django-recurrence)] as scheduler
+  component [Result Processor\n(CSV Conversion)] as processor
+  component [Email Alerts] as emailcomp
+}
+
+package "Job Queue" {
+  component [Redis Queue\n(RQ)] as queue
+}
+
+package "Engine Tier (Distributed)" {
+  component [Engine 1\nnmap/masscan] as engine1
+  component [Engine 2\nnmap/masscan] as engine2
+  component [Engine N\nnmap/masscan] as engineN
+}
+
+package "Data Tier" {
+  component [Database\n(PostgreSQL)] as db
+  component [NFS Storage\n(Results, Targets)] as nfs
+}
+
+package "Scanning Tools" {
+  component [nmap] as nmap
+  component [masscan] as masscan
+}
+
+package "Integration Layer" {
+  component [Big Data\nAnalytics] as bigdata
+  component [Email Service] as emailsvc
+}
+
+package "Deployment & Automation" {
+  component [Ansible Playbooks\n(Deploy, Configure)] as ansible
+}
+
+console --> nginx : HTTP/HTTPS
+nginx --> api : Route Requests
+api --> models : CRUD Operations
+api --> queue : Enqueue Scan Tasks
+
+scheduler --> queue : Schedule Scans\n(async)
+scheduler --> db : Read Config
+
+queue --> engine1 : Distribute\nScan Tasks
+queue --> engine2 : Distribute\nScan Tasks
+queue --> engineN : Distribute\nScan Tasks
+
+engine1 --> nmap : Execute Scans
+engine1 --> masscan : Execute Scans
+engine2 --> nmap : Execute Scans
+engine2 --> masscan : Execute Scans
+engineN --> nmap : Execute Scans
+engineN --> masscan : Execute Scans
+
+engine1 --> nfs : Store\nResults (XML/JSON)
+engine2 --> nfs : Store\nResults (XML/JSON)
+engineN --> nfs : Store\nResults (XML/JSON)
+
+api --> db : Store Metadata
+processor --> nfs : Read Results
+processor --> db : Store Processed
+processor --> bigdata : Export CSV
+processor --> emailcomp : Trigger Alerts
+emailcomp --> emailsvc : Send Notifications
+
+ansible -.-> console : Deploy Console
+ansible -.-> engine1 : Deploy Engine
+ansible -.-> engine2 : Deploy Engine
+ansible -.-> engineN : Deploy Engine
+ansible -.-> queue : Deploy Redis
+ansible -.-> db : Deploy Database
+
+@enduml

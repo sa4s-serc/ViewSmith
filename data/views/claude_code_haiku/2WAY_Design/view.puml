@@ -1,0 +1,21 @@
+@startuml
+package "2WAY_Design Architecture" {
+    component [Trust Network\nManager] as TrustMgr
+    component [Authentication\nService] as AuthService
+    component [Authorization\nService] as AuthZService
+    component [Secure Data\nExchange] as DataExchange
+    component [Privacy Engine] as PrivacyEngine
+    component [Secure\nCommunication\nProtocol] as SecComm
+    component [Data Storage] as DataStore
+    component [Identifi\nIntegration] as Identifi
+}
+
+TrustMgr --> AuthService : identify and\nverify parties
+AuthService --> AuthZService : authenticated\nidentity
+AuthZService --> DataExchange : access\nauthorization
+DataExchange --> SecComm : exchange via\nsecure channel
+DataExchange --> PrivacyEngine : apply privacy\ntechniques
+PrivacyEngine --> DataStore : store encrypted\nprivate data
+Identifi -.-> TrustMgr : trust network\nfoundation
+
+@enduml

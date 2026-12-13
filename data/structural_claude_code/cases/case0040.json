@@ -1,0 +1,38 @@
+{
+ "view_context": "Repository Name: doitintl/banias; Concern: deployment, control_flow; Behavior: static; Granularity: high; Components Nature: technologies, containers; Connectors Nature: control_flow; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "[laptop icons]",
+  "r2": "[mobile device icons]",
+  "r3": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend",
+  "r4": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend #2",
+  "r5": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend #3",
+  "r6": "Google Cloud Platform::Cloud Pub/Sub",
+  "r7": "Google Cloud Platform::Cloud Dataflow",
+  "r8": "Google Cloud Platform::BigQuery"
+ },
+ "generated_entities": {
+  "p1": "External Services::Docker Registry",
+  "p2": "External Services::Stackdriver\\nMonitoring",
+  "p3": "External Services::Travis CI",
+  "p4": "Frontend (Go Service)::Async Publisher\\n(GoPool)",
+  "p5": "Frontend (Go Service)::Configuration\\n(Viper)",
+  "p6": "Frontend (Go Service)::Event Batcher",
+  "p7": "Frontend (Go Service)::Event Validator\\n(Collector)",
+  "p8": "Frontend (Go Service)::HTTP API\\n/track endpoint",
+  "p9": "Frontend (Go Service)::Prometheus\\n/metrics",
+  "p10": "External Services",
+  "p11": "Google Cloud Platform",
+  "p12": "Web/Mobile Apps",
+  "p13": "Google Cloud Platform::BigQuery\\nDynamic Tables",
+  "p14": "Google Cloud Platform::BigQuery\\nError Table",
+  "p15": "Google Cloud Platform::Dataflow Pipeline\\n(Java)",
+  "p16": "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Error Handler",
+  "p17": "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Event Mapper\\n(Strategy Pattern)",
+  "p18": "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Message Reader",
+  "p19": "Google Cloud Platform::Dataflow Pipeline\\n(Java)::Schema Loader",
+  "p20": "Google Cloud Platform::GCS Bucket\\nSchema Store",
+  "p21": "Google Cloud Platform::Google Pub/Sub\\nTopic",
+  "p22": "Kubernetes Cluster::Frontend Pods\\n(Autoscaling)",
+  "p23": "Kubernetes Cluster::Service\\nLoad Balancer"
+ }
+}

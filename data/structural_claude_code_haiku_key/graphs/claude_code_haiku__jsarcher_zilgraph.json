@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  "Blockchain Layer::Zilliqa Blockchain",
+  "Data Acquisition Layer::Zilcrawler",
+  "Data Storage Layer::Elasticsearch",
+  "Data Storage Layer::MongoDB",
+  "Future Components::Zilgraph Oracle",
+  "User",
+  "Infrastructure Layer::Nginx Reverse Proxy",
+  "Presentation Layer::Bokeh Dashboard",
+  "Presentation Layer::Kibana Analytics",
+  "Processing Layer::Data Aggregation Service",
+  "Blockchain Layer",
+  "Data Acquisition Layer",
+  "Data Storage Layer",
+  "Future Components",
+  "Infrastructure Layer",
+  "Presentation Layer",
+  "Processing Layer"
+ ],
+ "entity_nodes": [
+  "Blockchain Layer::Zilliqa Blockchain",
+  "Data Acquisition Layer::Zilcrawler",
+  "Data Storage Layer::Elasticsearch",
+  "Data Storage Layer::MongoDB",
+  "Future Components::Zilgraph Oracle",
+  "User",
+  "Infrastructure Layer::Nginx Reverse Proxy",
+  "Presentation Layer::Bokeh Dashboard",
+  "Presentation Layer::Kibana Analytics",
+  "Processing Layer::Data Aggregation Service"
+ ],
+ "grouping_nodes": [
+  "Blockchain Layer",
+  "Data Acquisition Layer",
+  "Data Storage Layer",
+  "Future Components",
+  "Infrastructure Layer",
+  "Presentation Layer",
+  "Processing Layer"
+ ],
+ "edges": [
+  [
+   "Blockchain Layer::Zilliqa Blockchain",
+   "Data Acquisition Layer::Zilcrawler"
+  ],
+  [
+   "Data Acquisition Layer::Zilcrawler",
+   "Data Storage Layer::Elasticsearch"
+  ],
+  [
+   "Data Storage Layer::Elasticsearch",
+   "Presentation Layer::Kibana Analytics"
+  ],
+  [
+   "Data Storage Layer::Elasticsearch",
+   "Processing Layer::Data Aggregation Service"
+  ],
+  [
+   "Data Storage Layer::MongoDB",
+   "Presentation Layer::Bokeh Dashboard"
+  ],
+  [
+   "Future Components::Zilgraph Oracle",
+   "Blockchain Layer::Zilliqa Blockchain"
+  ],
+  [
+   "Future Components::Zilgraph Oracle",
+   "Data Storage Layer::MongoDB"
+  ],
+  [
+   "Infrastructure Layer::Nginx Reverse Proxy",
+   "User"
+  ],
+  [
+   "Presentation Layer::Bokeh Dashboard",
+   "Infrastructure Layer::Nginx Reverse Proxy"
+  ],
+  [
+   "Presentation Layer::Kibana Analytics",
+   "Infrastructure Layer::Nginx Reverse Proxy"
+  ],
+  [
+   "Processing Layer::Data Aggregation Service",
+   "Data Storage Layer::MongoDB"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Blockchain Layer::Zilliqa Blockchain": "Zilliqa Blockchain",
+  "Data Acquisition Layer::Zilcrawler": "Zilcrawler",
+  "Data Storage Layer::Elasticsearch": "Elasticsearch",
+  "Data Storage Layer::MongoDB": "MongoDB",
+  "Future Components::Zilgraph Oracle": "Zilgraph Oracle",
+  "User": "User",
+  "Infrastructure Layer::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "Presentation Layer::Bokeh Dashboard": "Bokeh Dashboard",
+  "Presentation Layer::Kibana Analytics": "Kibana Analytics",
+  "Processing Layer::Data Aggregation Service": "Data Aggregation Service",
+  "Blockchain Layer": "Blockchain Layer",
+  "Data Acquisition Layer": "Data Acquisition Layer",
+  "Data Storage Layer": "Data Storage Layer",
+  "Future Components": "Future Components",
+  "Infrastructure Layer": "Infrastructure Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Processing Layer": "Processing Layer"
+ },
+ "notes": []
+}

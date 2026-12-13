@@ -1,0 +1,125 @@
+{
+ "nodes": [
+  "Driver & Data Layer::Buffer Management\\n(lib/driver/utils/buffer.py)",
+  "Driver & Data Layer::Data Structures & DTOs\\n(lib/driver/data_structures/)",
+  "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+  "Logic Abstraction Layer::Admin Commands",
+  "Logic Abstraction Layer::IO Commands",
+  "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)",
+  "Native Library Layer::Build System\\n(build.sh)",
+  "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)",
+  "System Layer::Linux Kernel\\nNVMe Driver",
+  "Test Layer::Admin Tests",
+  "Test Layer::IO Tests",
+  "Test Layer::Test Cases",
+  "Driver & Data Layer",
+  "Logic Abstraction Layer",
+  "Native Library Layer",
+  "System Layer",
+  "Test Layer"
+ ],
+ "entity_nodes": [
+  "Driver & Data Layer::Buffer Management\\n(lib/driver/utils/buffer.py)",
+  "Driver & Data Layer::Data Structures & DTOs\\n(lib/driver/data_structures/)",
+  "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+  "Logic Abstraction Layer::Admin Commands",
+  "Logic Abstraction Layer::IO Commands",
+  "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)",
+  "Native Library Layer::Build System\\n(build.sh)",
+  "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)",
+  "System Layer::Linux Kernel\\nNVMe Driver",
+  "Test Layer::Admin Tests",
+  "Test Layer::IO Tests",
+  "Test Layer::Test Cases"
+ ],
+ "grouping_nodes": [
+  "Driver & Data Layer",
+  "Logic Abstraction Layer",
+  "Native Library Layer",
+  "System Layer",
+  "Test Layer"
+ ],
+ "edges": [
+  [
+   "Driver & Data Layer::Buffer Management\\n(lib/driver/utils/buffer.py)",
+   "System Layer::Linux Kernel\\nNVMe Driver"
+  ],
+  [
+   "Driver & Data Layer::Data Structures & DTOs\\n(lib/driver/data_structures/)",
+   "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)"
+  ],
+  [
+   "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+   "Driver & Data Layer::Buffer Management\\n(lib/driver/utils/buffer.py)"
+  ],
+  [
+   "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+   "Driver & Data Layer::Data Structures & DTOs\\n(lib/driver/data_structures/)"
+  ],
+  [
+   "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+   "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)"
+  ],
+  [
+   "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)",
+   "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)"
+  ],
+  [
+   "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)",
+   "Logic Abstraction Layer::Admin Commands"
+  ],
+  [
+   "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)",
+   "Logic Abstraction Layer::IO Commands"
+  ],
+  [
+   "Native Library Layer::Build System\\n(build.sh)",
+   "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)"
+  ],
+  [
+   "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)",
+   "System Layer::Linux Kernel\\nNVMe Driver"
+  ],
+  [
+   "Test Layer::Admin Tests",
+   "Logic Abstraction Layer::Admin Commands"
+  ],
+  [
+   "Test Layer::IO Tests",
+   "Logic Abstraction Layer::IO Commands"
+  ],
+  [
+   "Test Layer::Test Cases",
+   "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)"
+  ],
+  [
+   "Test Layer::Test Cases",
+   "Test Layer::Admin Tests"
+  ],
+  [
+   "Test Layer::Test Cases",
+   "Test Layer::IO Tests"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Driver & Data Layer::Buffer Management\\n(lib/driver/utils/buffer.py)": "Buffer Management\\n(lib/driver/utils/buffer.py)",
+  "Driver & Data Layer::Data Structures & DTOs\\n(lib/driver/data_structures/)": "Data Structures & DTOs\\n(lib/driver/data_structures/)",
+  "Driver & Data Layer::Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)": "Python Driver Wrapper\\n(lib/driver/nvme/nvme.py)",
+  "Logic Abstraction Layer::Admin Commands": "Admin Commands",
+  "Logic Abstraction Layer::IO Commands": "IO Commands",
+  "Logic Abstraction Layer::NVMe Logic Layer\\n(lib/logic/nvme/)": "NVMe Logic Layer\\n(lib/logic/nvme/)",
+  "Native Library Layer::Build System\\n(build.sh)": "Build System\\n(build.sh)",
+  "Native Library Layer::Dynamic C Library\\n(nvme-ioctl.c)": "Dynamic C Library\\n(nvme-ioctl.c)",
+  "System Layer::Linux Kernel\\nNVMe Driver": "Linux Kernel\\nNVMe Driver",
+  "Test Layer::Admin Tests": "Admin Tests",
+  "Test Layer::IO Tests": "IO Tests",
+  "Test Layer::Test Cases": "Test Cases",
+  "Driver & Data Layer": "Driver & Data Layer",
+  "Logic Abstraction Layer": "Logic Abstraction Layer",
+  "Native Library Layer": "Native Library Layer",
+  "System Layer": "System Layer",
+  "Test Layer": "Test Layer"
+ },
+ "notes": []
+}

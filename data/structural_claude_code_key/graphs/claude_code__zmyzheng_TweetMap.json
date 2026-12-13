@@ -1,0 +1,250 @@
+{
+ "nodes": [
+  "Frontend Container::Angular Web App",
+  "Frontend Container::Angular Web App::Heatmap Component",
+  "Frontend Container::Angular Web App::Trend Dashboard",
+  "Frontend Container::Angular Web App::Tweet Visualization",
+  "Kibana",
+  "Twitter Streaming API",
+  "Kubernetes Cluster::Data Store::Elasticsearch",
+  "Kubernetes Cluster::Data Store::Elasticsearch::Tweet Index",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster::Tweet Stream Topic",
+  "Kubernetes Cluster::REST API Service::REST Endpoints",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TopicController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TweetController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::HotTopicsTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicStatisticDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TweetDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::HotTopicsTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicStatistic",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::Tweet",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::HotTopicsTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicStatisticMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TweetMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::EsOperationRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::TweetRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TopicService",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TweetService",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::KafkaEsProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessingDriver",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::TweetKafkaEsProcessor",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::KafkaSink",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::Sinkable",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::SocialMediaCollector",
+  "Frontend Container",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Data Store",
+  "Kubernetes Cluster::Message Queue",
+  "Kubernetes Cluster::REST API Service",
+  "Kubernetes Cluster::Stream Processing Service",
+  "Kubernetes Cluster::Tweet Collector Service"
+ ],
+ "entity_nodes": [
+  "Frontend Container::Angular Web App",
+  "Frontend Container::Angular Web App::Heatmap Component",
+  "Frontend Container::Angular Web App::Trend Dashboard",
+  "Frontend Container::Angular Web App::Tweet Visualization",
+  "Kibana",
+  "Twitter Streaming API",
+  "Kubernetes Cluster::Data Store::Elasticsearch",
+  "Kubernetes Cluster::Data Store::Elasticsearch::Tweet Index",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster::Tweet Stream Topic",
+  "Kubernetes Cluster::REST API Service::REST Endpoints",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TopicController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TweetController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::HotTopicsTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicStatisticDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TweetDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::HotTopicsTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicStatistic",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::Tweet",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::HotTopicsTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicStatisticMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TweetMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::EsOperationRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::TweetRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TopicService",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TweetService",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::KafkaEsProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessingDriver",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::TweetKafkaEsProcessor",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::KafkaSink",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::Sinkable",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::SocialMediaCollector"
+ ],
+ "grouping_nodes": [
+  "Frontend Container",
+  "Kubernetes Cluster",
+  "Kubernetes Cluster::Data Store",
+  "Kubernetes Cluster::Message Queue",
+  "Kubernetes Cluster::REST API Service",
+  "Kubernetes Cluster::Stream Processing Service",
+  "Kubernetes Cluster::Tweet Collector Service"
+ ],
+ "edges": [
+  [
+   "Kubernetes Cluster::Data Store::Elasticsearch",
+   "Kibana"
+  ],
+  [
+   "Kubernetes Cluster::Data Store::Elasticsearch",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories"
+  ],
+  [
+   "Kubernetes Cluster::Message Queue::Kafka Cluster",
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::REST Endpoints",
+   "Frontend Container::Angular Web App"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers",
+   "Kubernetes Cluster::REST API Service::REST Endpoints"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers"
+  ],
+  [
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services",
+   "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects"
+  ],
+  [
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor",
+   "Kubernetes Cluster::Data Store::Elasticsearch"
+  ],
+  [
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::KafkaEsProcessor",
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessingDriver"
+  ],
+  [
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessingDriver",
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessor"
+  ],
+  [
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::TweetKafkaEsProcessor",
+   "Kubernetes Cluster::Stream Processing Service::Flink Processor::KafkaEsProcessor"
+  ],
+  [
+   "Kubernetes Cluster::Tweet Collector Service::Tweet Collector",
+   "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::KafkaSink"
+  ],
+  [
+   "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::KafkaSink",
+   "Kubernetes Cluster::Message Queue::Kafka Cluster"
+  ],
+  [
+   "Twitter Streaming API",
+   "Kubernetes Cluster::Tweet Collector Service::Tweet Collector"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Frontend Container::Angular Web App": "Angular Web App",
+  "Frontend Container::Angular Web App::Heatmap Component": "Heatmap Component",
+  "Frontend Container::Angular Web App::Trend Dashboard": "Trend Dashboard",
+  "Frontend Container::Angular Web App::Tweet Visualization": "Tweet Visualization",
+  "Kibana": "Kibana",
+  "Twitter Streaming API": "Twitter Streaming API",
+  "Kubernetes Cluster::Data Store::Elasticsearch": "Elasticsearch",
+  "Kubernetes Cluster::Data Store::Elasticsearch::Tweet Index": "Tweet Index",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster": "Kafka Cluster",
+  "Kubernetes Cluster::Message Queue::Kafka Cluster::Tweet Stream Topic": "Tweet Stream Topic",
+  "Kubernetes Cluster::REST API Service::REST Endpoints": "REST Endpoints",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server": "Spring Boot API Server",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers": "Controllers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TopicController": "TopicController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Controllers::TweetController": "TweetController",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs": "DTOs",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::HotTopicsTrendDTO": "HotTopicsTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicStatisticDTO": "TopicStatisticDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TopicTrendDTO": "TopicTrendDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::DTOs::TweetDTO": "TweetDTO",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects": "Domain Objects",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::HotTopicsTrend": "HotTopicsTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicStatistic": "TopicStatistic",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::TopicTrend": "TopicTrend",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Domain Objects::Tweet": "Tweet",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers": "Mappers",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::HotTopicsTrendMapper": "HotTopicsTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicStatisticMapper": "TopicStatisticMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TopicTrendMapper": "TopicTrendMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Mappers::TweetMapper": "TweetMapper",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories": "Repositories",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::EsOperationRepository": "EsOperationRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Repositories::TweetRepository": "TweetRepository",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services": "Services",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TopicService": "TopicService",
+  "Kubernetes Cluster::REST API Service::Spring Boot API Server::Services::TweetService": "TweetService",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor": "Flink Processor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::KafkaEsProcessor": "KafkaEsProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessingDriver": "StreamProcessingDriver",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::StreamProcessor": "StreamProcessor",
+  "Kubernetes Cluster::Stream Processing Service::Flink Processor::TweetKafkaEsProcessor": "TweetKafkaEsProcessor",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector": "Tweet Collector",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::KafkaSink": "KafkaSink",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::Sinkable": "Sinkable",
+  "Kubernetes Cluster::Tweet Collector Service::Tweet Collector::SocialMediaCollector": "SocialMediaCollector",
+  "Frontend Container": "Frontend Container",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Kubernetes Cluster::Data Store": "Data Store",
+  "Kubernetes Cluster::Message Queue": "Message Queue",
+  "Kubernetes Cluster::REST API Service": "REST API Service",
+  "Kubernetes Cluster::Stream Processing Service": "Stream Processing Service",
+  "Kubernetes Cluster::Tweet Collector Service": "Tweet Collector Service"
+ },
+ "notes": []
+}

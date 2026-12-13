@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The diagram is overwhelmed by dozens of long, crossing curved edges ('starts service', 'controls network access', 'runs on', etc.) that span the canvas, with labels far from their lines, making relationships very hard to read for any stakeholder."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "All ground-truth Confluent components appear (Schema Registry, Connect, REST Proxy, Zookeeper, Control Center, Brokers, KSQL), as do the network concepts (virtual network, subnets). Missing: the region/availability-domain/three-fault-domain deployment topology with replicated instances per domain, the Internet Gateway, the CIDR ranges (10.0.0.0/16, 10.0.0.0/24) and the Community vs Enterprise legend (only hinted at by 'Enterprise Only'). It adds many elements absent from the ground truth (Terraform, cloud-init scripts, Oracle Object Storage/ADW, wallet files)."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "UML component and package notation is uniform. Structurally, the ground truth is a deployment view of components replicated across fault domains inside a VCN and subnet, whereas the generated diagram is a provisioning/dependency view with no fault-domain nesting, so the alignment is only partial."
+  }
+}

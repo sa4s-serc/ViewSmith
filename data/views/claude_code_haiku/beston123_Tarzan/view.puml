@@ -1,0 +1,81 @@
+@startuml
+
+!define SYSTEM_COLOR #87CEEB
+!define EXTERNAL_COLOR #FFE4B5
+!define STORAGE_COLOR #90EE90
+
+package "Tarzan System" {
+  package "Client Layer" {
+    component [Client]
+  }
+
+  package "RPC & Communication" {
+    component [RPC Client]
+    component [RPC Server]
+  }
+
+  package "Core Server Components" {
+    component [Server Controller]
+    component [Config Manager]
+    component [Registry Manager]
+  }
+
+  package "Message Processing" {
+    component [Message Handler Factory]
+    component [RocketMQ Message Notifier]
+    component [RocketMQ Transaction Checker]
+  }
+
+  package "Data Storage & Access" {
+    component [Store Service]
+    component [DAO/Mapper Layer]
+  }
+
+  package "Scheduled Operations" {
+    component [Scheduled Service Manager]
+    component [Message Resend Service]
+  }
+
+  package "Infrastructure" {
+    component [Load Balancer]
+    component [Common Utilities]
+  }
+}
+
+package "External Systems" {
+  component [RocketMQ Broker] <<external>>
+  component [Zookeeper Registry] <<external>>
+  component [Redis Lock] <<external>>
+  component [MySQL Database] <<external>>
+}
+
+[Client] --> [RPC Client] : initiate transaction
+[RPC Client] --> [RPC Server] : transmit message
+[RPC Server] --> [Server Controller] : receive message
+
+[Server Controller] --> [Config Manager] : manage config
+[Server Controller] --> [Registry Manager] : discover services
+[Registry Manager] --> [Zookeeper Registry] : resolve services
+
+[Server Controller] --> [Message Handler Factory] : create handler
+[Message Handler Factory] --> [RocketMQ Message Notifier] : produce handler
+[RocketMQ Message Notifier] --> [RocketMQ Broker] : publish message
+
+[Server Controller] --> [Store Service] : store state
+[Store Service] --> [DAO/Mapper Layer] : access data
+[DAO/Mapper Layer] --> [MySQL Database] : read/write
+
+[Server Controller] --> [Scheduled Service Manager] : register task
+[Scheduled Service Manager] --> [Redis Lock] : check lock
+[Scheduled Service Manager] --> [RocketMQ Transaction Checker] : trigger check
+[RocketMQ Transaction Checker] --> [Store Service] : query state
+[RocketMQ Transaction Checker] --> [RocketMQ Broker] : resend message
+
+[Server Controller] --> [Load Balancer] : distribute load
+[Load Balancer] --> [Server Controller] : balance incoming
+
+[Server Controller] -.-> [Common Utilities] : utility access
+[Store Service] -.-> [Common Utilities] : utility access
+[Scheduled Service Manager] -.-> [Common Utilities] : utility access
+
+@enduml

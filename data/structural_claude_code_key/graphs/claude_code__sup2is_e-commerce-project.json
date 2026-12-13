@@ -1,0 +1,348 @@
+{
+ "nodes": [
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Authorization",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::JWT Authentication Filter",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Request Routing",
+  "Caching Layer::Redis Cache",
+  "Caching Layer::Redis Cache::Member Cache",
+  "Caching Layer::Redis Cache::Product Stock Cache",
+  "Configuration Management::Config Server\\n(Spring Cloud Config)",
+  "Container Orchestration::Docker Compose",
+  "Container Orchestration::Docker Compose::Network Configuration",
+  "Container Orchestration::Docker Compose::Service Containers",
+  "Core Microservices::Authentication Service",
+  "Core Microservices::Authentication Service::JWT Token Generation",
+  "Core Microservices::Authentication Service::User Authentication",
+  "Core Microservices::Member Service",
+  "Core Microservices::Member Service::Member Repository",
+  "Core Microservices::Member Service::Profile Management",
+  "Core Microservices::Member Service::User Management",
+  "Core Microservices::Order Service",
+  "Core Microservices::Order Service::Order Management",
+  "Core Microservices::Order Service::Order Processing",
+  "Core Microservices::Order Service::Order Repository",
+  "Core Microservices::Order Service::Product Service Client\\n(Feign)",
+  "Core Microservices::Product Service",
+  "Core Microservices::Product Service::Inventory Management",
+  "Core Microservices::Product Service::Kafka Consumer",
+  "Core Microservices::Product Service::Product Catalog",
+  "Core Microservices::Product Service::Product Repository",
+  "Core Microservices::Product Service::Product Search",
+  "Data Persistence Layer::Member DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Order DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Product DB\\n(MySQL/H2)",
+  "External Clients::Mobile Client",
+  "External Clients::Web Client",
+  "Message Broker::Apache Kafka",
+  "Message Broker::Apache Kafka::Invalidation Topic",
+  "Message Broker::Apache Kafka::Inventory Update Topic",
+  "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)",
+  "Monitoring & Tracing::Zipkin Server",
+  "Service Discovery::Eureka Server\\n(Service Registry)",
+  "API Gateway Layer",
+  "Caching Layer",
+  "Configuration Management",
+  "Container Orchestration",
+  "Core Microservices",
+  "Data Persistence Layer",
+  "External Clients",
+  "Message Broker",
+  "Monitoring & Tracing",
+  "Service Discovery"
+ ],
+ "entity_nodes": [
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Authorization",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::JWT Authentication Filter",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Request Routing",
+  "Caching Layer::Redis Cache",
+  "Caching Layer::Redis Cache::Member Cache",
+  "Caching Layer::Redis Cache::Product Stock Cache",
+  "Configuration Management::Config Server\\n(Spring Cloud Config)",
+  "Container Orchestration::Docker Compose",
+  "Container Orchestration::Docker Compose::Network Configuration",
+  "Container Orchestration::Docker Compose::Service Containers",
+  "Core Microservices::Authentication Service",
+  "Core Microservices::Authentication Service::JWT Token Generation",
+  "Core Microservices::Authentication Service::User Authentication",
+  "Core Microservices::Member Service",
+  "Core Microservices::Member Service::Member Repository",
+  "Core Microservices::Member Service::Profile Management",
+  "Core Microservices::Member Service::User Management",
+  "Core Microservices::Order Service",
+  "Core Microservices::Order Service::Order Management",
+  "Core Microservices::Order Service::Order Processing",
+  "Core Microservices::Order Service::Order Repository",
+  "Core Microservices::Order Service::Product Service Client\\n(Feign)",
+  "Core Microservices::Product Service",
+  "Core Microservices::Product Service::Inventory Management",
+  "Core Microservices::Product Service::Kafka Consumer",
+  "Core Microservices::Product Service::Product Catalog",
+  "Core Microservices::Product Service::Product Repository",
+  "Core Microservices::Product Service::Product Search",
+  "Data Persistence Layer::Member DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Order DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Product DB\\n(MySQL/H2)",
+  "External Clients::Mobile Client",
+  "External Clients::Web Client",
+  "Message Broker::Apache Kafka",
+  "Message Broker::Apache Kafka::Invalidation Topic",
+  "Message Broker::Apache Kafka::Inventory Update Topic",
+  "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)",
+  "Monitoring & Tracing::Zipkin Server",
+  "Service Discovery::Eureka Server\\n(Service Registry)"
+ ],
+ "grouping_nodes": [
+  "API Gateway Layer",
+  "Caching Layer",
+  "Configuration Management",
+  "Container Orchestration",
+  "Core Microservices",
+  "Data Persistence Layer",
+  "External Clients",
+  "Message Broker",
+  "Monitoring & Tracing",
+  "Service Discovery"
+ ],
+ "edges": [
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Core Microservices::Authentication Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Core Microservices::Member Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Core Microservices::Order Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Core Microservices::Product Service"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Caching Layer::Redis Cache"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Core Microservices::Authentication Service"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Core Microservices::Member Service"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Core Microservices::Order Service"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Core Microservices::Product Service"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Data Persistence Layer::Member DB\\n(MySQL/H2)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Data Persistence Layer::Order DB\\n(MySQL/H2)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Data Persistence Layer::Product DB\\n(MySQL/H2)"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Message Broker::Apache Kafka"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "Container Orchestration::Docker Compose",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "Core Microservices::Authentication Service",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "Core Microservices::Authentication Service",
+   "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)"
+  ],
+  [
+   "Core Microservices::Authentication Service",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "Core Microservices::Authentication Service",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Caching Layer::Redis Cache"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Data Persistence Layer::Member DB\\n(MySQL/H2)"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "Core Microservices::Member Service",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Core Microservices::Product Service"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Data Persistence Layer::Order DB\\n(MySQL/H2)"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "Core Microservices::Order Service",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Caching Layer::Redis Cache"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Configuration Management::Config Server\\n(Spring Cloud Config)"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Data Persistence Layer::Product DB\\n(MySQL/H2)"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Message Broker::Apache Kafka"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Monitoring & Tracing::Zipkin Server"
+  ],
+  [
+   "Core Microservices::Product Service",
+   "Service Discovery::Eureka Server\\n(Service Registry)"
+  ],
+  [
+   "External Clients::Mobile Client",
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)"
+  ],
+  [
+   "External Clients::Web Client",
+   "API Gateway Layer::API Gateway\\n(Netflix Zuul)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)": "API Gateway\\n(Netflix Zuul)",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Authorization": "Authorization",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::JWT Authentication Filter": "JWT Authentication Filter",
+  "API Gateway Layer::API Gateway\\n(Netflix Zuul)::Request Routing": "Request Routing",
+  "Caching Layer::Redis Cache": "Redis Cache",
+  "Caching Layer::Redis Cache::Member Cache": "Member Cache",
+  "Caching Layer::Redis Cache::Product Stock Cache": "Product Stock Cache",
+  "Configuration Management::Config Server\\n(Spring Cloud Config)": "Config Server\\n(Spring Cloud Config)",
+  "Container Orchestration::Docker Compose": "Docker Compose",
+  "Container Orchestration::Docker Compose::Network Configuration": "Network Configuration",
+  "Container Orchestration::Docker Compose::Service Containers": "Service Containers",
+  "Core Microservices::Authentication Service": "Authentication Service",
+  "Core Microservices::Authentication Service::JWT Token Generation": "JWT Token Generation",
+  "Core Microservices::Authentication Service::User Authentication": "User Authentication",
+  "Core Microservices::Member Service": "Member Service",
+  "Core Microservices::Member Service::Member Repository": "Member Repository",
+  "Core Microservices::Member Service::Profile Management": "Profile Management",
+  "Core Microservices::Member Service::User Management": "User Management",
+  "Core Microservices::Order Service": "Order Service",
+  "Core Microservices::Order Service::Order Management": "Order Management",
+  "Core Microservices::Order Service::Order Processing": "Order Processing",
+  "Core Microservices::Order Service::Order Repository": "Order Repository",
+  "Core Microservices::Order Service::Product Service Client\\n(Feign)": "Product Service Client\\n(Feign)",
+  "Core Microservices::Product Service": "Product Service",
+  "Core Microservices::Product Service::Inventory Management": "Inventory Management",
+  "Core Microservices::Product Service::Kafka Consumer": "Kafka Consumer",
+  "Core Microservices::Product Service::Product Catalog": "Product Catalog",
+  "Core Microservices::Product Service::Product Repository": "Product Repository",
+  "Core Microservices::Product Service::Product Search": "Product Search",
+  "Data Persistence Layer::Member DB\\n(MySQL/H2)": "Member DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Order DB\\n(MySQL/H2)": "Order DB\\n(MySQL/H2)",
+  "Data Persistence Layer::Product DB\\n(MySQL/H2)": "Product DB\\n(MySQL/H2)",
+  "External Clients::Mobile Client": "Mobile Client",
+  "External Clients::Web Client": "Web Client",
+  "Message Broker::Apache Kafka": "Apache Kafka",
+  "Message Broker::Apache Kafka::Invalidation Topic": "Invalidation Topic",
+  "Message Broker::Apache Kafka::Inventory Update Topic": "Inventory Update Topic",
+  "Monitoring & Tracing::Sleuth\\n(Distributed Tracing)": "Sleuth\\n(Distributed Tracing)",
+  "Monitoring & Tracing::Zipkin Server": "Zipkin Server",
+  "Service Discovery::Eureka Server\\n(Service Registry)": "Eureka Server\\n(Service Registry)",
+  "API Gateway Layer": "API Gateway Layer",
+  "Caching Layer": "Caching Layer",
+  "Configuration Management": "Configuration Management",
+  "Container Orchestration": "Container Orchestration",
+  "Core Microservices": "Core Microservices",
+  "Data Persistence Layer": "Data Persistence Layer",
+  "External Clients": "External Clients",
+  "Message Broker": "Message Broker",
+  "Monitoring & Tracing": "Monitoring & Tracing",
+  "Service Discovery": "Service Discovery"
+ },
+ "notes": []
+}

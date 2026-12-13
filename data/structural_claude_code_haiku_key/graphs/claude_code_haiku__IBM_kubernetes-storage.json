@@ -1,0 +1,105 @@
+{
+ "nodes": [
+  "CI/CD System (GitHub Actions)",
+  "Kubernetes API Server",
+  "Scheduler",
+  "Kubelet (on Node)",
+  "Container Runtime",
+  "Storage Provisioner",
+  "IBM Cloud Storage Service",
+  "Guestbook Application"
+ ],
+ "entity_nodes": [
+  "CI/CD System (GitHub Actions)",
+  "Kubernetes API Server",
+  "Scheduler",
+  "Kubelet (on Node)",
+  "Container Runtime",
+  "Storage Provisioner",
+  "IBM Cloud Storage Service",
+  "Guestbook Application"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "CI/CD System (GitHub Actions)",
+   "Kubernetes API Server"
+  ],
+  [
+   "Container Runtime",
+   "Container Runtime"
+  ],
+  [
+   "Container Runtime",
+   "Guestbook Application"
+  ],
+  [
+   "Guestbook Application",
+   "Guestbook Application"
+  ],
+  [
+   "Guestbook Application",
+   "Kubelet (on Node)"
+  ],
+  [
+   "IBM Cloud Storage Service",
+   "Storage Provisioner"
+  ],
+  [
+   "Kubelet (on Node)",
+   "Container Runtime"
+  ],
+  [
+   "Kubelet (on Node)",
+   "Kubernetes API Server"
+  ],
+  [
+   "Kubelet (on Node)",
+   "Storage Provisioner"
+  ],
+  [
+   "Kubernetes API Server",
+   "CI/CD System (GitHub Actions)"
+  ],
+  [
+   "Kubernetes API Server",
+   "Kubelet (on Node)"
+  ],
+  [
+   "Kubernetes API Server",
+   "Kubernetes API Server"
+  ],
+  [
+   "Kubernetes API Server",
+   "Scheduler"
+  ],
+  [
+   "Scheduler",
+   "Kubernetes API Server"
+  ],
+  [
+   "Scheduler",
+   "Scheduler"
+  ],
+  [
+   "Storage Provisioner",
+   "IBM Cloud Storage Service"
+  ],
+  [
+   "Storage Provisioner",
+   "Kubernetes API Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CI/CD System (GitHub Actions)": "CI/CD System (GitHub Actions)",
+  "Kubernetes API Server": "Kubernetes API Server",
+  "Scheduler": "Scheduler",
+  "Kubelet (on Node)": "Kubelet (on Node)",
+  "Container Runtime": "Container Runtime",
+  "Storage Provisioner": "Storage Provisioner",
+  "IBM Cloud Storage Service": "IBM Cloud Storage Service",
+  "Guestbook Application": "Guestbook Application"
+ },
+ "notes": []
+}

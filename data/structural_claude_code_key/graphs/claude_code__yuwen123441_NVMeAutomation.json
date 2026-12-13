@@ -1,0 +1,192 @@
+{
+ "nodes": [
+  "C Library Layer::Dynamic Library",
+  "C Library Layer::Dynamic Library::nvme-ioctl.c",
+  "C Library Layer::Dynamic Library::nvme-ioctl.so",
+  "C Library Layer::Dynamic Library::nvme.h",
+  "Driver Layer::Data Structures",
+  "Driver Layer::Data Structures::Identify Structures",
+  "Driver Layer::Data Structures::Log Pages DTO",
+  "Driver Layer::Data Structures::NVMe Commands DTO",
+  "Driver Layer::Data Structures::Queue Structures DTO",
+  "Driver Layer::Python Driver Wrapper",
+  "Driver Layer::Python Driver Wrapper::ctypes FFI Interface",
+  "Driver Layer::Python Driver Wrapper::nvme.py",
+  "Driver Layer::Utilities",
+  "Driver Layer::Utilities::Buffer Class",
+  "Logic Layer::High-level Abstractions",
+  "Logic Layer::High-level Abstractions::Admin Operations",
+  "Logic Layer::High-level Abstractions::Buffer Management Interface",
+  "Logic Layer::High-level Abstractions::I/O Operations",
+  "Logic Layer::NVMe Logic Library",
+  "System Layer::Linux Kernel",
+  "System Layer::NVMe Driver (ioctl)",
+  "System Layer::NVMe SSD Device",
+  "Test Layer::Admin Test Cases",
+  "Test Layer::I/O Test Cases",
+  "Test Layer::Test Suite (nosetests)",
+  "C Library Layer",
+  "Driver Layer",
+  "Logic Layer",
+  "System Layer",
+  "Test Layer"
+ ],
+ "entity_nodes": [
+  "C Library Layer::Dynamic Library",
+  "C Library Layer::Dynamic Library::nvme-ioctl.c",
+  "C Library Layer::Dynamic Library::nvme-ioctl.so",
+  "C Library Layer::Dynamic Library::nvme.h",
+  "Driver Layer::Data Structures",
+  "Driver Layer::Data Structures::Identify Structures",
+  "Driver Layer::Data Structures::Log Pages DTO",
+  "Driver Layer::Data Structures::NVMe Commands DTO",
+  "Driver Layer::Data Structures::Queue Structures DTO",
+  "Driver Layer::Python Driver Wrapper",
+  "Driver Layer::Python Driver Wrapper::ctypes FFI Interface",
+  "Driver Layer::Python Driver Wrapper::nvme.py",
+  "Driver Layer::Utilities",
+  "Driver Layer::Utilities::Buffer Class",
+  "Logic Layer::High-level Abstractions",
+  "Logic Layer::High-level Abstractions::Admin Operations",
+  "Logic Layer::High-level Abstractions::Buffer Management Interface",
+  "Logic Layer::High-level Abstractions::I/O Operations",
+  "Logic Layer::NVMe Logic Library",
+  "System Layer::Linux Kernel",
+  "System Layer::NVMe Driver (ioctl)",
+  "System Layer::NVMe SSD Device",
+  "Test Layer::Admin Test Cases",
+  "Test Layer::I/O Test Cases",
+  "Test Layer::Test Suite (nosetests)"
+ ],
+ "grouping_nodes": [
+  "C Library Layer",
+  "Driver Layer",
+  "Logic Layer",
+  "System Layer",
+  "Test Layer"
+ ],
+ "edges": [
+  [
+   "C Library Layer::Dynamic Library::nvme-ioctl.c",
+   "C Library Layer::Dynamic Library::nvme.h"
+  ],
+  [
+   "C Library Layer::Dynamic Library::nvme-ioctl.so",
+   "C Library Layer::Dynamic Library::nvme-ioctl.c"
+  ],
+  [
+   "C Library Layer::Dynamic Library::nvme-ioctl.so",
+   "System Layer::NVMe Driver (ioctl)"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::ctypes FFI Interface",
+   "C Library Layer::Dynamic Library::nvme-ioctl.so"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::nvme.py",
+   "Driver Layer::Data Structures::Identify Structures"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::nvme.py",
+   "Driver Layer::Data Structures::Log Pages DTO"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::nvme.py",
+   "Driver Layer::Data Structures::NVMe Commands DTO"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::nvme.py",
+   "Driver Layer::Data Structures::Queue Structures DTO"
+  ],
+  [
+   "Driver Layer::Python Driver Wrapper::nvme.py",
+   "Driver Layer::Python Driver Wrapper::ctypes FFI Interface"
+  ],
+  [
+   "Driver Layer::Utilities::Buffer Class",
+   "Driver Layer::Python Driver Wrapper::nvme.py"
+  ],
+  [
+   "Logic Layer::High-level Abstractions::Admin Operations",
+   "Driver Layer::Python Driver Wrapper::nvme.py"
+  ],
+  [
+   "Logic Layer::High-level Abstractions::Buffer Management Interface",
+   "Driver Layer::Utilities::Buffer Class"
+  ],
+  [
+   "Logic Layer::High-level Abstractions::I/O Operations",
+   "Driver Layer::Python Driver Wrapper::nvme.py"
+  ],
+  [
+   "Logic Layer::NVMe Logic Library",
+   "Logic Layer::High-level Abstractions::Admin Operations"
+  ],
+  [
+   "Logic Layer::NVMe Logic Library",
+   "Logic Layer::High-level Abstractions::Buffer Management Interface"
+  ],
+  [
+   "Logic Layer::NVMe Logic Library",
+   "Logic Layer::High-level Abstractions::I/O Operations"
+  ],
+  [
+   "System Layer::Linux Kernel",
+   "System Layer::NVMe SSD Device"
+  ],
+  [
+   "System Layer::NVMe Driver (ioctl)",
+   "System Layer::Linux Kernel"
+  ],
+  [
+   "Test Layer::Admin Test Cases",
+   "Logic Layer::NVMe Logic Library"
+  ],
+  [
+   "Test Layer::I/O Test Cases",
+   "Logic Layer::NVMe Logic Library"
+  ],
+  [
+   "Test Layer::Test Suite (nosetests)",
+   "Test Layer::Admin Test Cases"
+  ],
+  [
+   "Test Layer::Test Suite (nosetests)",
+   "Test Layer::I/O Test Cases"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "C Library Layer::Dynamic Library": "Dynamic Library",
+  "C Library Layer::Dynamic Library::nvme-ioctl.c": "nvme-ioctl.c",
+  "C Library Layer::Dynamic Library::nvme-ioctl.so": "nvme-ioctl.so",
+  "C Library Layer::Dynamic Library::nvme.h": "nvme.h",
+  "Driver Layer::Data Structures": "Data Structures",
+  "Driver Layer::Data Structures::Identify Structures": "Identify Structures",
+  "Driver Layer::Data Structures::Log Pages DTO": "Log Pages DTO",
+  "Driver Layer::Data Structures::NVMe Commands DTO": "NVMe Commands DTO",
+  "Driver Layer::Data Structures::Queue Structures DTO": "Queue Structures DTO",
+  "Driver Layer::Python Driver Wrapper": "Python Driver Wrapper",
+  "Driver Layer::Python Driver Wrapper::ctypes FFI Interface": "ctypes FFI Interface",
+  "Driver Layer::Python Driver Wrapper::nvme.py": "nvme.py",
+  "Driver Layer::Utilities": "Utilities",
+  "Driver Layer::Utilities::Buffer Class": "Buffer Class",
+  "Logic Layer::High-level Abstractions": "High-level Abstractions",
+  "Logic Layer::High-level Abstractions::Admin Operations": "Admin Operations",
+  "Logic Layer::High-level Abstractions::Buffer Management Interface": "Buffer Management Interface",
+  "Logic Layer::High-level Abstractions::I/O Operations": "I/O Operations",
+  "Logic Layer::NVMe Logic Library": "NVMe Logic Library",
+  "System Layer::Linux Kernel": "Linux Kernel",
+  "System Layer::NVMe Driver (ioctl)": "NVMe Driver (ioctl)",
+  "System Layer::NVMe SSD Device": "NVMe SSD Device",
+  "Test Layer::Admin Test Cases": "Admin Test Cases",
+  "Test Layer::I/O Test Cases": "I/O Test Cases",
+  "Test Layer::Test Suite (nosetests)": "Test Suite (nosetests)",
+  "C Library Layer": "C Library Layer",
+  "Driver Layer": "Driver Layer",
+  "Logic Layer": "Logic Layer",
+  "System Layer": "System Layer",
+  "Test Layer": "Test Layer"
+ },
+ "notes": []
+}

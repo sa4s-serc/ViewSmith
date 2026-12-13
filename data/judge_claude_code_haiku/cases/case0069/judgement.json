@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Participants are descriptively named (Extract Module, Transform Module, Score Runner, Map Tile Generator) and the messages are labelled. However, the very wide staircase layout with many self-calls is long and hard to scan."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The ground truth image shows no readable text, so only its structure can be compared: a source group, a three-node group, and a nested processing pipeline that branches to an external two-node group and a two-node subgroup. The generated diagram covers a source-to-processing-to-storage-to-frontend pipeline with a similar number of stages, but it has no branching and does not represent the separate output groups."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Sequence notation is used uniformly. Structurally it is a single linear chain without the ground truth's grouping into subsystems or its fan-out edges, so it aligns only partly."
+  }
+}

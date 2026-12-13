@@ -1,0 +1,55 @@
+@startuml
+participant "Walking\nController" as WALK
+participant "DCM\nPlanner" as DCM
+participant "State\nEstimator" as ESTIM
+participant "WBC\nSolver" as WBC
+participant "Safety\nMonitor" as SAFETY
+participant "Joint\nActuator" as JOINT
+participant "Robot" as ROBOT
+
+WALK -> DCM: Start walking
+activate DCM
+
+loop Control Cycle
+  DCM -> DCM: Compute desired capture point\nreference trajectory
+  
+  DCM -> ESTIM: Request current state
+  activate ESTIM
+  ESTIM -> ROBOT: Poll sensors (IMU, encoders)
+  ESTIM -> ESTIM: Fuse state estimates\n(pose, velocity)
+  ESTIM --> DCM: Return state
+  deactivate ESTIM
+  
+  DCM -> WBC: Send DCM reference trajectory
+  activate WBC
+  
+  WBC -> ESTIM: Get current state estimate
+  activate ESTIM
+  ESTIM --> WBC: Return robot state
+  deactivate ESTIM
+  
+  WBC -> WBC: Solve whole-body control:\n- Task prioritization\n- Constraint satisfaction\n- Dynamics computation
+  
+  WBC -> SAFETY: Validate control signals
+  activate SAFETY
+  SAFETY -> SAFETY: Monitor COM position\nCheck foot contacts\nValidate joint limits
+  SAFETY --> WBC: Signals validated/modified
+  deactivate SAFETY
+  
+  WBC -> JOINT: Send joint commands
+  deactivate WBC
+  
+  activate JOINT
+  JOINT -> ROBOT: Apply commands to actuators
+  deactivate JOINT
+  
+  activate ROBOT
+  ROBOT -> ROBOT: Execute joint torques\nperform motion
+  ROBOT --> ESTIM: Sensor feedback update
+  deactivate ROBOT
+end
+
+DCM --> WALK: Walking complete
+deactivate DCM
+
+@enduml

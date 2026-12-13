@@ -1,0 +1,452 @@
+{
+ "nodes": [
+  "Data Layer::Database::AppDatabase",
+  "Data Layer::Database::MemoDao",
+  "Data Layer::Database::MemoEntity",
+  "Data Layer::Database::NotebookDao",
+  "Data Layer::Database::NotebookEntity",
+  "Data Layer::Repositories::MemoRepository",
+  "Data Layer::Repositories::NotebookRepository",
+  "Domain Layer::Use Cases::CreateMemoUseCase",
+  "Domain Layer::Use Cases::CreateNotebookUseCase",
+  "Domain Layer::Use Cases::DeleteMemoUseCase",
+  "Domain Layer::Use Cases::DeleteNotebookUseCase",
+  "Domain Layer::Use Cases::GetMemosUseCase",
+  "Domain Layer::Use Cases::GetNotebooksUseCase",
+  "Domain Layer::Use Cases::UpdateMemoUseCase",
+  "Domain Layer::Use Cases::UpdateNotebookUseCase",
+  "Framework & Libraries::Jetpack Compose",
+  "Framework & Libraries::Koin DI",
+  "Framework & Libraries::Kotlin Coroutines",
+  "Framework & Libraries::Kotlin Flows",
+  "Framework & Libraries::Navigation Compose",
+  "Framework & Libraries::Orbit MVI",
+  "Framework & Libraries::Room Database",
+  "Framework & Libraries::TextEditor",
+  "Presentation Layer::ComposeMainActivity",
+  "Presentation Layer::EmomemoApp",
+  "Presentation Layer::View Pages::AddPage",
+  "Presentation Layer::View Pages::DeletePage",
+  "Presentation Layer::View Pages::DetailPage",
+  "Presentation Layer::View Pages::EditPage",
+  "Presentation Layer::View Pages::MemoPage",
+  "Presentation Layer::View Pages::NotebookPage",
+  "Presentation Layer::ViewModels::AddViewModel",
+  "Presentation Layer::ViewModels::DeleteViewModel",
+  "Presentation Layer::ViewModels::DetailViewModel",
+  "Presentation Layer::ViewModels::EditViewModel",
+  "Presentation Layer::ViewModels::MemoViewModel",
+  "Presentation Layer::ViewModels::NotebookViewModel",
+  "Data Layer::Database",
+  "Data Layer::Repositories",
+  "Domain Layer::Use Cases",
+  "Data Layer",
+  "Domain Layer",
+  "Framework & Libraries",
+  "Presentation Layer",
+  "Presentation Layer::View Pages",
+  "Presentation Layer::ViewModels"
+ ],
+ "entity_nodes": [
+  "Data Layer::Database::AppDatabase",
+  "Data Layer::Database::MemoDao",
+  "Data Layer::Database::MemoEntity",
+  "Data Layer::Database::NotebookDao",
+  "Data Layer::Database::NotebookEntity",
+  "Data Layer::Repositories::MemoRepository",
+  "Data Layer::Repositories::NotebookRepository",
+  "Domain Layer::Use Cases::CreateMemoUseCase",
+  "Domain Layer::Use Cases::CreateNotebookUseCase",
+  "Domain Layer::Use Cases::DeleteMemoUseCase",
+  "Domain Layer::Use Cases::DeleteNotebookUseCase",
+  "Domain Layer::Use Cases::GetMemosUseCase",
+  "Domain Layer::Use Cases::GetNotebooksUseCase",
+  "Domain Layer::Use Cases::UpdateMemoUseCase",
+  "Domain Layer::Use Cases::UpdateNotebookUseCase",
+  "Framework & Libraries::Jetpack Compose",
+  "Framework & Libraries::Koin DI",
+  "Framework & Libraries::Kotlin Coroutines",
+  "Framework & Libraries::Kotlin Flows",
+  "Framework & Libraries::Navigation Compose",
+  "Framework & Libraries::Orbit MVI",
+  "Framework & Libraries::Room Database",
+  "Framework & Libraries::TextEditor",
+  "Presentation Layer::ComposeMainActivity",
+  "Presentation Layer::EmomemoApp",
+  "Presentation Layer::View Pages::AddPage",
+  "Presentation Layer::View Pages::DeletePage",
+  "Presentation Layer::View Pages::DetailPage",
+  "Presentation Layer::View Pages::EditPage",
+  "Presentation Layer::View Pages::MemoPage",
+  "Presentation Layer::View Pages::NotebookPage",
+  "Presentation Layer::ViewModels::AddViewModel",
+  "Presentation Layer::ViewModels::DeleteViewModel",
+  "Presentation Layer::ViewModels::DetailViewModel",
+  "Presentation Layer::ViewModels::EditViewModel",
+  "Presentation Layer::ViewModels::MemoViewModel",
+  "Presentation Layer::ViewModels::NotebookViewModel"
+ ],
+ "grouping_nodes": [
+  "Data Layer::Database",
+  "Data Layer::Repositories",
+  "Domain Layer::Use Cases",
+  "Data Layer",
+  "Domain Layer",
+  "Framework & Libraries",
+  "Presentation Layer",
+  "Presentation Layer::View Pages",
+  "Presentation Layer::ViewModels"
+ ],
+ "edges": [
+  [
+   "Data Layer::Database::AppDatabase",
+   "Data Layer::Database::MemoDao"
+  ],
+  [
+   "Data Layer::Database::AppDatabase",
+   "Data Layer::Database::NotebookDao"
+  ],
+  [
+   "Data Layer::Database::AppDatabase",
+   "Framework & Libraries::Room Database"
+  ],
+  [
+   "Data Layer::Database::MemoDao",
+   "Data Layer::Database::MemoEntity"
+  ],
+  [
+   "Data Layer::Database::NotebookDao",
+   "Data Layer::Database::NotebookEntity"
+  ],
+  [
+   "Data Layer::Repositories::MemoRepository",
+   "Data Layer::Database::MemoDao"
+  ],
+  [
+   "Data Layer::Repositories::MemoRepository",
+   "Framework & Libraries::Kotlin Coroutines"
+  ],
+  [
+   "Data Layer::Repositories::MemoRepository",
+   "Framework & Libraries::Kotlin Flows"
+  ],
+  [
+   "Data Layer::Repositories::NotebookRepository",
+   "Data Layer::Database::NotebookDao"
+  ],
+  [
+   "Data Layer::Repositories::NotebookRepository",
+   "Framework & Libraries::Kotlin Coroutines"
+  ],
+  [
+   "Data Layer::Repositories::NotebookRepository",
+   "Framework & Libraries::Kotlin Flows"
+  ],
+  [
+   "Domain Layer::Use Cases::CreateMemoUseCase",
+   "Data Layer::Repositories::MemoRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::CreateNotebookUseCase",
+   "Data Layer::Repositories::NotebookRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::DeleteMemoUseCase",
+   "Data Layer::Repositories::MemoRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::DeleteNotebookUseCase",
+   "Data Layer::Repositories::NotebookRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::GetMemosUseCase",
+   "Data Layer::Repositories::MemoRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::GetMemosUseCase",
+   "Framework & Libraries::Kotlin Flows"
+  ],
+  [
+   "Domain Layer::Use Cases::GetNotebooksUseCase",
+   "Data Layer::Repositories::NotebookRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::GetNotebooksUseCase",
+   "Framework & Libraries::Kotlin Flows"
+  ],
+  [
+   "Domain Layer::Use Cases::UpdateMemoUseCase",
+   "Data Layer::Repositories::MemoRepository"
+  ],
+  [
+   "Domain Layer::Use Cases::UpdateNotebookUseCase",
+   "Data Layer::Repositories::NotebookRepository"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Data Layer::Repositories::MemoRepository"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Data Layer::Repositories::NotebookRepository"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::CreateMemoUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::CreateNotebookUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::DeleteMemoUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::DeleteNotebookUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::GetMemosUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::GetNotebooksUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::UpdateMemoUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Domain Layer::Use Cases::UpdateNotebookUseCase"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::AddViewModel"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::DeleteViewModel"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::DetailViewModel"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::EditViewModel"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::MemoViewModel"
+  ],
+  [
+   "Framework & Libraries::Koin DI",
+   "Presentation Layer::ViewModels::NotebookViewModel"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Framework & Libraries::Navigation Compose"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::AddPage"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::DeletePage"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::DetailPage"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::EditPage"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::MemoPage"
+  ],
+  [
+   "Presentation Layer::ComposeMainActivity",
+   "Presentation Layer::View Pages::NotebookPage"
+  ],
+  [
+   "Presentation Layer::EmomemoApp",
+   "Framework & Libraries::Koin DI"
+  ],
+  [
+   "Presentation Layer::View Pages::AddPage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::AddPage",
+   "Framework & Libraries::TextEditor"
+  ],
+  [
+   "Presentation Layer::View Pages::AddPage",
+   "Presentation Layer::ViewModels::AddViewModel"
+  ],
+  [
+   "Presentation Layer::View Pages::DeletePage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::DeletePage",
+   "Presentation Layer::ViewModels::DeleteViewModel"
+  ],
+  [
+   "Presentation Layer::View Pages::DetailPage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::DetailPage",
+   "Presentation Layer::ViewModels::DetailViewModel"
+  ],
+  [
+   "Presentation Layer::View Pages::EditPage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::EditPage",
+   "Framework & Libraries::TextEditor"
+  ],
+  [
+   "Presentation Layer::View Pages::EditPage",
+   "Presentation Layer::ViewModels::EditViewModel"
+  ],
+  [
+   "Presentation Layer::View Pages::MemoPage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::MemoPage",
+   "Presentation Layer::ViewModels::MemoViewModel"
+  ],
+  [
+   "Presentation Layer::View Pages::NotebookPage",
+   "Framework & Libraries::Jetpack Compose"
+  ],
+  [
+   "Presentation Layer::View Pages::NotebookPage",
+   "Presentation Layer::ViewModels::NotebookViewModel"
+  ],
+  [
+   "Presentation Layer::ViewModels::AddViewModel",
+   "Domain Layer::Use Cases::CreateMemoUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::AddViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ],
+  [
+   "Presentation Layer::ViewModels::DeleteViewModel",
+   "Domain Layer::Use Cases::DeleteMemoUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::DeleteViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ],
+  [
+   "Presentation Layer::ViewModels::DetailViewModel",
+   "Domain Layer::Use Cases::GetMemosUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::DetailViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ],
+  [
+   "Presentation Layer::ViewModels::EditViewModel",
+   "Domain Layer::Use Cases::UpdateMemoUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::EditViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ],
+  [
+   "Presentation Layer::ViewModels::MemoViewModel",
+   "Domain Layer::Use Cases::GetMemosUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::MemoViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ],
+  [
+   "Presentation Layer::ViewModels::NotebookViewModel",
+   "Domain Layer::Use Cases::CreateNotebookUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::NotebookViewModel",
+   "Domain Layer::Use Cases::DeleteNotebookUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::NotebookViewModel",
+   "Domain Layer::Use Cases::GetNotebooksUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::NotebookViewModel",
+   "Domain Layer::Use Cases::UpdateNotebookUseCase"
+  ],
+  [
+   "Presentation Layer::ViewModels::NotebookViewModel",
+   "Framework & Libraries::Orbit MVI"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Layer::Database::AppDatabase": "AppDatabase",
+  "Data Layer::Database::MemoDao": "MemoDao",
+  "Data Layer::Database::MemoEntity": "MemoEntity",
+  "Data Layer::Database::NotebookDao": "NotebookDao",
+  "Data Layer::Database::NotebookEntity": "NotebookEntity",
+  "Data Layer::Repositories::MemoRepository": "MemoRepository",
+  "Data Layer::Repositories::NotebookRepository": "NotebookRepository",
+  "Domain Layer::Use Cases::CreateMemoUseCase": "CreateMemoUseCase",
+  "Domain Layer::Use Cases::CreateNotebookUseCase": "CreateNotebookUseCase",
+  "Domain Layer::Use Cases::DeleteMemoUseCase": "DeleteMemoUseCase",
+  "Domain Layer::Use Cases::DeleteNotebookUseCase": "DeleteNotebookUseCase",
+  "Domain Layer::Use Cases::GetMemosUseCase": "GetMemosUseCase",
+  "Domain Layer::Use Cases::GetNotebooksUseCase": "GetNotebooksUseCase",
+  "Domain Layer::Use Cases::UpdateMemoUseCase": "UpdateMemoUseCase",
+  "Domain Layer::Use Cases::UpdateNotebookUseCase": "UpdateNotebookUseCase",
+  "Framework & Libraries::Jetpack Compose": "Jetpack Compose",
+  "Framework & Libraries::Koin DI": "Koin DI",
+  "Framework & Libraries::Kotlin Coroutines": "Kotlin Coroutines",
+  "Framework & Libraries::Kotlin Flows": "Kotlin Flows",
+  "Framework & Libraries::Navigation Compose": "Navigation Compose",
+  "Framework & Libraries::Orbit MVI": "Orbit MVI",
+  "Framework & Libraries::Room Database": "Room Database",
+  "Framework & Libraries::TextEditor": "TextEditor",
+  "Presentation Layer::ComposeMainActivity": "ComposeMainActivity",
+  "Presentation Layer::EmomemoApp": "EmomemoApp",
+  "Presentation Layer::View Pages::AddPage": "AddPage",
+  "Presentation Layer::View Pages::DeletePage": "DeletePage",
+  "Presentation Layer::View Pages::DetailPage": "DetailPage",
+  "Presentation Layer::View Pages::EditPage": "EditPage",
+  "Presentation Layer::View Pages::MemoPage": "MemoPage",
+  "Presentation Layer::View Pages::NotebookPage": "NotebookPage",
+  "Presentation Layer::ViewModels::AddViewModel": "AddViewModel",
+  "Presentation Layer::ViewModels::DeleteViewModel": "DeleteViewModel",
+  "Presentation Layer::ViewModels::DetailViewModel": "DetailViewModel",
+  "Presentation Layer::ViewModels::EditViewModel": "EditViewModel",
+  "Presentation Layer::ViewModels::MemoViewModel": "MemoViewModel",
+  "Presentation Layer::ViewModels::NotebookViewModel": "NotebookViewModel",
+  "Data Layer::Database": "Database",
+  "Data Layer::Repositories": "Repositories",
+  "Domain Layer::Use Cases": "Use Cases",
+  "Data Layer": "Data Layer",
+  "Domain Layer": "Domain Layer",
+  "Framework & Libraries": "Framework & Libraries",
+  "Presentation Layer": "Presentation Layer",
+  "Presentation Layer::View Pages": "View Pages",
+  "Presentation Layer::ViewModels": "ViewModels"
+ },
+ "notes": []
+}

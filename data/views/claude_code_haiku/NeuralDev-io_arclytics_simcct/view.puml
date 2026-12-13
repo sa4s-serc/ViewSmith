@@ -1,0 +1,85 @@
+@startuml
+!theme plain
+title Arclytics SimCCT - Deployment Architecture
+
+package "Client Layer" {
+  component [React Frontend\nWeb Application] as Frontend
+}
+
+package "API Gateway & Routing" {
+  component [Kubernetes Ingress\n/ Load Balancer] as Ingress
+}
+
+package "Kubernetes Service Pods" {
+  package "Flask Microservices" {
+    component [SimCCT Service Pod\n(Flask + JWT Auth)] as SimCCTPod
+    component [User Management\nModule] as UserMgmtModule
+    component [Analytics Service\nMicroservice] as AnalyticsPod
+  }
+  
+  package "Background Processing" {
+    component [Celery Worker Pod\n(Async Tasks)] as CeleryPod
+  }
+}
+
+package "Data & Caching Layer" {
+  database [MongoDB\n(Data Persistence)] as MongoDB
+  component [Redis\n(Cache & Session\n& Celery Broker)] as Redis
+}
+
+package "Logging & Observability Stack" {
+  component [Fluentd\n(Log Collector)] as Fluentd
+  database [Elasticsearch\n(Log Storage)] as Elasticsearch
+  component [Kibana\n(Log Visualization)] as Kibana
+  component [Elastic APM\n(Performance Monitoring)] as APM
+}
+
+package "Container Registry" {
+  component [Docker Container\nRegistry] as DockerRegistry
+}
+
+package "CI/CD Pipeline" {
+  component [Bitbucket Pipelines\n(CI/CD Trigger)] as BitbucketCI
+  component [Google Cloud Build\n(Container Build)] as GCBuild
+}
+
+package "Infrastructure & Orchestration" {
+  component [Docker Engine] as Docker
+  component [Kubernetes Cluster\n(GKE)] as K8sCluster
+  component [Google Cloud Platform\n(IaC via YAML)] as GCP
+}
+
+Frontend --> Ingress: HTTP/REST Requests
+Ingress --> SimCCTPod: Route to Service
+
+SimCCTPod --> UserMgmtModule: User Operations
+SimCCTPod --> AnalyticsPod: Analytics Events
+SimCCTPod --> MongoDB: CRUD Operations
+SimCCTPod --> Redis: Session\nManagement
+SimCCTPod --> CeleryPod: Async Job Queue
+SimCCTPod --> Fluentd: Application Logs
+SimCCTPod --> APM: Metrics & Tracing
+
+CeleryPod --> Redis: Message Queue
+CeleryPod --> MongoDB: Store Results
+CeleryPod --> Fluentd: Worker Logs
+CeleryPod --> APM: Task Metrics
+
+Fluentd --> Elasticsearch: Log Shipping
+Elasticsearch --> Kibana: Log Indexing
+Kibana --> Elasticsearch: Query & Display
+
+BitbucketCI --> GCBuild: Trigger Build
+GCBuild --> Docker: Build Containers
+Docker --> DockerRegistry: Push Images
+DockerRegistry --> K8sCluster: Pull Deployment Images
+
+K8sCluster --> SimCCTPod: Orchestrate Services
+K8sCluster --> CeleryPod: Orchestrate Workers
+K8sCluster --> Docker: Run Containers
+GCP --> K8sCluster: Provision Infrastructure
+
+SimCCTPod --> Ingress: Service Discovery
+CeleryPod --> Redis: Broker Connection
+
+@enduml

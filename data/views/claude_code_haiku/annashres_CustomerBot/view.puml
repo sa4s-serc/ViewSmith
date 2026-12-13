@@ -1,0 +1,64 @@
+@startuml
+
+title CustomerBot - Data Flow Component Diagram
+
+component [Webchat Channel] as webchat_in
+component [Email Channel] as email_in
+component [Emulator Channel] as emulator_in
+
+component [Azure Bot Service] as bot_service
+
+component [index.js - Server] as server
+component [Configuration] as config
+
+component [bot.js - Core] as bot_core
+component [Dialog Manager] as dialog_mgr
+component [NLP Processor] as nlp
+component [Authentication Service] as auth_svc
+component [Fuzzy Matcher] as fuzzy_match
+
+component [botdisplay.js - Renderer] as renderer
+component [Adaptive Cards Formatter] as adaptive_fmt
+component [Markdown Formatter] as markdown_fmt
+component [Email Parser] as email_parser
+
+component [Azure SQL Database] as main_db
+component [Auth Credentials DB] as auth_db
+component [Conversation Data DB] as conv_db
+
+component [Power BI Dashboard] as powerbi
+
+[webchat_in] --> [bot_service] : user messages
+[email_in] --> [bot_service] : email input
+[emulator_in] --> [bot_service] : emulator input
+
+[bot_service] --> [server] : route messages
+[config] --> [server] : config settings
+
+[server] --> [bot_core] : conversation flow
+
+[bot_core] --> [dialog_mgr] : manage dialogs
+[bot_core] --> [nlp] : process language
+
+[dialog_mgr] --> [auth_svc] : authenticate user
+[auth_svc] --> [auth_db] : verify credentials
+
+[dialog_mgr] --> [fuzzy_match] : match companies
+[fuzzy_match] --> [conv_db] : query company names
+
+[dialog_mgr] --> [main_db] : store/retrieve data
+[main_db] --> [dialog_mgr] : conversation data
+
+[bot_core] --> [renderer] : render output
+
+[renderer] --> [adaptive_fmt] : format for webchat
+[renderer] --> [markdown_fmt] : format for email
+[renderer] --> [email_parser] : parse email chains
+
+[adaptive_fmt] --> [webchat_in] : display cards
+[markdown_fmt] --> [email_in] : send text
+[email_parser] --> [email_in] : send parsed data
+
+[bot_core] --> [powerbi] : send analytics
+
+@enduml

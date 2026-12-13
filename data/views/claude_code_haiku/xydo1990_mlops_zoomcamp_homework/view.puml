@@ -1,0 +1,136 @@
+@startuml xydo1990_mlops_zoomcamp_homework
+title MLOps LEGO Minifigure Classification - Control Flow
+
+participant "User/Developer" as User
+participant "Data Source\n(Kaggle)" as Kaggle
+participant "Training Script\n(train_model.py)" as TrainScript
+participant "MLflow\nTracking Server" as MLflowTrack
+participant "MLflow\nModel Registry" as MLflowReg
+participant "Prefect\nOrchestrator" as Prefect
+participant "Batch Prediction\nService" as BatchService
+participant "Database\n(MongoDB)" as MongoDB
+participant "Evidently\nMonitoring Service" as Evidently
+participant "Prometheus" as Prometheus
+participant "Grafana\nDashboard" as Grafana
+participant "Docker Registry" as Docker
+
+== Model Training & Registration Phase ==
+User -> TrainScript: Execute training job
+activate TrainScript
+TrainScript -> Kaggle: get_data()
+activate Kaggle
+Kaggle --> TrainScript: Image dataset
+deactivate Kaggle
+
+TrainScript -> TrainScript: Data preprocessing
+TrainScript -> TrainScript: Model training (fastai)
+
+TrainScript -> MLflowTrack: log_params(hyperparameters)
+activate MLflowTrack
+MLflowTrack --> TrainScript: Params logged
+TrainScript -> MLflowTrack: log_metrics(accuracy, loss)
+MLflowTrack --> TrainScript: Metrics logged
+deactivate MLflowTrack
+
+TrainScript -> MLflowReg: register_model(model_name, version)
+activate MLflowReg
+MLflowReg --> TrainScript: Model registered (v1)
+deactivate MLflowReg
+deactivate TrainScript
+
+== Containerization & Deployment ==
+User -> Docker: Build prediction services\n(batch & stream)
+activate Docker
+Docker --> Docker: docker-compose build
+deactivate Docker
+
+Docker -> MongoDB: Initialize database
+activate MongoDB
+MongoDB --> Docker: Ready
+deactivate MongoDB
+
+== Batch Prediction Workflow (Prefect Orchestration) ==
+Prefect -> Prefect: Scheduled batch run triggered
+activate Prefect
+
+Prefect -> MLflowReg: get_model_from_registry()\n(production version)
+activate MLflowReg
+MLflowReg --> Prefect: Model artifact (trained weights)
+deactivate MLflowReg
+
+Prefect -> BatchService: Deploy & trigger batch prediction
+activate BatchService
+
+BatchService -> MongoDB: Query recent data
+activate MongoDB
+MongoDB --> BatchService: Batch of images
+deactivate MongoDB
+
+BatchService -> BatchService: Load model from MLflow
+BatchService -> BatchService: Run predictions on batch
+BatchService -> BatchService: Generate predictions & confidence scores
+
+BatchService -> MongoDB: Store predictions & metadata
+activate MongoDB
+MongoDB --> BatchService: Predictions stored
+deactivate MongoDB
+
+BatchService -> Evidently: Send prediction results\n(predictions, actual values, features)
+deactivate BatchService
+
+activate Evidently
+Evidently -> Evidently: Compute data drift metrics
+Evidently -> Evidently: Compute model performance metrics
+Evidently -> Evidently: Generate drift reports
+
+Evidently -> MongoDB: Store monitoring metrics
+activate MongoDB
+MongoDB --> Evidently: Metrics stored
+deactivate MongoDB
+
+Evidently -> Prometheus: Expose metrics\n(drift scores, prediction distribution)
+deactivate Evidently
+
+activate Prometheus
+Prometheus -> Prometheus: Scrape metrics
+deactivate Prometheus
+
+== Monitoring & Visualization ==
+Grafana -> Prometheus: Query monitoring metrics
+activate Prometheus
+Prometheus --> Grafana: Return metrics data
+deactivate Prometheus
+
+activate Grafana
+Grafana -> Grafana: Render monitoring dashboards\n(drift detection, performance trends)
+
+User -> Grafana: View model monitoring dashboard
+Grafana --> User: Display visualizations
+deactivate Grafana
+
+Grafana -> Evidently: Trigger alert if drift detected
+activate Evidently
+Evidently -> User: Alert: Data drift or performance degradation
+deactivate Evidently
+deactivate Prefect
+
+== Model Retraining (if drift detected) ==
+User -> TrainScript: Trigger retraining
+note right of User: Based on drift alerts
+activate TrainScript
+TrainScript -> MongoDB: Fetch recent labeled data
+activate MongoDB
+MongoDB --> TrainScript: New training data
+deactivate MongoDB
+
+TrainScript -> MLflowTrack: Start new experiment
+TrainScript -> TrainScript: Retrain model
+TrainScript -> MLflowTrack: Log new metrics
+TrainScript -> MLflowReg: Register new model version
+activate MLflowReg
+MLflowReg -> MLflowReg: Compare with current production
+MLflowReg --> TrainScript: New version registered
+deactivate MLflowReg
+deactivate TrainScript
+
+@enduml

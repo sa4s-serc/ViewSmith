@@ -1,0 +1,266 @@
+{
+ "nodes": [
+  "Dashboard Application::Application Layer::Deployment\\nInteractor",
+  "Dashboard Application::Application Layer::Messaging\\nInteractor",
+  "Dashboard Application::Application Layer::Model Creation\\nInteractor",
+  "Dashboard Application::Application Layer::Worker Status\\nInteractor",
+  "Dashboard Application::Configuration\\n(config.py)",
+  "Dashboard Application::Data Access Layer::Logs Repository",
+  "Dashboard Application::Data Access Layer::MLModel Repository",
+  "Dashboard Application::Data Access Layer::Messages Repository",
+  "Dashboard Application::Data Access Layer::Worker Repository",
+  "Dashboard Application::Flask Core\\n(app.py)",
+  "Dashboard Application::Flask-Security\\n(Authentication)",
+  "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)",
+  "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)",
+  "Dashboard Application::Presentation Layer::Frontend Assets\\n(HTML/CSS/JS)",
+  "Dashboard Application::Presentation Layer::Model Publisher View",
+  "External Infrastructure::Docker",
+  "External Infrastructure::MongoDB",
+  "External Infrastructure::ZooKeeper",
+  "Worker Service::Application Layer::Get Model\\nInteractor",
+  "Worker Service::Application Layer::Model Change\\nListener",
+  "Worker Service::Configuration\\n(config.py)",
+  "Worker Service::Data Access Layer::Model Repository",
+  "Worker Service::Data Access Layer::Worker Repository",
+  "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)",
+  "Worker Service::HTTP API Layer::Falcon Framework",
+  "Worker Service::HTTP API Layer::Model Controller\\n(Model Serving)",
+  "Worker Service::HTTP API Layer::Monitor Controller\\n(Health Checks)",
+  "Dashboard Application::Application Layer",
+  "Dashboard Application::Data Access Layer",
+  "Dashboard Application::Presentation Layer",
+  "Dashboard Application",
+  "External Infrastructure",
+  "Worker Service",
+  "Worker Service::Application Layer",
+  "Worker Service::Data Access Layer",
+  "Worker Service::HTTP API Layer"
+ ],
+ "entity_nodes": [
+  "Dashboard Application::Application Layer::Deployment\\nInteractor",
+  "Dashboard Application::Application Layer::Messaging\\nInteractor",
+  "Dashboard Application::Application Layer::Model Creation\\nInteractor",
+  "Dashboard Application::Application Layer::Worker Status\\nInteractor",
+  "Dashboard Application::Configuration\\n(config.py)",
+  "Dashboard Application::Data Access Layer::Logs Repository",
+  "Dashboard Application::Data Access Layer::MLModel Repository",
+  "Dashboard Application::Data Access Layer::Messages Repository",
+  "Dashboard Application::Data Access Layer::Worker Repository",
+  "Dashboard Application::Flask Core\\n(app.py)",
+  "Dashboard Application::Flask-Security\\n(Authentication)",
+  "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)",
+  "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)",
+  "Dashboard Application::Presentation Layer::Frontend Assets\\n(HTML/CSS/JS)",
+  "Dashboard Application::Presentation Layer::Model Publisher View",
+  "External Infrastructure::Docker",
+  "External Infrastructure::MongoDB",
+  "External Infrastructure::ZooKeeper",
+  "Worker Service::Application Layer::Get Model\\nInteractor",
+  "Worker Service::Application Layer::Model Change\\nListener",
+  "Worker Service::Configuration\\n(config.py)",
+  "Worker Service::Data Access Layer::Model Repository",
+  "Worker Service::Data Access Layer::Worker Repository",
+  "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)",
+  "Worker Service::HTTP API Layer::Falcon Framework",
+  "Worker Service::HTTP API Layer::Model Controller\\n(Model Serving)",
+  "Worker Service::HTTP API Layer::Monitor Controller\\n(Health Checks)"
+ ],
+ "grouping_nodes": [
+  "Dashboard Application::Application Layer",
+  "Dashboard Application::Data Access Layer",
+  "Dashboard Application::Presentation Layer",
+  "Dashboard Application",
+  "External Infrastructure",
+  "Worker Service",
+  "Worker Service::Application Layer",
+  "Worker Service::Data Access Layer",
+  "Worker Service::HTTP API Layer"
+ ],
+ "edges": [
+  [
+   "Dashboard Application::Application Layer::Deployment\\nInteractor",
+   "Dashboard Application::Data Access Layer::MLModel Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Deployment\\nInteractor",
+   "Dashboard Application::Data Access Layer::Worker Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Messaging\\nInteractor",
+   "Dashboard Application::Data Access Layer::Logs Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Messaging\\nInteractor",
+   "Dashboard Application::Data Access Layer::Messages Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Model Creation\\nInteractor",
+   "Dashboard Application::Data Access Layer::MLModel Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Model Creation\\nInteractor",
+   "Dashboard Application::Data Access Layer::Worker Repository"
+  ],
+  [
+   "Dashboard Application::Application Layer::Worker Status\\nInteractor",
+   "Dashboard Application::Data Access Layer::Worker Repository"
+  ],
+  [
+   "Dashboard Application::Data Access Layer::Logs Repository",
+   "External Infrastructure::MongoDB"
+  ],
+  [
+   "Dashboard Application::Data Access Layer::MLModel Repository",
+   "External Infrastructure::MongoDB"
+  ],
+  [
+   "Dashboard Application::Data Access Layer::Messages Repository",
+   "External Infrastructure::MongoDB"
+  ],
+  [
+   "Dashboard Application::Data Access Layer::Worker Repository",
+   "External Infrastructure::ZooKeeper"
+  ],
+  [
+   "Dashboard Application::Flask Core\\n(app.py)",
+   "Dashboard Application::Configuration\\n(config.py)"
+  ],
+  [
+   "Dashboard Application::Flask Core\\n(app.py)",
+   "Dashboard Application::Flask-Security\\n(Authentication)"
+  ],
+  [
+   "Dashboard Application::Flask Core\\n(app.py)",
+   "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)"
+  ],
+  [
+   "Dashboard Application::Flask Core\\n(app.py)",
+   "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)"
+  ],
+  [
+   "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)",
+   "Dashboard Application::Application Layer::Deployment\\nInteractor"
+  ],
+  [
+   "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)",
+   "Dashboard Application::Application Layer::Model Creation\\nInteractor"
+  ],
+  [
+   "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)",
+   "Dashboard Application::Application Layer::Worker Status\\nInteractor"
+  ],
+  [
+   "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)",
+   "Dashboard Application::Presentation Layer::Frontend Assets\\n(HTML/CSS/JS)"
+  ],
+  [
+   "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)",
+   "Dashboard Application::Presentation Layer::Model Publisher View"
+  ],
+  [
+   "External Infrastructure::Docker",
+   "Dashboard Application::Flask Core\\n(app.py)"
+  ],
+  [
+   "External Infrastructure::Docker",
+   "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)"
+  ],
+  [
+   "Worker Service::Application Layer::Get Model\\nInteractor",
+   "Worker Service::Data Access Layer::Model Repository"
+  ],
+  [
+   "Worker Service::Application Layer::Get Model\\nInteractor",
+   "Worker Service::Data Access Layer::Worker Repository"
+  ],
+  [
+   "Worker Service::Application Layer::Model Change\\nListener",
+   "External Infrastructure::ZooKeeper"
+  ],
+  [
+   "Worker Service::Application Layer::Model Change\\nListener",
+   "Worker Service::Application Layer::Get Model\\nInteractor"
+  ],
+  [
+   "Worker Service::Application Layer::Model Change\\nListener",
+   "Worker Service::Data Access Layer::Model Repository"
+  ],
+  [
+   "Worker Service::Application Layer::Model Change\\nListener",
+   "Worker Service::Data Access Layer::Worker Repository"
+  ],
+  [
+   "Worker Service::Data Access Layer::Model Repository",
+   "External Infrastructure::MongoDB"
+  ],
+  [
+   "Worker Service::Data Access Layer::Worker Repository",
+   "External Infrastructure::ZooKeeper"
+  ],
+  [
+   "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)",
+   "Worker Service::Configuration\\n(config.py)"
+  ],
+  [
+   "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)",
+   "Worker Service::HTTP API Layer::Falcon Framework"
+  ],
+  [
+   "Worker Service::HTTP API Layer::Falcon Framework",
+   "Worker Service::HTTP API Layer::Model Controller\\n(Model Serving)"
+  ],
+  [
+   "Worker Service::HTTP API Layer::Falcon Framework",
+   "Worker Service::HTTP API Layer::Monitor Controller\\n(Health Checks)"
+  ],
+  [
+   "Worker Service::HTTP API Layer::Model Controller\\n(Model Serving)",
+   "Worker Service::Application Layer::Get Model\\nInteractor"
+  ],
+  [
+   "Worker Service::HTTP API Layer::Monitor Controller\\n(Health Checks)",
+   "Worker Service::Application Layer::Get Model\\nInteractor"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Dashboard Application::Application Layer::Deployment\\nInteractor": "Deployment\\nInteractor",
+  "Dashboard Application::Application Layer::Messaging\\nInteractor": "Messaging\\nInteractor",
+  "Dashboard Application::Application Layer::Model Creation\\nInteractor": "Model Creation\\nInteractor",
+  "Dashboard Application::Application Layer::Worker Status\\nInteractor": "Worker Status\\nInteractor",
+  "Dashboard Application::Configuration\\n(config.py)": "Configuration\\n(config.py)",
+  "Dashboard Application::Data Access Layer::Logs Repository": "Logs Repository",
+  "Dashboard Application::Data Access Layer::MLModel Repository": "MLModel Repository",
+  "Dashboard Application::Data Access Layer::Messages Repository": "Messages Repository",
+  "Dashboard Application::Data Access Layer::Worker Repository": "Worker Repository",
+  "Dashboard Application::Flask Core\\n(app.py)": "Flask Core\\n(app.py)",
+  "Dashboard Application::Flask-Security\\n(Authentication)": "Flask-Security\\n(Authentication)",
+  "Dashboard Application::Presentation Layer::API Endpoints\\n(api_dashboard.py)": "API Endpoints\\n(api_dashboard.py)",
+  "Dashboard Application::Presentation Layer::Admin Views\\n(Flask-Admin)": "Admin Views\\n(Flask-Admin)",
+  "Dashboard Application::Presentation Layer::Frontend Assets\\n(HTML/CSS/JS)": "Frontend Assets\\n(HTML/CSS/JS)",
+  "Dashboard Application::Presentation Layer::Model Publisher View": "Model Publisher View",
+  "External Infrastructure::Docker": "Docker",
+  "External Infrastructure::MongoDB": "MongoDB",
+  "External Infrastructure::ZooKeeper": "ZooKeeper",
+  "Worker Service::Application Layer::Get Model\\nInteractor": "Get Model\\nInteractor",
+  "Worker Service::Application Layer::Model Change\\nListener": "Model Change\\nListener",
+  "Worker Service::Configuration\\n(config.py)": "Configuration\\n(config.py)",
+  "Worker Service::Data Access Layer::Model Repository": "Model Repository",
+  "Worker Service::Data Access Layer::Worker Repository": "Worker Repository",
+  "Worker Service::Gunicorn Server\\n(gunicorn_conf.py)": "Gunicorn Server\\n(gunicorn_conf.py)",
+  "Worker Service::HTTP API Layer::Falcon Framework": "Falcon Framework",
+  "Worker Service::HTTP API Layer::Model Controller\\n(Model Serving)": "Model Controller\\n(Model Serving)",
+  "Worker Service::HTTP API Layer::Monitor Controller\\n(Health Checks)": "Monitor Controller\\n(Health Checks)",
+  "Dashboard Application::Application Layer": "Application Layer",
+  "Dashboard Application::Data Access Layer": "Data Access Layer",
+  "Dashboard Application::Presentation Layer": "Presentation Layer",
+  "Dashboard Application": "Dashboard Application",
+  "External Infrastructure": "External Infrastructure",
+  "Worker Service": "Worker Service",
+  "Worker Service::Application Layer": "Application Layer",
+  "Worker Service::Data Access Layer": "Data Access Layer",
+  "Worker Service::HTTP API Layer": "HTTP API Layer"
+ },
+ "notes": []
+}

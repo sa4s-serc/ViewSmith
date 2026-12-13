@@ -1,0 +1,192 @@
+{
+ "nodes": [
+  "Configuration::params.json",
+  "Configuration::users.txt",
+  "Data Management Layer::ArgumentModel",
+  "Data Management Layer::DataManager",
+  "Data Management Layer::InitParams",
+  "Data Management Layer::SelectedItems",
+  "Data Management Layer::TreeNode",
+  "Data Storage::HTML Templates::views/*.html",
+  "Data Storage::JSONL Files",
+  "External Output::HTML Reports",
+  "GUI Layer::ArgaelForm",
+  "GUI Layer::ArgaelForm::Assisted View",
+  "GUI Layer::ArgaelForm::Evaluation View",
+  "GUI Layer::ArgaelForm::Simple View",
+  "GUI Layer::ReportFormatter",
+  "IO Layer::FileUtils",
+  "IO Layer::IOManager",
+  "IO Layer::StringUtils",
+  "Data Storage::HTML Templates",
+  "Data Storage::JSONL Files::proposals/*.jsonl",
+  "Configuration",
+  "Data Management Layer",
+  "Data Storage",
+  "External Output",
+  "GUI Layer",
+  "IO Layer"
+ ],
+ "entity_nodes": [
+  "Configuration::params.json",
+  "Configuration::users.txt",
+  "Data Management Layer::ArgumentModel",
+  "Data Management Layer::DataManager",
+  "Data Management Layer::InitParams",
+  "Data Management Layer::SelectedItems",
+  "Data Management Layer::TreeNode",
+  "Data Storage::HTML Templates::views/*.html",
+  "Data Storage::JSONL Files",
+  "External Output::HTML Reports",
+  "GUI Layer::ArgaelForm",
+  "GUI Layer::ArgaelForm::Assisted View",
+  "GUI Layer::ArgaelForm::Evaluation View",
+  "GUI Layer::ArgaelForm::Simple View",
+  "GUI Layer::ReportFormatter",
+  "IO Layer::FileUtils",
+  "IO Layer::IOManager",
+  "IO Layer::StringUtils"
+ ],
+ "grouping_nodes": [
+  "Data Storage::HTML Templates",
+  "Data Storage::JSONL Files::proposals/*.jsonl",
+  "Configuration",
+  "Data Management Layer",
+  "Data Storage",
+  "External Output",
+  "GUI Layer",
+  "IO Layer"
+ ],
+ "edges": [
+  [
+   "Configuration::params.json",
+   "Data Management Layer::ArgumentModel"
+  ],
+  [
+   "Configuration::users.txt",
+   "GUI Layer::ArgaelForm"
+  ],
+  [
+   "Data Management Layer::ArgumentModel",
+   "Configuration::params.json"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::ArgumentModel"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::SelectedItems"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Management Layer::TreeNode"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "Data Storage::JSONL Files"
+  ],
+  [
+   "Data Management Layer::DataManager",
+   "IO Layer::IOManager"
+  ],
+  [
+   "Data Management Layer::InitParams",
+   "Configuration::params.json"
+  ],
+  [
+   "Data Management Layer::TreeNode",
+   "Data Management Layer::ArgumentModel"
+  ],
+  [
+   "Data Storage::JSONL Files",
+   "Data Management Layer::DataManager"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "Data Management Layer::DataManager"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "Data Management Layer::InitParams"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "GUI Layer::ReportFormatter"
+  ],
+  [
+   "GUI Layer::ArgaelForm",
+   "IO Layer::IOManager"
+  ],
+  [
+   "GUI Layer::ReportFormatter",
+   "Data Management Layer::DataManager"
+  ],
+  [
+   "GUI Layer::ReportFormatter",
+   "Data Storage::HTML Templates"
+  ],
+  [
+   "GUI Layer::ReportFormatter",
+   "External Output::HTML Reports"
+  ],
+  [
+   "IO Layer::FileUtils",
+   "Configuration::params.json"
+  ],
+  [
+   "IO Layer::FileUtils",
+   "Configuration::users.txt"
+  ],
+  [
+   "IO Layer::FileUtils",
+   "Data Storage::JSONL Files"
+  ],
+  [
+   "IO Layer::IOManager",
+   "Configuration::users.txt"
+  ],
+  [
+   "IO Layer::IOManager",
+   "Data Storage::JSONL Files"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::FileUtils"
+  ],
+  [
+   "IO Layer::IOManager",
+   "IO Layer::StringUtils"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Configuration::params.json": "params.json",
+  "Configuration::users.txt": "users.txt",
+  "Data Management Layer::ArgumentModel": "ArgumentModel",
+  "Data Management Layer::DataManager": "DataManager",
+  "Data Management Layer::InitParams": "InitParams",
+  "Data Management Layer::SelectedItems": "SelectedItems",
+  "Data Management Layer::TreeNode": "TreeNode",
+  "Data Storage::HTML Templates::views/*.html": "views/*.html",
+  "Data Storage::JSONL Files": "JSONL Files",
+  "External Output::HTML Reports": "HTML Reports",
+  "GUI Layer::ArgaelForm": "ArgaelForm",
+  "GUI Layer::ArgaelForm::Assisted View": "Assisted View",
+  "GUI Layer::ArgaelForm::Evaluation View": "Evaluation View",
+  "GUI Layer::ArgaelForm::Simple View": "Simple View",
+  "GUI Layer::ReportFormatter": "ReportFormatter",
+  "IO Layer::FileUtils": "FileUtils",
+  "IO Layer::IOManager": "IOManager",
+  "IO Layer::StringUtils": "StringUtils",
+  "Data Storage::HTML Templates": "HTML Templates",
+  "Data Storage::JSONL Files::proposals/*.jsonl": "proposals/*.jsonl",
+  "Configuration": "Configuration",
+  "Data Management Layer": "Data Management Layer",
+  "Data Storage": "Data Storage",
+  "External Output": "External Output",
+  "GUI Layer": "GUI Layer",
+  "IO Layer": "IO Layer"
+ },
+ "notes": []
+}

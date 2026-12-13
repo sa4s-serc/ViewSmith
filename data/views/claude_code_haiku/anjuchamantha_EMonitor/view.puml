@@ -1,0 +1,62 @@
+@startuml EMonitor_Connectivity
+
+title EMonitor System - Component Diagram (Connectivity Architecture)
+
+package "ESP32 Microcontroller" {
+  component "Main\nController" as MainCtrl
+  component "Sensor\nReader" as SensorRead
+  component "Data\nBuffer" as Buffer
+  component "XML\nFormatter" as XMLFormat
+  component "Utils\n(Mean/StdDev)" as Utils
+  component "OLED\nDisplay" as Display
+}
+
+package "Network & Connectivity\nManagement" {
+  component "WiFi\nConnection\nManager" as WiFiMgr
+  component "HTTP\nClient" as HTTPClient
+  component "SMTP\nClient" as SMTPClient
+  component "NTP\nClient" as NTPClient
+}
+
+package "External\nNetwork\nServices" {
+  component "WiFi\nAccess\nPoint" as WiFiAP
+  component "Backend\nServer" as BackendSrv
+  component "SMTP\nServer" as SMTPSrv
+  component "NTP Server\n(pool.ntp.org)" as NTPSrv
+}
+
+' Core data processing flow
+MainCtrl --> SensorRead : read_sensors()
+SensorRead --> Utils : calculate_stats()
+Utils --> XMLFormat : format_data()
+
+' Connectivity management and monitoring
+MainCtrl --> WiFiMgr : manage_connection()
+WiFiMgr --> WiFiAP : connect/reconnect
+WiFiMgr --> MainCtrl : connectivity_status
+WiFiMgr --> Display : update_wifi_status
+
+' Time synchronization when connected
+MainCtrl --> NTPClient : sync_time()
+NTPClient --> NTPSrv : NTP_request
+
+' Data transmission when connected
+MainCtrl --> HTTPClient : send_data()
+XMLFormat --> HTTPClient : provide_xml_payload
+HTTPClient --> BackendSrv : HTTP_POST_data
+BackendSrv --> HTTPClient : response_status
+HTTPClient --> Display : server_status_feedback
+
+' Buffering strategy for offline scenarios
+MainCtrl --> Buffer : store_data()
+Buffer --> HTTPClient : fallback_data_when_offline
+
+' Alert system (triggered by temp threshold)
+MainCtrl --> SMTPClient : send_alert()
+SMTPClient --> SMTPSrv : SMTP_send_email
+
+' Display feedback and status updates
+MainCtrl --> Display : update_display()
+Display --> MainCtrl : display_all_status
+
+@enduml

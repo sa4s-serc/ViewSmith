@@ -1,0 +1,84 @@
+@startuml
+title Karura ML Platform - Training and Prediction Control Flow
+
+participant "Kintone UI\n(Plugin/Master)" as UI
+participant "Karura Server\n(Tornado)" as Server
+participant "ModelManager" as MM
+participant "DataSet" as DS
+participant "FieldManager" as FM
+participant "FeatureBuilder" as FB
+participant "ModelBuilder" as MB
+participant "Kintone API" as KintoneAPI
+
+== Training Flow ==
+UI ->> Server: POST /train (config)
+activate Server
+
+Server ->> MM: build_model(config)
+activate MM
+
+MM ->> DS: load_dataset(config)
+activate DS
+DS ->> KintoneAPI: fetch_records()
+activate KintoneAPI
+KintoneAPI -->> DS: records
+deactivate KintoneAPI
+DS ->> DS: validate_data()
+DS -->> MM: DataSet object
+deactivate DS
+
+MM ->> FM: load_field_definitions(config)
+activate FM
+FM ->> FM: format_field_types()
+FM -->> MM: FieldManager object
+deactivate FM
+
+MM ->> MM: prepare_training_data()
+
+MM ->> FB: select_features(data, fields)
+activate FB
+FB ->> FB: feature_selection()
+FB -->> MM: selected_features
+deactivate FB
+
+MM ->> MB: build_and_train(data, fields, features)
+activate MB
+MB ->> MB: select_model_type()
+MB ->> MB: hyperparameter_tuning()
+MB ->> MB: train_model()
+MB -->> MM: trained_model
+deactivate MB
+
+MM ->> MM: evaluate_model()
+MM ->> MM: save_model_to_disk()
+MM -->> Server: model_training_result
+
+deactivate MM
+Server -->> UI: training_complete (status/quality_message)
+deactivate Server
+
+== Prediction Flow ==
+UI ->> Server: POST /predict (input_data, config)
+activate Server
+
+Server ->> MM: predict(input_data)
+activate MM
+
+MM ->> MM: load_trained_model()
+MM ->> MM: load_field_definitions()
+MM ->> MM: prepare_input_data()
+
+MM ->> MB: generate_predictions(prepared_data)
+activate MB
+MB -->> MM: predictions
+deactivate MB
+
+MM -->> Server: prediction_result
+deactivate MM
+
+Server -->> UI: predictions_response
+deactivate Server
+
+UI ->> UI: display_predictions_in_kintone()
+
+@enduml

@@ -1,0 +1,87 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor<<presentation>> #E8F4F8
+    BackgroundColor<<domain>> #E8F8E8
+    BackgroundColor<<data>> #F8F8E8
+    BackgroundColor<<core>> #F8E8E8
+    BackgroundColor<<external>> #E8E8E8
+    BorderColor #333333
+}
+
+package "Presentation Layer" #E8F4F8 {
+    component [Screens\n(Home, Login, Menu)] <<presentation>>
+    component [BLoCs\n(State Management)] <<presentation>>
+    component [UI Components] <<presentation>>
+}
+
+package "Domain Layer" #E8F8E8 {
+    component [Entities] <<domain>>
+    component [Use Cases\n(Business Logic)] <<domain>>
+    interface [IRepository] <<domain>>
+}
+
+package "Data Layer" #F8F8E8 {
+    component [Remote\nData Source] <<data>>
+    component [Local\nData Source] <<data>>
+    component [Models] <<data>>
+    component [Repository\nImplementation] <<data>>
+    component [Data Source\nFactory] <<data>>
+}
+
+package "Core Layer" #F8E8E8 {
+    component [HTTP Client] <<core>>
+    component [Retry\nMechanism] <<core>>
+    component [Error\nHandling] <<core>>
+    component [Dependency\nInjection] <<core>>
+    component [Device\nHandler] <<core>>
+}
+
+package "External Services" #E8E8E8 {
+    component [Firebase\nMessaging] <<external>>
+    component [Sentry] <<external>>
+    component [Shared\nPreferences] <<external>>
+}
+
+component [main.dart\n(Entry Point)] as Main
+component [app.dart\n(App Widget)] as AppWidget
+component [routes.dart\n(Routing)] as Routes
+
+Main --> AppWidget : initializes
+AppWidget --> Routes : configures
+
+Routes --> [Screens\n(Home, Login, Menu)]
+
+[Screens\n(Home, Login, Menu)] --> [BLoCs\n(State Management)]
+[Screens\n(Home, Login, Menu)] --> [UI Components]
+
+[BLoCs\n(State Management)] --> [Use Cases\n(Business Logic)]
+[Use Cases\n(Business Logic)] --> [IRepository]
+[IRepository] ..> [Repository\nImplementation] : implements
+
+[Repository\nImplementation] --> [Remote\nData Source]
+[Repository\nImplementation] --> [Local\nData Source]
+[Repository\nImplementation] --> [Data Source\nFactory]
+
+[Data Source\nFactory] --> [Remote\nData Source]
+[Data Source\nFactory] --> [Local\nData Source]
+
+[Remote\nData Source] --> [HTTP Client]
+[Remote\nData Source] --> [Models]
+[Local\nData Source] --> [Shared\nPreferences]
+[Local\nData Source] --> [Models]
+
+[HTTP Client] --> [Retry\nMechanism]
+[Retry\nMechanism] --> [Device\nHandler]
+
+[BLoCs\n(State Management)] --> [Error\nHandling]
+[Error\nHandling] --> [Sentry]
+
+[Screens\n(Home, Login, Menu)] --> [Firebase\nMessaging]
+
+[BLoCs\n(State Management)] ..> [Dependency\nInjection] : injected
+[Use Cases\n(Business Logic)] ..> [Dependency\nInjection] : injected
+[Repository\nImplementation] ..> [Dependency\nInjection] : injected
+[HTTP Client] ..> [Dependency\nInjection] : injected
+
+@enduml

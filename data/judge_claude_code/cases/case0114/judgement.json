@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Lifelines and messages are clearly named and grouped into titled phases (User Authentication, Scheduled Data Aggregation, Real-Time Sync, ...). However, with 16 lifelines and 9 phases, the diagram is very long and wide, so the overall system structure is much harder to grasp than in the ground truth's single AWS component view."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Most ground-truth services appear: React PWA, Cognito, a GraphQL API (as the AppSync equivalent), Lambda, DynamoDB, Elasticsearch, S3, CloudWatch scheduled events and the UBCO external sources. Missing are AWS Amplify, AWS Step Functions (the orchestrator) and Parameter Store, and the AWS Cloud boundary is absent. It adds DynamoDB Streams, several specific Lambdas, Kibana, and the password-reset/survey flows."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Sequence notation is used uniformly with consistent call/return styles. However, the ground truth is a static AWS deployment/component diagram with service icons, while the generated one is a behavioural sequence view. Step Functions is replaced by CloudWatch triggering Lambdas directly, so the structural alignment is partial."
+  }
+}

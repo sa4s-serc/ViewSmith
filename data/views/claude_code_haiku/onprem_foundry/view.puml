@@ -1,0 +1,58 @@
+@startuml
+title Foundry System - Component Diagram
+
+' External Systems
+component [AUR] as aur
+component [Object Storage] as storage
+component [Prometheus] as prom
+
+' Furnace Subsystem
+package "Furnace" {
+  component [gRPC Service] as grpc
+  component [Build Queue] as queue
+  component [Package Manager] as pkg_mgr
+  component [Build Scheduler] as scheduler
+}
+
+' Builder Subsystem
+package "Builder" {
+  interface "Builder" as builder_if
+  component [MakepkgBuilder] as makepkg
+  component [BuilderWithMetrics] as metrics_decorator
+}
+
+' HTTP Server Subsystem
+package "HTTP Server" {
+  component [Health Checks] as health
+  component [Metrics Endpoint] as metrics_http
+  component [pprof] as pprof
+}
+
+' Clients
+actor [gRPC Client] as client
+
+' Internal Furnace Flows
+grpc --> queue : queue build
+grpc --> pkg_mgr : check state
+queue --> scheduler : feed tasks
+scheduler --> builder_if : execute
+
+' Builder Implementations
+makepkg --|> builder_if
+metrics_decorator --|> builder_if
+
+' Builder External Access
+makepkg --> aur : fetch sources
+makepkg --> storage : upload packages
+
+' Metrics Collection
+metrics_decorator --> metrics_http
+metrics_http --> prom : expose/push
+
+' Client Access
+client --> grpc : BuildRequest
+client --> health : health check
+client --> metrics_http : query metrics
+client --> pprof : profiling data
+
+@enduml

@@ -1,0 +1,222 @@
+{
+ "nodes": [
+  "Build & Deployment Pipeline::GitHub Actions\\nWorkflow",
+  "Build & Deployment Pipeline::Markdown Preprocessor",
+  "Build & Deployment Pipeline::Redirect Generator\\n(create-redirects.js)",
+  "Build & Deployment Pipeline::Setup Dependencies\\n(setup-deps.sh)",
+  "Core Backend Services::Bitcoin Core",
+  "Core Backend Services::Lightning Node\\n(LND)",
+  "Core Backend Services::NBXplorer\\n(Indexer)",
+  "Deployment Methods::Azure Cloud",
+  "Deployment Methods::Docker\\nContainer",
+  "Deployment Methods::Hardware\\nDeployment",
+  "Deployment Methods::LunaNode Cloud",
+  "Deployment Methods::Manual\\nInstallation",
+  "Documentation Platform::Configuration\\n(config.js)",
+  "Documentation Platform::Content Files\\n(Markdown)",
+  "Documentation Platform::Theme & UI\\nComponents",
+  "Documentation Platform::VuePress\\nSite Generator",
+  "Installation & Configuration Tools::Environment\\nConfiguration",
+  "Installation & Configuration Tools::RPi4 Install Script",
+  "Installation & Configuration Tools::btcpay-setup.sh",
+  "Integration & Extension Layer::BitPay API",
+  "Integration & Extension Layer::Greenfield API",
+  "Integration & Extension Layer::Plugin System",
+  "Build & Deployment Pipeline",
+  "Core Backend Services",
+  "Deployment Methods",
+  "Documentation Platform",
+  "Installation & Configuration Tools",
+  "Integration & Extension Layer"
+ ],
+ "entity_nodes": [
+  "Build & Deployment Pipeline::GitHub Actions\\nWorkflow",
+  "Build & Deployment Pipeline::Markdown Preprocessor",
+  "Build & Deployment Pipeline::Redirect Generator\\n(create-redirects.js)",
+  "Build & Deployment Pipeline::Setup Dependencies\\n(setup-deps.sh)",
+  "Core Backend Services::Bitcoin Core",
+  "Core Backend Services::Lightning Node\\n(LND)",
+  "Core Backend Services::NBXplorer\\n(Indexer)",
+  "Deployment Methods::Azure Cloud",
+  "Deployment Methods::Docker\\nContainer",
+  "Deployment Methods::Hardware\\nDeployment",
+  "Deployment Methods::LunaNode Cloud",
+  "Deployment Methods::Manual\\nInstallation",
+  "Documentation Platform::Configuration\\n(config.js)",
+  "Documentation Platform::Content Files\\n(Markdown)",
+  "Documentation Platform::Theme & UI\\nComponents",
+  "Documentation Platform::VuePress\\nSite Generator",
+  "Installation & Configuration Tools::Environment\\nConfiguration",
+  "Installation & Configuration Tools::RPi4 Install Script",
+  "Installation & Configuration Tools::btcpay-setup.sh",
+  "Integration & Extension Layer::BitPay API",
+  "Integration & Extension Layer::Greenfield API",
+  "Integration & Extension Layer::Plugin System"
+ ],
+ "grouping_nodes": [
+  "Build & Deployment Pipeline",
+  "Core Backend Services",
+  "Deployment Methods",
+  "Documentation Platform",
+  "Installation & Configuration Tools",
+  "Integration & Extension Layer"
+ ],
+ "edges": [
+  [
+   "Build & Deployment Pipeline::GitHub Actions\\nWorkflow",
+   "Build & Deployment Pipeline::Markdown Preprocessor"
+  ],
+  [
+   "Build & Deployment Pipeline::GitHub Actions\\nWorkflow",
+   "Build & Deployment Pipeline::Setup Dependencies\\n(setup-deps.sh)"
+  ],
+  [
+   "Build & Deployment Pipeline::GitHub Actions\\nWorkflow",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Build & Deployment Pipeline::Markdown Preprocessor",
+   "Documentation Platform::Content Files\\n(Markdown)"
+  ],
+  [
+   "Build & Deployment Pipeline::Redirect Generator\\n(create-redirects.js)",
+   "Documentation Platform::VuePress\\nSite Generator"
+  ],
+  [
+   "Build & Deployment Pipeline::Setup Dependencies\\n(setup-deps.sh)",
+   "Documentation Platform::VuePress\\nSite Generator"
+  ],
+  [
+   "Deployment Methods::Azure Cloud",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Deployment Methods::Docker\\nContainer",
+   "Core Backend Services::Bitcoin Core"
+  ],
+  [
+   "Deployment Methods::Docker\\nContainer",
+   "Core Backend Services::Lightning Node\\n(LND)"
+  ],
+  [
+   "Deployment Methods::Docker\\nContainer",
+   "Core Backend Services::NBXplorer\\n(Indexer)"
+  ],
+  [
+   "Deployment Methods::Docker\\nContainer",
+   "Integration & Extension Layer::Greenfield API"
+  ],
+  [
+   "Deployment Methods::Docker\\nContainer",
+   "Integration & Extension Layer::Plugin System"
+  ],
+  [
+   "Deployment Methods::Hardware\\nDeployment",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Deployment Methods::LunaNode Cloud",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Deployment Methods::Manual\\nInstallation",
+   "Core Backend Services::Bitcoin Core"
+  ],
+  [
+   "Deployment Methods::Manual\\nInstallation",
+   "Core Backend Services::Lightning Node\\n(LND)"
+  ],
+  [
+   "Deployment Methods::Manual\\nInstallation",
+   "Core Backend Services::NBXplorer\\n(Indexer)"
+  ],
+  [
+   "Documentation Platform::Configuration\\n(config.js)",
+   "Documentation Platform::VuePress\\nSite Generator"
+  ],
+  [
+   "Documentation Platform::Content Files\\n(Markdown)",
+   "Documentation Platform::VuePress\\nSite Generator"
+  ],
+  [
+   "Documentation Platform::VuePress\\nSite Generator",
+   "Build & Deployment Pipeline::GitHub Actions\\nWorkflow"
+  ],
+  [
+   "Documentation Platform::VuePress\\nSite Generator",
+   "Documentation Platform::Theme & UI\\nComponents"
+  ],
+  [
+   "Installation & Configuration Tools::RPi4 Install Script",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Installation & Configuration Tools::RPi4 Install Script",
+   "Deployment Methods::Hardware\\nDeployment"
+  ],
+  [
+   "Installation & Configuration Tools::btcpay-setup.sh",
+   "Deployment Methods::Docker\\nContainer"
+  ],
+  [
+   "Installation & Configuration Tools::btcpay-setup.sh",
+   "Deployment Methods::Manual\\nInstallation"
+  ],
+  [
+   "Installation & Configuration Tools::btcpay-setup.sh",
+   "Installation & Configuration Tools::Environment\\nConfiguration"
+  ],
+  [
+   "Integration & Extension Layer::BitPay API",
+   "Integration & Extension Layer::Greenfield API"
+  ],
+  [
+   "Integration & Extension Layer::Greenfield API",
+   "Core Backend Services::Bitcoin Core"
+  ],
+  [
+   "Integration & Extension Layer::Greenfield API",
+   "Core Backend Services::Lightning Node\\n(LND)"
+  ],
+  [
+   "Integration & Extension Layer::Greenfield API",
+   "Core Backend Services::NBXplorer\\n(Indexer)"
+  ],
+  [
+   "Integration & Extension Layer::Plugin System",
+   "Integration & Extension Layer::Greenfield API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Build & Deployment Pipeline::GitHub Actions\\nWorkflow": "GitHub Actions\\nWorkflow",
+  "Build & Deployment Pipeline::Markdown Preprocessor": "Markdown Preprocessor",
+  "Build & Deployment Pipeline::Redirect Generator\\n(create-redirects.js)": "Redirect Generator\\n(create-redirects.js)",
+  "Build & Deployment Pipeline::Setup Dependencies\\n(setup-deps.sh)": "Setup Dependencies\\n(setup-deps.sh)",
+  "Core Backend Services::Bitcoin Core": "Bitcoin Core",
+  "Core Backend Services::Lightning Node\\n(LND)": "Lightning Node\\n(LND)",
+  "Core Backend Services::NBXplorer\\n(Indexer)": "NBXplorer\\n(Indexer)",
+  "Deployment Methods::Azure Cloud": "Azure Cloud",
+  "Deployment Methods::Docker\\nContainer": "Docker\\nContainer",
+  "Deployment Methods::Hardware\\nDeployment": "Hardware\\nDeployment",
+  "Deployment Methods::LunaNode Cloud": "LunaNode Cloud",
+  "Deployment Methods::Manual\\nInstallation": "Manual\\nInstallation",
+  "Documentation Platform::Configuration\\n(config.js)": "Configuration\\n(config.js)",
+  "Documentation Platform::Content Files\\n(Markdown)": "Content Files\\n(Markdown)",
+  "Documentation Platform::Theme & UI\\nComponents": "Theme & UI\\nComponents",
+  "Documentation Platform::VuePress\\nSite Generator": "VuePress\\nSite Generator",
+  "Installation & Configuration Tools::Environment\\nConfiguration": "Environment\\nConfiguration",
+  "Installation & Configuration Tools::RPi4 Install Script": "RPi4 Install Script",
+  "Installation & Configuration Tools::btcpay-setup.sh": "btcpay-setup.sh",
+  "Integration & Extension Layer::BitPay API": "BitPay API",
+  "Integration & Extension Layer::Greenfield API": "Greenfield API",
+  "Integration & Extension Layer::Plugin System": "Plugin System",
+  "Build & Deployment Pipeline": "Build & Deployment Pipeline",
+  "Core Backend Services": "Core Backend Services",
+  "Deployment Methods": "Deployment Methods",
+  "Documentation Platform": "Documentation Platform",
+  "Installation & Configuration Tools": "Installation & Configuration Tools",
+  "Integration & Extension Layer": "Integration & Extension Layer"
+ },
+ "notes": []
+}

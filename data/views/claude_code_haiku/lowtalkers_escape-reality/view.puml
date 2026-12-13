@@ -1,0 +1,143 @@
+@startuml
+participant User as "User (Browser)"
+participant ReactClient as "React Client\n(A-Frame/Router)"
+participant ExpressServer as "Express Server\n(Node.js)"
+participant Sequelize as "Sequelize ORM"
+participant MariaDB as "MariaDB"
+participant S3 as "AWS S3"
+
+alt User Authentication Flow
+  User->>ReactClient: Submit login/signup form
+  activate ReactClient
+  ReactClient->>ExpressServer: POST /auth/signin or /auth/signup
+  activate ExpressServer
+  ExpressServer->>Sequelize: Query/Create user record
+  activate Sequelize
+  Sequelize->>MariaDB: SQL Query (SELECT/INSERT users)
+  activate MariaDB
+  MariaDB-->>Sequelize: User data or confirmation
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: User object
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: Auth token + User profile data
+  deactivate ExpressServer
+  ReactClient-->>User: Redirect to Lobby/Home
+  deactivate ReactClient
+end
+
+alt Image Upload to S3 Flow
+  User->>ReactClient: Select 360° image file
+  activate ReactClient
+  ReactClient->>ExpressServer: POST /upload (multipart/form-data)
+  activate ExpressServer
+  ExpressServer->>S3: Upload image file
+  activate S3
+  S3-->>ExpressServer: S3 URL + metadata
+  deactivate S3
+  ExpressServer->>Sequelize: Create photo record
+  activate Sequelize
+  Sequelize->>MariaDB: INSERT INTO photos table
+  activate MariaDB
+  MariaDB-->>Sequelize: Confirmation
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: Photo object (with S3 URL)
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: Photo metadata + S3 URL
+  deactivate ExpressServer
+  ReactClient-->>User: Display uploaded image in gallery
+  deactivate ReactClient
+end
+
+alt VR Scene Exploration Flow
+  User->>ReactClient: Click on scene location (e.g., Louvre)
+  activate ReactClient
+  ReactClient->>ExpressServer: GET /scenes/:sceneId
+  activate ExpressServer
+  ExpressServer->>Sequelize: Query scene and photos
+  activate Sequelize
+  Sequelize->>MariaDB: SELECT scenes, photos JOIN
+  activate MariaDB
+  MariaDB-->>Sequelize: Scene images + metadata
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: Scene objects collection
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: 360° image URLs + scene data
+  deactivate ExpressServer
+  ReactClient->>S3: Fetch 360° image (async)
+  activate S3
+  S3-->>ReactClient: Image data stream
+  deactivate S3
+  ReactClient-->>User: Render VR scene with A-Frame viewer
+  deactivate ReactClient
+end
+
+alt Comment/Like on Photo Flow
+  User->>ReactClient: Submit text/voice comment or click like
+  activate ReactClient
+  ReactClient->>ExpressServer: POST /photos/:photoId/comments or /like
+  activate ExpressServer
+  ExpressServer->>Sequelize: Create comment/like record
+  activate Sequelize
+  Sequelize->>MariaDB: INSERT INTO comments/likes table
+  activate MariaDB
+  MariaDB-->>Sequelize: Confirmation
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: Comment/like object
+  deactivate Sequelize
+  ExpressServer->>Sequelize: Query updated photo stats
+  activate Sequelize
+  Sequelize->>MariaDB: SELECT COUNT aggregations
+  activate MariaDB
+  MariaDB-->>Sequelize: Comment count, like count
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: Updated statistics
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: Updated photo data with counts
+  deactivate ExpressServer
+  ReactClient-->>User: Display updated comments/like count
+  deactivate ReactClient
+end
+
+alt Bookmark Wikipedia Article Flow
+  User->>ReactClient: Click bookmark button on scene
+  activate ReactClient
+  ReactClient->>ExpressServer: POST /bookmarks (article title/URL)
+  activate ExpressServer
+  ExpressServer->>Sequelize: Create bookmark record
+  activate Sequelize
+  Sequelize->>MariaDB: INSERT INTO bookmarks table
+  activate MariaDB
+  MariaDB-->>Sequelize: Confirmation
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: Bookmark object
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: Success confirmation
+  deactivate ExpressServer
+  ReactClient-->>User: Show bookmark saved notification
+  deactivate ReactClient
+end
+
+alt View User Profile Flow
+  User->>ReactClient: Navigate to profile page
+  activate ReactClient
+  ReactClient->>ExpressServer: GET /users/:userId or GET /profile
+  activate ExpressServer
+  ExpressServer->>Sequelize: Query user profile data
+  activate Sequelize
+  Sequelize->>MariaDB: SELECT user, profile pic, posts
+  activate MariaDB
+  MariaDB-->>Sequelize: User profile data
+  deactivate MariaDB
+  Sequelize-->>ExpressServer: User profile object
+  deactivate Sequelize
+  ExpressServer-->>ReactClient: User profile + media URLs
+  deactivate ExpressServer
+  ReactClient->>S3: Fetch profile picture
+  activate S3
+  S3-->>ReactClient: Profile image
+  deactivate S3
+  ReactClient-->>User: Display user profile with picture
+  deactivate ReactClient
+end
+
+@enduml

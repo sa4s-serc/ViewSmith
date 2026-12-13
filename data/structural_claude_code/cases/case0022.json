@@ -1,0 +1,36 @@
+{
+ "view_context": "Repository Name: nikmis/xentrace-analysis; Concern: deployment, data_flow; Behavior: static, dynamic; Granularity: medium; Components Nature: steps, DBs, hardware_components, sub-systems; Connectors Nature: data_flow; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Dom 0::Xentrace",
+  "r2": "Dom 1::Domain events",
+  "r3": "Dom N::Domain events",
+  "r4": "XEN::Hypervisor events",
+  "r5": "Hardware",
+  "r6": "HDD::Xentrace logs",
+  "r7": "[unlabelled boundary]::Reader",
+  "r8": "[unlabelled boundary]::Analyze"
+ },
+ "generated_entities": {
+  "p1": "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor",
+  "p2": "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization",
+  "p3": "Analysis Tools Layer::cpu_wait\\nScheduling Latency",
+  "p4": "Analysis Tools Layer::trap\\nCustom Analysis",
+  "p5": "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time",
+  "p6": "Analysis Tools Layer::xen_stats\\nEvent Statistics",
+  "p7": "Common Handlers::Lost_records.c\\nState Reset",
+  "p8": "Common Handlers::Switch_sched.c\\nScheduling",
+  "p9": "Core Processing Layer::Event.c\\nEvent Structure",
+  "p10": "Core Processing Layer::EventHandler.c\\nHandler Registry",
+  "p11": "Core Processing Layer::Reader.c\\nEvent Parser",
+  "p12": "Core Processing Layer::eventList\\nMemory Buffer",
+  "p13": "Data Capture Layer::xentrace\\nChild Process",
+  "p14": "Analysis Results",
+  "p15": "Event Stream",
+  "p16": "Handler Registration",
+  "p17": "Trace File",
+  "p18": "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+  "p19": "Supporting Components::Trace.h\\nEvent ID Mapping",
+  "p20": "Supporting Components::list.h\\nLinked List",
+  "p21": "Xen Environment::Xen Hypervisor"
+ }
+}

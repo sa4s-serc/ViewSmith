@@ -1,0 +1,268 @@
+{
+ "nodes": [
+  "Business Logic Layer::Business Logic",
+  "Business Logic Layer::FactoryBusiness",
+  "Data Access Layer::DAO",
+  "Data Access Layer::FactoryDAO",
+  "Data Access Layer::GenericDAO",
+  "Doctrine ORM Framework::ClassMetadata",
+  "Doctrine ORM Framework::ClassMetadataFactory",
+  "Doctrine ORM Framework::Database Abstraction::DBAL",
+  "Doctrine ORM Framework::Database Abstraction::Drivers",
+  "Doctrine ORM Framework::Database Abstraction::Platform Abstraction",
+  "Doctrine ORM Framework::EntityManager",
+  "Doctrine ORM Framework::EntityRepository",
+  "Doctrine ORM Framework::Metadata & Query::AnnotationReader",
+  "Doctrine ORM Framework::Metadata & Query::DQL Parser",
+  "Doctrine ORM Framework::Metadata & Query::Hydrator",
+  "Doctrine ORM Framework::Metadata & Query::Query Engine",
+  "Doctrine ORM Framework::Metadata & Query::TreeWalker",
+  "Doctrine ORM Framework::Persistence::EntityPersister",
+  "Doctrine ORM Framework::Persistence::PersistentCollection",
+  "Doctrine ORM Framework::Persistence::Persisters",
+  "Doctrine ORM Framework::UnitOfWork",
+  "Infrastructure::Autoloader",
+  "Infrastructure::Configuration",
+  "Infrastructure::Database",
+  "Infrastructure::index.php",
+  "Presentation Layer::Controller",
+  "Presentation Layer::Facade",
+  "Symfony Components::Console Component",
+  "Symfony Components::YAML Component",
+  "Doctrine ORM Framework::Database Abstraction",
+  "Doctrine ORM Framework::Metadata & Query",
+  "Doctrine ORM Framework::Persistence",
+  "Business Logic Layer",
+  "Data Access Layer",
+  "Doctrine ORM Framework",
+  "Infrastructure",
+  "Presentation Layer",
+  "Symfony Components"
+ ],
+ "entity_nodes": [
+  "Business Logic Layer::Business Logic",
+  "Business Logic Layer::FactoryBusiness",
+  "Data Access Layer::DAO",
+  "Data Access Layer::FactoryDAO",
+  "Data Access Layer::GenericDAO",
+  "Doctrine ORM Framework::ClassMetadata",
+  "Doctrine ORM Framework::ClassMetadataFactory",
+  "Doctrine ORM Framework::Database Abstraction::DBAL",
+  "Doctrine ORM Framework::Database Abstraction::Drivers",
+  "Doctrine ORM Framework::Database Abstraction::Platform Abstraction",
+  "Doctrine ORM Framework::EntityManager",
+  "Doctrine ORM Framework::EntityRepository",
+  "Doctrine ORM Framework::Metadata & Query::AnnotationReader",
+  "Doctrine ORM Framework::Metadata & Query::DQL Parser",
+  "Doctrine ORM Framework::Metadata & Query::Hydrator",
+  "Doctrine ORM Framework::Metadata & Query::Query Engine",
+  "Doctrine ORM Framework::Metadata & Query::TreeWalker",
+  "Doctrine ORM Framework::Persistence::EntityPersister",
+  "Doctrine ORM Framework::Persistence::PersistentCollection",
+  "Doctrine ORM Framework::Persistence::Persisters",
+  "Doctrine ORM Framework::UnitOfWork",
+  "Infrastructure::Autoloader",
+  "Infrastructure::Configuration",
+  "Infrastructure::Database",
+  "Infrastructure::index.php",
+  "Presentation Layer::Controller",
+  "Presentation Layer::Facade",
+  "Symfony Components::Console Component",
+  "Symfony Components::YAML Component"
+ ],
+ "grouping_nodes": [
+  "Doctrine ORM Framework::Database Abstraction",
+  "Doctrine ORM Framework::Metadata & Query",
+  "Doctrine ORM Framework::Persistence",
+  "Business Logic Layer",
+  "Data Access Layer",
+  "Doctrine ORM Framework",
+  "Infrastructure",
+  "Presentation Layer",
+  "Symfony Components"
+ ],
+ "edges": [
+  [
+   "Business Logic Layer::Business Logic",
+   "Business Logic Layer::FactoryBusiness"
+  ],
+  [
+   "Business Logic Layer::Business Logic",
+   "Data Access Layer::DAO"
+  ],
+  [
+   "Business Logic Layer::Business Logic",
+   "Doctrine ORM Framework::EntityRepository"
+  ],
+  [
+   "Business Logic Layer::FactoryBusiness",
+   "Business Logic Layer::Business Logic"
+  ],
+  [
+   "Data Access Layer::DAO",
+   "Data Access Layer::GenericDAO"
+  ],
+  [
+   "Data Access Layer::DAO",
+   "Doctrine ORM Framework::EntityManager"
+  ],
+  [
+   "Data Access Layer::FactoryDAO",
+   "Data Access Layer::DAO"
+  ],
+  [
+   "Data Access Layer::FactoryDAO",
+   "Data Access Layer::GenericDAO"
+  ],
+  [
+   "Doctrine ORM Framework::ClassMetadataFactory",
+   "Doctrine ORM Framework::Metadata & Query::AnnotationReader"
+  ],
+  [
+   "Doctrine ORM Framework::Database Abstraction::Drivers",
+   "Doctrine ORM Framework::Database Abstraction::DBAL"
+  ],
+  [
+   "Doctrine ORM Framework::Database Abstraction::Drivers",
+   "Doctrine ORM Framework::Database Abstraction::Platform Abstraction"
+  ],
+  [
+   "Doctrine ORM Framework::Database Abstraction::Platform Abstraction",
+   "Infrastructure::Database"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::ClassMetadata"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::ClassMetadataFactory"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::Database Abstraction::Drivers"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::EntityRepository"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::Metadata & Query::Query Engine"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::Persistence::Persisters"
+  ],
+  [
+   "Doctrine ORM Framework::EntityManager",
+   "Doctrine ORM Framework::UnitOfWork"
+  ],
+  [
+   "Doctrine ORM Framework::EntityRepository",
+   "Doctrine ORM Framework::EntityManager"
+  ],
+  [
+   "Doctrine ORM Framework::Metadata & Query::DQL Parser",
+   "Doctrine ORM Framework::Metadata & Query::TreeWalker"
+  ],
+  [
+   "Doctrine ORM Framework::Metadata & Query::Query Engine",
+   "Doctrine ORM Framework::Metadata & Query::DQL Parser"
+  ],
+  [
+   "Doctrine ORM Framework::Metadata & Query::Query Engine",
+   "Doctrine ORM Framework::Metadata & Query::Hydrator"
+  ],
+  [
+   "Doctrine ORM Framework::Persistence::EntityPersister",
+   "Doctrine ORM Framework::UnitOfWork"
+  ],
+  [
+   "Doctrine ORM Framework::Persistence::PersistentCollection",
+   "Doctrine ORM Framework::Persistence::Persisters"
+  ],
+  [
+   "Doctrine ORM Framework::Persistence::Persisters",
+   "Doctrine ORM Framework::Persistence::EntityPersister"
+  ],
+  [
+   "Doctrine ORM Framework::Persistence::Persisters",
+   "Infrastructure::Database"
+  ],
+  [
+   "Infrastructure::Configuration",
+   "Doctrine ORM Framework::EntityManager"
+  ],
+  [
+   "Infrastructure::Configuration",
+   "Infrastructure::Autoloader"
+  ],
+  [
+   "Infrastructure::Configuration",
+   "Infrastructure::index.php"
+  ],
+  [
+   "Infrastructure::index.php",
+   "Presentation Layer::Controller"
+  ],
+  [
+   "Presentation Layer::Controller",
+   "Presentation Layer::Facade"
+  ],
+  [
+   "Presentation Layer::Facade",
+   "Business Logic Layer::Business Logic"
+  ],
+  [
+   "Symfony Components::Console Component",
+   "Infrastructure::Configuration"
+  ],
+  [
+   "Symfony Components::YAML Component",
+   "Infrastructure::Configuration"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Business Logic Layer::Business Logic": "Business Logic",
+  "Business Logic Layer::FactoryBusiness": "FactoryBusiness",
+  "Data Access Layer::DAO": "DAO",
+  "Data Access Layer::FactoryDAO": "FactoryDAO",
+  "Data Access Layer::GenericDAO": "GenericDAO",
+  "Doctrine ORM Framework::ClassMetadata": "ClassMetadata",
+  "Doctrine ORM Framework::ClassMetadataFactory": "ClassMetadataFactory",
+  "Doctrine ORM Framework::Database Abstraction::DBAL": "DBAL",
+  "Doctrine ORM Framework::Database Abstraction::Drivers": "Drivers",
+  "Doctrine ORM Framework::Database Abstraction::Platform Abstraction": "Platform Abstraction",
+  "Doctrine ORM Framework::EntityManager": "EntityManager",
+  "Doctrine ORM Framework::EntityRepository": "EntityRepository",
+  "Doctrine ORM Framework::Metadata & Query::AnnotationReader": "AnnotationReader",
+  "Doctrine ORM Framework::Metadata & Query::DQL Parser": "DQL Parser",
+  "Doctrine ORM Framework::Metadata & Query::Hydrator": "Hydrator",
+  "Doctrine ORM Framework::Metadata & Query::Query Engine": "Query Engine",
+  "Doctrine ORM Framework::Metadata & Query::TreeWalker": "TreeWalker",
+  "Doctrine ORM Framework::Persistence::EntityPersister": "EntityPersister",
+  "Doctrine ORM Framework::Persistence::PersistentCollection": "PersistentCollection",
+  "Doctrine ORM Framework::Persistence::Persisters": "Persisters",
+  "Doctrine ORM Framework::UnitOfWork": "UnitOfWork",
+  "Infrastructure::Autoloader": "Autoloader",
+  "Infrastructure::Configuration": "Configuration",
+  "Infrastructure::Database": "Database",
+  "Infrastructure::index.php": "index.php",
+  "Presentation Layer::Controller": "Controller",
+  "Presentation Layer::Facade": "Facade",
+  "Symfony Components::Console Component": "Console Component",
+  "Symfony Components::YAML Component": "YAML Component",
+  "Doctrine ORM Framework::Database Abstraction": "Database Abstraction",
+  "Doctrine ORM Framework::Metadata & Query": "Metadata & Query",
+  "Doctrine ORM Framework::Persistence": "Persistence",
+  "Business Logic Layer": "Business Logic Layer",
+  "Data Access Layer": "Data Access Layer",
+  "Doctrine ORM Framework": "Doctrine ORM Framework",
+  "Infrastructure": "Infrastructure",
+  "Presentation Layer": "Presentation Layer",
+  "Symfony Components": "Symfony Components"
+ },
+ "notes": []
+}

@@ -1,0 +1,266 @@
+{
+ "nodes": [
+  "ESP32 Device::Alert Module",
+  "ESP32 Device::Alert Module::Mail Client",
+  "ESP32 Device::Alert Module::SMTP Handler",
+  "ESP32 Device::Configuration",
+  "ESP32 Device::Configuration::config.h",
+  "ESP32 Device::Data Processing",
+  "ESP32 Device::Data Processing::Data Buffer Queue",
+  "ESP32 Device::Data Processing::Utils (Statistics)",
+  "ESP32 Device::Data Processing::XML Generator",
+  "ESP32 Device::Display Module",
+  "ESP32 Device::Display Module::OLED Driver",
+  "ESP32 Device::Main Controller",
+  "ESP32 Device::Network Module",
+  "ESP32 Device::Network Module::HTTP Client",
+  "ESP32 Device::Network Module::NTP Time Sync",
+  "ESP32 Device::Network Module::WiFi Manager",
+  "ESP32 Device::Sensor Module",
+  "ESP32 Device::Sensor Module::BMP180/BMP085 (Pressure)",
+  "ESP32 Device::Sensor Module::DHT11 (Temp/Humidity)",
+  "ESP32 Device::Sensor Module::LDR (Light)",
+  "ESP32 Device::Sensor Module::Readings Handler",
+  "ESP32 Device",
+  "Internet",
+  "WiFi Network",
+  "Internet::Backend Server",
+  "Internet::NTP Server\\n(pool.ntp.org)",
+  "Internet::SMTP Server"
+ ],
+ "entity_nodes": [
+  "ESP32 Device::Alert Module",
+  "ESP32 Device::Alert Module::Mail Client",
+  "ESP32 Device::Alert Module::SMTP Handler",
+  "ESP32 Device::Configuration",
+  "ESP32 Device::Configuration::config.h",
+  "ESP32 Device::Data Processing",
+  "ESP32 Device::Data Processing::Data Buffer Queue",
+  "ESP32 Device::Data Processing::Utils (Statistics)",
+  "ESP32 Device::Data Processing::XML Generator",
+  "ESP32 Device::Display Module",
+  "ESP32 Device::Display Module::OLED Driver",
+  "ESP32 Device::Main Controller",
+  "ESP32 Device::Network Module",
+  "ESP32 Device::Network Module::HTTP Client",
+  "ESP32 Device::Network Module::NTP Time Sync",
+  "ESP32 Device::Network Module::WiFi Manager",
+  "ESP32 Device::Sensor Module",
+  "ESP32 Device::Sensor Module::BMP180/BMP085 (Pressure)",
+  "ESP32 Device::Sensor Module::DHT11 (Temp/Humidity)",
+  "ESP32 Device::Sensor Module::LDR (Light)",
+  "ESP32 Device::Sensor Module::Readings Handler",
+  "ESP32 Device",
+  "Internet",
+  "WiFi Network",
+  "Internet::Backend Server",
+  "Internet::NTP Server\\n(pool.ntp.org)",
+  "Internet::SMTP Server"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ESP32 Device::Alert Module::Mail Client",
+   "ESP32 Device::Alert Module::SMTP Handler"
+  ],
+  [
+   "ESP32 Device::Alert Module::Mail Client",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Alert Module::SMTP Handler",
+   "ESP32 Device::Alert Module::Mail Client"
+  ],
+  [
+   "ESP32 Device::Alert Module::SMTP Handler",
+   "ESP32 Device::Network Module::WiFi Manager"
+  ],
+  [
+   "ESP32 Device::Alert Module::SMTP Handler",
+   "Internet::SMTP Server"
+  ],
+  [
+   "ESP32 Device::Configuration::config.h",
+   "ESP32 Device::Alert Module::SMTP Handler"
+  ],
+  [
+   "ESP32 Device::Configuration::config.h",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Configuration::config.h",
+   "ESP32 Device::Network Module::HTTP Client"
+  ],
+  [
+   "ESP32 Device::Configuration::config.h",
+   "ESP32 Device::Network Module::WiFi Manager"
+  ],
+  [
+   "ESP32 Device::Data Processing::Data Buffer Queue",
+   "ESP32 Device::Data Processing::XML Generator"
+  ],
+  [
+   "ESP32 Device::Data Processing::Data Buffer Queue",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Data Processing::Utils (Statistics)",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Data Processing::XML Generator",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Display Module::OLED Driver",
+   "ESP32 Device::Display Module"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Alert Module::Mail Client"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Data Processing::Data Buffer Queue"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Data Processing::Utils (Statistics)"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Data Processing::XML Generator"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Display Module::OLED Driver"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Network Module::HTTP Client"
+  ],
+  [
+   "ESP32 Device::Main Controller",
+   "ESP32 Device::Network Module::WiFi Manager"
+  ],
+  [
+   "ESP32 Device::Network Module::HTTP Client",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Network Module::HTTP Client",
+   "ESP32 Device::Network Module::WiFi Manager"
+  ],
+  [
+   "ESP32 Device::Network Module::HTTP Client",
+   "Internet::Backend Server"
+  ],
+  [
+   "ESP32 Device::Network Module::NTP Time Sync",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Network Module::NTP Time Sync",
+   "Internet::NTP Server\\n(pool.ntp.org)"
+  ],
+  [
+   "ESP32 Device::Network Module::WiFi Manager",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "ESP32 Device::Network Module::WiFi Manager",
+   "ESP32 Device::Network Module::NTP Time Sync"
+  ],
+  [
+   "ESP32 Device::Network Module::WiFi Manager",
+   "WiFi Network"
+  ],
+  [
+   "ESP32 Device::Sensor Module::BMP180/BMP085 (Pressure)",
+   "ESP32 Device::Sensor Module::Readings Handler"
+  ],
+  [
+   "ESP32 Device::Sensor Module::DHT11 (Temp/Humidity)",
+   "ESP32 Device::Sensor Module::Readings Handler"
+  ],
+  [
+   "ESP32 Device::Sensor Module::LDR (Light)",
+   "ESP32 Device::Sensor Module::Readings Handler"
+  ],
+  [
+   "ESP32 Device::Sensor Module::Readings Handler",
+   "ESP32 Device::Main Controller"
+  ],
+  [
+   "Internet::Backend Server",
+   "ESP32 Device::Network Module::HTTP Client"
+  ],
+  [
+   "Internet::Backend Server",
+   "WiFi Network"
+  ],
+  [
+   "Internet::NTP Server\\n(pool.ntp.org)",
+   "ESP32 Device::Network Module::NTP Time Sync"
+  ],
+  [
+   "Internet::NTP Server\\n(pool.ntp.org)",
+   "WiFi Network"
+  ],
+  [
+   "Internet::SMTP Server",
+   "ESP32 Device::Alert Module::SMTP Handler"
+  ],
+  [
+   "Internet::SMTP Server",
+   "WiFi Network"
+  ],
+  [
+   "WiFi Network",
+   "ESP32 Device::Network Module::WiFi Manager"
+  ],
+  [
+   "WiFi Network",
+   "Internet::Backend Server"
+  ],
+  [
+   "WiFi Network",
+   "Internet::NTP Server\\n(pool.ntp.org)"
+  ],
+  [
+   "WiFi Network",
+   "Internet::SMTP Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP32 Device::Alert Module": "Alert Module",
+  "ESP32 Device::Alert Module::Mail Client": "Mail Client",
+  "ESP32 Device::Alert Module::SMTP Handler": "SMTP Handler",
+  "ESP32 Device::Configuration": "Configuration",
+  "ESP32 Device::Configuration::config.h": "config.h",
+  "ESP32 Device::Data Processing": "Data Processing",
+  "ESP32 Device::Data Processing::Data Buffer Queue": "Data Buffer Queue",
+  "ESP32 Device::Data Processing::Utils (Statistics)": "Utils (Statistics)",
+  "ESP32 Device::Data Processing::XML Generator": "XML Generator",
+  "ESP32 Device::Display Module": "Display Module",
+  "ESP32 Device::Display Module::OLED Driver": "OLED Driver",
+  "ESP32 Device::Main Controller": "Main Controller",
+  "ESP32 Device::Network Module": "Network Module",
+  "ESP32 Device::Network Module::HTTP Client": "HTTP Client",
+  "ESP32 Device::Network Module::NTP Time Sync": "NTP Time Sync",
+  "ESP32 Device::Network Module::WiFi Manager": "WiFi Manager",
+  "ESP32 Device::Sensor Module": "Sensor Module",
+  "ESP32 Device::Sensor Module::BMP180/BMP085 (Pressure)": "BMP180/BMP085 (Pressure)",
+  "ESP32 Device::Sensor Module::DHT11 (Temp/Humidity)": "DHT11 (Temp/Humidity)",
+  "ESP32 Device::Sensor Module::LDR (Light)": "LDR (Light)",
+  "ESP32 Device::Sensor Module::Readings Handler": "Readings Handler",
+  "ESP32 Device": "ESP32 Device",
+  "Internet": "Internet",
+  "WiFi Network": "WiFi Network",
+  "Internet::Backend Server": "Backend Server",
+  "Internet::NTP Server\\n(pool.ntp.org)": "NTP Server\\n(pool.ntp.org)",
+  "Internet::SMTP Server": "SMTP Server"
+ },
+ "notes": []
+}

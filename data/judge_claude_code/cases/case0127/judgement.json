@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components have descriptive names and stereotypes and are grouped into labelled layers. However, many crossing dashed 'runs on'/'reads' connectors clutter the centre, and the large number of elements makes the simple core idea of the ground truth harder to see."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The weather service's internals map well: REST resource /api/weather (boundary), service, OpenWeatherMapConnector calling the OpenWeatherMap API (REST), and repository persisting to PostgreSQL (SQL). Resilience, configuration, health/metrics (monitoring) and discovery concerns appear partly as components and notes. Some cloud-native concerns from the ground truth's wheel (tracing, logging, messaging, security, elasticity, coordination) are absent, and many extra CI/CD and Kubernetes elements are added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "UML component notation, stereotypes and colours are used uniformly. The Boundary-Service-Connector/Repository structure with external REST and SQL targets aligns semantically with the ground truth, but the generated diagram is a much larger layered deployment view and does not reflect the concern-wheel structure."
+  }
+}

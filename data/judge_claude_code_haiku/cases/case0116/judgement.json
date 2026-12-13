@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A clear, numbered sequence with descriptive lifelines (SparX Services, Kafka Broker, Wonko Core, PagerDuty, Prometheus) and an alt fragment for the alert decision. It is easy to follow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Covers Eccentrica/Krikkit publishing via wonko-client to Kafka, Wonko consuming, Prometheus interaction and PagerDuty alerting. It is missing the Email and Slack alert channels and the distinction between the wonko-events and wonko-alerts topics, and it splits Wonko/Prometheus into extra internal lifelines."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Sequence notation is used uniformly and the flow (clients -> Kafka -> Wonko -> Prometheus/alerting) matches the ground truth semantically, but it is a behavioural view rather than the ground truth's static component overview. The two clients are also merged into one lifeline."
+  }
+}

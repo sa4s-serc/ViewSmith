@@ -1,0 +1,52 @@
+@startuml
+title Google AI Platform Training Job Notification - Data Flow
+
+participant "AI Platform\nTraining Job" as AIJob
+participant "Cloud\nLogging" as Logging
+participant "Logging\nSink" as Sink
+participant "ai_platform_log\nPub/Sub Topic" as LogTopic
+participant "Cloud\nFunction" as CloudFunc
+participant "notification\nPub/Sub Topic" as NotifTopic
+participant "Subscriber" as Subscriber
+
+AIJob ->> Logging: Job state change event\n(SUCCEEDED/FAILED/CANCELLED/QUEUED)
+activate Logging
+
+Logging ->> Sink: Forward log entry
+activate Sink
+
+Sink ->> LogTopic: Publish log message
+activate LogTopic
+
+LogTopic ->> CloudFunc: Trigger Cloud Function\nwith log message
+deactivate LogTopic
+activate CloudFunc
+
+CloudFunc ->> CloudFunc: Parse log message\nExtract job metadata
+note over CloudFunc
+  Extract:
+  - Job ID
+  - Project ID
+  - Timestamp
+  - Job State
+end note
+
+CloudFunc ->> CloudFunc: Detect state transition
+CloudFunc ->> NotifTopic: Publish notification\nto notification topic
+deactivate CloudFunc
+activate NotifTopic
+
+NotifTopic ->> Subscriber: Deliver notification\nmessage
+deactivate NotifTopic
+deactivate Sink
+deactivate Logging
+
+Subscriber ->> Subscriber: Process notification
+note over Subscriber
+  Handle job state change:
+  - Trigger alerts
+  - Update dashboards
+  - Log event
+end note
+
+@enduml

@@ -1,0 +1,101 @@
+@startuml
+participant "tap.py" as tap
+participant "config_vpc.py" as config
+participant "tag_config.py" as tags
+participant "ec2_api_client.py" as ec2
+participant "spile_tapper.py" as tapper
+participant "spile.py" as spile
+participant "nlb_factory.py" as nlb_factory
+participant "nlb_target_factory.py" as target_factory
+participant "AWS EC2 API" as aws
+
+tap -> config: initialize_vpc_config()
+config -> tags: load_vpc_tags()
+tags -> ec2: get_vpc_tags()
+ec2 -> aws: describe_tags(vpc_filter)
+aws --> ec2: vpc_tags
+ec2 --> tags: tag_data
+tags --> config: vpc_configuration
+config --> tap: vpc_config_ready
+
+tap -> tapper: discover_instances(vpc_config)
+tapper -> ec2: list_nitro_instances(vpc_id)
+ec2 -> aws: describe_instances(vpc_id)
+aws --> ec2: instances
+ec2 --> tapper: eligible_instances
+
+tapper -> tags: get_blacklist_tags()
+tags -> ec2: get_instance_tags(instance_ids)
+ec2 -> aws: describe_tags(instance_filter)
+aws --> ec2: instance_tags
+ec2 --> tags: blacklist_data
+tags --> tapper: filtered_instances
+
+tap -> tapper: manage_sessions(filtered_instances)
+
+loop for each eligible instance
+  tapper -> spile: create_session_manager(instance, vpc_config)
+  spile -> tags: check_session_state()
+  tags -> ec2: get_spile_tags(instance_id)
+  ec2 -> aws: describe_tags(instance_filter)
+  aws --> ec2: session_tags
+  ec2 --> tags: session_state
+  tags --> spile: state_info
+  
+  alt session_not_configured
+    spile -> nlb_factory: get_or_create_nlb(vpc_config)
+    nlb_factory -> ec2: list_load_balancers(vpc_id)
+    ec2 -> aws: describe_load_balancers()
+    aws --> ec2: nlb_list
+    ec2 --> nlb_factory: nlb_exists
+    
+    alt nlb_missing
+      nlb_factory -> aws: create_load_balancer(config)
+      aws --> nlb_factory: nlb_created
+    else
+      nlb_factory --> nlb_factory: use_existing_nlb
+    end
+    
+    nlb_factory --> spile: nlb_target_reference
+    
+    spile -> target_factory: create_mirror_target(nlb, vpc_config)
+    target_factory -> aws: create_traffic_mirror_target(nlb_eni)
+    aws --> target_factory: mirror_target_created
+    target_factory --> spile: mirror_target
+    
+    spile -> aws: create_traffic_mirror_session(instance_eni, mirror_target)
+    aws --> spile: session_created
+    spile -> tags: tag_session(session_id, instance_id)
+    tags -> ec2: update_instance_tags(session_id)
+    ec2 -> aws: create_tags(instance_id, session_tag)
+    aws --> ec2: tags_applied
+    ec2 --> tags: tag_complete
+    tags --> spile: tagged
+    
+  else session_configured
+    spile -> aws: validate_traffic_mirror_session()
+    aws --> spile: session_valid
+    spile -> tags: healing_check(session_id)
+    tags --> spile: session_healthy
+  end
+  
+  spile --> tapper: session_state_resolved
+end
+
+tap -> tapper: cleanup_orphaned_sessions()
+tapper -> aws: list_traffic_mirror_sessions(vpc_id)
+aws --> tapper: all_sessions
+tapper -> spile: check_session_ownership(session_id)
+spile -> tags: validate_session_tag(session_id)
+tags --> spile: orphaned
+spile -> aws: delete_traffic_mirror_session(session_id)
+aws --> spile: session_removed
+spile -> target_factory: cleanup_mirror_target(target_id)
+target_factory -> aws: delete_traffic_mirror_target(target_id)
+aws --> target_factory: target_deleted
+target_factory --> spile: cleanup_complete
+spile --> tapper: cleanup_verified
+
+tap -> tap: execution_cycle_complete
+
+@enduml

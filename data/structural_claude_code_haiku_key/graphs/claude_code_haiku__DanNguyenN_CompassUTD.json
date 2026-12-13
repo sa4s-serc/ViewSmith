@@ -1,0 +1,199 @@
+{
+ "nodes": [
+  "Google Cloud Platform::MongoDB\\n(Chat History)",
+  "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::Session Manager\\n(Cookie-based)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Web Scraper\\nModule",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Input Filter\\n(LLM-based)",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::ZeroShot Agent\\nConfig",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools::RateMyProfessor\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Definition Lookup\\n(TextBlob)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool",
+  "Third-Party APIs::Google\\nSearch API",
+  "Third-Party APIs::RateMyProfessor\\nAPI",
+  "Google Cloud Platform",
+  "Google Cloud Run\\n(Container Deployment)",
+  "Third-Party APIs",
+  "Google Cloud Run\\n(Container Deployment)::API Layer",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools"
+ ],
+ "entity_nodes": [
+  "Google Cloud Platform::MongoDB\\n(Chat History)",
+  "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::Session Manager\\n(Cookie-based)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Web Scraper\\nModule",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Input Filter\\n(LLM-based)",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::ZeroShot Agent\\nConfig",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools::RateMyProfessor\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Definition Lookup\\n(TextBlob)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool",
+  "Third-Party APIs::Google\\nSearch API",
+  "Third-Party APIs::RateMyProfessor\\nAPI"
+ ],
+ "grouping_nodes": [
+  "Google Cloud Platform",
+  "Google Cloud Run\\n(Container Deployment)",
+  "Third-Party APIs",
+  "Google Cloud Run\\n(Container Deployment)::API Layer",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools"
+ ],
+ "edges": [
+  [
+   "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server",
+   "Google Cloud Platform::MongoDB\\n(Chat History)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server",
+   "Google Cloud Run\\n(Container Deployment)::API Layer::Session Manager\\n(Cookie-based)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server",
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::API Layer::Session Manager\\n(Cookie-based)",
+   "Google Cloud Platform::MongoDB\\n(Chat History)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)",
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Web Scraper\\nModule"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Web Scraper\\nModule",
+   "Third-Party APIs::Google\\nSearch API"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine",
+   "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine",
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Input Filter\\n(LLM-based)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine",
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Input Filter\\n(LLM-based)",
+   "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent",
+   "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent",
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::ZeroShot Agent\\nConfig"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools::RateMyProfessor\\nTool"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Definition Lookup\\n(TextBlob)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)",
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools::RateMyProfessor\\nTool",
+   "Third-Party APIs::RateMyProfessor\\nAPI"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Definition Lookup\\n(TextBlob)",
+   "Third-Party APIs::Google\\nSearch API"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool",
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool",
+   "Third-Party APIs::Google\\nSearch API"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool",
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool",
+   "Third-Party APIs::Google\\nSearch API"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool",
+   "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)"
+  ],
+  [
+   "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool",
+   "Third-Party APIs::Google\\nSearch API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Google Cloud Platform::MongoDB\\n(Chat History)": "MongoDB\\n(Chat History)",
+  "Google Cloud Platform::Vertex AI\\n(PaLM 2 LLM)": "Vertex AI\\n(PaLM 2 LLM)",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::FastAPI\\nWeb Server": "FastAPI\\nWeb Server",
+  "Google Cloud Run\\n(Container Deployment)::API Layer::Session Manager\\n(Cookie-based)": "Session Manager\\n(Cookie-based)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Text Extractor\\n(HTML/PDF)": "Text Extractor\\n(HTML/PDF)",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer::Web Scraper\\nModule": "Web Scraper\\nModule",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::CompassUTD\\nInference Engine": "CompassUTD\\nInference Engine",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Input Filter\\n(LLM-based)": "Input Filter\\n(LLM-based)",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::Langchain\\nAgent": "Langchain\\nAgent",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer::ZeroShot Agent\\nConfig": "ZeroShot Agent\\nConfig",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::CompassToolkit\\n(Factory Pattern)": "CompassToolkit\\n(Factory Pattern)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools::RateMyProfessor\\nTool": "RateMyProfessor\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Definition Lookup\\n(TextBlob)": "Definition Lookup\\n(TextBlob)",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Course\\nTool": "Search Course\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search Degree\\nTool": "Search Degree\\nTool",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools::Search General\\nTool": "Search General\\nTool",
+  "Third-Party APIs::Google\\nSearch API": "Google\\nSearch API",
+  "Third-Party APIs::RateMyProfessor\\nAPI": "RateMyProfessor\\nAPI",
+  "Google Cloud Platform": "Google Cloud Platform",
+  "Google Cloud Run\\n(Container Deployment)": "Google Cloud Run\\n(Container Deployment)",
+  "Third-Party APIs": "Third-Party APIs",
+  "Google Cloud Run\\n(Container Deployment)::API Layer": "API Layer",
+  "Google Cloud Run\\n(Container Deployment)::Data Processing Layer": "Data Processing Layer",
+  "Google Cloud Run\\n(Container Deployment)::Inference & Orchestration Layer": "Inference & Orchestration Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer": "Tool Layer",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Professor Rating Tools": "Professor Rating Tools",
+  "Google Cloud Run\\n(Container Deployment)::Tool Layer::Search & Retrieval Tools": "Search & Retrieval Tools"
+ },
+ "notes": []
+}

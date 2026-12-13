@@ -1,0 +1,51 @@
+@startuml TIBC_ComponentDiagram
+
+skinparam linetype ortho
+skinparam componentStyle uml2
+
+package "TIBC System Architecture" {
+    
+    package "Host Chain Interface" {
+        component [Host State Machine] as HSM
+    }
+    
+    package "TIBC Core Protocol" {
+        component [Client Semantics\nTICS-002] as CS
+        component [Port & Packet Semantics\nTICS-004] as PPS
+        component [Host Environments\nTICS-024] as HE
+        component [Packet Routing\nTICS-026] as PR
+        
+        CS -.-> PPS : coordinates with
+        HE -.-> HSM : defines interfaces
+        PR -.-> PPS : uses semantics
+    }
+    
+    package "Light Client Implementations" {
+        component [Tendermint Client\nTICS-007] as TC
+        component [BSC Client\nTICS-008] as BC
+        component [Ethereum Client\nTICS-009] as EC
+        
+        TC -.-> CS : implements
+        BC -.-> CS : implements
+        EC -.-> CS : implements
+    }
+    
+    package "On-Chain Components" {
+        component [Routing Module] as RM
+        component [NFT Transfer Application\nTICS-030] as NFT
+        
+        RM --> PR : orchestrates
+        NFT --> PPS : uses semantics
+    }
+    
+    package "Off-Chain Relayer" {
+        component [Relayer Algorithms] as RA
+        
+        RA --> TC : queries state
+        RA --> BC : queries state
+        RA --> EC : queries state
+        RA --> PR : relays packets
+    }
+}
+
+@enduml

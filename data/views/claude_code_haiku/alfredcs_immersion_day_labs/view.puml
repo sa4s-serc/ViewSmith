@@ -1,0 +1,79 @@
+@startuml
+
+participant Developer as dev
+participant "SageMaker\nTraining" as training
+participant S3 as s3
+participant "Hugging Face\nModel Hub" as hfhub
+participant "SageMaker\nEndpoint" as endpoint
+participant "Application/\nUser" as user
+
+dev -> training: Initiate Training Job\n(model_id, datasets, params)
+activate training
+
+training -> training: Fine-tune Model\n(BERT, GPT-2, T5, etc.)
+note right of training
+  Techniques:
+  - Gradient Accumulation
+  - Mixed Precision
+  - Checkpointing
+end note
+
+training -> s3: Save Model Artifacts\n(weights, tokenizer, config)
+activate s3
+s3 --> training: Store Success
+deactivate s3
+
+deactivate training
+training --> dev: Training Complete
+
+dev -> hfhub: Push Model & Tokenizer\n(optional)
+activate hfhub
+hfhub --> dev: Model Published
+deactivate hfhub
+
+dev -> endpoint: Create Endpoint Config\n(instance_type, variant)
+activate endpoint
+
+endpoint -> endpoint: Configure Inference\nScript & Dependencies
+
+dev -> endpoint: Deploy Model to Endpoint
+note right of dev
+  Deployment Steps:
+  1. Load config
+  2. Create endpoint
+  3. Auto-scale policy
+end note
+
+endpoint -> s3: Request Model Artifacts
+activate s3
+s3 --> endpoint: Download Artifacts
+deactivate s3
+
+endpoint -> endpoint: Load Model & Tokenizer\nInitialize Inference Server
+
+endpoint -> endpoint: Enable Dynamic Batching\n& Async Processing
+
+endpoint --> dev: Endpoint Ready\n(endpoint_name, uri)
+deactivate endpoint
+
+user -> endpoint: Invoke Endpoint\n(input_data, content_type)
+activate endpoint
+
+endpoint -> endpoint: Batch Request\n(if async enabled)
+
+endpoint -> endpoint: Tokenize Input\nRun Model Inference\nPost-process Output
+
+endpoint --> user: Return Predictions\n(output_data)
+deactivate endpoint
+
+user -> user: Consume Predictions
+
+note over dev, user
+  SageMaker Endpoint Features:
+  - Real-time & Async Inference
+  - Auto-scaling (0 to N instances)
+  - Custom inference scripts
+  - Multi-model endpoints
+end note
+
+@enduml

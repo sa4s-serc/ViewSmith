@@ -1,0 +1,165 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor #E8F4F8
+    BorderColor #4A90E2
+    ArrowColor #333333
+}
+
+title GoCloud - Component Diagram\n(Deployment & Connectivity Concern)
+
+package "Client Layer" {
+    component [Application] as APP
+}
+
+package "GoCloud Core" {
+    component [Gocloud Interface\n(main API entry point)] as CORE
+    component [CloudProvider Factory\n(Runtime Provider Selection)] as FACTORY
+}
+
+package "Provider Abstraction Layer" {
+    component [Common Interface\n(gocloudinterface)] as INTERFACE
+    component [Extended Interface\n(Service Definitions)] as EXTENDED
+}
+
+package "Service Components" {
+    component [Compute Service] as COMPUTE
+    component [Storage Service] as STORAGE
+    component [Container Service\n(GKE, AliCloud)] as CONTAINER
+    component [DNS Service] as DNS
+    component [Load Balancer Service] as LB
+    component [Database Service] as DATABASE
+    component [Serverless Service] as SERVERLESS
+    component [Notification Service\n(SNS, Pub/Sub)] as NOTIFICATION
+    component [Analytics Service\n(BigQuery, Redshift)] as ANALYTICS
+    component [Machine Learning Service] as ML
+    component [Stream Processing\n(Kinesis, Dataflow)] as STREAM
+}
+
+package "Authentication Layer" {
+    component [Auth Manager] as AUTH
+    component [AWS Auth] as AWS_AUTH
+    component [Google Auth] as GCP_AUTH
+    component [Azure Auth] as AZURE_AUTH
+    component [AliCloud Auth] as ALI_AUTH
+    component [DigitalOcean Auth] as DO_AUTH
+    component [Vultr Auth] as VULTR_AUTH
+    component [Rackspace Auth] as RS_AUTH
+    component [OpenStack Auth] as OS_AUTH
+}
+
+package "Cloud Provider Implementations" {
+    component [AWS Provider\n(EC2, S3, Lambda)] as AWS
+    component [Google Cloud Provider\n(GCE, GCS, GKE)] as GCP
+    component [Azure Provider\n(VMs, Storage)] as AZURE
+    component [AliCloud Provider\n(ECS, OSS)] as ALICLOUD
+    component [DigitalOcean Provider] as DO
+    component [Vultr Provider\n(Bare Metal, Cloud)] as VULTR
+    component [Rackspace Provider] as RACKSPACE
+    component [OpenStack Provider] as OPENSTACK
+}
+
+package "External Cloud Platforms" {
+    cloud [AWS Cloud\n(us-east-1, etc.)] as AWS_CLOUD
+    cloud [Google Cloud\n(us-central1, etc.)] as GCP_CLOUD
+    cloud [Microsoft Azure\n(eastus, etc.)] as AZURE_CLOUD
+    cloud [Alibaba Cloud\n(cn-shanghai, etc.)] as ALI_CLOUD
+    cloud [DigitalOcean\n(nyc1, etc.)] as DO_CLOUD
+    cloud [Vultr\n(Newark, etc.)] as VULTR_CLOUD
+    cloud [Rackspace] as RS_CLOUD
+    cloud [OpenStack] as OS_CLOUD
+}
+
+'' Client to Core
+APP --> CORE : uses
+
+'' Core to Factory and Interfaces
+CORE --> FACTORY : selects provider
+FACTORY --> INTERFACE : returns provider instance
+
+'' Core to Authentication
+CORE --> AUTH : provides credentials
+
+'' Service Components to Interfaces
+COMPUTE --> INTERFACE : implements
+STORAGE --> INTERFACE : implements
+CONTAINER --> INTERFACE : implements
+DNS --> INTERFACE : implements
+LB --> INTERFACE : implements
+DATABASE --> EXTENDED : implements
+SERVERLESS --> EXTENDED : implements
+NOTIFICATION --> EXTENDED : implements
+ANALYTICS --> EXTENDED : implements
+ML --> EXTENDED : implements
+STREAM --> EXTENDED : implements
+
+'' Authentication specializations
+AUTH --> AWS_AUTH : delegates
+AUTH --> GCP_AUTH : delegates
+AUTH --> AZURE_AUTH : delegates
+AUTH --> ALI_AUTH : delegates
+AUTH --> DO_AUTH : delegates
+AUTH --> VULTR_AUTH : delegates
+AUTH --> RS_AUTH : delegates
+AUTH --> OS_AUTH : delegates
+
+'' Factory routes to Provider Implementations
+FACTORY --> AWS : creates instance
+FACTORY --> GCP : creates instance
+FACTORY --> AZURE : creates instance
+FACTORY --> ALICLOUD : creates instance
+FACTORY --> DO : creates instance
+FACTORY --> VULTR : creates instance
+FACTORY --> RACKSPACE : creates instance
+FACTORY --> OPENSTACK : creates instance
+
+'' Services delegate to Providers
+COMPUTE --> AWS : routes compute calls
+COMPUTE --> GCP : routes compute calls
+COMPUTE --> AZURE : routes compute calls
+COMPUTE --> ALICLOUD : routes compute calls
+COMPUTE --> VULTR : routes compute calls
+
+STORAGE --> AWS : routes storage calls
+STORAGE --> GCP : routes storage calls
+STORAGE --> AZURE : routes storage calls
+STORAGE --> ALICLOUD : routes storage calls
+
+CONTAINER --> GCP : routes container calls
+CONTAINER --> ALICLOUD : routes container calls
+
+LB --> AWS : routes lb calls
+LB --> GCP : routes lb calls
+LB --> ALICLOUD : routes lb calls
+
+DATABASE --> AWS : routes database calls
+DATABASE --> GCP : routes database calls
+
+SERVERLESS --> AWS : routes function calls
+SERVERLESS --> GCP : routes function calls
+
+NOTIFICATION --> AWS : routes notification calls
+NOTIFICATION --> GCP : routes notification calls
+
+'' Providers connect to Cloud Platforms
+AWS --> AWS_CLOUD : deploys/manages resources
+GCP --> GCP_CLOUD : deploys/manages resources
+AZURE --> AZURE_CLOUD : deploys/manages resources
+ALICLOUD --> ALI_CLOUD : deploys/manages resources
+DO --> DO_CLOUD : deploys/manages resources
+VULTR --> VULTR_CLOUD : deploys/manages resources
+RACKSPACE --> RS_CLOUD : deploys/manages resources
+OPENSTACK --> OS_CLOUD : deploys/manages resources
+
+'' Authentication to Providers
+AWS_AUTH -.-> AWS : authenticates
+GCP_AUTH -.-> GCP : authenticates
+AZURE_AUTH -.-> AZURE : authenticates
+ALI_AUTH -.-> ALICLOUD : authenticates
+DO_AUTH -.-> DO : authenticates
+VULTR_AUTH -.-> VULTR : authenticates
+RS_AUTH -.-> RACKSPACE : authenticates
+OS_AUTH -.-> OPENSTACK : authenticates
+
+@enduml

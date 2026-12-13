@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "User",
+  "Frontend",
+  "SmartContract",
+  "Blockchain",
+  "ProcessPredictionService",
+  "OracleService"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend",
+  "SmartContract",
+  "Blockchain",
+  "ProcessPredictionService",
+  "OracleService"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Blockchain",
+   "OracleService"
+  ],
+  [
+   "Frontend",
+   "SmartContract"
+  ],
+  [
+   "Frontend",
+   "User"
+  ],
+  [
+   "OracleService",
+   "Blockchain"
+  ],
+  [
+   "OracleService",
+   "SmartContract"
+  ],
+  [
+   "ProcessPredictionService",
+   "SmartContract"
+  ],
+  [
+   "SmartContract",
+   "Blockchain"
+  ],
+  [
+   "SmartContract",
+   "Frontend"
+  ],
+  [
+   "SmartContract",
+   "OracleService"
+  ],
+  [
+   "SmartContract",
+   "ProcessPredictionService"
+  ],
+  [
+   "User",
+   "Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Frontend": "Frontend",
+  "SmartContract": "SmartContract",
+  "Blockchain": "Blockchain",
+  "ProcessPredictionService": "ProcessPredictionService",
+  "OracleService": "OracleService"
+ },
+ "notes": []
+}

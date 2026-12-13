@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components have clear labels and Azure icons, but the hub-and-spoke layout from Azure Resource Manager plus many crossing 'groups for ha' edges from Availability Sets is cluttered; Network Security Groups uses a users icon, which is misleading."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows a basic web app (Internet, Traffic Manager, Azure AD, Azure DNS, Web App and API Apps in App Service plans with autoscaling, Azure Functions, Azure SQL Database, storage for logs/backup, Key Vault, resource group). The generated diagram omits nearly all of these, keeping only Key Vault, and adds unrelated elements (ARM, VNets, NSGs, Public IPs, VMs, Availability Sets, Load Balancers)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Icon and edge styling are uniform internally, but the diagram depicts an Azure Stack provisioning view that is structurally and semantically unrelated to the ground truth's web app request flow and tiered grouping."
+  }
+}

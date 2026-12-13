@@ -1,0 +1,199 @@
+{
+ "nodes": [
+  "Core Layer::Dependency\\nInjection",
+  "Core Layer::Device\\nHandler",
+  "Core Layer::Error\\nHandling",
+  "Core Layer::HTTP Client",
+  "Core Layer::Retry\\nMechanism",
+  "Data Layer::Data Source\\nFactory",
+  "Data Layer::Local\\nData Source",
+  "Data Layer::Models",
+  "Data Layer::Remote\\nData Source",
+  "Data Layer::Repository\\nImplementation",
+  "Domain Layer::Entities",
+  "Domain Layer::IRepository",
+  "Domain Layer::Use Cases\\n(Business Logic)",
+  "External Services::Firebase\\nMessaging",
+  "External Services::Sentry",
+  "External Services::Shared\\nPreferences",
+  "app.dart\\n(App Widget)",
+  "main.dart\\n(Entry Point)",
+  "routes.dart\\n(Routing)",
+  "Presentation Layer::BLoCs\\n(State Management)",
+  "Presentation Layer::Screens\\n(Home, Login, Menu)",
+  "Presentation Layer::UI Components",
+  "Core Layer",
+  "Data Layer",
+  "Domain Layer",
+  "External Services",
+  "Presentation Layer"
+ ],
+ "entity_nodes": [
+  "Core Layer::Dependency\\nInjection",
+  "Core Layer::Device\\nHandler",
+  "Core Layer::Error\\nHandling",
+  "Core Layer::HTTP Client",
+  "Core Layer::Retry\\nMechanism",
+  "Data Layer::Data Source\\nFactory",
+  "Data Layer::Local\\nData Source",
+  "Data Layer::Models",
+  "Data Layer::Remote\\nData Source",
+  "Data Layer::Repository\\nImplementation",
+  "Domain Layer::Entities",
+  "Domain Layer::IRepository",
+  "Domain Layer::Use Cases\\n(Business Logic)",
+  "External Services::Firebase\\nMessaging",
+  "External Services::Sentry",
+  "External Services::Shared\\nPreferences",
+  "app.dart\\n(App Widget)",
+  "main.dart\\n(Entry Point)",
+  "routes.dart\\n(Routing)",
+  "Presentation Layer::BLoCs\\n(State Management)",
+  "Presentation Layer::Screens\\n(Home, Login, Menu)",
+  "Presentation Layer::UI Components"
+ ],
+ "grouping_nodes": [
+  "Core Layer",
+  "Data Layer",
+  "Domain Layer",
+  "External Services",
+  "Presentation Layer"
+ ],
+ "edges": [
+  [
+   "Core Layer::Error\\nHandling",
+   "External Services::Sentry"
+  ],
+  [
+   "Core Layer::HTTP Client",
+   "Core Layer::Dependency\\nInjection"
+  ],
+  [
+   "Core Layer::HTTP Client",
+   "Core Layer::Retry\\nMechanism"
+  ],
+  [
+   "Core Layer::Retry\\nMechanism",
+   "Core Layer::Device\\nHandler"
+  ],
+  [
+   "Data Layer::Data Source\\nFactory",
+   "Data Layer::Local\\nData Source"
+  ],
+  [
+   "Data Layer::Data Source\\nFactory",
+   "Data Layer::Remote\\nData Source"
+  ],
+  [
+   "Data Layer::Local\\nData Source",
+   "Data Layer::Models"
+  ],
+  [
+   "Data Layer::Local\\nData Source",
+   "External Services::Shared\\nPreferences"
+  ],
+  [
+   "Data Layer::Remote\\nData Source",
+   "Core Layer::HTTP Client"
+  ],
+  [
+   "Data Layer::Remote\\nData Source",
+   "Data Layer::Models"
+  ],
+  [
+   "Data Layer::Repository\\nImplementation",
+   "Core Layer::Dependency\\nInjection"
+  ],
+  [
+   "Data Layer::Repository\\nImplementation",
+   "Data Layer::Data Source\\nFactory"
+  ],
+  [
+   "Data Layer::Repository\\nImplementation",
+   "Data Layer::Local\\nData Source"
+  ],
+  [
+   "Data Layer::Repository\\nImplementation",
+   "Data Layer::Remote\\nData Source"
+  ],
+  [
+   "Domain Layer::IRepository",
+   "Data Layer::Repository\\nImplementation"
+  ],
+  [
+   "Domain Layer::Use Cases\\n(Business Logic)",
+   "Core Layer::Dependency\\nInjection"
+  ],
+  [
+   "Domain Layer::Use Cases\\n(Business Logic)",
+   "Domain Layer::IRepository"
+  ],
+  [
+   "Presentation Layer::BLoCs\\n(State Management)",
+   "Core Layer::Dependency\\nInjection"
+  ],
+  [
+   "Presentation Layer::BLoCs\\n(State Management)",
+   "Core Layer::Error\\nHandling"
+  ],
+  [
+   "Presentation Layer::BLoCs\\n(State Management)",
+   "Domain Layer::Use Cases\\n(Business Logic)"
+  ],
+  [
+   "Presentation Layer::Screens\\n(Home, Login, Menu)",
+   "External Services::Firebase\\nMessaging"
+  ],
+  [
+   "Presentation Layer::Screens\\n(Home, Login, Menu)",
+   "Presentation Layer::BLoCs\\n(State Management)"
+  ],
+  [
+   "Presentation Layer::Screens\\n(Home, Login, Menu)",
+   "Presentation Layer::UI Components"
+  ],
+  [
+   "app.dart\\n(App Widget)",
+   "routes.dart\\n(Routing)"
+  ],
+  [
+   "main.dart\\n(Entry Point)",
+   "app.dart\\n(App Widget)"
+  ],
+  [
+   "routes.dart\\n(Routing)",
+   "Presentation Layer::Screens\\n(Home, Login, Menu)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Layer::Dependency\\nInjection": "Dependency\\nInjection",
+  "Core Layer::Device\\nHandler": "Device\\nHandler",
+  "Core Layer::Error\\nHandling": "Error\\nHandling",
+  "Core Layer::HTTP Client": "HTTP Client",
+  "Core Layer::Retry\\nMechanism": "Retry\\nMechanism",
+  "Data Layer::Data Source\\nFactory": "Data Source\\nFactory",
+  "Data Layer::Local\\nData Source": "Local\\nData Source",
+  "Data Layer::Models": "Models",
+  "Data Layer::Remote\\nData Source": "Remote\\nData Source",
+  "Data Layer::Repository\\nImplementation": "Repository\\nImplementation",
+  "Domain Layer::Entities": "Entities",
+  "Domain Layer::IRepository": "IRepository",
+  "Domain Layer::Use Cases\\n(Business Logic)": "Use Cases\\n(Business Logic)",
+  "External Services::Firebase\\nMessaging": "Firebase\\nMessaging",
+  "External Services::Sentry": "Sentry",
+  "External Services::Shared\\nPreferences": "Shared\\nPreferences",
+  "app.dart\\n(App Widget)": "app.dart\\n(App Widget)",
+  "main.dart\\n(Entry Point)": "main.dart\\n(Entry Point)",
+  "routes.dart\\n(Routing)": "routes.dart\\n(Routing)",
+  "Presentation Layer::BLoCs\\n(State Management)": "BLoCs\\n(State Management)",
+  "Presentation Layer::Screens\\n(Home, Login, Menu)": "Screens\\n(Home, Login, Menu)",
+  "Presentation Layer::UI Components": "UI Components",
+  "Core Layer": "Core Layer",
+  "Data Layer": "Data Layer",
+  "Domain Layer": "Domain Layer",
+  "External Services": "External Services",
+  "Presentation Layer": "Presentation Layer"
+ },
+ "notes": []
+}

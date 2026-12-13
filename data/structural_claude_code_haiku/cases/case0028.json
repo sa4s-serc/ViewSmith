@@ -1,0 +1,29 @@
+{
+ "view_context": "Repository Name: doitintl/banias; Concern: deployment, control_flow; Behavior: static; Granularity: high; Components Nature: technologies, containers; Connectors Nature: control_flow; Architecture Scope: part; Architectural Styles: event-driven; Nested Components?: y",
+ "reference_entities": {
+  "r1": "[laptop icons]",
+  "r2": "[mobile device icons]",
+  "r3": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend",
+  "r4": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend #2",
+  "r5": "Google Cloud Platform::[Kubernetes logo boundary]::Banias Frontend #3",
+  "r6": "Google Cloud Platform::Cloud Pub/Sub",
+  "r7": "Google Cloud Platform::Cloud Dataflow",
+  "r8": "Google Cloud Platform::BigQuery"
+ },
+ "generated_entities": {
+  "p1": "Event Sources\\n(Web/Mobile Apps)",
+  "p2": "Google Cloud Platform::Pub/Sub & Dataflow::Cloud Pub/Sub\\nMessage Broker",
+  "p3": "Google Cloud Platform::Pub/Sub & Dataflow::Dataflow Pipeline\\n(Java)",
+  "p4": "Google Cloud Platform::Stackdriver\\nMonitoring",
+  "p5": "Google Cloud Platform::Storage & Schema::BigQuery\\nError Tables",
+  "p6": "Google Cloud Platform::Storage & Schema::BigQuery\\nEvent Tables",
+  "p7": "Google Cloud Platform::Storage & Schema::Cloud Storage\\n(GCS Schemas)",
+  "p8": "Kubernetes Cluster (Frontend)::Configuration Manager\\n(viper)",
+  "p9": "Kubernetes Cluster (Frontend)::Event Receiver",
+  "p10": "Kubernetes Cluster (Frontend)::Event Validator",
+  "p11": "Kubernetes Cluster (Frontend)::Frontend\\nGo Service",
+  "p12": "Kubernetes Cluster (Frontend)::HTTP API\\n(/track, /metrics)",
+  "p13": "Kubernetes Cluster (Frontend)::Prometheus Exporter",
+  "p14": "Kubernetes Cluster (Frontend)::Pub/Sub Publisher\\n(GoPool/Goroutines)"
+ }
+}

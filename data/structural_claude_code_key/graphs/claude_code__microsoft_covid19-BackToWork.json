@@ -1,0 +1,115 @@
+{
+ "nodes": [
+  "Employee",
+  "Healthcare Bot (Web Chat)",
+  "Azure Functions",
+  "DbHelper",
+  "Azure SQL Database",
+  "NotificationHelper",
+  "SendGrid",
+  "QR Code Generator",
+  "Timer Trigger",
+  "Administrator"
+ ],
+ "entity_nodes": [
+  "Employee",
+  "Healthcare Bot (Web Chat)",
+  "Azure Functions",
+  "DbHelper",
+  "Azure SQL Database",
+  "NotificationHelper",
+  "SendGrid",
+  "QR Code Generator",
+  "Timer Trigger",
+  "Administrator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Administrator",
+   "Azure Functions"
+  ],
+  [
+   "Azure Functions",
+   "Administrator"
+  ],
+  [
+   "Azure Functions",
+   "DbHelper"
+  ],
+  [
+   "Azure Functions",
+   "Healthcare Bot (Web Chat)"
+  ],
+  [
+   "Azure Functions",
+   "NotificationHelper"
+  ],
+  [
+   "Azure SQL Database",
+   "DbHelper"
+  ],
+  [
+   "DbHelper",
+   "Azure Functions"
+  ],
+  [
+   "DbHelper",
+   "Azure SQL Database"
+  ],
+  [
+   "Employee",
+   "Healthcare Bot (Web Chat)"
+  ],
+  [
+   "Healthcare Bot (Web Chat)",
+   "Azure Functions"
+  ],
+  [
+   "Healthcare Bot (Web Chat)",
+   "Employee"
+  ],
+  [
+   "Healthcare Bot (Web Chat)",
+   "Healthcare Bot (Web Chat)"
+  ],
+  [
+   "NotificationHelper",
+   "Azure Functions"
+  ],
+  [
+   "NotificationHelper",
+   "QR Code Generator"
+  ],
+  [
+   "NotificationHelper",
+   "SendGrid"
+  ],
+  [
+   "QR Code Generator",
+   "NotificationHelper"
+  ],
+  [
+   "SendGrid",
+   "NotificationHelper"
+  ],
+  [
+   "Timer Trigger",
+   "Azure Functions"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Employee": "Employee",
+  "Healthcare Bot (Web Chat)": "Healthcare Bot (Web Chat)",
+  "Azure Functions": "Azure Functions",
+  "DbHelper": "DbHelper",
+  "Azure SQL Database": "Azure SQL Database",
+  "NotificationHelper": "NotificationHelper",
+  "SendGrid": "SendGrid",
+  "QR Code Generator": "QR Code Generator",
+  "Timer Trigger": "Timer Trigger",
+  "Administrator": "Administrator"
+ },
+ "notes": []
+}

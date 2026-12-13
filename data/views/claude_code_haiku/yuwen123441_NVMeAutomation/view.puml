@@ -1,0 +1,53 @@
+@startuml
+title NVMe SSD Automation Test Framework - Component Diagram
+
+package "Test Layer" {
+  component [Test Cases] as TestCases
+  component [Admin Tests] as AdminTests
+  component [IO Tests] as IOTests
+  
+  TestCases --> AdminTests : contains
+  TestCases --> IOTests : contains
+}
+
+package "Logic Abstraction Layer" {
+  component [NVMe Logic Layer\n(lib/logic/nvme/)] as LogicLayer
+  component [Admin Commands] as AdminLogic
+  component [IO Commands] as IOLogic
+  
+  LogicLayer --> AdminLogic : provides
+  LogicLayer --> IOLogic : provides
+}
+
+package "Driver & Data Layer" {
+  component [Python Driver Wrapper\n(lib/driver/nvme/nvme.py)] as DriverWrapper
+  component [Data Structures & DTOs\n(lib/driver/data_structures/)] as DataStructures
+  component [Buffer Management\n(lib/driver/utils/buffer.py)] as BufferMgmt
+  
+  DriverWrapper --> DataStructures : uses
+  DriverWrapper --> BufferMgmt : uses
+}
+
+package "Native Library Layer" {
+  component [Dynamic C Library\n(nvme-ioctl.c)] as DynamicLib
+  component [Build System\n(build.sh)] as BuildScript
+  
+  BuildScript --> DynamicLib : builds
+}
+
+package "System Layer" {
+  component [Linux Kernel\nNVMe Driver] as KernelDriver
+}
+
+' Cross-layer relationships
+TestCases --> LogicLayer : uses via nosetests
+AdminTests --> AdminLogic : executes
+IOTests --> IOLogic : executes
+
+LogicLayer --> DriverWrapper : depends on
+DriverWrapper --> DynamicLib : FFI via ctypes
+DynamicLib --> KernelDriver : ioctl interface
+BufferMgmt -.-> KernelDriver : memory buffers
+DataStructures -.-> DynamicLib : data transfer
+
+@enduml

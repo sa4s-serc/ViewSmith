@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Walking Controller",
+  "DCM Planner",
+  "State Estimator",
+  "WBC Solver",
+  "Safety Monitor",
+  "Joint Actuator",
+  "Robot"
+ ],
+ "entity_nodes": [
+  "Walking Controller",
+  "DCM Planner",
+  "State Estimator",
+  "WBC Solver",
+  "Safety Monitor",
+  "Joint Actuator",
+  "Robot"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "DCM Planner",
+   "DCM Planner"
+  ],
+  [
+   "DCM Planner",
+   "State Estimator"
+  ],
+  [
+   "DCM Planner",
+   "WBC Solver"
+  ],
+  [
+   "DCM Planner",
+   "Walking Controller"
+  ],
+  [
+   "Joint Actuator",
+   "Robot"
+  ],
+  [
+   "Robot",
+   "Robot"
+  ],
+  [
+   "Robot",
+   "State Estimator"
+  ],
+  [
+   "Safety Monitor",
+   "Safety Monitor"
+  ],
+  [
+   "Safety Monitor",
+   "WBC Solver"
+  ],
+  [
+   "State Estimator",
+   "DCM Planner"
+  ],
+  [
+   "State Estimator",
+   "Robot"
+  ],
+  [
+   "State Estimator",
+   "State Estimator"
+  ],
+  [
+   "State Estimator",
+   "WBC Solver"
+  ],
+  [
+   "WBC Solver",
+   "Joint Actuator"
+  ],
+  [
+   "WBC Solver",
+   "Safety Monitor"
+  ],
+  [
+   "WBC Solver",
+   "State Estimator"
+  ],
+  [
+   "WBC Solver",
+   "WBC Solver"
+  ],
+  [
+   "Walking Controller",
+   "DCM Planner"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Walking Controller": "Walking Controller",
+  "DCM Planner": "DCM Planner",
+  "State Estimator": "State Estimator",
+  "WBC Solver": "WBC Solver",
+  "Safety Monitor": "Safety Monitor",
+  "Joint Actuator": "Joint Actuator",
+  "Robot": "Robot"
+ },
+ "notes": []
+}

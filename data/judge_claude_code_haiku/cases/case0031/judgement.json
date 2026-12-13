@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are clearly named and grouped in labeled packages with labeled arrows, but the diagram is large and busy with long crossing connectors, making the core bot flow harder to read than the compact ground truth."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures user, Application Gateway, SSL certificate, and App Service hosting the bot. Missing the Bot Service channels (Skype, Teams, web chat), the AGW subnet/virtual network and DNS; adds many extra elements (API Management, Azure AD, AD Connect, on-premises Kerberos API, IIS) not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Uniform UML component/package notation throughout, but structurally it diverges from the ground truth: the simple user -> gateway -> App Service flow is embedded in a much broader hybrid identity/API architecture and the Bot Service/VNet grouping is not reflected."
+  }
+}

@@ -1,0 +1,101 @@
+@startuml
+title Geiger Counter IoT Sensor - Deployment Runtime Sequence
+
+participant "Geiger\nCounter\nModule" as GCM
+participant "ESP8266\n(WEMOS D1\nmini Pro)" as ESP
+participant "Wi-Fi\nNetwork" as WIFI
+participant "MQTT\nBroker" as MQTT
+participant "Node-RED" as NR
+participant "GMC.MAP\nPlatform" as GMCMAP
+
+== Initialization Phase ==
+ESP -> WIFI: Connect to Network
+activate WIFI
+WIFI -> ESP: Connection Established
+deactivate WIFI
+
+ESP -> MQTT: Connect to Broker\n(server, port, credentials)
+activate MQTT
+MQTT -> ESP: Connection Acknowledged
+deactivate MQTT
+
+ESP -> MQTT: Subscribe to Control Topic\n(LED command topic)
+activate MQTT
+MQTT -> ESP: Subscription Confirmed
+deactivate MQTT
+
+== Continuous Sensing & Publishing Loop ==
+loop Every Sensor Cycle
+    GCM -> ESP: Radiation Pulse Signal\n(Interrupt)
+    activate ESP
+    
+    note over ESP
+        Pulse counting via
+        interrupt handler
+    end note
+    
+    ESP -> ESP: Count Pulse
+    ESP -> ESP: Calculate CPM\n(Counts Per Minute)
+    
+    ESP -> MQTT: Publish CPM Data\n(cpm_topic: {CPM, timestamp})
+    activate MQTT
+    
+    MQTT -> NR: Forward CPM Message
+    activate NR
+    
+    note over NR
+        Process radiation data,
+        apply filtering/transformation
+    end note
+    
+    NR -> NR: Process & Transform Data
+    
+    NR -> GMCMAP: Send to Visualization\n(GPS location, CPM value)
+    activate GMCMAP
+    
+    note over GMCMAP
+        Update radiation map,
+        log sensor readings
+    end note
+    
+    GMCMAP -> GMCMAP: Update Map Display
+    GMCMAP -> GMCMAP: Store Telemetry Data
+    
+    deactivate GMCMAP
+    deactivate NR
+    deactivate MQTT
+    deactivate ESP
+end
+
+== Asynchronous Control Command Reception ==
+alt LED Control Command Received
+    MQTT -> MQTT: Command Arrives\n(control topic)
+    activate MQTT
+    
+    MQTT -> ESP: Forward Control Command\n(LED on/off)
+    activate ESP
+    
+    note over ESP
+        Handle received command
+        from subscription topic
+    end note
+    
+    ESP -> ESP: Parse Command
+    ESP -> ESP: Execute LED Control\n(Toggle LED state)
+    
+    deactivate ESP
+    deactivate MQTT
+end
+
+== Graceful Shutdown ==
+ESP -> MQTT: Disconnect & Unsubscribe
+activate MQTT
+MQTT -> ESP: Disconnection Acknowledged
+deactivate MQTT
+
+ESP -> WIFI: Disconnect from Network
+activate WIFI
+WIFI -> ESP: Disconnection Complete
+deactivate WIFI
+
+@enduml

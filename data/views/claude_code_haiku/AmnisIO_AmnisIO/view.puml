@@ -1,0 +1,26 @@
+@startuml AmnisIO_ComponentDiagram
+
+package "AmnisIO System" {
+    component "TypeScript\nApplication Code" as App
+    component "AmnisIO CLI\n(init, build, clean, deploy)" as CLI
+    component "Typewriter\n(TypeScript to C\nTranspiler)" as Transpiler
+    component "rivulet\n(C Stream Library\nfor Reactive Programming)" as Rivulet
+    component "gyrus\n(Board Abstraction Layer)" as Gyrus
+    component "Configuration\nManager" as ConfigMgr
+    component "PlatformIO\n(Build & Deployment)" as PlatformIO
+    component "Target Hardware\n(Arduino UNO)" as Hardware
+}
+
+App --|> CLI : provides source code
+CLI --|> ConfigMgr : reads configuration
+CLI --|> Transpiler : orchestrates transpilation
+CLI --|> PlatformIO : orchestrates build/deploy
+Transpiler --|> Rivulet : transpiles to C using
+Transpiler --|> Gyrus : transpiles with board abstractions
+ConfigMgr --|> Transpiler : provides target platform info
+ConfigMgr --|> Gyrus : provides board configuration
+PlatformIO --|> Rivulet : links stream library
+PlatformIO --|> Gyrus : links board abstraction
+PlatformIO --|> Hardware : deploys firmware to
+
+@enduml

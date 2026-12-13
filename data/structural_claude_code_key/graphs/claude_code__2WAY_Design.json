@@ -1,0 +1,144 @@
+{
+ "nodes": [
+  "Data Exchange Layer::Data Encryption/Decryption",
+  "Data Exchange Layer::Data Storage",
+  "Data Exchange Layer::Private Data Exchange Service",
+  "External Entities::Trusted Party A",
+  "External Entities::Trusted Party B",
+  "External Entities::Trusted Party N",
+  "Identifi Integration::Identifi Core",
+  "Identifi Integration::Identity Management",
+  "Privacy Layer::Differential Privacy Engine",
+  "Privacy Layer::Privacy Policy Enforcer",
+  "Trust Network Layer::Authentication Service",
+  "Trust Network Layer::Authorization Service",
+  "Trust Network Layer::Trust Manager",
+  "Data Exchange Layer",
+  "External Entities",
+  "Identifi Integration",
+  "Privacy Layer",
+  "Trust Network Layer"
+ ],
+ "entity_nodes": [
+  "Data Exchange Layer::Data Encryption/Decryption",
+  "Data Exchange Layer::Data Storage",
+  "Data Exchange Layer::Private Data Exchange Service",
+  "External Entities::Trusted Party A",
+  "External Entities::Trusted Party B",
+  "External Entities::Trusted Party N",
+  "Identifi Integration::Identifi Core",
+  "Identifi Integration::Identity Management",
+  "Privacy Layer::Differential Privacy Engine",
+  "Privacy Layer::Privacy Policy Enforcer",
+  "Trust Network Layer::Authentication Service",
+  "Trust Network Layer::Authorization Service",
+  "Trust Network Layer::Trust Manager"
+ ],
+ "grouping_nodes": [
+  "Data Exchange Layer",
+  "External Entities",
+  "Identifi Integration",
+  "Privacy Layer",
+  "Trust Network Layer"
+ ],
+ "edges": [
+  [
+   "Data Exchange Layer::Private Data Exchange Service",
+   "Data Exchange Layer::Data Encryption/Decryption"
+  ],
+  [
+   "Data Exchange Layer::Private Data Exchange Service",
+   "Data Exchange Layer::Data Storage"
+  ],
+  [
+   "Data Exchange Layer::Private Data Exchange Service",
+   "Privacy Layer::Privacy Policy Enforcer"
+  ],
+  [
+   "Data Exchange Layer::Private Data Exchange Service",
+   "Trust Network Layer::Trust Manager"
+  ],
+  [
+   "External Entities::Trusted Party A",
+   "Data Exchange Layer::Private Data Exchange Service"
+  ],
+  [
+   "External Entities::Trusted Party A",
+   "Trust Network Layer::Authentication Service"
+  ],
+  [
+   "External Entities::Trusted Party B",
+   "Data Exchange Layer::Private Data Exchange Service"
+  ],
+  [
+   "External Entities::Trusted Party B",
+   "Trust Network Layer::Authentication Service"
+  ],
+  [
+   "External Entities::Trusted Party N",
+   "Data Exchange Layer::Private Data Exchange Service"
+  ],
+  [
+   "External Entities::Trusted Party N",
+   "Trust Network Layer::Authentication Service"
+  ],
+  [
+   "Identifi Integration::Identifi Core",
+   "Identifi Integration::Identity Management"
+  ],
+  [
+   "Identifi Integration::Identity Management",
+   "Trust Network Layer::Trust Manager"
+  ],
+  [
+   "Privacy Layer::Differential Privacy Engine",
+   "Data Exchange Layer::Private Data Exchange Service"
+  ],
+  [
+   "Privacy Layer::Privacy Policy Enforcer",
+   "Privacy Layer::Differential Privacy Engine"
+  ],
+  [
+   "Trust Network Layer::Authentication Service",
+   "Trust Network Layer::Authorization Service"
+  ],
+  [
+   "Trust Network Layer::Authorization Service",
+   "Data Exchange Layer::Private Data Exchange Service"
+  ],
+  [
+   "Trust Network Layer::Trust Manager",
+   "Identifi Integration::Identity Management"
+  ],
+  [
+   "Trust Network Layer::Trust Manager",
+   "Trust Network Layer::Authentication Service"
+  ],
+  [
+   "Trust Network Layer::Trust Manager",
+   "Trust Network Layer::Authorization Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Data Exchange Layer::Data Encryption/Decryption": "Data Encryption/Decryption",
+  "Data Exchange Layer::Data Storage": "Data Storage",
+  "Data Exchange Layer::Private Data Exchange Service": "Private Data Exchange Service",
+  "External Entities::Trusted Party A": "Trusted Party A",
+  "External Entities::Trusted Party B": "Trusted Party B",
+  "External Entities::Trusted Party N": "Trusted Party N",
+  "Identifi Integration::Identifi Core": "Identifi Core",
+  "Identifi Integration::Identity Management": "Identity Management",
+  "Privacy Layer::Differential Privacy Engine": "Differential Privacy Engine",
+  "Privacy Layer::Privacy Policy Enforcer": "Privacy Policy Enforcer",
+  "Trust Network Layer::Authentication Service": "Authentication Service",
+  "Trust Network Layer::Authorization Service": "Authorization Service",
+  "Trust Network Layer::Trust Manager": "Trust Manager",
+  "Data Exchange Layer": "Data Exchange Layer",
+  "External Entities": "External Entities",
+  "Identifi Integration": "Identifi Integration",
+  "Privacy Layer": "Privacy Layer",
+  "Trust Network Layer": "Trust Network Layer"
+ },
+ "notes": []
+}

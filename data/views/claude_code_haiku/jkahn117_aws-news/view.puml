@@ -1,0 +1,122 @@
+@startuml
+actor User
+participant Frontend as "Next.js\nFrontend"
+participant RSS as "RSS\nFeed"
+participant IngestionLambda as "Ingestion\nLambda"
+participant S3 as "S3\nStorage"
+participant DynamoDB as "DynamoDB\nMetadata"
+participant EventBridge as "EventBridge\nBus"
+participant ImageLambda as "Image\nProcessing"
+participant AppSync as "AppSync\nGraphQL API"
+participant ElastiCache as "ElastiCache\nRedis"
+participant CloudFront as "CloudFront\nCDN"
+participant Pinpoint as "Pinpoint\nAnalytics"
+participant Firehose as "Kinesis\nFirehose"
+
+== Article Ingestion Workflow ==
+
+IngestionLambda -> RSS: Fetch RSS Feed
+activate RSS
+RSS --> IngestionLambda: RSS Content
+deactivate RSS
+
+IngestionLambda -> S3: Save Article Content
+activate S3
+S3 --> IngestionLambda: Content Stored
+deactivate S3
+
+IngestionLambda -> DynamoDB: Save Article Metadata
+activate DynamoDB
+DynamoDB --> IngestionLambda: Metadata Stored
+deactivate DynamoDB
+
+IngestionLambda -> EventBridge: Emit article_created Event
+activate EventBridge
+EventBridge --> ImageLambda: Trigger Image Processing
+deactivate EventBridge
+
+ImageLambda -> S3: Fetch Original Article Image
+activate S3
+S3 --> ImageLambda: Image Data
+deactivate S3
+
+ImageLambda -> S3: Store Processed Images\n(WebP/JPEG)
+activate S3
+S3 --> ImageLambda: Images Stored
+deactivate S3
+
+ImageLambda -> DynamoDB: Update Article with\nImage References
+activate DynamoDB
+DynamoDB --> ImageLambda: Metadata Updated
+deactivate DynamoDB
+
+== Content Retrieval Workflow ==
+
+User -> Frontend: Request Articles
+activate Frontend
+
+Frontend -> AppSync: Query Articles (GraphQL)
+activate AppSync
+
+AppSync -> ElastiCache: Check Cache
+activate ElastiCache
+
+alt Cache Hit
+  ElastiCache --> AppSync: Return Cached Articles
+else Cache Miss
+  deactivate ElastiCache
+  AppSync -> DynamoDB: Query Article Metadata
+  activate DynamoDB
+  DynamoDB --> AppSync: Article Data
+  deactivate DynamoDB
+
+  AppSync -> ElastiCache: Store Articles in Cache
+  activate ElastiCache
+  ElastiCache --> AppSync: Cached
+end
+
+deactivate ElastiCache
+
+AppSync --> Frontend: Article Data (JSON)
+deactivate AppSync
+
+Frontend -> CloudFront: Request Images via CDN
+activate CloudFront
+
+alt CloudFront Cache Hit
+  CloudFront --> Frontend: Cached Images
+else CloudFront Cache Miss
+  CloudFront -> S3: Fetch Images
+  activate S3
+  S3 --> CloudFront: Image Content
+  deactivate S3
+end
+
+deactivate CloudFront
+
+Frontend --> User: Display Articles with Images
+deactivate Frontend
+
+== Analytics Workflow ==
+
+User -> Frontend: User Interaction\n(click, view)
+activate Frontend
+
+Frontend -> Pinpoint: Send Interaction Event
+activate Pinpoint
+Pinpoint --> Frontend: Event Recorded
+deactivate Pinpoint
+
+Pinpoint -> Firehose: Stream Event Data
+activate Firehose
+Firehose --> Pinpoint: Data Received
+deactivate Firehose
+
+Firehose -> S3: Store Analytics Data
+activate S3
+S3 --> Firehose: Stored
+deactivate S3
+
+deactivate Frontend
+
+@enduml

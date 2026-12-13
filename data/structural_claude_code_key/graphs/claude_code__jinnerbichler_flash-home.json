@@ -1,0 +1,112 @@
+{
+ "nodes": [
+  "User",
+  "Home Assistant UI",
+  "MQTT Broker",
+  "Coffee Machine Client",
+  "Coffee Machine Flash Server",
+  "Provider Flash Server",
+  "MongoDB (Coffee)",
+  "MongoDB (Provider)",
+  "Private IOTA Testnet (IRI)"
+ ],
+ "entity_nodes": [
+  "User",
+  "Home Assistant UI",
+  "MQTT Broker",
+  "Coffee Machine Client",
+  "Coffee Machine Flash Server",
+  "Provider Flash Server",
+  "MongoDB (Coffee)",
+  "MongoDB (Provider)",
+  "Private IOTA Testnet (IRI)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Coffee Machine Client",
+   "Coffee Machine Client"
+  ],
+  [
+   "Coffee Machine Client",
+   "Coffee Machine Flash Server"
+  ],
+  [
+   "Coffee Machine Client",
+   "MQTT Broker"
+  ],
+  [
+   "Coffee Machine Flash Server",
+   "Coffee Machine Client"
+  ],
+  [
+   "Coffee Machine Flash Server",
+   "MongoDB (Coffee)"
+  ],
+  [
+   "Coffee Machine Flash Server",
+   "Private IOTA Testnet (IRI)"
+  ],
+  [
+   "Coffee Machine Flash Server",
+   "Provider Flash Server"
+  ],
+  [
+   "Home Assistant UI",
+   "MQTT Broker"
+  ],
+  [
+   "Home Assistant UI",
+   "User"
+  ],
+  [
+   "MQTT Broker",
+   "Coffee Machine Client"
+  ],
+  [
+   "MQTT Broker",
+   "Home Assistant UI"
+  ],
+  [
+   "MongoDB (Coffee)",
+   "Coffee Machine Flash Server"
+  ],
+  [
+   "MongoDB (Provider)",
+   "Provider Flash Server"
+  ],
+  [
+   "Private IOTA Testnet (IRI)",
+   "Coffee Machine Flash Server"
+  ],
+  [
+   "Provider Flash Server",
+   "Coffee Machine Flash Server"
+  ],
+  [
+   "Provider Flash Server",
+   "MongoDB (Provider)"
+  ],
+  [
+   "Provider Flash Server",
+   "Provider Flash Server"
+  ],
+  [
+   "User",
+   "Home Assistant UI"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Home Assistant UI": "Home Assistant UI",
+  "MQTT Broker": "MQTT Broker",
+  "Coffee Machine Client": "Coffee Machine Client",
+  "Coffee Machine Flash Server": "Coffee Machine Flash Server",
+  "Provider Flash Server": "Provider Flash Server",
+  "MongoDB (Coffee)": "MongoDB (Coffee)",
+  "MongoDB (Provider)": "MongoDB (Provider)",
+  "Private IOTA Testnet (IRI)": "Private IOTA Testnet (IRI)"
+ },
+ "notes": []
+}
