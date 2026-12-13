@@ -11,6 +11,7 @@ passes when the recomputed value, formatted like the printed one, equals it. The
   C.structural[s]    structural means, failed views as 0 (evaluation/graph_metrics/structural.py)
   C.misc             counts computed in reproduce.py (views produced, views scoring >= 4, clarity comments, sizes)
   C.av               ArchView on SLMs and SSIM (evaluation/archview_slm.py): failures, per_system, pairs
+  C.cc, C.cch               Claude Code (evaluation/claude_code.py): summary, judge_consistency, pairs
 """
 
 SYS = ['slm_k2', 'slm_qwen9b', 'slm_qwen4b', 'slm_ling', 'archview_claude35', 'archview_gpt4o', 'archview_deepseek']
@@ -510,6 +511,81 @@ add('conclusion.min_per_view', 'Sec. VIII', '4', lambda C: sum(V(C, s)['gpu_hour
 # Discussion rewritten 2026-12-09: cites the same-SLM gain, the dense spread and the better-of-two mean
 add('discussion.better_of', 'Sec. V', '3.09',
     lambda C: sum(max(Q(C, 'slm_k2', r), Q(C, 'archview_claude35', r)) for r in C.scores) / len(C.scores), f2)
+
+# Added 2026-12-11: numbers the check did not yet cover
+def _k2_largest7_hours():
+    """Wall-clock hours of ArchView's second K2 Horizon run, which processed the seven largest repositories."""
+    import json as _json, os as _os
+    f = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'data', 'telemetry', 'runs.jsonl')
+    rows = [_json.loads(l) for l in open(f, encoding='utf-8') if l.strip()]
+    parts = [r for r in rows if r['tag'] == 'k2-horizon-7b-bf16-nothink' and r['part'] == 'baseline']
+    assert len(parts) == 2, parts
+    return parts[1]['wall_s'] / 3600
+add('rq3.av_k2_largest7_hours', 'Sec. IV-C', '46', lambda C: _k2_largest7_hours(), i)
+# "a fifth to a seventh of its total": ViewSmith's total prompt tokens over ArchView's, same SLM
+add('rq3.av_prompt_total_ratio_min', 'Sec. IV-C', '5',
+    lambda C: min(A(C, b)['prompt_tokens_total'] / V(C, a)['prompt_tokens_total'] for a, b in PAIR.items()), i)
+add('rq3.av_prompt_total_ratio_max', 'Sec. IV-C', '7',
+    lambda C: max(A(C, b)['prompt_tokens_total'] / V(C, a)['prompt_tokens_total'] for a, b in PAIR.items()), i)
+add('threats.kappa_min', 'Sec. VII', '0.66', lambda C: min(C.consistency[c]['weighted_kappa'] for c in ('Clarity', 'Completeness', 'Consistency')), f2)
+add('threats.kappa_max', 'Sec. VII', '0.84', lambda C: max(C.consistency[c]['weighted_kappa'] for c in ('Clarity', 'Completeness', 'Consistency')), f2)
+add('rq1.configurations', 'Sec. IV-A', 'twelve', lambda C: len(SYS) + len(BASE) + 1, lambda x: {12: 'twelve'}.get(x, str(x)))
+
+# --- Claude Code (third judged batch, evaluation/claude_code.py) ---------------------------------------------------
+CC = lambda C: C.cc['summary']  # noqa: E731
+for c, trio in zip(CRIT, ((13, 67, 20), (9, 69, 22), (5, 69, 26))):
+    for j, (lab, v) in enumerate(zip(('P', 'Pa', 'F'), trio)):
+        add(f'table3.claude_code.{c}.{lab}', 'Table III', str(v),
+            lambda C, c=c, j=j: CC(C)[c.capitalize() + '_dist_P_Pa_F'][j], i)
+for m, v, fmt in (('node_coverage', '0.63', f2), ('gen_precision', '0.63', f2), ('edge_f1', '0.14', f2),
+                  ('boundary_accuracy', '0.97', f2), ('structural_similarity', '35.2', f1), ('ssim_failed0', '0.515', f3)):
+    add(f'table5.claude_code.{m}', 'Table V', v, lambda C, m=m: CC(C)[m], fmt)
+add('rq1.cc_quality', 'Sec. IV-A', '2.59', lambda C: CC(C)['llm_quality'], f2)
+add('rq1.cc_completeness_pass', 'Sec. IV-A', '9', lambda C: CC(C)['Completeness_dist_P_Pa_F'][0], i)
+add('rq1.cc_clarity_fail', 'Sec. IV-A', '20', lambda C: CC(C)['Clarity_dist_P_Pa_F'][2], i)
+add('rq1.cc_median_components', 'Sec. IV-A', '18', lambda C: CC(C)['median_components'], i)
+add('rq1.cc_coverage', 'Sec. IV-A', '0.63', lambda C: CC(C)['node_coverage'], f2)
+add('rq1.cc_precision', 'Sec. IV-A', '0.63', lambda C: CC(C)['gen_precision'], f2)
+add('rq1.cc_ssim', 'Sec. IV-A', '0.52', lambda C: CC(C)['ssim_failed0'], f2)
+add('rq1.cc_more_than_twice', 'Sec. IV-A', 'more than twice',
+    lambda C: CC(C)['median_components'] / max(C.misc['median_components'][s] for s in DENSE),
+    lambda x: 'more than twice' if x > 2 else f'{x:.2f}x')
+add('setup.cc_anchors', 'Sec. III', '30', lambda C: C.cc['judge_consistency']['anchors_new_vs_main']['n'], i)
+add('setup.cc_anchor_drift', 'Sec. III', '0.03', lambda C: abs(C.cc['judge_consistency']['anchors_new_vs_main']['mean_diff']), f2)
+
+# --- Claude Code with Claude Haiku 4.5 (fourth judged batch, same script) ------------------------------------------
+CCH = lambda C: C.cch['summary']  # noqa: E731
+for c, trio in zip(CRIT, ((28, 59, 13), (4, 67, 29), (5, 74, 21))):
+    for j, (lab, v) in enumerate(zip(('P', 'Pa', 'F'), trio)):
+        add(f'table3.claude_code_haiku.{c}.{lab}', 'Table III', str(v),
+            lambda C, c=c, j=j: CCH(C)[c.capitalize() + '_dist_P_Pa_F'][j], i)
+for m, v, fmt in (('node_coverage', '0.55', f2), ('gen_precision', '0.59', f2), ('edge_f1', '0.16', f2),
+                  ('boundary_accuracy', '0.93', f2), ('structural_similarity', '36.0', f1), ('ssim_failed0', '0.506', f3)):
+    add(f'table5.claude_code_haiku.{m}', 'Table V', v, lambda C, m=m: CCH(C)[m], fmt)
+
+# --- Motivation: pilot study of ArchView on SLMs, 10 random repositories (data/pilot_repos.json) --------------------
+def _pilot():
+    import collections, json, os
+    from evaluation.archview_slm import attempt_class
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+    repos = json.load(open(os.path.join(d, 'pilot_repos.json'), encoding='utf-8'))
+    out = {}
+    for s in BASE:
+        att, drawn = collections.Counter(), 0
+        for k in repos:
+            m = json.load(open(os.path.join(d, 'views', s, k, 'step0_meta.json'), encoding='utf-8'))
+            drawn += bool(m.get('success'))
+            att.update(attempt_class(a) for a in m.get('attempts', []))
+        out[s] = {'repos': len(repos), 'drawn': drawn, 'attempts': sum(att.values()), 'share': {c: 100 * v / sum(att.values()) for c, v in att.items()}}
+    return out
+
+
+P4 = lambda: _pilot()['base_qwen4b']  # noqa: E731  the pilot uses Qwen3.5 4B
+add('motiv.pilot_repos', 'Sec. II', '10', lambda C: P4()['repos'], i)
+add('motiv.pilot_views', 'Sec. II', 'None', lambda C: P4()['drawn'], lambda x: {0: 'None'}.get(x, str(x)))
+add('motiv.pilot_attempts', 'Sec. II', '30', lambda C: P4()['attempts'], i)
+add('motiv.pilot_import', 'Sec. II', '67', lambda C: P4()['share']['non-existent import'], i)
+add('motiv.pilot_syntax', 'Sec. II', '27', lambda C: P4()['share']['syntax error'], i)
 
 # where each number stands in the paper of 2026-12-04 (after the failure table became Fig. 2)
 TABLE = {'Table II': 'Fig. 3', 'Fig. 2': 'Fig. 3', 'Table III': 'Table II', 'Table IV': 'Fig. 2 (bar labels, shares)',

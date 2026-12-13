@@ -1,0 +1,488 @@
+{
+ "nodes": [
+  "Configuration & Registry::Model Factory",
+  "Configuration & Registry::Registry Manager",
+  "Configuration & Registry::YAML Config Files",
+  "Custom Operations & Losses::Custom Loss Functions",
+  "Custom Operations & Losses::FrozenBatchNorm2d",
+  "Custom Operations & Losses::ROIAlign",
+  "Custom Operations & Losses::ROIPool",
+  "Custom Operations & Losses::RROIAlign\\n(Rotated ROIAlign)",
+  "Data Processing Layer::Data Augmentation\\n(imgaug, torchvision)",
+  "Data Processing Layer::Data Loaders",
+  "Data Processing Layer::Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)",
+  "Data Processing Layer::LMDB Dataset Maker",
+  "Data Processing Layer::Preprocessing Pipeline",
+  "Deep Learning Frameworks::PyTorch Backend",
+  "Deep Learning Frameworks::TensorFlow Backend",
+  "RRPN",
+  "Main Entry Point::Training Scripts\\n(main.py, train_*.py)",
+  "Model Components & Infrastructure::Backbones\\n(Feature Extractors)",
+  "Model Components & Infrastructure::DocumentSR Model",
+  "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)",
+  "Model Components & Infrastructure::ROI Heads",
+  "Model Components & Infrastructure::RPN/RRPN",
+  "Post-Processing::Confidence Filtering",
+  "Post-Processing::Geometric Constraints",
+  "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)",
+  "Post-Processing::PSE Post-processing",
+  "Text Detection Models::AdvancedEAST",
+  "Text Detection Models::EAST",
+  "Text Detection Models::LSN",
+  "Text Detection Models::PSENet",
+  "Text Detection Models::PixelLink",
+  "Text Detection Models::TextSnake",
+  "Text Recognition Models::CAPSOCR",
+  "Text Recognition Models::CRNN",
+  "Text Recognition Models::DAN",
+  "Text Recognition Models::GRCNN",
+  "Text Recognition Models::HARN",
+  "Text Recognition Models::MORAN/MORAN_V2",
+  "Text Recognition Models::RARE",
+  "Text Recognition Models::SAR",
+  "Training & Evaluation Engine::Early Stopping",
+  "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)",
+  "Training & Evaluation Engine::Template Method Trainer",
+  "Training & Evaluation Engine::Training Loop Engine",
+  "Configuration & Registry",
+  "Custom Operations & Losses",
+  "Data Processing Layer",
+  "Deep Learning Frameworks",
+  "Main Entry Point",
+  "Model Components & Infrastructure",
+  "Post-Processing",
+  "Text Detection Models",
+  "Text Recognition Models",
+  "Training & Evaluation Engine"
+ ],
+ "entity_nodes": [
+  "Configuration & Registry::Model Factory",
+  "Configuration & Registry::Registry Manager",
+  "Configuration & Registry::YAML Config Files",
+  "Custom Operations & Losses::Custom Loss Functions",
+  "Custom Operations & Losses::FrozenBatchNorm2d",
+  "Custom Operations & Losses::ROIAlign",
+  "Custom Operations & Losses::ROIPool",
+  "Custom Operations & Losses::RROIAlign\\n(Rotated ROIAlign)",
+  "Data Processing Layer::Data Augmentation\\n(imgaug, torchvision)",
+  "Data Processing Layer::Data Loaders",
+  "Data Processing Layer::Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)",
+  "Data Processing Layer::LMDB Dataset Maker",
+  "Data Processing Layer::Preprocessing Pipeline",
+  "Deep Learning Frameworks::PyTorch Backend",
+  "Deep Learning Frameworks::TensorFlow Backend",
+  "RRPN",
+  "Main Entry Point::Training Scripts\\n(main.py, train_*.py)",
+  "Model Components & Infrastructure::Backbones\\n(Feature Extractors)",
+  "Model Components & Infrastructure::DocumentSR Model",
+  "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)",
+  "Model Components & Infrastructure::ROI Heads",
+  "Model Components & Infrastructure::RPN/RRPN",
+  "Post-Processing::Confidence Filtering",
+  "Post-Processing::Geometric Constraints",
+  "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)",
+  "Post-Processing::PSE Post-processing",
+  "Text Detection Models::AdvancedEAST",
+  "Text Detection Models::EAST",
+  "Text Detection Models::LSN",
+  "Text Detection Models::PSENet",
+  "Text Detection Models::PixelLink",
+  "Text Detection Models::TextSnake",
+  "Text Recognition Models::CAPSOCR",
+  "Text Recognition Models::CRNN",
+  "Text Recognition Models::DAN",
+  "Text Recognition Models::GRCNN",
+  "Text Recognition Models::HARN",
+  "Text Recognition Models::MORAN/MORAN_V2",
+  "Text Recognition Models::RARE",
+  "Text Recognition Models::SAR",
+  "Training & Evaluation Engine::Early Stopping",
+  "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)",
+  "Training & Evaluation Engine::Template Method Trainer",
+  "Training & Evaluation Engine::Training Loop Engine"
+ ],
+ "grouping_nodes": [
+  "Configuration & Registry",
+  "Custom Operations & Losses",
+  "Data Processing Layer",
+  "Deep Learning Frameworks",
+  "Main Entry Point",
+  "Model Components & Infrastructure",
+  "Post-Processing",
+  "Text Detection Models",
+  "Text Recognition Models",
+  "Training & Evaluation Engine"
+ ],
+ "edges": [
+  [
+   "Configuration & Registry::Model Factory",
+   "Model Components & Infrastructure::DocumentSR Model"
+  ],
+  [
+   "Configuration & Registry::Model Factory",
+   "Text Detection Models::EAST"
+  ],
+  [
+   "Configuration & Registry::Model Factory",
+   "Text Recognition Models::CRNN"
+  ],
+  [
+   "Configuration & Registry::Registry Manager",
+   "Configuration & Registry::Model Factory"
+  ],
+  [
+   "Configuration & Registry::YAML Config Files",
+   "Configuration & Registry::Registry Manager"
+  ],
+  [
+   "Configuration & Registry::YAML Config Files",
+   "Training & Evaluation Engine::Training Loop Engine"
+  ],
+  [
+   "Custom Operations & Losses::FrozenBatchNorm2d",
+   "Deep Learning Frameworks::PyTorch Backend"
+  ],
+  [
+   "Custom Operations & Losses::ROIAlign",
+   "Deep Learning Frameworks::PyTorch Backend"
+  ],
+  [
+   "Custom Operations & Losses::ROIPool",
+   "Deep Learning Frameworks::PyTorch Backend"
+  ],
+  [
+   "Custom Operations & Losses::RROIAlign\\n(Rotated ROIAlign)",
+   "Deep Learning Frameworks::PyTorch Backend"
+  ],
+  [
+   "Data Processing Layer::Data Augmentation\\n(imgaug, torchvision)",
+   "Data Processing Layer::Preprocessing Pipeline"
+  ],
+  [
+   "Data Processing Layer::Data Loaders",
+   "Data Processing Layer::Data Augmentation\\n(imgaug, torchvision)"
+  ],
+  [
+   "Data Processing Layer::Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)",
+   "Data Processing Layer::Data Loaders"
+  ],
+  [
+   "Data Processing Layer::LMDB Dataset Maker",
+   "Data Processing Layer::Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)"
+  ],
+  [
+   "Data Processing Layer::Preprocessing Pipeline",
+   "Training & Evaluation Engine::Training Loop Engine"
+  ],
+  [
+   "Main Entry Point::Training Scripts\\n(main.py, train_*.py)",
+   "Training & Evaluation Engine::Template Method Trainer"
+  ],
+  [
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)",
+   "Custom Operations & Losses::Custom Loss Functions"
+  ],
+  [
+   "Model Components & Infrastructure::DocumentSR Model",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Model Components & Infrastructure::ROI Heads",
+   "Custom Operations & Losses::Custom Loss Functions"
+  ],
+  [
+   "Post-Processing::Confidence Filtering",
+   "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)"
+  ],
+  [
+   "Post-Processing::Geometric Constraints",
+   "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)"
+  ],
+  [
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)",
+   "Post-Processing::Confidence Filtering"
+  ],
+  [
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)",
+   "Post-Processing::Geometric Constraints"
+  ],
+  [
+   "Post-Processing::PSE Post-processing",
+   "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)"
+  ],
+  [
+   "Text Detection Models::AdvancedEAST",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::AdvancedEAST",
+   "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)"
+  ],
+  [
+   "Text Detection Models::AdvancedEAST",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::AdvancedEAST",
+   "RRPN"
+  ],
+  [
+   "Text Detection Models::EAST",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::EAST",
+   "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)"
+  ],
+  [
+   "Text Detection Models::EAST",
+   "Model Components & Infrastructure::RPN/RRPN"
+  ],
+  [
+   "Text Detection Models::EAST",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::LSN",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::LSN",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::PSENet",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::PSENet",
+   "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)"
+  ],
+  [
+   "Text Detection Models::PSENet",
+   "Model Components & Infrastructure::RPN/RRPN"
+  ],
+  [
+   "Text Detection Models::PSENet",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::PSENet",
+   "Post-Processing::PSE Post-processing"
+  ],
+  [
+   "Text Detection Models::PixelLink",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::PixelLink",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::TextSnake",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Detection Models::TextSnake",
+   "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)"
+  ],
+  [
+   "Text Detection Models::TextSnake",
+   "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)"
+  ],
+  [
+   "Text Detection Models::TextSnake",
+   "RRPN"
+  ],
+  [
+   "Text Recognition Models::CAPSOCR",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::CRNN",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::CRNN",
+   "Model Components & Infrastructure::ROI Heads"
+  ],
+  [
+   "Text Recognition Models::DAN",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::DAN",
+   "Model Components & Infrastructure::ROI Heads"
+  ],
+  [
+   "Text Recognition Models::GRCNN",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::GRCNN",
+   "Model Components & Infrastructure::ROI Heads"
+  ],
+  [
+   "Text Recognition Models::HARN",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::HARN",
+   "Model Components & Infrastructure::ROI Heads"
+  ],
+  [
+   "Text Recognition Models::MORAN/MORAN_V2",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::RARE",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Text Recognition Models::SAR",
+   "Model Components & Infrastructure::Backbones\\n(Feature Extractors)"
+  ],
+  [
+   "Training & Evaluation Engine::Early Stopping",
+   "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)"
+  ],
+  [
+   "Training & Evaluation Engine::Template Method Trainer",
+   "Training & Evaluation Engine::Training Loop Engine"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Deep Learning Frameworks::PyTorch Backend"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Deep Learning Frameworks::TensorFlow Backend"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Model Components & Infrastructure::DocumentSR Model"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::AdvancedEAST"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::EAST"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::LSN"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::PSENet"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::PixelLink"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Detection Models::TextSnake"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::CAPSOCR"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::CRNN"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::DAN"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::GRCNN"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::HARN"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::MORAN/MORAN_V2"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::RARE"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Text Recognition Models::SAR"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Training & Evaluation Engine::Early Stopping"
+  ],
+  [
+   "Training & Evaluation Engine::Training Loop Engine",
+   "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Configuration & Registry::Model Factory": "Model Factory",
+  "Configuration & Registry::Registry Manager": "Registry Manager",
+  "Configuration & Registry::YAML Config Files": "YAML Config Files",
+  "Custom Operations & Losses::Custom Loss Functions": "Custom Loss Functions",
+  "Custom Operations & Losses::FrozenBatchNorm2d": "FrozenBatchNorm2d",
+  "Custom Operations & Losses::ROIAlign": "ROIAlign",
+  "Custom Operations & Losses::ROIPool": "ROIPool",
+  "Custom Operations & Losses::RROIAlign\\n(Rotated ROIAlign)": "RROIAlign\\n(Rotated ROIAlign)",
+  "Data Processing Layer::Data Augmentation\\n(imgaug, torchvision)": "Data Augmentation\\n(imgaug, torchvision)",
+  "Data Processing Layer::Data Loaders": "Data Loaders",
+  "Data Processing Layer::Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)": "Dataset Definitions\\n(ICDAR, CTW1500, TotalText, ArT, LSVT, SynthText, VOC, COCO)",
+  "Data Processing Layer::LMDB Dataset Maker": "LMDB Dataset Maker",
+  "Data Processing Layer::Preprocessing Pipeline": "Preprocessing Pipeline",
+  "Deep Learning Frameworks::PyTorch Backend": "PyTorch Backend",
+  "Deep Learning Frameworks::TensorFlow Backend": "TensorFlow Backend",
+  "RRPN": "RRPN",
+  "Main Entry Point::Training Scripts\\n(main.py, train_*.py)": "Training Scripts\\n(main.py, train_*.py)",
+  "Model Components & Infrastructure::Backbones\\n(Feature Extractors)": "Backbones\\n(Feature Extractors)",
+  "Model Components & Infrastructure::DocumentSR Model": "DocumentSR Model",
+  "Model Components & Infrastructure::Feature Pyramid\\nNetworks (FPN)": "Feature Pyramid\\nNetworks (FPN)",
+  "Model Components & Infrastructure::ROI Heads": "ROI Heads",
+  "Model Components & Infrastructure::RPN/RRPN": "RPN/RRPN",
+  "Post-Processing::Confidence Filtering": "Confidence Filtering",
+  "Post-Processing::Geometric Constraints": "Geometric Constraints",
+  "Post-Processing::NMS Module\\n(CPU/CUDA Optimized)": "NMS Module\\n(CPU/CUDA Optimized)",
+  "Post-Processing::PSE Post-processing": "PSE Post-processing",
+  "Text Detection Models::AdvancedEAST": "AdvancedEAST",
+  "Text Detection Models::EAST": "EAST",
+  "Text Detection Models::LSN": "LSN",
+  "Text Detection Models::PSENet": "PSENet",
+  "Text Detection Models::PixelLink": "PixelLink",
+  "Text Detection Models::TextSnake": "TextSnake",
+  "Text Recognition Models::CAPSOCR": "CAPSOCR",
+  "Text Recognition Models::CRNN": "CRNN",
+  "Text Recognition Models::DAN": "DAN",
+  "Text Recognition Models::GRCNN": "GRCNN",
+  "Text Recognition Models::HARN": "HARN",
+  "Text Recognition Models::MORAN/MORAN_V2": "MORAN/MORAN_V2",
+  "Text Recognition Models::RARE": "RARE",
+  "Text Recognition Models::SAR": "SAR",
+  "Training & Evaluation Engine::Early Stopping": "Early Stopping",
+  "Training & Evaluation Engine::Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)": "Evaluation Metrics\\n(Precision, Recall, F-measure,\\nLevenshtein, IoU)",
+  "Training & Evaluation Engine::Template Method Trainer": "Template Method Trainer",
+  "Training & Evaluation Engine::Training Loop Engine": "Training Loop Engine",
+  "Configuration & Registry": "Configuration & Registry",
+  "Custom Operations & Losses": "Custom Operations & Losses",
+  "Data Processing Layer": "Data Processing Layer",
+  "Deep Learning Frameworks": "Deep Learning Frameworks",
+  "Main Entry Point": "Main Entry Point",
+  "Model Components & Infrastructure": "Model Components & Infrastructure",
+  "Post-Processing": "Post-Processing",
+  "Text Detection Models": "Text Detection Models",
+  "Text Recognition Models": "Text Recognition Models",
+  "Training & Evaluation Engine": "Training & Evaluation Engine"
+ },
+ "notes": []
+}

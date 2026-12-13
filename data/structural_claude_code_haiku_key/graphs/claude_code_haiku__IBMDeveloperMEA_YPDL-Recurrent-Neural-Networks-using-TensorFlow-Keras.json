@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  "User",
+  "Notebook",
+  "DatasetReader",
+  "KerasAPI",
+  "Model",
+  "TrainingEngine",
+  "Evaluator"
+ ],
+ "entity_nodes": [
+  "User",
+  "Notebook",
+  "DatasetReader",
+  "KerasAPI",
+  "Model",
+  "TrainingEngine",
+  "Evaluator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "DatasetReader",
+   "DatasetReader"
+  ],
+  [
+   "DatasetReader",
+   "Notebook"
+  ],
+  [
+   "Evaluator",
+   "Evaluator"
+  ],
+  [
+   "Evaluator",
+   "Model"
+  ],
+  [
+   "Evaluator",
+   "Notebook"
+  ],
+  [
+   "KerasAPI",
+   "Model"
+  ],
+  [
+   "KerasAPI",
+   "Notebook"
+  ],
+  [
+   "Model",
+   "Evaluator"
+  ],
+  [
+   "Model",
+   "KerasAPI"
+  ],
+  [
+   "Model",
+   "Model"
+  ],
+  [
+   "Model",
+   "TrainingEngine"
+  ],
+  [
+   "Notebook",
+   "DatasetReader"
+  ],
+  [
+   "Notebook",
+   "Evaluator"
+  ],
+  [
+   "Notebook",
+   "KerasAPI"
+  ],
+  [
+   "Notebook",
+   "Notebook"
+  ],
+  [
+   "Notebook",
+   "TrainingEngine"
+  ],
+  [
+   "Notebook",
+   "User"
+  ],
+  [
+   "TrainingEngine",
+   "Model"
+  ],
+  [
+   "TrainingEngine",
+   "Notebook"
+  ],
+  [
+   "TrainingEngine",
+   "TrainingEngine"
+  ],
+  [
+   "User",
+   "Notebook"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Notebook": "Notebook",
+  "DatasetReader": "DatasetReader",
+  "KerasAPI": "KerasAPI",
+  "Model": "Model",
+  "TrainingEngine": "TrainingEngine",
+  "Evaluator": "Evaluator"
+ },
+ "notes": []
+}

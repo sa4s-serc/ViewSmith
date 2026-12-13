@@ -1,0 +1,89 @@
+@startuml Visual Fiha Architecture
+
+package "VS Code Extension Core" {
+  component [VFExtension] as VFExt
+  component [WebServer] as WebServer
+  component [Redux Store] as Store
+}
+
+package "Display & Rendering Engine" {
+  component [DisplayWorker] as DisplayWorker
+  component [Layer Manager] as LayerMgr
+  component [Canvas2DLayer] as Canvas2D
+  component [ThreeJSLayer] as ThreeJS
+}
+
+package "Script Execution & State" {
+  component [ScriptRunner] as ScriptRunner
+  component [Scriptable] as Scriptable
+}
+
+package "User Interface - Webviews" {
+  component [AudioView] as AudioView
+  component [ControlView] as ControlView
+  component [DisplaysView] as DisplaysView
+  component [TimelineView] as TimelineView
+}
+
+package "Input Capture" {
+  component [Capture] as Capture
+}
+
+package "Communication & Commands" {
+  component [Com Module] as Com
+  component [Commands] as Commands
+}
+
+package "External Systems" {
+  component [VS Code API] as VSCodeAPI
+  component [Display Output] as DisplayOutput
+  component [Audio Input] as AudioInput
+  component [MIDI Input] as MIDIInput
+}
+
+' Core Extension Orchestration
+VFExt --> WebServer : manages
+VFExt --> Store : manages state
+VFExt --> AudioView : manages
+VFExt --> ControlView : manages
+VFExt --> DisplaysView : manages
+VFExt --> TimelineView : manages
+VFExt --> Capture : manages
+VFExt --> Commands : registers
+VFExt --> VSCodeAPI : uses
+
+' WebServer Connections
+WebServer --> DisplayWorker : communicates via sockets
+WebServer --> Com : uses for messaging
+WebServer --> DisplayOutput : serves to
+
+' DisplayWorker & Rendering
+DisplayWorker --> LayerMgr : uses for rendering
+DisplayWorker --> ScriptRunner : executes code
+
+' Layer System
+LayerMgr --> Canvas2D : instantiates
+LayerMgr --> ThreeJS : instantiates
+
+' Script Execution
+ScriptRunner --> Scriptable : manages contexts
+Scriptable --> Store : accesses & updates state
+
+' Input Capture
+Capture --> AudioInput : listens
+Capture --> MIDIInput : listens
+
+' Webview State Management
+AudioView --> Store : reads/updates
+ControlView --> Store : reads/updates
+DisplaysView --> Store : reads/updates
+TimelineView --> Store : reads/updates
+
+' Communication Broadcasting
+Com -.-> WebServer : broadcasts state
+Com -.-> VFExt : publishes events
+
+' Commands Integration
+Commands --> VSCodeAPI : registers with
+
+@enduml

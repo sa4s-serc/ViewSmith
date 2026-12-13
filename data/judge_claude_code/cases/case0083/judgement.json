@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The diagram is extremely large, with dozens of small components, many long crossing solid and dashed edges, and tiny text, so it is hard to read. Packages and stereotypes help organisation, but the overall layout is cluttered and not understandable at a glance."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "The ground truth shows the AtlasNiFiFlowLineage reporting task and Provenance Repository in NiFi, plus an Atlas Server Emulator with API v2, Notification, embedded Kafka ATLAS_HOOK, NiFi Flow Structure and NiFi Data Lineage. Only Provenance Repository (and a generic Kafka bundle) appears in the generated diagram. The reporting task, Atlas emulator, API v2, notification path, ATLAS_HOOK topic and lineage outputs are all missing, and a large amount of unrelated NiFi/Orchsym internals is added."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Stereotype colours and UML notation are used uniformly. Structurally and semantically, though, the diagram is a full NiFi/Orchsym platform decomposition that does not align with the ground truth's simple NiFi-to-Atlas-emulator lineage flow."
+  }
+}

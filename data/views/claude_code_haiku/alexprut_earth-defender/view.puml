@@ -1,0 +1,86 @@
+@startuml Earth_Defender_Connectivity
+
+package "Client Layer" {
+  component "Game Engine" as GameEngine
+  component "GameClient\n(WebSocket)" as GameClient
+  component "GameDOMHandler" as DOMHandler
+  component "GameElements\nFactory" as ElementsFactory
+  component "TextureLoader\n(Singleton)" as TextureLoader
+  component "Light Manager" as Light
+  component "Scene Objects\n(Earth, Sun, Moon,\nShip, Bullet, Meteorite)" as SceneObjects
+}
+
+package "Network Communication" {
+  interface "WebSocket Protocol" as WSProtocol
+}
+
+package "Server Layer" {
+  component "earth_defender_app" as App
+  component "earth_defender_sup\n(Supervisor)" as Supervisor
+  
+  package "Connection Handling" {
+    component "websocket_handler" as WSHandler
+  }
+  
+  package "Game Logic" {
+    component "room" as Room
+    component "player" as Player
+    component "local_rooms_state" as RoomsState
+  }
+  
+  package "Infrastructure & Utilities" {
+    component "slave_handler" as SlaveHandler
+    component "monitor_mesh" as Monitor
+    component "utils" as Utils
+  }
+}
+
+package "Distributed System" {
+  interface "Erlang Cluster Mesh" as ErlangCluster
+}
+
+' Client-side internal connectivity
+GameEngine --> GameClient : sends input
+GameEngine --> DOMHandler : updates UI
+GameEngine --> ElementsFactory : creates objects
+GameEngine --> TextureLoader : loads textures
+GameEngine --> Light : configures lighting
+GameEngine --> SceneObjects : renders
+ElementsFactory --> SceneObjects : instantiates
+TextureLoader --> SceneObjects : applies textures
+Light --> SceneObjects : applies lights
+
+' Client to Network
+GameClient --> WSProtocol : transmits\ngame state
+
+' Network to Server
+WSProtocol --> WSHandler : receives\ngame state
+
+' Server initialization
+App --> Supervisor : starts
+
+' Supervisor manages server processes
+Supervisor --> WSHandler : manages
+Supervisor --> Room : manages
+Supervisor --> Player : manages
+Supervisor --> SlaveHandler : manages
+Supervisor --> Monitor : manages
+
+' Server game logic connectivity
+WSHandler --> Player : handles\nconnections
+WSHandler --> Room : updates game
+Room --> Player : coordinates
+Room --> RoomsState : persists state
+Room --> Utils : utilities
+Player --> RoomsState : updates player
+Player --> Utils : utilities
+
+' Server infrastructure connectivity
+SlaveHandler --> Monitor : replicates
+Monitor --> ErlangCluster : monitors
+Supervisor --> ErlangCluster : cluster\nmembership
+
+' Bidirectional game state sync
+GameClient -.-> WSHandler : sync state
+
+@enduml

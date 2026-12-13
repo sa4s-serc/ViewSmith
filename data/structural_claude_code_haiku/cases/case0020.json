@@ -1,0 +1,27 @@
+{
+ "view_context": "Repository Name: marmarek/qubes-app-u2f; Concern: security; Behavior: static; Granularity: medium; Components Nature: sub-systems, clients, data; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "sys-usb::CTAP HID token (CTAP authenticator)",
+  "r2": "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "r3": "sys-usb::backend",
+  "r4": "work::frontend (HID emulation)",
+  "r5": "work::Browser (CTAP client)",
+  "r6": "personal::frontend (HID emulation)",
+  "r7": "personal::Browser (CTAP client)",
+  "r8": "qrexec policy enforcement in dom0"
+ },
+ "generated_entities": {
+  "p1": "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler",
+  "p2": "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler",
+  "p3": "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+  "p4": "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+  "p5": "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+  "p6": "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent",
+  "p7": "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer",
+  "p8": "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport",
+  "p9": "Frontend VM\\n(Browser Domain)::Web Browser",
+  "p10": "Physical CTAP\\nAuthenticator Token",
+  "p11": "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine",
+  "p12": "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService"
+ }
+}

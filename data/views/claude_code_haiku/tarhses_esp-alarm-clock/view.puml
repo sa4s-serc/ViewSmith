@@ -1,0 +1,145 @@
+@startuml ESP32_Alarm_Clock_ControlFlow
+title ESP32 Alarm Clock - Control Flow Sequence Diagram
+
+participant Main
+participant Storage
+participant Network
+participant Potentiometer
+participant Alarm
+participant Display
+participant Sound
+
+Main -> Storage: Initialize SD card & NVS
+activate Storage
+Storage -> Storage: Mount SD card
+Storage -> Storage: Load config.json
+Storage --> Main: Initialization complete
+deactivate Storage
+
+Main -> Network: Initialize WiFi module
+activate Network
+Network -> Network: Connect to WiFi
+Network -> Network: Acquire IP address
+Network -> Network: Perform SNTP time sync
+Network --> Main: Time synchronized
+deactivate Network
+
+Main -> Potentiometer: Initialize potentiometer
+activate Potentiometer
+Potentiometer -> Storage: Read calibration data from NVS
+activate Storage
+Storage --> Potentiometer: Return calibration data
+deactivate Storage
+Potentiometer --> Main: Initialization complete
+deactivate Potentiometer
+
+Main -> Alarm: Initialize alarm module
+activate Alarm
+Alarm --> Main: Ready
+deactivate Alarm
+
+Main -> Display: Initialize E-Paper display
+activate Display
+Display -> Display: Render initial screen
+Display --> Main: Display ready
+deactivate Display
+
+Main -> Main: Create FreeRTOS tasks
+
+par Potentiometer Task Loop
+	loop Continuous Read
+		Potentiometer -> Potentiometer: Read potentiometer values
+		Potentiometer -> Potentiometer: Apply calibration
+		Potentiometer -> Alarm: Send alarm time (hours, minutes)
+		activate Alarm
+		Alarm -> Alarm: Store alarm time
+		Alarm -> Display: Queue alarm time update
+		activate Display
+		Display -> Display: Render alarm time
+		deactivate Display
+		deactivate Alarm
+	end
+end
+
+par Alarm Checking Task Loop
+	loop Periodic Check
+		Alarm -> Alarm: Get current time from system
+		Alarm -> Alarm: Compare with stored alarm time
+		alt Alarm time reached
+			Alarm -> Alarm: Check if alarm is enabled
+			alt Alarm enabled
+				Alarm -> Display: Queue alarm status (triggered)
+				activate Display
+				Display -> Display: Render alarm icon
+				deactivate Display
+				
+				Alarm -> Sound: Trigger alarm sound
+				activate Sound
+				Sound -> Storage: Get list of audio files
+				activate Storage
+				Storage --> Sound: Return audio file list
+				deactivate Storage
+				Sound -> Sound: Select random audio file
+				Sound -> Sound: Play audio via I2S
+				Sound --> Alarm: Playing
+				deactivate Sound
+			end
+		else Alarm not reached
+			Alarm -> Display: Queue alarm status (waiting)
+			activate Display
+			Display -> Display: Render clock
+			deactivate Display
+		end
+	end
+end
+
+par Button Handler Task
+	loop Interrupt-Driven
+		Alarm -> Alarm: Wait for button press interrupt
+		alt Button pressed
+			Alarm -> Alarm: Determine action (snooze/stop)
+			alt Snooze action
+				Alarm -> Alarm: Increment alarm time by snooze period
+				Alarm -> Sound: Stop current sound
+				activate Sound
+				Sound -> Sound: Halt audio playback
+				deactivate Sound
+				Alarm -> Display: Queue status update
+				activate Display
+				Display -> Display: Render updated alarm time
+				deactivate Display
+			else Stop action
+				Alarm -> Alarm: Deactivate alarm
+				Alarm -> Sound: Stop sound
+				activate Sound
+				Sound -> Sound: Halt audio playback
+				deactivate Sound
+				Alarm -> Display: Queue status update (alarm off)
+				activate Display
+				Display -> Display: Clear alarm indicator
+				deactivate Display
+			end
+		end
+	end
+end
+
+par Network Sync Task
+	loop Periodic Sync
+		Network -> Network: Check if sync interval elapsed
+		Network -> Network: Perform SNTP time sync
+		Network -> Alarm: Update system time
+		activate Alarm
+		Alarm --> Network: Acknowledged
+		deactivate Alarm
+	end
+end
+
+par Display Update Task
+	loop Continuous Update
+		Display -> Display: Get current time
+		Display -> Display: Get alarm status
+		Display -> Display: Render all information
+	end
+end
+
+@enduml

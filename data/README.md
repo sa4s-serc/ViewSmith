@@ -19,6 +19,7 @@ in `structural_key/key.json`; in the run folders of ArchView on SLMs, the GPU se
 | `archview_gpt4o` | ArchView with GPT-4o (views released by ArchView) |
 | `archview_deepseek` | ArchView with DeepSeek V2.5 (views released by ArchView) |
 | `base_k2`, `base_qwen9b`, `base_qwen4b`, `base_ling` | ArchView run with the same four SLMs (`baselines/archview_step0.py`) |
+| `claude_code` | Claude Code with Claude 3.5 Sonnet, the general-purpose agent of ArchView's study (views released with that study) |
 
 ## sample.csv, sample_design.json, specs/
 
@@ -80,6 +81,22 @@ lists the three views that do not exist and were therefore not judged. The judge
 The same rubric and judges, in a separate blind batch of the 17 views drawn by ArchView on SLMs (16 K2 Horizon, 1 Ling
 3.0 Tiny) plus one repeat. Same layout as `judge/` and `judge_key/`; `missing.json` lists the 383 runs that drew no
 view.
+
+## judge_claude_code/, judge_claude_code_key/, structural_claude_code/, structural_claude_code_key/, ssim/ssim_claude_code.json
+
+Claude Code, added after the main experiment. `views/claude_code/<key>/` holds its 99 views: `view.png` is the image
+released with ArchView's study, and `view.puml` its PlantUML source, read from the `plantuml` text chunk that PlantUML
+writes into every PNG (the study kept no `.puml` files); only the first `@startuml ... @enduml` block is kept, without
+PlantUML's version footer. `oracle-quickstart_oci-confluent` has no view and scores 0 on every measure.
+
+- `judge_claude_code/`: a third blind batch with the same rubric, judges and slices of 15: the 99 views, 10 repeats,
+  and 30 anchors, views of the main batch judged again (one per repository, drawn at random; `judge_claude_code_key/
+  anchors.json` names the main case of each). The anchors measure the drift between the batches.
+- `structural_claude_code/`: blind alignment cases and answers, same brief; the graphs of the views are in
+  `structural_claude_code_key/graphs/`, the reference graphs are those of `structural_key/graphs/`.
+- `ssim/ssim_claude_code.json`: SSIM against the reference images, as for every system.
+
+`evaluation/claude_code.py` scores all three (`results/claude_code.json`).
 
 ## structural/, structural_key/
 

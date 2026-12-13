@@ -1,0 +1,81 @@
+@startuml OpiumProtocol_v2_SequenceDiagram
+
+participant "Trader" as Trader
+participant "Core" as Core
+participant "Registry" as Registry
+participant "SyntheticAggregator" as SyntheticAggregator
+participant "OpiumProxyFactory" as OpiumProxyFactory
+participant "TokenSpender" as TokenSpender
+participant "OracleAggregator" as OracleAggregator
+
+autonumber
+
+== Derivative Position Creation Flow ==
+
+Trader ->> Core: createPosition(derivative, marginAmount)
+activate Core
+
+Core ->> Registry: getProtocolConfiguration()
+activate Registry
+Registry -->> Core: protocolConfig
+deactivate Registry
+
+Core ->> SyntheticAggregator: getMarginRequirements(derivative)
+activate SyntheticAggregator
+SyntheticAggregator -->> Core: marginRequired
+deactivate SyntheticAggregator
+
+alt marginAmount >= marginRequired
+  Core ->> OpiumProxyFactory: createPositionTokens(derivative)
+  activate OpiumProxyFactory
+  OpiumProxyFactory -->> Core: longToken, shortToken
+  deactivate OpiumProxyFactory
+
+  Core ->> TokenSpender: transferFrom(trader, marginAmount)
+  activate TokenSpender
+  TokenSpender -->> Core: transferSuccess
+  deactivate TokenSpender
+
+  Core -->> Trader: longToken, shortToken, positionId
+else insufficient margin
+  Core -->> Trader: revert("Insufficient margin")
+end
+
+deactivate Core
+
+autonumber 1
+
+== Settlement Flow at Maturity ==
+
+Trader ->> Core: settle(positionId)
+activate Core
+
+Core ->> Registry: getPriceOracleId(positionId)
+activate Registry
+Registry -->> Core: oracleId
+deactivate Registry
+
+Core ->> OracleAggregator: getPriceData(oracleId)
+activate OracleAggregator
+OracleAggregator -->> Core: priceData
+deactivate OracleAggregator
+
+Core ->> SyntheticAggregator: calculatePayout(derivative, priceData)
+activate SyntheticAggregator
+SyntheticAggregator -->> Core: longPayout, shortPayout
+deactivate SyntheticAggregator
+
+Core ->> TokenSpender: transfer(longTokenHolder, longPayout)
+activate TokenSpender
+TokenSpender -->> Core: longTransferSuccess
+deactivate TokenSpender
+
+Core ->> TokenSpender: transfer(shortTokenHolder, shortPayout)
+activate TokenSpender
+TokenSpender -->> Core: shortTransferSuccess
+deactivate TokenSpender
+
+Core -->> Trader: settlementComplete, positionId
+deactivate Core
+
+@enduml

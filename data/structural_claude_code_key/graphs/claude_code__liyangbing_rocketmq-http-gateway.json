@@ -1,0 +1,223 @@
+{
+ "nodes": [
+  "Common Layer::MessageProduceRequest",
+  "Common Layer::Service Base",
+  "Common Layer::Subscription Data",
+  "Configuration::Spring Context",
+  "Configuration::gateway.properties",
+  "Configuration::spring.xml",
+  "External Systems::Consumer HTTP Endpoint",
+  "External Systems::HTTP Client",
+  "External Systems::RocketMQ Cluster",
+  "Processor Layer::ConsumerManager",
+  "Processor Layer::HttpExecutor",
+  "Processor Layer::HttpMessageListenerConcurrently",
+  "Processor Layer::ProduceMessageProcessor",
+  "Processor Layer::ProducerManager",
+  "Processor Layer::SubscriptionChangeWatcher",
+  "Transport Layer::GatewayLoggingHandler",
+  "Transport Layer::HttpClients Factory",
+  "Transport Layer::Netty Server",
+  "Transport Layer::NettyConnectionManageHandler",
+  "Transport Layer::RequestDecoder",
+  "Transport Layer::RequestValidator",
+  "Transport Layer::ResponseEncoder",
+  "Common Layer",
+  "Configuration",
+  "External Systems",
+  "Processor Layer",
+  "Transport Layer"
+ ],
+ "entity_nodes": [
+  "Common Layer::MessageProduceRequest",
+  "Common Layer::Service Base",
+  "Common Layer::Subscription Data",
+  "Configuration::Spring Context",
+  "Configuration::gateway.properties",
+  "Configuration::spring.xml",
+  "External Systems::Consumer HTTP Endpoint",
+  "External Systems::HTTP Client",
+  "External Systems::RocketMQ Cluster",
+  "Processor Layer::ConsumerManager",
+  "Processor Layer::HttpExecutor",
+  "Processor Layer::HttpMessageListenerConcurrently",
+  "Processor Layer::ProduceMessageProcessor",
+  "Processor Layer::ProducerManager",
+  "Processor Layer::SubscriptionChangeWatcher",
+  "Transport Layer::GatewayLoggingHandler",
+  "Transport Layer::HttpClients Factory",
+  "Transport Layer::Netty Server",
+  "Transport Layer::NettyConnectionManageHandler",
+  "Transport Layer::RequestDecoder",
+  "Transport Layer::RequestValidator",
+  "Transport Layer::ResponseEncoder"
+ ],
+ "grouping_nodes": [
+  "Common Layer",
+  "Configuration",
+  "External Systems",
+  "Processor Layer",
+  "Transport Layer"
+ ],
+ "edges": [
+  [
+   "Common Layer::Subscription Data",
+   "External Systems::RocketMQ Cluster"
+  ],
+  [
+   "Configuration::Spring Context",
+   "Processor Layer::ConsumerManager"
+  ],
+  [
+   "Configuration::Spring Context",
+   "Processor Layer::ProduceMessageProcessor"
+  ],
+  [
+   "Configuration::Spring Context",
+   "Processor Layer::ProducerManager"
+  ],
+  [
+   "Configuration::Spring Context",
+   "Processor Layer::SubscriptionChangeWatcher"
+  ],
+  [
+   "Configuration::Spring Context",
+   "Transport Layer::Netty Server"
+  ],
+  [
+   "Configuration::gateway.properties",
+   "Configuration::Spring Context"
+  ],
+  [
+   "Configuration::spring.xml",
+   "Configuration::Spring Context"
+  ],
+  [
+   "External Systems::HTTP Client",
+   "Transport Layer::Netty Server"
+  ],
+  [
+   "External Systems::RocketMQ Cluster",
+   "Processor Layer::ConsumerManager"
+  ],
+  [
+   "Processor Layer::ConsumerManager",
+   "Common Layer::Service Base"
+  ],
+  [
+   "Processor Layer::ConsumerManager",
+   "Processor Layer::HttpMessageListenerConcurrently"
+  ],
+  [
+   "Processor Layer::HttpExecutor",
+   "External Systems::Consumer HTTP Endpoint"
+  ],
+  [
+   "Processor Layer::HttpExecutor",
+   "Transport Layer::HttpClients Factory"
+  ],
+  [
+   "Processor Layer::HttpMessageListenerConcurrently",
+   "Processor Layer::HttpExecutor"
+  ],
+  [
+   "Processor Layer::ProduceMessageProcessor",
+   "Common Layer::MessageProduceRequest"
+  ],
+  [
+   "Processor Layer::ProduceMessageProcessor",
+   "Processor Layer::ProducerManager"
+  ],
+  [
+   "Processor Layer::ProduceMessageProcessor",
+   "Transport Layer::ResponseEncoder"
+  ],
+  [
+   "Processor Layer::ProducerManager",
+   "Common Layer::Service Base"
+  ],
+  [
+   "Processor Layer::ProducerManager",
+   "External Systems::RocketMQ Cluster"
+  ],
+  [
+   "Processor Layer::SubscriptionChangeWatcher",
+   "Common Layer::Service Base"
+  ],
+  [
+   "Processor Layer::SubscriptionChangeWatcher",
+   "Common Layer::Subscription Data"
+  ],
+  [
+   "Processor Layer::SubscriptionChangeWatcher",
+   "Processor Layer::ConsumerManager"
+  ],
+  [
+   "Processor Layer::SubscriptionChangeWatcher",
+   "Processor Layer::ProducerManager"
+  ],
+  [
+   "Transport Layer::HttpClients Factory",
+   "External Systems::Consumer HTTP Endpoint"
+  ],
+  [
+   "Transport Layer::Netty Server",
+   "External Systems::HTTP Client"
+  ],
+  [
+   "Transport Layer::Netty Server",
+   "Transport Layer::GatewayLoggingHandler"
+  ],
+  [
+   "Transport Layer::Netty Server",
+   "Transport Layer::NettyConnectionManageHandler"
+  ],
+  [
+   "Transport Layer::Netty Server",
+   "Transport Layer::RequestDecoder"
+  ],
+  [
+   "Transport Layer::RequestDecoder",
+   "Transport Layer::RequestValidator"
+  ],
+  [
+   "Transport Layer::RequestValidator",
+   "Processor Layer::ProduceMessageProcessor"
+  ],
+  [
+   "Transport Layer::ResponseEncoder",
+   "Transport Layer::Netty Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Common Layer::MessageProduceRequest": "MessageProduceRequest",
+  "Common Layer::Service Base": "Service Base",
+  "Common Layer::Subscription Data": "Subscription Data",
+  "Configuration::Spring Context": "Spring Context",
+  "Configuration::gateway.properties": "gateway.properties",
+  "Configuration::spring.xml": "spring.xml",
+  "External Systems::Consumer HTTP Endpoint": "Consumer HTTP Endpoint",
+  "External Systems::HTTP Client": "HTTP Client",
+  "External Systems::RocketMQ Cluster": "RocketMQ Cluster",
+  "Processor Layer::ConsumerManager": "ConsumerManager",
+  "Processor Layer::HttpExecutor": "HttpExecutor",
+  "Processor Layer::HttpMessageListenerConcurrently": "HttpMessageListenerConcurrently",
+  "Processor Layer::ProduceMessageProcessor": "ProduceMessageProcessor",
+  "Processor Layer::ProducerManager": "ProducerManager",
+  "Processor Layer::SubscriptionChangeWatcher": "SubscriptionChangeWatcher",
+  "Transport Layer::GatewayLoggingHandler": "GatewayLoggingHandler",
+  "Transport Layer::HttpClients Factory": "HttpClients Factory",
+  "Transport Layer::Netty Server": "Netty Server",
+  "Transport Layer::NettyConnectionManageHandler": "NettyConnectionManageHandler",
+  "Transport Layer::RequestDecoder": "RequestDecoder",
+  "Transport Layer::RequestValidator": "RequestValidator",
+  "Transport Layer::ResponseEncoder": "ResponseEncoder",
+  "Common Layer": "Common Layer",
+  "Configuration": "Configuration",
+  "External Systems": "External Systems",
+  "Processor Layer": "Processor Layer",
+  "Transport Layer": "Transport Layer"
+ },
+ "notes": []
+}

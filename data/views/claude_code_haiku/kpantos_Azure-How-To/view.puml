@@ -1,0 +1,59 @@
+@startuml Azure-How-To-Component-Diagram
+
+package "Internet/External Network" {
+    component [End Users and API Clients] as clients
+}
+
+package "Azure Cloud Platform" {
+    package "Gateway and Security" {
+        component [Application Gateway] as appgw
+        component [Web Application Firewall] as waf
+        component [SSL/TLS Lets Encrypt] as ssl
+    }
+
+    package "Bot Application Deployment" {
+        component [Azure App Service] as appservice
+        component [Bot Framework Application] as botapp
+    }
+
+    package "API Management Deployment" {
+        component [Azure API Management] as apim
+        component [Application Proxy Connector] as appproxy
+    }
+
+    package "Azure Identity Services" {
+        component [Azure Active Directory] as azuread
+        component [Azure AD Connect Agent] as adconnect
+    }
+}
+
+package "On-Premises Environment" {
+    package "Identity Infrastructure" {
+        component [On-Premises Active Directory] as onpremad
+    }
+
+    package "API Infrastructure" {
+        component [IIS Web Server] as iisserver
+        component [Kerberos Secured API] as onpremapi
+    }
+}
+
+clients --> appgw : HTTPS Request Secure Bot
+appgw --> waf : Threat Detection WAF
+appgw --> appservice : Internal Route Port 443
+appservice --> botapp : Hosts Bot
+appservice --> ssl : Certificate Management
+
+clients --> apim : HTTPS Request API
+apim --> appproxy : Routes Request API Gateway
+appproxy --> onpremapi : Secure Tunnel Hybrid
+onpremapi --> iisserver : Deployed on Web Hosting
+onpremapi --> onpremad : Kerberos Authentication
+
+azuread --> adconnect : Directory Sync Service
+adconnect --> onpremad : Bidirectional Sync Hybrid
+
+apim --> azuread : Uses Identity Authentication
+appservice --> azuread : Optional Identity Integration
+
+@enduml

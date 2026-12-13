@@ -1,0 +1,91 @@
+@startuml davidlandry93_glo4001
+!theme plain
+title davidlandry93_glo4001 - System Architecture (Connectivity)
+
+package "Data Sources" {
+  component [ROS\nSensor Hub] as ROS_SRC
+  component [CZML\nData Source] as CZML_SRC  
+  component [File I/O\n(LAS/LAZ)] as FILES_SRC
+}
+
+package "Data Acquisition & Parsing" {
+  component [Sensor\nAcquisition\nModule] as SENSOR_ACQ
+  component [CZML\nParser] as CZML_PARSE
+  component [LAS/LAZ\nDecoder] as LAZ_DECODER
+}
+
+package "Data Processing Pipeline" {
+  component [Point Cloud\nProcessor] as PC_PROC
+  component [Coordinate\nTransform] as COORD_TRANS
+  component [ICP\nAlgorithm] as ICP_ALG
+}
+
+package "3D Rendering Core" {
+  component [Potree\nPoint Cloud\nRenderer] as POTREE_RND
+  component [Three.js\nScene Manager] as THREEJS_SCN
+  component [Shader\nSystem] as SHADER_SYS
+  component [Material\nSystem] as MATERIAL_SYS
+  component [WebGL\nRenderer] as WEBGL_RND
+}
+
+package "Geometric Components" {
+  component [Geometry\nFactory] as GEOM_FAC
+  component [Billboard\nGraphics] as BILLBOARD_GFX
+  component [Model\nGraphics] as MODEL_GFX
+}
+
+package "Camera & Input Control" {
+  component [Camera\nControllers\n(Orbit/FPS)] as CAMERA_CTL
+}
+
+package "Robotic System Integration" {
+  component [Robot\nController] as ROBOT_CTL
+  component [Command\nExecutor] as CMD_EXEC
+}
+
+package "User Interface" {
+  component [React\nComponents] as REACT_UI
+  component [jQuery UI\nControls] as JQUERY_UI
+}
+
+package "Support Libraries" {
+  component [Bluebird\nPromises] as BLUEBIRD
+  component [Lodash\nUtilities] as LODASH_LIB
+  component [Matplotlib\nVisualization] as MATPLOTLIB
+}
+
+ROS_SRC --> SENSOR_ACQ : Sensor Topics
+FILES_SRC --> LAZ_DECODER : LAS/LAZ Data
+LAZ_DECODER --> PC_PROC : Decompressed Points
+SENSOR_ACQ --> PC_PROC : Sensor Stream
+PC_PROC --> COORD_TRANS : Point Data
+COORD_TRANS --> ICP_ALG : Transformed Points
+ICP_ALG --> POTREE_RND : Registered Clouds
+
+CZML_SRC --> CZML_PARSE : CZML Packets
+CZML_PARSE --> GEOM_FAC : Geometric Data
+GEOM_FAC --> THREEJS_SCN : Primitives
+BILLBOARD_GFX --> THREEJS_SCN : Visual Elements
+MODEL_GFX --> THREEJS_SCN : 3D Models
+
+POTREE_RND --> THREEJS_SCN : Rendered Point Clouds
+THREEJS_SCN --> SHADER_SYS : Render Requests
+THREEJS_SCN --> MATERIAL_SYS : Material Data
+SHADER_SYS --> WEBGL_RND : Compiled Shaders
+MATERIAL_SYS --> WEBGL_RND : Material Config
+CAMERA_CTL --> THREEJS_SCN : Camera Transform
+
+WEBGL_RND --> REACT_UI : Render Surface
+REACT_UI --> JQUERY_UI : UI Events
+JQUERY_UI --> CAMERA_CTL : Control Updates
+
+ROBOT_CTL --> CMD_EXEC : Movement Commands
+CMD_EXEC --> ROS_SRC : Robot Commands
+
+SENSOR_ACQ --> MATPLOTLIB : Sensor Visualization
+BLUEBIRD -.-> SENSOR_ACQ : Async Support
+BLUEBIRD -.-> CZML_PARSE : Async Support
+LODASH_LIB -.-> PC_PROC : Utility Functions
+LODASH_LIB -.-> THREEJS_SCN : Utility Functions
+
+@enduml

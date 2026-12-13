@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "Uses Google Cloud icons with clear labels (AI Platform Logs, Log Sink, Cloud Function, Notification Topic) and a simple left-to-right flow. Edges are unlabelled, but the flow is easy to read."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures the AI Platform source, the log sink, the Cloud Function and the Notification Topic. However, the intermediate Logging component and the Log Topic (Pub/Sub) that the sink writes to and that pushes to the function are missing, so the sink appears to feed the function directly. Adds Cloud Function Source Code and Container Registry, which are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon and connector style is uniform and the overall pipeline matches the ground truth. However, the Log Sink is drawn with a Pub/Sub topic icon (conflating sink and Log Topic), and the 'log sink' and 'push' relationships are not expressed."
+  }
+}

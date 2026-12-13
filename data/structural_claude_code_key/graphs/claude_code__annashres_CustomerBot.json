@@ -1,0 +1,172 @@
+{
+ "nodes": [
+  "Bot Application::Dialog System::Authentication Dialog",
+  "Bot Application::Dialog System::Batch Input Dialog",
+  "Bot Application::Dialog System::Company Matching",
+  "Bot Application::Dialog System::Data Entry Dialog",
+  "Bot Application::bot.js\\n(Core Logic)",
+  "Bot Application::botdisplay.js\\n(Presentation Layer)",
+  "Bot Application::index.js\\n(Entry Point)",
+  "Data Storage::Azure SQL Database\\n(Auth Codes)",
+  "Data Storage::Azure SQL Database\\n(Conversation Data)",
+  ".env Configuration",
+  "Bot Framework Service",
+  "Email Channel",
+  "Emulator Channel",
+  "Power BI Dashboard",
+  "Webchat Channel",
+  "Bot Application::Dialog System",
+  "Bot Application",
+  "Data Storage"
+ ],
+ "entity_nodes": [
+  "Bot Application::Dialog System::Authentication Dialog",
+  "Bot Application::Dialog System::Batch Input Dialog",
+  "Bot Application::Dialog System::Company Matching",
+  "Bot Application::Dialog System::Data Entry Dialog",
+  "Bot Application::bot.js\\n(Core Logic)",
+  "Bot Application::botdisplay.js\\n(Presentation Layer)",
+  "Bot Application::index.js\\n(Entry Point)",
+  "Data Storage::Azure SQL Database\\n(Auth Codes)",
+  "Data Storage::Azure SQL Database\\n(Conversation Data)",
+  ".env Configuration",
+  "Bot Framework Service",
+  "Email Channel",
+  "Emulator Channel",
+  "Power BI Dashboard",
+  "Webchat Channel"
+ ],
+ "grouping_nodes": [
+  "Bot Application::Dialog System",
+  "Bot Application",
+  "Data Storage"
+ ],
+ "edges": [
+  [
+   ".env Configuration",
+   "Bot Application::index.js\\n(Entry Point)"
+  ],
+  [
+   "Bot Application::Dialog System::Authentication Dialog",
+   "Data Storage::Azure SQL Database\\n(Auth Codes)"
+  ],
+  [
+   "Bot Application::Dialog System::Batch Input Dialog",
+   "Bot Application::botdisplay.js\\n(Presentation Layer)"
+  ],
+  [
+   "Bot Application::Dialog System::Company Matching",
+   "Data Storage::Azure SQL Database\\n(Conversation Data)"
+  ],
+  [
+   "Bot Application::Dialog System::Data Entry Dialog",
+   "Bot Application::botdisplay.js\\n(Presentation Layer)"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::Dialog System::Authentication Dialog"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::Dialog System::Batch Input Dialog"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::Dialog System::Company Matching"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::Dialog System::Data Entry Dialog"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::botdisplay.js\\n(Presentation Layer)"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Bot Application::index.js\\n(Entry Point)"
+  ],
+  [
+   "Bot Application::bot.js\\n(Core Logic)",
+   "Data Storage::Azure SQL Database\\n(Conversation Data)"
+  ],
+  [
+   "Bot Application::botdisplay.js\\n(Presentation Layer)",
+   "Bot Application::bot.js\\n(Core Logic)"
+  ],
+  [
+   "Bot Application::index.js\\n(Entry Point)",
+   "Bot Application::bot.js\\n(Core Logic)"
+  ],
+  [
+   "Bot Application::index.js\\n(Entry Point)",
+   "Bot Framework Service"
+  ],
+  [
+   "Bot Framework Service",
+   "Bot Application::index.js\\n(Entry Point)"
+  ],
+  [
+   "Bot Framework Service",
+   "Email Channel"
+  ],
+  [
+   "Bot Framework Service",
+   "Emulator Channel"
+  ],
+  [
+   "Bot Framework Service",
+   "Webchat Channel"
+  ],
+  [
+   "Data Storage::Azure SQL Database\\n(Auth Codes)",
+   "Bot Application::Dialog System::Authentication Dialog"
+  ],
+  [
+   "Data Storage::Azure SQL Database\\n(Conversation Data)",
+   "Bot Application::Dialog System::Company Matching"
+  ],
+  [
+   "Data Storage::Azure SQL Database\\n(Conversation Data)",
+   "Power BI Dashboard"
+  ],
+  [
+   "Email Channel",
+   "Bot Framework Service"
+  ],
+  [
+   "Emulator Channel",
+   "Bot Framework Service"
+  ],
+  [
+   "Power BI Dashboard",
+   "Bot Application::bot.js\\n(Core Logic)"
+  ],
+  [
+   "Webchat Channel",
+   "Bot Framework Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Bot Application::Dialog System::Authentication Dialog": "Authentication Dialog",
+  "Bot Application::Dialog System::Batch Input Dialog": "Batch Input Dialog",
+  "Bot Application::Dialog System::Company Matching": "Company Matching",
+  "Bot Application::Dialog System::Data Entry Dialog": "Data Entry Dialog",
+  "Bot Application::bot.js\\n(Core Logic)": "bot.js\\n(Core Logic)",
+  "Bot Application::botdisplay.js\\n(Presentation Layer)": "botdisplay.js\\n(Presentation Layer)",
+  "Bot Application::index.js\\n(Entry Point)": "index.js\\n(Entry Point)",
+  "Data Storage::Azure SQL Database\\n(Auth Codes)": "Azure SQL Database\\n(Auth Codes)",
+  "Data Storage::Azure SQL Database\\n(Conversation Data)": "Azure SQL Database\\n(Conversation Data)",
+  ".env Configuration": ".env Configuration",
+  "Bot Framework Service": "Bot Framework Service",
+  "Email Channel": "Email Channel",
+  "Emulator Channel": "Emulator Channel",
+  "Power BI Dashboard": "Power BI Dashboard",
+  "Webchat Channel": "Webchat Channel",
+  "Bot Application::Dialog System": "Dialog System",
+  "Bot Application": "Bot Application",
+  "Data Storage": "Data Storage"
+ },
+ "notes": []
+}

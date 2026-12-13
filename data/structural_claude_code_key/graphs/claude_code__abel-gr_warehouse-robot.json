@@ -1,0 +1,247 @@
+{
+ "nodes": [
+  "Application Layer::Computer Vision System",
+  "Application Layer::Inverse Kinematics",
+  "Application Layer::LabelingRegions.py",
+  "Application Layer::LettersNumbersClassification.py",
+  "Application Layer::OCR_Lite.py",
+  "Application Layer::Robot Control System",
+  "Application Layer::main.py",
+  "Application Layer::robot.py",
+  "Cloud Services::Google Cloud Functions",
+  "Cloud Services::Speech-to-Text Service",
+  "Control Interface",
+  "OCR Interface",
+  "Remote API Interface",
+  "Speech API",
+  "Visual Interface",
+  "Presentation Layer::Drop Zone Prefab",
+  "Presentation Layer::JavaScript UI",
+  "Presentation Layer::MonoBehaviour Scripts",
+  "Presentation Layer::RecorderJS",
+  "Presentation Layer::Robot Prefab",
+  "Presentation Layer::Unity Environment",
+  "Presentation Layer::Warehouse Shelves Prefab",
+  "Presentation Layer::Web Interface",
+  "Simulation & Physics Layer::CoppeliaSim",
+  "Simulation & Physics Layer::Physics Engine",
+  "Simulation & Physics Layer::Remote API",
+  "Simulation & Physics Layer::Robot Simulation",
+  "Simulation & Physics Layer::sim.py",
+  "Application Layer",
+  "Cloud Services",
+  "Presentation Layer",
+  "Simulation & Physics Layer"
+ ],
+ "entity_nodes": [
+  "Application Layer::Computer Vision System",
+  "Application Layer::Inverse Kinematics",
+  "Application Layer::LabelingRegions.py",
+  "Application Layer::LettersNumbersClassification.py",
+  "Application Layer::OCR_Lite.py",
+  "Application Layer::Robot Control System",
+  "Application Layer::main.py",
+  "Application Layer::robot.py",
+  "Cloud Services::Google Cloud Functions",
+  "Cloud Services::Speech-to-Text Service",
+  "Control Interface",
+  "OCR Interface",
+  "Remote API Interface",
+  "Speech API",
+  "Visual Interface",
+  "Presentation Layer::Drop Zone Prefab",
+  "Presentation Layer::JavaScript UI",
+  "Presentation Layer::MonoBehaviour Scripts",
+  "Presentation Layer::RecorderJS",
+  "Presentation Layer::Robot Prefab",
+  "Presentation Layer::Unity Environment",
+  "Presentation Layer::Warehouse Shelves Prefab",
+  "Presentation Layer::Web Interface",
+  "Simulation & Physics Layer::CoppeliaSim",
+  "Simulation & Physics Layer::Physics Engine",
+  "Simulation & Physics Layer::Remote API",
+  "Simulation & Physics Layer::Robot Simulation",
+  "Simulation & Physics Layer::sim.py"
+ ],
+ "grouping_nodes": [
+  "Application Layer",
+  "Cloud Services",
+  "Presentation Layer",
+  "Simulation & Physics Layer"
+ ],
+ "edges": [
+  [
+   "Application Layer::Computer Vision System",
+   "Application Layer::LabelingRegions.py"
+  ],
+  [
+   "Application Layer::Computer Vision System",
+   "Application Layer::LettersNumbersClassification.py"
+  ],
+  [
+   "Application Layer::Computer Vision System",
+   "Application Layer::OCR_Lite.py"
+  ],
+  [
+   "Application Layer::OCR_Lite.py",
+   "Application Layer::LabelingRegions.py"
+  ],
+  [
+   "Application Layer::OCR_Lite.py",
+   "Application Layer::LettersNumbersClassification.py"
+  ],
+  [
+   "Application Layer::Robot Control System",
+   "Application Layer::Inverse Kinematics"
+  ],
+  [
+   "Application Layer::Robot Control System",
+   "Application Layer::main.py"
+  ],
+  [
+   "Application Layer::Robot Control System",
+   "Application Layer::robot.py"
+  ],
+  [
+   "Application Layer::main.py",
+   "Application Layer::Inverse Kinematics"
+  ],
+  [
+   "Application Layer::main.py",
+   "Application Layer::robot.py"
+  ],
+  [
+   "Application Layer::robot.py",
+   "OCR Interface"
+  ],
+  [
+   "Application Layer::robot.py",
+   "Simulation & Physics Layer::sim.py"
+  ],
+  [
+   "Cloud Services::Google Cloud Functions",
+   "Cloud Services::Speech-to-Text Service"
+  ],
+  [
+   "Cloud Services::Speech-to-Text Service",
+   "Control Interface"
+  ],
+  [
+   "Presentation Layer::RecorderJS",
+   "Speech API"
+  ],
+  [
+   "Presentation Layer::Unity Environment",
+   "Presentation Layer::Drop Zone Prefab"
+  ],
+  [
+   "Presentation Layer::Unity Environment",
+   "Presentation Layer::MonoBehaviour Scripts"
+  ],
+  [
+   "Presentation Layer::Unity Environment",
+   "Presentation Layer::Robot Prefab"
+  ],
+  [
+   "Presentation Layer::Unity Environment",
+   "Presentation Layer::Warehouse Shelves Prefab"
+  ],
+  [
+   "Presentation Layer::Unity Environment",
+   "Visual Interface"
+  ],
+  [
+   "Presentation Layer::Web Interface",
+   "Control Interface"
+  ],
+  [
+   "Presentation Layer::Web Interface",
+   "Presentation Layer::JavaScript UI"
+  ],
+  [
+   "Presentation Layer::Web Interface",
+   "Presentation Layer::RecorderJS"
+  ],
+  [
+   "Simulation & Physics Layer::CoppeliaSim",
+   "Simulation & Physics Layer::Physics Engine"
+  ],
+  [
+   "Simulation & Physics Layer::CoppeliaSim",
+   "Simulation & Physics Layer::Remote API"
+  ],
+  [
+   "Simulation & Physics Layer::CoppeliaSim",
+   "Simulation & Physics Layer::Robot Simulation"
+  ],
+  [
+   "Simulation & Physics Layer::Physics Engine",
+   "Simulation & Physics Layer::Robot Simulation"
+  ],
+  [
+   "Simulation & Physics Layer::Remote API",
+   "Simulation & Physics Layer::Physics Engine"
+  ],
+  [
+   "Simulation & Physics Layer::sim.py",
+   "Remote API Interface"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Application Layer::OCR_Lite.py",
+   "OCR Interface"
+  ],
+  [
+   "Application Layer::main.py",
+   "Control Interface"
+  ],
+  [
+   "Cloud Services::Speech-to-Text Service",
+   "Speech API"
+  ],
+  [
+   "Remote API Interface",
+   "Simulation & Physics Layer::Remote API"
+  ],
+  [
+   "Simulation & Physics Layer::CoppeliaSim",
+   "Visual Interface"
+  ]
+ ],
+ "labels": {
+  "Application Layer::Computer Vision System": "Computer Vision System",
+  "Application Layer::Inverse Kinematics": "Inverse Kinematics",
+  "Application Layer::LabelingRegions.py": "LabelingRegions.py",
+  "Application Layer::LettersNumbersClassification.py": "LettersNumbersClassification.py",
+  "Application Layer::OCR_Lite.py": "OCR_Lite.py",
+  "Application Layer::Robot Control System": "Robot Control System",
+  "Application Layer::main.py": "main.py",
+  "Application Layer::robot.py": "robot.py",
+  "Cloud Services::Google Cloud Functions": "Google Cloud Functions",
+  "Cloud Services::Speech-to-Text Service": "Speech-to-Text Service",
+  "Control Interface": "Control Interface",
+  "OCR Interface": "OCR Interface",
+  "Remote API Interface": "Remote API Interface",
+  "Speech API": "Speech API",
+  "Visual Interface": "Visual Interface",
+  "Presentation Layer::Drop Zone Prefab": "Drop Zone Prefab",
+  "Presentation Layer::JavaScript UI": "JavaScript UI",
+  "Presentation Layer::MonoBehaviour Scripts": "MonoBehaviour Scripts",
+  "Presentation Layer::RecorderJS": "RecorderJS",
+  "Presentation Layer::Robot Prefab": "Robot Prefab",
+  "Presentation Layer::Unity Environment": "Unity Environment",
+  "Presentation Layer::Warehouse Shelves Prefab": "Warehouse Shelves Prefab",
+  "Presentation Layer::Web Interface": "Web Interface",
+  "Simulation & Physics Layer::CoppeliaSim": "CoppeliaSim",
+  "Simulation & Physics Layer::Physics Engine": "Physics Engine",
+  "Simulation & Physics Layer::Remote API": "Remote API",
+  "Simulation & Physics Layer::Robot Simulation": "Robot Simulation",
+  "Simulation & Physics Layer::sim.py": "sim.py",
+  "Application Layer": "Application Layer",
+  "Cloud Services": "Cloud Services",
+  "Presentation Layer": "Presentation Layer",
+  "Simulation & Physics Layer": "Simulation & Physics Layer"
+ },
+ "notes": []
+}

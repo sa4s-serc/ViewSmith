@@ -1,0 +1,64 @@
+@startuml
+
+package "Presentation Layer" {
+    component [ComposeMainActivity] as MainActivity
+    component [Pages & Composables] as Pages
+    component [ViewModels] as VMs
+    component [TextEditor Component] as Editor
+}
+
+package "Domain Layer" {
+    component [Use Cases] as UseCases
+}
+
+package "Data Layer" {
+    component [Repositories] as Repos
+    component [AppDatabase] as Database
+    component [DAOs] as DAOs
+    component [Entities] as Entities
+}
+
+package "External Frameworks & Libraries" {
+    component [Jetpack Compose]
+    component [Navigation Compose]
+    component [Koin DI]
+    component [Room ORM]
+    component [Kotlin Coroutines]
+    component [Kotlin Flows]
+}
+
+' Presentation Layer - Internal Dependencies
+MainActivity --> Pages : hosts
+MainActivity --> "Navigation Compose" : uses
+Pages --> VMs : uses
+Pages --> "Jetpack Compose" : uses
+Pages --> Editor : incorporates
+
+' Domain Layer Connection
+VMs --> UseCases : orchestrates
+UseCases --> Repos : delegates to
+
+' Data Layer - Internal Dependencies
+Repos --> Database : queries
+Database --> DAOs : executes
+DAOs --> Entities : maps
+Repos --> Entities : returns
+
+' Asynchronous Programming
+VMs --> "Kotlin Coroutines" : uses
+VMs --> "Kotlin Flows" : observes
+UseCases --> "Kotlin Coroutines" : uses
+Repos --> "Kotlin Coroutines" : uses
+Repos --> "Kotlin Flows" : emits
+
+' Dependency Injection
+"Koin DI" -.-> MainActivity : injects
+"Koin DI" -.-> VMs : injects
+"Koin DI" -.-> UseCases : injects
+"Koin DI" -.-> Repos : injects
+
+' Clean Architecture Boundaries
+Database --> "Room ORM" : uses
+MainActivity --> "Jetpack Compose" : uses
+
+@enduml

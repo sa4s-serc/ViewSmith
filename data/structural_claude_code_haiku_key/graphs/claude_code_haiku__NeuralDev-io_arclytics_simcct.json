@@ -1,0 +1,198 @@
+{
+ "nodes": [
+  "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer",
+  "CI/CD Pipeline::Bitbucket Pipelines\\n(CI/CD Trigger)",
+  "CI/CD Pipeline::Google Cloud Build\\n(Container Build)",
+  "Client Layer::React Frontend\\nWeb Application",
+  "Container Registry::Docker Container\\nRegistry",
+  "Data & Caching Layer::MongoDB\\n(Data Persistence)",
+  "Data & Caching Layer::Redis\\n(Cache & Session\\n& Celery Broker)",
+  "Infrastructure & Orchestration::Docker Engine",
+  "Infrastructure & Orchestration::Google Cloud Platform\\n(IaC via YAML)",
+  "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)",
+  "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+  "Kubernetes Service Pods::Flask Microservices::Analytics Service\\nMicroservice",
+  "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+  "Kubernetes Service Pods::Flask Microservices::User Management\\nModule",
+  "Logging & Observability Stack::Elastic APM\\n(Performance Monitoring)",
+  "Logging & Observability Stack::Elasticsearch\\n(Log Storage)",
+  "Logging & Observability Stack::Fluentd\\n(Log Collector)",
+  "Logging & Observability Stack::Kibana\\n(Log Visualization)",
+  "API Gateway & Routing",
+  "CI/CD Pipeline",
+  "Client Layer",
+  "Container Registry",
+  "Data & Caching Layer",
+  "Infrastructure & Orchestration",
+  "Kubernetes Service Pods",
+  "Logging & Observability Stack",
+  "Kubernetes Service Pods::Background Processing",
+  "Kubernetes Service Pods::Flask Microservices"
+ ],
+ "entity_nodes": [
+  "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer",
+  "CI/CD Pipeline::Bitbucket Pipelines\\n(CI/CD Trigger)",
+  "CI/CD Pipeline::Google Cloud Build\\n(Container Build)",
+  "Client Layer::React Frontend\\nWeb Application",
+  "Container Registry::Docker Container\\nRegistry",
+  "Data & Caching Layer::MongoDB\\n(Data Persistence)",
+  "Data & Caching Layer::Redis\\n(Cache & Session\\n& Celery Broker)",
+  "Infrastructure & Orchestration::Docker Engine",
+  "Infrastructure & Orchestration::Google Cloud Platform\\n(IaC via YAML)",
+  "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)",
+  "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+  "Kubernetes Service Pods::Flask Microservices::Analytics Service\\nMicroservice",
+  "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+  "Kubernetes Service Pods::Flask Microservices::User Management\\nModule",
+  "Logging & Observability Stack::Elastic APM\\n(Performance Monitoring)",
+  "Logging & Observability Stack::Elasticsearch\\n(Log Storage)",
+  "Logging & Observability Stack::Fluentd\\n(Log Collector)",
+  "Logging & Observability Stack::Kibana\\n(Log Visualization)"
+ ],
+ "grouping_nodes": [
+  "API Gateway & Routing",
+  "CI/CD Pipeline",
+  "Client Layer",
+  "Container Registry",
+  "Data & Caching Layer",
+  "Infrastructure & Orchestration",
+  "Kubernetes Service Pods",
+  "Logging & Observability Stack",
+  "Kubernetes Service Pods::Background Processing",
+  "Kubernetes Service Pods::Flask Microservices"
+ ],
+ "edges": [
+  [
+   "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer",
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)"
+  ],
+  [
+   "CI/CD Pipeline::Bitbucket Pipelines\\n(CI/CD Trigger)",
+   "CI/CD Pipeline::Google Cloud Build\\n(Container Build)"
+  ],
+  [
+   "CI/CD Pipeline::Google Cloud Build\\n(Container Build)",
+   "Infrastructure & Orchestration::Docker Engine"
+  ],
+  [
+   "Client Layer::React Frontend\\nWeb Application",
+   "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer"
+  ],
+  [
+   "Container Registry::Docker Container\\nRegistry",
+   "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)"
+  ],
+  [
+   "Infrastructure & Orchestration::Docker Engine",
+   "Container Registry::Docker Container\\nRegistry"
+  ],
+  [
+   "Infrastructure & Orchestration::Google Cloud Platform\\n(IaC via YAML)",
+   "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)"
+  ],
+  [
+   "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)",
+   "Infrastructure & Orchestration::Docker Engine"
+  ],
+  [
+   "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)",
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)"
+  ],
+  [
+   "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)",
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)"
+  ],
+  [
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+   "Data & Caching Layer::MongoDB\\n(Data Persistence)"
+  ],
+  [
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+   "Data & Caching Layer::Redis\\n(Cache & Session\\n& Celery Broker)"
+  ],
+  [
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+   "Logging & Observability Stack::Elastic APM\\n(Performance Monitoring)"
+  ],
+  [
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)",
+   "Logging & Observability Stack::Fluentd\\n(Log Collector)"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Data & Caching Layer::MongoDB\\n(Data Persistence)"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Data & Caching Layer::Redis\\n(Cache & Session\\n& Celery Broker)"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Kubernetes Service Pods::Flask Microservices::Analytics Service\\nMicroservice"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Kubernetes Service Pods::Flask Microservices::User Management\\nModule"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Logging & Observability Stack::Elastic APM\\n(Performance Monitoring)"
+  ],
+  [
+   "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)",
+   "Logging & Observability Stack::Fluentd\\n(Log Collector)"
+  ],
+  [
+   "Logging & Observability Stack::Elasticsearch\\n(Log Storage)",
+   "Logging & Observability Stack::Kibana\\n(Log Visualization)"
+  ],
+  [
+   "Logging & Observability Stack::Fluentd\\n(Log Collector)",
+   "Logging & Observability Stack::Elasticsearch\\n(Log Storage)"
+  ],
+  [
+   "Logging & Observability Stack::Kibana\\n(Log Visualization)",
+   "Logging & Observability Stack::Elasticsearch\\n(Log Storage)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API Gateway & Routing::Kubernetes Ingress\\n/ Load Balancer": "Kubernetes Ingress\\n/ Load Balancer",
+  "CI/CD Pipeline::Bitbucket Pipelines\\n(CI/CD Trigger)": "Bitbucket Pipelines\\n(CI/CD Trigger)",
+  "CI/CD Pipeline::Google Cloud Build\\n(Container Build)": "Google Cloud Build\\n(Container Build)",
+  "Client Layer::React Frontend\\nWeb Application": "React Frontend\\nWeb Application",
+  "Container Registry::Docker Container\\nRegistry": "Docker Container\\nRegistry",
+  "Data & Caching Layer::MongoDB\\n(Data Persistence)": "MongoDB\\n(Data Persistence)",
+  "Data & Caching Layer::Redis\\n(Cache & Session\\n& Celery Broker)": "Redis\\n(Cache & Session\\n& Celery Broker)",
+  "Infrastructure & Orchestration::Docker Engine": "Docker Engine",
+  "Infrastructure & Orchestration::Google Cloud Platform\\n(IaC via YAML)": "Google Cloud Platform\\n(IaC via YAML)",
+  "Infrastructure & Orchestration::Kubernetes Cluster\\n(GKE)": "Kubernetes Cluster\\n(GKE)",
+  "Kubernetes Service Pods::Background Processing::Celery Worker Pod\\n(Async Tasks)": "Celery Worker Pod\\n(Async Tasks)",
+  "Kubernetes Service Pods::Flask Microservices::Analytics Service\\nMicroservice": "Analytics Service\\nMicroservice",
+  "Kubernetes Service Pods::Flask Microservices::SimCCT Service Pod\\n(Flask + JWT Auth)": "SimCCT Service Pod\\n(Flask + JWT Auth)",
+  "Kubernetes Service Pods::Flask Microservices::User Management\\nModule": "User Management\\nModule",
+  "Logging & Observability Stack::Elastic APM\\n(Performance Monitoring)": "Elastic APM\\n(Performance Monitoring)",
+  "Logging & Observability Stack::Elasticsearch\\n(Log Storage)": "Elasticsearch\\n(Log Storage)",
+  "Logging & Observability Stack::Fluentd\\n(Log Collector)": "Fluentd\\n(Log Collector)",
+  "Logging & Observability Stack::Kibana\\n(Log Visualization)": "Kibana\\n(Log Visualization)",
+  "API Gateway & Routing": "API Gateway & Routing",
+  "CI/CD Pipeline": "CI/CD Pipeline",
+  "Client Layer": "Client Layer",
+  "Container Registry": "Container Registry",
+  "Data & Caching Layer": "Data & Caching Layer",
+  "Infrastructure & Orchestration": "Infrastructure & Orchestration",
+  "Kubernetes Service Pods": "Kubernetes Service Pods",
+  "Logging & Observability Stack": "Logging & Observability Stack",
+  "Kubernetes Service Pods::Background Processing": "Background Processing",
+  "Kubernetes Service Pods::Flask Microservices": "Flask Microservices"
+ },
+ "notes": []
+}

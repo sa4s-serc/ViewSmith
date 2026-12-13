@@ -1,0 +1,74 @@
+@startuml zmyzheng_TweetMap
+!theme plain
+title TweetMap System - Component Diagram (Deployment & Data Flow)
+
+package "External Data Source" {
+    component "Twitter API" as twitter_api
+}
+
+package "Data Collection Layer" {
+    component "Tweet Collector" as tweet_collector
+}
+
+package "Message Queue Layer" {
+    component "Kafka Cluster" as kafka
+}
+
+package "Stream Processing Layer" {
+    component "Flink Processor" as flink
+}
+
+package "Data Storage Layer" {
+    component "Elasticsearch" as elasticsearch
+}
+
+package "API & Service Layer" {
+    component "REST API Server" as rest_api
+}
+
+package "Presentation Layer" {
+    component "Frontend (Angular)" as frontend
+}
+
+twitter_api --> tweet_collector : tweet stream
+tweet_collector --> kafka : send events
+kafka --> flink : consume stream
+flink --> elasticsearch : ingest processed tweets
+elasticsearch --> rest_api : query tweets
+rest_api --> frontend : REST API (JSON response)
+frontend -.-> rest_api : HTTP requests
+
+note right of tweet_collector
+  SocialMediaCollector
+  KafkaSink
+  Docker Container
+  Kubernetes Deployment
+end note
+
+note right of flink
+  StreamProcessor
+  KafkaEsProcessor
+  Parsing, Filtering, Transforming
+  Docker Container
+  Kubernetes Deployment
+end note
+
+note right of rest_api
+  TweetController
+  TopicController
+  TweetService
+  EsOperationRepository
+  MapStruct Mappers
+  Spring Boot Service
+  Docker Container
+end note
+
+note right of frontend
+  Tweet Heatmap
+  Trend Analytics
+  Real-time Dashboard
+  Angular SPA
+  Web Browser
+end note
+
+@enduml

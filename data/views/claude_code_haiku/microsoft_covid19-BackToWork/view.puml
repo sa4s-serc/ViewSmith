@@ -1,0 +1,73 @@
+@startuml
+participant User
+participant "Healthcare Bot"
+participant "Azure Functions"
+participant "Azure SQL DB"
+participant "SendGrid"
+participant "QR Generator"
+
+User -> "Healthcare Bot": Request health assessment
+activate "Healthcare Bot"
+"Healthcare Bot" -> "Azure Functions": POST /PostUserInfo
+activate "Azure Functions"
+"Azure Functions" -> "Azure SQL DB": Store user personal info
+activate "Azure SQL DB"
+"Azure SQL DB" -> "Azure Functions": Confirmation
+deactivate "Azure SQL DB"
+"Azure Functions" -> "Healthcare Bot": User ID returned
+deactivate "Azure Functions"
+deactivate "Healthcare Bot"
+
+User -> "Healthcare Bot": Provide symptoms info
+activate "Healthcare Bot"
+"Healthcare Bot" -> "Azure Functions": POST /PostSymptomsInfo
+activate "Azure Functions"
+"Azure Functions" -> "Azure SQL DB": Store symptoms
+activate "Azure SQL DB"
+"Azure SQL DB" -> "Azure Functions": Confirmation
+deactivate "Azure SQL DB"
+"Azure Functions" -> "Healthcare Bot": Status OK
+deactivate "Azure Functions"
+deactivate "Healthcare Bot"
+
+User -> "Healthcare Bot": Provide lab test results
+activate "Healthcare Bot"
+"Healthcare Bot" -> "Azure Functions": POST /PostLabTestInfo
+activate "Azure Functions"
+"Azure Functions" -> "Azure SQL DB": Store lab results
+activate "Azure SQL DB"
+"Azure SQL DB" -> "Azure Functions": Confirmation
+deactivate "Azure SQL DB"
+"Azure Functions" -> "Healthcare Bot": Status OK
+deactivate "Azure Functions"
+deactivate "Healthcare Bot"
+
+"Healthcare Bot" -> "Azure Functions": POST /PostRequestStatus (submit for assessment)
+activate "Azure Functions"
+"Azure Functions" -> "Azure SQL DB": Query user health data
+activate "Azure SQL DB"
+"Azure SQL DB" -> "Azure Functions": Return symptoms + lab results + user info
+deactivate "Azure SQL DB"
+"Azure Functions" -> "Azure Functions": Evaluate clearance logic based on exposure, symptoms, labs
+alt Clearance Approved
+    "Azure Functions" -> "QR Generator": Generate QR code for employee
+    activate "QR Generator"
+    "QR Generator" -> "Azure Functions": QR code data
+    deactivate "QR Generator"
+    "Azure Functions" -> "SendGrid": Send approval notification with QR code
+else Clearance Not Approved
+    "Azure Functions" -> "SendGrid": Send rejection notification
+end
+activate "SendGrid"
+"SendGrid" -> "User": Email notification delivered
+deactivate "SendGrid"
+"Azure Functions" -> "Azure SQL DB": Update request status
+activate "Azure SQL DB"
+"Azure SQL DB" -> "Azure Functions": Confirmation
+deactivate "Azure SQL DB"
+"Azure Functions" -> "Healthcare Bot": Assessment result returned
+deactivate "Azure Functions"
+"Healthcare Bot" -> "User": Display assessment result to employee
+deactivate "Healthcare Bot"
+
+@enduml

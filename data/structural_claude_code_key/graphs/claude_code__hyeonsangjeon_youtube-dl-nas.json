@@ -1,0 +1,135 @@
+{
+ "nodes": [
+  "User (Web)",
+  "API Client",
+  "Bottle Web Server (youtube-dl-server.py)",
+  "Auth.json",
+  "Download Queue",
+  "Download Worker Thread",
+  "WebSocket (WSAddr)",
+  "yt-dlp/youtube-dl",
+  "downfolder/",
+  "APScheduler (upd_schedule.py)"
+ ],
+ "entity_nodes": [
+  "User (Web)",
+  "API Client",
+  "Bottle Web Server (youtube-dl-server.py)",
+  "Auth.json",
+  "Download Queue",
+  "Download Worker Thread",
+  "WebSocket (WSAddr)",
+  "yt-dlp/youtube-dl",
+  "downfolder/",
+  "APScheduler (upd_schedule.py)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Client",
+   "Bottle Web Server (youtube-dl-server.py)"
+  ],
+  [
+   "APScheduler (upd_schedule.py)",
+   "yt-dlp/youtube-dl"
+  ],
+  [
+   "Auth.json",
+   "Bottle Web Server (youtube-dl-server.py)"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "API Client"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "APScheduler (upd_schedule.py)"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "Auth.json"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "Bottle Web Server (youtube-dl-server.py)"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "Download Queue"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "Download Worker Thread"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "User (Web)"
+  ],
+  [
+   "Bottle Web Server (youtube-dl-server.py)",
+   "WebSocket (WSAddr)"
+  ],
+  [
+   "Download Queue",
+   "Bottle Web Server (youtube-dl-server.py)"
+  ],
+  [
+   "Download Queue",
+   "Download Worker Thread"
+  ],
+  [
+   "Download Worker Thread",
+   "Download Queue"
+  ],
+  [
+   "Download Worker Thread",
+   "Download Worker Thread"
+  ],
+  [
+   "Download Worker Thread",
+   "WebSocket (WSAddr)"
+  ],
+  [
+   "Download Worker Thread",
+   "yt-dlp/youtube-dl"
+  ],
+  [
+   "User (Web)",
+   "Bottle Web Server (youtube-dl-server.py)"
+  ],
+  [
+   "WebSocket (WSAddr)",
+   "User (Web)"
+  ],
+  [
+   "downfolder/",
+   "yt-dlp/youtube-dl"
+  ],
+  [
+   "yt-dlp/youtube-dl",
+   "APScheduler (upd_schedule.py)"
+  ],
+  [
+   "yt-dlp/youtube-dl",
+   "Download Worker Thread"
+  ],
+  [
+   "yt-dlp/youtube-dl",
+   "downfolder/"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User (Web)": "User (Web)",
+  "API Client": "API Client",
+  "Bottle Web Server (youtube-dl-server.py)": "Bottle Web Server (youtube-dl-server.py)",
+  "Auth.json": "Auth.json",
+  "Download Queue": "Download Queue",
+  "Download Worker Thread": "Download Worker Thread",
+  "WebSocket (WSAddr)": "WebSocket (WSAddr)",
+  "yt-dlp/youtube-dl": "yt-dlp/youtube-dl",
+  "downfolder/": "downfolder/",
+  "APScheduler (upd_schedule.py)": "APScheduler (upd_schedule.py)"
+ },
+ "notes": []
+}

@@ -1,0 +1,57 @@
+@startuml
+
+skinparam component {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    ArrowColor #01579B
+}
+
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor #37474F
+}
+
+rectangle "FastCGI Function Handler Framework" {
+    
+    [FastCGI Server\n(Nginx/Apache)]
+    [Socket Manager\n(hook_socket)]
+    [Main Loop\n(ffunc.c)]
+    [Request Parser\n(handle_request)]
+    [Configuration Manager\n(ffunc_config_t)]
+    [Function Registry\n(Handler Mapping)]
+    [Thread Pool\n(ffunc_thread_worker)]
+    [Memory Pool\n(ffunc_pool)]
+    [Handler Functions\n(User-defined)]
+    [Response Builder]
+    [Signal Handler\n(Error/Abort)]
+    
+    [FastCGI Server\n(Nginx/Apache)] --> [Socket Manager\n(hook_socket)] : HTTP Request\n(FastCGI Protocol)
+    
+    [Socket Manager\n(hook_socket)] --> [Main Loop\n(ffunc.c)] : Socket Event\nNotification
+    
+    [Main Loop\n(ffunc.c)] --> [Request Parser\n(handle_request)] : Process\nIncoming Request
+    
+    [Request Parser\n(handle_request)] --> [Configuration Manager\n(ffunc_config_t)] : Extract FN_HANDLER\nParameter
+    
+    [Configuration Manager\n(ffunc_config_t)] --> [Function Registry\n(Handler Mapping)] : Retrieve Handler\nConfiguration
+    
+    [Function Registry\n(Handler Mapping)] --> [Thread Pool\n(ffunc_thread_worker)] : Dispatch Handler\nTask to Worker
+    
+    [Thread Pool\n(ffunc_thread_worker)] --> [Handler Functions\n(User-defined)] : Execute Target\nHandler Function
+    
+    [Handler Functions\n(User-defined)] --> [Memory Pool\n(ffunc_pool)] : Allocate/\nDeallocate\nMemory
+    
+    [Handler Functions\n(User-defined)] --> [Signal Handler\n(Error/Abort)] : Error\nSignals
+    
+    [Handler Functions\n(User-defined)] --> [Response Builder] : Return Handler\nResult
+    
+    [Signal Handler\n(Error/Abort)] --> [Response Builder] : Error\nStatus
+    
+    [Response Builder] --> [Request Parser\n(handle_request)] : Formatted\nResponse
+    
+    [Request Parser\n(handle_request)] --> [Socket Manager\n(hook_socket)] : Send HTTP\nResponse
+    
+    [Socket Manager\n(hook_socket)] --> [FastCGI Server\n(Nginx/Apache)] : HTTP Response\n(FastCGI Protocol)
+}
+
+@enduml

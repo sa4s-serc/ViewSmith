@@ -1,0 +1,126 @@
+{
+ "nodes": [
+  "User",
+  "Client",
+  "Nginx",
+  "Express",
+  "JWT",
+  "Redis",
+  "MySQL",
+  "InfluxDB",
+  "Sandbox",
+  "S3",
+  "CloudWatch"
+ ],
+ "entity_nodes": [
+  "User",
+  "Client",
+  "Nginx",
+  "Express",
+  "JWT",
+  "Redis",
+  "MySQL",
+  "InfluxDB",
+  "Sandbox",
+  "S3",
+  "CloudWatch"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Client",
+   "Nginx"
+  ],
+  [
+   "Client",
+   "User"
+  ],
+  [
+   "CloudWatch",
+   "Express"
+  ],
+  [
+   "Express",
+   "CloudWatch"
+  ],
+  [
+   "Express",
+   "InfluxDB"
+  ],
+  [
+   "Express",
+   "JWT"
+  ],
+  [
+   "Express",
+   "MySQL"
+  ],
+  [
+   "Express",
+   "Nginx"
+  ],
+  [
+   "Express",
+   "Redis"
+  ],
+  [
+   "Express",
+   "S3"
+  ],
+  [
+   "Express",
+   "Sandbox"
+  ],
+  [
+   "InfluxDB",
+   "Express"
+  ],
+  [
+   "JWT",
+   "Express"
+  ],
+  [
+   "MySQL",
+   "Express"
+  ],
+  [
+   "Nginx",
+   "Client"
+  ],
+  [
+   "Nginx",
+   "Express"
+  ],
+  [
+   "Redis",
+   "Express"
+  ],
+  [
+   "S3",
+   "Express"
+  ],
+  [
+   "Sandbox",
+   "Express"
+  ],
+  [
+   "User",
+   "Client"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Client": "Client",
+  "Nginx": "Nginx",
+  "Express": "Express",
+  "JWT": "JWT",
+  "Redis": "Redis",
+  "MySQL": "MySQL",
+  "InfluxDB": "InfluxDB",
+  "Sandbox": "Sandbox",
+  "S3": "S3",
+  "CloudWatch": "CloudWatch"
+ },
+ "notes": []
+}

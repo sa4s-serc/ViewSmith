@@ -1,0 +1,72 @@
+@startuml
+title Java-Web System - Control Flow Sequence Diagram
+
+participant Client as "Browser/Client"
+participant Tomcat as "Tomcat Server"
+participant Security as "Shiro/OAuth2"
+participant Controller as "Servlet/Spring Controller"
+participant Registry as "Dubbo Registry"
+participant Service as "Dubbo RPC Service"
+participant Business as "Business Logic"
+participant MySQL as "MySQL Database"
+participant Redis as "Redis Cache"
+
+Client ->> Tomcat: 1. HTTP Request
+activate Tomcat
+
+Tomcat ->> Security: 2. Authentication/Authorization
+activate Security
+Security ->> Security: 3. Validate Credentials
+Security -->> Tomcat: 4. Authorization Result
+deactivate Security
+
+Tomcat ->> Controller: 5. Route Request to Servlet/Controller
+activate Controller
+
+Controller ->> Redis: 6. Check Cache
+activate Redis
+alt Cache Hit
+  Redis -->> Controller: 7a. Return Cached Data
+  deactivate Redis
+else Cache Miss
+  deactivate Redis
+  
+  Controller ->> Registry: 8. Service Discovery Lookup
+  activate Registry
+  Registry ->> Registry: 9. Resolve Service Provider
+  Registry -->> Controller: 10. Return Provider Address
+  deactivate Registry
+  
+  Controller ->> Service: 11. RPC Call to Remote Service
+  activate Service
+  
+  Service ->> Business: 12. Invoke Business Logic
+  activate Business
+  
+  Business ->> MySQL: 13. Database Query
+  activate MySQL
+  MySQL -->> Business: 14. Return Query Result
+  deactivate MySQL
+  
+  Business ->> Business: 15. Process Business Rules
+  Business -->> Service: 16. Return Processed Data
+  deactivate Business
+  
+  Service -->> Controller: 17. RPC Response
+  deactivate Service
+  
+  Controller ->> Redis: 18. Store Result in Cache
+  activate Redis
+  Redis -->> Controller: 19. Cache Entry Stored
+  deactivate Redis
+end
+
+Controller -->> Tomcat: 20. Response Data (JSON/HTML)
+deactivate Controller
+
+Tomcat -->> Client: 21. HTTP Response
+deactivate Tomcat
+
+Client ->> Client: 22. jQuery - DOM Manipulation & Rendering
+Client ->> Client: 23. Display to User
+@enduml

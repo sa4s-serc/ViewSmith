@@ -1,0 +1,130 @@
+{
+ "nodes": [
+  "Cloud & IoT Platform Layer::Thingsboard IoT Platform",
+  "Data Sources Layer::ESP8266/ESP32 Sensor Nodes",
+  "Data Sources Layer::ModBus Smart Meters",
+  "Deployment & Infrastructure Layer::Agile-Stack",
+  "Deployment & Infrastructure Layer::Container Management::Docker Container",
+  "Deployment & Infrastructure Layer::Container Management::Resin.io (Balena)",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::MQTT Client Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::ModBus Driver Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle",
+  "Kura",
+  "Middleware & Message Broker Layer::Artemis MQTT Broker",
+  "Deployment & Infrastructure Layer::Container Management",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)",
+  "Cloud & IoT Platform Layer",
+  "Data Sources Layer",
+  "Deployment & Infrastructure Layer",
+  "GatewayXM - IoT Gateway",
+  "Middleware & Message Broker Layer"
+ ],
+ "entity_nodes": [
+  "Cloud & IoT Platform Layer::Thingsboard IoT Platform",
+  "Data Sources Layer::ESP8266/ESP32 Sensor Nodes",
+  "Data Sources Layer::ModBus Smart Meters",
+  "Deployment & Infrastructure Layer::Agile-Stack",
+  "Deployment & Infrastructure Layer::Container Management::Docker Container",
+  "Deployment & Infrastructure Layer::Container Management::Resin.io (Balena)",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::MQTT Client Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::ModBus Driver Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle",
+  "Kura",
+  "Middleware & Message Broker Layer::Artemis MQTT Broker"
+ ],
+ "grouping_nodes": [
+  "Deployment & Infrastructure Layer::Container Management",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)",
+  "Cloud & IoT Platform Layer",
+  "Data Sources Layer",
+  "Deployment & Infrastructure Layer",
+  "GatewayXM - IoT Gateway",
+  "Middleware & Message Broker Layer"
+ ],
+ "edges": [
+  [
+   "Data Sources Layer::ESP8266/ESP32 Sensor Nodes",
+   "Middleware & Message Broker Layer::Artemis MQTT Broker"
+  ],
+  [
+   "Data Sources Layer::ModBus Smart Meters",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::ModBus Driver Bundle"
+  ],
+  [
+   "Deployment & Infrastructure Layer::Agile-Stack",
+   "Deployment & Infrastructure Layer::Container Management::Docker Container"
+  ],
+  [
+   "Deployment & Infrastructure Layer::Container Management::Docker Container",
+   "Kura"
+  ],
+  [
+   "Deployment & Infrastructure Layer::Container Management::Resin.io (Balena)",
+   "Deployment & Infrastructure Layer::Container Management::Docker Container"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::MQTT Client Bundle",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::ModBus Driver Bundle",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle",
+   "Data Sources Layer::ESP8266/ESP32 Sensor Nodes"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle",
+   "Deployment & Infrastructure Layer::Container Management::Resin.io (Balena)"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle",
+   "Cloud & IoT Platform Layer::Thingsboard IoT Platform"
+  ],
+  [
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry"
+  ],
+  [
+   "Middleware & Message Broker Layer::Artemis MQTT Broker",
+   "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::MQTT Client Bundle"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud & IoT Platform Layer::Thingsboard IoT Platform": "Thingsboard IoT Platform",
+  "Data Sources Layer::ESP8266/ESP32 Sensor Nodes": "ESP8266/ESP32 Sensor Nodes",
+  "Data Sources Layer::ModBus Smart Meters": "ModBus Smart Meters",
+  "Deployment & Infrastructure Layer::Agile-Stack": "Agile-Stack",
+  "Deployment & Infrastructure Layer::Container Management::Docker Container": "Docker Container",
+  "Deployment & Infrastructure Layer::Container Management::Resin.io (Balena)": "Resin.io (Balena)",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::MQTT Client Bundle": "MQTT Client Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::ModBus Driver Bundle": "ModBus Driver Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::OTA Update Manager Bundle": "OTA Update Manager Bundle",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Service Registry": "Service Registry",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)::Thingsboard Integration Bundle": "Thingsboard Integration Bundle",
+  "Kura": "Kura",
+  "Middleware & Message Broker Layer::Artemis MQTT Broker": "Artemis MQTT Broker",
+  "Deployment & Infrastructure Layer::Container Management": "Container Management",
+  "GatewayXM - IoT Gateway::Eclipse Kura (OSGi Runtime)": "Eclipse Kura (OSGi Runtime)",
+  "Cloud & IoT Platform Layer": "Cloud & IoT Platform Layer",
+  "Data Sources Layer": "Data Sources Layer",
+  "Deployment & Infrastructure Layer": "Deployment & Infrastructure Layer",
+  "GatewayXM - IoT Gateway": "GatewayXM - IoT Gateway",
+  "Middleware & Message Broker Layer": "Middleware & Message Broker Layer"
+ },
+ "notes": []
+}

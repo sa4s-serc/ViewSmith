@@ -1,0 +1,81 @@
+@startuml
+title Qubes OS CTAP Proxy - Component Architecture (Security Focus)
+
+skinparam componentStyle uml2
+
+package "Frontend VM\n(Browser Domain)" as frontend {
+    component [Web Browser] as browser
+    component [HID Device\nEmulation Layer] as hid_emu
+    component [CTAP Client\nComponent] as ctap_client
+    component [Qrexec Client\nTransport] as qrexec_client
+}
+
+package "Secure Inter-VM Channel\n(Qrexec Encrypted IPC)" as secure_channel {
+    component [Qrexec IPC\nService] as qrexec_service
+    component [Policy Enforcement\nEngine] as policy_engine
+}
+
+package "Backend VM\n(sys-usb Domain)" as backend {
+    component [Qrexec Server\nTransport] as qrexec_server
+    component [CTAP1/U2F\nProtocol Handler] as ctap1_handler
+    component [CTAP2\nProtocol Handler] as ctap2_handler
+    component [USB HID\nDevice Interface] as usb_interface
+    component [System Services\n(systemd/udev)] as sys_services
+}
+
+component [Physical CTAP\nAuthenticator Token] as token
+
+browser --> hid_emu : interact with\nemulated device
+hid_emu --> ctap_client : CTAP\nrequests
+ctap_client --> qrexec_client : encrypt &\nsend request
+qrexec_client --> qrexec_service : inter-VM\ncommunication
+qrexec_service --> policy_engine : validate\naccess policy
+
+policy_engine --> qrexec_server : authorized\nrequest
+qrexec_server --> ctap1_handler : CTAP1/U2F\nrequests
+qrexec_server --> ctap2_handler : CTAP2\nrequests
+
+ctap1_handler --> usb_interface : send CTAP1\ncommand
+ctap2_handler --> usb_interface : send CTAP2\ncommand
+
+usb_interface --> token : USB HID\nprotocol
+token --> usb_interface : token\nresponse
+
+usb_interface --> ctap1_handler : parse CTAP1\nresponse
+usb_interface --> ctap2_handler : parse CTAP2\nresponse
+
+ctap1_handler --> qrexec_server : encapsulate\nresponse
+ctap2_handler --> qrexec_server : encapsulate\nresponse
+
+qrexec_server --> policy_engine : return\nresponse
+policy_engine --> qrexec_client : deliver authorized\nresponse
+qrexec_client --> ctap_client : decrypt\nresponse
+ctap_client --> hid_emu : emulated device\nresponse
+hid_emu --> browser : deliver to\napplication
+
+sys_services -.-> qrexec_service : manage\ndaemon
+sys_services -.-> policy_engine : load\npolicies
+sys_services -.-> usb_interface : configure\ndevice permissions
+
+note right of frontend
+  Security: Browser isolated
+  from direct USB access
+  HID emulation proxies access
+end note
+
+note right of secure_channel
+  Security Boundary:
+  - VM-to-VM isolation
+  - Encrypted Qrexec IPC
+  - Policy-based access control
+  - Request/response validation
+end note
+
+note right of backend
+  Security: Backend VM 
+  isolated from browser
+  handles physical device
+  with controlled access
+end note
+
+@enduml

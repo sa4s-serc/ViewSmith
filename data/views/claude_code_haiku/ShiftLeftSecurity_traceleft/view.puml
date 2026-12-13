@@ -1,0 +1,59 @@
+@startuml
+title Sequence Diagram: TraceLeft System Control Flow and Deployment
+
+participant "User/CLI Tool" as user
+participant "Cobra\nCommand Handler" as cobra
+participant "Text Processing\n(norm, collate, idna)" as text
+participant "System Interaction\n(unix/windows)" as syscall
+participant "eBPF & Monitoring\n(gobpf)" as ebpf
+participant "Output Formatter\n(YAML, Text)" as output
+
+user -> cobra: Execute Command with Arguments
+activate cobra
+
+cobra -> cobra: Parse Command Hierarchy\nValidate Flags & Arguments
+note over cobra: Hierarchical command structure\nvia spf13/cobra framework
+
+cobra -> text: Process Text Input\n(normalize, collate)
+activate text
+
+text -> text: Normalize Unicode\n(NFC, NFD, NFKC, NFKD)\nApply IDNA Mapping
+
+text -> text: Collation Rules\nHandle BiDi Text Processing
+
+cobra <- text: Return Processed Text
+deactivate text
+
+cobra -> syscall: Invoke System Operations\n(socket, kprobe, tracepoint)
+activate syscall
+
+alt Unix/Linux Platform
+  syscall -> syscall: Call Unix API\n(golang.org/x/sys/unix)
+  note over syscall: Direct syscalls via unsafe\nfor socket operations
+else Windows Platform
+  syscall -> syscall: Call Win32 API\n(golang.org/x/sys/windows)
+  note over syscall: Windows kernel bindings\nvia syscall interface
+end
+
+syscall -> ebpf: Load & Attach eBPF Program\n(kprobes, cgroup, tracepoints)
+activate ebpf
+
+ebpf -> ebpf: Initialize BPF Filesystem\nAttach to Kernel Events
+
+syscall <- ebpf: Return Monitoring Handle\n& Event Data
+deactivate ebpf
+
+cobra <- syscall: Return System Call Result
+deactivate syscall
+
+cobra -> output: Format Result\n(YAML, Text, JSON)
+activate output
+
+output -> output: Apply Text Processing\nfor Display Output\nHandle Character Encodings
+
+user <- output: Return Formatted Result\n& Status
+deactivate output
+
+deactivate cobra
+
+@enduml

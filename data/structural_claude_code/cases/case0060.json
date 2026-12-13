@@ -1,0 +1,37 @@
+{
+ "view_context": "Repository Name: liyangbing/rocketmq-http-gateway; Concern: connectivity; Behavior: static; Granularity: medium; Components Nature: servers, technologies, sub-systems; Connectors Nature: communication; Architecture Scope: entire+; Architectural Styles: client-server, publish-subscribe; Nested Components?: y",
+ "reference_entities": {
+  "r1": "Client",
+  "r2": "Gateway::Netty Producer Server",
+  "r3": "Gateway::[{\"app\":\"gateway_demo\",\"callback\":\"http://www.xxx.com/index.do\",\"tag\":\"\",\"topic\":\"test\"}]",
+  "r4": "Gateway::Subscription Watcher",
+  "r5": "Gateway::ZK/Nacos/Etcd",
+  "r6": "Gateway::Consumer Processor",
+  "r7": "Client #2",
+  "r8": "RocketMQ"
+ },
+ "generated_entities": {
+  "p1": "Common Layer::MessageProduceRequest",
+  "p2": "Common Layer::Service Base",
+  "p3": "Common Layer::Subscription Data",
+  "p4": "Configuration::Spring Context",
+  "p5": "Configuration::gateway.properties",
+  "p6": "Configuration::spring.xml",
+  "p7": "External Systems::Consumer HTTP Endpoint",
+  "p8": "External Systems::HTTP Client",
+  "p9": "External Systems::RocketMQ Cluster",
+  "p10": "Processor Layer::ConsumerManager",
+  "p11": "Processor Layer::HttpExecutor",
+  "p12": "Processor Layer::HttpMessageListenerConcurrently",
+  "p13": "Processor Layer::ProduceMessageProcessor",
+  "p14": "Processor Layer::ProducerManager",
+  "p15": "Processor Layer::SubscriptionChangeWatcher",
+  "p16": "Transport Layer::GatewayLoggingHandler",
+  "p17": "Transport Layer::HttpClients Factory",
+  "p18": "Transport Layer::Netty Server",
+  "p19": "Transport Layer::NettyConnectionManageHandler",
+  "p20": "Transport Layer::RequestDecoder",
+  "p21": "Transport Layer::RequestValidator",
+  "p22": "Transport Layer::ResponseEncoder"
+ }
+}

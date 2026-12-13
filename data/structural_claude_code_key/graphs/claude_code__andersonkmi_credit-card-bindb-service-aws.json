@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "External Client",
+  "API Gateway",
+  "S3",
+  "CSV Ingestion Lambda",
+  "SQS/Kinesis",
+  "Message Splitter Lambda",
+  "Data Transformation Lambda",
+  "DynamoDB"
+ ],
+ "entity_nodes": [
+  "External Client",
+  "API Gateway",
+  "S3",
+  "CSV Ingestion Lambda",
+  "SQS/Kinesis",
+  "Message Splitter Lambda",
+  "Data Transformation Lambda",
+  "DynamoDB"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "CSV Ingestion Lambda"
+  ],
+  [
+   "API Gateway",
+   "Data Transformation Lambda"
+  ],
+  [
+   "API Gateway",
+   "External Client"
+  ],
+  [
+   "API Gateway",
+   "S3"
+  ],
+  [
+   "CSV Ingestion Lambda",
+   "API Gateway"
+  ],
+  [
+   "CSV Ingestion Lambda",
+   "CSV Ingestion Lambda"
+  ],
+  [
+   "CSV Ingestion Lambda",
+   "S3"
+  ],
+  [
+   "CSV Ingestion Lambda",
+   "SQS/Kinesis"
+  ],
+  [
+   "Data Transformation Lambda",
+   "API Gateway"
+  ],
+  [
+   "Data Transformation Lambda",
+   "Data Transformation Lambda"
+  ],
+  [
+   "Data Transformation Lambda",
+   "DynamoDB"
+  ],
+  [
+   "Data Transformation Lambda",
+   "SQS/Kinesis"
+  ],
+  [
+   "DynamoDB",
+   "Data Transformation Lambda"
+  ],
+  [
+   "External Client",
+   "API Gateway"
+  ],
+  [
+   "Message Splitter Lambda",
+   "Message Splitter Lambda"
+  ],
+  [
+   "Message Splitter Lambda",
+   "SQS/Kinesis"
+  ],
+  [
+   "S3",
+   "API Gateway"
+  ],
+  [
+   "S3",
+   "CSV Ingestion Lambda"
+  ],
+  [
+   "SQS/Kinesis",
+   "CSV Ingestion Lambda"
+  ],
+  [
+   "SQS/Kinesis",
+   "Data Transformation Lambda"
+  ],
+  [
+   "SQS/Kinesis",
+   "Message Splitter Lambda"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Client": "External Client",
+  "API Gateway": "API Gateway",
+  "S3": "S3",
+  "CSV Ingestion Lambda": "CSV Ingestion Lambda",
+  "SQS/Kinesis": "SQS/Kinesis",
+  "Message Splitter Lambda": "Message Splitter Lambda",
+  "Data Transformation Lambda": "Data Transformation Lambda",
+  "DynamoDB": "DynamoDB"
+ },
+ "notes": []
+}

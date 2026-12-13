@@ -1,0 +1,94 @@
+@startuml
+!theme plain
+
+title gr-corrsounder: Channel Sounding Module for GNU Radio
+
+package "External Dependencies" {
+    component [GNU Radio] as gr
+    component [Boost Libraries] as boost
+    component [CMake Build System] as cmake
+}
+
+package "gr-corrsounder Module" {
+
+    package "C++ Core Signal Processing Layer" {
+        component [FZC/MLS Sequence\nGenerator] as fzc_mls
+        component [FZC Correlator] as fzc_corr
+        component [General Correlator] as correlator
+        component [Error Correction] as error_corr
+        component [Moving Average Filter] as moving_avg
+        component [Sequence Gate] as seq_gate
+        component [Ramdisk File Sink] as file_sink
+        component [IR SNR Detector] as ir_snr
+        component [Overflow Detection] as overflow
+    }
+
+    package "SWIG Python Binding Layer" {
+        component [SWIG Interface\nGenerator] as swig
+    }
+
+    package "Python Integration Layer" {
+        component [Python Module\nWrappers] as py_wrap
+    }
+}
+
+package "pycorrsounder Package" {
+    component [FZC Sequence\nAlgorithm] as pycorr_fzc
+    component [Correlation\nAlgorithm] as pycorr_corr
+    component [Python Utilities] as pycorr_util
+}
+
+package "Applications & Tools" {
+    component [GNU Radio Companion\n(GRC) Integration] as grc
+    component [Example Flowgraphs] as examples
+    component [Application Scripts] as apps
+    component [Unit Tests] as tests
+    component [Doxygen Parser\n(doxyxml)] as docs
+}
+
+' Core Dependencies
+gr --> fzc_mls
+gr --> fzc_corr
+gr --> correlator
+gr --> seq_gate
+gr --> file_sink
+gr --> ir_snr
+
+boost --> fzc_mls
+boost --> fzc_corr
+boost --> correlator
+
+cmake -.-> swig
+
+' SWIG Binding Layer connects C++ to Python
+swig --> fzc_mls
+swig --> fzc_corr
+swig --> correlator
+swig --> error_corr
+swig --> moving_avg
+swig --> seq_gate
+swig --> file_sink
+swig --> ir_snr
+swig --> overflow
+
+' Python Wrapper uses SWIG bindings
+py_wrap --> swig
+
+' C++ Core uses pycorrsounder algorithms
+fzc_mls --> pycorr_fzc
+fzc_corr --> pycorr_fzc
+correlator --> pycorr_corr
+
+' Applications and Tools
+grc --> py_wrap
+examples --> gr
+apps --> pycorr_util
+tests --> py_wrap
+tests --> pycorr_fzc
+tests --> pycorr_corr
+docs -.-> py_wrap
+
+' Tagged Stream interaction
+overflow --> seq_gate
+
+@enduml

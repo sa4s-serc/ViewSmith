@@ -1,0 +1,400 @@
+{
+ "nodes": [
+  "Client Layer::Client Application",
+  "Client Layer::Hiredis Library",
+  "Client Layer::Redigo Library",
+  "Coordination Layer::Codis Dashboard",
+  "Coordination Layer::Codis FE",
+  "Coordination Layer::ZooKeeper/Etcd",
+  "Core Libraries::Lua Scripting Engine",
+  "Core Libraries::ae Event Loop",
+  "Core Libraries::jemalloc",
+  "Core Libraries::rio Stream",
+  "Core Libraries::zmalloc",
+  "High Availability Layer::Redis Sentinel 1",
+  "High Availability Layer::Redis Sentinel 2",
+  "High Availability Layer::Redis Sentinel 3",
+  "Monitoring & Metrics::InfluxDB",
+  "Monitoring & Metrics::Metrics Collector",
+  "Monitoring & Metrics::StatsD",
+  "Persistence Layer::AOF Logs",
+  "Persistence Layer::AOF Logs::AOF File 1",
+  "Persistence Layer::AOF Logs::AOF File 2",
+  "Persistence Layer::AOF Logs::AOF File N",
+  "Persistence Layer::RDB Snapshots",
+  "Persistence Layer::RDB Snapshots::RDB File 1",
+  "Persistence Layer::RDB Snapshots::RDB File 2",
+  "Persistence Layer::RDB Snapshots::RDB File N",
+  "Proxy Layer::Codis Proxy 1",
+  "Proxy Layer::Codis Proxy 2",
+  "Proxy Layer::Codis Proxy N",
+  "Proxy Layer::Proxy Components",
+  "Proxy Layer::Proxy Components::Connection Pool",
+  "Proxy Layer::Proxy Components::Request Handler",
+  "Proxy Layer::Proxy Components::Slot Routing",
+  "Redis Cluster Layer::Group 1::Redis Master 1",
+  "Redis Cluster Layer::Group 1::Redis Slave 1a",
+  "Redis Cluster Layer::Group 1::Redis Slave 1b",
+  "Redis Cluster Layer::Group 2::Redis Master 2",
+  "Redis Cluster Layer::Group 2::Redis Slave 2a",
+  "Redis Cluster Layer::Group N::Redis Master N",
+  "Redis Cluster Layer::Group N::Redis Slave Na",
+  "Client Layer",
+  "Coordination Layer",
+  "Core Libraries",
+  "High Availability Layer",
+  "Monitoring & Metrics",
+  "Persistence Layer",
+  "Proxy Layer",
+  "Redis Cluster Layer",
+  "Redis Cluster Layer::Group 1",
+  "Redis Cluster Layer::Group 2",
+  "Redis Cluster Layer::Group N"
+ ],
+ "entity_nodes": [
+  "Client Layer::Client Application",
+  "Client Layer::Hiredis Library",
+  "Client Layer::Redigo Library",
+  "Coordination Layer::Codis Dashboard",
+  "Coordination Layer::Codis FE",
+  "Coordination Layer::ZooKeeper/Etcd",
+  "Core Libraries::Lua Scripting Engine",
+  "Core Libraries::ae Event Loop",
+  "Core Libraries::jemalloc",
+  "Core Libraries::rio Stream",
+  "Core Libraries::zmalloc",
+  "High Availability Layer::Redis Sentinel 1",
+  "High Availability Layer::Redis Sentinel 2",
+  "High Availability Layer::Redis Sentinel 3",
+  "Monitoring & Metrics::InfluxDB",
+  "Monitoring & Metrics::Metrics Collector",
+  "Monitoring & Metrics::StatsD",
+  "Persistence Layer::AOF Logs",
+  "Persistence Layer::AOF Logs::AOF File 1",
+  "Persistence Layer::AOF Logs::AOF File 2",
+  "Persistence Layer::AOF Logs::AOF File N",
+  "Persistence Layer::RDB Snapshots",
+  "Persistence Layer::RDB Snapshots::RDB File 1",
+  "Persistence Layer::RDB Snapshots::RDB File 2",
+  "Persistence Layer::RDB Snapshots::RDB File N",
+  "Proxy Layer::Codis Proxy 1",
+  "Proxy Layer::Codis Proxy 2",
+  "Proxy Layer::Codis Proxy N",
+  "Proxy Layer::Proxy Components",
+  "Proxy Layer::Proxy Components::Connection Pool",
+  "Proxy Layer::Proxy Components::Request Handler",
+  "Proxy Layer::Proxy Components::Slot Routing",
+  "Redis Cluster Layer::Group 1::Redis Master 1",
+  "Redis Cluster Layer::Group 1::Redis Slave 1a",
+  "Redis Cluster Layer::Group 1::Redis Slave 1b",
+  "Redis Cluster Layer::Group 2::Redis Master 2",
+  "Redis Cluster Layer::Group 2::Redis Slave 2a",
+  "Redis Cluster Layer::Group N::Redis Master N",
+  "Redis Cluster Layer::Group N::Redis Slave Na"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Coordination Layer",
+  "Core Libraries",
+  "High Availability Layer",
+  "Monitoring & Metrics",
+  "Persistence Layer",
+  "Proxy Layer",
+  "Redis Cluster Layer",
+  "Redis Cluster Layer::Group 1",
+  "Redis Cluster Layer::Group 2",
+  "Redis Cluster Layer::Group N"
+ ],
+ "edges": [
+  [
+   "Client Layer::Client Application",
+   "Client Layer::Hiredis Library"
+  ],
+  [
+   "Client Layer::Client Application",
+   "Client Layer::Redigo Library"
+  ],
+  [
+   "Client Layer::Hiredis Library",
+   "Proxy Layer::Codis Proxy 1"
+  ],
+  [
+   "Client Layer::Hiredis Library",
+   "Proxy Layer::Codis Proxy 2"
+  ],
+  [
+   "Client Layer::Redigo Library",
+   "Proxy Layer::Codis Proxy 1"
+  ],
+  [
+   "Client Layer::Redigo Library",
+   "Proxy Layer::Codis Proxy N"
+  ],
+  [
+   "Coordination Layer::Codis Dashboard",
+   "Coordination Layer::ZooKeeper/Etcd"
+  ],
+  [
+   "Coordination Layer::Codis Dashboard",
+   "Proxy Layer::Codis Proxy 1"
+  ],
+  [
+   "Coordination Layer::Codis Dashboard",
+   "Proxy Layer::Codis Proxy 2"
+  ],
+  [
+   "Coordination Layer::Codis Dashboard",
+   "Proxy Layer::Codis Proxy N"
+  ],
+  [
+   "Coordination Layer::Codis FE",
+   "Coordination Layer::Codis Dashboard"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 1",
+   "High Availability Layer::Redis Sentinel 2"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 1",
+   "High Availability Layer::Redis Sentinel 3"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 1",
+   "Redis Cluster Layer::Group 1::Redis Master 1"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 1",
+   "Redis Cluster Layer::Group 2::Redis Master 2"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 1",
+   "Redis Cluster Layer::Group N::Redis Master N"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 2",
+   "High Availability Layer::Redis Sentinel 1"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 2",
+   "High Availability Layer::Redis Sentinel 3"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 2",
+   "Redis Cluster Layer::Group 1::Redis Master 1"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 2",
+   "Redis Cluster Layer::Group 2::Redis Master 2"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 3",
+   "High Availability Layer::Redis Sentinel 1"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 3",
+   "High Availability Layer::Redis Sentinel 2"
+  ],
+  [
+   "High Availability Layer::Redis Sentinel 3",
+   "Redis Cluster Layer::Group N::Redis Master N"
+  ],
+  [
+   "Monitoring & Metrics::Metrics Collector",
+   "Monitoring & Metrics::InfluxDB"
+  ],
+  [
+   "Monitoring & Metrics::Metrics Collector",
+   "Monitoring & Metrics::StatsD"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Coordination Layer::ZooKeeper/Etcd"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Core Libraries::ae Event Loop"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Core Libraries::jemalloc"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Monitoring & Metrics::Metrics Collector"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Proxy Layer::Proxy Components"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 1",
+   "Proxy Layer::Proxy Components::Connection Pool"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 2",
+   "Coordination Layer::ZooKeeper/Etcd"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 2",
+   "Monitoring & Metrics::Metrics Collector"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 2",
+   "Proxy Layer::Proxy Components"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 2",
+   "Redis Cluster Layer::Group 1::Redis Master 1"
+  ],
+  [
+   "Proxy Layer::Codis Proxy 2",
+   "Redis Cluster Layer::Group 2::Redis Master 2"
+  ],
+  [
+   "Proxy Layer::Codis Proxy N",
+   "Coordination Layer::ZooKeeper/Etcd"
+  ],
+  [
+   "Proxy Layer::Codis Proxy N",
+   "Proxy Layer::Proxy Components"
+  ],
+  [
+   "Proxy Layer::Codis Proxy N",
+   "Redis Cluster Layer::Group N::Redis Master N"
+  ],
+  [
+   "Proxy Layer::Proxy Components::Connection Pool",
+   "Redis Cluster Layer::Group 1::Redis Master 1"
+  ],
+  [
+   "Proxy Layer::Proxy Components::Connection Pool",
+   "Redis Cluster Layer::Group 2::Redis Master 2"
+  ],
+  [
+   "Proxy Layer::Proxy Components::Connection Pool",
+   "Redis Cluster Layer::Group N::Redis Master N"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Core Libraries::Lua Scripting Engine"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Core Libraries::ae Event Loop"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Core Libraries::jemalloc"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Core Libraries::rio Stream"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Core Libraries::zmalloc"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Monitoring & Metrics::Metrics Collector"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Persistence Layer::AOF Logs"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Persistence Layer::RDB Snapshots"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Redis Cluster Layer::Group 1::Redis Slave 1a"
+  ],
+  [
+   "Redis Cluster Layer::Group 1::Redis Master 1",
+   "Redis Cluster Layer::Group 1::Redis Slave 1b"
+  ],
+  [
+   "Redis Cluster Layer::Group 2::Redis Master 2",
+   "Monitoring & Metrics::Metrics Collector"
+  ],
+  [
+   "Redis Cluster Layer::Group 2::Redis Master 2",
+   "Persistence Layer::AOF Logs"
+  ],
+  [
+   "Redis Cluster Layer::Group 2::Redis Master 2",
+   "Persistence Layer::RDB Snapshots"
+  ],
+  [
+   "Redis Cluster Layer::Group 2::Redis Master 2",
+   "Redis Cluster Layer::Group 2::Redis Slave 2a"
+  ],
+  [
+   "Redis Cluster Layer::Group N::Redis Master N",
+   "Persistence Layer::AOF Logs"
+  ],
+  [
+   "Redis Cluster Layer::Group N::Redis Master N",
+   "Persistence Layer::RDB Snapshots"
+  ],
+  [
+   "Redis Cluster Layer::Group N::Redis Master N",
+   "Redis Cluster Layer::Group N::Redis Slave Na"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer::Client Application": "Client Application",
+  "Client Layer::Hiredis Library": "Hiredis Library",
+  "Client Layer::Redigo Library": "Redigo Library",
+  "Coordination Layer::Codis Dashboard": "Codis Dashboard",
+  "Coordination Layer::Codis FE": "Codis FE",
+  "Coordination Layer::ZooKeeper/Etcd": "ZooKeeper/Etcd",
+  "Core Libraries::Lua Scripting Engine": "Lua Scripting Engine",
+  "Core Libraries::ae Event Loop": "ae Event Loop",
+  "Core Libraries::jemalloc": "jemalloc",
+  "Core Libraries::rio Stream": "rio Stream",
+  "Core Libraries::zmalloc": "zmalloc",
+  "High Availability Layer::Redis Sentinel 1": "Redis Sentinel 1",
+  "High Availability Layer::Redis Sentinel 2": "Redis Sentinel 2",
+  "High Availability Layer::Redis Sentinel 3": "Redis Sentinel 3",
+  "Monitoring & Metrics::InfluxDB": "InfluxDB",
+  "Monitoring & Metrics::Metrics Collector": "Metrics Collector",
+  "Monitoring & Metrics::StatsD": "StatsD",
+  "Persistence Layer::AOF Logs": "AOF Logs",
+  "Persistence Layer::AOF Logs::AOF File 1": "AOF File 1",
+  "Persistence Layer::AOF Logs::AOF File 2": "AOF File 2",
+  "Persistence Layer::AOF Logs::AOF File N": "AOF File N",
+  "Persistence Layer::RDB Snapshots": "RDB Snapshots",
+  "Persistence Layer::RDB Snapshots::RDB File 1": "RDB File 1",
+  "Persistence Layer::RDB Snapshots::RDB File 2": "RDB File 2",
+  "Persistence Layer::RDB Snapshots::RDB File N": "RDB File N",
+  "Proxy Layer::Codis Proxy 1": "Codis Proxy 1",
+  "Proxy Layer::Codis Proxy 2": "Codis Proxy 2",
+  "Proxy Layer::Codis Proxy N": "Codis Proxy N",
+  "Proxy Layer::Proxy Components": "Proxy Components",
+  "Proxy Layer::Proxy Components::Connection Pool": "Connection Pool",
+  "Proxy Layer::Proxy Components::Request Handler": "Request Handler",
+  "Proxy Layer::Proxy Components::Slot Routing": "Slot Routing",
+  "Redis Cluster Layer::Group 1::Redis Master 1": "Redis Master 1",
+  "Redis Cluster Layer::Group 1::Redis Slave 1a": "Redis Slave 1a",
+  "Redis Cluster Layer::Group 1::Redis Slave 1b": "Redis Slave 1b",
+  "Redis Cluster Layer::Group 2::Redis Master 2": "Redis Master 2",
+  "Redis Cluster Layer::Group 2::Redis Slave 2a": "Redis Slave 2a",
+  "Redis Cluster Layer::Group N::Redis Master N": "Redis Master N",
+  "Redis Cluster Layer::Group N::Redis Slave Na": "Redis Slave Na",
+  "Client Layer": "Client Layer",
+  "Coordination Layer": "Coordination Layer",
+  "Core Libraries": "Core Libraries",
+  "High Availability Layer": "High Availability Layer",
+  "Monitoring & Metrics": "Monitoring & Metrics",
+  "Persistence Layer": "Persistence Layer",
+  "Proxy Layer": "Proxy Layer",
+  "Redis Cluster Layer": "Redis Cluster Layer",
+  "Redis Cluster Layer::Group 1": "Group 1",
+  "Redis Cluster Layer::Group 2": "Group 2",
+  "Redis Cluster Layer::Group N": "Group N"
+ },
+ "notes": []
+}

@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "User",
+  "Webex Teams Room",
+  "Webex Teams Webhook",
+  "AWS API Gateway",
+  "AWS Lambda (main)",
+  "getJoke()",
+  "icanhazdadjoke API",
+  "postJoke()",
+  "Webex Teams API"
+ ],
+ "entity_nodes": [
+  "User",
+  "Webex Teams Room",
+  "Webex Teams Webhook",
+  "AWS API Gateway",
+  "AWS Lambda (main)",
+  "getJoke()",
+  "icanhazdadjoke API",
+  "postJoke()",
+  "Webex Teams API"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AWS API Gateway",
+   "AWS Lambda (main)"
+  ],
+  [
+   "AWS API Gateway",
+   "Webex Teams Webhook"
+  ],
+  [
+   "AWS Lambda (main)",
+   "AWS API Gateway"
+  ],
+  [
+   "AWS Lambda (main)",
+   "getJoke()"
+  ],
+  [
+   "AWS Lambda (main)",
+   "postJoke()"
+  ],
+  [
+   "User",
+   "Webex Teams Room"
+  ],
+  [
+   "Webex Teams API",
+   "postJoke()"
+  ],
+  [
+   "Webex Teams Room",
+   "User"
+  ],
+  [
+   "Webex Teams Room",
+   "Webex Teams Webhook"
+  ],
+  [
+   "Webex Teams Webhook",
+   "AWS API Gateway"
+  ],
+  [
+   "Webex Teams Webhook",
+   "Webex Teams Room"
+  ],
+  [
+   "getJoke()",
+   "AWS Lambda (main)"
+  ],
+  [
+   "getJoke()",
+   "getJoke()"
+  ],
+  [
+   "getJoke()",
+   "icanhazdadjoke API"
+  ],
+  [
+   "icanhazdadjoke API",
+   "getJoke()"
+  ],
+  [
+   "postJoke()",
+   "AWS Lambda (main)"
+  ],
+  [
+   "postJoke()",
+   "Webex Teams API"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Webex Teams Room": "Webex Teams Room",
+  "Webex Teams Webhook": "Webex Teams Webhook",
+  "AWS API Gateway": "AWS API Gateway",
+  "AWS Lambda (main)": "AWS Lambda (main)",
+  "getJoke()": "getJoke()",
+  "icanhazdadjoke API": "icanhazdadjoke API",
+  "postJoke()": "postJoke()",
+  "Webex Teams API": "Webex Teams API"
+ },
+ "notes": []
+}

@@ -1,0 +1,34 @@
+@startuml
+actor "Webex Teams\nRoom" as User
+participant "API Gateway" as Gateway
+participant "Lambda\nFunction" as Lambda
+participant "Joke API\n(icanhazdadjoke.com)" as JokeAPI
+participant "Webex Teams\nAPI" as TeamsAPI
+
+User ->> Gateway: 1. Webhook: Bot mentioned
+activate Gateway
+
+Gateway ->> Lambda: 2. Invoke function
+activate Lambda
+
+Lambda ->> JokeAPI: 3. getJoke(): HTTP GET
+activate JokeAPI
+
+JokeAPI ->> Lambda: 4. Return joke (JSON)
+deactivate JokeAPI
+
+Lambda ->> TeamsAPI: 5. postJoke(): POST message\n(bot token, room ID)
+activate TeamsAPI
+
+TeamsAPI ->> User: 6. Post joke to room
+deactivate TeamsAPI
+
+TeamsAPI ->> Lambda: 7. Success response
+deactivate TeamsAPI
+
+Lambda ->> Gateway: 8. Return success
+deactivate Lambda
+
+Gateway ->> User: 9. Webhook acknowledged
+deactivate Gateway
+@enduml

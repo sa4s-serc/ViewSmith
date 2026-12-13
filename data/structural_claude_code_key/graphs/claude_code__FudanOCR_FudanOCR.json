@@ -1,0 +1,644 @@
+{
+ "nodes": [
+  "Backbone Networks::Backbone Interface",
+  "Backbone Networks::FPN",
+  "Backbone Networks::Feature Extractors",
+  "Configuration Management::Config Interface",
+  "Configuration Management::YAML Configs",
+  "Core Training Engine::Trainer Base Class",
+  "Core Training Engine::Training Engine",
+  "Core Training Engine::Training Interface",
+  "Custom Operations & Layers::CUDA Operations",
+  "Custom Operations & Layers::Custom Loss Functions",
+  "Custom Operations & Layers::Custom Ops Interface",
+  "Custom Operations & Layers::Cython Operations",
+  "Custom Operations & Layers::FrozenBatchNorm2d",
+  "Custom Operations & Layers::PSE Python Impl",
+  "Data Management::Data Augmentation",
+  "Data Management::Data Interface",
+  "Data Management::Data Loaders",
+  "Data Management::Dataset Definitions",
+  "Data Management::LMDB Dataset Creator",
+  "Data Management::Preprocessing Pipeline",
+  "Dataset Support::ArT Dataset",
+  "Dataset Support::COCO Dataset",
+  "Dataset Support::CTW1500 Dataset",
+  "Dataset Support::Dataset Interface",
+  "Dataset Support::ICDAR Dataset",
+  "Dataset Support::LSVT Dataset",
+  "Dataset Support::SynthText Dataset",
+  "Dataset Support::TotalText Dataset",
+  "Dataset Support::VOC Dataset",
+  "Deep Learning Frameworks::Framework Interface",
+  "Deep Learning Frameworks::PyTorch",
+  "Deep Learning Frameworks::TensorFlow",
+  "Entry Point::main.py",
+  "Evaluation Metrics::Accuracy",
+  "Evaluation Metrics::Evaluation Interface",
+  "Evaluation Metrics::Levenshtein Distance",
+  "Evaluation Metrics::Polygon IoU",
+  "Evaluation Metrics::Precision/Recall/F-measure",
+  "Model Registry & Factory::Model Creation Interface",
+  "Model Registry & Factory::Model Factory",
+  "Model Registry & Factory::Registry Pattern",
+  "Post-Processing::Confidence Filter",
+  "Post-Processing::Geometric Constraints",
+  "Post-Processing::NMS CPU",
+  "Post-Processing::NMS CUDA",
+  "Post-Processing::Post-Processing Interface",
+  "ROI Operations::ROI Heads",
+  "ROI Operations::ROI Interface",
+  "ROI Operations::ROIAlign",
+  "ROI Operations::ROIPool",
+  "ROI Operations::RROIAlign",
+  "Super-Resolution::DocumentSR Model",
+  "Super-Resolution::SR Interface",
+  "Text Detection Models::AdvancedEAST",
+  "Text Detection Models::Detection Interface",
+  "Text Detection Models::EAST",
+  "Text Detection Models::LSN",
+  "Text Detection Models::PSENet",
+  "Text Detection Models::PixelLink",
+  "Text Detection Models::RRPN",
+  "Text Detection Models::TextSnake",
+  "Text Recognition Models::CAPSOCR",
+  "Text Recognition Models::CRNN",
+  "Text Recognition Models::DAN",
+  "Text Recognition Models::GRCNN",
+  "Text Recognition Models::HARN",
+  "Text Recognition Models::MORAN",
+  "Text Recognition Models::MORAN_V2",
+  "Text Recognition Models::RARE",
+  "Text Recognition Models::Recognition Interface",
+  "Text Recognition Models::SAR",
+  "Training Scripts::EAST Training",
+  "Training Scripts::HARN Training",
+  "Training Scripts::PSENet Training",
+  "Training Scripts::Training Script Interface",
+  "Backbone Networks",
+  "Configuration Management",
+  "Core Training Engine",
+  "Custom Operations & Layers",
+  "Data Management",
+  "Dataset Support",
+  "Deep Learning Frameworks",
+  "Entry Point",
+  "Evaluation Metrics",
+  "Model Registry & Factory",
+  "Post-Processing",
+  "ROI Operations",
+  "Super-Resolution",
+  "Text Detection Models",
+  "Text Recognition Models",
+  "Training Scripts"
+ ],
+ "entity_nodes": [
+  "Backbone Networks::Backbone Interface",
+  "Backbone Networks::FPN",
+  "Backbone Networks::Feature Extractors",
+  "Configuration Management::Config Interface",
+  "Configuration Management::YAML Configs",
+  "Core Training Engine::Trainer Base Class",
+  "Core Training Engine::Training Engine",
+  "Core Training Engine::Training Interface",
+  "Custom Operations & Layers::CUDA Operations",
+  "Custom Operations & Layers::Custom Loss Functions",
+  "Custom Operations & Layers::Custom Ops Interface",
+  "Custom Operations & Layers::Cython Operations",
+  "Custom Operations & Layers::FrozenBatchNorm2d",
+  "Custom Operations & Layers::PSE Python Impl",
+  "Data Management::Data Augmentation",
+  "Data Management::Data Interface",
+  "Data Management::Data Loaders",
+  "Data Management::Dataset Definitions",
+  "Data Management::LMDB Dataset Creator",
+  "Data Management::Preprocessing Pipeline",
+  "Dataset Support::ArT Dataset",
+  "Dataset Support::COCO Dataset",
+  "Dataset Support::CTW1500 Dataset",
+  "Dataset Support::Dataset Interface",
+  "Dataset Support::ICDAR Dataset",
+  "Dataset Support::LSVT Dataset",
+  "Dataset Support::SynthText Dataset",
+  "Dataset Support::TotalText Dataset",
+  "Dataset Support::VOC Dataset",
+  "Deep Learning Frameworks::Framework Interface",
+  "Deep Learning Frameworks::PyTorch",
+  "Deep Learning Frameworks::TensorFlow",
+  "Entry Point::main.py",
+  "Evaluation Metrics::Accuracy",
+  "Evaluation Metrics::Evaluation Interface",
+  "Evaluation Metrics::Levenshtein Distance",
+  "Evaluation Metrics::Polygon IoU",
+  "Evaluation Metrics::Precision/Recall/F-measure",
+  "Model Registry & Factory::Model Creation Interface",
+  "Model Registry & Factory::Model Factory",
+  "Model Registry & Factory::Registry Pattern",
+  "Post-Processing::Confidence Filter",
+  "Post-Processing::Geometric Constraints",
+  "Post-Processing::NMS CPU",
+  "Post-Processing::NMS CUDA",
+  "Post-Processing::Post-Processing Interface",
+  "ROI Operations::ROI Heads",
+  "ROI Operations::ROI Interface",
+  "ROI Operations::ROIAlign",
+  "ROI Operations::ROIPool",
+  "ROI Operations::RROIAlign",
+  "Super-Resolution::DocumentSR Model",
+  "Super-Resolution::SR Interface",
+  "Text Detection Models::AdvancedEAST",
+  "Text Detection Models::Detection Interface",
+  "Text Detection Models::EAST",
+  "Text Detection Models::LSN",
+  "Text Detection Models::PSENet",
+  "Text Detection Models::PixelLink",
+  "Text Detection Models::RRPN",
+  "Text Detection Models::TextSnake",
+  "Text Recognition Models::CAPSOCR",
+  "Text Recognition Models::CRNN",
+  "Text Recognition Models::DAN",
+  "Text Recognition Models::GRCNN",
+  "Text Recognition Models::HARN",
+  "Text Recognition Models::MORAN",
+  "Text Recognition Models::MORAN_V2",
+  "Text Recognition Models::RARE",
+  "Text Recognition Models::Recognition Interface",
+  "Text Recognition Models::SAR",
+  "Training Scripts::EAST Training",
+  "Training Scripts::HARN Training",
+  "Training Scripts::PSENet Training",
+  "Training Scripts::Training Script Interface"
+ ],
+ "grouping_nodes": [
+  "Backbone Networks",
+  "Configuration Management",
+  "Core Training Engine",
+  "Custom Operations & Layers",
+  "Data Management",
+  "Dataset Support",
+  "Deep Learning Frameworks",
+  "Entry Point",
+  "Evaluation Metrics",
+  "Model Registry & Factory",
+  "Post-Processing",
+  "ROI Operations",
+  "Super-Resolution",
+  "Text Detection Models",
+  "Text Recognition Models",
+  "Training Scripts"
+ ],
+ "edges": [
+  [
+   "Backbone Networks::FPN",
+   "Backbone Networks::Backbone Interface"
+  ],
+  [
+   "Configuration Management::YAML Configs",
+   "Core Training Engine::Training Engine"
+  ],
+  [
+   "Core Training Engine::Trainer Base Class",
+   "Core Training Engine::Training Interface"
+  ],
+  [
+   "Core Training Engine::Training Engine",
+   "Data Management::Data Interface"
+  ],
+  [
+   "Core Training Engine::Training Engine",
+   "Deep Learning Frameworks::Framework Interface"
+  ],
+  [
+   "Core Training Engine::Training Engine",
+   "Evaluation Metrics::Evaluation Interface"
+  ],
+  [
+   "Core Training Engine::Training Engine",
+   "Model Registry & Factory::Model Creation Interface"
+  ],
+  [
+   "Data Management::Data Augmentation",
+   "Data Management::Data Interface"
+  ],
+  [
+   "Data Management::Data Loaders",
+   "Dataset Support::Dataset Interface"
+  ],
+  [
+   "Data Management::Preprocessing Pipeline",
+   "Data Management::Data Interface"
+  ],
+  [
+   "Entry Point::main.py",
+   "Configuration Management::Config Interface"
+  ],
+  [
+   "Entry Point::main.py",
+   "Core Training Engine::Training Interface"
+  ],
+  [
+   "Entry Point::main.py",
+   "Training Scripts::Training Script Interface"
+  ],
+  [
+   "Model Registry & Factory::Model Factory",
+   "Super-Resolution::SR Interface"
+  ],
+  [
+   "Model Registry & Factory::Model Factory",
+   "Text Detection Models::Detection Interface"
+  ],
+  [
+   "Model Registry & Factory::Model Factory",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Post-Processing::NMS CPU",
+   "Custom Operations & Layers::Cython Operations"
+  ],
+  [
+   "Post-Processing::NMS CUDA",
+   "Custom Operations & Layers::CUDA Operations"
+  ],
+  [
+   "ROI Operations::ROI Heads",
+   "Custom Operations & Layers::Custom Ops Interface"
+  ],
+  [
+   "ROI Operations::ROIAlign",
+   "Custom Operations & Layers::CUDA Operations"
+  ],
+  [
+   "ROI Operations::RROIAlign",
+   "Custom Operations & Layers::CUDA Operations"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Backbone Networks::Backbone Interface"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Custom Operations & Layers::Custom Ops Interface"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "ROI Operations::ROI Interface"
+  ],
+  [
+   "Text Recognition Models::Recognition Interface",
+   "Backbone Networks::Backbone Interface"
+  ],
+  [
+   "Text Recognition Models::Recognition Interface",
+   "Custom Operations & Layers::Custom Ops Interface"
+  ],
+  [
+   "Text Recognition Models::Recognition Interface",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "Training Scripts::Training Script Interface",
+   "Configuration Management::Config Interface"
+  ],
+  [
+   "Training Scripts::Training Script Interface",
+   "Core Training Engine::Training Interface"
+  ],
+  [
+   "Training Scripts::Training Script Interface",
+   "Model Registry & Factory::Model Creation Interface"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Backbone Networks::Backbone Interface",
+   "Backbone Networks::FPN"
+  ],
+  [
+   "Backbone Networks::Backbone Interface",
+   "Backbone Networks::Feature Extractors"
+  ],
+  [
+   "Configuration Management::Config Interface",
+   "Configuration Management::YAML Configs"
+  ],
+  [
+   "Core Training Engine::Training Engine",
+   "Core Training Engine::Training Interface"
+  ],
+  [
+   "Custom Operations & Layers::CUDA Operations",
+   "Custom Operations & Layers::Custom Ops Interface"
+  ],
+  [
+   "Custom Operations & Layers::Custom Loss Functions",
+   "Custom Operations & Layers::Custom Ops Interface"
+  ],
+  [
+   "Custom Operations & Layers::Custom Ops Interface",
+   "Custom Operations & Layers::Cython Operations"
+  ],
+  [
+   "Custom Operations & Layers::Custom Ops Interface",
+   "Custom Operations & Layers::FrozenBatchNorm2d"
+  ],
+  [
+   "Custom Operations & Layers::Custom Ops Interface",
+   "Custom Operations & Layers::PSE Python Impl"
+  ],
+  [
+   "Data Management::Data Augmentation",
+   "Data Management::Data Interface"
+  ],
+  [
+   "Data Management::Data Interface",
+   "Data Management::Data Loaders"
+  ],
+  [
+   "Data Management::Data Interface",
+   "Data Management::Dataset Definitions"
+  ],
+  [
+   "Data Management::Data Interface",
+   "Data Management::LMDB Dataset Creator"
+  ],
+  [
+   "Data Management::Data Interface",
+   "Data Management::Preprocessing Pipeline"
+  ],
+  [
+   "Dataset Support::ArT Dataset",
+   "Dataset Support::Dataset Interface"
+  ],
+  [
+   "Dataset Support::COCO Dataset",
+   "Dataset Support::Dataset Interface"
+  ],
+  [
+   "Dataset Support::CTW1500 Dataset",
+   "Dataset Support::Dataset Interface"
+  ],
+  [
+   "Dataset Support::Dataset Interface",
+   "Dataset Support::ICDAR Dataset"
+  ],
+  [
+   "Dataset Support::Dataset Interface",
+   "Dataset Support::LSVT Dataset"
+  ],
+  [
+   "Dataset Support::Dataset Interface",
+   "Dataset Support::SynthText Dataset"
+  ],
+  [
+   "Dataset Support::Dataset Interface",
+   "Dataset Support::TotalText Dataset"
+  ],
+  [
+   "Dataset Support::Dataset Interface",
+   "Dataset Support::VOC Dataset"
+  ],
+  [
+   "Deep Learning Frameworks::Framework Interface",
+   "Deep Learning Frameworks::PyTorch"
+  ],
+  [
+   "Deep Learning Frameworks::Framework Interface",
+   "Deep Learning Frameworks::TensorFlow"
+  ],
+  [
+   "Evaluation Metrics::Accuracy",
+   "Evaluation Metrics::Evaluation Interface"
+  ],
+  [
+   "Evaluation Metrics::Evaluation Interface",
+   "Evaluation Metrics::Levenshtein Distance"
+  ],
+  [
+   "Evaluation Metrics::Evaluation Interface",
+   "Evaluation Metrics::Polygon IoU"
+  ],
+  [
+   "Evaluation Metrics::Evaluation Interface",
+   "Evaluation Metrics::Precision/Recall/F-measure"
+  ],
+  [
+   "Model Registry & Factory::Model Creation Interface",
+   "Model Registry & Factory::Model Factory"
+  ],
+  [
+   "Model Registry & Factory::Model Creation Interface",
+   "Model Registry & Factory::Registry Pattern"
+  ],
+  [
+   "Post-Processing::Confidence Filter",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "Post-Processing::Geometric Constraints",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "Post-Processing::NMS CPU",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "Post-Processing::NMS CUDA",
+   "Post-Processing::Post-Processing Interface"
+  ],
+  [
+   "ROI Operations::ROI Heads",
+   "ROI Operations::ROI Interface"
+  ],
+  [
+   "ROI Operations::ROI Interface",
+   "ROI Operations::ROIAlign"
+  ],
+  [
+   "ROI Operations::ROI Interface",
+   "ROI Operations::ROIPool"
+  ],
+  [
+   "ROI Operations::ROI Interface",
+   "ROI Operations::RROIAlign"
+  ],
+  [
+   "Super-Resolution::DocumentSR Model",
+   "Super-Resolution::SR Interface"
+  ],
+  [
+   "Text Detection Models::AdvancedEAST",
+   "Text Detection Models::Detection Interface"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::EAST"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::LSN"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::PSENet"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::PixelLink"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::RRPN"
+  ],
+  [
+   "Text Detection Models::Detection Interface",
+   "Text Detection Models::TextSnake"
+  ],
+  [
+   "Text Recognition Models::CAPSOCR",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::CRNN",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::DAN",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::GRCNN",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::HARN",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::MORAN",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::MORAN_V2",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::RARE",
+   "Text Recognition Models::Recognition Interface"
+  ],
+  [
+   "Text Recognition Models::Recognition Interface",
+   "Text Recognition Models::SAR"
+  ],
+  [
+   "Training Scripts::EAST Training",
+   "Training Scripts::Training Script Interface"
+  ],
+  [
+   "Training Scripts::HARN Training",
+   "Training Scripts::Training Script Interface"
+  ],
+  [
+   "Training Scripts::PSENet Training",
+   "Training Scripts::Training Script Interface"
+  ]
+ ],
+ "labels": {
+  "Backbone Networks::Backbone Interface": "Backbone Interface",
+  "Backbone Networks::FPN": "FPN",
+  "Backbone Networks::Feature Extractors": "Feature Extractors",
+  "Configuration Management::Config Interface": "Config Interface",
+  "Configuration Management::YAML Configs": "YAML Configs",
+  "Core Training Engine::Trainer Base Class": "Trainer Base Class",
+  "Core Training Engine::Training Engine": "Training Engine",
+  "Core Training Engine::Training Interface": "Training Interface",
+  "Custom Operations & Layers::CUDA Operations": "CUDA Operations",
+  "Custom Operations & Layers::Custom Loss Functions": "Custom Loss Functions",
+  "Custom Operations & Layers::Custom Ops Interface": "Custom Ops Interface",
+  "Custom Operations & Layers::Cython Operations": "Cython Operations",
+  "Custom Operations & Layers::FrozenBatchNorm2d": "FrozenBatchNorm2d",
+  "Custom Operations & Layers::PSE Python Impl": "PSE Python Impl",
+  "Data Management::Data Augmentation": "Data Augmentation",
+  "Data Management::Data Interface": "Data Interface",
+  "Data Management::Data Loaders": "Data Loaders",
+  "Data Management::Dataset Definitions": "Dataset Definitions",
+  "Data Management::LMDB Dataset Creator": "LMDB Dataset Creator",
+  "Data Management::Preprocessing Pipeline": "Preprocessing Pipeline",
+  "Dataset Support::ArT Dataset": "ArT Dataset",
+  "Dataset Support::COCO Dataset": "COCO Dataset",
+  "Dataset Support::CTW1500 Dataset": "CTW1500 Dataset",
+  "Dataset Support::Dataset Interface": "Dataset Interface",
+  "Dataset Support::ICDAR Dataset": "ICDAR Dataset",
+  "Dataset Support::LSVT Dataset": "LSVT Dataset",
+  "Dataset Support::SynthText Dataset": "SynthText Dataset",
+  "Dataset Support::TotalText Dataset": "TotalText Dataset",
+  "Dataset Support::VOC Dataset": "VOC Dataset",
+  "Deep Learning Frameworks::Framework Interface": "Framework Interface",
+  "Deep Learning Frameworks::PyTorch": "PyTorch",
+  "Deep Learning Frameworks::TensorFlow": "TensorFlow",
+  "Entry Point::main.py": "main.py",
+  "Evaluation Metrics::Accuracy": "Accuracy",
+  "Evaluation Metrics::Evaluation Interface": "Evaluation Interface",
+  "Evaluation Metrics::Levenshtein Distance": "Levenshtein Distance",
+  "Evaluation Metrics::Polygon IoU": "Polygon IoU",
+  "Evaluation Metrics::Precision/Recall/F-measure": "Precision/Recall/F-measure",
+  "Model Registry & Factory::Model Creation Interface": "Model Creation Interface",
+  "Model Registry & Factory::Model Factory": "Model Factory",
+  "Model Registry & Factory::Registry Pattern": "Registry Pattern",
+  "Post-Processing::Confidence Filter": "Confidence Filter",
+  "Post-Processing::Geometric Constraints": "Geometric Constraints",
+  "Post-Processing::NMS CPU": "NMS CPU",
+  "Post-Processing::NMS CUDA": "NMS CUDA",
+  "Post-Processing::Post-Processing Interface": "Post-Processing Interface",
+  "ROI Operations::ROI Heads": "ROI Heads",
+  "ROI Operations::ROI Interface": "ROI Interface",
+  "ROI Operations::ROIAlign": "ROIAlign",
+  "ROI Operations::ROIPool": "ROIPool",
+  "ROI Operations::RROIAlign": "RROIAlign",
+  "Super-Resolution::DocumentSR Model": "DocumentSR Model",
+  "Super-Resolution::SR Interface": "SR Interface",
+  "Text Detection Models::AdvancedEAST": "AdvancedEAST",
+  "Text Detection Models::Detection Interface": "Detection Interface",
+  "Text Detection Models::EAST": "EAST",
+  "Text Detection Models::LSN": "LSN",
+  "Text Detection Models::PSENet": "PSENet",
+  "Text Detection Models::PixelLink": "PixelLink",
+  "Text Detection Models::RRPN": "RRPN",
+  "Text Detection Models::TextSnake": "TextSnake",
+  "Text Recognition Models::CAPSOCR": "CAPSOCR",
+  "Text Recognition Models::CRNN": "CRNN",
+  "Text Recognition Models::DAN": "DAN",
+  "Text Recognition Models::GRCNN": "GRCNN",
+  "Text Recognition Models::HARN": "HARN",
+  "Text Recognition Models::MORAN": "MORAN",
+  "Text Recognition Models::MORAN_V2": "MORAN_V2",
+  "Text Recognition Models::RARE": "RARE",
+  "Text Recognition Models::Recognition Interface": "Recognition Interface",
+  "Text Recognition Models::SAR": "SAR",
+  "Training Scripts::EAST Training": "EAST Training",
+  "Training Scripts::HARN Training": "HARN Training",
+  "Training Scripts::PSENet Training": "PSENet Training",
+  "Training Scripts::Training Script Interface": "Training Script Interface",
+  "Backbone Networks": "Backbone Networks",
+  "Configuration Management": "Configuration Management",
+  "Core Training Engine": "Core Training Engine",
+  "Custom Operations & Layers": "Custom Operations & Layers",
+  "Data Management": "Data Management",
+  "Dataset Support": "Dataset Support",
+  "Deep Learning Frameworks": "Deep Learning Frameworks",
+  "Entry Point": "Entry Point",
+  "Evaluation Metrics": "Evaluation Metrics",
+  "Model Registry & Factory": "Model Registry & Factory",
+  "Post-Processing": "Post-Processing",
+  "ROI Operations": "ROI Operations",
+  "Super-Resolution": "Super-Resolution",
+  "Text Detection Models": "Text Detection Models",
+  "Text Recognition Models": "Text Recognition Models",
+  "Training Scripts": "Training Scripts"
+ },
+ "notes": []
+}

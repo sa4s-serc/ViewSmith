@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  "AI Platform Training Job",
+  "Google Cloud Logging",
+  "Logging Sink",
+  "ai_platform_log Pub/Sub Topic",
+  "Cloud Function (main.py)",
+  "Notification Pub/Sub Topic",
+  "Subscriber"
+ ],
+ "entity_nodes": [
+  "AI Platform Training Job",
+  "Google Cloud Logging",
+  "Logging Sink",
+  "ai_platform_log Pub/Sub Topic",
+  "Cloud Function (main.py)",
+  "Notification Pub/Sub Topic",
+  "Subscriber"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AI Platform Training Job",
+   "Google Cloud Logging"
+  ],
+  [
+   "Cloud Function (main.py)",
+   "Cloud Function (main.py)"
+  ],
+  [
+   "Cloud Function (main.py)",
+   "Notification Pub/Sub Topic"
+  ],
+  [
+   "Cloud Function (main.py)",
+   "ai_platform_log Pub/Sub Topic"
+  ],
+  [
+   "Google Cloud Logging",
+   "Logging Sink"
+  ],
+  [
+   "Logging Sink",
+   "ai_platform_log Pub/Sub Topic"
+  ],
+  [
+   "Notification Pub/Sub Topic",
+   "Subscriber"
+  ],
+  [
+   "Subscriber",
+   "Notification Pub/Sub Topic"
+  ],
+  [
+   "ai_platform_log Pub/Sub Topic",
+   "Cloud Function (main.py)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "AI Platform Training Job": "AI Platform Training Job",
+  "Google Cloud Logging": "Google Cloud Logging",
+  "Logging Sink": "Logging Sink",
+  "ai_platform_log Pub/Sub Topic": "ai_platform_log Pub/Sub Topic",
+  "Cloud Function (main.py)": "Cloud Function (main.py)",
+  "Notification Pub/Sub Topic": "Notification Pub/Sub Topic",
+  "Subscriber": "Subscriber"
+ },
+ "notes": []
+}

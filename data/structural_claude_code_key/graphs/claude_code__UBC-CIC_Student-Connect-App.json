@@ -1,0 +1,202 @@
+{
+ "nodes": [
+  "User",
+  "React PWA (App.js)",
+  "AWS Cognito",
+  "GraphQL API",
+  "Lambda: get_*_data",
+  "External Sources (UBCO Events/News/Blogs)",
+  "DynamoDB",
+  "DynamoDB Streams",
+  "Lambda: document_stream_handler",
+  "Lambda: es_hasher",
+  "Elasticsearch",
+  "Lambda: get_es_documents",
+  "S3 Data Lake",
+  "CloudWatch Events",
+  "Kibana Admin"
+ ],
+ "entity_nodes": [
+  "User",
+  "React PWA (App.js)",
+  "AWS Cognito",
+  "GraphQL API",
+  "Lambda: get_*_data",
+  "External Sources (UBCO Events/News/Blogs)",
+  "DynamoDB",
+  "DynamoDB Streams",
+  "Lambda: document_stream_handler",
+  "Lambda: es_hasher",
+  "Elasticsearch",
+  "Lambda: get_es_documents",
+  "S3 Data Lake",
+  "CloudWatch Events",
+  "Kibana Admin"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AWS Cognito",
+   "AWS Cognito"
+  ],
+  [
+   "AWS Cognito",
+   "React PWA (App.js)"
+  ],
+  [
+   "AWS Cognito",
+   "User"
+  ],
+  [
+   "CloudWatch Events",
+   "Lambda: es_hasher"
+  ],
+  [
+   "CloudWatch Events",
+   "Lambda: get_*_data"
+  ],
+  [
+   "DynamoDB",
+   "DynamoDB Streams"
+  ],
+  [
+   "DynamoDB",
+   "GraphQL API"
+  ],
+  [
+   "DynamoDB",
+   "Lambda: es_hasher"
+  ],
+  [
+   "DynamoDB",
+   "Lambda: get_*_data"
+  ],
+  [
+   "DynamoDB Streams",
+   "Lambda: document_stream_handler"
+  ],
+  [
+   "Elasticsearch",
+   "Kibana Admin"
+  ],
+  [
+   "Elasticsearch",
+   "Lambda: document_stream_handler"
+  ],
+  [
+   "Elasticsearch",
+   "Lambda: es_hasher"
+  ],
+  [
+   "Elasticsearch",
+   "Lambda: get_es_documents"
+  ],
+  [
+   "External Sources (UBCO Events/News/Blogs)",
+   "Lambda: get_*_data"
+  ],
+  [
+   "GraphQL API",
+   "DynamoDB"
+  ],
+  [
+   "GraphQL API",
+   "React PWA (App.js)"
+  ],
+  [
+   "Kibana Admin",
+   "Elasticsearch"
+  ],
+  [
+   "Kibana Admin",
+   "User"
+  ],
+  [
+   "Lambda: document_stream_handler",
+   "Elasticsearch"
+  ],
+  [
+   "Lambda: es_hasher",
+   "DynamoDB"
+  ],
+  [
+   "Lambda: es_hasher",
+   "Elasticsearch"
+  ],
+  [
+   "Lambda: es_hasher",
+   "Lambda: es_hasher"
+  ],
+  [
+   "Lambda: get_*_data",
+   "DynamoDB"
+  ],
+  [
+   "Lambda: get_*_data",
+   "External Sources (UBCO Events/News/Blogs)"
+  ],
+  [
+   "Lambda: get_*_data",
+   "Lambda: get_*_data"
+  ],
+  [
+   "Lambda: get_*_data",
+   "S3 Data Lake"
+  ],
+  [
+   "Lambda: get_es_documents",
+   "Elasticsearch"
+  ],
+  [
+   "Lambda: get_es_documents",
+   "React PWA (App.js)"
+  ],
+  [
+   "React PWA (App.js)",
+   "AWS Cognito"
+  ],
+  [
+   "React PWA (App.js)",
+   "GraphQL API"
+  ],
+  [
+   "React PWA (App.js)",
+   "Lambda: get_es_documents"
+  ],
+  [
+   "React PWA (App.js)",
+   "User"
+  ],
+  [
+   "S3 Data Lake",
+   "Lambda: get_*_data"
+  ],
+  [
+   "User",
+   "Kibana Admin"
+  ],
+  [
+   "User",
+   "React PWA (App.js)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "React PWA (App.js)": "React PWA (App.js)",
+  "AWS Cognito": "AWS Cognito",
+  "GraphQL API": "GraphQL API",
+  "Lambda: get_*_data": "Lambda: get_*_data",
+  "External Sources (UBCO Events/News/Blogs)": "External Sources (UBCO Events/News/Blogs)",
+  "DynamoDB": "DynamoDB",
+  "DynamoDB Streams": "DynamoDB Streams",
+  "Lambda: document_stream_handler": "Lambda: document_stream_handler",
+  "Lambda: es_hasher": "Lambda: es_hasher",
+  "Elasticsearch": "Elasticsearch",
+  "Lambda: get_es_documents": "Lambda: get_es_documents",
+  "S3 Data Lake": "S3 Data Lake",
+  "CloudWatch Events": "CloudWatch Events",
+  "Kibana Admin": "Kibana Admin"
+ },
+ "notes": []
+}

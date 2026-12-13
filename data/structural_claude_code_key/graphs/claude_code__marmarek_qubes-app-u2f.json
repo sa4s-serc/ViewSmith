@@ -1,0 +1,171 @@
+{
+ "nodes": [
+  "Browser VM (Untrusted)::CTAP Client",
+  "Browser VM (Untrusted)::Web Browser",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler",
+  "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)",
+  "Configuration & Security Policy::/etc/qubes/ctap-version",
+  "Configuration & Security Policy::/etc/qubes/qubes-rpc-policy",
+  "Configuration & Security Policy::/usr/local/etc/qubes",
+  "Physical Hardware::CTAP HID Token\\n(USB Security Key)",
+  "Qrexec Secure Communication Layer::Policy Enforcement",
+  "Qrexec Secure Communication Layer::Qrexec Transport",
+  "Qrexec Secure Communication Layer::qubes.CTAP",
+  "Qrexec Secure Communication Layer::qubes.CTAP2",
+  "System Services::systemd daemon",
+  "System Services::udev rules\\n(60-qctap-hidraw)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver",
+  "Browser VM (Untrusted)::qubesctap.client",
+  "Browser VM (Untrusted)",
+  "Configuration & Security Policy",
+  "Physical Hardware",
+  "Qrexec Secure Communication Layer",
+  "System Services",
+  "sys-usb VM (Hardware Access)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb"
+ ],
+ "entity_nodes": [
+  "Browser VM (Untrusted)::CTAP Client",
+  "Browser VM (Untrusted)::Web Browser",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler",
+  "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)",
+  "Configuration & Security Policy::/etc/qubes/ctap-version",
+  "Configuration & Security Policy::/etc/qubes/qubes-rpc-policy",
+  "Configuration & Security Policy::/usr/local/etc/qubes",
+  "Physical Hardware::CTAP HID Token\\n(USB Security Key)",
+  "Qrexec Secure Communication Layer::Policy Enforcement",
+  "Qrexec Secure Communication Layer::Qrexec Transport",
+  "Qrexec Secure Communication Layer::qubes.CTAP",
+  "Qrexec Secure Communication Layer::qubes.CTAP2",
+  "System Services::systemd daemon",
+  "System Services::udev rules\\n(60-qctap-hidraw)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver"
+ ],
+ "grouping_nodes": [
+  "Browser VM (Untrusted)::qubesctap.client",
+  "Browser VM (Untrusted)",
+  "Configuration & Security Policy",
+  "Physical Hardware",
+  "Qrexec Secure Communication Layer",
+  "System Services",
+  "sys-usb VM (Hardware Access)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb"
+ ],
+ "edges": [
+  [
+   "Browser VM (Untrusted)::CTAP Client",
+   "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)"
+  ],
+  [
+   "Browser VM (Untrusted)::Web Browser",
+   "Browser VM (Untrusted)::CTAP Client"
+  ],
+  [
+   "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler",
+   "Qrexec Secure Communication Layer::qubes.CTAP"
+  ],
+  [
+   "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler",
+   "Qrexec Secure Communication Layer::qubes.CTAP2"
+  ],
+  [
+   "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)",
+   "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler"
+  ],
+  [
+   "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)",
+   "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler"
+  ],
+  [
+   "Qrexec Secure Communication Layer::Policy Enforcement",
+   "Configuration & Security Policy::/etc/qubes/ctap-version"
+  ],
+  [
+   "Qrexec Secure Communication Layer::Policy Enforcement",
+   "Configuration & Security Policy::/etc/qubes/qubes-rpc-policy"
+  ],
+  [
+   "Qrexec Secure Communication Layer::Qrexec Transport",
+   "Qrexec Secure Communication Layer::Policy Enforcement"
+  ],
+  [
+   "Qrexec Secure Communication Layer::Qrexec Transport",
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser"
+  ],
+  [
+   "Qrexec Secure Communication Layer::qubes.CTAP",
+   "Qrexec Secure Communication Layer::Qrexec Transport"
+  ],
+  [
+   "Qrexec Secure Communication Layer::qubes.CTAP2",
+   "Qrexec Secure Communication Layer::Qrexec Transport"
+  ],
+  [
+   "System Services::systemd daemon",
+   "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)"
+  ],
+  [
+   "System Services::udev rules\\n(60-qctap-hidraw)",
+   "Physical Hardware::CTAP HID Token\\n(USB Security Key)"
+  ],
+  [
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser",
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler"
+  ],
+  [
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser",
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler"
+  ],
+  [
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler",
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver"
+  ],
+  [
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler",
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver"
+  ],
+  [
+   "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver",
+   "Physical Hardware::CTAP HID Token\\n(USB Security Key)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Browser VM (Untrusted)::CTAP Client": "CTAP Client",
+  "Browser VM (Untrusted)::Web Browser": "Web Browser",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler": "CTAP1/U2F Handler",
+  "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler": "CTAP2 Handler",
+  "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)": "HID Emulator\\n(CTAPHIDDevice)",
+  "Configuration & Security Policy::/etc/qubes/ctap-version": "/etc/qubes/ctap-version",
+  "Configuration & Security Policy::/etc/qubes/qubes-rpc-policy": "/etc/qubes/qubes-rpc-policy",
+  "Configuration & Security Policy::/usr/local/etc/qubes": "/usr/local/etc/qubes",
+  "Physical Hardware::CTAP HID Token\\n(USB Security Key)": "CTAP HID Token\\n(USB Security Key)",
+  "Qrexec Secure Communication Layer::Policy Enforcement": "Policy Enforcement",
+  "Qrexec Secure Communication Layer::Qrexec Transport": "Qrexec Transport",
+  "Qrexec Secure Communication Layer::qubes.CTAP": "qubes.CTAP",
+  "Qrexec Secure Communication Layer::qubes.CTAP2": "qubes.CTAP2",
+  "System Services::systemd daemon": "systemd daemon",
+  "System Services::udev rules\\n(60-qctap-hidraw)": "udev rules\\n(60-qctap-hidraw)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser": "CTAP Protocol Parser",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler": "CTAP1 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler": "CTAP2 Request Handler",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver": "USB HID Driver",
+  "Browser VM (Untrusted)::qubesctap.client": "qubesctap.client",
+  "Browser VM (Untrusted)": "Browser VM (Untrusted)",
+  "Configuration & Security Policy": "Configuration & Security Policy",
+  "Physical Hardware": "Physical Hardware",
+  "Qrexec Secure Communication Layer": "Qrexec Secure Communication Layer",
+  "System Services": "System Services",
+  "sys-usb VM (Hardware Access)": "sys-usb VM (Hardware Access)",
+  "sys-usb VM (Hardware Access)::qubesctap.sys_usb": "qubesctap.sys_usb"
+ },
+ "notes": []
+}

@@ -1,0 +1,145 @@
+{
+ "nodes": [
+  "ESP32 Microcontroller::Data\\nBuffer",
+  "ESP32 Microcontroller::Main\\nController",
+  "ESP32 Microcontroller::OLED\\nDisplay",
+  "ESP32 Microcontroller::Sensor\\nReader",
+  "ESP32 Microcontroller::Utils\\n(Mean/StdDev)",
+  "ESP32 Microcontroller::XML\\nFormatter",
+  "External\\nNetwork\\nServices::Backend\\nServer",
+  "External\\nNetwork\\nServices::NTP Server\\n(pool.ntp.org)",
+  "External\\nNetwork\\nServices::SMTP\\nServer",
+  "External\\nNetwork\\nServices::WiFi\\nAccess\\nPoint",
+  "Network & Connectivity\\nManagement::HTTP\\nClient",
+  "Network & Connectivity\\nManagement::NTP\\nClient",
+  "Network & Connectivity\\nManagement::SMTP\\nClient",
+  "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager",
+  "ESP32 Microcontroller",
+  "External\\nNetwork\\nServices",
+  "Network & Connectivity\\nManagement"
+ ],
+ "entity_nodes": [
+  "ESP32 Microcontroller::Data\\nBuffer",
+  "ESP32 Microcontroller::Main\\nController",
+  "ESP32 Microcontroller::OLED\\nDisplay",
+  "ESP32 Microcontroller::Sensor\\nReader",
+  "ESP32 Microcontroller::Utils\\n(Mean/StdDev)",
+  "ESP32 Microcontroller::XML\\nFormatter",
+  "External\\nNetwork\\nServices::Backend\\nServer",
+  "External\\nNetwork\\nServices::NTP Server\\n(pool.ntp.org)",
+  "External\\nNetwork\\nServices::SMTP\\nServer",
+  "External\\nNetwork\\nServices::WiFi\\nAccess\\nPoint",
+  "Network & Connectivity\\nManagement::HTTP\\nClient",
+  "Network & Connectivity\\nManagement::NTP\\nClient",
+  "Network & Connectivity\\nManagement::SMTP\\nClient",
+  "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager"
+ ],
+ "grouping_nodes": [
+  "ESP32 Microcontroller",
+  "External\\nNetwork\\nServices",
+  "Network & Connectivity\\nManagement"
+ ],
+ "edges": [
+  [
+   "ESP32 Microcontroller::Data\\nBuffer",
+   "Network & Connectivity\\nManagement::HTTP\\nClient"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "ESP32 Microcontroller::Data\\nBuffer"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "ESP32 Microcontroller::OLED\\nDisplay"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "ESP32 Microcontroller::Sensor\\nReader"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "Network & Connectivity\\nManagement::HTTP\\nClient"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "Network & Connectivity\\nManagement::NTP\\nClient"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "Network & Connectivity\\nManagement::SMTP\\nClient"
+  ],
+  [
+   "ESP32 Microcontroller::Main\\nController",
+   "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager"
+  ],
+  [
+   "ESP32 Microcontroller::OLED\\nDisplay",
+   "ESP32 Microcontroller::Main\\nController"
+  ],
+  [
+   "ESP32 Microcontroller::Sensor\\nReader",
+   "ESP32 Microcontroller::Utils\\n(Mean/StdDev)"
+  ],
+  [
+   "ESP32 Microcontroller::Utils\\n(Mean/StdDev)",
+   "ESP32 Microcontroller::XML\\nFormatter"
+  ],
+  [
+   "ESP32 Microcontroller::XML\\nFormatter",
+   "Network & Connectivity\\nManagement::HTTP\\nClient"
+  ],
+  [
+   "External\\nNetwork\\nServices::Backend\\nServer",
+   "Network & Connectivity\\nManagement::HTTP\\nClient"
+  ],
+  [
+   "Network & Connectivity\\nManagement::HTTP\\nClient",
+   "ESP32 Microcontroller::OLED\\nDisplay"
+  ],
+  [
+   "Network & Connectivity\\nManagement::HTTP\\nClient",
+   "External\\nNetwork\\nServices::Backend\\nServer"
+  ],
+  [
+   "Network & Connectivity\\nManagement::NTP\\nClient",
+   "External\\nNetwork\\nServices::NTP Server\\n(pool.ntp.org)"
+  ],
+  [
+   "Network & Connectivity\\nManagement::SMTP\\nClient",
+   "External\\nNetwork\\nServices::SMTP\\nServer"
+  ],
+  [
+   "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager",
+   "ESP32 Microcontroller::Main\\nController"
+  ],
+  [
+   "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager",
+   "ESP32 Microcontroller::OLED\\nDisplay"
+  ],
+  [
+   "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager",
+   "External\\nNetwork\\nServices::WiFi\\nAccess\\nPoint"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "ESP32 Microcontroller::Data\\nBuffer": "Data\\nBuffer",
+  "ESP32 Microcontroller::Main\\nController": "Main\\nController",
+  "ESP32 Microcontroller::OLED\\nDisplay": "OLED\\nDisplay",
+  "ESP32 Microcontroller::Sensor\\nReader": "Sensor\\nReader",
+  "ESP32 Microcontroller::Utils\\n(Mean/StdDev)": "Utils\\n(Mean/StdDev)",
+  "ESP32 Microcontroller::XML\\nFormatter": "XML\\nFormatter",
+  "External\\nNetwork\\nServices::Backend\\nServer": "Backend\\nServer",
+  "External\\nNetwork\\nServices::NTP Server\\n(pool.ntp.org)": "NTP Server\\n(pool.ntp.org)",
+  "External\\nNetwork\\nServices::SMTP\\nServer": "SMTP\\nServer",
+  "External\\nNetwork\\nServices::WiFi\\nAccess\\nPoint": "WiFi\\nAccess\\nPoint",
+  "Network & Connectivity\\nManagement::HTTP\\nClient": "HTTP\\nClient",
+  "Network & Connectivity\\nManagement::NTP\\nClient": "NTP\\nClient",
+  "Network & Connectivity\\nManagement::SMTP\\nClient": "SMTP\\nClient",
+  "Network & Connectivity\\nManagement::WiFi\\nConnection\\nManager": "WiFi\\nConnection\\nManager",
+  "ESP32 Microcontroller": "ESP32 Microcontroller",
+  "External\\nNetwork\\nServices": "External\\nNetwork\\nServices",
+  "Network & Connectivity\\nManagement": "Network & Connectivity\\nManagement"
+ },
+ "notes": []
+}

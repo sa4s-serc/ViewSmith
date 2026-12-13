@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A well-organised sequence diagram with descriptive participant names (Twitter Event Source, TweetProcessorHandler (Lambda), DynamoDB (Leaderboard Table), API Gateway, GetLeaderboardHandler (Lambda), Web Browser (UI)), two clearly labelled flows, and readable messages. It is detailed but still legible."
+  },
+  "Completeness": {
+    "rating": "Meets Expectations",
+    "justification": "All ground-truth elements and relations are present: UI -> GET /leaderboard -> API Gateway -> GetLeaderboard Lambda -> reads DynamoDB, and aws-serverless-twitter-event-source -> TweetProcessor Lambda -> writes DynamoDB. The extras (Tweet, RetweetCountComparator, Leaderboard classes, Twitter User) are internal detail rather than errors."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform and the semantics match the ground truth exactly. The view type differs, though: a behavioural sequence diagram with code-level classes versus the ground truth's structural component view with a retweet-leaderboard boundary. The application boundary is not shown."
+  }
+}

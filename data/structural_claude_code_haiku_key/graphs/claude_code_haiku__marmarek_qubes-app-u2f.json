@@ -1,0 +1,155 @@
+{
+ "nodes": [
+  "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+  "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+  "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+  "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent",
+  "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer",
+  "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport",
+  "Frontend VM\\n(Browser Domain)::Web Browser",
+  "Physical CTAP\\nAuthenticator Token",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService",
+  "Backend VM\\n(sys-usb Domain)",
+  "Frontend VM\\n(Browser Domain)",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)"
+ ],
+ "entity_nodes": [
+  "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+  "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+  "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+  "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent",
+  "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer",
+  "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport",
+  "Frontend VM\\n(Browser Domain)::Web Browser",
+  "Physical CTAP\\nAuthenticator Token",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService"
+ ],
+ "grouping_nodes": [
+  "Backend VM\\n(sys-usb Domain)",
+  "Frontend VM\\n(Browser Domain)",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)"
+ ],
+ "edges": [
+  [
+   "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler",
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler",
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler",
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler",
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+   "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+   "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport",
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)",
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+   "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+   "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler"
+  ],
+  [
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface",
+   "Physical CTAP\\nAuthenticator Token"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent",
+   "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent",
+   "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer",
+   "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer",
+   "Frontend VM\\n(Browser Domain)::Web Browser"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport",
+   "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport",
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService"
+  ],
+  [
+   "Frontend VM\\n(Browser Domain)::Web Browser",
+   "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer"
+  ],
+  [
+   "Physical CTAP\\nAuthenticator Token",
+   "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface"
+  ],
+  [
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine",
+   "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport"
+  ],
+  [
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine",
+   "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport"
+  ],
+  [
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService",
+   "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Backend VM\\n(sys-usb Domain)::CTAP1/U2F\\nProtocol Handler": "CTAP1/U2F\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::CTAP2\\nProtocol Handler": "CTAP2\\nProtocol Handler",
+  "Backend VM\\n(sys-usb Domain)::Qrexec Server\\nTransport": "Qrexec Server\\nTransport",
+  "Backend VM\\n(sys-usb Domain)::System Services\\n(systemd/udev)": "System Services\\n(systemd/udev)",
+  "Backend VM\\n(sys-usb Domain)::USB HID\\nDevice Interface": "USB HID\\nDevice Interface",
+  "Frontend VM\\n(Browser Domain)::CTAP Client\\nComponent": "CTAP Client\\nComponent",
+  "Frontend VM\\n(Browser Domain)::HID Device\\nEmulation Layer": "HID Device\\nEmulation Layer",
+  "Frontend VM\\n(Browser Domain)::Qrexec Client\\nTransport": "Qrexec Client\\nTransport",
+  "Frontend VM\\n(Browser Domain)::Web Browser": "Web Browser",
+  "Physical CTAP\\nAuthenticator Token": "Physical CTAP\\nAuthenticator Token",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Policy Enforcement\\nEngine": "Policy Enforcement\\nEngine",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)::Qrexec IPC\\nService": "Qrexec IPC\\nService",
+  "Backend VM\\n(sys-usb Domain)": "Backend VM\\n(sys-usb Domain)",
+  "Frontend VM\\n(Browser Domain)": "Frontend VM\\n(Browser Domain)",
+  "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)": "Secure Inter-VM Channel\\n(Qrexec Encrypted IPC)"
+ },
+ "notes": []
+}

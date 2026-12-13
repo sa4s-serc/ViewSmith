@@ -1,0 +1,319 @@
+{
+ "nodes": [
+  "Client Layer::Example Application",
+  "Client Layer::Tarzan Client",
+  "Cluster Layer::Load Balance Factory",
+  "Cluster Layer::Load Balance Strategy",
+  "Common Layer::Common Utilities",
+  "Common Layer::Constants & Enums",
+  "Common Layer::Result Factory",
+  "Redis\\nDistributed Lock",
+  "RocketMQ Broker",
+  "Zookeeper",
+  "MQ Integration Layer::MQ Message Handler\\nFactory",
+  "MQ Integration Layer::Message Validator",
+  "MQ Integration Layer::RocketMQ Message\\nNotifier",
+  "MQ Integration Layer::RocketMQ Transaction\\nChecker",
+  "RPC Communication Layer::InvokeCallback",
+  "RPC Communication Layer::RPC Framework\\n(Netty-based)",
+  "RPC Communication Layer::RpcClient",
+  "RPC Communication Layer::RpcServer",
+  "Registry Layer::Address",
+  "Registry Layer::Discovery",
+  "Registry Layer::ServerRegistry",
+  "Registry Layer::Zookeeper Registry",
+  "Server Layer::Config Manager",
+  "Server Layer::Message Resend Service",
+  "Server Layer::Scheduled Service Manager",
+  "Server Layer::Server Controller",
+  "Server Layer::Server Startup",
+  "Server Layer::Transaction Checker",
+  "Storage Layer::MessageAggregatePlan",
+  "Storage Layer::MessageConsume",
+  "Storage Layer::MyBatis Mappers\\n(DAOs)",
+  "Storage Layer::MySQL Database\\n(Sharding JDBC)",
+  "Storage Layer::RocketMQ Store Service",
+  "Storage Layer::ToCheckMessage",
+  "Storage Layer::ToSendMessage",
+  "Client Layer",
+  "Cluster Layer",
+  "Common Layer",
+  "MQ Integration Layer",
+  "RPC Communication Layer",
+  "Registry Layer",
+  "Server Layer",
+  "Storage Layer"
+ ],
+ "entity_nodes": [
+  "Client Layer::Example Application",
+  "Client Layer::Tarzan Client",
+  "Cluster Layer::Load Balance Factory",
+  "Cluster Layer::Load Balance Strategy",
+  "Common Layer::Common Utilities",
+  "Common Layer::Constants & Enums",
+  "Common Layer::Result Factory",
+  "Redis\\nDistributed Lock",
+  "RocketMQ Broker",
+  "Zookeeper",
+  "MQ Integration Layer::MQ Message Handler\\nFactory",
+  "MQ Integration Layer::Message Validator",
+  "MQ Integration Layer::RocketMQ Message\\nNotifier",
+  "MQ Integration Layer::RocketMQ Transaction\\nChecker",
+  "RPC Communication Layer::InvokeCallback",
+  "RPC Communication Layer::RPC Framework\\n(Netty-based)",
+  "RPC Communication Layer::RpcClient",
+  "RPC Communication Layer::RpcServer",
+  "Registry Layer::Address",
+  "Registry Layer::Discovery",
+  "Registry Layer::ServerRegistry",
+  "Registry Layer::Zookeeper Registry",
+  "Server Layer::Config Manager",
+  "Server Layer::Message Resend Service",
+  "Server Layer::Scheduled Service Manager",
+  "Server Layer::Server Controller",
+  "Server Layer::Server Startup",
+  "Server Layer::Transaction Checker",
+  "Storage Layer::MessageAggregatePlan",
+  "Storage Layer::MessageConsume",
+  "Storage Layer::MyBatis Mappers\\n(DAOs)",
+  "Storage Layer::MySQL Database\\n(Sharding JDBC)",
+  "Storage Layer::RocketMQ Store Service",
+  "Storage Layer::ToCheckMessage",
+  "Storage Layer::ToSendMessage"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Cluster Layer",
+  "Common Layer",
+  "MQ Integration Layer",
+  "RPC Communication Layer",
+  "Registry Layer",
+  "Server Layer",
+  "Storage Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::Example Application",
+   "Client Layer::Tarzan Client"
+  ],
+  [
+   "Client Layer::Tarzan Client",
+   "RPC Communication Layer::RpcClient"
+  ],
+  [
+   "Cluster Layer::Load Balance Factory",
+   "Cluster Layer::Load Balance Strategy"
+  ],
+  [
+   "Cluster Layer::Load Balance Strategy",
+   "Registry Layer::Discovery"
+  ],
+  [
+   "MQ Integration Layer::MQ Message Handler\\nFactory",
+   "Common Layer::Constants & Enums"
+  ],
+  [
+   "MQ Integration Layer::MQ Message Handler\\nFactory",
+   "MQ Integration Layer::Message Validator"
+  ],
+  [
+   "MQ Integration Layer::MQ Message Handler\\nFactory",
+   "MQ Integration Layer::RocketMQ Message\\nNotifier"
+  ],
+  [
+   "MQ Integration Layer::RocketMQ Message\\nNotifier",
+   "RocketMQ Broker"
+  ],
+  [
+   "MQ Integration Layer::RocketMQ Message\\nNotifier",
+   "Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "MQ Integration Layer::RocketMQ Transaction\\nChecker",
+   "RocketMQ Broker"
+  ],
+  [
+   "MQ Integration Layer::RocketMQ Transaction\\nChecker",
+   "Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "RPC Communication Layer::RPC Framework\\n(Netty-based)",
+   "RPC Communication Layer::InvokeCallback"
+  ],
+  [
+   "RPC Communication Layer::RPC Framework\\n(Netty-based)",
+   "RPC Communication Layer::RpcClient"
+  ],
+  [
+   "RPC Communication Layer::RPC Framework\\n(Netty-based)",
+   "RPC Communication Layer::RpcServer"
+  ],
+  [
+   "RPC Communication Layer::RpcClient",
+   "RPC Communication Layer::RPC Framework\\n(Netty-based)"
+  ],
+  [
+   "RPC Communication Layer::RpcServer",
+   "Server Layer::Server Controller"
+  ],
+  [
+   "Registry Layer::Zookeeper Registry",
+   "Registry Layer::Address"
+  ],
+  [
+   "Registry Layer::Zookeeper Registry",
+   "Registry Layer::Discovery"
+  ],
+  [
+   "Registry Layer::Zookeeper Registry",
+   "Registry Layer::ServerRegistry"
+  ],
+  [
+   "Registry Layer::Zookeeper Registry",
+   "Zookeeper"
+  ],
+  [
+   "Server Layer::Message Resend Service",
+   "MQ Integration Layer::RocketMQ Message\\nNotifier"
+  ],
+  [
+   "Server Layer::Message Resend Service",
+   "Redis\\nDistributed Lock"
+  ],
+  [
+   "Server Layer::Message Resend Service",
+   "Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "Server Layer::Scheduled Service Manager",
+   "Server Layer::Message Resend Service"
+  ],
+  [
+   "Server Layer::Scheduled Service Manager",
+   "Server Layer::Transaction Checker"
+  ],
+  [
+   "Server Layer::Server Controller",
+   "Cluster Layer::Load Balance Factory"
+  ],
+  [
+   "Server Layer::Server Controller",
+   "Common Layer::Common Utilities"
+  ],
+  [
+   "Server Layer::Server Controller",
+   "Common Layer::Result Factory"
+  ],
+  [
+   "Server Layer::Server Controller",
+   "MQ Integration Layer::MQ Message Handler\\nFactory"
+  ],
+  [
+   "Server Layer::Server Controller",
+   "Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "Server Layer::Server Startup",
+   "Registry Layer::Zookeeper Registry"
+  ],
+  [
+   "Server Layer::Server Startup",
+   "Server Layer::Config Manager"
+  ],
+  [
+   "Server Layer::Server Startup",
+   "Server Layer::Scheduled Service Manager"
+  ],
+  [
+   "Server Layer::Transaction Checker",
+   "MQ Integration Layer::RocketMQ Transaction\\nChecker"
+  ],
+  [
+   "Server Layer::Transaction Checker",
+   "Redis\\nDistributed Lock"
+  ],
+  [
+   "Server Layer::Transaction Checker",
+   "Storage Layer::RocketMQ Store Service"
+  ],
+  [
+   "Storage Layer::MyBatis Mappers\\n(DAOs)",
+   "Storage Layer::MySQL Database\\n(Sharding JDBC)"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Common Layer::Common Utilities"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Storage Layer::MessageAggregatePlan"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Storage Layer::MessageConsume"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Storage Layer::MyBatis Mappers\\n(DAOs)"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Storage Layer::ToCheckMessage"
+  ],
+  [
+   "Storage Layer::RocketMQ Store Service",
+   "Storage Layer::ToSendMessage"
+  ],
+  [
+   "Zookeeper",
+   "Registry Layer::Zookeeper Registry"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer::Example Application": "Example Application",
+  "Client Layer::Tarzan Client": "Tarzan Client",
+  "Cluster Layer::Load Balance Factory": "Load Balance Factory",
+  "Cluster Layer::Load Balance Strategy": "Load Balance Strategy",
+  "Common Layer::Common Utilities": "Common Utilities",
+  "Common Layer::Constants & Enums": "Constants & Enums",
+  "Common Layer::Result Factory": "Result Factory",
+  "Redis\\nDistributed Lock": "Redis\\nDistributed Lock",
+  "RocketMQ Broker": "RocketMQ Broker",
+  "Zookeeper": "Zookeeper",
+  "MQ Integration Layer::MQ Message Handler\\nFactory": "MQ Message Handler\\nFactory",
+  "MQ Integration Layer::Message Validator": "Message Validator",
+  "MQ Integration Layer::RocketMQ Message\\nNotifier": "RocketMQ Message\\nNotifier",
+  "MQ Integration Layer::RocketMQ Transaction\\nChecker": "RocketMQ Transaction\\nChecker",
+  "RPC Communication Layer::InvokeCallback": "InvokeCallback",
+  "RPC Communication Layer::RPC Framework\\n(Netty-based)": "RPC Framework\\n(Netty-based)",
+  "RPC Communication Layer::RpcClient": "RpcClient",
+  "RPC Communication Layer::RpcServer": "RpcServer",
+  "Registry Layer::Address": "Address",
+  "Registry Layer::Discovery": "Discovery",
+  "Registry Layer::ServerRegistry": "ServerRegistry",
+  "Registry Layer::Zookeeper Registry": "Zookeeper Registry",
+  "Server Layer::Config Manager": "Config Manager",
+  "Server Layer::Message Resend Service": "Message Resend Service",
+  "Server Layer::Scheduled Service Manager": "Scheduled Service Manager",
+  "Server Layer::Server Controller": "Server Controller",
+  "Server Layer::Server Startup": "Server Startup",
+  "Server Layer::Transaction Checker": "Transaction Checker",
+  "Storage Layer::MessageAggregatePlan": "MessageAggregatePlan",
+  "Storage Layer::MessageConsume": "MessageConsume",
+  "Storage Layer::MyBatis Mappers\\n(DAOs)": "MyBatis Mappers\\n(DAOs)",
+  "Storage Layer::MySQL Database\\n(Sharding JDBC)": "MySQL Database\\n(Sharding JDBC)",
+  "Storage Layer::RocketMQ Store Service": "RocketMQ Store Service",
+  "Storage Layer::ToCheckMessage": "ToCheckMessage",
+  "Storage Layer::ToSendMessage": "ToSendMessage",
+  "Client Layer": "Client Layer",
+  "Cluster Layer": "Cluster Layer",
+  "Common Layer": "Common Layer",
+  "MQ Integration Layer": "MQ Integration Layer",
+  "RPC Communication Layer": "RPC Communication Layer",
+  "Registry Layer": "Registry Layer",
+  "Server Layer": "Server Layer",
+  "Storage Layer": "Storage Layer"
+ },
+ "notes": []
+}

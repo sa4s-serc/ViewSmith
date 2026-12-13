@@ -1,0 +1,186 @@
+{
+ "nodes": [
+  "External Systems::MySQL Database",
+  "External Systems::Redis Lock",
+  "External Systems::RocketMQ Broker",
+  "External Systems::Zookeeper Registry",
+  "Tarzan System::Client Layer::Client",
+  "Tarzan System::Core Server Components::Config Manager",
+  "Tarzan System::Core Server Components::Registry Manager",
+  "Tarzan System::Core Server Components::Server Controller",
+  "Tarzan System::Data Storage & Access::DAO/Mapper Layer",
+  "Tarzan System::Data Storage & Access::Store Service",
+  "Tarzan System::Infrastructure::Common Utilities",
+  "Tarzan System::Infrastructure::Load Balancer",
+  "Tarzan System::Message Processing::Message Handler Factory",
+  "Tarzan System::Message Processing::RocketMQ Message Notifier",
+  "Tarzan System::Message Processing::RocketMQ Transaction Checker",
+  "Tarzan System::RPC & Communication::RPC Client",
+  "Tarzan System::RPC & Communication::RPC Server",
+  "Tarzan System::Scheduled Operations::Message Resend Service",
+  "Tarzan System::Scheduled Operations::Scheduled Service Manager",
+  "External Systems",
+  "Tarzan System",
+  "Tarzan System::Client Layer",
+  "Tarzan System::Core Server Components",
+  "Tarzan System::Data Storage & Access",
+  "Tarzan System::Infrastructure",
+  "Tarzan System::Message Processing",
+  "Tarzan System::RPC & Communication",
+  "Tarzan System::Scheduled Operations"
+ ],
+ "entity_nodes": [
+  "External Systems::MySQL Database",
+  "External Systems::Redis Lock",
+  "External Systems::RocketMQ Broker",
+  "External Systems::Zookeeper Registry",
+  "Tarzan System::Client Layer::Client",
+  "Tarzan System::Core Server Components::Config Manager",
+  "Tarzan System::Core Server Components::Registry Manager",
+  "Tarzan System::Core Server Components::Server Controller",
+  "Tarzan System::Data Storage & Access::DAO/Mapper Layer",
+  "Tarzan System::Data Storage & Access::Store Service",
+  "Tarzan System::Infrastructure::Common Utilities",
+  "Tarzan System::Infrastructure::Load Balancer",
+  "Tarzan System::Message Processing::Message Handler Factory",
+  "Tarzan System::Message Processing::RocketMQ Message Notifier",
+  "Tarzan System::Message Processing::RocketMQ Transaction Checker",
+  "Tarzan System::RPC & Communication::RPC Client",
+  "Tarzan System::RPC & Communication::RPC Server",
+  "Tarzan System::Scheduled Operations::Message Resend Service",
+  "Tarzan System::Scheduled Operations::Scheduled Service Manager"
+ ],
+ "grouping_nodes": [
+  "External Systems",
+  "Tarzan System",
+  "Tarzan System::Client Layer",
+  "Tarzan System::Core Server Components",
+  "Tarzan System::Data Storage & Access",
+  "Tarzan System::Infrastructure",
+  "Tarzan System::Message Processing",
+  "Tarzan System::RPC & Communication",
+  "Tarzan System::Scheduled Operations"
+ ],
+ "edges": [
+  [
+   "Tarzan System::Client Layer::Client",
+   "Tarzan System::RPC & Communication::RPC Client"
+  ],
+  [
+   "Tarzan System::Core Server Components::Registry Manager",
+   "External Systems::Zookeeper Registry"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Core Server Components::Config Manager"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Core Server Components::Registry Manager"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Data Storage & Access::Store Service"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Infrastructure::Common Utilities"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Infrastructure::Load Balancer"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Message Processing::Message Handler Factory"
+  ],
+  [
+   "Tarzan System::Core Server Components::Server Controller",
+   "Tarzan System::Scheduled Operations::Scheduled Service Manager"
+  ],
+  [
+   "Tarzan System::Data Storage & Access::DAO/Mapper Layer",
+   "External Systems::MySQL Database"
+  ],
+  [
+   "Tarzan System::Data Storage & Access::Store Service",
+   "Tarzan System::Data Storage & Access::DAO/Mapper Layer"
+  ],
+  [
+   "Tarzan System::Data Storage & Access::Store Service",
+   "Tarzan System::Infrastructure::Common Utilities"
+  ],
+  [
+   "Tarzan System::Infrastructure::Load Balancer",
+   "Tarzan System::Core Server Components::Server Controller"
+  ],
+  [
+   "Tarzan System::Message Processing::Message Handler Factory",
+   "Tarzan System::Message Processing::RocketMQ Message Notifier"
+  ],
+  [
+   "Tarzan System::Message Processing::RocketMQ Message Notifier",
+   "External Systems::RocketMQ Broker"
+  ],
+  [
+   "Tarzan System::Message Processing::RocketMQ Transaction Checker",
+   "External Systems::RocketMQ Broker"
+  ],
+  [
+   "Tarzan System::Message Processing::RocketMQ Transaction Checker",
+   "Tarzan System::Data Storage & Access::Store Service"
+  ],
+  [
+   "Tarzan System::RPC & Communication::RPC Client",
+   "Tarzan System::RPC & Communication::RPC Server"
+  ],
+  [
+   "Tarzan System::RPC & Communication::RPC Server",
+   "Tarzan System::Core Server Components::Server Controller"
+  ],
+  [
+   "Tarzan System::Scheduled Operations::Scheduled Service Manager",
+   "External Systems::Redis Lock"
+  ],
+  [
+   "Tarzan System::Scheduled Operations::Scheduled Service Manager",
+   "Tarzan System::Infrastructure::Common Utilities"
+  ],
+  [
+   "Tarzan System::Scheduled Operations::Scheduled Service Manager",
+   "Tarzan System::Message Processing::RocketMQ Transaction Checker"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "External Systems::MySQL Database": "MySQL Database",
+  "External Systems::Redis Lock": "Redis Lock",
+  "External Systems::RocketMQ Broker": "RocketMQ Broker",
+  "External Systems::Zookeeper Registry": "Zookeeper Registry",
+  "Tarzan System::Client Layer::Client": "Client",
+  "Tarzan System::Core Server Components::Config Manager": "Config Manager",
+  "Tarzan System::Core Server Components::Registry Manager": "Registry Manager",
+  "Tarzan System::Core Server Components::Server Controller": "Server Controller",
+  "Tarzan System::Data Storage & Access::DAO/Mapper Layer": "DAO/Mapper Layer",
+  "Tarzan System::Data Storage & Access::Store Service": "Store Service",
+  "Tarzan System::Infrastructure::Common Utilities": "Common Utilities",
+  "Tarzan System::Infrastructure::Load Balancer": "Load Balancer",
+  "Tarzan System::Message Processing::Message Handler Factory": "Message Handler Factory",
+  "Tarzan System::Message Processing::RocketMQ Message Notifier": "RocketMQ Message Notifier",
+  "Tarzan System::Message Processing::RocketMQ Transaction Checker": "RocketMQ Transaction Checker",
+  "Tarzan System::RPC & Communication::RPC Client": "RPC Client",
+  "Tarzan System::RPC & Communication::RPC Server": "RPC Server",
+  "Tarzan System::Scheduled Operations::Message Resend Service": "Message Resend Service",
+  "Tarzan System::Scheduled Operations::Scheduled Service Manager": "Scheduled Service Manager",
+  "External Systems": "External Systems",
+  "Tarzan System": "Tarzan System",
+  "Tarzan System::Client Layer": "Client Layer",
+  "Tarzan System::Core Server Components": "Core Server Components",
+  "Tarzan System::Data Storage & Access": "Data Storage & Access",
+  "Tarzan System::Infrastructure": "Infrastructure",
+  "Tarzan System::Message Processing": "Message Processing",
+  "Tarzan System::RPC & Communication": "RPC & Communication",
+  "Tarzan System::Scheduled Operations": "Scheduled Operations"
+ },
+ "notes": []
+}

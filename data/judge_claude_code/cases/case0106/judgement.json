@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The generated sequence diagram labels its participants clearly (CLI, Runner, ETL Classes, DataSource, S3 Data Lake, Score Runner, Tile Generator, Client App, Map Component) and splits into titled phases. It is very long, though, and has dense message traffic, so the overall architecture is harder to see than in the ground truth's compact left-to-right grouped flow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The ground truth image shows no readable text labels, so only its structure can be compared. It has about 13 nodes in nested groups: an entry group, a 3-node preprocessing group, a large pipeline group with a nested sub-chain and sub-group, and a separate 2-node storage/output group. The generated diagram has a similar number of components and a comparable pipeline-to-storage flow. However, it has no grouping/containment and adds many runtime messages, so the subsystem boundaries and nesting in the ground truth are missing."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Notation is used uniformly within the generated diagram: lifelines, solid request arrows, dashed returns. Structurally, though, it is a behavioral sequence diagram, while the ground truth is a static component/flow diagram with nested subsystem containers and directed dependencies. Because the views differ, the two are not aligned structurally or semantically."
+  }
+}

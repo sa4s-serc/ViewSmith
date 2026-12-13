@@ -1,0 +1,113 @@
+@startuml NForge_DevNote_Architecture
+
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam component {
+  BackgroundColor #E1F5FF
+  BorderColor #0288D1
+  ArrowColor #01579B
+}
+skinparam package {
+  BackgroundColor #F3E5F5
+  BorderColor #7B1FA2
+}
+
+package "Client Layer" {
+  component [Web Browser] as browser
+  component [CodeMirror Editor] as editor
+  component [jQuery/Bootstrap] as clientlibs
+  component [UI Templates\n(Jade)] as templates
+  component [Client Scripts\n(draft, keynavi, validate)] as clientscripts
+}
+
+package "Communication Layer" {
+  component [Socket.IO] as socketio
+  component [HTTP] as http
+}
+
+package "Server Application" {
+  component [Express Server\n(app.coffee)] as expressapp
+  
+  package "Routing & Middleware" {
+    component [Route Handler\n(routes/index.js)] as routes
+    component [Session Middleware] as session
+    component [Authentication\nMiddleware] as authmiddleware
+    component [Localization\nMiddleware] as i18nmiddleware
+  }
+  
+  package "Application Modules" {
+    component [Wiki Module\n(wikiApp.coffee)] as wikiapp
+    component [User Module\n(userApp.coffee)] as userapp
+    component [File Module\n(fileApp.coffee)] as fileapp
+    component [Admin Module\n(adminApp.coffee)] as adminapp
+  }
+  
+  package "Core Libraries" {
+    component [Git FS\n(lib/gitfs.js)] as gitfs
+    component [User Manager\n(lib/users.js)] as usermgr
+    component [Renderer\n(lib/renderer.js)] as renderer
+    component [File Utils\n(lib/fileutils.js)] as fileutils
+    component [I18n\n(lib/i18n.js)] as i18nlib
+    component [Graph\n(lib/graph.js)] as graph
+    component [Delta\n(lib/delta.js)] as delta
+    component [Test Runner\n(lib/testrunner.js)] as testrunner
+  }
+  
+  package "Localization" {
+    component [English Locale\n(locales/en.js)] as localen
+    component [Korean Locale\n(locales/ko.js)] as localeko
+  }
+}
+
+package "Data & Testing" {
+  component [Git Repository] as gitrepo
+  component [Mocha Test Suite] as tests
+}
+
+browser --> editor : provides
+browser --> templates : renders
+browser --> clientlibs : uses
+browser --> clientscripts : executes
+browser --> http : sends requests
+browser --> socketio : connects
+
+http --> routes : routes requests
+socketio --> expressapp : emits events
+
+expressapp --> session : uses
+expressapp --> authmiddleware : uses
+expressapp --> i18nmiddleware : uses
+expressapp --> routes : delegates
+
+routes --> wikiapp : routes to
+routes --> userapp : routes to
+routes --> fileapp : routes to
+routes --> adminapp : routes to
+
+wikiapp --> gitfs : reads/writes
+wikiapp --> renderer : uses
+wikiapp --> i18nlib : uses
+userapp --> usermgr : uses
+userapp --> authmiddleware : uses
+userapp --> i18nlib : uses
+fileapp --> fileutils : uses
+fileapp --> gitfs : uses
+adminapp --> usermgr : uses
+adminapp --> i18nlib : uses
+
+gitfs --> gitrepo : reads/writes
+usermgr --> gitrepo : reads/writes
+fileutils --> gitrepo : reads/writes
+renderer --> gitfs : reads
+renderer --> graph : uses
+renderer --> delta : uses
+
+i18nlib --> localen : uses
+i18nlib --> localeko : uses
+
+tests --> wikiapp : tests
+tests --> userapp : tests
+tests --> fileapp : tests
+tests --> gitfs : tests
+
+@enduml

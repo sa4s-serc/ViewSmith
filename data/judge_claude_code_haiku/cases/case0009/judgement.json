@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Nodes have readable generic names and the layout is uncluttered, but most edges are the vague 'uses' and the mutual 'imports' between Server-side API and Configuration is confusing. The nesting of everything under 'Client Interface' inside 'Subsystems' is misleading."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Several ground-truth concepts have counterparts: App Server (Server-side API), Wiki System (Wiki Engine), gitfs storage (Git Filesystem), Socket.io real-time feedback, Template Engine, i18n, Disk (File System) and Automation Test (Test Suite). Missing are the User, the renderer features (Markdown, preview, syntax highlighting, diff), Mailing, Crypto, Logger, Flow control, CSS foundation, Git tools, NPM and the Jake project builder. Concrete technology names (ExpressJS, Jade, Mocha, etc.) are dropped, and Configuration is added."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Node and edge styles are uniform. Structurally, the ground truth layers App Server -> Wiki System -> Storage -> Disk, whereas the generated diagram makes Git Filesystem and Real-time Collaboration depend on the Server-side API and leaves the Wiki Engine detached from the server and storage."
+  }
+}

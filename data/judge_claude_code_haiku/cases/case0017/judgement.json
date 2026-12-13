@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are labelled and use recognisable Azure icons inside one container, but many curved, crossing 'groups for ha' and 'provisions ...' edges overlap, making several connections hard to trace; some icons (people icon for Network Security Groups, generic server for VMs) are ambiguous."
+  },
+  "Completeness": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Almost none of the ground truth is present: no Internet, Azure AD, Azure DNS, Traffic Manager, Web App front end, API App web workers, App Service plans/autoscaling, Azure Functions, Azure SQL Database or log/backup storage. Only Key Vault and a generic storage account overlap; it adds unrelated elements (Resource Manager, Availability Sets, VNets, Public IPs, VMs, Load Balancers)."
+  },
+  "Consistency": {
+    "rating": "Does Not Meet Expectations",
+    "justification": "Styling is internally uniform, but the diagram depicts an IaaS provisioning view of an Azure Stack Development Kit, structurally and semantically unrelated to the ground truth's PaaS basic web app (front end -> API workers -> SQL, within a resource group)."
+  }
+}

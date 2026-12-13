@@ -1,0 +1,209 @@
+{
+ "nodes": [
+  "Builder System::Builder Interface",
+  "Builder System::BuilderWithMetrics",
+  "Builder System::MakepkgBuilder",
+  "Builder System::NoOpBuilder",
+  "Client Layer::gRPC Clients",
+  "External Systems::Arch Build System\\n(makepkg)",
+  "External Systems::Arch User Repository\\n(AUR)",
+  "External Systems::Object Storage\\n(Bucket)",
+  "Foundry Application::Configuration",
+  "Foundry Application::Logging",
+  "Foundry Application::Main Application",
+  "Furnace Core::Build Queue\\n(Channel)",
+  "Furnace Core::Build Scheduler",
+  "Furnace Core::Furnace Service",
+  "Furnace Core::Package Map\\n(pkgMap)",
+  "Furnace Core::Worker Pool",
+  "Monitoring & Health::Health Checks",
+  "Monitoring & Health::Internal HTTP Server",
+  "Monitoring & Health::Prometheus Metrics",
+  "Monitoring & Health::pprof Profiling",
+  "gRPC Interface::Furnace Proto\\n(furnacepb)",
+  "gRPC Interface::gRPC Server",
+  "Builder System",
+  "Client Layer",
+  "External Systems",
+  "Foundry Application",
+  "Furnace Core",
+  "Monitoring & Health",
+  "gRPC Interface"
+ ],
+ "entity_nodes": [
+  "Builder System::Builder Interface",
+  "Builder System::BuilderWithMetrics",
+  "Builder System::MakepkgBuilder",
+  "Builder System::NoOpBuilder",
+  "Client Layer::gRPC Clients",
+  "External Systems::Arch Build System\\n(makepkg)",
+  "External Systems::Arch User Repository\\n(AUR)",
+  "External Systems::Object Storage\\n(Bucket)",
+  "Foundry Application::Configuration",
+  "Foundry Application::Logging",
+  "Foundry Application::Main Application",
+  "Furnace Core::Build Queue\\n(Channel)",
+  "Furnace Core::Build Scheduler",
+  "Furnace Core::Furnace Service",
+  "Furnace Core::Package Map\\n(pkgMap)",
+  "Furnace Core::Worker Pool",
+  "Monitoring & Health::Health Checks",
+  "Monitoring & Health::Internal HTTP Server",
+  "Monitoring & Health::Prometheus Metrics",
+  "Monitoring & Health::pprof Profiling",
+  "gRPC Interface::Furnace Proto\\n(furnacepb)",
+  "gRPC Interface::gRPC Server"
+ ],
+ "grouping_nodes": [
+  "Builder System",
+  "Client Layer",
+  "External Systems",
+  "Foundry Application",
+  "Furnace Core",
+  "Monitoring & Health",
+  "gRPC Interface"
+ ],
+ "edges": [
+  [
+   "Builder System::BuilderWithMetrics",
+   "Builder System::Builder Interface"
+  ],
+  [
+   "Builder System::BuilderWithMetrics",
+   "Monitoring & Health::Prometheus Metrics"
+  ],
+  [
+   "Builder System::MakepkgBuilder",
+   "Builder System::Builder Interface"
+  ],
+  [
+   "Builder System::MakepkgBuilder",
+   "External Systems::Arch Build System\\n(makepkg)"
+  ],
+  [
+   "Builder System::MakepkgBuilder",
+   "External Systems::Arch User Repository\\n(AUR)"
+  ],
+  [
+   "Builder System::MakepkgBuilder",
+   "External Systems::Object Storage\\n(Bucket)"
+  ],
+  [
+   "Builder System::NoOpBuilder",
+   "Builder System::Builder Interface"
+  ],
+  [
+   "Client Layer::gRPC Clients",
+   "gRPC Interface::gRPC Server"
+  ],
+  [
+   "Foundry Application::Main Application",
+   "Foundry Application::Configuration"
+  ],
+  [
+   "Foundry Application::Main Application",
+   "Foundry Application::Logging"
+  ],
+  [
+   "Foundry Application::Main Application",
+   "Furnace Core::Furnace Service"
+  ],
+  [
+   "Foundry Application::Main Application",
+   "Monitoring & Health::Internal HTTP Server"
+  ],
+  [
+   "Furnace Core::Build Queue\\n(Channel)",
+   "Furnace Core::Build Scheduler"
+  ],
+  [
+   "Furnace Core::Build Scheduler",
+   "Furnace Core::Worker Pool"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "Builder System::BuilderWithMetrics"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "Furnace Core::Build Queue\\n(Channel)"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "Furnace Core::Build Scheduler"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "Furnace Core::Package Map\\n(pkgMap)"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "Monitoring & Health::Prometheus Metrics"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "gRPC Interface::Furnace Proto\\n(furnacepb)"
+  ],
+  [
+   "Furnace Core::Furnace Service",
+   "gRPC Interface::gRPC Server"
+  ],
+  [
+   "Furnace Core::Package Map\\n(pkgMap)",
+   "Furnace Core::Furnace Service"
+  ],
+  [
+   "Furnace Core::Worker Pool",
+   "Builder System::Builder Interface"
+  ],
+  [
+   "Monitoring & Health::Internal HTTP Server",
+   "Monitoring & Health::Health Checks"
+  ],
+  [
+   "Monitoring & Health::Internal HTTP Server",
+   "Monitoring & Health::Prometheus Metrics"
+  ],
+  [
+   "Monitoring & Health::Internal HTTP Server",
+   "Monitoring & Health::pprof Profiling"
+  ],
+  [
+   "gRPC Interface::gRPC Server",
+   "Furnace Core::Furnace Service"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Builder System::Builder Interface": "Builder Interface",
+  "Builder System::BuilderWithMetrics": "BuilderWithMetrics",
+  "Builder System::MakepkgBuilder": "MakepkgBuilder",
+  "Builder System::NoOpBuilder": "NoOpBuilder",
+  "Client Layer::gRPC Clients": "gRPC Clients",
+  "External Systems::Arch Build System\\n(makepkg)": "Arch Build System\\n(makepkg)",
+  "External Systems::Arch User Repository\\n(AUR)": "Arch User Repository\\n(AUR)",
+  "External Systems::Object Storage\\n(Bucket)": "Object Storage\\n(Bucket)",
+  "Foundry Application::Configuration": "Configuration",
+  "Foundry Application::Logging": "Logging",
+  "Foundry Application::Main Application": "Main Application",
+  "Furnace Core::Build Queue\\n(Channel)": "Build Queue\\n(Channel)",
+  "Furnace Core::Build Scheduler": "Build Scheduler",
+  "Furnace Core::Furnace Service": "Furnace Service",
+  "Furnace Core::Package Map\\n(pkgMap)": "Package Map\\n(pkgMap)",
+  "Furnace Core::Worker Pool": "Worker Pool",
+  "Monitoring & Health::Health Checks": "Health Checks",
+  "Monitoring & Health::Internal HTTP Server": "Internal HTTP Server",
+  "Monitoring & Health::Prometheus Metrics": "Prometheus Metrics",
+  "Monitoring & Health::pprof Profiling": "pprof Profiling",
+  "gRPC Interface::Furnace Proto\\n(furnacepb)": "Furnace Proto\\n(furnacepb)",
+  "gRPC Interface::gRPC Server": "gRPC Server",
+  "Builder System": "Builder System",
+  "Client Layer": "Client Layer",
+  "External Systems": "External Systems",
+  "Foundry Application": "Foundry Application",
+  "Furnace Core": "Furnace Core",
+  "Monitoring & Health": "Monitoring & Health",
+  "gRPC Interface": "gRPC Interface"
+ },
+ "notes": []
+}

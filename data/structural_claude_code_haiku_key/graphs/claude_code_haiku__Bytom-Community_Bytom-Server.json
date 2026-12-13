@@ -1,0 +1,200 @@
+{
+ "nodes": [
+  "Client",
+  "GRPC",
+  "Auth",
+  "TxBuilder",
+  "TxValidator",
+  "VM",
+  "TxPool",
+  "Miner",
+  "Chain",
+  "Storage",
+  "P2P",
+  "PeerNode",
+  "Netsync"
+ ],
+ "entity_nodes": [
+  "Client",
+  "GRPC",
+  "Auth",
+  "TxBuilder",
+  "TxValidator",
+  "VM",
+  "TxPool",
+  "Miner",
+  "Chain",
+  "Storage",
+  "P2P",
+  "PeerNode",
+  "Netsync"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Auth",
+   "GRPC"
+  ],
+  [
+   "Chain",
+   "Chain"
+  ],
+  [
+   "Chain",
+   "Miner"
+  ],
+  [
+   "Chain",
+   "Netsync"
+  ],
+  [
+   "Chain",
+   "P2P"
+  ],
+  [
+   "Chain",
+   "Storage"
+  ],
+  [
+   "Chain",
+   "TxPool"
+  ],
+  [
+   "Chain",
+   "TxValidator"
+  ],
+  [
+   "Client",
+   "GRPC"
+  ],
+  [
+   "GRPC",
+   "Auth"
+  ],
+  [
+   "GRPC",
+   "Client"
+  ],
+  [
+   "GRPC",
+   "TxBuilder"
+  ],
+  [
+   "GRPC",
+   "TxPool"
+  ],
+  [
+   "GRPC",
+   "TxValidator"
+  ],
+  [
+   "Miner",
+   "Chain"
+  ],
+  [
+   "Miner",
+   "Miner"
+  ],
+  [
+   "Miner",
+   "TxPool"
+  ],
+  [
+   "Netsync",
+   "Chain"
+  ],
+  [
+   "Netsync",
+   "PeerNode"
+  ],
+  [
+   "Netsync",
+   "Storage"
+  ],
+  [
+   "P2P",
+   "Chain"
+  ],
+  [
+   "P2P",
+   "PeerNode"
+  ],
+  [
+   "PeerNode",
+   "Netsync"
+  ],
+  [
+   "PeerNode",
+   "P2P"
+  ],
+  [
+   "Storage",
+   "Chain"
+  ],
+  [
+   "Storage",
+   "Netsync"
+  ],
+  [
+   "Storage",
+   "TxPool"
+  ],
+  [
+   "TxBuilder",
+   "GRPC"
+  ],
+  [
+   "TxPool",
+   "Chain"
+  ],
+  [
+   "TxPool",
+   "GRPC"
+  ],
+  [
+   "TxPool",
+   "Miner"
+  ],
+  [
+   "TxPool",
+   "Storage"
+  ],
+  [
+   "TxValidator",
+   "Chain"
+  ],
+  [
+   "TxValidator",
+   "GRPC"
+  ],
+  [
+   "TxValidator",
+   "TxValidator"
+  ],
+  [
+   "TxValidator",
+   "VM"
+  ],
+  [
+   "VM",
+   "TxValidator"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "GRPC": "GRPC",
+  "Auth": "Auth",
+  "TxBuilder": "TxBuilder",
+  "TxValidator": "TxValidator",
+  "VM": "VM",
+  "TxPool": "TxPool",
+  "Miner": "Miner",
+  "Chain": "Chain",
+  "Storage": "Storage",
+  "P2P": "P2P",
+  "PeerNode": "PeerNode",
+  "Netsync": "Netsync"
+ },
+ "notes": []
+}

@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  "depctl CLI (User)",
+  "DeployServer (Sinatra App)",
+  "ConfigManager",
+  "ImageTagger",
+  "ResourceModifier",
+  "KubernetesAPI (kubectl)",
+  "EventLogger (Observable)",
+  "Plugins (e.g., Bugsnag)"
+ ],
+ "entity_nodes": [
+  "depctl CLI (User)",
+  "DeployServer (Sinatra App)",
+  "ConfigManager",
+  "ImageTagger",
+  "ResourceModifier",
+  "KubernetesAPI (kubectl)",
+  "EventLogger (Observable)",
+  "Plugins (e.g., Bugsnag)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "ConfigManager",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "DeployServer (Sinatra App)",
+   "ConfigManager"
+  ],
+  [
+   "DeployServer (Sinatra App)",
+   "ImageTagger"
+  ],
+  [
+   "DeployServer (Sinatra App)",
+   "KubernetesAPI (kubectl)"
+  ],
+  [
+   "DeployServer (Sinatra App)",
+   "ResourceModifier"
+  ],
+  [
+   "DeployServer (Sinatra App)",
+   "depctl CLI (User)"
+  ],
+  [
+   "EventLogger (Observable)",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "EventLogger (Observable)",
+   "Plugins (e.g., Bugsnag)"
+  ],
+  [
+   "ImageTagger",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "KubernetesAPI (kubectl)",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "KubernetesAPI (kubectl)",
+   "EventLogger (Observable)"
+  ],
+  [
+   "KubernetesAPI (kubectl)",
+   "KubernetesAPI (kubectl)"
+  ],
+  [
+   "Plugins (e.g., Bugsnag)",
+   "EventLogger (Observable)"
+  ],
+  [
+   "Plugins (e.g., Bugsnag)",
+   "Plugins (e.g., Bugsnag)"
+  ],
+  [
+   "ResourceModifier",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "ResourceModifier",
+   "ResourceModifier"
+  ],
+  [
+   "depctl CLI (User)",
+   "DeployServer (Sinatra App)"
+  ],
+  [
+   "depctl CLI (User)",
+   "depctl CLI (User)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "depctl CLI (User)": "depctl CLI (User)",
+  "DeployServer (Sinatra App)": "DeployServer (Sinatra App)",
+  "ConfigManager": "ConfigManager",
+  "ImageTagger": "ImageTagger",
+  "ResourceModifier": "ResourceModifier",
+  "KubernetesAPI (kubectl)": "KubernetesAPI (kubectl)",
+  "EventLogger (Observable)": "EventLogger (Observable)",
+  "Plugins (e.g., Bugsnag)": "Plugins (e.g., Bugsnag)"
+ },
+ "notes": []
+}

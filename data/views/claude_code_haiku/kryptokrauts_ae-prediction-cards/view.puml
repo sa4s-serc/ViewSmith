@@ -1,0 +1,90 @@
+@startuml kryptokrauts_ae-prediction-cards
+
+participant User
+participant Frontend
+participant SmartContract as "Smart Contract\n(PredictionCards.aes)"
+participant Blockchain as "Aeternity\nBlockchain"
+participant ProcessPredictionService as "Process\nPrediction Service"
+participant OracleService as "Oracle\nService"
+
+== Phase 1: Prediction Creation ==
+User -> Frontend: Create Prediction\n(asset, targetPrice, timeRange, NFTImages)
+activate Frontend
+Frontend -> SmartContract: create_prediction()
+activate SmartContract
+SmartContract -> Blockchain: Store Prediction State
+SmartContract --> Frontend: Confirmation
+deactivate SmartContract
+Frontend --> User: Prediction Created
+deactivate Frontend
+
+== Phase 2: NFT Renting ==
+User -> Frontend: Rent NFT\n(predictionId, outcome, rentalPrice)
+activate Frontend
+Frontend -> SmartContract: rent_nft()
+activate SmartContract
+SmartContract -> Blockchain: Update NFT Rental State\n& Deposit Funds
+SmartContract --> Frontend: Rental Confirmed
+deactivate SmartContract
+Frontend --> User: NFT Rented Successfully
+deactivate Frontend
+
+User -> Frontend: Additional Deposits (Optional)
+activate Frontend
+Frontend -> SmartContract: deposit_to_nft()
+activate SmartContract
+SmartContract -> Blockchain: Increase Rental Deposit
+SmartContract --> Frontend: Deposit Confirmed
+deactivate SmartContract
+deactivate Frontend
+
+== Phase 3: Prediction Monitoring & Oracle Query ==
+note over ProcessPredictionService: Scheduled Task Triggered
+ProcessPredictionService -> SmartContract: Query CLOSED Predictions
+activate ProcessPredictionService
+activate SmartContract
+SmartContract -> Blockchain: Retrieve Closed Predictions
+SmartContract --> ProcessPredictionService: Return Closed Predictions List
+deactivate SmartContract
+
+ProcessPredictionService -> SmartContract: ask_for_winning_option(predictionId)
+activate SmartContract
+SmartContract -> OracleService: Query Oracle\n(Request Asset Price)
+activate OracleService
+
+OracleService -> Blockchain: Register Oracle Query
+OracleService -> Blockchain: Retrieve Current Asset Price
+Blockchain --> OracleService: Asset Price Data
+OracleService --> SmartContract: Oracle Response\n(Winning Outcome)
+deactivate OracleService
+
+SmartContract --> ProcessPredictionService: Oracle Response Received
+deactivate SmartContract
+
+== Phase 4: Oracle Response Processing ==
+ProcessPredictionService -> SmartContract: process_oracle_response(predictionId, outcome)
+activate SmartContract
+SmartContract -> Blockchain: Determine Winner\nCalculate Rewards\nUpdate Prediction State
+
+note over SmartContract: Identify longest renter\nCompute proportional rewards\nStore winner information
+
+SmartContract --> ProcessPredictionService: Processing Complete
+deactivate SmartContract
+deactivate ProcessPredictionService
+
+== Phase 5: Reward Claiming ==
+User -> Frontend: Claim Rewards
+activate Frontend
+Frontend -> SmartContract: claim(predictionId)
+activate SmartContract
+
+SmartContract -> Blockchain: Verify User Eligibility\nTransfer Rewards\nTransfer NFT to Longest Renter
+
+note over Blockchain: NFT ownership transfer\nReward distribution\nPrediction settlement
+
+SmartContract --> Frontend: Claim Processed Successfully
+deactivate SmartContract
+Frontend --> User: Rewards Received\nNFT Transferred (if applicable)
+deactivate Frontend
+
+@enduml

@@ -1,0 +1,169 @@
+{
+ "nodes": [
+  "Client Layer::Web Browser",
+  "Data Acquisition Layer::Crawler Manager",
+  "Data Acquisition Layer::Zilcrawler",
+  "Data Acquisition Layer::Zilswap Interaction",
+  "Data Processing Layer::Aggregator Classes",
+  "Data Processing Layer::Data Collector",
+  "Data Storage Layer::Elasticsearch",
+  "Data Storage Layer::MongoDB",
+  "External Services::Local Zil Seed Node API",
+  "External Services::Zilliqa Blockchain",
+  "Frontend Layer::Bokeh Server",
+  "Frontend Layer::Dashboard Main",
+  "Frontend Layer::Kibana Dashboard",
+  "Frontend Layer::Liquidity Distribution Chart",
+  "Frontend Layer::Token Details Table",
+  "Future Components::Zilgraph Oracle",
+  "Web Server Layer::Nginx Reverse Proxy",
+  "Client Layer",
+  "Data Acquisition Layer",
+  "Data Processing Layer",
+  "Data Storage Layer",
+  "External Services",
+  "Frontend Layer",
+  "Future Components",
+  "Web Server Layer"
+ ],
+ "entity_nodes": [
+  "Client Layer::Web Browser",
+  "Data Acquisition Layer::Crawler Manager",
+  "Data Acquisition Layer::Zilcrawler",
+  "Data Acquisition Layer::Zilswap Interaction",
+  "Data Processing Layer::Aggregator Classes",
+  "Data Processing Layer::Data Collector",
+  "Data Storage Layer::Elasticsearch",
+  "Data Storage Layer::MongoDB",
+  "External Services::Local Zil Seed Node API",
+  "External Services::Zilliqa Blockchain",
+  "Frontend Layer::Bokeh Server",
+  "Frontend Layer::Dashboard Main",
+  "Frontend Layer::Kibana Dashboard",
+  "Frontend Layer::Liquidity Distribution Chart",
+  "Frontend Layer::Token Details Table",
+  "Future Components::Zilgraph Oracle",
+  "Web Server Layer::Nginx Reverse Proxy"
+ ],
+ "grouping_nodes": [
+  "Client Layer",
+  "Data Acquisition Layer",
+  "Data Processing Layer",
+  "Data Storage Layer",
+  "External Services",
+  "Frontend Layer",
+  "Future Components",
+  "Web Server Layer"
+ ],
+ "edges": [
+  [
+   "Client Layer::Web Browser",
+   "Web Server Layer::Nginx Reverse Proxy"
+  ],
+  [
+   "Data Acquisition Layer::Crawler Manager",
+   "Data Acquisition Layer::Zilcrawler"
+  ],
+  [
+   "Data Acquisition Layer::Zilcrawler",
+   "Data Storage Layer::Elasticsearch"
+  ],
+  [
+   "Data Acquisition Layer::Zilswap Interaction",
+   "External Services::Zilliqa Blockchain"
+  ],
+  [
+   "Data Processing Layer::Aggregator Classes",
+   "Data Storage Layer::Elasticsearch"
+  ],
+  [
+   "Data Processing Layer::Aggregator Classes",
+   "Data Storage Layer::MongoDB"
+  ],
+  [
+   "Data Processing Layer::Aggregator Classes",
+   "Future Components::Zilgraph Oracle"
+  ],
+  [
+   "Data Processing Layer::Data Collector",
+   "Data Storage Layer::Elasticsearch"
+  ],
+  [
+   "Data Processing Layer::Data Collector",
+   "Data Storage Layer::MongoDB"
+  ],
+  [
+   "External Services::Local Zil Seed Node API",
+   "Data Acquisition Layer::Zilcrawler"
+  ],
+  [
+   "External Services::Zilliqa Blockchain",
+   "Data Acquisition Layer::Zilcrawler"
+  ],
+  [
+   "Frontend Layer::Bokeh Server",
+   "Data Storage Layer::MongoDB"
+  ],
+  [
+   "Frontend Layer::Dashboard Main",
+   "Frontend Layer::Bokeh Server"
+  ],
+  [
+   "Frontend Layer::Kibana Dashboard",
+   "Data Storage Layer::Elasticsearch"
+  ],
+  [
+   "Frontend Layer::Liquidity Distribution Chart",
+   "Frontend Layer::Bokeh Server"
+  ],
+  [
+   "Frontend Layer::Token Details Table",
+   "Frontend Layer::Bokeh Server"
+  ],
+  [
+   "Future Components::Zilgraph Oracle",
+   "External Services::Zilliqa Blockchain"
+  ],
+  [
+   "Web Server Layer::Nginx Reverse Proxy",
+   "Client Layer::Web Browser"
+  ],
+  [
+   "Web Server Layer::Nginx Reverse Proxy",
+   "Frontend Layer::Bokeh Server"
+  ],
+  [
+   "Web Server Layer::Nginx Reverse Proxy",
+   "Frontend Layer::Kibana Dashboard"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Layer::Web Browser": "Web Browser",
+  "Data Acquisition Layer::Crawler Manager": "Crawler Manager",
+  "Data Acquisition Layer::Zilcrawler": "Zilcrawler",
+  "Data Acquisition Layer::Zilswap Interaction": "Zilswap Interaction",
+  "Data Processing Layer::Aggregator Classes": "Aggregator Classes",
+  "Data Processing Layer::Data Collector": "Data Collector",
+  "Data Storage Layer::Elasticsearch": "Elasticsearch",
+  "Data Storage Layer::MongoDB": "MongoDB",
+  "External Services::Local Zil Seed Node API": "Local Zil Seed Node API",
+  "External Services::Zilliqa Blockchain": "Zilliqa Blockchain",
+  "Frontend Layer::Bokeh Server": "Bokeh Server",
+  "Frontend Layer::Dashboard Main": "Dashboard Main",
+  "Frontend Layer::Kibana Dashboard": "Kibana Dashboard",
+  "Frontend Layer::Liquidity Distribution Chart": "Liquidity Distribution Chart",
+  "Frontend Layer::Token Details Table": "Token Details Table",
+  "Future Components::Zilgraph Oracle": "Zilgraph Oracle",
+  "Web Server Layer::Nginx Reverse Proxy": "Nginx Reverse Proxy",
+  "Client Layer": "Client Layer",
+  "Data Acquisition Layer": "Data Acquisition Layer",
+  "Data Processing Layer": "Data Processing Layer",
+  "Data Storage Layer": "Data Storage Layer",
+  "External Services": "External Services",
+  "Frontend Layer": "Frontend Layer",
+  "Future Components": "Future Components",
+  "Web Server Layer": "Web Server Layer"
+ },
+ "notes": []
+}

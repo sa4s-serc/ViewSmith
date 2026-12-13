@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "API & Service Layer::REST API Server",
+  "Data Collection Layer::Tweet Collector",
+  "Data Storage Layer::Elasticsearch",
+  "External Data Source::Twitter API",
+  "Message Queue Layer::Kafka Cluster",
+  "Presentation Layer::Frontend (Angular)",
+  "Stream Processing Layer::Flink Processor",
+  "API & Service Layer",
+  "Data Collection Layer",
+  "Data Storage Layer",
+  "External Data Source",
+  "Message Queue Layer",
+  "Presentation Layer",
+  "Stream Processing Layer"
+ ],
+ "entity_nodes": [
+  "API & Service Layer::REST API Server",
+  "Data Collection Layer::Tweet Collector",
+  "Data Storage Layer::Elasticsearch",
+  "External Data Source::Twitter API",
+  "Message Queue Layer::Kafka Cluster",
+  "Presentation Layer::Frontend (Angular)",
+  "Stream Processing Layer::Flink Processor"
+ ],
+ "grouping_nodes": [
+  "API & Service Layer",
+  "Data Collection Layer",
+  "Data Storage Layer",
+  "External Data Source",
+  "Message Queue Layer",
+  "Presentation Layer",
+  "Stream Processing Layer"
+ ],
+ "edges": [
+  [
+   "API & Service Layer::REST API Server",
+   "Presentation Layer::Frontend (Angular)"
+  ],
+  [
+   "Data Collection Layer::Tweet Collector",
+   "Message Queue Layer::Kafka Cluster"
+  ],
+  [
+   "Data Storage Layer::Elasticsearch",
+   "API & Service Layer::REST API Server"
+  ],
+  [
+   "External Data Source::Twitter API",
+   "Data Collection Layer::Tweet Collector"
+  ],
+  [
+   "Message Queue Layer::Kafka Cluster",
+   "Stream Processing Layer::Flink Processor"
+  ],
+  [
+   "Presentation Layer::Frontend (Angular)",
+   "API & Service Layer::REST API Server"
+  ],
+  [
+   "Stream Processing Layer::Flink Processor",
+   "Data Storage Layer::Elasticsearch"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API & Service Layer::REST API Server": "REST API Server",
+  "Data Collection Layer::Tweet Collector": "Tweet Collector",
+  "Data Storage Layer::Elasticsearch": "Elasticsearch",
+  "External Data Source::Twitter API": "Twitter API",
+  "Message Queue Layer::Kafka Cluster": "Kafka Cluster",
+  "Presentation Layer::Frontend (Angular)": "Frontend (Angular)",
+  "Stream Processing Layer::Flink Processor": "Flink Processor",
+  "API & Service Layer": "API & Service Layer",
+  "Data Collection Layer": "Data Collection Layer",
+  "Data Storage Layer": "Data Storage Layer",
+  "External Data Source": "External Data Source",
+  "Message Queue Layer": "Message Queue Layer",
+  "Presentation Layer": "Presentation Layer",
+  "Stream Processing Layer": "Stream Processing Layer"
+ },
+ "notes": []
+}

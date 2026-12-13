@@ -1,0 +1,67 @@
+@startuml gapfish_deployer_sequence
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist
+skinparam sequenceParticipant underline
+
+participant "depctl CLI\n(User)" as CLI
+participant "DeployServer\n(Sinatra App)" as DeployServer
+participant "ConfigManager" as ConfigManager
+participant "ImageTagger" as ImageTagger
+participant "ResourceModifier" as ResourceModifier
+participant "KubernetesAPI\n(kubectl)" as K8sAPI
+participant "EventLogger\n(Observable)" as EventLogger
+participant "Plugins\n(e.g., Bugsnag)" as Plugins
+
+CLI ->> DeployServer: trigger_deployment(repo, image_tag)
+activate DeployServer
+
+DeployServer ->> ConfigManager: load_configuration(repo)
+activate ConfigManager
+ConfigManager -->> DeployServer: config (k8s_resources, env_vars)
+deactivate ConfigManager
+
+DeployServer ->> ImageTagger: determine_image_tag(commit_hash, canary_flag)
+activate ImageTagger
+ImageTagger -->> DeployServer: final_image_tag
+deactivate ImageTagger
+
+DeployServer ->> ResourceModifier: modify_resource(k8s_manifest, image_tag, config_maps, secrets)
+activate ResourceModifier
+ResourceModifier ->> ResourceModifier: apply_docker_config
+ResourceModifier ->> ResourceModifier: inject_env_vars
+ResourceModifier -->> DeployServer: modified_k8s_manifest
+deactivate ResourceModifier
+
+DeployServer ->> K8sAPI: apply_resource(modified_manifest)
+activate K8sAPI
+
+K8sAPI ->> EventLogger: publish_event("deployment_started", repo, image_tag)
+activate EventLogger
+
+EventLogger ->> Plugins: notify_subscribers("deployment_started")
+activate Plugins
+Plugins -->> EventLogger: acknowledged
+deactivate Plugins
+
+K8sAPI ->> K8sAPI: apply_deployment_to_cluster
+K8sAPI ->> K8sAPI: apply_services_to_cluster
+
+K8sAPI ->> EventLogger: publish_event("deployment_success", repo, image_tag, timestamp)
+
+EventLogger ->> Plugins: notify_subscribers("deployment_success")
+activate Plugins
+Plugins ->> Plugins: log_deployment_success
+Plugins -->> EventLogger: acknowledged
+deactivate Plugins
+
+K8sAPI -->> DeployServer: deployment_status (success, pod_info)
+deactivate K8sAPI
+
+EventLogger -->> DeployServer: status_logged
+deactivate EventLogger
+
+DeployServer -->> CLI: return_status(success, pod_info, event_log)
+deactivate DeployServer
+
+CLI ->> CLI: display_deployment_result
+
+@enduml

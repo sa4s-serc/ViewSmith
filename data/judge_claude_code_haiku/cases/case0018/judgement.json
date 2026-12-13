@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are grouped (Web Frontend, Automation, Database Layer, Scanning Engines, Shared Storage) with recognisable logos, but edges are unlabelled and many orthogonal lines cross and merge near the engines and NFS share, so it is unclear which engine connects to what; Django and Nginx are drawn in one group with an ambiguous arrow end."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Covers user, Nginx, Django, PostgreSQL, NFS share, engines and targets, but omits the SSH/SSL tunnel, the /api endpoint, firewalls, TCP 22/80/443 ports, /static, reverse web proxy and uWSGI, and the scan_results/target_files paths. Adds Redis Queue, Ansible and three engines not shown in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Icon and grouping style is uniform, and the console/engine split loosely matches the ground truth, but the key interaction (engine connecting back to the console over an SSH tunnel through firewalls) is replaced by direct Django-to-engine arrows, so the structure diverges semantically."
+  }
+}

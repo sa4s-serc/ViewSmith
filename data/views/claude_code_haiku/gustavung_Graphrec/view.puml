@@ -1,0 +1,47 @@
+@startuml
+
+package "Android Mobile Client" {
+    component [MainActivity]
+    component [CameraActivity]
+    component [ResultActivity]
+    component [ImageUploadTask]
+    component [CameraPreview]
+    component [SurfaceOverlay]
+    component [UI_Resources]
+}
+
+package "Flask Backend Server" {
+    component [server.py]
+    component [graph_classifier.py]
+    component [graph_images.py]
+    component [cn.py]
+}
+
+package "Neural Network Model" {
+    component [CNN_Model]
+    component [TensorFlow]
+}
+
+package "Data Management" {
+    component [generate_data.py]
+    component [Training_Data]
+    component [Synthetic_Graph_Images]
+}
+
+[MainActivity] --> [CameraActivity]
+[CameraActivity] --> [CameraPreview]
+[CameraActivity] --> [SurfaceOverlay]
+[CameraActivity] --> [UI_Resources]
+[CameraActivity] --> [ImageUploadTask]
+[ImageUploadTask] -.-> [server.py] : HTTP POST image
+[server.py] --> [graph_classifier.py]
+[graph_classifier.py] --> [graph_images.py]
+[graph_classifier.py] --> [CNN_Model]
+[CNN_Model] --> [TensorFlow]
+[cn.py] --> [CNN_Model]
+[graph_images.py] --> [Training_Data]
+[generate_data.py] --> [Synthetic_Graph_Images]
+[server.py] -.-> [ImageUploadTask] : Classification Result
+[ImageUploadTask] --> [ResultActivity]
+
+@enduml

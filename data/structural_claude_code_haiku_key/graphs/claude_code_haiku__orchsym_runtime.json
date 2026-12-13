@@ -1,0 +1,273 @@
+{
+ "nodes": [
+  "Clustering & Coordination::ClusterCoordinator",
+  "Clustering & Coordination::Heartbeat Mechanism",
+  "Clustering & Coordination::ZooKeeper",
+  "Data Persistence & State::Content Repository",
+  "Data Persistence & State::FlowFile Repository",
+  "Data Persistence & State::Provenance Repository",
+  "Data Persistence & State::StateManagerProvider",
+  "Extensibility & Integration::Custom Processors",
+  "Extensibility & Integration::External Integrations",
+  "Extensibility & Integration::NAR Bundles",
+  "Flow Management::FlowFileQueue",
+  "Flow Management::FlowSynchronizer",
+  "Flow Management::Process Groups",
+  "Flow Management::StandardFlowService",
+  "Orchsym Customizations::Branding Extension",
+  "Orchsym Customizations::Usage Data Collection",
+  "Orchsym Runtime - Core Dataflow Engine::Connection",
+  "Orchsym Runtime - Core Dataflow Engine::FlowController",
+  "Orchsym Runtime - Core Dataflow Engine::FlowFile",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessScheduler",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessSession",
+  "REST API & Communication::DTOs/Entities",
+  "REST API & Communication::REST API",
+  "REST API & Communication::Site-to-Site",
+  "Security & Authorization::Authorizer",
+  "Security & Authorization::KeyStore/TrustStore",
+  "Security & Authorization::Login Identity Provider",
+  "Services & Configuration::ControllerServiceProvider",
+  "Services & Configuration::SSLContextService",
+  "User Interface::AngularJS/jQuery",
+  "User Interface::Web UI",
+  "Clustering & Coordination",
+  "Data Persistence & State",
+  "Extensibility & Integration",
+  "Flow Management",
+  "Orchsym Customizations",
+  "Orchsym Runtime - Core Dataflow Engine",
+  "REST API & Communication",
+  "Security & Authorization",
+  "Services & Configuration",
+  "User Interface"
+ ],
+ "entity_nodes": [
+  "Clustering & Coordination::ClusterCoordinator",
+  "Clustering & Coordination::Heartbeat Mechanism",
+  "Clustering & Coordination::ZooKeeper",
+  "Data Persistence & State::Content Repository",
+  "Data Persistence & State::FlowFile Repository",
+  "Data Persistence & State::Provenance Repository",
+  "Data Persistence & State::StateManagerProvider",
+  "Extensibility & Integration::Custom Processors",
+  "Extensibility & Integration::External Integrations",
+  "Extensibility & Integration::NAR Bundles",
+  "Flow Management::FlowFileQueue",
+  "Flow Management::FlowSynchronizer",
+  "Flow Management::Process Groups",
+  "Flow Management::StandardFlowService",
+  "Orchsym Customizations::Branding Extension",
+  "Orchsym Customizations::Usage Data Collection",
+  "Orchsym Runtime - Core Dataflow Engine::Connection",
+  "Orchsym Runtime - Core Dataflow Engine::FlowController",
+  "Orchsym Runtime - Core Dataflow Engine::FlowFile",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessScheduler",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessSession",
+  "REST API & Communication::DTOs/Entities",
+  "REST API & Communication::REST API",
+  "REST API & Communication::Site-to-Site",
+  "Security & Authorization::Authorizer",
+  "Security & Authorization::KeyStore/TrustStore",
+  "Security & Authorization::Login Identity Provider",
+  "Services & Configuration::ControllerServiceProvider",
+  "Services & Configuration::SSLContextService",
+  "User Interface::AngularJS/jQuery",
+  "User Interface::Web UI"
+ ],
+ "grouping_nodes": [
+  "Clustering & Coordination",
+  "Data Persistence & State",
+  "Extensibility & Integration",
+  "Flow Management",
+  "Orchsym Customizations",
+  "Orchsym Runtime - Core Dataflow Engine",
+  "REST API & Communication",
+  "Security & Authorization",
+  "Services & Configuration",
+  "User Interface"
+ ],
+ "edges": [
+  [
+   "Clustering & Coordination::ClusterCoordinator",
+   "Clustering & Coordination::ZooKeeper"
+  ],
+  [
+   "Clustering & Coordination::Heartbeat Mechanism",
+   "Clustering & Coordination::ClusterCoordinator"
+  ],
+  [
+   "Clustering & Coordination::Heartbeat Mechanism",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "Data Persistence & State::FlowFile Repository",
+   "Data Persistence & State::Content Repository"
+  ],
+  [
+   "Data Persistence & State::FlowFile Repository",
+   "Data Persistence & State::Provenance Repository"
+  ],
+  [
+   "Data Persistence & State::StateManagerProvider",
+   "Data Persistence & State::FlowFile Repository"
+  ],
+  [
+   "Extensibility & Integration::Custom Processors",
+   "Orchsym Runtime - Core Dataflow Engine::ProcessSession"
+  ],
+  [
+   "Extensibility & Integration::External Integrations",
+   "Extensibility & Integration::Custom Processors"
+  ],
+  [
+   "Extensibility & Integration::NAR Bundles",
+   "Extensibility & Integration::Custom Processors"
+  ],
+  [
+   "Flow Management::FlowFileQueue",
+   "Data Persistence & State::FlowFile Repository"
+  ],
+  [
+   "Flow Management::FlowSynchronizer",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "Flow Management::StandardFlowService",
+   "Data Persistence & State::FlowFile Repository"
+  ],
+  [
+   "Flow Management::StandardFlowService",
+   "Flow Management::Process Groups"
+  ],
+  [
+   "Orchsym Customizations::Branding Extension",
+   "Orchsym Runtime - Core Dataflow Engine::FlowController"
+  ],
+  [
+   "Orchsym Customizations::Usage Data Collection",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::Connection",
+   "Flow Management::FlowFileQueue"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::FlowController",
+   "Flow Management::FlowFileQueue"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::FlowController",
+   "Flow Management::Process Groups"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::FlowController",
+   "Orchsym Runtime - Core Dataflow Engine::ProcessScheduler"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::FlowController",
+   "Orchsym Runtime - Core Dataflow Engine::ProcessSession"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::FlowFile",
+   "Orchsym Runtime - Core Dataflow Engine::Connection"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::ProcessScheduler",
+   "Orchsym Runtime - Core Dataflow Engine::ProcessSession"
+  ],
+  [
+   "Orchsym Runtime - Core Dataflow Engine::ProcessSession",
+   "Orchsym Runtime - Core Dataflow Engine::FlowFile"
+  ],
+  [
+   "REST API & Communication::REST API",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "REST API & Communication::REST API",
+   "REST API & Communication::DTOs/Entities"
+  ],
+  [
+   "REST API & Communication::REST API",
+   "User Interface::Web UI"
+  ],
+  [
+   "REST API & Communication::Site-to-Site",
+   "Orchsym Runtime - Core Dataflow Engine::Connection"
+  ],
+  [
+   "REST API & Communication::Site-to-Site",
+   "Services & Configuration::SSLContextService"
+  ],
+  [
+   "Security & Authorization::Authorizer",
+   "REST API & Communication::REST API"
+  ],
+  [
+   "Security & Authorization::KeyStore/TrustStore",
+   "Services & Configuration::SSLContextService"
+  ],
+  [
+   "Security & Authorization::Login Identity Provider",
+   "Security & Authorization::Authorizer"
+  ],
+  [
+   "Services & Configuration::ControllerServiceProvider",
+   "Flow Management::StandardFlowService"
+  ],
+  [
+   "User Interface::Web UI",
+   "REST API & Communication::REST API"
+  ],
+  [
+   "User Interface::Web UI",
+   "User Interface::AngularJS/jQuery"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Clustering & Coordination::ClusterCoordinator": "ClusterCoordinator",
+  "Clustering & Coordination::Heartbeat Mechanism": "Heartbeat Mechanism",
+  "Clustering & Coordination::ZooKeeper": "ZooKeeper",
+  "Data Persistence & State::Content Repository": "Content Repository",
+  "Data Persistence & State::FlowFile Repository": "FlowFile Repository",
+  "Data Persistence & State::Provenance Repository": "Provenance Repository",
+  "Data Persistence & State::StateManagerProvider": "StateManagerProvider",
+  "Extensibility & Integration::Custom Processors": "Custom Processors",
+  "Extensibility & Integration::External Integrations": "External Integrations",
+  "Extensibility & Integration::NAR Bundles": "NAR Bundles",
+  "Flow Management::FlowFileQueue": "FlowFileQueue",
+  "Flow Management::FlowSynchronizer": "FlowSynchronizer",
+  "Flow Management::Process Groups": "Process Groups",
+  "Flow Management::StandardFlowService": "StandardFlowService",
+  "Orchsym Customizations::Branding Extension": "Branding Extension",
+  "Orchsym Customizations::Usage Data Collection": "Usage Data Collection",
+  "Orchsym Runtime - Core Dataflow Engine::Connection": "Connection",
+  "Orchsym Runtime - Core Dataflow Engine::FlowController": "FlowController",
+  "Orchsym Runtime - Core Dataflow Engine::FlowFile": "FlowFile",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessScheduler": "ProcessScheduler",
+  "Orchsym Runtime - Core Dataflow Engine::ProcessSession": "ProcessSession",
+  "REST API & Communication::DTOs/Entities": "DTOs/Entities",
+  "REST API & Communication::REST API": "REST API",
+  "REST API & Communication::Site-to-Site": "Site-to-Site",
+  "Security & Authorization::Authorizer": "Authorizer",
+  "Security & Authorization::KeyStore/TrustStore": "KeyStore/TrustStore",
+  "Security & Authorization::Login Identity Provider": "Login Identity Provider",
+  "Services & Configuration::ControllerServiceProvider": "ControllerServiceProvider",
+  "Services & Configuration::SSLContextService": "SSLContextService",
+  "User Interface::AngularJS/jQuery": "AngularJS/jQuery",
+  "User Interface::Web UI": "Web UI",
+  "Clustering & Coordination": "Clustering & Coordination",
+  "Data Persistence & State": "Data Persistence & State",
+  "Extensibility & Integration": "Extensibility & Integration",
+  "Flow Management": "Flow Management",
+  "Orchsym Customizations": "Orchsym Customizations",
+  "Orchsym Runtime - Core Dataflow Engine": "Orchsym Runtime - Core Dataflow Engine",
+  "REST API & Communication": "REST API & Communication",
+  "Security & Authorization": "Security & Authorization",
+  "Services & Configuration": "Services & Configuration",
+  "User Interface": "User Interface"
+ },
+ "notes": []
+}

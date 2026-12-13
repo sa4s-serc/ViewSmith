@@ -1,0 +1,248 @@
+{
+ "nodes": [
+  "Consensus & Persistence::LevelDB Storage Backend",
+  "Consensus & Persistence::Raft Consensus (Uhaha)",
+  "Observability & Telemetry::Logs SDK",
+  "Observability & Telemetry::Metrics SDK",
+  "Observability & Telemetry::OpenTelemetry API",
+  "Observability & Telemetry::Telemetry Exporters",
+  "Observability & Telemetry::Tracing SDK",
+  "RPC & Serialization::HTTP/2 Transport",
+  "RPC & Serialization::Protocol Buffers",
+  "RPC & Serialization::gRPC Framework",
+  "Redis-Compatible Database Core::Data Structures Manager",
+  "Redis-Compatible Database Core::Redis Protocol Handler",
+  "Redis-Compatible Database Core::Server Commands",
+  "SQL Proxy & Query Processing::Connection Pool",
+  "SQL Proxy & Query Processing::Distributed P2P Network (libp2p)",
+  "SQL Proxy & Query Processing::MySQL Protocol Proxy",
+  "SQL Proxy & Query Processing::Query Interceptor",
+  "Security & Cryptography::Cryptography Library",
+  "Security & Cryptography::Encryption Engine",
+  "Security & Cryptography::Hashing & Key Management",
+  "Storage Abstraction Layer::Metrics Collector",
+  "Storage Abstraction Layer::Pluggable Storage Engines",
+  "Storage Abstraction Layer::Query Caching",
+  "Storage Abstraction Layer::Storage Engine Interface",
+  "System Integration::Go System Calls (x/sys)",
+  "System Integration::Go Toolchain (x/tools)",
+  "Consensus & Persistence",
+  "Observability & Telemetry",
+  "RPC & Serialization",
+  "Redis-Compatible Database Core",
+  "SQL Proxy & Query Processing",
+  "Security & Cryptography",
+  "Storage Abstraction Layer",
+  "System Integration"
+ ],
+ "entity_nodes": [
+  "Consensus & Persistence::LevelDB Storage Backend",
+  "Consensus & Persistence::Raft Consensus (Uhaha)",
+  "Observability & Telemetry::Logs SDK",
+  "Observability & Telemetry::Metrics SDK",
+  "Observability & Telemetry::OpenTelemetry API",
+  "Observability & Telemetry::Telemetry Exporters",
+  "Observability & Telemetry::Tracing SDK",
+  "RPC & Serialization::HTTP/2 Transport",
+  "RPC & Serialization::Protocol Buffers",
+  "RPC & Serialization::gRPC Framework",
+  "Redis-Compatible Database Core::Data Structures Manager",
+  "Redis-Compatible Database Core::Redis Protocol Handler",
+  "Redis-Compatible Database Core::Server Commands",
+  "SQL Proxy & Query Processing::Connection Pool",
+  "SQL Proxy & Query Processing::Distributed P2P Network (libp2p)",
+  "SQL Proxy & Query Processing::MySQL Protocol Proxy",
+  "SQL Proxy & Query Processing::Query Interceptor",
+  "Security & Cryptography::Cryptography Library",
+  "Security & Cryptography::Encryption Engine",
+  "Security & Cryptography::Hashing & Key Management",
+  "Storage Abstraction Layer::Metrics Collector",
+  "Storage Abstraction Layer::Pluggable Storage Engines",
+  "Storage Abstraction Layer::Query Caching",
+  "Storage Abstraction Layer::Storage Engine Interface",
+  "System Integration::Go System Calls (x/sys)",
+  "System Integration::Go Toolchain (x/tools)"
+ ],
+ "grouping_nodes": [
+  "Consensus & Persistence",
+  "Observability & Telemetry",
+  "RPC & Serialization",
+  "Redis-Compatible Database Core",
+  "SQL Proxy & Query Processing",
+  "Security & Cryptography",
+  "Storage Abstraction Layer",
+  "System Integration"
+ ],
+ "edges": [
+  [
+   "Consensus & Persistence::Raft Consensus (Uhaha)",
+   "Consensus & Persistence::LevelDB Storage Backend"
+  ],
+  [
+   "Consensus & Persistence::Raft Consensus (Uhaha)",
+   "Observability & Telemetry::Tracing SDK"
+  ],
+  [
+   "Observability & Telemetry::Logs SDK",
+   "Observability & Telemetry::OpenTelemetry API"
+  ],
+  [
+   "Observability & Telemetry::Metrics SDK",
+   "Observability & Telemetry::OpenTelemetry API"
+  ],
+  [
+   "Observability & Telemetry::Telemetry Exporters",
+   "Observability & Telemetry::OpenTelemetry API"
+  ],
+  [
+   "Observability & Telemetry::Tracing SDK",
+   "Observability & Telemetry::OpenTelemetry API"
+  ],
+  [
+   "RPC & Serialization::HTTP/2 Transport",
+   "System Integration::Go System Calls (x/sys)"
+  ],
+  [
+   "RPC & Serialization::Protocol Buffers",
+   "RPC & Serialization::HTTP/2 Transport"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "Consensus & Persistence::Raft Consensus (Uhaha)"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "Observability & Telemetry::Tracing SDK"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "RPC & Serialization::Protocol Buffers"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "Redis-Compatible Database Core::Server Commands"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "SQL Proxy & Query Processing::MySQL Protocol Proxy"
+  ],
+  [
+   "RPC & Serialization::gRPC Framework",
+   "Security & Cryptography::Encryption Engine"
+  ],
+  [
+   "Redis-Compatible Database Core::Data Structures Manager",
+   "Consensus & Persistence::LevelDB Storage Backend"
+  ],
+  [
+   "Redis-Compatible Database Core::Data Structures Manager",
+   "Redis-Compatible Database Core::Server Commands"
+  ],
+  [
+   "Redis-Compatible Database Core::Redis Protocol Handler",
+   "Redis-Compatible Database Core::Data Structures Manager"
+  ],
+  [
+   "Redis-Compatible Database Core::Server Commands",
+   "Consensus & Persistence::Raft Consensus (Uhaha)"
+  ],
+  [
+   "SQL Proxy & Query Processing::Connection Pool",
+   "Consensus & Persistence::Raft Consensus (Uhaha)"
+  ],
+  [
+   "SQL Proxy & Query Processing::Distributed P2P Network (libp2p)",
+   "SQL Proxy & Query Processing::Query Interceptor"
+  ],
+  [
+   "SQL Proxy & Query Processing::MySQL Protocol Proxy",
+   "SQL Proxy & Query Processing::Query Interceptor"
+  ],
+  [
+   "SQL Proxy & Query Processing::Query Interceptor",
+   "Observability & Telemetry::Metrics SDK"
+  ],
+  [
+   "SQL Proxy & Query Processing::Query Interceptor",
+   "SQL Proxy & Query Processing::Connection Pool"
+  ],
+  [
+   "SQL Proxy & Query Processing::Query Interceptor",
+   "Security & Cryptography::Cryptography Library"
+  ],
+  [
+   "SQL Proxy & Query Processing::Query Interceptor",
+   "Storage Abstraction Layer::Metrics Collector"
+  ],
+  [
+   "SQL Proxy & Query Processing::Query Interceptor",
+   "Storage Abstraction Layer::Storage Engine Interface"
+  ],
+  [
+   "Security & Cryptography::Cryptography Library",
+   "System Integration::Go System Calls (x/sys)"
+  ],
+  [
+   "Security & Cryptography::Encryption Engine",
+   "Security & Cryptography::Cryptography Library"
+  ],
+  [
+   "Security & Cryptography::Hashing & Key Management",
+   "Security & Cryptography::Cryptography Library"
+  ],
+  [
+   "Storage Abstraction Layer::Metrics Collector",
+   "Storage Abstraction Layer::Storage Engine Interface"
+  ],
+  [
+   "Storage Abstraction Layer::Query Caching",
+   "Consensus & Persistence::LevelDB Storage Backend"
+  ],
+  [
+   "Storage Abstraction Layer::Storage Engine Interface",
+   "Storage Abstraction Layer::Pluggable Storage Engines"
+  ],
+  [
+   "System Integration::Go Toolchain (x/tools)",
+   "RPC & Serialization::Protocol Buffers"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Consensus & Persistence::LevelDB Storage Backend": "LevelDB Storage Backend",
+  "Consensus & Persistence::Raft Consensus (Uhaha)": "Raft Consensus (Uhaha)",
+  "Observability & Telemetry::Logs SDK": "Logs SDK",
+  "Observability & Telemetry::Metrics SDK": "Metrics SDK",
+  "Observability & Telemetry::OpenTelemetry API": "OpenTelemetry API",
+  "Observability & Telemetry::Telemetry Exporters": "Telemetry Exporters",
+  "Observability & Telemetry::Tracing SDK": "Tracing SDK",
+  "RPC & Serialization::HTTP/2 Transport": "HTTP/2 Transport",
+  "RPC & Serialization::Protocol Buffers": "Protocol Buffers",
+  "RPC & Serialization::gRPC Framework": "gRPC Framework",
+  "Redis-Compatible Database Core::Data Structures Manager": "Data Structures Manager",
+  "Redis-Compatible Database Core::Redis Protocol Handler": "Redis Protocol Handler",
+  "Redis-Compatible Database Core::Server Commands": "Server Commands",
+  "SQL Proxy & Query Processing::Connection Pool": "Connection Pool",
+  "SQL Proxy & Query Processing::Distributed P2P Network (libp2p)": "Distributed P2P Network (libp2p)",
+  "SQL Proxy & Query Processing::MySQL Protocol Proxy": "MySQL Protocol Proxy",
+  "SQL Proxy & Query Processing::Query Interceptor": "Query Interceptor",
+  "Security & Cryptography::Cryptography Library": "Cryptography Library",
+  "Security & Cryptography::Encryption Engine": "Encryption Engine",
+  "Security & Cryptography::Hashing & Key Management": "Hashing & Key Management",
+  "Storage Abstraction Layer::Metrics Collector": "Metrics Collector",
+  "Storage Abstraction Layer::Pluggable Storage Engines": "Pluggable Storage Engines",
+  "Storage Abstraction Layer::Query Caching": "Query Caching",
+  "Storage Abstraction Layer::Storage Engine Interface": "Storage Engine Interface",
+  "System Integration::Go System Calls (x/sys)": "Go System Calls (x/sys)",
+  "System Integration::Go Toolchain (x/tools)": "Go Toolchain (x/tools)",
+  "Consensus & Persistence": "Consensus & Persistence",
+  "Observability & Telemetry": "Observability & Telemetry",
+  "RPC & Serialization": "RPC & Serialization",
+  "Redis-Compatible Database Core": "Redis-Compatible Database Core",
+  "SQL Proxy & Query Processing": "SQL Proxy & Query Processing",
+  "Security & Cryptography": "Security & Cryptography",
+  "Storage Abstraction Layer": "Storage Abstraction Layer",
+  "System Integration": "System Integration"
+ },
+ "notes": []
+}

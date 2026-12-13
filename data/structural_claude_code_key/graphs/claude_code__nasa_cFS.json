@@ -1,0 +1,296 @@
+{
+ "nodes": [
+  "OSAL",
+  "cFE",
+  "Hardware Platform::Target Hardware",
+  "Operating System::Linux",
+  "Operating System::Other OS",
+  "Operating System::RTEMS",
+  "cFS Bundle::Applications::CI Lab",
+  "cFS Bundle::Applications::Custom Applications",
+  "cFS Bundle::Applications::Lab Applications",
+  "cFS Bundle::Applications::SCH Lab",
+  "cFS Bundle::Applications::TO Lab",
+  "cFS Bundle::CI/CD Pipeline::Code Formatting\\n(clang-format)",
+  "cFS Bundle::CI/CD Pipeline::Cross-Platform Build",
+  "cFS Bundle::CI/CD Pipeline::Functional Testing",
+  "cFS Bundle::CI/CD Pipeline::Static Analysis\\n(Cppcheck, CodeQL, MISRA)",
+  "cFS Bundle::CI/CD Pipeline::Unit Testing",
+  "cFS Bundle::Core Flight Executive (cFE)::Event Services (EVS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)",
+  "cFS Bundle::Core Flight Executive (cFE)::File Services (FS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)",
+  "cFS Bundle::Core Flight Executive (cFE)::Table Services (TBL)",
+  "cFS Bundle::Core Flight Executive (cFE)::Time Services (TIME)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::File System API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Network API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::OS API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Task Management",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Timer API",
+  "cFS Bundle::Platform Support Package (PSP)::Boot & Startup",
+  "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction",
+  "cFS Bundle::Platform Support Package (PSP)::Memory Management",
+  "cFS Bundle::Tools::Build Tools",
+  "cFS Bundle::Tools::Command Tools",
+  "cFS Bundle::Tools::Telemetry Tools",
+  "Hardware Platform",
+  "Operating System",
+  "cFS Bundle",
+  "cFS Bundle::Applications",
+  "cFS Bundle::CI/CD Pipeline",
+  "cFS Bundle::Core Flight Executive (cFE)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)",
+  "cFS Bundle::Platform Support Package (PSP)",
+  "cFS Bundle::Tools"
+ ],
+ "entity_nodes": [
+  "OSAL",
+  "cFE",
+  "Hardware Platform::Target Hardware",
+  "Operating System::Linux",
+  "Operating System::Other OS",
+  "Operating System::RTEMS",
+  "cFS Bundle::Applications::CI Lab",
+  "cFS Bundle::Applications::Custom Applications",
+  "cFS Bundle::Applications::Lab Applications",
+  "cFS Bundle::Applications::SCH Lab",
+  "cFS Bundle::Applications::TO Lab",
+  "cFS Bundle::CI/CD Pipeline::Code Formatting\\n(clang-format)",
+  "cFS Bundle::CI/CD Pipeline::Cross-Platform Build",
+  "cFS Bundle::CI/CD Pipeline::Functional Testing",
+  "cFS Bundle::CI/CD Pipeline::Static Analysis\\n(Cppcheck, CodeQL, MISRA)",
+  "cFS Bundle::CI/CD Pipeline::Unit Testing",
+  "cFS Bundle::Core Flight Executive (cFE)::Event Services (EVS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)",
+  "cFS Bundle::Core Flight Executive (cFE)::File Services (FS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)",
+  "cFS Bundle::Core Flight Executive (cFE)::Table Services (TBL)",
+  "cFS Bundle::Core Flight Executive (cFE)::Time Services (TIME)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::File System API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Network API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::OS API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Task Management",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Timer API",
+  "cFS Bundle::Platform Support Package (PSP)::Boot & Startup",
+  "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction",
+  "cFS Bundle::Platform Support Package (PSP)::Memory Management",
+  "cFS Bundle::Tools::Build Tools",
+  "cFS Bundle::Tools::Command Tools",
+  "cFS Bundle::Tools::Telemetry Tools"
+ ],
+ "grouping_nodes": [
+  "Hardware Platform",
+  "Operating System",
+  "cFS Bundle",
+  "cFS Bundle::Applications",
+  "cFS Bundle::CI/CD Pipeline",
+  "cFS Bundle::Core Flight Executive (cFE)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)",
+  "cFS Bundle::Platform Support Package (PSP)",
+  "cFS Bundle::Tools"
+ ],
+ "edges": [
+  [
+   "Operating System::Linux",
+   "Hardware Platform::Target Hardware"
+  ],
+  [
+   "Operating System::Other OS",
+   "Hardware Platform::Target Hardware"
+  ],
+  [
+   "Operating System::RTEMS",
+   "Hardware Platform::Target Hardware"
+  ],
+  [
+   "cFS Bundle::Applications::CI Lab",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Applications::Custom Applications",
+   "cFS Bundle::Core Flight Executive (cFE)::Event Services (EVS)"
+  ],
+  [
+   "cFS Bundle::Applications::Custom Applications",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Applications::Custom Applications",
+   "cFS Bundle::Core Flight Executive (cFE)::Table Services (TBL)"
+  ],
+  [
+   "cFS Bundle::Applications::Lab Applications",
+   "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)"
+  ],
+  [
+   "cFS Bundle::Applications::Lab Applications",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Applications::SCH Lab",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Applications::TO Lab",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Applications::TO Lab",
+   "cFS Bundle::Tools::Telemetry Tools"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Code Formatting\\n(clang-format)",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Code Formatting\\n(clang-format)",
+   "cFS Bundle::Applications"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Cross-Platform Build",
+   "OSAL"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Cross-Platform Build",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Functional Testing",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Static Analysis\\n(Cppcheck, CodeQL, MISRA)",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Static Analysis\\n(Cppcheck, CodeQL, MISRA)",
+   "cFS Bundle::Applications"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Unit Testing",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::CI/CD Pipeline::Unit Testing",
+   "cFS Bundle::Applications"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Event Services (EVS)",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)",
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::OS API"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::File Services (FS)",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::File Services (FS)",
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::File System API"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)",
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::Network API"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)",
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::Task Management"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Table Services (TBL)",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Time Services (TIME)",
+   "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)"
+  ],
+  [
+   "cFS Bundle::Core Flight Executive (cFE)::Time Services (TIME)",
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::Timer API"
+  ],
+  [
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::OS API",
+   "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction"
+  ],
+  [
+   "cFS Bundle::Operating System Abstraction Layer (OSAL)::Task Management",
+   "cFS Bundle::Platform Support Package (PSP)::Memory Management"
+  ],
+  [
+   "cFS Bundle::Platform Support Package (PSP)::Boot & Startup",
+   "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction"
+  ],
+  [
+   "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction",
+   "Operating System::Linux"
+  ],
+  [
+   "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction",
+   "Operating System::Other OS"
+  ],
+  [
+   "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction",
+   "Operating System::RTEMS"
+  ],
+  [
+   "cFS Bundle::Tools::Build Tools",
+   "cFE"
+  ],
+  [
+   "cFS Bundle::Tools::Command Tools",
+   "cFS Bundle::Applications::CI Lab"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "OSAL": "OSAL",
+  "cFE": "cFE",
+  "Hardware Platform::Target Hardware": "Target Hardware",
+  "Operating System::Linux": "Linux",
+  "Operating System::Other OS": "Other OS",
+  "Operating System::RTEMS": "RTEMS",
+  "cFS Bundle::Applications::CI Lab": "CI Lab",
+  "cFS Bundle::Applications::Custom Applications": "Custom Applications",
+  "cFS Bundle::Applications::Lab Applications": "Lab Applications",
+  "cFS Bundle::Applications::SCH Lab": "SCH Lab",
+  "cFS Bundle::Applications::TO Lab": "TO Lab",
+  "cFS Bundle::CI/CD Pipeline::Code Formatting\\n(clang-format)": "Code Formatting\\n(clang-format)",
+  "cFS Bundle::CI/CD Pipeline::Cross-Platform Build": "Cross-Platform Build",
+  "cFS Bundle::CI/CD Pipeline::Functional Testing": "Functional Testing",
+  "cFS Bundle::CI/CD Pipeline::Static Analysis\\n(Cppcheck, CodeQL, MISRA)": "Static Analysis\\n(Cppcheck, CodeQL, MISRA)",
+  "cFS Bundle::CI/CD Pipeline::Unit Testing": "Unit Testing",
+  "cFS Bundle::Core Flight Executive (cFE)::Event Services (EVS)": "Event Services (EVS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Executive Services (ES)": "Executive Services (ES)",
+  "cFS Bundle::Core Flight Executive (cFE)::File Services (FS)": "File Services (FS)",
+  "cFS Bundle::Core Flight Executive (cFE)::Software Bus (SB)": "Software Bus (SB)",
+  "cFS Bundle::Core Flight Executive (cFE)::Table Services (TBL)": "Table Services (TBL)",
+  "cFS Bundle::Core Flight Executive (cFE)::Time Services (TIME)": "Time Services (TIME)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::File System API": "File System API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Network API": "Network API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::OS API": "OS API",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Task Management": "Task Management",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)::Timer API": "Timer API",
+  "cFS Bundle::Platform Support Package (PSP)::Boot & Startup": "Boot & Startup",
+  "cFS Bundle::Platform Support Package (PSP)::Hardware Abstraction": "Hardware Abstraction",
+  "cFS Bundle::Platform Support Package (PSP)::Memory Management": "Memory Management",
+  "cFS Bundle::Tools::Build Tools": "Build Tools",
+  "cFS Bundle::Tools::Command Tools": "Command Tools",
+  "cFS Bundle::Tools::Telemetry Tools": "Telemetry Tools",
+  "Hardware Platform": "Hardware Platform",
+  "Operating System": "Operating System",
+  "cFS Bundle": "cFS Bundle",
+  "cFS Bundle::Applications": "Applications",
+  "cFS Bundle::CI/CD Pipeline": "CI/CD Pipeline",
+  "cFS Bundle::Core Flight Executive (cFE)": "Core Flight Executive (cFE)",
+  "cFS Bundle::Operating System Abstraction Layer (OSAL)": "Operating System Abstraction Layer (OSAL)",
+  "cFS Bundle::Platform Support Package (PSP)": "Platform Support Package (PSP)",
+  "cFS Bundle::Tools": "Tools"
+ },
+ "notes": []
+}

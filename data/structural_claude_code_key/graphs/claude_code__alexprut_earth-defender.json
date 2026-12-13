@@ -1,0 +1,219 @@
+{
+ "nodes": [
+  "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)",
+  "Client-Side (Browser)::GameDOMHandler\\n(UI Controller,\\nDisplay Updater)",
+  "Client-Side (Browser)::GameElements\\n(Object Factories)",
+  "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)",
+  "Client-Side (Browser)::TextureLoader\\n(Texture Cache)",
+  "Communication Layer::WebSocket Connection",
+  "Communication Layer::WebSocket Protocol",
+  "Distributed Erlang Cluster::Erlang Distribution\\nProtocol",
+  "Distributed Erlang Cluster::Master Node",
+  "Distributed Erlang Cluster::Slave Node 1",
+  "Distributed Erlang Cluster::Slave Node 2",
+  "Server-Side (Erlang/OTP)::earth_defender_app\\n(Cowboy Server,\\nApp Controller)",
+  "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+  "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)",
+  "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)",
+  "Server-Side (Erlang/OTP)::player\\n(Player State,\\nAction Handler)",
+  "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+  "Server-Side (Erlang/OTP)::slave_handler\\n(Replication Logic,\\nSync Handler)",
+  "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)",
+  "Client-Side (Browser)",
+  "Communication Layer",
+  "Distributed Erlang Cluster",
+  "Server-Side (Erlang/OTP)"
+ ],
+ "entity_nodes": [
+  "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)",
+  "Client-Side (Browser)::GameDOMHandler\\n(UI Controller,\\nDisplay Updater)",
+  "Client-Side (Browser)::GameElements\\n(Object Factories)",
+  "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)",
+  "Client-Side (Browser)::TextureLoader\\n(Texture Cache)",
+  "Communication Layer::WebSocket Connection",
+  "Communication Layer::WebSocket Protocol",
+  "Distributed Erlang Cluster::Erlang Distribution\\nProtocol",
+  "Distributed Erlang Cluster::Master Node",
+  "Distributed Erlang Cluster::Slave Node 1",
+  "Distributed Erlang Cluster::Slave Node 2",
+  "Server-Side (Erlang/OTP)::earth_defender_app\\n(Cowboy Server,\\nApp Controller)",
+  "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+  "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)",
+  "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)",
+  "Server-Side (Erlang/OTP)::player\\n(Player State,\\nAction Handler)",
+  "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+  "Server-Side (Erlang/OTP)::slave_handler\\n(Replication Logic,\\nSync Handler)",
+  "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)"
+ ],
+ "grouping_nodes": [
+  "Client-Side (Browser)",
+  "Communication Layer",
+  "Distributed Erlang Cluster",
+  "Server-Side (Erlang/OTP)"
+ ],
+ "edges": [
+  [
+   "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)",
+   "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)"
+  ],
+  [
+   "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)",
+   "Communication Layer::WebSocket Protocol"
+  ],
+  [
+   "Client-Side (Browser)::GameDOMHandler\\n(UI Controller,\\nDisplay Updater)",
+   "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)"
+  ],
+  [
+   "Client-Side (Browser)::GameElements\\n(Object Factories)",
+   "Client-Side (Browser)::TextureLoader\\n(Texture Cache)"
+  ],
+  [
+   "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)",
+   "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)"
+  ],
+  [
+   "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)",
+   "Client-Side (Browser)::GameDOMHandler\\n(UI Controller,\\nDisplay Updater)"
+  ],
+  [
+   "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)",
+   "Client-Side (Browser)::GameElements\\n(Object Factories)"
+  ],
+  [
+   "Communication Layer::WebSocket Connection",
+   "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)"
+  ],
+  [
+   "Communication Layer::WebSocket Connection",
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)"
+  ],
+  [
+   "Communication Layer::WebSocket Protocol",
+   "Communication Layer::WebSocket Connection"
+  ],
+  [
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol",
+   "Distributed Erlang Cluster::Master Node"
+  ],
+  [
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol",
+   "Distributed Erlang Cluster::Slave Node 1"
+  ],
+  [
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol",
+   "Distributed Erlang Cluster::Slave Node 2"
+  ],
+  [
+   "Distributed Erlang Cluster::Master Node",
+   "Distributed Erlang Cluster::Slave Node 1"
+  ],
+  [
+   "Distributed Erlang Cluster::Master Node",
+   "Distributed Erlang Cluster::Slave Node 2"
+  ],
+  [
+   "Distributed Erlang Cluster::Slave Node 1",
+   "Distributed Erlang Cluster::Master Node"
+  ],
+  [
+   "Distributed Erlang Cluster::Slave Node 2",
+   "Distributed Erlang Cluster::Master Node"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::earth_defender_app\\n(Cowboy Server,\\nApp Controller)",
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+   "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+   "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)",
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)",
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)",
+   "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)",
+   "Server-Side (Erlang/OTP)::slave_handler\\n(Replication Logic,\\nSync Handler)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+   "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+   "Server-Side (Erlang/OTP)::player\\n(Player State,\\nAction Handler)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::slave_handler\\n(Replication Logic,\\nSync Handler)",
+   "Distributed Erlang Cluster::Erlang Distribution\\nProtocol"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)",
+   "Communication Layer::WebSocket Connection"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)",
+   "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)",
+   "Server-Side (Erlang/OTP)::player\\n(Player State,\\nAction Handler)"
+  ],
+  [
+   "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)",
+   "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client-Side (Browser)::GameClient\\n(WebSocket Handler,\\nMessage Parser)": "GameClient\\n(WebSocket Handler,\\nMessage Parser)",
+  "Client-Side (Browser)::GameDOMHandler\\n(UI Controller,\\nDisplay Updater)": "GameDOMHandler\\n(UI Controller,\\nDisplay Updater)",
+  "Client-Side (Browser)::GameElements\\n(Object Factories)": "GameElements\\n(Object Factories)",
+  "Client-Side (Browser)::Game\\n(Game Loop, Rendering,\\nScene Manager)": "Game\\n(Game Loop, Rendering,\\nScene Manager)",
+  "Client-Side (Browser)::TextureLoader\\n(Texture Cache)": "TextureLoader\\n(Texture Cache)",
+  "Communication Layer::WebSocket Connection": "WebSocket Connection",
+  "Communication Layer::WebSocket Protocol": "WebSocket Protocol",
+  "Distributed Erlang Cluster::Erlang Distribution\\nProtocol": "Erlang Distribution\\nProtocol",
+  "Distributed Erlang Cluster::Master Node": "Master Node",
+  "Distributed Erlang Cluster::Slave Node 1": "Slave Node 1",
+  "Distributed Erlang Cluster::Slave Node 2": "Slave Node 2",
+  "Server-Side (Erlang/OTP)::earth_defender_app\\n(Cowboy Server,\\nApp Controller)": "earth_defender_app\\n(Cowboy Server,\\nApp Controller)",
+  "Server-Side (Erlang/OTP)::earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)": "earth_defender_sup\\n(Process Monitor,\\nRestart Strategy)",
+  "Server-Side (Erlang/OTP)::local_rooms_state\\n(Room Registry,\\nState Synchronizer)": "local_rooms_state\\n(Room Registry,\\nState Synchronizer)",
+  "Server-Side (Erlang/OTP)::monitor_mesh\\n(Node Monitor,\\nFailover Manager)": "monitor_mesh\\n(Node Monitor,\\nFailover Manager)",
+  "Server-Side (Erlang/OTP)::player\\n(Player State,\\nAction Handler)": "player\\n(Player State,\\nAction Handler)",
+  "Server-Side (Erlang/OTP)::room\\n(Game Logic,\\nState Manager,\\nCollision Detection)": "room\\n(Game Logic,\\nState Manager,\\nCollision Detection)",
+  "Server-Side (Erlang/OTP)::slave_handler\\n(Replication Logic,\\nSync Handler)": "slave_handler\\n(Replication Logic,\\nSync Handler)",
+  "Server-Side (Erlang/OTP)::websocket_handler\\n(Connection Manager,\\nMessage Router)": "websocket_handler\\n(Connection Manager,\\nMessage Router)",
+  "Client-Side (Browser)": "Client-Side (Browser)",
+  "Communication Layer": "Communication Layer",
+  "Distributed Erlang Cluster": "Distributed Erlang Cluster",
+  "Server-Side (Erlang/OTP)": "Server-Side (Erlang/OTP)"
+ },
+ "notes": []
+}

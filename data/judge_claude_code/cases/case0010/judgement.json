@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "The layout is clean with recognisable icons and named components (API Gateway, Joke Bot Lambda, Webex Teams, icanhazdadjoke API), but connectors are unlabelled, so the meaning of each flow (webhook, POST, get joke, post joke) must be inferred. The icanhazdadjoke icon (a Flask horn) is misleading, and the 'Events' source is unexplained."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures Webex Teams, the AWS-hosted Python code (Lambda), the joke database API and posting the joke back to Webex. However, the user and the @DadJokes bot mention, the webhook label, and the two steps (getJoke, postJoke) are not shown; an extra 'Events' trigger not in the ground truth is added."
+  },
+  "Consistency": {
+    "rating": "Meets Expectations",
+    "justification": "Icons and grouping styles are uniform (AWS service icons inside an AWS Cloud group, externals in a separate group). The flow Webex Teams -> API Gateway -> Lambda -> joke API and Lambda -> Webex Teams is semantically aligned with the ground truth's webhook -> AWS -> Python -> post joke loop."
+  }
+}

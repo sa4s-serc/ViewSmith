@@ -1,0 +1,82 @@
+{
+ "nodes": [
+  "Services",
+  "Kafka",
+  "WonkoCore",
+  "MetricsEngine",
+  "WebServer",
+  "PagerDuty",
+  "Prometheus"
+ ],
+ "entity_nodes": [
+  "Services",
+  "Kafka",
+  "WonkoCore",
+  "MetricsEngine",
+  "WebServer",
+  "PagerDuty",
+  "Prometheus"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Kafka",
+   "WonkoCore"
+  ],
+  [
+   "MetricsEngine",
+   "MetricsEngine"
+  ],
+  [
+   "MetricsEngine",
+   "WebServer"
+  ],
+  [
+   "PagerDuty",
+   "PagerDuty"
+  ],
+  [
+   "Prometheus",
+   "Prometheus"
+  ],
+  [
+   "Prometheus",
+   "WebServer"
+  ],
+  [
+   "Services",
+   "Kafka"
+  ],
+  [
+   "WebServer",
+   "MetricsEngine"
+  ],
+  [
+   "WebServer",
+   "Prometheus"
+  ],
+  [
+   "WonkoCore",
+   "MetricsEngine"
+  ],
+  [
+   "WonkoCore",
+   "PagerDuty"
+  ],
+  [
+   "WonkoCore",
+   "WonkoCore"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Services": "Services",
+  "Kafka": "Kafka",
+  "WonkoCore": "WonkoCore",
+  "MetricsEngine": "MetricsEngine",
+  "WebServer": "WebServer",
+  "PagerDuty": "PagerDuty",
+  "Prometheus": "Prometheus"
+ },
+ "notes": []
+}

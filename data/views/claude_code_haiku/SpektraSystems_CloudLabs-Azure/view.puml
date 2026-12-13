@@ -1,0 +1,74 @@
+@startuml
+
+participant Administrator as Admin
+participant "Azure Portal" as Portal
+participant "Resource Manager" as ARM
+participant "Key Vault" as KeyVault
+participant "Azure Migrate" as Migrate
+participant "Virtual Machine" as VM
+participant "Azure Functions" as Functions
+participant "Cosmos DB" as CosmosDB
+participant "Azure Monitor" as Monitor
+participant "Log Analytics" as LogAnalytics
+
+Admin -> Portal: Initiate Deployment
+activate Portal
+
+Portal -> ARM: Send ARM Template (IaC)
+activate ARM
+
+ARM -> KeyVault: Create Key Vault
+activate KeyVault
+KeyVault --> ARM: Vault Ready
+deactivate KeyVault
+
+ARM -> Migrate: Initialize Migration Project
+activate Migrate
+Migrate -> VM: Setup Replication
+activate VM
+VM -> KeyVault: Retrieve Credentials
+activate KeyVault
+KeyVault --> VM: Return Encrypted Secrets
+deactivate KeyVault
+VM -> VM: Configure NSG
+VM -> VM: Setup Availability Sets
+VM --> Migrate: Replication Ready
+deactivate VM
+deactivate Migrate
+
+ARM -> Functions: Deploy Azure Functions
+activate Functions
+Functions -> KeyVault: Retrieve Connection Strings
+activate KeyVault
+KeyVault --> Functions: Return Encrypted Credentials
+deactivate KeyVault
+Functions -> CosmosDB: Establish Secure Connection
+activate CosmosDB
+CosmosDB --> Functions: Connected
+deactivate CosmosDB
+deactivate Functions
+
+ARM -> Monitor: Configure Monitoring
+activate Monitor
+Monitor -> LogAnalytics: Setup Analytics Workspace
+activate LogAnalytics
+LogAnalytics --> Monitor: Workspace Ready
+deactivate LogAnalytics
+
+Monitor -> Functions: Setup Function Monitoring
+Monitor -> VM: Setup VM Monitoring
+Monitor -> CosmosDB: Setup Database Monitoring
+deactivate Monitor
+
+ARM -> KeyVault: Configure Access Policies
+activate KeyVault
+KeyVault --> ARM: Security Policies Applied
+deactivate KeyVault
+
+ARM --> Portal: Deployment Complete
+deactivate ARM
+
+Portal --> Admin: Status Report
+deactivate Portal
+
+@enduml

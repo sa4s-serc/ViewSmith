@@ -1,0 +1,475 @@
+{
+ "nodes": [
+  "Authentication::CertificateValidator",
+  "Authentication::CredentialStore",
+  "Authentication::OAuth2Manager",
+  "Configuration & Preferences::AppSettings",
+  "Configuration & Preferences::PreferenceHelper",
+  "Configuration & Preferences::SharedPreferences",
+  "Core Service::Accelerometer Sensor",
+  "Core Service::GeneralLocationListener",
+  "Core Service::GpsLoggingService",
+  "Data Storage & Formatting::CSVLogger",
+  "Data Storage & Formatting::FileLoggerFactory",
+  "Data Storage & Formatting::GPXLogger",
+  "Data Storage & Formatting::GeoJSONLogger",
+  "Data Storage & Formatting::KMLLogger",
+  "Data Storage & Formatting::NMEALogger",
+  "External Services::Custom HTTP Endpoint",
+  "External Services::Dropbox API",
+  "External Services::Email Server",
+  "External Services::FTP Server",
+  "External Services::Google Drive API",
+  "External Services::OpenStreetMap API",
+  "External Services::OwnCloud Server",
+  "External Services::SFTP Server",
+  "Integration & Background::ContentProvider",
+  "Integration & Background::NotificationManager",
+  "Integration & Background::TaskerReceiver",
+  "Location Acquisition::GPS Provider",
+  "Location Acquisition::Network Provider",
+  "Location Acquisition::Passive Provider",
+  "UI & Control::GpsMainActivity",
+  "UI & Control::LocationDisplayViews",
+  "UI & Control::MainPreferenceActivity",
+  "Upload & Connectivity::DropboxManager",
+  "Upload & Connectivity::DropboxWorker",
+  "Upload & Connectivity::EmailManager",
+  "Upload & Connectivity::EmailWorker",
+  "Upload & Connectivity::FTPManager",
+  "Upload & Connectivity::FTPWorker",
+  "Upload & Connectivity::FileSenderFactory",
+  "Upload & Connectivity::GoogleDriveManager",
+  "Upload & Connectivity::GoogleDriveWorker",
+  "Upload & Connectivity::HTTPCustomManager",
+  "Upload & Connectivity::HTTPCustomWorker",
+  "Upload & Connectivity::OSMManager",
+  "Upload & Connectivity::OSMWorker",
+  "Upload & Connectivity::OwnCloudManager",
+  "Upload & Connectivity::OwnCloudWorker",
+  "Upload & Connectivity::SFTPManager",
+  "Upload & Connectivity::SFTPWorker",
+  "Upload & Connectivity::WorkManager",
+  "Authentication",
+  "Configuration & Preferences",
+  "Core Service",
+  "Data Storage & Formatting",
+  "External Services",
+  "Integration & Background",
+  "Location Acquisition",
+  "UI & Control",
+  "Upload & Connectivity"
+ ],
+ "entity_nodes": [
+  "Authentication::CertificateValidator",
+  "Authentication::CredentialStore",
+  "Authentication::OAuth2Manager",
+  "Configuration & Preferences::AppSettings",
+  "Configuration & Preferences::PreferenceHelper",
+  "Configuration & Preferences::SharedPreferences",
+  "Core Service::Accelerometer Sensor",
+  "Core Service::GeneralLocationListener",
+  "Core Service::GpsLoggingService",
+  "Data Storage & Formatting::CSVLogger",
+  "Data Storage & Formatting::FileLoggerFactory",
+  "Data Storage & Formatting::GPXLogger",
+  "Data Storage & Formatting::GeoJSONLogger",
+  "Data Storage & Formatting::KMLLogger",
+  "Data Storage & Formatting::NMEALogger",
+  "External Services::Custom HTTP Endpoint",
+  "External Services::Dropbox API",
+  "External Services::Email Server",
+  "External Services::FTP Server",
+  "External Services::Google Drive API",
+  "External Services::OpenStreetMap API",
+  "External Services::OwnCloud Server",
+  "External Services::SFTP Server",
+  "Integration & Background::ContentProvider",
+  "Integration & Background::NotificationManager",
+  "Integration & Background::TaskerReceiver",
+  "Location Acquisition::GPS Provider",
+  "Location Acquisition::Network Provider",
+  "Location Acquisition::Passive Provider",
+  "UI & Control::GpsMainActivity",
+  "UI & Control::LocationDisplayViews",
+  "UI & Control::MainPreferenceActivity",
+  "Upload & Connectivity::DropboxManager",
+  "Upload & Connectivity::DropboxWorker",
+  "Upload & Connectivity::EmailManager",
+  "Upload & Connectivity::EmailWorker",
+  "Upload & Connectivity::FTPManager",
+  "Upload & Connectivity::FTPWorker",
+  "Upload & Connectivity::FileSenderFactory",
+  "Upload & Connectivity::GoogleDriveManager",
+  "Upload & Connectivity::GoogleDriveWorker",
+  "Upload & Connectivity::HTTPCustomManager",
+  "Upload & Connectivity::HTTPCustomWorker",
+  "Upload & Connectivity::OSMManager",
+  "Upload & Connectivity::OSMWorker",
+  "Upload & Connectivity::OwnCloudManager",
+  "Upload & Connectivity::OwnCloudWorker",
+  "Upload & Connectivity::SFTPManager",
+  "Upload & Connectivity::SFTPWorker",
+  "Upload & Connectivity::WorkManager"
+ ],
+ "grouping_nodes": [
+  "Authentication",
+  "Configuration & Preferences",
+  "Core Service",
+  "Data Storage & Formatting",
+  "External Services",
+  "Integration & Background",
+  "Location Acquisition",
+  "UI & Control",
+  "Upload & Connectivity"
+ ],
+ "edges": [
+  [
+   "Authentication::CredentialStore",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Authentication::OAuth2Manager",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Configuration & Preferences::AppSettings",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Configuration & Preferences::PreferenceHelper",
+   "Configuration & Preferences::SharedPreferences"
+  ],
+  [
+   "Core Service::Accelerometer Sensor",
+   "Core Service::GpsLoggingService"
+  ],
+  [
+   "Core Service::GeneralLocationListener",
+   "Core Service::GpsLoggingService"
+  ],
+  [
+   "Core Service::GpsLoggingService",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Core Service::GpsLoggingService",
+   "Data Storage & Formatting::FileLoggerFactory"
+  ],
+  [
+   "Core Service::GpsLoggingService",
+   "Integration & Background::NotificationManager"
+  ],
+  [
+   "Core Service::GpsLoggingService",
+   "Integration & Background::TaskerReceiver"
+  ],
+  [
+   "Data Storage & Formatting::CSVLogger",
+   "Upload & Connectivity::WorkManager"
+  ],
+  [
+   "Data Storage & Formatting::FileLoggerFactory",
+   "Data Storage & Formatting::CSVLogger"
+  ],
+  [
+   "Data Storage & Formatting::FileLoggerFactory",
+   "Data Storage & Formatting::GPXLogger"
+  ],
+  [
+   "Data Storage & Formatting::FileLoggerFactory",
+   "Data Storage & Formatting::GeoJSONLogger"
+  ],
+  [
+   "Data Storage & Formatting::FileLoggerFactory",
+   "Data Storage & Formatting::KMLLogger"
+  ],
+  [
+   "Data Storage & Formatting::FileLoggerFactory",
+   "Data Storage & Formatting::NMEALogger"
+  ],
+  [
+   "Data Storage & Formatting::GPXLogger",
+   "Upload & Connectivity::WorkManager"
+  ],
+  [
+   "Data Storage & Formatting::GeoJSONLogger",
+   "Upload & Connectivity::WorkManager"
+  ],
+  [
+   "Data Storage & Formatting::KMLLogger",
+   "Upload & Connectivity::WorkManager"
+  ],
+  [
+   "Data Storage & Formatting::NMEALogger",
+   "Upload & Connectivity::WorkManager"
+  ],
+  [
+   "Integration & Background::ContentProvider",
+   "Core Service::GpsLoggingService"
+  ],
+  [
+   "Location Acquisition::GPS Provider",
+   "Core Service::GeneralLocationListener"
+  ],
+  [
+   "Location Acquisition::Network Provider",
+   "Core Service::GeneralLocationListener"
+  ],
+  [
+   "Location Acquisition::Passive Provider",
+   "Core Service::GeneralLocationListener"
+  ],
+  [
+   "UI & Control::GpsMainActivity",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "UI & Control::GpsMainActivity",
+   "Core Service::GpsLoggingService"
+  ],
+  [
+   "UI & Control::LocationDisplayViews",
+   "Core Service::GpsLoggingService"
+  ],
+  [
+   "UI & Control::MainPreferenceActivity",
+   "Configuration & Preferences::AppSettings"
+  ],
+  [
+   "UI & Control::MainPreferenceActivity",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Upload & Connectivity::DropboxManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::DropboxManager",
+   "Authentication::OAuth2Manager"
+  ],
+  [
+   "Upload & Connectivity::DropboxManager",
+   "External Services::Dropbox API"
+  ],
+  [
+   "Upload & Connectivity::DropboxWorker",
+   "Upload & Connectivity::DropboxManager"
+  ],
+  [
+   "Upload & Connectivity::EmailManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::EmailManager",
+   "Authentication::CredentialStore"
+  ],
+  [
+   "Upload & Connectivity::EmailManager",
+   "External Services::Email Server"
+  ],
+  [
+   "Upload & Connectivity::EmailWorker",
+   "Upload & Connectivity::EmailManager"
+  ],
+  [
+   "Upload & Connectivity::FTPManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::FTPManager",
+   "Authentication::CredentialStore"
+  ],
+  [
+   "Upload & Connectivity::FTPManager",
+   "External Services::FTP Server"
+  ],
+  [
+   "Upload & Connectivity::FTPWorker",
+   "Upload & Connectivity::FTPManager"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::DropboxWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::EmailWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::FTPWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::GoogleDriveWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::HTTPCustomWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::OSMWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::OwnCloudWorker"
+  ],
+  [
+   "Upload & Connectivity::FileSenderFactory",
+   "Upload & Connectivity::SFTPWorker"
+  ],
+  [
+   "Upload & Connectivity::GoogleDriveManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::GoogleDriveManager",
+   "Authentication::OAuth2Manager"
+  ],
+  [
+   "Upload & Connectivity::GoogleDriveManager",
+   "External Services::Google Drive API"
+  ],
+  [
+   "Upload & Connectivity::GoogleDriveWorker",
+   "Upload & Connectivity::GoogleDriveManager"
+  ],
+  [
+   "Upload & Connectivity::HTTPCustomManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::HTTPCustomManager",
+   "Authentication::CredentialStore"
+  ],
+  [
+   "Upload & Connectivity::HTTPCustomManager",
+   "External Services::Custom HTTP Endpoint"
+  ],
+  [
+   "Upload & Connectivity::HTTPCustomWorker",
+   "Upload & Connectivity::HTTPCustomManager"
+  ],
+  [
+   "Upload & Connectivity::OSMManager",
+   "Authentication::OAuth2Manager"
+  ],
+  [
+   "Upload & Connectivity::OSMManager",
+   "External Services::OpenStreetMap API"
+  ],
+  [
+   "Upload & Connectivity::OSMWorker",
+   "Upload & Connectivity::OSMManager"
+  ],
+  [
+   "Upload & Connectivity::OwnCloudManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::OwnCloudManager",
+   "Authentication::CredentialStore"
+  ],
+  [
+   "Upload & Connectivity::OwnCloudManager",
+   "External Services::OwnCloud Server"
+  ],
+  [
+   "Upload & Connectivity::OwnCloudWorker",
+   "Upload & Connectivity::OwnCloudManager"
+  ],
+  [
+   "Upload & Connectivity::SFTPManager",
+   "Authentication::CertificateValidator"
+  ],
+  [
+   "Upload & Connectivity::SFTPManager",
+   "Authentication::CredentialStore"
+  ],
+  [
+   "Upload & Connectivity::SFTPManager",
+   "External Services::SFTP Server"
+  ],
+  [
+   "Upload & Connectivity::SFTPWorker",
+   "Upload & Connectivity::SFTPManager"
+  ],
+  [
+   "Upload & Connectivity::WorkManager",
+   "Configuration & Preferences::PreferenceHelper"
+  ],
+  [
+   "Upload & Connectivity::WorkManager",
+   "Upload & Connectivity::FileSenderFactory"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Authentication::CertificateValidator": "CertificateValidator",
+  "Authentication::CredentialStore": "CredentialStore",
+  "Authentication::OAuth2Manager": "OAuth2Manager",
+  "Configuration & Preferences::AppSettings": "AppSettings",
+  "Configuration & Preferences::PreferenceHelper": "PreferenceHelper",
+  "Configuration & Preferences::SharedPreferences": "SharedPreferences",
+  "Core Service::Accelerometer Sensor": "Accelerometer Sensor",
+  "Core Service::GeneralLocationListener": "GeneralLocationListener",
+  "Core Service::GpsLoggingService": "GpsLoggingService",
+  "Data Storage & Formatting::CSVLogger": "CSVLogger",
+  "Data Storage & Formatting::FileLoggerFactory": "FileLoggerFactory",
+  "Data Storage & Formatting::GPXLogger": "GPXLogger",
+  "Data Storage & Formatting::GeoJSONLogger": "GeoJSONLogger",
+  "Data Storage & Formatting::KMLLogger": "KMLLogger",
+  "Data Storage & Formatting::NMEALogger": "NMEALogger",
+  "External Services::Custom HTTP Endpoint": "Custom HTTP Endpoint",
+  "External Services::Dropbox API": "Dropbox API",
+  "External Services::Email Server": "Email Server",
+  "External Services::FTP Server": "FTP Server",
+  "External Services::Google Drive API": "Google Drive API",
+  "External Services::OpenStreetMap API": "OpenStreetMap API",
+  "External Services::OwnCloud Server": "OwnCloud Server",
+  "External Services::SFTP Server": "SFTP Server",
+  "Integration & Background::ContentProvider": "ContentProvider",
+  "Integration & Background::NotificationManager": "NotificationManager",
+  "Integration & Background::TaskerReceiver": "TaskerReceiver",
+  "Location Acquisition::GPS Provider": "GPS Provider",
+  "Location Acquisition::Network Provider": "Network Provider",
+  "Location Acquisition::Passive Provider": "Passive Provider",
+  "UI & Control::GpsMainActivity": "GpsMainActivity",
+  "UI & Control::LocationDisplayViews": "LocationDisplayViews",
+  "UI & Control::MainPreferenceActivity": "MainPreferenceActivity",
+  "Upload & Connectivity::DropboxManager": "DropboxManager",
+  "Upload & Connectivity::DropboxWorker": "DropboxWorker",
+  "Upload & Connectivity::EmailManager": "EmailManager",
+  "Upload & Connectivity::EmailWorker": "EmailWorker",
+  "Upload & Connectivity::FTPManager": "FTPManager",
+  "Upload & Connectivity::FTPWorker": "FTPWorker",
+  "Upload & Connectivity::FileSenderFactory": "FileSenderFactory",
+  "Upload & Connectivity::GoogleDriveManager": "GoogleDriveManager",
+  "Upload & Connectivity::GoogleDriveWorker": "GoogleDriveWorker",
+  "Upload & Connectivity::HTTPCustomManager": "HTTPCustomManager",
+  "Upload & Connectivity::HTTPCustomWorker": "HTTPCustomWorker",
+  "Upload & Connectivity::OSMManager": "OSMManager",
+  "Upload & Connectivity::OSMWorker": "OSMWorker",
+  "Upload & Connectivity::OwnCloudManager": "OwnCloudManager",
+  "Upload & Connectivity::OwnCloudWorker": "OwnCloudWorker",
+  "Upload & Connectivity::SFTPManager": "SFTPManager",
+  "Upload & Connectivity::SFTPWorker": "SFTPWorker",
+  "Upload & Connectivity::WorkManager": "WorkManager",
+  "Authentication": "Authentication",
+  "Configuration & Preferences": "Configuration & Preferences",
+  "Core Service": "Core Service",
+  "Data Storage & Formatting": "Data Storage & Formatting",
+  "External Services": "External Services",
+  "Integration & Background": "Integration & Background",
+  "Location Acquisition": "Location Acquisition",
+  "UI & Control": "UI & Control",
+  "Upload & Connectivity": "Upload & Connectivity"
+ },
+ "notes": []
+}

@@ -1,0 +1,216 @@
+{
+ "nodes": [
+  "Cloud Platform::Thingsboard IoT Platform",
+  "Cloud Platform::Thingsboard Services::Analytics Engine",
+  "Cloud Platform::Thingsboard Services::Data Storage",
+  "Cloud Platform::Thingsboard Services::Visualization Dashboard",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Data Aggregation",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::MQTT Client Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::Container Orchestration",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager",
+  "MQTT Interface",
+  "ModBus Interface",
+  "OSGi Service Interface",
+  "Thingsboard API",
+  "IoT Devices::ESP8266/ESP32 Sensor Nodes",
+  "IoT Devices::ModBus Smart Meters",
+  "IoT Devices::Sensor Node Firmware::Arduino Firmware",
+  "IoT Devices::Sensor Node Firmware::Mesh Network Module",
+  "IoT Devices::Sensor Node Firmware::OTA Update Client",
+  "Cloud Platform::Thingsboard Services",
+  "GatewayXM (Raspberry Pi)::Agile Stack",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform",
+  "Cloud Platform",
+  "GatewayXM (Raspberry Pi)",
+  "IoT Devices",
+  "IoT Devices::Sensor Node Firmware"
+ ],
+ "entity_nodes": [
+  "Cloud Platform::Thingsboard IoT Platform",
+  "Cloud Platform::Thingsboard Services::Analytics Engine",
+  "Cloud Platform::Thingsboard Services::Data Storage",
+  "Cloud Platform::Thingsboard Services::Visualization Dashboard",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Data Aggregation",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::MQTT Client Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::Container Orchestration",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager",
+  "MQTT Interface",
+  "ModBus Interface",
+  "OSGi Service Interface",
+  "Thingsboard API",
+  "IoT Devices::ESP8266/ESP32 Sensor Nodes",
+  "IoT Devices::ModBus Smart Meters",
+  "IoT Devices::Sensor Node Firmware::Arduino Firmware",
+  "IoT Devices::Sensor Node Firmware::Mesh Network Module",
+  "IoT Devices::Sensor Node Firmware::OTA Update Client"
+ ],
+ "grouping_nodes": [
+  "Cloud Platform::Thingsboard Services",
+  "GatewayXM (Raspberry Pi)::Agile Stack",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform",
+  "Cloud Platform",
+  "GatewayXM (Raspberry Pi)",
+  "IoT Devices",
+  "IoT Devices::Sensor Node Firmware"
+ ],
+ "edges": [
+  [
+   "Cloud Platform::Thingsboard IoT Platform",
+   "Cloud Platform::Thingsboard Services::Analytics Engine"
+  ],
+  [
+   "Cloud Platform::Thingsboard IoT Platform",
+   "Cloud Platform::Thingsboard Services::Data Storage"
+  ],
+  [
+   "Cloud Platform::Thingsboard IoT Platform",
+   "Cloud Platform::Thingsboard Services::Visualization Dashboard"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Agile Stack::Data Aggregation",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle",
+   "GatewayXM (Raspberry Pi)::Agile Stack::Data Aggregation"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle",
+   "Cloud Platform::Thingsboard IoT Platform"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::MQTT Client Service"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::MQTT Client Service"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::Container Orchestration",
+   "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::Container Orchestration",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager",
+   "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework"
+  ],
+  [
+   "IoT Devices::ESP8266/ESP32 Sensor Nodes",
+   "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker"
+  ],
+  [
+   "IoT Devices::ESP8266/ESP32 Sensor Nodes",
+   "IoT Devices::Sensor Node Firmware::Arduino Firmware"
+  ],
+  [
+   "IoT Devices::ModBus Smart Meters",
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle"
+  ],
+  [
+   "IoT Devices::Sensor Node Firmware::Arduino Firmware",
+   "IoT Devices::Sensor Node Firmware::Mesh Network Module"
+  ],
+  [
+   "IoT Devices::Sensor Node Firmware::Arduino Firmware",
+   "IoT Devices::Sensor Node Firmware::OTA Update Client"
+  ],
+  [
+   "IoT Devices::Sensor Node Firmware::OTA Update Client",
+   "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Cloud Platform::Thingsboard IoT Platform",
+   "Thingsboard API"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker",
+   "MQTT Interface"
+  ],
+  [
+   "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service",
+   "OSGi Service Interface"
+  ],
+  [
+   "IoT Devices::ModBus Smart Meters",
+   "ModBus Interface"
+  ]
+ ],
+ "labels": {
+  "Cloud Platform::Thingsboard IoT Platform": "Thingsboard IoT Platform",
+  "Cloud Platform::Thingsboard Services::Analytics Engine": "Analytics Engine",
+  "Cloud Platform::Thingsboard Services::Data Storage": "Data Storage",
+  "Cloud Platform::Thingsboard Services::Visualization Dashboard": "Visualization Dashboard",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Artemis MQTT Broker": "Artemis MQTT Broker",
+  "GatewayXM (Raspberry Pi)::Agile Stack::Data Aggregation": "Data Aggregation",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Asset Service": "Asset Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::MQTT Client Service": "MQTT Client Service",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::ModBus Driver Bundle": "ModBus Driver Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)::Thingsboard Integration Bundle": "Thingsboard Integration Bundle",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Framework": "Kura Framework",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::Container Orchestration": "Container Orchestration",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform::OTA Update Manager": "OTA Update Manager",
+  "MQTT Interface": "MQTT Interface",
+  "ModBus Interface": "ModBus Interface",
+  "OSGi Service Interface": "OSGi Service Interface",
+  "Thingsboard API": "Thingsboard API",
+  "IoT Devices::ESP8266/ESP32 Sensor Nodes": "ESP8266/ESP32 Sensor Nodes",
+  "IoT Devices::ModBus Smart Meters": "ModBus Smart Meters",
+  "IoT Devices::Sensor Node Firmware::Arduino Firmware": "Arduino Firmware",
+  "IoT Devices::Sensor Node Firmware::Mesh Network Module": "Mesh Network Module",
+  "IoT Devices::Sensor Node Firmware::OTA Update Client": "OTA Update Client",
+  "Cloud Platform::Thingsboard Services": "Thingsboard Services",
+  "GatewayXM (Raspberry Pi)::Agile Stack": "Agile Stack",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime": "Eclipse Kura/OSGi Runtime",
+  "GatewayXM (Raspberry Pi)::Eclipse Kura/OSGi Runtime::Kura Bundles (OSGi)": "Kura Bundles (OSGi)",
+  "GatewayXM (Raspberry Pi)::Resin.io/Balena Platform": "Resin.io/Balena Platform",
+  "Cloud Platform": "Cloud Platform",
+  "GatewayXM (Raspberry Pi)": "GatewayXM (Raspberry Pi)",
+  "IoT Devices": "IoT Devices",
+  "IoT Devices::Sensor Node Firmware": "Sensor Node Firmware"
+ },
+ "notes": []
+}

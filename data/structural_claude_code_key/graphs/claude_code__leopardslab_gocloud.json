@@ -1,0 +1,910 @@
+{
+ "nodes": [
+  "Authentication Layer::AWS Auth",
+  "Authentication Layer::AliCloud Auth",
+  "Authentication Layer::Azure Auth",
+  "Authentication Layer::DigitalOcean Auth",
+  "Authentication Layer::Google Auth",
+  "Authentication Layer::OpenStack Auth",
+  "Authentication Layer::Rackspace Auth",
+  "Authentication Layer::Vultr Auth",
+  "Cloud Provider Implementations::AWS Provider::AWS Analytics",
+  "Cloud Provider Implementations::AWS Provider::AWS Compute",
+  "Cloud Provider Implementations::AWS Provider::AWS Container",
+  "Cloud Provider Implementations::AWS Provider::AWS DNS",
+  "Cloud Provider Implementations::AWS Provider::AWS Database",
+  "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer",
+  "Cloud Provider Implementations::AWS Provider::AWS ML",
+  "Cloud Provider Implementations::AWS Provider::AWS Notification",
+  "Cloud Provider Implementations::AWS Provider::AWS Serverless",
+  "Cloud Provider Implementations::AWS Provider::AWS Storage",
+  "Cloud Provider Implementations::AWS Provider::AWS Stream",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Compute",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Container",
+  "Cloud Provider Implementations::AliCloud Provider::Ali DNS",
+  "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Storage",
+  "Cloud Provider Implementations::Azure Provider::Azure Compute",
+  "Cloud Provider Implementations::Azure Provider::Azure Container",
+  "Cloud Provider Implementations::Azure Provider::Azure DNS",
+  "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer",
+  "Cloud Provider Implementations::Azure Provider::Azure Storage",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Compute",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Container",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO DNS",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Analytics",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Compute",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Container",
+  "Cloud Provider Implementations::Google Cloud Provider::Google DNS",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Database",
+  "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer",
+  "Cloud Provider Implementations::Google Cloud Provider::Google ML",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Notification",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Serverless",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Stream",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage",
+  "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Compute",
+  "Cloud Provider Implementations::Vultr Provider::Vultr DNS",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Storage",
+  "External Cloud APIs::AWS API",
+  "External Cloud APIs::AliCloud API",
+  "External Cloud APIs::Azure API",
+  "External Cloud APIs::DigitalOcean API",
+  "External Cloud APIs::Google Cloud API",
+  "External Cloud APIs::OpenStack API",
+  "External Cloud APIs::Rackspace API",
+  "External Cloud APIs::Vultr API",
+  "gocloud Core::CloudProvider Factory",
+  "gocloud Core::Gocloud Interface",
+  "gocloud Core::gocloudinterface",
+  "gocloud Core::gocloudinterface::commonInterface",
+  "gocloud Core::gocloudinterface::extendedInterface",
+  "Cloud Provider Implementations::AWS Provider",
+  "Cloud Provider Implementations::AliCloud Provider",
+  "Cloud Provider Implementations::Azure Provider",
+  "Cloud Provider Implementations::DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider",
+  "Cloud Provider Implementations::OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider",
+  "Authentication Layer",
+  "Cloud Provider Implementations",
+  "External Cloud APIs",
+  "gocloud Core"
+ ],
+ "entity_nodes": [
+  "Authentication Layer::AWS Auth",
+  "Authentication Layer::AliCloud Auth",
+  "Authentication Layer::Azure Auth",
+  "Authentication Layer::DigitalOcean Auth",
+  "Authentication Layer::Google Auth",
+  "Authentication Layer::OpenStack Auth",
+  "Authentication Layer::Rackspace Auth",
+  "Authentication Layer::Vultr Auth",
+  "Cloud Provider Implementations::AWS Provider::AWS Analytics",
+  "Cloud Provider Implementations::AWS Provider::AWS Compute",
+  "Cloud Provider Implementations::AWS Provider::AWS Container",
+  "Cloud Provider Implementations::AWS Provider::AWS DNS",
+  "Cloud Provider Implementations::AWS Provider::AWS Database",
+  "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer",
+  "Cloud Provider Implementations::AWS Provider::AWS ML",
+  "Cloud Provider Implementations::AWS Provider::AWS Notification",
+  "Cloud Provider Implementations::AWS Provider::AWS Serverless",
+  "Cloud Provider Implementations::AWS Provider::AWS Storage",
+  "Cloud Provider Implementations::AWS Provider::AWS Stream",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Compute",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Container",
+  "Cloud Provider Implementations::AliCloud Provider::Ali DNS",
+  "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Storage",
+  "Cloud Provider Implementations::Azure Provider::Azure Compute",
+  "Cloud Provider Implementations::Azure Provider::Azure Container",
+  "Cloud Provider Implementations::Azure Provider::Azure DNS",
+  "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer",
+  "Cloud Provider Implementations::Azure Provider::Azure Storage",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Compute",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Container",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO DNS",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Analytics",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Compute",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Container",
+  "Cloud Provider Implementations::Google Cloud Provider::Google DNS",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Database",
+  "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer",
+  "Cloud Provider Implementations::Google Cloud Provider::Google ML",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Notification",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Serverless",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Stream",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage",
+  "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Compute",
+  "Cloud Provider Implementations::Vultr Provider::Vultr DNS",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Storage",
+  "External Cloud APIs::AWS API",
+  "External Cloud APIs::AliCloud API",
+  "External Cloud APIs::Azure API",
+  "External Cloud APIs::DigitalOcean API",
+  "External Cloud APIs::Google Cloud API",
+  "External Cloud APIs::OpenStack API",
+  "External Cloud APIs::Rackspace API",
+  "External Cloud APIs::Vultr API",
+  "gocloud Core::CloudProvider Factory",
+  "gocloud Core::Gocloud Interface",
+  "gocloud Core::gocloudinterface",
+  "gocloud Core::gocloudinterface::commonInterface",
+  "gocloud Core::gocloudinterface::extendedInterface"
+ ],
+ "grouping_nodes": [
+  "Cloud Provider Implementations::AWS Provider",
+  "Cloud Provider Implementations::AliCloud Provider",
+  "Cloud Provider Implementations::Azure Provider",
+  "Cloud Provider Implementations::DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider",
+  "Cloud Provider Implementations::OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider",
+  "Authentication Layer",
+  "Cloud Provider Implementations",
+  "External Cloud APIs",
+  "gocloud Core"
+ ],
+ "edges": [
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Analytics",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Analytics",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Analytics",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Compute",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Compute",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Container",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Container",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Container",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS DNS",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS DNS",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Database",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Database",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Database",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS ML",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS ML",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS ML",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Notification",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Notification",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Notification",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Serverless",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Serverless",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Serverless",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Storage",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Storage",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Stream",
+   "Authentication Layer::AWS Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Stream",
+   "External Cloud APIs::AWS API"
+  ],
+  [
+   "Cloud Provider Implementations::AWS Provider::AWS Stream",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Compute",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Compute",
+   "External Cloud APIs::AliCloud API"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Container",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Container",
+   "External Cloud APIs::AliCloud API"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Container",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali DNS",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali DNS",
+   "External Cloud APIs::AliCloud API"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer",
+   "External Cloud APIs::AliCloud API"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Storage",
+   "Authentication Layer::AliCloud Auth"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Storage",
+   "External Cloud APIs::AliCloud API"
+  ],
+  [
+   "Cloud Provider Implementations::AliCloud Provider::Ali Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Compute",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Compute",
+   "External Cloud APIs::Azure API"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Container",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Container",
+   "External Cloud APIs::Azure API"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Container",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure DNS",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure DNS",
+   "External Cloud APIs::Azure API"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer",
+   "External Cloud APIs::Azure API"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Storage",
+   "Authentication Layer::Azure Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Storage",
+   "External Cloud APIs::Azure API"
+  ],
+  [
+   "Cloud Provider Implementations::Azure Provider::Azure Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Compute",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Compute",
+   "External Cloud APIs::DigitalOcean API"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Container",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Container",
+   "External Cloud APIs::DigitalOcean API"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Container",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO DNS",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO DNS",
+   "External Cloud APIs::DigitalOcean API"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer",
+   "External Cloud APIs::DigitalOcean API"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Storage",
+   "Authentication Layer::DigitalOcean Auth"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Storage",
+   "External Cloud APIs::DigitalOcean API"
+  ],
+  [
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Analytics",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Analytics",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Analytics",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Compute",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Compute",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Container",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Container",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Container",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google DNS",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google DNS",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Database",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Database",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Database",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google ML",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google ML",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google ML",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Notification",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Notification",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Notification",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Serverless",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Serverless",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Serverless",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Storage",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Storage",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Stream",
+   "Authentication Layer::Google Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Stream",
+   "External Cloud APIs::Google Cloud API"
+  ],
+  [
+   "Cloud Provider Implementations::Google Cloud Provider::Google Stream",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute",
+   "Authentication Layer::OpenStack Auth"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute",
+   "External Cloud APIs::OpenStack API"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS",
+   "Authentication Layer::OpenStack Auth"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS",
+   "External Cloud APIs::OpenStack API"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer",
+   "Authentication Layer::OpenStack Auth"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer",
+   "External Cloud APIs::OpenStack API"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage",
+   "Authentication Layer::OpenStack Auth"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage",
+   "External Cloud APIs::OpenStack API"
+  ],
+  [
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute",
+   "Authentication Layer::Rackspace Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute",
+   "External Cloud APIs::Rackspace API"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage",
+   "Authentication Layer::Rackspace Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage",
+   "External Cloud APIs::Rackspace API"
+  ],
+  [
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal",
+   "Authentication Layer::Vultr Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal",
+   "External Cloud APIs::Vultr API"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Compute",
+   "Authentication Layer::Vultr Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Compute",
+   "External Cloud APIs::Vultr API"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Compute",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr DNS",
+   "Authentication Layer::Vultr Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr DNS",
+   "External Cloud APIs::Vultr API"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr DNS",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Storage",
+   "Authentication Layer::Vultr Auth"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Storage",
+   "External Cloud APIs::Vultr API"
+  ],
+  [
+   "Cloud Provider Implementations::Vultr Provider::Vultr Storage",
+   "gocloud Core::gocloudinterface"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AWS Provider::AWS Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AWS Provider::AWS Container"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AWS Provider::AWS Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AliCloud Provider::Ali Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AliCloud Provider::Ali Container"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::AliCloud Provider::Ali Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Azure Provider::Azure Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Azure Provider::Azure Container"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Azure Provider::Azure Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Container"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::DigitalOcean Provider::DO Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Google Cloud Provider::Google Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Google Cloud Provider::Google Container"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Google Cloud Provider::Google Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Vultr Provider::Vultr Compute"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "Cloud Provider Implementations::Vultr Provider::Vultr Storage"
+  ],
+  [
+   "gocloud Core::CloudProvider Factory",
+   "gocloud Core::Gocloud Interface"
+  ],
+  [
+   "gocloud Core::Gocloud Interface",
+   "gocloud Core::gocloudinterface"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Authentication Layer::AWS Auth": "AWS Auth",
+  "Authentication Layer::AliCloud Auth": "AliCloud Auth",
+  "Authentication Layer::Azure Auth": "Azure Auth",
+  "Authentication Layer::DigitalOcean Auth": "DigitalOcean Auth",
+  "Authentication Layer::Google Auth": "Google Auth",
+  "Authentication Layer::OpenStack Auth": "OpenStack Auth",
+  "Authentication Layer::Rackspace Auth": "Rackspace Auth",
+  "Authentication Layer::Vultr Auth": "Vultr Auth",
+  "Cloud Provider Implementations::AWS Provider::AWS Analytics": "AWS Analytics",
+  "Cloud Provider Implementations::AWS Provider::AWS Compute": "AWS Compute",
+  "Cloud Provider Implementations::AWS Provider::AWS Container": "AWS Container",
+  "Cloud Provider Implementations::AWS Provider::AWS DNS": "AWS DNS",
+  "Cloud Provider Implementations::AWS Provider::AWS Database": "AWS Database",
+  "Cloud Provider Implementations::AWS Provider::AWS LoadBalancer": "AWS LoadBalancer",
+  "Cloud Provider Implementations::AWS Provider::AWS ML": "AWS ML",
+  "Cloud Provider Implementations::AWS Provider::AWS Notification": "AWS Notification",
+  "Cloud Provider Implementations::AWS Provider::AWS Serverless": "AWS Serverless",
+  "Cloud Provider Implementations::AWS Provider::AWS Storage": "AWS Storage",
+  "Cloud Provider Implementations::AWS Provider::AWS Stream": "AWS Stream",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Compute": "Ali Compute",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Container": "Ali Container",
+  "Cloud Provider Implementations::AliCloud Provider::Ali DNS": "Ali DNS",
+  "Cloud Provider Implementations::AliCloud Provider::Ali LoadBalancer": "Ali LoadBalancer",
+  "Cloud Provider Implementations::AliCloud Provider::Ali Storage": "Ali Storage",
+  "Cloud Provider Implementations::Azure Provider::Azure Compute": "Azure Compute",
+  "Cloud Provider Implementations::Azure Provider::Azure Container": "Azure Container",
+  "Cloud Provider Implementations::Azure Provider::Azure DNS": "Azure DNS",
+  "Cloud Provider Implementations::Azure Provider::Azure LoadBalancer": "Azure LoadBalancer",
+  "Cloud Provider Implementations::Azure Provider::Azure Storage": "Azure Storage",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Compute": "DO Compute",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Container": "DO Container",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO DNS": "DO DNS",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO LoadBalancer": "DO LoadBalancer",
+  "Cloud Provider Implementations::DigitalOcean Provider::DO Storage": "DO Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Analytics": "Google Analytics",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Compute": "Google Compute",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Container": "Google Container",
+  "Cloud Provider Implementations::Google Cloud Provider::Google DNS": "Google DNS",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Database": "Google Database",
+  "Cloud Provider Implementations::Google Cloud Provider::Google LoadBalancer": "Google LoadBalancer",
+  "Cloud Provider Implementations::Google Cloud Provider::Google ML": "Google ML",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Notification": "Google Notification",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Serverless": "Google Serverless",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Storage": "Google Storage",
+  "Cloud Provider Implementations::Google Cloud Provider::Google Stream": "Google Stream",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Compute": "OpenStack Compute",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack DNS": "OpenStack DNS",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack LoadBalancer": "OpenStack LoadBalancer",
+  "Cloud Provider Implementations::OpenStack Provider::OpenStack Storage": "OpenStack Storage",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Compute": "Rackspace Compute",
+  "Cloud Provider Implementations::Rackspace Provider::Rackspace Storage": "Rackspace Storage",
+  "Cloud Provider Implementations::Vultr Provider::Vultr BareMetal": "Vultr BareMetal",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Compute": "Vultr Compute",
+  "Cloud Provider Implementations::Vultr Provider::Vultr DNS": "Vultr DNS",
+  "Cloud Provider Implementations::Vultr Provider::Vultr Storage": "Vultr Storage",
+  "External Cloud APIs::AWS API": "AWS API",
+  "External Cloud APIs::AliCloud API": "AliCloud API",
+  "External Cloud APIs::Azure API": "Azure API",
+  "External Cloud APIs::DigitalOcean API": "DigitalOcean API",
+  "External Cloud APIs::Google Cloud API": "Google Cloud API",
+  "External Cloud APIs::OpenStack API": "OpenStack API",
+  "External Cloud APIs::Rackspace API": "Rackspace API",
+  "External Cloud APIs::Vultr API": "Vultr API",
+  "gocloud Core::CloudProvider Factory": "CloudProvider Factory",
+  "gocloud Core::Gocloud Interface": "Gocloud Interface",
+  "gocloud Core::gocloudinterface": "gocloudinterface",
+  "gocloud Core::gocloudinterface::commonInterface": "commonInterface",
+  "gocloud Core::gocloudinterface::extendedInterface": "extendedInterface",
+  "Cloud Provider Implementations::AWS Provider": "AWS Provider",
+  "Cloud Provider Implementations::AliCloud Provider": "AliCloud Provider",
+  "Cloud Provider Implementations::Azure Provider": "Azure Provider",
+  "Cloud Provider Implementations::DigitalOcean Provider": "DigitalOcean Provider",
+  "Cloud Provider Implementations::Google Cloud Provider": "Google Cloud Provider",
+  "Cloud Provider Implementations::OpenStack Provider": "OpenStack Provider",
+  "Cloud Provider Implementations::Rackspace Provider": "Rackspace Provider",
+  "Cloud Provider Implementations::Vultr Provider": "Vultr Provider",
+  "Authentication Layer": "Authentication Layer",
+  "Cloud Provider Implementations": "Cloud Provider Implementations",
+  "External Cloud APIs": "External Cloud APIs",
+  "gocloud Core": "gocloud Core"
+ },
+ "notes": []
+}

@@ -1,0 +1,69 @@
+@startuml gaiax_fLibra_controlflow
+title FLibra Marketplace - Control Flow Sequence Diagram
+
+participant User
+participant Frontend as "Nuxt.js\nFrontend"
+participant Firestore as "Firebase\nFirestore"
+participant NodeBackend as "Node.js\nBackend"
+participant Elasticsearch as "Elasticsearch"
+participant Ethereum as "Ethereum\nSmart Contract"
+participant Libra as "Libra\nBlockchain"
+participant IPFS as "IPFS"
+
+== User Registration Flow ==
+User -> Frontend: Sign Up / Sign In
+Frontend -> Ethereum: Create/Retrieve Wallet
+Ethereum --> Frontend: Wallet Address
+Frontend -> Firestore: Store User Profile\n(username, profile picture)
+Firestore --> Frontend: Profile Stored
+
+== Item Creation & Posting Flow ==
+User -> Frontend: Post New Item\n(details, photo)
+Frontend -> IPFS: Upload Item Photo
+IPFS --> Frontend: Photo Hash
+Frontend -> Firestore: Create Item Record\n(title, description, price)
+Firestore --> Frontend: Item Created
+Firestore ->> NodeBackend: onSnapshot Listener Triggers
+NodeBackend -> Elasticsearch: Index Item Data
+Elasticsearch --> NodeBackend: Item Indexed
+
+== Item Search Flow ==
+User -> Frontend: Search Items\n(keyword, category)
+Frontend -> Elasticsearch: Query Search Request
+Elasticsearch --> Frontend: Search Results
+Frontend -> Firestore: Fetch Complete Item Details
+Firestore --> Frontend: Item Details + Reviews
+
+== Item Purchase Flow ==
+User -> Frontend: Initiate Purchase
+Frontend -> Libra: Transfer Coins to Seller
+Libra --> Frontend: Transaction Confirmed
+Frontend -> Firestore: Update Item Status\n(mark as sold)
+Firestore --> Frontend: Status Updated
+Firestore ->> NodeBackend: onSnapshot Triggers for Delete
+NodeBackend -> Elasticsearch: Remove/Update Item Index
+Elasticsearch --> NodeBackend: Index Updated
+
+== Review & Delivery Flow ==
+User -> Frontend: Mark Item as Delivered
+Frontend -> Firestore: Update Delivery Status
+Firestore --> Frontend: Status Updated
+
+User -> Frontend: Submit Review\n(rating, comment)
+Frontend -> Ethereum: Store Review Data
+Ethereum --> Frontend: Review Stored
+Frontend -> Firestore: Update Review Records
+Firestore --> Frontend: Review Completed
+Firestore ->> NodeBackend: onSnapshot Listener Triggers
+NodeBackend -> Elasticsearch: Index Updated Review Data
+Elasticsearch --> NodeBackend: Review Indexed
+
+== Item Deletion/Unsold Items ==
+User -> Frontend: Delete Unsold Item
+Frontend -> Firestore: Mark Item as Deleted
+Firestore --> Frontend: Deletion Marked
+Firestore ->> NodeBackend: onSnapshot Triggers
+NodeBackend -> Elasticsearch: Delete Item from Index
+Elasticsearch --> NodeBackend: Item Removed
+
+@enduml

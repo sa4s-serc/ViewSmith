@@ -1,0 +1,96 @@
+@startuml RecurrentNeuralNetworkLanguageModeling
+!theme plain
+
+participant User as "User"
+participant Notebook as "Jupyter Notebook\n(Controller)"
+participant DatasetReader as "scripts/reader.py\n(Data Module)"
+participant KerasAPI as "TensorFlow Keras\nAPI"
+participant Model as "LSTM Model\n(Sequential API)"
+participant TrainingEngine as "Training Loop\n(Engine)"
+participant Evaluator as "Evaluation Module"
+
+User ->> Notebook: Execute notebook cell
+activate Notebook
+
+Notebook ->> DatasetReader: Load Penn Treebank dataset
+activate DatasetReader
+DatasetReader ->> DatasetReader: Parse dataset files
+DatasetReader ->> DatasetReader: Create data batches
+DatasetReader -->> Notebook: Return training/test batches
+deactivate DatasetReader
+
+Notebook ->> KerasAPI: Create Sequential model
+activate KerasAPI
+
+KerasAPI ->> Model: Add Embedding layer
+activate Model
+Model ->> Model: Initialize word vectors
+Model -->> KerasAPI: Embedding configured
+deactivate Model
+
+KerasAPI ->> Model: Stack LSTM layer(s)
+activate Model
+Model ->> Model: Initialize LSTM units
+Model -->> KerasAPI: LSTM layers stacked
+deactivate Model
+
+KerasAPI ->> Model: Add Dense output layer
+activate Model
+Model ->> Model: Configure softmax activation
+Model -->> KerasAPI: Output layer added
+deactivate Model
+
+KerasAPI -->> Notebook: Sequential model created
+deactivate KerasAPI
+
+Notebook ->> KerasAPI: Compile model
+activate KerasAPI
+KerasAPI -->> Notebook: Model compiled with optimizer
+deactivate KerasAPI
+
+Notebook ->> TrainingEngine: Initiate training process
+activate TrainingEngine
+
+loop For each epoch
+  loop For each batch
+    TrainingEngine ->> Model: Forward pass
+    activate Model
+    Model ->> Model: Embedding lookup
+    Model ->> Model: LSTM forward computation
+    Model ->> Model: Dense prediction layer
+    Model -->> TrainingEngine: Output logits
+    deactivate Model
+    
+    TrainingEngine ->> TrainingEngine: Compute loss
+    
+    TrainingEngine ->> Model: Backward pass
+    activate Model
+    Model ->> Model: Backpropagation through time
+    Model ->> Model: Compute gradients
+    Model -->> TrainingEngine: Gradient values
+    deactivate Model
+    
+    TrainingEngine ->> TrainingEngine: Update model weights
+  end
+end
+
+TrainingEngine -->> Notebook: Training completed
+deactivate TrainingEngine
+
+Notebook ->> Evaluator: Evaluate on test set
+activate Evaluator
+
+Evaluator ->> Model: Forward pass on test data
+activate Model
+Model -->> Evaluator: Predictions
+deactivate Model
+
+Evaluator ->> Evaluator: Compute perplexity metric
+Evaluator -->> Notebook: Perplexity scores
+deactivate Evaluator
+
+Notebook ->> Notebook: Generate metrics and visualizations
+Notebook -->> User: Display results and performance charts
+deactivate Notebook
+
+@enduml

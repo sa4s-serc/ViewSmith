@@ -1,0 +1,53 @@
+@startuml
+
+title TweetDeck Clone - Component Diagram (Data Flow Architecture)
+
+' External Systems
+component "Twitter API" as Twitter
+
+' Frontend Layer
+component "React Frontend\n(Infinite Scroll)" as Frontend
+
+' API Gateway & Authentication Layer
+component "API Gateway\n(Spring Cloud Gateway)" as APIGateway
+component "AuthFront\n(BFF)" as AuthFront
+component "AuthServer\n(JWT, Security)" as AuthServer
+
+' Data Storage Layer
+component "Redis\n(Cache/Tokens)" as Redis
+component "Cassandra\n(NoSQL DB)" as Cassandra
+
+' Data Processing Pipeline
+component "Data Pipeline\n(Kafka)" as DataPipeline
+component "Data Processing\n(Spark)" as DataProcessing
+
+' Microservices
+component "Data Sending\n(WebSocket)" as DataSending
+component "User Activity\n(Follow/Unfollow)" as UserActivity
+
+' Real-time Data Ingestion Flow
+Twitter --> DataPipeline : Stream Twitter Data
+DataPipeline --> DataProcessing : Buffer & Queue
+DataProcessing --> Cassandra : Write Processed Data
+
+' User Request & Authentication Flow
+Frontend --> APIGateway : HTTP Requests
+APIGateway --> AuthFront : Route Auth Requests
+AuthFront --> AuthServer : Forward Auth
+AuthServer --> Redis : Store/Verify Refresh Tokens
+APIGateway --> Redis : Validate JWT
+
+' Service Routing & Data Access
+APIGateway --> UserActivity : Route Activity Requests
+APIGateway --> DataSending : Route Data Requests
+APIGateway --> Cassandra : Query Data
+
+' User Activity Service
+UserActivity --> Cassandra : Read/Write Activity Data
+
+' Data Sending Service (Real-time Push)
+DataSending --> Cassandra : Query Data for Push
+DataSending --> Redis : Socket Token Management
+DataSending --> Frontend : Push Real-time Data (WebSocket)
+
+@enduml

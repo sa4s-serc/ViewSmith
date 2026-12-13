@@ -1,0 +1,147 @@
+{
+ "nodes": [
+  "User/Workshop Participant",
+  "kubectl CLI",
+  "Kubernetes API Server",
+  "Scheduler",
+  "Controller Manager",
+  "Kubelet (Worker Node)",
+  "Storage Provisioner (IBM Cloud)",
+  "IBM Cloud Block Storage",
+  "IBM Cloud Object Storage",
+  "Container Runtime"
+ ],
+ "entity_nodes": [
+  "User/Workshop Participant",
+  "kubectl CLI",
+  "Kubernetes API Server",
+  "Scheduler",
+  "Controller Manager",
+  "Kubelet (Worker Node)",
+  "Storage Provisioner (IBM Cloud)",
+  "IBM Cloud Block Storage",
+  "IBM Cloud Object Storage",
+  "Container Runtime"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Container Runtime",
+   "Kubelet (Worker Node)"
+  ],
+  [
+   "Controller Manager",
+   "Controller Manager"
+  ],
+  [
+   "Controller Manager",
+   "IBM Cloud Object Storage"
+  ],
+  [
+   "Controller Manager",
+   "Kubernetes API Server"
+  ],
+  [
+   "Controller Manager",
+   "Storage Provisioner (IBM Cloud)"
+  ],
+  [
+   "Controller Manager",
+   "User/Workshop Participant"
+  ],
+  [
+   "IBM Cloud Block Storage",
+   "Storage Provisioner (IBM Cloud)"
+  ],
+  [
+   "IBM Cloud Object Storage",
+   "Controller Manager"
+  ],
+  [
+   "IBM Cloud Object Storage",
+   "Kubelet (Worker Node)"
+  ],
+  [
+   "Kubelet (Worker Node)",
+   "Container Runtime"
+  ],
+  [
+   "Kubelet (Worker Node)",
+   "IBM Cloud Object Storage"
+  ],
+  [
+   "Kubelet (Worker Node)",
+   "Kubelet (Worker Node)"
+  ],
+  [
+   "Kubelet (Worker Node)",
+   "Kubernetes API Server"
+  ],
+  [
+   "Kubelet (Worker Node)",
+   "Storage Provisioner (IBM Cloud)"
+  ],
+  [
+   "Kubernetes API Server",
+   "Controller Manager"
+  ],
+  [
+   "Kubernetes API Server",
+   "Kubelet (Worker Node)"
+  ],
+  [
+   "Kubernetes API Server",
+   "Scheduler"
+  ],
+  [
+   "Kubernetes API Server",
+   "Storage Provisioner (IBM Cloud)"
+  ],
+  [
+   "Scheduler",
+   "Kubernetes API Server"
+  ],
+  [
+   "Scheduler",
+   "Scheduler"
+  ],
+  [
+   "Storage Provisioner (IBM Cloud)",
+   "Controller Manager"
+  ],
+  [
+   "Storage Provisioner (IBM Cloud)",
+   "IBM Cloud Block Storage"
+  ],
+  [
+   "Storage Provisioner (IBM Cloud)",
+   "Kubelet (Worker Node)"
+  ],
+  [
+   "Storage Provisioner (IBM Cloud)",
+   "Kubernetes API Server"
+  ],
+  [
+   "User/Workshop Participant",
+   "kubectl CLI"
+  ],
+  [
+   "kubectl CLI",
+   "Kubernetes API Server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User/Workshop Participant": "User/Workshop Participant",
+  "kubectl CLI": "kubectl CLI",
+  "Kubernetes API Server": "Kubernetes API Server",
+  "Scheduler": "Scheduler",
+  "Controller Manager": "Controller Manager",
+  "Kubelet (Worker Node)": "Kubelet (Worker Node)",
+  "Storage Provisioner (IBM Cloud)": "Storage Provisioner (IBM Cloud)",
+  "IBM Cloud Block Storage": "IBM Cloud Block Storage",
+  "IBM Cloud Object Storage": "IBM Cloud Object Storage",
+  "Container Runtime": "Container Runtime"
+ },
+ "notes": []
+}

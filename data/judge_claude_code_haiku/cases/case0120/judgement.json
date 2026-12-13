@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Meets Expectations",
+    "justification": "A clean sequence diagram with few, clearly named lifelines (User, Healthcare Bot, Azure Functions, Azure SQL DB, SendGrid, QR Generator), explicit API call labels and a clear alt fragment for the clearance decision."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Captures Healthcare Bot, Azure Functions, Azure SQL Database and email notifications. It is missing the channels (Website, Teams, Twilio, others), Azure API for FHIR, Power BI visualisation, the Back to Work template grouping, and the automated-notification triggers. It adds SendGrid and a QR Generator, which are not in the ground truth."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Notation is uniform, and the Bot -> Azure Functions -> SQL path matches the ground truth. However, it is a behavioural sequence rather than the ground truth's Channel / Store & Persist / Visualize architecture, so it is only partially aligned structurally."
+  }
+}

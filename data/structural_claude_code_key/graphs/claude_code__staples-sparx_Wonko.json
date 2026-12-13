@@ -1,0 +1,133 @@
+{
+ "nodes": [
+  "SparX Service (Krikkit/Eccentrica)",
+  "wonko-client",
+  "Kafka",
+  "wonko/core",
+  "wonko/kafka/consume",
+  "wonko/kafka/produce",
+  "wonko/alert",
+  "wonko/export/prometheus/create",
+  "wonko/export/prometheus/register",
+  "wonko/web_server",
+  "Prometheus",
+  "PagerDuty API"
+ ],
+ "entity_nodes": [
+  "SparX Service (Krikkit/Eccentrica)",
+  "wonko-client",
+  "Kafka",
+  "wonko/core",
+  "wonko/kafka/consume",
+  "wonko/kafka/produce",
+  "wonko/alert",
+  "wonko/export/prometheus/create",
+  "wonko/export/prometheus/register",
+  "wonko/web_server",
+  "Prometheus",
+  "PagerDuty API"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Kafka",
+   "wonko/kafka/consume"
+  ],
+  [
+   "PagerDuty API",
+   "wonko/alert"
+  ],
+  [
+   "Prometheus",
+   "wonko/web_server"
+  ],
+  [
+   "SparX Service (Krikkit/Eccentrica)",
+   "wonko-client"
+  ],
+  [
+   "wonko-client",
+   "Kafka"
+  ],
+  [
+   "wonko/alert",
+   "PagerDuty API"
+  ],
+  [
+   "wonko/alert",
+   "wonko/alert"
+  ],
+  [
+   "wonko/alert",
+   "wonko/kafka/produce"
+  ],
+  [
+   "wonko/core",
+   "wonko/core"
+  ],
+  [
+   "wonko/core",
+   "wonko/kafka/consume"
+  ],
+  [
+   "wonko/core",
+   "wonko/web_server"
+  ],
+  [
+   "wonko/export/prometheus/create",
+   "wonko/export/prometheus/register"
+  ],
+  [
+   "wonko/export/prometheus/register",
+   "wonko/export/prometheus/register"
+  ],
+  [
+   "wonko/export/prometheus/register",
+   "wonko/web_server"
+  ],
+  [
+   "wonko/kafka/consume",
+   "wonko/alert"
+  ],
+  [
+   "wonko/kafka/consume",
+   "wonko/export/prometheus/create"
+  ],
+  [
+   "wonko/kafka/consume",
+   "wonko/kafka/consume"
+  ],
+  [
+   "wonko/kafka/produce",
+   "Kafka"
+  ],
+  [
+   "wonko/web_server",
+   "Prometheus"
+  ],
+  [
+   "wonko/web_server",
+   "wonko/export/prometheus/register"
+  ],
+  [
+   "wonko/web_server",
+   "wonko/web_server"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "SparX Service (Krikkit/Eccentrica)": "SparX Service (Krikkit/Eccentrica)",
+  "wonko-client": "wonko-client",
+  "Kafka": "Kafka",
+  "wonko/core": "wonko/core",
+  "wonko/kafka/consume": "wonko/kafka/consume",
+  "wonko/kafka/produce": "wonko/kafka/produce",
+  "wonko/alert": "wonko/alert",
+  "wonko/export/prometheus/create": "wonko/export/prometheus/create",
+  "wonko/export/prometheus/register": "wonko/export/prometheus/register",
+  "wonko/web_server": "wonko/web_server",
+  "Prometheus": "Prometheus",
+  "PagerDuty API": "PagerDuty API"
+ },
+ "notes": []
+}

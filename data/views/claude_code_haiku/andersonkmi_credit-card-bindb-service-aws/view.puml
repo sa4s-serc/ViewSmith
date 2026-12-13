@@ -1,0 +1,60 @@
+@startuml BINDatabaseService_ControlFlow
+title Credit Card BIN Data Service - Control Flow (Sakura MK I)
+
+participant "External Client" as Client
+participant "API Gateway" as APIGW
+participant "Lambda Ingestion\n(CSV Processor)" as LambdaIngest
+participant "S3\n(CSV Storage)" as S3
+participant "SQS\n(Message Queue)" as SQS
+participant "Lambda Processor\n(BIN Transformer)" as LambdaProcess
+participant "DynamoDB\n(BIN Data Store)" as DynamoDB
+
+Client -> APIGW: 1. Request BIN Data Processing\n(CSV File Reference)
+activate APIGW
+
+APIGW -> LambdaIngest: 2. Invoke Ingestion Lambda
+activate LambdaIngest
+
+LambdaIngest -> S3: 3. Read CSV File
+activate S3
+S3 --> LambdaIngest: 4. Return CSV Data
+deactivate S3
+
+LambdaIngest -> LambdaIngest: 5. Parse & Split CSV\ninto BIN Records
+
+LambdaIngest -> SQS: 6. Send BIN Data Messages
+activate SQS
+SQS --> LambdaIngest: 7. Acknowledged
+deactivate SQS
+
+LambdaIngest --> APIGW: 8. Return Processing Status
+deactivate LambdaIngest
+
+APIGW --> Client: 9. Return Success Response
+deactivate APIGW
+
+par Asynchronous Processing
+SQS -> LambdaProcess: 10. Trigger Processor Lambda\n(Event: Message Batch)
+activate LambdaProcess
+
+LambdaProcess -> SQS: 11. Receive Message Batch
+activate SQS
+SQS --> LambdaProcess: 12. Return Messages
+deactivate SQS
+
+LambdaProcess -> LambdaProcess: 13. Transform BIN Data\nfor Storage
+
+LambdaProcess -> DynamoDB: 14. Put/Update BIN Records
+activate DynamoDB
+DynamoDB --> LambdaProcess: 15. Success Response
+deactivate DynamoDB
+
+LambdaProcess -> SQS: 16. Delete Message\n(Acknowledge Processing)
+activate SQS
+SQS --> LambdaProcess: 17. Message Deleted
+deactivate SQS
+
+deactivate LambdaProcess
+end
+
+@enduml

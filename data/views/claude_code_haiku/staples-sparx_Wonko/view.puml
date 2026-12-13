@@ -1,0 +1,47 @@
+@startuml
+participant Services as "SparX\nServices\n(Krikkit,\nEccentrica)"
+participant Kafka as "Kafka\nBroker"
+participant WonkoCore as "Wonko\nCore"
+participant MetricsEngine as "Prometheus\nMetrics\nEngine"
+participant WebServer as "Wonko\nWeb Server"
+participant PagerDuty as "PagerDuty"
+participant Prometheus as "Prometheus\nMonitoring"
+
+Services -> Kafka: 1: publish event/metric\nvia wonko-client API
+activate Kafka
+Kafka -> WonkoCore: 2: consume event\n(clj-kafka consumer)
+deactivate Kafka
+
+activate WonkoCore
+WonkoCore -> WonkoCore: 3a: parse event
+WonkoCore -> WonkoCore: 3b: evaluate against\nalert criteria
+WonkoCore -> MetricsEngine: 4: create/update\nPrometheus metric\n(io.prometheus.client)
+activate MetricsEngine
+MetricsEngine -> MetricsEngine: 5: register metric\nwith Prometheus
+deactivate MetricsEngine
+
+alt Alert Criteria Met
+  WonkoCore -> WonkoCore: 6a: prepare alert\nnotification
+  WonkoCore -> PagerDuty: 6b: POST alert\n(clj-http.client)
+  activate PagerDuty
+  PagerDuty -> PagerDuty: 7: process alert
+  deactivate PagerDuty
+else Alert Criteria Not Met
+  WonkoCore -> WonkoCore: 8: log event
+end
+
+deactivate WonkoCore
+
+Prometheus -> WebServer: 9: HTTP GET /metrics\n(scrape metrics)
+activate WebServer
+WebServer -> MetricsEngine: 10: retrieve registered\nmetrics
+activate MetricsEngine
+MetricsEngine -> WebServer: 11: return metrics data
+deactivate MetricsEngine
+WebServer -> Prometheus: 12: HTTP 200\nPrometheus text format\n(io.prometheus.client.exporter.\nTextFormat)
+deactivate WebServer
+activate Prometheus
+Prometheus -> Prometheus: 13: ingest & store metrics
+deactivate Prometheus
+
+@enduml

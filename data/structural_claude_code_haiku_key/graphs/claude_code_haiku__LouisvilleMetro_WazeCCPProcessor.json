@@ -1,0 +1,191 @@
+{
+ "nodes": [
+  "CloudWatch Scheduler",
+  "Waze CCP Data Feed",
+  "waze-data-download Lambda",
+  "S3 Data Lake",
+  "SNS Notification",
+  "waze-data-process Lambda",
+  "SQS Queue",
+  "Alert Processing Lambda",
+  "Jams Processing Lambda",
+  "Irregularities Processing Lambda",
+  "Aurora PostgreSQL DB",
+  "API Gateway",
+  "waze-data-api Lambda",
+  "Client"
+ ],
+ "entity_nodes": [
+  "CloudWatch Scheduler",
+  "Waze CCP Data Feed",
+  "waze-data-download Lambda",
+  "S3 Data Lake",
+  "SNS Notification",
+  "waze-data-process Lambda",
+  "SQS Queue",
+  "Alert Processing Lambda",
+  "Jams Processing Lambda",
+  "Irregularities Processing Lambda",
+  "Aurora PostgreSQL DB",
+  "API Gateway",
+  "waze-data-api Lambda",
+  "Client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "Client"
+  ],
+  [
+   "API Gateway",
+   "waze-data-api Lambda"
+  ],
+  [
+   "Alert Processing Lambda",
+   "Aurora PostgreSQL DB"
+  ],
+  [
+   "Alert Processing Lambda",
+   "S3 Data Lake"
+  ],
+  [
+   "Alert Processing Lambda",
+   "SNS Notification"
+  ],
+  [
+   "Aurora PostgreSQL DB",
+   "Alert Processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL DB",
+   "Irregularities Processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL DB",
+   "Jams Processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL DB",
+   "waze-data-api Lambda"
+  ],
+  [
+   "Client",
+   "API Gateway"
+  ],
+  [
+   "CloudWatch Scheduler",
+   "waze-data-download Lambda"
+  ],
+  [
+   "Irregularities Processing Lambda",
+   "Aurora PostgreSQL DB"
+  ],
+  [
+   "Irregularities Processing Lambda",
+   "S3 Data Lake"
+  ],
+  [
+   "Irregularities Processing Lambda",
+   "SNS Notification"
+  ],
+  [
+   "Jams Processing Lambda",
+   "Aurora PostgreSQL DB"
+  ],
+  [
+   "Jams Processing Lambda",
+   "S3 Data Lake"
+  ],
+  [
+   "Jams Processing Lambda",
+   "SNS Notification"
+  ],
+  [
+   "S3 Data Lake",
+   "Alert Processing Lambda"
+  ],
+  [
+   "S3 Data Lake",
+   "Irregularities Processing Lambda"
+  ],
+  [
+   "S3 Data Lake",
+   "Jams Processing Lambda"
+  ],
+  [
+   "S3 Data Lake",
+   "waze-data-download Lambda"
+  ],
+  [
+   "S3 Data Lake",
+   "waze-data-process Lambda"
+  ],
+  [
+   "SNS Notification",
+   "waze-data-download Lambda"
+  ],
+  [
+   "SQS Queue",
+   "Alert Processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "Irregularities Processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "Jams Processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-process Lambda"
+  ],
+  [
+   "Waze CCP Data Feed",
+   "waze-data-download Lambda"
+  ],
+  [
+   "waze-data-api Lambda",
+   "API Gateway"
+  ],
+  [
+   "waze-data-api Lambda",
+   "Aurora PostgreSQL DB"
+  ],
+  [
+   "waze-data-download Lambda",
+   "S3 Data Lake"
+  ],
+  [
+   "waze-data-download Lambda",
+   "SNS Notification"
+  ],
+  [
+   "waze-data-download Lambda",
+   "Waze CCP Data Feed"
+  ],
+  [
+   "waze-data-process Lambda",
+   "SQS Queue"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "CloudWatch Scheduler": "CloudWatch Scheduler",
+  "Waze CCP Data Feed": "Waze CCP Data Feed",
+  "waze-data-download Lambda": "waze-data-download Lambda",
+  "S3 Data Lake": "S3 Data Lake",
+  "SNS Notification": "SNS Notification",
+  "waze-data-process Lambda": "waze-data-process Lambda",
+  "SQS Queue": "SQS Queue",
+  "Alert Processing Lambda": "Alert Processing Lambda",
+  "Jams Processing Lambda": "Jams Processing Lambda",
+  "Irregularities Processing Lambda": "Irregularities Processing Lambda",
+  "Aurora PostgreSQL DB": "Aurora PostgreSQL DB",
+  "API Gateway": "API Gateway",
+  "waze-data-api Lambda": "waze-data-api Lambda",
+  "Client": "Client"
+ },
+ "notes": []
+}

@@ -1,0 +1,34 @@
+{
+ "view_context": "Repository Name: marmarek/qubes-app-u2f; Concern: security; Behavior: static; Granularity: medium; Components Nature: sub-systems, clients, data; Connectors Nature: communication; Architecture Scope: entire; Architectural Styles: client-server; Nested Components?: y",
+ "reference_entities": {
+  "r1": "sys-usb::CTAP HID token (CTAP authenticator)",
+  "r2": "sys-usb::CTAP HID token (CTAP authenticator) #2",
+  "r3": "sys-usb::backend",
+  "r4": "work::frontend (HID emulation)",
+  "r5": "work::Browser (CTAP client)",
+  "r6": "personal::frontend (HID emulation)",
+  "r7": "personal::Browser (CTAP client)",
+  "r8": "qrexec policy enforcement in dom0"
+ },
+ "generated_entities": {
+  "p1": "Browser VM (Untrusted)::CTAP Client",
+  "p2": "Browser VM (Untrusted)::Web Browser",
+  "p3": "Browser VM (Untrusted)::qubesctap.client::CTAP1/U2F Handler",
+  "p4": "Browser VM (Untrusted)::qubesctap.client::CTAP2 Handler",
+  "p5": "Browser VM (Untrusted)::qubesctap.client::HID Emulator\\n(CTAPHIDDevice)",
+  "p6": "Configuration & Security Policy::/etc/qubes/ctap-version",
+  "p7": "Configuration & Security Policy::/etc/qubes/qubes-rpc-policy",
+  "p8": "Configuration & Security Policy::/usr/local/etc/qubes",
+  "p9": "Physical Hardware::CTAP HID Token\\n(USB Security Key)",
+  "p10": "Qrexec Secure Communication Layer::Policy Enforcement",
+  "p11": "Qrexec Secure Communication Layer::Qrexec Transport",
+  "p12": "Qrexec Secure Communication Layer::qubes.CTAP",
+  "p13": "Qrexec Secure Communication Layer::qubes.CTAP2",
+  "p14": "System Services::systemd daemon",
+  "p15": "System Services::udev rules\\n(60-qctap-hidraw)",
+  "p16": "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP Protocol Parser",
+  "p17": "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP1 Request Handler",
+  "p18": "sys-usb VM (Hardware Access)::qubesctap.sys_usb::CTAP2 Request Handler",
+  "p19": "sys-usb VM (Hardware Access)::qubesctap.sys_usb::USB HID Driver"
+ }
+}

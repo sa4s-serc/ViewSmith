@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  "Builder::Builder",
+  "Builder::BuilderWithMetrics",
+  "Builder::MakepkgBuilder",
+  "Furnace::Build Queue",
+  "Furnace::Build Scheduler",
+  "Furnace::Package Manager",
+  "Furnace::gRPC Service",
+  "AUR",
+  "Object Storage",
+  "Prometheus",
+  "gRPC Client",
+  "HTTP Server::Health Checks",
+  "HTTP Server::Metrics Endpoint",
+  "HTTP Server::pprof",
+  "Builder",
+  "Furnace",
+  "HTTP Server"
+ ],
+ "entity_nodes": [
+  "Builder::Builder",
+  "Builder::BuilderWithMetrics",
+  "Builder::MakepkgBuilder",
+  "Furnace::Build Queue",
+  "Furnace::Build Scheduler",
+  "Furnace::Package Manager",
+  "Furnace::gRPC Service",
+  "AUR",
+  "Object Storage",
+  "Prometheus",
+  "gRPC Client",
+  "HTTP Server::Health Checks",
+  "HTTP Server::Metrics Endpoint",
+  "HTTP Server::pprof"
+ ],
+ "grouping_nodes": [
+  "Builder",
+  "Furnace",
+  "HTTP Server"
+ ],
+ "edges": [
+  [
+   "Builder::BuilderWithMetrics",
+   "Builder::Builder"
+  ],
+  [
+   "Builder::BuilderWithMetrics",
+   "HTTP Server::Metrics Endpoint"
+  ],
+  [
+   "Builder::MakepkgBuilder",
+   "AUR"
+  ],
+  [
+   "Builder::MakepkgBuilder",
+   "Builder::Builder"
+  ],
+  [
+   "Builder::MakepkgBuilder",
+   "Object Storage"
+  ],
+  [
+   "Furnace::Build Queue",
+   "Furnace::Build Scheduler"
+  ],
+  [
+   "Furnace::Build Scheduler",
+   "Builder::Builder"
+  ],
+  [
+   "Furnace::gRPC Service",
+   "Furnace::Build Queue"
+  ],
+  [
+   "Furnace::gRPC Service",
+   "Furnace::Package Manager"
+  ],
+  [
+   "HTTP Server::Metrics Endpoint",
+   "Prometheus"
+  ],
+  [
+   "gRPC Client",
+   "Furnace::gRPC Service"
+  ],
+  [
+   "gRPC Client",
+   "HTTP Server::Health Checks"
+  ],
+  [
+   "gRPC Client",
+   "HTTP Server::Metrics Endpoint"
+  ],
+  [
+   "gRPC Client",
+   "HTTP Server::pprof"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Builder::Builder": "Builder",
+  "Builder::BuilderWithMetrics": "BuilderWithMetrics",
+  "Builder::MakepkgBuilder": "MakepkgBuilder",
+  "Furnace::Build Queue": "Build Queue",
+  "Furnace::Build Scheduler": "Build Scheduler",
+  "Furnace::Package Manager": "Package Manager",
+  "Furnace::gRPC Service": "gRPC Service",
+  "AUR": "AUR",
+  "Object Storage": "Object Storage",
+  "Prometheus": "Prometheus",
+  "gRPC Client": "gRPC Client",
+  "HTTP Server::Health Checks": "Health Checks",
+  "HTTP Server::Metrics Endpoint": "Metrics Endpoint",
+  "HTTP Server::pprof": "pprof",
+  "Builder": "Builder",
+  "Furnace": "Furnace",
+  "HTTP Server": "HTTP Server"
+ },
+ "notes": []
+}

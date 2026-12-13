@@ -1,0 +1,127 @@
+{
+ "nodes": [
+  "User",
+  "depctl CLI",
+  "DeployServerCreator",
+  "EventStreamLogger",
+  "Configuration Manager",
+  "Git",
+  "Resource Modifier",
+  "kubectl",
+  "Kubernetes Cluster",
+  "Plugin (Bugsnag)"
+ ],
+ "entity_nodes": [
+  "User",
+  "depctl CLI",
+  "DeployServerCreator",
+  "EventStreamLogger",
+  "Configuration Manager",
+  "Git",
+  "Resource Modifier",
+  "kubectl",
+  "Kubernetes Cluster",
+  "Plugin (Bugsnag)"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Configuration Manager",
+   "Configuration Manager"
+  ],
+  [
+   "Configuration Manager",
+   "DeployServerCreator"
+  ],
+  [
+   "DeployServerCreator",
+   "Configuration Manager"
+  ],
+  [
+   "DeployServerCreator",
+   "EventStreamLogger"
+  ],
+  [
+   "DeployServerCreator",
+   "Git"
+  ],
+  [
+   "DeployServerCreator",
+   "Resource Modifier"
+  ],
+  [
+   "DeployServerCreator",
+   "depctl CLI"
+  ],
+  [
+   "DeployServerCreator",
+   "kubectl"
+  ],
+  [
+   "EventStreamLogger",
+   "DeployServerCreator"
+  ],
+  [
+   "EventStreamLogger",
+   "Plugin (Bugsnag)"
+  ],
+  [
+   "Git",
+   "DeployServerCreator"
+  ],
+  [
+   "Git",
+   "Git"
+  ],
+  [
+   "Kubernetes Cluster",
+   "kubectl"
+  ],
+  [
+   "Plugin (Bugsnag)",
+   "EventStreamLogger"
+  ],
+  [
+   "Resource Modifier",
+   "DeployServerCreator"
+  ],
+  [
+   "Resource Modifier",
+   "Resource Modifier"
+  ],
+  [
+   "User",
+   "depctl CLI"
+  ],
+  [
+   "depctl CLI",
+   "DeployServerCreator"
+  ],
+  [
+   "depctl CLI",
+   "User"
+  ],
+  [
+   "kubectl",
+   "DeployServerCreator"
+  ],
+  [
+   "kubectl",
+   "Kubernetes Cluster"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "depctl CLI": "depctl CLI",
+  "DeployServerCreator": "DeployServerCreator",
+  "EventStreamLogger": "EventStreamLogger",
+  "Configuration Manager": "Configuration Manager",
+  "Git": "Git",
+  "Resource Modifier": "Resource Modifier",
+  "kubectl": "kubectl",
+  "Kubernetes Cluster": "Kubernetes Cluster",
+  "Plugin (Bugsnag)": "Plugin (Bugsnag)"
+ },
+ "notes": []
+}

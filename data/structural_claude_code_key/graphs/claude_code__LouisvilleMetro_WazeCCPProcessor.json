@@ -1,0 +1,218 @@
+{
+ "nodes": [
+  "Waze CCP API",
+  "CloudWatch Events",
+  "waze-data-download Lambda",
+  "S3 Bucket (Data Lake)",
+  "SNS Topic",
+  "SQS Queue",
+  "waze-data-process Lambda",
+  "waze-data-alerts-processing Lambda",
+  "waze-data-jams-processing Lambda",
+  "waze-data-irregularities-processing Lambda",
+  "Aurora PostgreSQL Database",
+  "waze-db-initialize Lambda",
+  "API Gateway",
+  "waze-data-api Lambda",
+  "Client"
+ ],
+ "entity_nodes": [
+  "Waze CCP API",
+  "CloudWatch Events",
+  "waze-data-download Lambda",
+  "S3 Bucket (Data Lake)",
+  "SNS Topic",
+  "SQS Queue",
+  "waze-data-process Lambda",
+  "waze-data-alerts-processing Lambda",
+  "waze-data-jams-processing Lambda",
+  "waze-data-irregularities-processing Lambda",
+  "Aurora PostgreSQL Database",
+  "waze-db-initialize Lambda",
+  "API Gateway",
+  "waze-data-api Lambda",
+  "Client"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "API Gateway",
+   "API Gateway"
+  ],
+  [
+   "API Gateway",
+   "Client"
+  ],
+  [
+   "API Gateway",
+   "waze-data-api Lambda"
+  ],
+  [
+   "Aurora PostgreSQL Database",
+   "waze-data-alerts-processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL Database",
+   "waze-data-api Lambda"
+  ],
+  [
+   "Aurora PostgreSQL Database",
+   "waze-data-irregularities-processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL Database",
+   "waze-data-jams-processing Lambda"
+  ],
+  [
+   "Aurora PostgreSQL Database",
+   "waze-db-initialize Lambda"
+  ],
+  [
+   "Client",
+   "API Gateway"
+  ],
+  [
+   "CloudWatch Events",
+   "waze-data-download Lambda"
+  ],
+  [
+   "S3 Bucket (Data Lake)",
+   "waze-data-download Lambda"
+  ],
+  [
+   "S3 Bucket (Data Lake)",
+   "waze-data-process Lambda"
+  ],
+  [
+   "SNS Topic",
+   "waze-data-alerts-processing Lambda"
+  ],
+  [
+   "SNS Topic",
+   "waze-data-download Lambda"
+  ],
+  [
+   "SNS Topic",
+   "waze-data-irregularities-processing Lambda"
+  ],
+  [
+   "SNS Topic",
+   "waze-data-jams-processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-alerts-processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-irregularities-processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-jams-processing Lambda"
+  ],
+  [
+   "SQS Queue",
+   "waze-data-process Lambda"
+  ],
+  [
+   "Waze CCP API",
+   "waze-data-download Lambda"
+  ],
+  [
+   "waze-data-alerts-processing Lambda",
+   "Aurora PostgreSQL Database"
+  ],
+  [
+   "waze-data-alerts-processing Lambda",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-alerts-processing Lambda",
+   "waze-data-alerts-processing Lambda"
+  ],
+  [
+   "waze-data-api Lambda",
+   "API Gateway"
+  ],
+  [
+   "waze-data-api Lambda",
+   "Aurora PostgreSQL Database"
+  ],
+  [
+   "waze-data-api Lambda",
+   "waze-data-api Lambda"
+  ],
+  [
+   "waze-data-download Lambda",
+   "S3 Bucket (Data Lake)"
+  ],
+  [
+   "waze-data-download Lambda",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-download Lambda",
+   "Waze CCP API"
+  ],
+  [
+   "waze-data-irregularities-processing Lambda",
+   "Aurora PostgreSQL Database"
+  ],
+  [
+   "waze-data-irregularities-processing Lambda",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-irregularities-processing Lambda",
+   "waze-data-irregularities-processing Lambda"
+  ],
+  [
+   "waze-data-jams-processing Lambda",
+   "Aurora PostgreSQL Database"
+  ],
+  [
+   "waze-data-jams-processing Lambda",
+   "SNS Topic"
+  ],
+  [
+   "waze-data-jams-processing Lambda",
+   "waze-data-jams-processing Lambda"
+  ],
+  [
+   "waze-data-process Lambda",
+   "S3 Bucket (Data Lake)"
+  ],
+  [
+   "waze-data-process Lambda",
+   "SQS Queue"
+  ],
+  [
+   "waze-data-process Lambda",
+   "waze-data-process Lambda"
+  ],
+  [
+   "waze-db-initialize Lambda",
+   "Aurora PostgreSQL Database"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Waze CCP API": "Waze CCP API",
+  "CloudWatch Events": "CloudWatch Events",
+  "waze-data-download Lambda": "waze-data-download Lambda",
+  "S3 Bucket (Data Lake)": "S3 Bucket (Data Lake)",
+  "SNS Topic": "SNS Topic",
+  "SQS Queue": "SQS Queue",
+  "waze-data-process Lambda": "waze-data-process Lambda",
+  "waze-data-alerts-processing Lambda": "waze-data-alerts-processing Lambda",
+  "waze-data-jams-processing Lambda": "waze-data-jams-processing Lambda",
+  "waze-data-irregularities-processing Lambda": "waze-data-irregularities-processing Lambda",
+  "Aurora PostgreSQL Database": "Aurora PostgreSQL Database",
+  "waze-db-initialize Lambda": "waze-db-initialize Lambda",
+  "API Gateway": "API Gateway",
+  "waze-data-api Lambda": "waze-data-api Lambda",
+  "Client": "Client"
+ },
+ "notes": []
+}

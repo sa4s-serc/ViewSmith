@@ -1,0 +1,48 @@
+@startuml
+title Twitter Bounty dApp - Component Architecture
+
+package "Frontend Layer" {
+  component [HTML/CSS/Bootstrap UI] as UI
+  component [app.js] as AppJS
+  component [jQuery] as jQuery
+}
+
+package "Web3/Blockchain Integration Layer" {
+  component [web3.js Library] as Web3Lib
+  component [truffle-contract Library] as TruffleLib
+}
+
+package "Smart Contract Layer" {
+  component [TwitterBounty.sol] as TwitterBounty
+  component [TwitterOracle.sol] as TwitterOracle
+}
+
+package "Blockchain & Oracle Layer" {
+  component [Ethereum Blockchain] as Blockchain
+  component [Oracle Service (Provable)] as OracleService
+}
+
+package "Development & Testing" {
+  component [Truffle Framework] as TruffleFramework
+  component [Contract Tests] as Tests
+  component [TwitterBounty.json (ABI)] as ABI
+}
+
+UI --> AppJS
+AppJS --> jQuery
+AppJS --> Web3Lib : initializes Web3
+Web3Lib --> TruffleLib : used by
+TruffleLib --> TwitterBounty : deploys/calls
+TruffleLib --> TwitterOracle : deploys/calls
+AppJS --> ABI : references ABI
+TwitterBounty --> TwitterOracle : calls oraclizeTweet()
+TwitterOracle --> OracleService : sends requests
+TwitterOracle --> Blockchain : stores retrieved data
+TwitterBounty --> Blockchain : stores bounty state
+AppJS -.-> TwitterBounty : listens to events
+TruffleFramework --> TwitterBounty : manages deployment
+TruffleFramework --> TwitterOracle : manages deployment
+TruffleFramework --> Tests : runs tests
+Tests --> TwitterBounty : tests
+Tests --> TwitterOracle : tests
+@enduml

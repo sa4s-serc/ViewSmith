@@ -1,0 +1,115 @@
+@startuml CodisLabs_Codis_Deployment
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam component {
+  BackgroundColor<<client>> #E3F2FD
+  BackgroundColor<<proxy>> #FFF3E0
+  BackgroundColor<<data>> #F3E5F5
+  BackgroundColor<<monitor>> #E8F5E9
+  BackgroundColor<<storage>> #FCE4EC
+}
+
+package "Client Tier" #E3F2FD {
+  component [Client Applications] as Clients <<client>>
+  component [hiredis\nClient Library] as Hiredis <<client>>
+  component [Connection Pool] as ConnPool <<client>>
+}
+
+package "Proxy & Routing Tier (Codis)" #FFF3E0 {
+  component [Codis Proxy\nInstance] as CodisProxy <<proxy>>
+  component [Slot Router] as SlotRouter <<proxy>>
+  component [Load Balancer] as LoadBalancer <<proxy>>
+  component [Configuration\nManager] as ConfigMgr <<proxy>>
+}
+
+package "Data Tier (Redis Cluster)" #F3E5F5 {
+  package "Master Nodes" #F3E5F5 {
+    component [Redis Master 1\n(Slots 0-5460)] as Master1 <<data>>
+    component [Redis Master 2\n(Slots 5461-10922)] as Master2 <<data>>
+    component [Redis Master 3\n(Slots 10923-16383)] as Master3 <<data>>
+  }
+  
+  package "Replica Nodes" #F3E5F5 {
+    component [Redis Replica 1] as Replica1 <<data>>
+    component [Redis Replica 2] as Replica2 <<data>>
+    component [Redis Replica 3] as Replica3 <<data>>
+  }
+}
+
+package "Infrastructure Services" #E8F5E9 {
+  component [Redis Sentinel\nHA Manager] as Sentinel <<monitor>>
+  component [Event Loop (ae)\n& Command Processor] as EventLoop <<monitor>>
+  component [Monitoring &\nMetrics] as Monitoring <<monitor>>
+}
+
+package "Storage & Memory" #FCE4EC {
+  component [jemalloc\nMemory Allocator] as Jemalloc <<storage>>
+  component [RDB Snapshots] as RDB <<storage>>
+  component [AOF Log] as AOF <<storage>>
+  component [Persistent Storage\n(Disk)] as PersistentStorage <<storage>>
+}
+
+package "Extensibility" #E8F5E9 {
+  component [Lua Scripting\nEngine] as LuaEngine <<monitor>>
+}
+
+' Client to Proxy connections
+Clients --> Hiredis
+Hiredis --> ConnPool
+ConnPool --> CodisProxy
+
+' Proxy internal routing
+CodisProxy --> SlotRouter
+SlotRouter --> LoadBalancer
+CodisProxy --> ConfigMgr
+
+' Proxy to Redis Cluster routing
+LoadBalancer --> Master1
+LoadBalancer --> Master2
+LoadBalancer --> Master3
+
+' Master-Replica replication
+Master1 --> Replica1
+Master2 --> Replica2
+Master3 --> Replica3
+
+' Sentinel monitoring (dashed lines - monitoring relationship)
+Sentinel -.-> Master1
+Sentinel -.-> Master2
+Sentinel -.-> Master3
+Sentinel -.-> Replica1
+Sentinel -.-> Replica2
+Sentinel -.-> Replica3
+
+' Core infrastructure in Redis nodes
+Master1 --> EventLoop
+Master2 --> EventLoop
+Master3 --> EventLoop
+
+' Memory management
+Master1 --> Jemalloc
+Master2 --> Jemalloc
+Master3 --> Jemalloc
+
+' Persistence
+Master1 --> RDB
+Master1 --> AOF
+Master2 --> RDB
+Master2 --> AOF
+Master3 --> RDB
+Master3 --> AOF
+
+' Persistence to disk
+RDB --> PersistentStorage
+AOF --> PersistentStorage
+
+' Lua scripting support
+Master1 --> LuaEngine
+Master2 --> LuaEngine
+Master3 --> LuaEngine
+
+' Monitoring and metrics
+Sentinel --> Monitoring
+EventLoop --> Monitoring
+
+@enduml

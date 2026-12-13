@@ -1,0 +1,109 @@
+@startuml Azure_AzureStack_QuickStart_Templates
+
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #333333
+skinparam packageBackgroundColor #E8E8E8
+
+package "Deployment Orchestration" {
+  component "ARM Templates" as ARM
+  component "PowerShell\nAutomation" as PSAuto
+  component "Shell Script\nAutomation" as ShAuto
+  component "Parameter\nConfiguration" as ParamCfg
+  component "Config Files\n(YAML, XML)" as CfgFiles
+}
+
+package "Security & Secrets Management" {
+  component "Azure\nKey Vault" as KeyVault
+  component "NSG\nPolicies" as NSGPolicy
+  component "Certificate\nManagement" as CertMgmt
+}
+
+package "Network & Connectivity" {
+  component "Virtual\nNetworks" as VNet
+  component "Subnets &\nRouting" as Subnets
+  component "Load\nBalancers" as LB
+  component "VPN\nConnections" as VPN
+}
+
+package "Compute Resources" {
+  component "Virtual\nMachines" as VM
+  component "Storage\nResources" as Storage
+  component "VM\nExtensions" as VMExt
+}
+
+package "Application Platforms" {
+  component "Docker\nSwarm" as Docker
+  component "Service\nFabric" as ServiceFabric
+  component "Ethereum\nBlockchain" as Ethereum
+  component "Hadoop\nCluster" as Hadoop
+  component "Mesos +\nMarathon" as Mesos
+  component "RDS\nFarm" as RDS
+  component "Active\nDirectory" as AD
+  component "SQL Server\nHA" as SQLServer
+}
+
+package "Deployment Targets" {
+  component "Azure Stack\n(On-Premises)" as AzureStack
+  component "Public Azure\n(Cloud)" as AzureCloud
+}
+
+package "Quality Assurance" {
+  component "Performance\nTesting" as PerfTest
+  component "Validation\nScripts" as ValScripts
+}
+
+ARM --> ParamCfg : uses
+ARM --> PSAuto : executes
+ARM --> ShAuto : executes
+ParamCfg --> PSAuto : provides config
+ParamCfg --> ShAuto : provides config
+CfgFiles --> Docker : configures
+CfgFiles --> Hadoop : configures
+CfgFiles --> Ethereum : configures
+
+ARM --> KeyVault : stores in
+ARM --> NSGPolicy : applies
+ARM --> CertMgmt : manages
+PSAuto --> KeyVault : manages secrets
+ShAuto --> KeyVault : manages secrets
+NSGPolicy --> VNet : secures
+NSGPolicy --> Subnets : restricts access
+
+ARM --> VNet : deploys
+ARM --> Subnets : creates
+ARM --> LB : deploys
+ARM --> VPN : configures
+VNet --> Subnets : contains
+Subnets --> VM : hosts
+LB --> VM : distributes traffic
+VPN --> VNet : connects
+
+ARM --> VM : deploys
+ARM --> Storage : deploys
+VM --> VMExt : installs
+PSAuto --> VMExt : configures
+ShAuto --> VMExt : configures
+
+VM --> Docker : hosts
+VM --> ServiceFabric : hosts
+VM --> Ethereum : hosts
+VM --> Hadoop : hosts
+VM --> Mesos : hosts
+VM --> RDS : hosts
+VM --> AD : hosts
+VM --> SQLServer : hosts
+
+LB --> Docker : balances
+LB --> RDS : balances
+Storage --> VM : provides data
+
+ARM --> AzureStack : template for
+ARM --> AzureCloud : template for
+Ethereum --> VPN : uses for consortium
+
+ValScripts --> ARM : validates
+ValScripts --> AzureStack : tests on
+ValScripts --> AzureCloud : tests on
+PerfTest --> VM : measures performance
+
+@enduml

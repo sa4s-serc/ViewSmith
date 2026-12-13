@@ -1,0 +1,188 @@
+{
+ "nodes": [
+  "Core Infrastructure::DBCommonUtils",
+  "Core Infrastructure::DBObject",
+  "Core Infrastructure::DBTable",
+  "DBCompiler Layer::CSDatabase",
+  "DBCompiler Layer::DBBridge",
+  "DBCompiler Layer::ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer",
+  "DBCompiler Layer::Pile",
+  "DBEngine Layer::DBAllocator",
+  "DBEngine Layer::DBLock",
+  "DBEngine Layer::DBTransaction",
+  "DBEngine Layer::FileManager",
+  "DBEngine Layer::TableManager",
+  "DBInterface Layer::DBConnectionPool",
+  "DBInterface Layer::DBController",
+  "External Storage::Column Files\\n(RLE Compressed)",
+  "External Storage::Table Metadata",
+  "Core Infrastructure",
+  "DBCompiler Layer",
+  "DBEngine Layer",
+  "DBInterface Layer",
+  "External Storage"
+ ],
+ "entity_nodes": [
+  "Core Infrastructure::DBCommonUtils",
+  "Core Infrastructure::DBObject",
+  "Core Infrastructure::DBTable",
+  "DBCompiler Layer::CSDatabase",
+  "DBCompiler Layer::DBBridge",
+  "DBCompiler Layer::ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer",
+  "DBCompiler Layer::Pile",
+  "DBEngine Layer::DBAllocator",
+  "DBEngine Layer::DBLock",
+  "DBEngine Layer::DBTransaction",
+  "DBEngine Layer::FileManager",
+  "DBEngine Layer::TableManager",
+  "DBInterface Layer::DBConnectionPool",
+  "DBInterface Layer::DBController",
+  "External Storage::Column Files\\n(RLE Compressed)",
+  "External Storage::Table Metadata"
+ ],
+ "grouping_nodes": [
+  "Core Infrastructure",
+  "DBCompiler Layer",
+  "DBEngine Layer",
+  "DBInterface Layer",
+  "External Storage"
+ ],
+ "edges": [
+  [
+   "DBCompiler Layer::CSDatabase",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::DBTransaction"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::FileManager"
+  ],
+  [
+   "DBCompiler Layer::CSDatabase",
+   "DBEngine Layer::TableManager"
+  ],
+  [
+   "DBCompiler Layer::DBBridge",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBCompiler Layer::DBBridge",
+   "DBCompiler Layer::CSDatabase"
+  ],
+  [
+   "DBCompiler Layer::DBBridge",
+   "DBCompiler Layer::LexicalAnalyzer"
+  ],
+  [
+   "DBCompiler Layer::ISyntaxParser",
+   "Core Infrastructure::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::ISyntaxParser",
+   "DBCompiler Layer::Pile"
+  ],
+  [
+   "DBCompiler Layer::LexicalAnalyzer",
+   "Core Infrastructure::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::LexicalAnalyzer",
+   "DBCompiler Layer::ISyntaxParser"
+  ],
+  [
+   "DBCompiler Layer::Pile",
+   "Core Infrastructure::DBCommonUtils"
+  ],
+  [
+   "DBCompiler Layer::Pile",
+   "DBCompiler Layer::CSDatabase"
+  ],
+  [
+   "DBEngine Layer::DBAllocator",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBEngine Layer::DBTransaction",
+   "DBEngine Layer::DBLock"
+  ],
+  [
+   "DBEngine Layer::FileManager",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBEngine Layer::FileManager",
+   "DBEngine Layer::DBAllocator"
+  ],
+  [
+   "DBEngine Layer::FileManager",
+   "External Storage::Column Files\\n(RLE Compressed)"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "Core Infrastructure::DBTable"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "DBEngine Layer::DBAllocator"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "DBEngine Layer::DBLock"
+  ],
+  [
+   "DBEngine Layer::TableManager",
+   "External Storage::Table Metadata"
+  ],
+  [
+   "DBInterface Layer::DBConnectionPool",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBInterface Layer::DBConnectionPool",
+   "DBCompiler Layer::DBBridge"
+  ],
+  [
+   "DBInterface Layer::DBController",
+   "Core Infrastructure::DBObject"
+  ],
+  [
+   "DBInterface Layer::DBController",
+   "DBInterface Layer::DBConnectionPool"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Core Infrastructure::DBCommonUtils": "DBCommonUtils",
+  "Core Infrastructure::DBObject": "DBObject",
+  "Core Infrastructure::DBTable": "DBTable",
+  "DBCompiler Layer::CSDatabase": "CSDatabase",
+  "DBCompiler Layer::DBBridge": "DBBridge",
+  "DBCompiler Layer::ISyntaxParser": "ISyntaxParser",
+  "DBCompiler Layer::LexicalAnalyzer": "LexicalAnalyzer",
+  "DBCompiler Layer::Pile": "Pile",
+  "DBEngine Layer::DBAllocator": "DBAllocator",
+  "DBEngine Layer::DBLock": "DBLock",
+  "DBEngine Layer::DBTransaction": "DBTransaction",
+  "DBEngine Layer::FileManager": "FileManager",
+  "DBEngine Layer::TableManager": "TableManager",
+  "DBInterface Layer::DBConnectionPool": "DBConnectionPool",
+  "DBInterface Layer::DBController": "DBController",
+  "External Storage::Column Files\\n(RLE Compressed)": "Column Files\\n(RLE Compressed)",
+  "External Storage::Table Metadata": "Table Metadata",
+  "Core Infrastructure": "Core Infrastructure",
+  "DBCompiler Layer": "DBCompiler Layer",
+  "DBEngine Layer": "DBEngine Layer",
+  "DBInterface Layer": "DBInterface Layer",
+  "External Storage": "External Storage"
+ },
+ "notes": []
+}

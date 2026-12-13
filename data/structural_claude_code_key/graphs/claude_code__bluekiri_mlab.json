@@ -1,0 +1,351 @@
+{
+ "nodes": [
+  "Docker Containerization::Dashboard Dockerfile",
+  "Docker Containerization::Worker Dockerfile",
+  "Docker Containerization::docker-compose.yml",
+  "External Services::LDAP Server",
+  "External Services::Mail Server\\n(SMTP)",
+  "External Services",
+  "MongoDB",
+  "ZooKeeper",
+  "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)",
+  "MLAB Dashboard::AdminLTE Theme",
+  "MLAB Dashboard::Application Layer::Configuration\\n(config.py)",
+  "MLAB Dashboard::Application Layer::Deployment\\nOrchestration",
+  "MLAB Dashboard::Application Layer::Event Emitter",
+  "MLAB Dashboard::Application Layer::Logs Repository",
+  "MLAB Dashboard::Application Layer::MLModel Repository",
+  "MLAB Dashboard::Application Layer::Messages Repository",
+  "MLAB Dashboard::Application Layer::Model Creation\\nInteractor",
+  "MLAB Dashboard::Application Layer::User Messaging\\nInteractor",
+  "MLAB Dashboard::Application Layer::Worker Repository",
+  "MLAB Dashboard::Application Layer::Worker Status\\nInteractor",
+  "MLAB Dashboard::Flask Application\\n(app.py)",
+  "MLAB Dashboard::Flask-Admin Views",
+  "MLAB Dashboard::Flask-Security\\n(Auth & LDAP)",
+  "MLAB Dashboard::HTML Templates",
+  "MLAB Dashboard::JavaScript\\n(jQuery, Bootstrap)",
+  "MLAB Dashboard::publisherview.js",
+  "MongoDB::Logs",
+  "MongoDB::ML Models\\n(GridFS)",
+  "MongoDB::Messages",
+  "MongoDB::Metadata",
+  "Worker Service::Domain Layer::Model Entity",
+  "Worker Service::Domain Layer::UnpickleModelException",
+  "Worker Service::DummyModelController\\n(Model Execution)",
+  "Worker Service::Falcon Framework",
+  "Worker Service::MonitorController\\n(Health Checks)",
+  "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+  "Worker Service::Worker Application Layer::Gunicorn",
+  "Worker Service::Worker Application Layer::ModelChangeListener",
+  "Worker Service::Worker Application Layer::ModelRepository",
+  "Worker Service::Worker Application Layer::SendMail\\nInteractor",
+  "Worker Service::Worker Application Layer::Worker Configuration",
+  "Worker Service::Worker Application Layer::WorkerRepository",
+  "ZooKeeper::Model Configuration",
+  "ZooKeeper::Worker Registry",
+  "ZooKeeper::Worker Status",
+  "Docker Containerization",
+  "MLAB Dashboard",
+  "Worker Service",
+  "MLAB Dashboard::Application Layer",
+  "Worker Service::Domain Layer",
+  "Worker Service::Worker Application Layer"
+ ],
+ "entity_nodes": [
+  "Docker Containerization::Dashboard Dockerfile",
+  "Docker Containerization::Worker Dockerfile",
+  "Docker Containerization::docker-compose.yml",
+  "External Services::LDAP Server",
+  "External Services::Mail Server\\n(SMTP)",
+  "External Services",
+  "MongoDB",
+  "ZooKeeper",
+  "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)",
+  "MLAB Dashboard::AdminLTE Theme",
+  "MLAB Dashboard::Application Layer::Configuration\\n(config.py)",
+  "MLAB Dashboard::Application Layer::Deployment\\nOrchestration",
+  "MLAB Dashboard::Application Layer::Event Emitter",
+  "MLAB Dashboard::Application Layer::Logs Repository",
+  "MLAB Dashboard::Application Layer::MLModel Repository",
+  "MLAB Dashboard::Application Layer::Messages Repository",
+  "MLAB Dashboard::Application Layer::Model Creation\\nInteractor",
+  "MLAB Dashboard::Application Layer::User Messaging\\nInteractor",
+  "MLAB Dashboard::Application Layer::Worker Repository",
+  "MLAB Dashboard::Application Layer::Worker Status\\nInteractor",
+  "MLAB Dashboard::Flask Application\\n(app.py)",
+  "MLAB Dashboard::Flask-Admin Views",
+  "MLAB Dashboard::Flask-Security\\n(Auth & LDAP)",
+  "MLAB Dashboard::HTML Templates",
+  "MLAB Dashboard::JavaScript\\n(jQuery, Bootstrap)",
+  "MLAB Dashboard::publisherview.js",
+  "MongoDB::Logs",
+  "MongoDB::ML Models\\n(GridFS)",
+  "MongoDB::Messages",
+  "MongoDB::Metadata",
+  "Worker Service::Domain Layer::Model Entity",
+  "Worker Service::Domain Layer::UnpickleModelException",
+  "Worker Service::DummyModelController\\n(Model Execution)",
+  "Worker Service::Falcon Framework",
+  "Worker Service::MonitorController\\n(Health Checks)",
+  "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+  "Worker Service::Worker Application Layer::Gunicorn",
+  "Worker Service::Worker Application Layer::ModelChangeListener",
+  "Worker Service::Worker Application Layer::ModelRepository",
+  "Worker Service::Worker Application Layer::SendMail\\nInteractor",
+  "Worker Service::Worker Application Layer::Worker Configuration",
+  "Worker Service::Worker Application Layer::WorkerRepository",
+  "ZooKeeper::Model Configuration",
+  "ZooKeeper::Worker Registry",
+  "ZooKeeper::Worker Status"
+ ],
+ "grouping_nodes": [
+  "Docker Containerization",
+  "MLAB Dashboard",
+  "Worker Service",
+  "MLAB Dashboard::Application Layer",
+  "Worker Service::Domain Layer",
+  "Worker Service::Worker Application Layer"
+ ],
+ "edges": [
+  [
+   "Docker Containerization::Dashboard Dockerfile",
+   "MLAB Dashboard::Flask Application\\n(app.py)"
+  ],
+  [
+   "Docker Containerization::Worker Dockerfile",
+   "Worker Service::Falcon Framework"
+  ],
+  [
+   "Docker Containerization::docker-compose.yml",
+   "Docker Containerization::Dashboard Dockerfile"
+  ],
+  [
+   "Docker Containerization::docker-compose.yml",
+   "Docker Containerization::Worker Dockerfile"
+  ],
+  [
+   "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)",
+   "MLAB Dashboard::Application Layer::Deployment\\nOrchestration"
+  ],
+  [
+   "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)",
+   "MLAB Dashboard::Application Layer::Model Creation\\nInteractor"
+  ],
+  [
+   "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)",
+   "ZooKeeper"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Configuration\\n(config.py)",
+   "MLAB Dashboard::Flask Application\\n(app.py)"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Deployment\\nOrchestration",
+   "MLAB Dashboard::Application Layer::MLModel Repository"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Deployment\\nOrchestration",
+   "MLAB Dashboard::Application Layer::Worker Repository"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Deployment\\nOrchestration",
+   "ZooKeeper"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Event Emitter",
+   "MLAB Dashboard::Application Layer::Worker Repository"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Logs Repository",
+   "MongoDB"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::MLModel Repository",
+   "MongoDB"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Messages Repository",
+   "MongoDB"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Model Creation\\nInteractor",
+   "MLAB Dashboard::Application Layer::MLModel Repository"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::User Messaging\\nInteractor",
+   "MLAB Dashboard::Application Layer::Messages Repository"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Worker Repository",
+   "ZooKeeper"
+  ],
+  [
+   "MLAB Dashboard::Application Layer::Worker Status\\nInteractor",
+   "MLAB Dashboard::Application Layer::Worker Repository"
+  ],
+  [
+   "MLAB Dashboard::Flask Application\\n(app.py)",
+   "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)"
+  ],
+  [
+   "MLAB Dashboard::Flask Application\\n(app.py)",
+   "MLAB Dashboard::Flask-Admin Views"
+  ],
+  [
+   "MLAB Dashboard::Flask Application\\n(app.py)",
+   "MLAB Dashboard::Flask-Security\\n(Auth & LDAP)"
+  ],
+  [
+   "MLAB Dashboard::Flask-Admin Views",
+   "MLAB Dashboard::Application Layer::Deployment\\nOrchestration"
+  ],
+  [
+   "MLAB Dashboard::Flask-Admin Views",
+   "MLAB Dashboard::Application Layer::Model Creation\\nInteractor"
+  ],
+  [
+   "MLAB Dashboard::Flask-Admin Views",
+   "MLAB Dashboard::Application Layer::User Messaging\\nInteractor"
+  ],
+  [
+   "MLAB Dashboard::Flask-Admin Views",
+   "MLAB Dashboard::Application Layer::Worker Status\\nInteractor"
+  ],
+  [
+   "MLAB Dashboard::Flask-Security\\n(Auth & LDAP)",
+   "External Services::LDAP Server"
+  ],
+  [
+   "MLAB Dashboard::HTML Templates",
+   "MLAB Dashboard::AdminLTE Theme"
+  ],
+  [
+   "MLAB Dashboard::HTML Templates",
+   "MLAB Dashboard::JavaScript\\n(jQuery, Bootstrap)"
+  ],
+  [
+   "MLAB Dashboard::publisherview.js",
+   "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)"
+  ],
+  [
+   "Worker Service::DummyModelController\\n(Model Execution)",
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor"
+  ],
+  [
+   "Worker Service::Falcon Framework",
+   "Worker Service::DummyModelController\\n(Model Execution)"
+  ],
+  [
+   "Worker Service::Falcon Framework",
+   "Worker Service::MonitorController\\n(Health Checks)"
+  ],
+  [
+   "Worker Service::MonitorController\\n(Health Checks)",
+   "MLAB Dashboard::Application Layer::Worker Status\\nInteractor"
+  ],
+  [
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+   "Worker Service::Domain Layer::Model Entity"
+  ],
+  [
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+   "Worker Service::Worker Application Layer::ModelRepository"
+  ],
+  [
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+   "Worker Service::Worker Application Layer::SendMail\\nInteractor"
+  ],
+  [
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor",
+   "Worker Service::Worker Application Layer::WorkerRepository"
+  ],
+  [
+   "Worker Service::Worker Application Layer::Gunicorn",
+   "Worker Service::Falcon Framework"
+  ],
+  [
+   "Worker Service::Worker Application Layer::ModelChangeListener",
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor"
+  ],
+  [
+   "Worker Service::Worker Application Layer::ModelChangeListener",
+   "ZooKeeper"
+  ],
+  [
+   "Worker Service::Worker Application Layer::ModelRepository",
+   "MongoDB"
+  ],
+  [
+   "Worker Service::Worker Application Layer::ModelRepository",
+   "Worker Service::Domain Layer::UnpickleModelException"
+  ],
+  [
+   "Worker Service::Worker Application Layer::SendMail\\nInteractor",
+   "External Services::Mail Server\\n(SMTP)"
+  ],
+  [
+   "Worker Service::Worker Application Layer::Worker Configuration",
+   "Worker Service::Worker Application Layer::GetModel\\nInteractor"
+  ],
+  [
+   "Worker Service::Worker Application Layer::WorkerRepository",
+   "ZooKeeper"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Docker Containerization::Dashboard Dockerfile": "Dashboard Dockerfile",
+  "Docker Containerization::Worker Dockerfile": "Worker Dockerfile",
+  "Docker Containerization::docker-compose.yml": "docker-compose.yml",
+  "External Services::LDAP Server": "LDAP Server",
+  "External Services::Mail Server\\n(SMTP)": "Mail Server\\n(SMTP)",
+  "External Services": "External Services",
+  "MongoDB": "MongoDB",
+  "ZooKeeper": "ZooKeeper",
+  "MLAB Dashboard::API Endpoints\\n(api_dashboard.py)": "API Endpoints\\n(api_dashboard.py)",
+  "MLAB Dashboard::AdminLTE Theme": "AdminLTE Theme",
+  "MLAB Dashboard::Application Layer::Configuration\\n(config.py)": "Configuration\\n(config.py)",
+  "MLAB Dashboard::Application Layer::Deployment\\nOrchestration": "Deployment\\nOrchestration",
+  "MLAB Dashboard::Application Layer::Event Emitter": "Event Emitter",
+  "MLAB Dashboard::Application Layer::Logs Repository": "Logs Repository",
+  "MLAB Dashboard::Application Layer::MLModel Repository": "MLModel Repository",
+  "MLAB Dashboard::Application Layer::Messages Repository": "Messages Repository",
+  "MLAB Dashboard::Application Layer::Model Creation\\nInteractor": "Model Creation\\nInteractor",
+  "MLAB Dashboard::Application Layer::User Messaging\\nInteractor": "User Messaging\\nInteractor",
+  "MLAB Dashboard::Application Layer::Worker Repository": "Worker Repository",
+  "MLAB Dashboard::Application Layer::Worker Status\\nInteractor": "Worker Status\\nInteractor",
+  "MLAB Dashboard::Flask Application\\n(app.py)": "Flask Application\\n(app.py)",
+  "MLAB Dashboard::Flask-Admin Views": "Flask-Admin Views",
+  "MLAB Dashboard::Flask-Security\\n(Auth & LDAP)": "Flask-Security\\n(Auth & LDAP)",
+  "MLAB Dashboard::HTML Templates": "HTML Templates",
+  "MLAB Dashboard::JavaScript\\n(jQuery, Bootstrap)": "JavaScript\\n(jQuery, Bootstrap)",
+  "MLAB Dashboard::publisherview.js": "publisherview.js",
+  "MongoDB::Logs": "Logs",
+  "MongoDB::ML Models\\n(GridFS)": "ML Models\\n(GridFS)",
+  "MongoDB::Messages": "Messages",
+  "MongoDB::Metadata": "Metadata",
+  "Worker Service::Domain Layer::Model Entity": "Model Entity",
+  "Worker Service::Domain Layer::UnpickleModelException": "UnpickleModelException",
+  "Worker Service::DummyModelController\\n(Model Execution)": "DummyModelController\\n(Model Execution)",
+  "Worker Service::Falcon Framework": "Falcon Framework",
+  "Worker Service::MonitorController\\n(Health Checks)": "MonitorController\\n(Health Checks)",
+  "Worker Service::Worker Application Layer::GetModel\\nInteractor": "GetModel\\nInteractor",
+  "Worker Service::Worker Application Layer::Gunicorn": "Gunicorn",
+  "Worker Service::Worker Application Layer::ModelChangeListener": "ModelChangeListener",
+  "Worker Service::Worker Application Layer::ModelRepository": "ModelRepository",
+  "Worker Service::Worker Application Layer::SendMail\\nInteractor": "SendMail\\nInteractor",
+  "Worker Service::Worker Application Layer::Worker Configuration": "Worker Configuration",
+  "Worker Service::Worker Application Layer::WorkerRepository": "WorkerRepository",
+  "ZooKeeper::Model Configuration": "Model Configuration",
+  "ZooKeeper::Worker Registry": "Worker Registry",
+  "ZooKeeper::Worker Status": "Worker Status",
+  "Docker Containerization": "Docker Containerization",
+  "MLAB Dashboard": "MLAB Dashboard",
+  "Worker Service": "Worker Service",
+  "MLAB Dashboard::Application Layer": "Application Layer",
+  "Worker Service::Domain Layer": "Domain Layer",
+  "Worker Service::Worker Application Layer": "Worker Application Layer"
+ },
+ "notes": []
+}

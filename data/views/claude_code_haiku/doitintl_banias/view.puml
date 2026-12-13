@@ -1,0 +1,76 @@
+@startuml doitintl_banias
+
+!define K8S_COLOR #E1F5FF
+!define GCP_COLOR #FFF8E1
+!define STORAGE_COLOR #F3E5F5
+
+package "Kubernetes Cluster (Frontend)" <<deployment>> #E1F5FF {
+    component [Frontend\nGo Service] as frontend
+    
+    component [HTTP API\n(/track, /metrics)] as http_api
+    component [Event Receiver] as receiver
+    component [Event Validator] as validator
+    component [Pub/Sub Publisher\n(GoPool/Goroutines)] as publisher
+    component [Configuration Manager\n(viper)] as config_mgr
+    component [Prometheus Exporter] as metrics_exporter
+}
+
+package "Google Cloud Platform" <<deployment>> #FFF8E1 {
+    package "Pub/Sub & Dataflow" {
+        component [Cloud Pub/Sub\nMessage Broker] as pubsub
+        component [Dataflow Pipeline\n(Java)] as dataflow
+    }
+    
+    package "Storage & Schema" {
+        component [Cloud Storage\n(GCS Schemas)] as gcs_schemas
+        component [BigQuery\nEvent Tables] as bq_events
+        component [BigQuery\nError Tables] as bq_errors
+    }
+    
+    component [Stackdriver\nMonitoring] as stackdriver
+}
+
+component [Event Sources\n(Web/Mobile Apps)] as sources
+
+sources --> http_api: "1. POST /track\nevent JSON"
+http_api --> receiver: "forward"
+receiver --> validator: "2. validate"
+validator --> publisher: "3. batch events"
+publisher --> pubsub: "4. publish\n(async batches)"
+
+config_mgr -.-> frontend: "environment config"
+config_mgr -.-> publisher: "batch settings"
+
+http_api --> metrics_exporter: "collect"
+dataflow -.-> stackdriver: "emit metrics"
+metrics_exporter -.-> stackdriver: "5. export\nmetrics"
+
+pubsub --> dataflow: "6. consume messages"
+dataflow --> gcs_schemas: "7. load schemas"
+gcs_schemas --> dataflow: "schema definitions"
+dataflow --> bq_events: "8a. write\nvalid events"
+dataflow --> bq_errors: "8b. write\nmalformed events"
+
+note right of sources
+    Event data sources
+    (web apps, mobile apps, etc.)
+end note
+
+note right of pubsub
+    Asynchronous communication
+    decouples frontend and backend
+end note
+
+note bottom of frontend
+    Deployment: Kubernetes
+    Stateless, horizontally scalable
+    Configuration via environment variables
+end note
+
+note bottom of dataflow
+    Deployment: Google Cloud Dataflow
+    Fully managed service for batch/streaming
+    Dynamically loads schemas from GCS
+end note
+
+@enduml

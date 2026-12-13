@@ -1,0 +1,230 @@
+{
+ "nodes": [
+  "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor",
+  "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization",
+  "Analysis Tools Layer::cpu_wait\\nScheduling Latency",
+  "Analysis Tools Layer::trap\\nCustom Analysis",
+  "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time",
+  "Analysis Tools Layer::xen_stats\\nEvent Statistics",
+  "Common Handlers::Lost_records.c\\nState Reset",
+  "Common Handlers::Switch_sched.c\\nScheduling",
+  "Core Processing Layer::Event.c\\nEvent Structure",
+  "Core Processing Layer::EventHandler.c\\nHandler Registry",
+  "Core Processing Layer::Reader.c\\nEvent Parser",
+  "Core Processing Layer::eventList\\nMemory Buffer",
+  "Data Capture Layer::xentrace\\nChild Process",
+  "Analysis Results",
+  "Event Stream",
+  "Handler Registration",
+  "Trace File",
+  "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+  "Supporting Components::Trace.h\\nEvent ID Mapping",
+  "Supporting Components::list.h\\nLinked List",
+  "Xen Environment::Xen Hypervisor",
+  "Analysis Tools Layer",
+  "Common Handlers",
+  "Core Processing Layer",
+  "Data Capture Layer",
+  "Main Controller",
+  "Supporting Components",
+  "Xen Environment"
+ ],
+ "entity_nodes": [
+  "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor",
+  "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization",
+  "Analysis Tools Layer::cpu_wait\\nScheduling Latency",
+  "Analysis Tools Layer::trap\\nCustom Analysis",
+  "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time",
+  "Analysis Tools Layer::xen_stats\\nEvent Statistics",
+  "Common Handlers::Lost_records.c\\nState Reset",
+  "Common Handlers::Switch_sched.c\\nScheduling",
+  "Core Processing Layer::Event.c\\nEvent Structure",
+  "Core Processing Layer::EventHandler.c\\nHandler Registry",
+  "Core Processing Layer::Reader.c\\nEvent Parser",
+  "Core Processing Layer::eventList\\nMemory Buffer",
+  "Data Capture Layer::xentrace\\nChild Process",
+  "Analysis Results",
+  "Event Stream",
+  "Handler Registration",
+  "Trace File",
+  "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+  "Supporting Components::Trace.h\\nEvent ID Mapping",
+  "Supporting Components::list.h\\nLinked List",
+  "Xen Environment::Xen Hypervisor"
+ ],
+ "grouping_nodes": [
+  "Analysis Tools Layer",
+  "Common Handlers",
+  "Core Processing Layer",
+  "Data Capture Layer",
+  "Main Controller",
+  "Supporting Components",
+  "Xen Environment"
+ ],
+ "edges": [
+  [
+   "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor",
+   "Analysis Results"
+  ],
+  [
+   "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization",
+   "Analysis Results"
+  ],
+  [
+   "Analysis Tools Layer::cpu_wait\\nScheduling Latency",
+   "Analysis Results"
+  ],
+  [
+   "Analysis Tools Layer::trap\\nCustom Analysis",
+   "Analysis Results"
+  ],
+  [
+   "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time",
+   "Analysis Results"
+  ],
+  [
+   "Analysis Tools Layer::xen_stats\\nEvent Statistics",
+   "Analysis Results"
+  ],
+  [
+   "Common Handlers::Lost_records.c\\nState Reset",
+   "Core Processing Layer::EventHandler.c\\nHandler Registry"
+  ],
+  [
+   "Common Handlers::Switch_sched.c\\nScheduling",
+   "Core Processing Layer::EventHandler.c\\nHandler Registry"
+  ],
+  [
+   "Core Processing Layer::EventHandler.c\\nHandler Registry",
+   "Handler Registration"
+  ],
+  [
+   "Core Processing Layer::Reader.c\\nEvent Parser",
+   "Core Processing Layer::Event.c\\nEvent Structure"
+  ],
+  [
+   "Core Processing Layer::Reader.c\\nEvent Parser",
+   "Core Processing Layer::eventList\\nMemory Buffer"
+  ],
+  [
+   "Core Processing Layer::Reader.c\\nEvent Parser",
+   "Event Stream"
+  ],
+  [
+   "Core Processing Layer::eventList\\nMemory Buffer",
+   "Core Processing Layer::Reader.c\\nEvent Parser"
+  ],
+  [
+   "Data Capture Layer::xentrace\\nChild Process",
+   "Trace File"
+  ],
+  [
+   "Event Stream",
+   "Core Processing Layer::EventHandler.c\\nHandler Registry"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::cpu_wait\\nScheduling Latency"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::trap\\nCustom Analysis"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time"
+  ],
+  [
+   "Handler Registration",
+   "Analysis Tools Layer::xen_stats\\nEvent Statistics"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::cpu_wait\\nScheduling Latency"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::trap\\nCustom Analysis"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Analysis Tools Layer::xen_stats\\nEvent Statistics"
+  ],
+  [
+   "Main Controller::Xentrace-analysis.c\\nMain Entry Point",
+   "Data Capture Layer::xentrace\\nChild Process"
+  ],
+  [
+   "Supporting Components::Trace.h\\nEvent ID Mapping",
+   "Core Processing Layer::EventHandler.c\\nHandler Registry"
+  ],
+  [
+   "Supporting Components::list.h\\nLinked List",
+   "Core Processing Layer::EventHandler.c\\nHandler Registry"
+  ],
+  [
+   "Supporting Components::list.h\\nLinked List",
+   "Core Processing Layer::Reader.c\\nEvent Parser"
+  ],
+  [
+   "Trace File",
+   "Core Processing Layer::Reader.c\\nEvent Parser"
+  ],
+  [
+   "Xen Environment::Xen Hypervisor",
+   "Data Capture Layer::xentrace\\nChild Process"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Analysis Tools Layer::blk_io_queues\\nDisk I/O Monitor": "blk_io_queues\\nDisk I/O Monitor",
+  "Analysis Tools Layer::cpu_time_sharing\\nCPU Utilization": "cpu_time_sharing\\nCPU Utilization",
+  "Analysis Tools Layer::cpu_wait\\nScheduling Latency": "cpu_wait\\nScheduling Latency",
+  "Analysis Tools Layer::trap\\nCustom Analysis": "trap\\nCustom Analysis",
+  "Analysis Tools Layer::xen_dom_time_sharing\\nHypervisor Time": "xen_dom_time_sharing\\nHypervisor Time",
+  "Analysis Tools Layer::xen_stats\\nEvent Statistics": "xen_stats\\nEvent Statistics",
+  "Common Handlers::Lost_records.c\\nState Reset": "Lost_records.c\\nState Reset",
+  "Common Handlers::Switch_sched.c\\nScheduling": "Switch_sched.c\\nScheduling",
+  "Core Processing Layer::Event.c\\nEvent Structure": "Event.c\\nEvent Structure",
+  "Core Processing Layer::EventHandler.c\\nHandler Registry": "EventHandler.c\\nHandler Registry",
+  "Core Processing Layer::Reader.c\\nEvent Parser": "Reader.c\\nEvent Parser",
+  "Core Processing Layer::eventList\\nMemory Buffer": "eventList\\nMemory Buffer",
+  "Data Capture Layer::xentrace\\nChild Process": "xentrace\\nChild Process",
+  "Analysis Results": "Analysis Results",
+  "Event Stream": "Event Stream",
+  "Handler Registration": "Handler Registration",
+  "Trace File": "Trace File",
+  "Main Controller::Xentrace-analysis.c\\nMain Entry Point": "Xentrace-analysis.c\\nMain Entry Point",
+  "Supporting Components::Trace.h\\nEvent ID Mapping": "Trace.h\\nEvent ID Mapping",
+  "Supporting Components::list.h\\nLinked List": "list.h\\nLinked List",
+  "Xen Environment::Xen Hypervisor": "Xen Hypervisor",
+  "Analysis Tools Layer": "Analysis Tools Layer",
+  "Common Handlers": "Common Handlers",
+  "Core Processing Layer": "Core Processing Layer",
+  "Data Capture Layer": "Data Capture Layer",
+  "Main Controller": "Main Controller",
+  "Supporting Components": "Supporting Components",
+  "Xen Environment": "Xen Environment"
+ },
+ "notes": []
+}

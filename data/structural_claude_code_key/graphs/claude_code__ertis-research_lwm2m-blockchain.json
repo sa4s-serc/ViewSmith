@@ -1,0 +1,257 @@
+{
+ "nodes": [
+  "Backend Layer::Anomaly Controller",
+  "Backend Layer::Anomaly Service",
+  "Backend Layer::Blockchain Service",
+  "Backend Layer::Client Controller",
+  "Backend Layer::Client Service",
+  "Backend Layer::JWT Middleware",
+  "Backend Layer::Login Controller",
+  "Backend Layer::User Controller",
+  "Backend Layer::User Service",
+  "Backend Layer::Web3j Wrappers",
+  "Blockchain Layer::AnomalyStore Contract",
+  "Blockchain Layer::ClientStore Contract",
+  "Blockchain Layer::Ethereum Network",
+  "Blockchain Layer::UserStore Contract",
+  "Frontend Layer::Anomaly Detection\\nAngular App",
+  "Frontend Layer::Management\\nAngular App",
+  "CoAP",
+  "HTTP/REST",
+  "JWT Auth",
+  "Web3 RPC",
+  "LwM2M Infrastructure::Blockchain Bootstrap Store",
+  "LwM2M Infrastructure::Bootstrap Server",
+  "LwM2M Infrastructure::ClientStore Service",
+  "LwM2M Infrastructure::CoAP Handler",
+  "LwM2M Infrastructure::Eclipse Leshan Bootstrap",
+  "LwM2M Infrastructure::Eclipse Leshan Server",
+  "LwM2M Infrastructure::LwM2M Client",
+  "LwM2M Infrastructure::LwM2M REST API",
+  "LwM2M Infrastructure::LwM2M Server",
+  "Backend Layer",
+  "Blockchain Layer",
+  "Frontend Layer",
+  "LwM2M Infrastructure"
+ ],
+ "entity_nodes": [
+  "Backend Layer::Anomaly Controller",
+  "Backend Layer::Anomaly Service",
+  "Backend Layer::Blockchain Service",
+  "Backend Layer::Client Controller",
+  "Backend Layer::Client Service",
+  "Backend Layer::JWT Middleware",
+  "Backend Layer::Login Controller",
+  "Backend Layer::User Controller",
+  "Backend Layer::User Service",
+  "Backend Layer::Web3j Wrappers",
+  "Blockchain Layer::AnomalyStore Contract",
+  "Blockchain Layer::ClientStore Contract",
+  "Blockchain Layer::Ethereum Network",
+  "Blockchain Layer::UserStore Contract",
+  "Frontend Layer::Anomaly Detection\\nAngular App",
+  "Frontend Layer::Management\\nAngular App",
+  "CoAP",
+  "HTTP/REST",
+  "JWT Auth",
+  "Web3 RPC",
+  "LwM2M Infrastructure::Blockchain Bootstrap Store",
+  "LwM2M Infrastructure::Bootstrap Server",
+  "LwM2M Infrastructure::ClientStore Service",
+  "LwM2M Infrastructure::CoAP Handler",
+  "LwM2M Infrastructure::Eclipse Leshan Bootstrap",
+  "LwM2M Infrastructure::Eclipse Leshan Server",
+  "LwM2M Infrastructure::LwM2M Client",
+  "LwM2M Infrastructure::LwM2M REST API",
+  "LwM2M Infrastructure::LwM2M Server"
+ ],
+ "grouping_nodes": [
+  "Backend Layer",
+  "Blockchain Layer",
+  "Frontend Layer",
+  "LwM2M Infrastructure"
+ ],
+ "edges": [
+  [
+   "Backend Layer::Anomaly Controller",
+   "Backend Layer::Anomaly Service"
+  ],
+  [
+   "Backend Layer::Anomaly Service",
+   "Backend Layer::Blockchain Service"
+  ],
+  [
+   "Backend Layer::Blockchain Service",
+   "Backend Layer::Web3j Wrappers"
+  ],
+  [
+   "Backend Layer::Client Controller",
+   "Backend Layer::Client Service"
+  ],
+  [
+   "Backend Layer::Client Service",
+   "Backend Layer::Blockchain Service"
+  ],
+  [
+   "Backend Layer::JWT Middleware",
+   "Backend Layer::Anomaly Controller"
+  ],
+  [
+   "Backend Layer::JWT Middleware",
+   "Backend Layer::Client Controller"
+  ],
+  [
+   "Backend Layer::JWT Middleware",
+   "Backend Layer::Login Controller"
+  ],
+  [
+   "Backend Layer::JWT Middleware",
+   "Backend Layer::User Controller"
+  ],
+  [
+   "Backend Layer::Login Controller",
+   "Backend Layer::User Service"
+  ],
+  [
+   "Backend Layer::User Controller",
+   "Backend Layer::User Service"
+  ],
+  [
+   "Backend Layer::User Service",
+   "Backend Layer::Blockchain Service"
+  ],
+  [
+   "Backend Layer::Web3j Wrappers",
+   "Web3 RPC"
+  ],
+  [
+   "Blockchain Layer::AnomalyStore Contract",
+   "Blockchain Layer::Ethereum Network"
+  ],
+  [
+   "Blockchain Layer::ClientStore Contract",
+   "Blockchain Layer::Ethereum Network"
+  ],
+  [
+   "Blockchain Layer::UserStore Contract",
+   "Blockchain Layer::Ethereum Network"
+  ],
+  [
+   "CoAP",
+   "LwM2M Infrastructure::Bootstrap Server"
+  ],
+  [
+   "CoAP",
+   "LwM2M Infrastructure::LwM2M Client"
+  ],
+  [
+   "Frontend Layer::Anomaly Detection\\nAngular App",
+   "HTTP/REST"
+  ],
+  [
+   "Frontend Layer::Management\\nAngular App",
+   "HTTP/REST"
+  ],
+  [
+   "HTTP/REST",
+   "Backend Layer::JWT Middleware"
+  ],
+  [
+   "HTTP/REST",
+   "LwM2M Infrastructure::LwM2M REST API"
+  ],
+  [
+   "HTTP/REST",
+   "LwM2M Infrastructure::LwM2M Server"
+  ],
+  [
+   "LwM2M Infrastructure::Blockchain Bootstrap Store",
+   "Blockchain Layer::ClientStore Contract"
+  ],
+  [
+   "LwM2M Infrastructure::Bootstrap Server",
+   "LwM2M Infrastructure::Blockchain Bootstrap Store"
+  ],
+  [
+   "LwM2M Infrastructure::Bootstrap Server",
+   "LwM2M Infrastructure::Eclipse Leshan Bootstrap"
+  ],
+  [
+   "LwM2M Infrastructure::ClientStore Service",
+   "Backend Layer::Blockchain Service"
+  ],
+  [
+   "LwM2M Infrastructure::CoAP Handler",
+   "CoAP"
+  ],
+  [
+   "LwM2M Infrastructure::Eclipse Leshan Server",
+   "LwM2M Infrastructure::ClientStore Service"
+  ],
+  [
+   "LwM2M Infrastructure::Eclipse Leshan Server",
+   "LwM2M Infrastructure::CoAP Handler"
+  ],
+  [
+   "LwM2M Infrastructure::LwM2M Client",
+   "CoAP"
+  ],
+  [
+   "LwM2M Infrastructure::LwM2M REST API",
+   "LwM2M Infrastructure::Eclipse Leshan Server"
+  ],
+  [
+   "LwM2M Infrastructure::LwM2M Server",
+   "LwM2M Infrastructure::Eclipse Leshan Server"
+  ],
+  [
+   "Web3 RPC",
+   "Blockchain Layer::AnomalyStore Contract"
+  ],
+  [
+   "Web3 RPC",
+   "Blockchain Layer::ClientStore Contract"
+  ],
+  [
+   "Web3 RPC",
+   "Blockchain Layer::UserStore Contract"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Backend Layer::Anomaly Controller": "Anomaly Controller",
+  "Backend Layer::Anomaly Service": "Anomaly Service",
+  "Backend Layer::Blockchain Service": "Blockchain Service",
+  "Backend Layer::Client Controller": "Client Controller",
+  "Backend Layer::Client Service": "Client Service",
+  "Backend Layer::JWT Middleware": "JWT Middleware",
+  "Backend Layer::Login Controller": "Login Controller",
+  "Backend Layer::User Controller": "User Controller",
+  "Backend Layer::User Service": "User Service",
+  "Backend Layer::Web3j Wrappers": "Web3j Wrappers",
+  "Blockchain Layer::AnomalyStore Contract": "AnomalyStore Contract",
+  "Blockchain Layer::ClientStore Contract": "ClientStore Contract",
+  "Blockchain Layer::Ethereum Network": "Ethereum Network",
+  "Blockchain Layer::UserStore Contract": "UserStore Contract",
+  "Frontend Layer::Anomaly Detection\\nAngular App": "Anomaly Detection\\nAngular App",
+  "Frontend Layer::Management\\nAngular App": "Management\\nAngular App",
+  "CoAP": "CoAP",
+  "HTTP/REST": "HTTP/REST",
+  "JWT Auth": "JWT Auth",
+  "Web3 RPC": "Web3 RPC",
+  "LwM2M Infrastructure::Blockchain Bootstrap Store": "Blockchain Bootstrap Store",
+  "LwM2M Infrastructure::Bootstrap Server": "Bootstrap Server",
+  "LwM2M Infrastructure::ClientStore Service": "ClientStore Service",
+  "LwM2M Infrastructure::CoAP Handler": "CoAP Handler",
+  "LwM2M Infrastructure::Eclipse Leshan Bootstrap": "Eclipse Leshan Bootstrap",
+  "LwM2M Infrastructure::Eclipse Leshan Server": "Eclipse Leshan Server",
+  "LwM2M Infrastructure::LwM2M Client": "LwM2M Client",
+  "LwM2M Infrastructure::LwM2M REST API": "LwM2M REST API",
+  "LwM2M Infrastructure::LwM2M Server": "LwM2M Server",
+  "Backend Layer": "Backend Layer",
+  "Blockchain Layer": "Blockchain Layer",
+  "Frontend Layer": "Frontend Layer",
+  "LwM2M Infrastructure": "LwM2M Infrastructure"
+ },
+ "notes": []
+}

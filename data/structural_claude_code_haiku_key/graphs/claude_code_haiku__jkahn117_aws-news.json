@@ -1,0 +1,172 @@
+{
+ "nodes": [
+  "User",
+  "Frontend",
+  "RSS",
+  "IngestionLambda",
+  "S3",
+  "DynamoDB",
+  "EventBridge",
+  "ImageLambda",
+  "AppSync",
+  "ElastiCache",
+  "CloudFront",
+  "Pinpoint",
+  "Firehose"
+ ],
+ "entity_nodes": [
+  "User",
+  "Frontend",
+  "RSS",
+  "IngestionLambda",
+  "S3",
+  "DynamoDB",
+  "EventBridge",
+  "ImageLambda",
+  "AppSync",
+  "ElastiCache",
+  "CloudFront",
+  "Pinpoint",
+  "Firehose"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "AppSync",
+   "DynamoDB"
+  ],
+  [
+   "AppSync",
+   "ElastiCache"
+  ],
+  [
+   "AppSync",
+   "Frontend"
+  ],
+  [
+   "CloudFront",
+   "Frontend"
+  ],
+  [
+   "CloudFront",
+   "S3"
+  ],
+  [
+   "DynamoDB",
+   "AppSync"
+  ],
+  [
+   "DynamoDB",
+   "ImageLambda"
+  ],
+  [
+   "DynamoDB",
+   "IngestionLambda"
+  ],
+  [
+   "ElastiCache",
+   "AppSync"
+  ],
+  [
+   "EventBridge",
+   "ImageLambda"
+  ],
+  [
+   "Firehose",
+   "Pinpoint"
+  ],
+  [
+   "Firehose",
+   "S3"
+  ],
+  [
+   "Frontend",
+   "AppSync"
+  ],
+  [
+   "Frontend",
+   "CloudFront"
+  ],
+  [
+   "Frontend",
+   "Pinpoint"
+  ],
+  [
+   "Frontend",
+   "User"
+  ],
+  [
+   "ImageLambda",
+   "DynamoDB"
+  ],
+  [
+   "ImageLambda",
+   "S3"
+  ],
+  [
+   "IngestionLambda",
+   "DynamoDB"
+  ],
+  [
+   "IngestionLambda",
+   "EventBridge"
+  ],
+  [
+   "IngestionLambda",
+   "RSS"
+  ],
+  [
+   "IngestionLambda",
+   "S3"
+  ],
+  [
+   "Pinpoint",
+   "Firehose"
+  ],
+  [
+   "Pinpoint",
+   "Frontend"
+  ],
+  [
+   "RSS",
+   "IngestionLambda"
+  ],
+  [
+   "S3",
+   "CloudFront"
+  ],
+  [
+   "S3",
+   "Firehose"
+  ],
+  [
+   "S3",
+   "ImageLambda"
+  ],
+  [
+   "S3",
+   "IngestionLambda"
+  ],
+  [
+   "User",
+   "Frontend"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Frontend": "Frontend",
+  "RSS": "RSS",
+  "IngestionLambda": "IngestionLambda",
+  "S3": "S3",
+  "DynamoDB": "DynamoDB",
+  "EventBridge": "EventBridge",
+  "ImageLambda": "ImageLambda",
+  "AppSync": "AppSync",
+  "ElastiCache": "ElastiCache",
+  "CloudFront": "CloudFront",
+  "Pinpoint": "Pinpoint",
+  "Firehose": "Firehose"
+ },
+ "notes": []
+}

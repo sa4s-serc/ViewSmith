@@ -1,0 +1,109 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #333333
+skinparam packageBackgroundColor #F5F5F5
+
+package "Presentation Layer" {
+  component [Controller] as CTRL
+  component [Facade] as FACADE
+}
+
+package "Business Logic Layer" {
+  component [Business Logic] as BL
+  component [FactoryBusiness] as FB
+}
+
+package "Data Access Layer" {
+  component [DAO] as DAO
+  component [GenericDAO] as GDAO
+  component [FactoryDAO] as FD
+}
+
+package "Doctrine ORM Framework" {
+  component [EntityManager] as EM
+  component [UnitOfWork] as UOW
+  component [EntityRepository] as REPO
+  component [ClassMetadata] as CM
+  component [ClassMetadataFactory] as CMF
+  
+  package "Metadata & Query" {
+    component [AnnotationReader] as AR
+    component [Query Engine] as QE
+    component [DQL Parser] as DQL
+    component [TreeWalker] as TW
+    component [Hydrator] as HYD
+  }
+  
+  package "Persistence" {
+    component [Persisters] as PERS
+    component [PersistentCollection] as PC
+    component [EntityPersister] as EP
+  }
+  
+  package "Database Abstraction" {
+    component [Platform Abstraction] as PA
+    component [Drivers] as DRV
+    component [DBAL] as DBAL
+  }
+}
+
+package "Symfony Components" {
+  component [YAML Component] as YAML
+  component [Console Component] as CONSOLE
+}
+
+package "Infrastructure" {
+  component [Configuration] as CFG
+  component [Autoloader] as AUTO
+  component [index.php] as INDEX
+  component [Database] as DB
+}
+
+CTRL --> FACADE : uses
+FACADE --> BL : delegates to
+BL --> DAO : uses
+BL --> FB : instantiates
+
+FB -.-> BL : creates
+FD --> DAO : instantiates
+FD --> GDAO : uses base
+
+DAO --> GDAO : extends
+DAO --> EM : uses for persistence
+
+EM --> UOW : manages lifecycle
+EM --> REPO : provides
+EM --> CM : uses metadata
+EM --> CMF : creates
+EM --> DRV : uses drivers
+
+CMF --> AR : reads annotations
+
+BL --> REPO : queries via
+REPO --> EM : uses
+
+QE --> DQL : parses
+DQL --> TW : walks AST
+QE --> HYD : hydrates
+EM --> QE : uses query engine
+
+EM --> PERS : coordinates
+PERS --> EP : uses
+EP --> UOW : commits to
+PC --> PERS : manages
+
+PERS --> DB : persists to
+
+DRV --> DBAL : implements
+DRV --> PA : uses platform
+PA --> DB : generates SQL for
+
+CFG --> AUTO : configures
+CFG --> EM : configures ORM
+CFG --> INDEX : provides settings
+INDEX --> CTRL : routes to
+YAML --> CFG : parses
+CONSOLE --> CFG : manages
+
+@enduml

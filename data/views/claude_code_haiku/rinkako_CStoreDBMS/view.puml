@@ -1,0 +1,55 @@
+@startuml rinkako_CStoreDBMS
+
+package "DBInterface Layer" {
+    component [DBController] as DBController
+    component [DBConnectionPool] as DBConnectionPool
+}
+
+package "DBCompiler Layer" {
+    component [LexicalAnalyzer] as LexAnalyzer
+    component [ISyntaxParser] as Parser
+    component [Pile] as Pile
+    component [CSDatabase] as CSDatabase
+    component [DBBridge] as DBBridge
+}
+
+package "DBEngine Layer" {
+    component [FileManager] as FileManager
+    component [TableManager] as TableManager
+    component [DBAllocator] as DBAllocator
+    component [DBLock] as DBLock
+    component [DBTransaction] as DBTransaction
+}
+
+package "Utilities" {
+    component [DBObject] as DBObject
+    component [DBCommonUtils] as DBCommonUtils
+}
+
+DBController --> DBConnectionPool : manages
+DBConnectionPool --> DBBridge : queries
+
+LexAnalyzer --> Parser : tokens
+Parser --> Pile : AST
+Pile --> CSDatabase : intermediate code
+
+DBBridge --> CSDatabase : executes
+CSDatabase --> FileManager : storage I/O\ncompression, sorting
+CSDatabase --> TableManager : table metadata
+CSDatabase --> DBAllocator : memory allocation
+CSDatabase --> DBLock : concurrency control
+CSDatabase --> DBTransaction : transaction execution
+
+FileManager --|> DBObject : extends
+TableManager --|> DBObject : extends
+DBController --|> DBObject : extends
+CSDatabase --|> DBObject : extends
+DBBridge --|> DBObject : extends
+LexAnalyzer --|> DBObject : extends
+Parser --|> DBObject : extends
+
+LexAnalyzer -.-> DBCommonUtils : uses
+Parser -.-> DBCommonUtils : uses
+CSDatabase -.-> DBCommonUtils : uses
+
+@enduml

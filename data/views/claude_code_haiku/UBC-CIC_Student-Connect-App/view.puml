@@ -1,0 +1,100 @@
+@startuml StudentConnect_Sequence
+title Student Connect App - Control Flow Sequence Diagram
+
+participant User
+participant React as "React\nFrontend\n(PWA)"
+participant Redux as "Redux\nState\nManager"
+participant Cognito as "AWS\nCognito"
+participant APIGateway as "API\nGateway"
+participant Lambda as "Lambda\nFunctions"
+participant DDB as "DynamoDB"
+participant CloudWatch as "CloudWatch\nEvents"
+participant Sources as "External\nSources"
+participant ES as "Elasticsearch"
+participant S3 as "S3\nData Lake"
+
+== User Authentication & Login ==
+User -> React: Visit App
+React -> Cognito: Initiate Login
+Cognito -> React: Show Login Form
+User -> React: Enter Credentials
+React -> Cognito: Submit Login
+Cognito -> React: Issue JWT Token
+React -> Redux: Store Auth Token
+Redux -> React: Update Auth State
+React -> User: Display Home/Survey
+
+== User Survey & Preference Collection ==
+React -> User: Display Survey Form
+User -> React: Submit Preferences
+React -> Redux: Dispatch Survey Action
+Redux -> APIGateway: POST User Preferences
+APIGateway -> Lambda: Invoke Preference Handler
+Lambda -> DDB: Store User Preferences
+DDB -> Lambda: Confirmation
+Lambda -> APIGateway: Return Success
+APIGateway -> Redux: Preferences Saved
+Redux -> React: Update State
+React -> User: Show Confirmation
+
+== Scheduled Data Aggregation Pipeline ==
+CloudWatch -> Lambda: Trigger Data Collection
+Lambda -> Sources: Fetch Events Data
+Sources -> Lambda: Return Events Payload
+Lambda -> DDB: Store Events
+Lambda -> Sources: Fetch News Data
+Sources -> Lambda: Return News Payload
+Lambda -> DDB: Store News
+Lambda -> Sources: Fetch Blogs Data
+Sources -> Lambda: Return Blogs Payload
+Lambda -> DDB: Store Blogs
+Lambda -> Sources: Fetch Athletics Data
+Sources -> Lambda: Return Athletics Payload
+Lambda -> DDB: Store Athletics
+Lambda -> Sources: Fetch Clubs Data
+Sources -> Lambda: Return Clubs Payload
+Lambda -> DDB: Store Clubs
+Lambda -> S3: Archive Raw Data
+Lambda -> CloudWatch: Log Collection Complete
+
+== Real-time DynamoDB Streams Sync ==
+DDB -> Lambda: Trigger Stream Event
+Lambda -> ES: Hash/Compare Data
+ES -> Lambda: Return Index Status
+Lambda -> ES: Update/Upsert Indices
+ES -> Lambda: Confirmation
+Lambda -> Lambda: Mark Document Processed
+
+== User Content Request Flow ==
+User -> React: Request Personalized Content
+React -> Redux: Dispatch Content Action
+Redux -> APIGateway: GET Recommendations
+APIGateway -> Lambda: Query User Preferences
+Lambda -> DDB: Fetch User Data
+DDB -> Lambda: Return User Preferences
+Lambda -> APIGateway: Filter Request Ready
+APIGateway -> ES: Search with User Filters
+ES -> APIGateway: Return Matching Documents
+APIGateway -> Redux: Return Personalized Content
+Redux -> React: Update Content State
+React -> User: Display Personalized Feed
+
+== User Interaction & Content Management ==
+User -> React: Save/Bookmark Item
+React -> Redux: Dispatch Save Action
+Redux -> APIGateway: POST Saved Item
+APIGateway -> Lambda: Store User Selection
+Lambda -> DDB: Update User Saved Items
+DDB -> Lambda: Confirmation
+Lambda -> APIGateway: Success
+APIGateway -> React: Item Saved
+React -> User: Show Confirmation
+
+== Admin Monitoring & Analytics ==
+User -> React: Navigate to Admin
+React -> Kibana: Access Dashboard
+Kibana -> ES: Query Analytics Data
+ES -> Kibana: Return Aggregated Metrics
+Kibana -> User: Display Dashboards
+
+@enduml

@@ -1,0 +1,361 @@
+{
+ "nodes": [
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Payload Processor",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner",
+  "Deployment Environment::Backend Deployment::Swagger Documentation",
+  "Deployment Environment::Backend Deployment::Swagger Documentation::swagger.yaml",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Docker Containers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Test Servers",
+  "Deployment Environment::Frontend Deployment::GitHub Pages",
+  "Deployment Environment::Frontend Deployment::GitHub Pages::Static Site",
+  "Deployment Environment::Frontend Deployment::Next.js Application",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::StatusChip",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::_app.tsx\\n(Redux Provider)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::dialogSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice",
+  "External Systems::Target Python Server",
+  "External Systems::User Browser",
+  "GitHub Actions",
+  "Deployment Environment::Backend Deployment",
+  "Deployment Environment::Examples Deployment",
+  "Deployment Environment::Frontend Deployment",
+  "Deployment Environment",
+  "External Systems"
+ ],
+ "entity_nodes": [
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Payload Processor",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner",
+  "Deployment Environment::Backend Deployment::Swagger Documentation",
+  "Deployment Environment::Backend Deployment::Swagger Documentation::swagger.yaml",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Docker Containers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Test Servers",
+  "Deployment Environment::Frontend Deployment::GitHub Pages",
+  "Deployment Environment::Frontend Deployment::GitHub Pages::Static Site",
+  "Deployment Environment::Frontend Deployment::Next.js Application",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::StatusChip",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::_app.tsx\\n(Redux Provider)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::dialogSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice",
+  "External Systems::Target Python Server",
+  "External Systems::User Browser",
+  "GitHub Actions"
+ ],
+ "grouping_nodes": [
+  "Deployment Environment::Backend Deployment",
+  "Deployment Environment::Examples Deployment",
+  "Deployment Environment::Frontend Deployment",
+  "Deployment Environment",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server",
+   "Deployment Environment::Backend Deployment::Swagger Documentation"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints",
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Payload Processor"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Payload Processor",
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner",
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner",
+   "Deployment Environment::Examples Deployment::Vulnerable Servers"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner",
+   "External Systems::Target Python Server"
+  ],
+  [
+   "Deployment Environment::Backend Deployment::Swagger Documentation::swagger.yaml",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)"
+  ],
+  [
+   "Deployment Environment::Examples Deployment::Vulnerable Servers",
+   "Deployment Environment::Examples Deployment::Vulnerable Servers::Test Servers"
+  ],
+  [
+   "Deployment Environment::Examples Deployment::Vulnerable Servers::Docker Containers",
+   "Deployment Environment::Examples Deployment::Vulnerable Servers::Test Servers"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::GitHub Pages::Static Site",
+   "Deployment Environment::Frontend Deployment::GitHub Pages"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::dialogSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)",
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::StatusChip"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::_app.tsx\\n(Redux Provider)",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)",
+   "Deployment Environment::Backend Deployment::Swagger Documentation::swagger.yaml"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice"
+  ],
+  [
+   "External Systems::Target Python Server",
+   "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::GitHub Pages"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)"
+  ],
+  [
+   "External Systems::User Browser",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)"
+  ],
+  [
+   "GitHub Actions",
+   "Deployment Environment::Frontend Deployment::GitHub Pages::Static Site"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::StatusChip"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::_app.tsx\\n(Redux Provider)"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer",
+   "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::dialogSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice"
+  ],
+  [
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store",
+   "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice"
+  ]
+ ],
+ "labels": {
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server": "PyJailBreak API Server",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::API Endpoints": "API Endpoints",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Payload Processor": "Payload Processor",
+  "Deployment Environment::Backend Deployment::PyJailBreak API Server::Vulnerability Scanner": "Vulnerability Scanner",
+  "Deployment Environment::Backend Deployment::Swagger Documentation": "Swagger Documentation",
+  "Deployment Environment::Backend Deployment::Swagger Documentation::swagger.yaml": "swagger.yaml",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers": "Vulnerable Servers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Docker Containers": "Docker Containers",
+  "Deployment Environment::Examples Deployment::Vulnerable Servers::Test Servers": "Test Servers",
+  "Deployment Environment::Frontend Deployment::GitHub Pages": "GitHub Pages",
+  "Deployment Environment::Frontend Deployment::GitHub Pages::Static Site": "Static Site",
+  "Deployment Environment::Frontend Deployment::Next.js Application": "Next.js Application",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer": "Components Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DataGridFooters": "DataGridFooters",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::DialogEditor": "DialogEditor",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ExecuteAttack\\n(API Client)": "ExecuteAttack\\n(API Client)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::ImportFile": "ImportFile",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::Layout": "Layout",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::RequestForm": "RequestForm",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Components Layer::StatusChip": "StatusChip",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer": "Pages Layer",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::_app.tsx\\n(Redux Provider)": "_app.tsx\\n(Redux Provider)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::index.tsx\\n(Main Page)": "index.tsx\\n(Main Page)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::Pages Layer::openapi.tsx\\n(Swagger UI)": "openapi.tsx\\n(Swagger UI)",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management": "State Management",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::Redux Store": "Redux Store",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::dialogSlice": "dialogSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::emulateSlice": "emulateSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::endPointsSlice": "endPointsSlice",
+  "Deployment Environment::Frontend Deployment::Next.js Application::State Management::payloadsSlice": "payloadsSlice",
+  "External Systems::Target Python Server": "Target Python Server",
+  "External Systems::User Browser": "User Browser",
+  "GitHub Actions": "GitHub Actions",
+  "Deployment Environment::Backend Deployment": "Backend Deployment",
+  "Deployment Environment::Examples Deployment": "Examples Deployment",
+  "Deployment Environment::Frontend Deployment": "Frontend Deployment",
+  "Deployment Environment": "Deployment Environment",
+  "External Systems": "External Systems"
+ },
+ "notes": []
+}

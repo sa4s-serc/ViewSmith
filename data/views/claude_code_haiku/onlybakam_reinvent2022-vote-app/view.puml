@@ -1,0 +1,70 @@
+@startuml
+participant User
+participant "Next.js\nFrontend" as Frontend
+participant "AppSync\nGraphQL API" as AppSync
+participant "AddVote\nResolver" as Resolver
+participant "publishToSNS\nFunction" as PublishSNS
+participant "saveToDynamodb\nFunction" as SaveDB
+participant "translateMessage\nFunction" as Translate
+participant "DynamoDB" as DynamoDB
+participant "AWS\nTranslate Service" as TranslateService
+participant "SNS\nTopic" as SNS
+participant "OnPlusOne\nSubscription" as Subscription
+
+User ->> Frontend: Click Vote Button (BR/CM)
+activate Frontend
+Frontend ->> Frontend: Select Message
+
+Frontend ->> AppSync: AddVote Mutation\n(country, messageId)
+activate AppSync
+
+AppSync ->> Resolver: Invoke Resolver Pipeline
+activate Resolver
+
+Resolver ->> PublishSNS: Pipeline Step 1:\npublishToSNS
+activate PublishSNS
+PublishSNS ->> SNS: Publish Vote Event
+activate SNS
+SNS -->> PublishSNS: Event Published
+deactivate SNS
+PublishSNS -->> Resolver: Success
+deactivate PublishSNS
+
+Resolver ->> SaveDB: Pipeline Step 2:\nsaveToDynamodb
+activate SaveDB
+SaveDB ->> DynamoDB: Put Vote Item
+activate DynamoDB
+DynamoDB -->> SaveDB: Stored
+deactivate DynamoDB
+SaveDB -->> Resolver: Success
+deactivate SaveDB
+
+Resolver ->> Translate: Pipeline Step 3:\ntranslateMessage
+activate Translate
+Translate ->> TranslateService: Translate to English
+activate TranslateService
+TranslateService -->> Translate: Translated Text
+deactivate TranslateService
+Translate -->> Resolver: Success
+deactivate Translate
+
+Resolver -->> AppSync: Pipeline Complete
+deactivate Resolver
+
+AppSync -->> Frontend: Mutation Response\n(Vote Added)
+deactivate AppSync
+
+Frontend ->> Frontend: Update Local State
+
+par Real-time Updates
+  SNS ->> Subscription: Vote Event Triggered
+  activate Subscription
+  Subscription ->> Frontend: OnPlusOne Subscription\n(Updated Vote Count)
+  deactivate Subscription
+end
+
+Frontend ->> Frontend: Update Vote Count
+Frontend ->> User: Display Updated Timeline\nand Results
+deactivate Frontend
+
+@enduml

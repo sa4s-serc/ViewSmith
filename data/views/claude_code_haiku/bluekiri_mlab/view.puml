@@ -1,0 +1,110 @@
+@startuml MLAB_Component_Architecture
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor #DDDDDD
+skinparam componentBorderColor #000000
+skinparam packageBackgroundColor #EEEEEE
+skinparam packageBorderColor #000000
+
+package "Dashboard Application" <<subsystem>> {
+    component [Flask Core\n(app.py)] as flask_app
+    component [Flask-Security\n(Authentication)] as security
+    component [Configuration\n(config.py)] as dash_config
+    
+    package "Presentation Layer" {
+        component [API Endpoints\n(api_dashboard.py)] as api_endpoints
+        component [Admin Views\n(Flask-Admin)] as admin_views
+        component [Frontend Assets\n(HTML/CSS/JS)] as frontend
+        component [Model Publisher View] as publisher_view
+    }
+    
+    package "Application Layer" {
+        component [Model Creation\nInteractor] as model_interactor
+        component [Deployment\nInteractor] as deployment_interactor
+        component [Worker Status\nInteractor] as status_interactor
+        component [Messaging\nInteractor] as msg_interactor
+    }
+    
+    package "Data Access Layer" {
+        component [Worker Repository] as worker_repo_dash
+        component [MLModel Repository] as model_repo_dash
+        component [Logs Repository] as logs_repo_dash
+        component [Messages Repository] as messages_repo_dash
+    }
+}
+
+package "Worker Service" <<subsystem>> {
+    component [Configuration\n(config.py)] as worker_config
+    component [Gunicorn Server\n(gunicorn_conf.py)] as gunicorn
+    
+    package "HTTP API Layer" {
+        component [Falcon Framework] as falcon
+        component [Monitor Controller\n(Health Checks)] as monitor_controller
+        component [Model Controller\n(Model Serving)] as model_controller
+    }
+    
+    package "Application Layer" {
+        component [Get Model\nInteractor] as get_model_interactor
+        component [Model Change\nListener] as model_listener
+    }
+    
+    package "Data Access Layer" {
+        component [Model Repository] as model_repo_worker
+        component [Worker Repository] as worker_repo_worker
+    }
+}
+
+package "External Infrastructure" <<subsystem>> {
+    component [MongoDB] as mongodb
+    component [ZooKeeper] as zookeeper
+    component [Docker] as docker_service
+}
+
+' Dashboard internal relationships
+flask_app --> security
+flask_app --> dash_config
+flask_app --> api_endpoints
+flask_app --> admin_views
+admin_views --> frontend
+admin_views --> publisher_view
+api_endpoints --> model_interactor
+api_endpoints --> deployment_interactor
+api_endpoints --> status_interactor
+
+model_interactor --> worker_repo_dash
+model_interactor --> model_repo_dash
+deployment_interactor --> worker_repo_dash
+deployment_interactor --> model_repo_dash
+status_interactor --> worker_repo_dash
+msg_interactor --> logs_repo_dash
+msg_interactor --> messages_repo_dash
+
+' Worker Service internal relationships
+gunicorn --> worker_config
+gunicorn --> falcon
+falcon --> monitor_controller
+falcon --> model_controller
+monitor_controller --> get_model_interactor
+model_controller --> get_model_interactor
+model_listener --> get_model_interactor
+
+get_model_interactor --> model_repo_worker
+get_model_interactor --> worker_repo_worker
+model_listener --> model_repo_worker
+model_listener --> worker_repo_worker
+
+' Cross-system communication
+worker_repo_dash -.down-> zookeeper: register/monitor workers
+model_repo_dash -.down-> mongodb: read model metadata
+logs_repo_dash -.down-> mongodb: read/write logs
+messages_repo_dash -.down-> mongodb: read/write messages
+
+worker_repo_worker -.down-> zookeeper: register worker\nmonitor updates
+model_repo_worker -.down-> mongodb: load model data
+model_listener -.down-> zookeeper: listen for\nmodel changes
+
+docker_service -.right-> flask_app: container
+docker_service -.right-> gunicorn: container
+
+@enduml

@@ -1,0 +1,249 @@
+{
+ "nodes": [
+  "Client Tier::Client Applications",
+  "Client Tier::Connection Pool",
+  "Client Tier::hiredis\\nClient Library",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 1",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 2",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 3",
+  "Extensibility::Lua Scripting\\nEngine",
+  "Infrastructure Services::Event Loop (ae)\\n& Command Processor",
+  "Infrastructure Services::Monitoring &\\nMetrics",
+  "Infrastructure Services::Redis Sentinel\\nHA Manager",
+  "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance",
+  "Proxy & Routing Tier (Codis)::Configuration\\nManager",
+  "Proxy & Routing Tier (Codis)::Load Balancer",
+  "Proxy & Routing Tier (Codis)::Slot Router",
+  "Storage & Memory::AOF Log",
+  "Storage & Memory::Persistent Storage\\n(Disk)",
+  "Storage & Memory::RDB Snapshots",
+  "Storage & Memory::jemalloc\\nMemory Allocator",
+  "Data Tier (Redis Cluster)::Master Nodes",
+  "Data Tier (Redis Cluster)::Replica Nodes",
+  "Client Tier",
+  "Data Tier (Redis Cluster)",
+  "Extensibility",
+  "Infrastructure Services",
+  "Proxy & Routing Tier (Codis)",
+  "Storage & Memory"
+ ],
+ "entity_nodes": [
+  "Client Tier::Client Applications",
+  "Client Tier::Connection Pool",
+  "Client Tier::hiredis\\nClient Library",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 1",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 2",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 3",
+  "Extensibility::Lua Scripting\\nEngine",
+  "Infrastructure Services::Event Loop (ae)\\n& Command Processor",
+  "Infrastructure Services::Monitoring &\\nMetrics",
+  "Infrastructure Services::Redis Sentinel\\nHA Manager",
+  "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance",
+  "Proxy & Routing Tier (Codis)::Configuration\\nManager",
+  "Proxy & Routing Tier (Codis)::Load Balancer",
+  "Proxy & Routing Tier (Codis)::Slot Router",
+  "Storage & Memory::AOF Log",
+  "Storage & Memory::Persistent Storage\\n(Disk)",
+  "Storage & Memory::RDB Snapshots",
+  "Storage & Memory::jemalloc\\nMemory Allocator"
+ ],
+ "grouping_nodes": [
+  "Data Tier (Redis Cluster)::Master Nodes",
+  "Data Tier (Redis Cluster)::Replica Nodes",
+  "Client Tier",
+  "Data Tier (Redis Cluster)",
+  "Extensibility",
+  "Infrastructure Services",
+  "Proxy & Routing Tier (Codis)",
+  "Storage & Memory"
+ ],
+ "edges": [
+  [
+   "Client Tier::Client Applications",
+   "Client Tier::hiredis\\nClient Library"
+  ],
+  [
+   "Client Tier::Connection Pool",
+   "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance"
+  ],
+  [
+   "Client Tier::hiredis\\nClient Library",
+   "Client Tier::Connection Pool"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 1"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Extensibility::Lua Scripting\\nEngine"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Infrastructure Services::Event Loop (ae)\\n& Command Processor"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Storage & Memory::AOF Log"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Storage & Memory::RDB Snapshots"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)",
+   "Storage & Memory::jemalloc\\nMemory Allocator"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 2"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Extensibility::Lua Scripting\\nEngine"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Infrastructure Services::Event Loop (ae)\\n& Command Processor"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Storage & Memory::AOF Log"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Storage & Memory::RDB Snapshots"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)",
+   "Storage & Memory::jemalloc\\nMemory Allocator"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 3"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Extensibility::Lua Scripting\\nEngine"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Infrastructure Services::Event Loop (ae)\\n& Command Processor"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Storage & Memory::AOF Log"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Storage & Memory::RDB Snapshots"
+  ],
+  [
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)",
+   "Storage & Memory::jemalloc\\nMemory Allocator"
+  ],
+  [
+   "Infrastructure Services::Event Loop (ae)\\n& Command Processor",
+   "Infrastructure Services::Monitoring &\\nMetrics"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 1"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 2"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 3"
+  ],
+  [
+   "Infrastructure Services::Redis Sentinel\\nHA Manager",
+   "Infrastructure Services::Monitoring &\\nMetrics"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance",
+   "Proxy & Routing Tier (Codis)::Configuration\\nManager"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance",
+   "Proxy & Routing Tier (Codis)::Slot Router"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Load Balancer",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Load Balancer",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Load Balancer",
+   "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)"
+  ],
+  [
+   "Proxy & Routing Tier (Codis)::Slot Router",
+   "Proxy & Routing Tier (Codis)::Load Balancer"
+  ],
+  [
+   "Storage & Memory::AOF Log",
+   "Storage & Memory::Persistent Storage\\n(Disk)"
+  ],
+  [
+   "Storage & Memory::RDB Snapshots",
+   "Storage & Memory::Persistent Storage\\n(Disk)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client Tier::Client Applications": "Client Applications",
+  "Client Tier::Connection Pool": "Connection Pool",
+  "Client Tier::hiredis\\nClient Library": "hiredis\\nClient Library",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 1\\n(Slots 0-5460)": "Redis Master 1\\n(Slots 0-5460)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 2\\n(Slots 5461-10922)": "Redis Master 2\\n(Slots 5461-10922)",
+  "Data Tier (Redis Cluster)::Master Nodes::Redis Master 3\\n(Slots 10923-16383)": "Redis Master 3\\n(Slots 10923-16383)",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 1": "Redis Replica 1",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 2": "Redis Replica 2",
+  "Data Tier (Redis Cluster)::Replica Nodes::Redis Replica 3": "Redis Replica 3",
+  "Extensibility::Lua Scripting\\nEngine": "Lua Scripting\\nEngine",
+  "Infrastructure Services::Event Loop (ae)\\n& Command Processor": "Event Loop (ae)\\n& Command Processor",
+  "Infrastructure Services::Monitoring &\\nMetrics": "Monitoring &\\nMetrics",
+  "Infrastructure Services::Redis Sentinel\\nHA Manager": "Redis Sentinel\\nHA Manager",
+  "Proxy & Routing Tier (Codis)::Codis Proxy\\nInstance": "Codis Proxy\\nInstance",
+  "Proxy & Routing Tier (Codis)::Configuration\\nManager": "Configuration\\nManager",
+  "Proxy & Routing Tier (Codis)::Load Balancer": "Load Balancer",
+  "Proxy & Routing Tier (Codis)::Slot Router": "Slot Router",
+  "Storage & Memory::AOF Log": "AOF Log",
+  "Storage & Memory::Persistent Storage\\n(Disk)": "Persistent Storage\\n(Disk)",
+  "Storage & Memory::RDB Snapshots": "RDB Snapshots",
+  "Storage & Memory::jemalloc\\nMemory Allocator": "jemalloc\\nMemory Allocator",
+  "Data Tier (Redis Cluster)::Master Nodes": "Master Nodes",
+  "Data Tier (Redis Cluster)::Replica Nodes": "Replica Nodes",
+  "Client Tier": "Client Tier",
+  "Data Tier (Redis Cluster)": "Data Tier (Redis Cluster)",
+  "Extensibility": "Extensibility",
+  "Infrastructure Services": "Infrastructure Services",
+  "Proxy & Routing Tier (Codis)": "Proxy & Routing Tier (Codis)",
+  "Storage & Memory": "Storage & Memory"
+ },
+ "notes": []
+}

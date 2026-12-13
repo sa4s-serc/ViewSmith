@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "2WAY_Design Architecture::Authentication\\nService",
+  "2WAY_Design Architecture::Authorization\\nService",
+  "2WAY_Design Architecture::Data Storage",
+  "2WAY_Design Architecture::Identifi\\nIntegration",
+  "2WAY_Design Architecture::Privacy Engine",
+  "2WAY_Design Architecture::Secure Data\\nExchange",
+  "2WAY_Design Architecture::Secure\\nCommunication\\nProtocol",
+  "2WAY_Design Architecture::Trust Network\\nManager",
+  "2WAY_Design Architecture"
+ ],
+ "entity_nodes": [
+  "2WAY_Design Architecture::Authentication\\nService",
+  "2WAY_Design Architecture::Authorization\\nService",
+  "2WAY_Design Architecture::Data Storage",
+  "2WAY_Design Architecture::Identifi\\nIntegration",
+  "2WAY_Design Architecture::Privacy Engine",
+  "2WAY_Design Architecture::Secure Data\\nExchange",
+  "2WAY_Design Architecture::Secure\\nCommunication\\nProtocol",
+  "2WAY_Design Architecture::Trust Network\\nManager"
+ ],
+ "grouping_nodes": [
+  "2WAY_Design Architecture"
+ ],
+ "edges": [
+  [
+   "2WAY_Design Architecture::Authentication\\nService",
+   "2WAY_Design Architecture::Authorization\\nService"
+  ],
+  [
+   "2WAY_Design Architecture::Authorization\\nService",
+   "2WAY_Design Architecture::Secure Data\\nExchange"
+  ],
+  [
+   "2WAY_Design Architecture::Identifi\\nIntegration",
+   "2WAY_Design Architecture::Trust Network\\nManager"
+  ],
+  [
+   "2WAY_Design Architecture::Privacy Engine",
+   "2WAY_Design Architecture::Data Storage"
+  ],
+  [
+   "2WAY_Design Architecture::Secure Data\\nExchange",
+   "2WAY_Design Architecture::Privacy Engine"
+  ],
+  [
+   "2WAY_Design Architecture::Secure Data\\nExchange",
+   "2WAY_Design Architecture::Secure\\nCommunication\\nProtocol"
+  ],
+  [
+   "2WAY_Design Architecture::Trust Network\\nManager",
+   "2WAY_Design Architecture::Authentication\\nService"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "2WAY_Design Architecture::Authentication\\nService": "Authentication\\nService",
+  "2WAY_Design Architecture::Authorization\\nService": "Authorization\\nService",
+  "2WAY_Design Architecture::Data Storage": "Data Storage",
+  "2WAY_Design Architecture::Identifi\\nIntegration": "Identifi\\nIntegration",
+  "2WAY_Design Architecture::Privacy Engine": "Privacy Engine",
+  "2WAY_Design Architecture::Secure Data\\nExchange": "Secure Data\\nExchange",
+  "2WAY_Design Architecture::Secure\\nCommunication\\nProtocol": "Secure\\nCommunication\\nProtocol",
+  "2WAY_Design Architecture::Trust Network\\nManager": "Trust Network\\nManager",
+  "2WAY_Design Architecture": "2WAY_Design Architecture"
+ },
+ "notes": []
+}

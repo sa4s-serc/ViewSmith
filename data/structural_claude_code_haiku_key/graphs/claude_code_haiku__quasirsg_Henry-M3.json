@@ -1,0 +1,106 @@
+{
+ "nodes": [
+  "Client",
+  "Express_Server",
+  "Middleware_Pipeline",
+  "Route_Handler",
+  "Async_Operation",
+  "Promise_Handler",
+  "Response_Generator"
+ ],
+ "entity_nodes": [
+  "Client",
+  "Express_Server",
+  "Middleware_Pipeline",
+  "Route_Handler",
+  "Async_Operation",
+  "Promise_Handler",
+  "Response_Generator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Async_Operation",
+   "Promise_Handler"
+  ],
+  [
+   "Async_Operation",
+   "Route_Handler"
+  ],
+  [
+   "Client",
+   "Express_Server"
+  ],
+  [
+   "Express_Server",
+   "Client"
+  ],
+  [
+   "Express_Server",
+   "Middleware_Pipeline"
+  ],
+  [
+   "Express_Server",
+   "Route_Handler"
+  ],
+  [
+   "Middleware_Pipeline",
+   "Express_Server"
+  ],
+  [
+   "Middleware_Pipeline",
+   "Middleware_Pipeline"
+  ],
+  [
+   "Promise_Handler",
+   "Async_Operation"
+  ],
+  [
+   "Promise_Handler",
+   "Promise_Handler"
+  ],
+  [
+   "Promise_Handler",
+   "Route_Handler"
+  ],
+  [
+   "Response_Generator",
+   "Response_Generator"
+  ],
+  [
+   "Response_Generator",
+   "Route_Handler"
+  ],
+  [
+   "Route_Handler",
+   "Async_Operation"
+  ],
+  [
+   "Route_Handler",
+   "Express_Server"
+  ],
+  [
+   "Route_Handler",
+   "Promise_Handler"
+  ],
+  [
+   "Route_Handler",
+   "Response_Generator"
+  ],
+  [
+   "Route_Handler",
+   "Route_Handler"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Client": "Client",
+  "Express_Server": "Express_Server",
+  "Middleware_Pipeline": "Middleware_Pipeline",
+  "Route_Handler": "Route_Handler",
+  "Async_Operation": "Async_Operation",
+  "Promise_Handler": "Promise_Handler",
+  "Response_Generator": "Response_Generator"
+ },
+ "notes": []
+}

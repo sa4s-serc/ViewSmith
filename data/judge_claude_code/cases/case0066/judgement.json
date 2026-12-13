@@ -1,0 +1,14 @@
+{
+  "Clarity": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Components are clearly named and colour-coded with a legend, but the diagram mixes two unrelated scenarios with long dashed cross-links to a shared Management & Security cloud, which dilutes the readability of the bot flow."
+  },
+  "Completeness": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Scenario 1 captures the main ground-truth elements: user, HTTPS with certificate, Azure Application Gateway, App Service and Bot Service. Missing are the bot channels (Skype, Teams, Web Chat), the AGW subnet / virtual network and DNS; the whole Kerberos/APIM scenario, WAF notes and management cloud are extra."
+  },
+  "Consistency": {
+    "rating": "Partially Meets Expectations",
+    "justification": "Styling is uniform, but the ground truth places Bot Service (channels) in front of the gateway feeding the App Service, while the generated diagram chains Gateway -> WAF -> App Service -> Bot Application -> Bot Service, and adds a second scenario not in the ground truth."
+  }
+}

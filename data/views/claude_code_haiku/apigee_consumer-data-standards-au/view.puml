@@ -1,0 +1,89 @@
+@startuml ApigeeConsumerDataStandards_Deployment
+
+package "Apigee Organization & Environment" {
+  
+  package "CDS Banking API Proxies" {
+    component [Get Products API]
+    component [Get Accounts API]
+    component [Get Transactions API]
+    component [Discovery API]
+  }
+  
+  package "Authentication & Consent Proxies" {
+    component [OIDC Proxy]
+    component [Consent Management Proxy]
+    component [DCR Proxy]
+  }
+  
+  package "Admin & Monitoring Proxies" {
+    component [Admin Proxy]
+  }
+  
+  package "Shared Flows" {
+    component [Request Validation]
+    component [JWT Verification]
+    component [Pagination]
+    component [Traffic Threshold Control]
+    component [Header Checking]
+  }
+  
+  package "Data Persistence" {
+    component [KVM - Consent Store]
+    component [KVM - Configuration]
+  }
+  
+  component [Apigee Analytics Engine]
+  
+}
+
+package "Apigee Hosted Targets" {
+  component [Mock OIDC Provider\n(Node.js)]
+}
+
+package "External Systems & Services" {
+  component [External OIDC Provider]
+  component [Consent Management System]
+  component [CDR Register]
+  component [Google App Engine\nMetrics Service]
+}
+
+[Get Products API] --> [Request Validation] : uses
+[Get Products API] --> [JWT Verification] : uses
+[Get Products API] --> [Pagination] : uses
+
+[Get Accounts API] --> [Request Validation] : uses
+[Get Accounts API] --> [JWT Verification] : uses
+[Get Accounts API] --> [Pagination] : uses
+
+[Get Transactions API] --> [Request Validation] : uses
+[Get Transactions API] --> [JWT Verification] : uses
+[Get Transactions API] --> [Pagination] : uses
+
+[Discovery API] --> [Request Validation] : uses
+[Discovery API] --> [JWT Verification] : uses
+
+[OIDC Proxy] --> [Request Validation] : uses
+[OIDC Proxy] --> [JWT Verification] : uses
+[OIDC Proxy] --> [Traffic Threshold Control] : uses
+[OIDC Proxy] --> [KVM - Configuration] : retrieves config
+[OIDC Proxy] --> [Mock OIDC Provider] : routes to
+[OIDC Proxy] --> [External OIDC Provider] : integrates with
+
+[Mock OIDC Provider] --> [External OIDC Provider] : simulates/emulates
+
+[Consent Management Proxy] --> [Request Validation] : uses
+[Consent Management Proxy] --> [JWT Verification] : uses
+[Consent Management Proxy] --> [KVM - Consent Store] : stores/retrieves
+[Consent Management Proxy] --> [Consent Management System] : integrates with
+
+[DCR Proxy] --> [Request Validation] : uses
+[DCR Proxy] --> [Header Checking] : uses
+[DCR Proxy] --> [KVM - Configuration] : stores client data
+
+[Admin Proxy] --> [Apigee Analytics Engine] : queries metrics
+[Admin Proxy] --> [CDR Register] : provides admin endpoints
+
+[Apigee Analytics Engine] --> [Google App Engine\nMetrics Service] : sends analytics data
+[Google App Engine\nMetrics Service] --> [Apigee Analytics Engine] : polls/queries
+
+@enduml

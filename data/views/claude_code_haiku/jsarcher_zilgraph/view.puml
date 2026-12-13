@@ -1,0 +1,91 @@
+@startuml Zilgraph_Component_Diagram
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam component {
+  BackgroundColor #E1F5FE
+  BorderColor #01579B
+  ArrowColor #01579B
+  FontColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #FBC02D
+}
+
+title Zilgraph: Deployment & Data Flow Architecture
+
+package "Blockchain Layer" #E3F2FD {
+  component "Zilliqa Blockchain" as blockchain
+}
+
+package "Data Acquisition Layer" #E8F5E9 {
+  component "Zilcrawler" as crawler
+}
+
+package "Data Storage Layer" #FFF3E0 {
+  component "Elasticsearch" as elasticsearch
+  component "MongoDB" as mongodb
+}
+
+package "Processing Layer" #F3E5F5 {
+  component "Data Aggregation Service" as aggregation
+}
+
+package "Presentation Layer" #FCE4EC {
+  component "Bokeh Dashboard" as bokeh
+  component "Kibana Analytics" as kibana
+}
+
+package "Infrastructure Layer" #E0F2F1 {
+  component "Nginx Reverse Proxy" as nginx
+}
+
+package "Future Components" #ECEFF1 {
+  component "Zilgraph Oracle" as oracle
+}
+
+actor "User" as user
+
+blockchain --> crawler : fetch_transactions
+crawler --> elasticsearch : store_raw_data
+elasticsearch --> aggregation : query_raw_data
+aggregation --> mongodb : store_aggregated_data
+mongodb --> bokeh : query_display_data
+elasticsearch --> kibana : query_visualize
+bokeh --> nginx : HTTP_requests
+kibana --> nginx : HTTP_requests
+nginx --> user : serve_dashboard
+oracle --> mongodb : read_aggregated_data
+oracle -.-> blockchain : write_data_future
+
+note right of crawler
+  Extracts transaction data
+  from Zilliqa blockchain
+end note
+
+note right of elasticsearch
+  Data Lake: Stores raw
+  unprocessed transactions
+end note
+
+note right of aggregation
+  Processes raw data
+  Computes metrics & aggregations
+end note
+
+note right of mongodb
+  Data Warehouse: Stores
+  aggregated data for fast access
+end note
+
+note right of bokeh
+  Frontend visualization
+  with interactive components
+end note
+
+note right of nginx
+  Entry point for all client
+  requests with security layer
+end note
+
+@enduml

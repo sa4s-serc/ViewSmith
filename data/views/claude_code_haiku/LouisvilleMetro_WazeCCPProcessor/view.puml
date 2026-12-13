@@ -1,0 +1,101 @@
+@startuml LouisvilleMetro_WazeCCPProcessor
+title WazeCCP Data Processing System - Control Flow
+
+participant "CloudWatch\nScheduler" as Scheduler
+participant "Waze CCP\nData Feed" as WazeAPI
+participant "waze-data-download\nLambda" as Download
+participant "S3\nData Lake" as S3
+participant "SNS\nNotification" as SNS
+participant "waze-data-process\nLambda" as Process
+participant "SQS\nQueue" as SQS
+participant "Alert Processing\nLambda" as AlertLambda
+participant "Jams Processing\nLambda" as JamsLambda
+participant "Irregularities\nProcessing Lambda" as IrregLambda
+participant "Aurora\nPostgreSQL DB" as DB
+participant "API Gateway" as APIGateway
+participant "waze-data-api\nLambda" as APILambda
+participant "Client" as Client
+
+== Data Ingestion Phase ==
+Scheduler -> Download: Trigger (periodic)
+activate Download
+Download -> WazeAPI: Fetch Waze CCP data
+activate WazeAPI
+WazeAPI --> Download: Return JSON data
+deactivate WazeAPI
+Download -> S3: Store JSON files
+activate S3
+S3 --> Download: Confirm storage
+deactivate S3
+Download -> SNS: Publish data retrieval notification
+activate SNS
+SNS --> Download: Confirm
+deactivate SNS
+deactivate Download
+
+== Data Processing Phase ==
+S3 -> Process: Trigger S3 event
+activate Process
+Process -> SQS: Send alert processing message
+activate SQS
+SQS --> Process: Confirm
+Process -> SQS: Send jams processing message
+SQS --> Process: Confirm
+Process -> SQS: Send irregularities processing message
+SQS --> Process: Confirm
+deactivate Process
+
+SQS -> AlertLambda: Message (alerts data)
+activate AlertLambda
+AlertLambda -> S3: Read alert JSON file
+activate S3
+S3 --> AlertLambda: Return data
+deactivate S3
+AlertLambda -> DB: Parse and write alerts to database
+activate DB
+DB --> AlertLambda: Confirm write
+deactivate DB
+AlertLambda -> SNS: Publish processing status
+deactivate AlertLambda
+
+SQS -> JamsLambda: Message (jams data)
+activate JamsLambda
+JamsLambda -> S3: Read jams JSON file
+activate S3
+S3 --> JamsLambda: Return data
+deactivate S3
+JamsLambda -> DB: Parse and write jams to database
+activate DB
+DB --> JamsLambda: Confirm write
+deactivate DB
+JamsLambda -> SNS: Publish processing status
+deactivate JamsLambda
+
+SQS -> IrregLambda: Message (irregularities data)
+activate IrregLambda
+IrregLambda -> S3: Read irregularities JSON file
+activate S3
+S3 --> IrregLambda: Return data
+deactivate S3
+IrregLambda -> DB: Parse and write irregularities to database
+activate DB
+DB --> IrregLambda: Confirm write
+deactivate DB
+IrregLambda -> SNS: Publish processing status
+deactivate IrregLambda
+
+== API Query Phase ==
+Client -> APIGateway: HTTP GET request (filter, paginate)
+activate APIGateway
+APIGateway -> APILambda: Route request with parameters
+activate APILambda
+APILambda -> DB: Query data (jams/alerts/irregularities)
+activate DB
+DB --> APILambda: Return filtered results
+deactivate DB
+APILambda --> APIGateway: JSON response
+deactivate APILambda
+APIGateway --> Client: HTTP 200 (processed data)
+deactivate APIGateway
+
+@enduml

@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "User",
+  "Healthcare Bot",
+  "Azure Functions",
+  "Azure SQL DB",
+  "SendGrid",
+  "QR Generator"
+ ],
+ "entity_nodes": [
+  "User",
+  "Healthcare Bot",
+  "Azure Functions",
+  "Azure SQL DB",
+  "SendGrid",
+  "QR Generator"
+ ],
+ "grouping_nodes": [],
+ "edges": [
+  [
+   "Azure Functions",
+   "Azure Functions"
+  ],
+  [
+   "Azure Functions",
+   "Azure SQL DB"
+  ],
+  [
+   "Azure Functions",
+   "Healthcare Bot"
+  ],
+  [
+   "Azure Functions",
+   "QR Generator"
+  ],
+  [
+   "Azure Functions",
+   "SendGrid"
+  ],
+  [
+   "Azure SQL DB",
+   "Azure Functions"
+  ],
+  [
+   "Healthcare Bot",
+   "Azure Functions"
+  ],
+  [
+   "Healthcare Bot",
+   "User"
+  ],
+  [
+   "QR Generator",
+   "Azure Functions"
+  ],
+  [
+   "SendGrid",
+   "User"
+  ],
+  [
+   "User",
+   "Healthcare Bot"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "User": "User",
+  "Healthcare Bot": "Healthcare Bot",
+  "Azure Functions": "Azure Functions",
+  "Azure SQL DB": "Azure SQL DB",
+  "SendGrid": "SendGrid",
+  "QR Generator": "QR Generator"
+ },
+ "notes": []
+}

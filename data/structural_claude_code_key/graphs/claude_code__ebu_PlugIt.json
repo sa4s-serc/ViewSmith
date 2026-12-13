@@ -1,0 +1,202 @@
+{
+ "nodes": [
+  "Data Processing::Cache Manager",
+  "Data Processing::Content Chunker",
+  "Data Processing::Repository Content Loader",
+  "Data Processing::Token Optimizer",
+  "Analysis Results",
+  "Cache Storage",
+  "GitHub Repository\\nebu_PlugIt",
+  "Quota Metrics",
+  "REST API",
+  "Retry Policy",
+  "Google Gemini API::API Gateway",
+  "Google Gemini API::Gemini 2.0 Flash Model",
+  "Google Gemini API::Quota Manager",
+  "Google Gemini API::Rate Limiter",
+  "Monitoring & Logging::Error Logger",
+  "Monitoring & Logging::Usage Monitor",
+  "Repository Analysis System::Analysis Controller",
+  "Repository Analysis System::Chunk Processor",
+  "Repository Analysis System::Error Handler",
+  "Repository Analysis System::Retry Manager",
+  "Repository Analysis System::Token Counter",
+  "Data Processing",
+  "Google Gemini API",
+  "Monitoring & Logging",
+  "Repository Analysis System"
+ ],
+ "entity_nodes": [
+  "Data Processing::Cache Manager",
+  "Data Processing::Content Chunker",
+  "Data Processing::Repository Content Loader",
+  "Data Processing::Token Optimizer",
+  "Analysis Results",
+  "Cache Storage",
+  "GitHub Repository\\nebu_PlugIt",
+  "Quota Metrics",
+  "REST API",
+  "Retry Policy",
+  "Google Gemini API::API Gateway",
+  "Google Gemini API::Gemini 2.0 Flash Model",
+  "Google Gemini API::Quota Manager",
+  "Google Gemini API::Rate Limiter",
+  "Monitoring & Logging::Error Logger",
+  "Monitoring & Logging::Usage Monitor",
+  "Repository Analysis System::Analysis Controller",
+  "Repository Analysis System::Chunk Processor",
+  "Repository Analysis System::Error Handler",
+  "Repository Analysis System::Retry Manager",
+  "Repository Analysis System::Token Counter"
+ ],
+ "grouping_nodes": [
+  "Data Processing",
+  "Google Gemini API",
+  "Monitoring & Logging",
+  "Repository Analysis System"
+ ],
+ "edges": [
+  [
+   "Cache Storage",
+   "Data Processing::Cache Manager"
+  ],
+  [
+   "Data Processing::Cache Manager",
+   "Cache Storage"
+  ],
+  [
+   "Data Processing::Cache Manager",
+   "Repository Analysis System::Chunk Processor"
+  ],
+  [
+   "Data Processing::Content Chunker",
+   "Data Processing::Token Optimizer"
+  ],
+  [
+   "Data Processing::Repository Content Loader",
+   "Data Processing::Content Chunker"
+  ],
+  [
+   "Data Processing::Token Optimizer",
+   "Repository Analysis System::Token Counter"
+  ],
+  [
+   "GitHub Repository\\nebu_PlugIt",
+   "Data Processing::Repository Content Loader"
+  ],
+  [
+   "Google Gemini API::API Gateway",
+   "Google Gemini API::Rate Limiter"
+  ],
+  [
+   "Google Gemini API::API Gateway",
+   "Repository Analysis System::Chunk Processor"
+  ],
+  [
+   "Google Gemini API::Quota Manager",
+   "Google Gemini API::Rate Limiter"
+  ],
+  [
+   "Google Gemini API::Rate Limiter",
+   "Google Gemini API::API Gateway"
+  ],
+  [
+   "Google Gemini API::Rate Limiter",
+   "Google Gemini API::Gemini 2.0 Flash Model"
+  ],
+  [
+   "Google Gemini API::Rate Limiter",
+   "Google Gemini API::Quota Manager"
+  ],
+  [
+   "Repository Analysis System::Analysis Controller",
+   "Monitoring & Logging::Usage Monitor"
+  ],
+  [
+   "Repository Analysis System::Analysis Controller",
+   "Repository Analysis System::Chunk Processor"
+  ],
+  [
+   "Repository Analysis System::Chunk Processor",
+   "Analysis Results"
+  ],
+  [
+   "Repository Analysis System::Chunk Processor",
+   "Data Processing::Cache Manager"
+  ],
+  [
+   "Repository Analysis System::Chunk Processor",
+   "Google Gemini API::API Gateway"
+  ],
+  [
+   "Repository Analysis System::Chunk Processor",
+   "Monitoring & Logging::Usage Monitor"
+  ],
+  [
+   "Repository Analysis System::Chunk Processor",
+   "Repository Analysis System::Error Handler"
+  ],
+  [
+   "Repository Analysis System::Error Handler",
+   "Monitoring & Logging::Error Logger"
+  ],
+  [
+   "Repository Analysis System::Error Handler",
+   "Repository Analysis System::Retry Manager"
+  ],
+  [
+   "Repository Analysis System::Retry Manager",
+   "Repository Analysis System::Chunk Processor"
+  ],
+  [
+   "Repository Analysis System::Token Counter",
+   "Repository Analysis System::Analysis Controller"
+  ]
+ ],
+ "undirected_edges": [
+  [
+   "Google Gemini API::API Gateway",
+   "REST API"
+  ],
+  [
+   "Google Gemini API::Rate Limiter",
+   "Quota Metrics"
+  ],
+  [
+   "REST API",
+   "Repository Analysis System::Chunk Processor"
+  ],
+  [
+   "Repository Analysis System::Retry Manager",
+   "Retry Policy"
+  ]
+ ],
+ "labels": {
+  "Data Processing::Cache Manager": "Cache Manager",
+  "Data Processing::Content Chunker": "Content Chunker",
+  "Data Processing::Repository Content Loader": "Repository Content Loader",
+  "Data Processing::Token Optimizer": "Token Optimizer",
+  "Analysis Results": "Analysis Results",
+  "Cache Storage": "Cache Storage",
+  "GitHub Repository\\nebu_PlugIt": "GitHub Repository\\nebu_PlugIt",
+  "Quota Metrics": "Quota Metrics",
+  "REST API": "REST API",
+  "Retry Policy": "Retry Policy",
+  "Google Gemini API::API Gateway": "API Gateway",
+  "Google Gemini API::Gemini 2.0 Flash Model": "Gemini 2.0 Flash Model",
+  "Google Gemini API::Quota Manager": "Quota Manager",
+  "Google Gemini API::Rate Limiter": "Rate Limiter",
+  "Monitoring & Logging::Error Logger": "Error Logger",
+  "Monitoring & Logging::Usage Monitor": "Usage Monitor",
+  "Repository Analysis System::Analysis Controller": "Analysis Controller",
+  "Repository Analysis System::Chunk Processor": "Chunk Processor",
+  "Repository Analysis System::Error Handler": "Error Handler",
+  "Repository Analysis System::Retry Manager": "Retry Manager",
+  "Repository Analysis System::Token Counter": "Token Counter",
+  "Data Processing": "Data Processing",
+  "Google Gemini API": "Google Gemini API",
+  "Monitoring & Logging": "Monitoring & Logging",
+  "Repository Analysis System": "Repository Analysis System"
+ },
+ "notes": []
+}

@@ -1,0 +1,199 @@
+{
+ "nodes": [
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeather\\n(JPA Entity)",
+  "Cloud-Native Weather JavaEE Application::External Integration::OpenWeatherMap\\n(JAX-RS Client Interface)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Metrics Endpoint\\n(/metrics)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::PayaraMicroWeatherResource\\n(REST API /api/weather)",
+  "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)",
+  "Container & Orchestration::FluxCD\\n(GitOps Deployment)",
+  "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)",
+  "Development & CI/CD::GitHub Actions\\n(CI/CD Pipeline)",
+  "Development & CI/CD::Skaffold\\n(Continuous Development)",
+  "Development & CI/CD::Tilt\\n(Local Development)",
+  "External Systems::OpenWeatherMap API\\n(External Weather Service)",
+  "External Systems::PostgreSQL Database\\n(Weather Data Store)",
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer",
+  "Cloud-Native Weather JavaEE Application::External Integration",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer",
+  "Cloud-Native Weather JavaEE Application",
+  "Container & Orchestration",
+  "Development & CI/CD",
+  "External Systems"
+ ],
+ "entity_nodes": [
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeather\\n(JPA Entity)",
+  "Cloud-Native Weather JavaEE Application::External Integration::OpenWeatherMap\\n(JAX-RS Client Interface)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Metrics Endpoint\\n(/metrics)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::PayaraMicroWeatherResource\\n(REST API /api/weather)",
+  "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)",
+  "Container & Orchestration::FluxCD\\n(GitOps Deployment)",
+  "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)",
+  "Development & CI/CD::GitHub Actions\\n(CI/CD Pipeline)",
+  "Development & CI/CD::Skaffold\\n(Continuous Development)",
+  "Development & CI/CD::Tilt\\n(Local Development)",
+  "External Systems::OpenWeatherMap API\\n(External Weather Service)",
+  "External Systems::PostgreSQL Database\\n(Weather Data Store)"
+ ],
+ "grouping_nodes": [
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer",
+  "Cloud-Native Weather JavaEE Application::External Integration",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer",
+  "Cloud-Native Weather JavaEE Application",
+  "Container & Orchestration",
+  "Development & CI/CD",
+  "External Systems"
+ ],
+ "edges": [
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+   "Cloud-Native Weather JavaEE Application::External Integration::OpenWeatherMap\\n(JAX-RS Client Interface)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)",
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)",
+   "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeather\\n(JPA Entity)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)",
+   "External Systems::PostgreSQL Database\\n(Weather Data Store)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::External Integration::OpenWeatherMap\\n(JAX-RS Client Interface)",
+   "External Systems::OpenWeatherMap API\\n(External Weather Service)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)",
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)",
+   "External Systems::PostgreSQL Database\\n(Weather Data Store)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::Metrics Endpoint\\n(/metrics)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::PayaraMicroWeatherResource\\n(REST API /api/weather)",
+   "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)"
+  ],
+  [
+   "Cloud-Native Weather JavaEE Application::Presentation Layer::PayaraMicroWeatherResource\\n(REST API /api/weather)",
+   "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)"
+  ],
+  [
+   "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)",
+   "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)"
+  ],
+  [
+   "Container & Orchestration::FluxCD\\n(GitOps Deployment)",
+   "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)"
+  ],
+  [
+   "Development & CI/CD::GitHub Actions\\n(CI/CD Pipeline)",
+   "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)"
+  ],
+  [
+   "Development & CI/CD::Skaffold\\n(Continuous Development)",
+   "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)"
+  ],
+  [
+   "Development & CI/CD::Skaffold\\n(Continuous Development)",
+   "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)"
+  ],
+  [
+   "Development & CI/CD::Tilt\\n(Local Development)",
+   "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)"
+  ],
+  [
+   "Development & CI/CD::Tilt\\n(Local Development)",
+   "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)": "OpenWeatherMapConnector\\n(@Retry, @Timeout, @Fallback)",
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer::PayaraMicroWeatherService\\n(Weather Service)": "PayaraMicroWeatherService\\n(Weather Service)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::MicroProfile Config\\n(Env Vars, ConfigMap, Secret)": "MicroProfile Config\\n(Env Vars, ConfigMap, Secret)",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure::Payara Micro Runtime\\n(JavaEE Container)": "Payara Micro Runtime\\n(JavaEE Container)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeatherRepository\\n(Data Access Object)": "PayaraMicroWeatherRepository\\n(Data Access Object)",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer::PayaraMicroWeather\\n(JPA Entity)": "PayaraMicroWeather\\n(JPA Entity)",
+  "Cloud-Native Weather JavaEE Application::External Integration::OpenWeatherMap\\n(JAX-RS Client Interface)": "OpenWeatherMap\\n(JAX-RS Client Interface)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Health Check Endpoints\\n(Liveness & Readiness)": "Health Check Endpoints\\n(Liveness & Readiness)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::Metrics Endpoint\\n(/metrics)": "Metrics Endpoint\\n(/metrics)",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer::PayaraMicroWeatherResource\\n(REST API /api/weather)": "PayaraMicroWeatherResource\\n(REST API /api/weather)",
+  "Container & Orchestration::Docker Image\\n(Multi-stage, Distroless)": "Docker Image\\n(Multi-stage, Distroless)",
+  "Container & Orchestration::FluxCD\\n(GitOps Deployment)": "FluxCD\\n(GitOps Deployment)",
+  "Container & Orchestration::Kubernetes\\n(Deployment, Service, Kustomize)": "Kubernetes\\n(Deployment, Service, Kustomize)",
+  "Development & CI/CD::GitHub Actions\\n(CI/CD Pipeline)": "GitHub Actions\\n(CI/CD Pipeline)",
+  "Development & CI/CD::Skaffold\\n(Continuous Development)": "Skaffold\\n(Continuous Development)",
+  "Development & CI/CD::Tilt\\n(Local Development)": "Tilt\\n(Local Development)",
+  "External Systems::OpenWeatherMap API\\n(External Weather Service)": "OpenWeatherMap API\\n(External Weather Service)",
+  "External Systems::PostgreSQL Database\\n(Weather Data Store)": "PostgreSQL Database\\n(Weather Data Store)",
+  "Cloud-Native Weather JavaEE Application::Business Logic Layer": "Business Logic Layer",
+  "Cloud-Native Weather JavaEE Application::Configuration & Infrastructure": "Configuration & Infrastructure",
+  "Cloud-Native Weather JavaEE Application::Data Access Layer": "Data Access Layer",
+  "Cloud-Native Weather JavaEE Application::External Integration": "External Integration",
+  "Cloud-Native Weather JavaEE Application::Presentation Layer": "Presentation Layer",
+  "Cloud-Native Weather JavaEE Application": "Cloud-Native Weather JavaEE Application",
+  "Container & Orchestration": "Container & Orchestration",
+  "Development & CI/CD": "Development & CI/CD",
+  "External Systems": "External Systems"
+ },
+ "notes": []
+}

@@ -1,0 +1,49 @@
+@startuml
+package "ARGAEL - Argument Annotation Tool" {
+    package "Presentation Layer" {
+        component [ArgaelForm] as GUI
+        component [ReportFormatter] as RF
+    }
+
+    package "Data Management Layer" {
+        component [DataManager] as DM
+        component [ArgumentModel] as AM
+        component [SelectedItems] as SI
+        component [TreeNode] as TN
+        component [InitParams] as IP
+    }
+
+    package "IO Layer" {
+        component [IOManager] as IOM
+        component [FileUtils] as FU
+        component [StringUtils] as SU
+    }
+
+    package "Configuration & Storage" {
+        component [params.json] as PARAMS
+        component [users.txt] as USERS
+        component [JSONL Data Files] as JSONL
+        component [HTML Templates] as TEMPLATES
+    }
+
+    GUI --> DM : uses
+    GUI --> RF : generates
+    GUI --> IOM : read/write
+    GUI --> IP : initializes
+
+    RF --> TEMPLATES : applies
+
+    DM --> AM : manages
+    DM --> SI : maintains
+    DM --> TN : structures
+    DM --> IOM : persists via
+
+    IOM --> FU : uses
+    IOM --> SU : uses
+    IOM --> JSONL : operates on
+    IOM --> USERS : reads
+
+    IP --> PARAMS : loads from
+}
+
+@enduml

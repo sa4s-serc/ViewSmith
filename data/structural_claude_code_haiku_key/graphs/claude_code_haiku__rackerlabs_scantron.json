@@ -1,0 +1,212 @@
+{
+ "nodes": [
+  "API & Service Tier::Django Models\\n(Config, Engine, Site, Scan)",
+  "API & Service Tier::Email Alerts",
+  "API & Service Tier::REST API\\nDjango REST Framework",
+  "API & Service Tier::Result Processor\\n(CSV Conversion)",
+  "API & Service Tier::Scan Scheduler\\n(django-recurrence)",
+  "Data Tier::Database\\n(PostgreSQL)",
+  "Data Tier::NFS Storage\\n(Results, Targets)",
+  "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+  "Engine Tier (Distributed)::Engine 1\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine 2\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine N\\nnmap/masscan",
+  "Integration Layer::Big Data\\nAnalytics",
+  "Integration Layer::Email Service",
+  "Job Queue::Redis Queue\\n(RQ)",
+  "Scanning Tools::masscan",
+  "Scanning Tools::nmap",
+  "Web Tier::Nginx\\nReverse Proxy",
+  "Web Tier::Web Console\\nDjango",
+  "API & Service Tier",
+  "Data Tier",
+  "Deployment & Automation",
+  "Engine Tier (Distributed)",
+  "Integration Layer",
+  "Job Queue",
+  "Scanning Tools",
+  "Web Tier"
+ ],
+ "entity_nodes": [
+  "API & Service Tier::Django Models\\n(Config, Engine, Site, Scan)",
+  "API & Service Tier::Email Alerts",
+  "API & Service Tier::REST API\\nDjango REST Framework",
+  "API & Service Tier::Result Processor\\n(CSV Conversion)",
+  "API & Service Tier::Scan Scheduler\\n(django-recurrence)",
+  "Data Tier::Database\\n(PostgreSQL)",
+  "Data Tier::NFS Storage\\n(Results, Targets)",
+  "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+  "Engine Tier (Distributed)::Engine 1\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine 2\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine N\\nnmap/masscan",
+  "Integration Layer::Big Data\\nAnalytics",
+  "Integration Layer::Email Service",
+  "Job Queue::Redis Queue\\n(RQ)",
+  "Scanning Tools::masscan",
+  "Scanning Tools::nmap",
+  "Web Tier::Nginx\\nReverse Proxy",
+  "Web Tier::Web Console\\nDjango"
+ ],
+ "grouping_nodes": [
+  "API & Service Tier",
+  "Data Tier",
+  "Deployment & Automation",
+  "Engine Tier (Distributed)",
+  "Integration Layer",
+  "Job Queue",
+  "Scanning Tools",
+  "Web Tier"
+ ],
+ "edges": [
+  [
+   "API & Service Tier::Email Alerts",
+   "Integration Layer::Email Service"
+  ],
+  [
+   "API & Service Tier::REST API\\nDjango REST Framework",
+   "API & Service Tier::Django Models\\n(Config, Engine, Site, Scan)"
+  ],
+  [
+   "API & Service Tier::REST API\\nDjango REST Framework",
+   "Data Tier::Database\\n(PostgreSQL)"
+  ],
+  [
+   "API & Service Tier::REST API\\nDjango REST Framework",
+   "Job Queue::Redis Queue\\n(RQ)"
+  ],
+  [
+   "API & Service Tier::Result Processor\\n(CSV Conversion)",
+   "API & Service Tier::Email Alerts"
+  ],
+  [
+   "API & Service Tier::Result Processor\\n(CSV Conversion)",
+   "Data Tier::Database\\n(PostgreSQL)"
+  ],
+  [
+   "API & Service Tier::Result Processor\\n(CSV Conversion)",
+   "Data Tier::NFS Storage\\n(Results, Targets)"
+  ],
+  [
+   "API & Service Tier::Result Processor\\n(CSV Conversion)",
+   "Integration Layer::Big Data\\nAnalytics"
+  ],
+  [
+   "API & Service Tier::Scan Scheduler\\n(django-recurrence)",
+   "Data Tier::Database\\n(PostgreSQL)"
+  ],
+  [
+   "API & Service Tier::Scan Scheduler\\n(django-recurrence)",
+   "Job Queue::Redis Queue\\n(RQ)"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Data Tier::Database\\n(PostgreSQL)"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Engine Tier (Distributed)::Engine 1\\nnmap/masscan"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Engine Tier (Distributed)::Engine 2\\nnmap/masscan"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Engine Tier (Distributed)::Engine N\\nnmap/masscan"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Job Queue::Redis Queue\\n(RQ)"
+  ],
+  [
+   "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)",
+   "Web Tier::Web Console\\nDjango"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 1\\nnmap/masscan",
+   "Data Tier::NFS Storage\\n(Results, Targets)"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 1\\nnmap/masscan",
+   "Scanning Tools::masscan"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 1\\nnmap/masscan",
+   "Scanning Tools::nmap"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 2\\nnmap/masscan",
+   "Data Tier::NFS Storage\\n(Results, Targets)"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 2\\nnmap/masscan",
+   "Scanning Tools::masscan"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine 2\\nnmap/masscan",
+   "Scanning Tools::nmap"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine N\\nnmap/masscan",
+   "Data Tier::NFS Storage\\n(Results, Targets)"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine N\\nnmap/masscan",
+   "Scanning Tools::masscan"
+  ],
+  [
+   "Engine Tier (Distributed)::Engine N\\nnmap/masscan",
+   "Scanning Tools::nmap"
+  ],
+  [
+   "Job Queue::Redis Queue\\n(RQ)",
+   "Engine Tier (Distributed)::Engine 1\\nnmap/masscan"
+  ],
+  [
+   "Job Queue::Redis Queue\\n(RQ)",
+   "Engine Tier (Distributed)::Engine 2\\nnmap/masscan"
+  ],
+  [
+   "Job Queue::Redis Queue\\n(RQ)",
+   "Engine Tier (Distributed)::Engine N\\nnmap/masscan"
+  ],
+  [
+   "Web Tier::Nginx\\nReverse Proxy",
+   "API & Service Tier::REST API\\nDjango REST Framework"
+  ],
+  [
+   "Web Tier::Web Console\\nDjango",
+   "Web Tier::Nginx\\nReverse Proxy"
+  ]
+ ],
+ "undirected_edges": [],
+ "labels": {
+  "API & Service Tier::Django Models\\n(Config, Engine, Site, Scan)": "Django Models\\n(Config, Engine, Site, Scan)",
+  "API & Service Tier::Email Alerts": "Email Alerts",
+  "API & Service Tier::REST API\\nDjango REST Framework": "REST API\\nDjango REST Framework",
+  "API & Service Tier::Result Processor\\n(CSV Conversion)": "Result Processor\\n(CSV Conversion)",
+  "API & Service Tier::Scan Scheduler\\n(django-recurrence)": "Scan Scheduler\\n(django-recurrence)",
+  "Data Tier::Database\\n(PostgreSQL)": "Database\\n(PostgreSQL)",
+  "Data Tier::NFS Storage\\n(Results, Targets)": "NFS Storage\\n(Results, Targets)",
+  "Deployment & Automation::Ansible Playbooks\\n(Deploy, Configure)": "Ansible Playbooks\\n(Deploy, Configure)",
+  "Engine Tier (Distributed)::Engine 1\\nnmap/masscan": "Engine 1\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine 2\\nnmap/masscan": "Engine 2\\nnmap/masscan",
+  "Engine Tier (Distributed)::Engine N\\nnmap/masscan": "Engine N\\nnmap/masscan",
+  "Integration Layer::Big Data\\nAnalytics": "Big Data\\nAnalytics",
+  "Integration Layer::Email Service": "Email Service",
+  "Job Queue::Redis Queue\\n(RQ)": "Redis Queue\\n(RQ)",
+  "Scanning Tools::masscan": "masscan",
+  "Scanning Tools::nmap": "nmap",
+  "Web Tier::Nginx\\nReverse Proxy": "Nginx\\nReverse Proxy",
+  "Web Tier::Web Console\\nDjango": "Web Console\\nDjango",
+  "API & Service Tier": "API & Service Tier",
+  "Data Tier": "Data Tier",
+  "Deployment & Automation": "Deployment & Automation",
+  "Engine Tier (Distributed)": "Engine Tier (Distributed)",
+  "Integration Layer": "Integration Layer",
+  "Job Queue": "Job Queue",
+  "Scanning Tools": "Scanning Tools",
+  "Web Tier": "Web Tier"
+ },
+ "notes": []
+}

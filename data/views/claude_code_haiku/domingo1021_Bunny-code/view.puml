@@ -1,0 +1,95 @@
+@startuml BunnycodeDeploymentSequence
+
+actor User
+participant Client as "Client\nBrowser"
+participant Nginx as "Nginx\nReverse Proxy"
+participant Express as "Express\nBackend"
+participant JWT as "JWT\nAuthenticator"
+participant Redis as "Redis\nCache"
+participant MySQL as "MySQL\nDatabase"
+participant InfluxDB as "InfluxDB\nTime-series"
+participant Sandbox as "Docker\nSandbox"
+participant S3 as "AWS S3\nStorage"
+participant CloudWatch as "CloudWatch\nMonitoring"
+
+User -> Client: User Action
+Client -> Nginx: HTTP/HTTPS Request
+activate Nginx
+
+Nginx -> Express: Forward Request\n(Route & SSL)
+activate Express
+
+Express -> JWT: Validate JWT Token
+activate JWT
+JWT --> Express: Token Valid/Invalid
+deactivate JWT
+
+alt Invalid Token
+    Express --> Nginx: 401 Unauthorized
+    Nginx --> Client: Error Response
+else Valid Token
+    Express -> Redis: Check Cache\n(Project/User Data)
+    activate Redis
+
+    alt Cache Hit
+        Redis --> Express: Return Cached Data
+    else Cache Miss
+        deactivate Redis
+        Express -> MySQL: Query Data\n(User/Project/Version)
+        activate MySQL
+        MySQL --> Express: Return Records
+        deactivate MySQL
+
+        Express -> Redis: Store Result\nin Cache
+        activate Redis
+        Redis --> Express: Stored
+    end
+    deactivate Redis
+
+    alt Code Execution Request
+        Express -> Sandbox: Execute User Code\n(Isolated Container)
+        activate Sandbox
+        Sandbox --> Express: Execution Result\n(Output/Errors)
+        deactivate Sandbox
+
+        Express -> InfluxDB: Log Activity Metrics\n(Execution Time/CPU/Memory)
+        activate InfluxDB
+        InfluxDB --> Express: Metrics Stored
+        deactivate InfluxDB
+    else File Operation Request
+        Express -> S3: Upload/Retrieve Files\n(Code/Images/Recordings)
+        activate S3
+        S3 --> Express: File Response
+        deactivate S3
+    else Project Query Request
+        Express -> MySQL: Fetch Project/Battle Data
+        activate MySQL
+        MySQL --> Express: Return Data
+        deactivate MySQL
+    end
+
+    Express -> InfluxDB: Log Activity Data\n(User Action/Timestamp)
+    activate InfluxDB
+    InfluxDB --> Express: Stored
+    deactivate InfluxDB
+
+    Express -> CloudWatch: Send Logs/Events\n(Request/Response)
+    activate CloudWatch
+    CloudWatch --> Express: Acknowledged
+    deactivate CloudWatch
+
+    Express -> Redis: Update Cache\nwith Response
+    activate Redis
+    Redis --> Express: Updated
+    deactivate Redis
+
+    Express --> Nginx: Prepare Response
+    deactivate Express
+
+    Nginx --> Client: HTTP Response
+    deactivate Nginx
+
+    Client --> User: Render/Display Content
+end
+
+@enduml

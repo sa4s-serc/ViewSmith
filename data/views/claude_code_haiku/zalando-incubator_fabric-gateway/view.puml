@@ -1,0 +1,89 @@
+@startuml FabricGatewayControlFlow
+title Fabric Gateway Control Flow - Configuration Processing
+
+participant Admin
+participant "Kubernetes API" as K8sAPI
+participant "Validation Webhook" as Webhook
+participant "Fabric Gateway\nOperator" as Operator
+participant "IngressDerivation\nChain" as IDC
+participant "StackSet\nOperations" as StackOps
+participant "Ingress Controller" as IngressCtrl
+participant Skipper
+participant "Backend\nService" as Backend
+
+Admin -> K8sAPI: Create/Update FabricGateway CRD
+activate K8sAPI
+
+K8sAPI -> Webhook: ValidatingWebhook: Validate FabricGateway
+activate Webhook
+Webhook -> Webhook: Check CRD Constraints
+Webhook --> K8sAPI: Validation Result (Accept/Reject)
+deactivate Webhook
+
+alt Validation Failed
+  K8sAPI --> Admin: Admission Denied
+  deactivate K8sAPI
+else Validation Passed
+  K8sAPI -> K8sAPI: Persist FabricGateway Resource
+
+  K8sAPI -> Operator: Watch Event: FabricGateway Created/Updated
+  activate Operator
+
+  Operator -> IDC: Process FabricGateway Configuration
+  activate IDC
+
+  IDC -> StackOps: Discover Services from StackSets
+  activate StackOps
+  StackOps -> K8sAPI: Query StackSet Resources
+  activate K8sAPI
+  K8sAPI --> StackOps: Return Service Endpoints & Versions
+  deactivate K8sAPI
+  StackOps --> IDC: Return Discovered Services & Hosts
+  deactivate StackOps
+
+  IDC -> IDC: Apply Authentication Filters\n(Zalando IAM Service Tokens)
+  IDC -> IDC: Apply Authorization Filters\n(Scope-based)
+  IDC -> IDC: Apply Rate-Limiting Filters
+  IDC -> IDC: Apply CORS Filters
+  IDC -> IDC: Derive Skipper Routes
+  IDC -> IDC: Generate Ingress Resources
+  IDC --> Operator: Return Configured Ingress Resources
+  deactivate IDC
+
+  Operator -> K8sAPI: Create/Update Ingress Resources\n(Zero-Downtime Transitions)
+  activate K8sAPI
+  K8sAPI --> Operator: Ingress Resource Persisted
+  deactivate K8sAPI
+
+  K8sAPI -> IngressCtrl: Watch Event: Ingress Created/Updated
+  activate IngressCtrl
+  IngressCtrl -> Skipper: Apply New Routes & Filters
+  activate Skipper
+  Skipper -> Skipper: Configure Route Chain\n(Auth, AuthZ, RateLimit, CORS)
+  Skipper --> IngressCtrl: Routes Configured Successfully
+  deactivate Skipper
+  IngressCtrl --> K8sAPI: Ingress Resource Processed
+  deactivate IngressCtrl
+
+  Operator --> Admin: Gateway Configuration Applied
+  deactivate Operator
+  deactivate K8sAPI
+
+  note over Admin, Backend
+    System Ready for Traffic
+  end note
+
+  Admin -> Skipper: Send HTTP Request to API
+  activate Skipper
+  Skipper -> Skipper: Evaluate Auth Filters
+  Skipper -> Skipper: Evaluate AuthZ Filters
+  Skipper -> Skipper: Evaluate RateLimit Filters
+  Skipper -> Backend: Route Request to Backend Service
+  activate Backend
+  Backend --> Skipper: Response
+  deactivate Backend
+  Skipper --> Admin: Return Response
+  deactivate Skipper
+end
+
+@enduml

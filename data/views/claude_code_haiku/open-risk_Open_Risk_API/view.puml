@@ -1,0 +1,49 @@
+@startuml
+
+title Open Risk API - Deployment Architecture (Component Diagram)
+
+package "Client Deployment" {
+    component [API Explorer\n(Python Client)] as Explorer
+}
+
+package "Model Server Deployment\n(Flask Application)" {
+    component [Model Server\nCore] as ModelServer
+    component [RDFlib\nMetadata Manager] as RDFManager
+    component [Concentration Metrics\nLibrary] as ConcentrationLib
+    component [OpenCPM NPL\nConcentration Module] as OpenCPM
+}
+
+package "Data Server Deployment\n(Python-Eve Application)" {
+    component [Data Server\nCore] as DataServer
+}
+
+database "MongoDB\nData Backend" as MongoDB
+
+package "Risk Computation\nComponents" {
+    component [HHI Index\nComputation] as HHI
+    component [Gini Index\nComputation] as Gini
+    component [Shannon Index\nComputation] as Shannon
+}
+
+interface "Model REST API\nEndpoint" as ModelAPI
+interface "Data REST API\nEndpoint" as DataAPI
+
+' Client to Server Communication
+Explorer --> ModelAPI : HTTP Request
+ModelAPI - ModelServer
+
+Explorer --> DataAPI : HTTP Request
+DataAPI - DataServer
+
+' Model Server Internal Component Relationships
+ModelServer --> RDFManager : Query Model Metadata
+ModelServer --> ConcentrationLib : Execute Calculations
+ConcentrationLib --> OpenCPM : Concentration\nComputation Engine
+OpenCPM --> HHI : Invoke
+OpenCPM --> Gini : Invoke
+OpenCPM --> Shannon : Invoke
+
+' Data Server to Database Connection
+DataServer --> MongoDB : Read/Write\nPortfolio Data
+
+@enduml

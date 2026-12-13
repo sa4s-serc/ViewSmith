@@ -1,0 +1,66 @@
+@startuml GatewayXM_Architecture
+!theme plain
+title exmgr_GatewayXM - Component Architecture
+
+package "Data Sources Layer" {
+    component [ModBus Smart Meters] as ModBus
+    component [ESP8266/ESP32 Sensor Nodes] as SensorNodes
+}
+
+package "GatewayXM - IoT Gateway" {
+    package "Eclipse Kura (OSGi Runtime)" {
+        component [ModBus Driver Bundle] as ModBusDriver
+        component [MQTT Client Bundle] as MQTTClient
+        component [Thingsboard Integration Bundle] as TBBundle
+        component [OTA Update Manager Bundle] as OTABundle
+        component [Service Registry] as Registry
+    }
+}
+
+package "Middleware & Message Broker Layer" {
+    component [Artemis MQTT Broker] as Artemis
+}
+
+package "Cloud & IoT Platform Layer" {
+    component [Thingsboard IoT Platform] as Thingsboard
+}
+
+package "Deployment & Infrastructure Layer" {
+    package "Container Management" {
+        component [Resin.io (Balena)] as Resin
+        component [Docker Container] as Docker
+    }
+    component [Agile-Stack] as AgileStack
+}
+
+note as N1
+  Layered Architecture:
+  - Data Sources: Collect telemetry
+  - Gateway: Process and aggregate
+  - Middleware: Asynchronous messaging
+  - Cloud: Storage and visualization
+  - Infrastructure: Deployment
+end note
+
+' Data Flow Relationships
+ModBus --> ModBusDriver : "ModBus Protocol"
+SensorNodes --> Artemis : "MQTT Publish\n(Telemetry)"
+Artemis --> MQTTClient : "MQTT Subscribe"
+ModBusDriver --> Registry : "Register Service"
+MQTTClient --> Registry : "Register Service"
+Registry --> TBBundle : "Service Injection\n(Dependency)"
+TBBundle --> Thingsboard : "Forward Data\n(HTTP/MQTT)"
+TBBundle --> Registry : "Consumes Services"
+OTABundle --> SensorNodes : "Device OTA Updates"
+OTABundle --> Resin : "Gateway OTA Trigger"
+AgileStack --> Docker : "Contains"
+Docker --> Kura : "Runtime Container"
+Resin --> Docker : "Manages Deployment"
+
+' Internal Gateway relationships
+ModBusDriver --|> Registry : "implements"
+MQTTClient --|> Registry : "implements"
+TBBundle --|> Registry : "implements"
+OTABundle --|> Registry : "implements"
+
+@enduml
