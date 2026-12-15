@@ -587,6 +587,21 @@ add('motiv.pilot_attempts', 'Sec. II', '30', lambda C: P4()['attempts'], i)
 add('motiv.pilot_import', 'Sec. II', '67', lambda C: P4()['share']['non-existent import'], i)
 add('motiv.pilot_syntax', 'Sec. II', '27', lambda C: P4()['share']['syntax error'], i)
 
+# human evaluation (Table: human ratings, averaged over both raters; results/human_eval.json)
+H = lambda C, s, c, k: C.human['consensus'][s][c][k]  # noqa: E731
+for _s in ('slm_k2', 'archview_claude35', 'claude_code_haiku', 'base_k2'):
+    for _c, _cn in (('accuracyRating', 'accuracy'), ('detailRating', 'detail')):
+        for _k in 'MPN':
+            add(f'human.{_s}.{_cn}.{_k}', 'Table: human evaluation',
+                {('slm_k2', 'accuracy'): ('5.3', '52.6', '42.1'), ('slm_k2', 'detail'): ('13.2', '52.6', '34.2'),
+                 ('archview_claude35', 'accuracy'): ('10.5', '39.5', '50.0'),
+                 ('archview_claude35', 'detail'): ('23.7', '39.5', '36.8'),
+                 ('claude_code_haiku', 'accuracy'): ('10.5', '44.7', '44.7'),
+                 ('claude_code_haiku', 'detail'): ('31.6', '23.7', '44.7'),
+                 ('base_k2', 'accuracy'): ('0.0', '13.2', '86.8'), ('base_k2', 'detail'): ('2.6', '10.5', '86.8')
+                 }[(_s, _cn)]['MPN'.index(_k)],
+                lambda C, s=_s, c=_c, k=_k: H(C, s, c, k), f1)
+
 # where each number stands in the paper of 2026-12-04 (after the failure table became Fig. 2)
 TABLE = {'Table II': 'Fig. 3', 'Fig. 2': 'Fig. 3', 'Table III': 'Table II', 'Table IV': 'Fig. 2 (bar labels, shares)',
          'Table VII': 'Table III', 'Table VIII': 'Table IV', 'Table VIII caption': 'Table IV caption'}

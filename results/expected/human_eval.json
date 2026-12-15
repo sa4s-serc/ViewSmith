@@ -1,0 +1,352 @@
+{
+ "raters": [
+  "rater1",
+  "rater2"
+ ],
+ "views_rated": 62,
+ "per_system": {
+  "slm_k2": {
+   "accuracyRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 0,
+     "partially": 13,
+     "does_not": 6,
+     "mean": 0.6842105263157895
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 2,
+     "partially": 7,
+     "does_not": 10,
+     "mean": 0.5789473684210527
+    },
+    "mean_both": 0.631578947368421
+   },
+   "detailRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 2,
+     "partially": 10,
+     "does_not": 7,
+     "mean": 0.7368421052631579
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 3,
+     "partially": 10,
+     "does_not": 6,
+     "mean": 0.8421052631578947
+    },
+    "mean_both": 0.7894736842105263
+   }
+  },
+  "archview_claude35": {
+   "accuracyRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 1,
+     "partially": 8,
+     "does_not": 10,
+     "mean": 0.5263157894736842
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 3,
+     "partially": 7,
+     "does_not": 9,
+     "mean": 0.6842105263157895
+    },
+    "mean_both": 0.6052631578947368
+   },
+   "detailRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 5,
+     "partially": 8,
+     "does_not": 6,
+     "mean": 0.9473684210526315
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 4,
+     "partially": 7,
+     "does_not": 8,
+     "mean": 0.7894736842105263
+    },
+    "mean_both": 0.868421052631579
+   }
+  },
+  "claude_code_haiku": {
+   "accuracyRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 4,
+     "partially": 12,
+     "does_not": 3,
+     "mean": 1.0526315789473684
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 0,
+     "partially": 5,
+     "does_not": 14,
+     "mean": 0.2631578947368421
+    },
+    "mean_both": 0.6578947368421053
+   },
+   "detailRating": {
+    "rater1": {
+     "n": 19,
+     "meets": 10,
+     "partially": 5,
+     "does_not": 4,
+     "mean": 1.3157894736842106
+    },
+    "rater2": {
+     "n": 19,
+     "meets": 2,
+     "partially": 4,
+     "does_not": 13,
+     "mean": 0.42105263157894735
+    },
+    "mean_both": 0.868421052631579
+   }
+  },
+  "base_k2": {
+   "accuracyRating": {
+    "rater1": {
+     "n": 5,
+     "meets": 0,
+     "partially": 3,
+     "does_not": 2,
+     "mean": 0.6
+    },
+    "rater2": {
+     "n": 5,
+     "meets": 0,
+     "partially": 2,
+     "does_not": 3,
+     "mean": 0.4
+    },
+    "mean_both": 0.5
+   },
+   "detailRating": {
+    "rater1": {
+     "n": 5,
+     "meets": 1,
+     "partially": 2,
+     "does_not": 2,
+     "mean": 0.8
+    },
+    "rater2": {
+     "n": 5,
+     "meets": 0,
+     "partially": 2,
+     "does_not": 3,
+     "mean": 0.4
+    },
+    "mean_both": 0.6
+   }
+  }
+ },
+ "judge_agreement": {
+  "rater1": {
+   "clarity": 0.9838709677419355,
+   "completeness": 0.9193548387096774,
+   "consistency": 0.9838709677419355
+  },
+  "rater2": {
+   "clarity": 1.0,
+   "completeness": 0.9838709677419355,
+   "consistency": 0.9516129032258065
+  }
+ },
+ "pairs": {
+  "accuracyRating": {
+   "archview_claude35": {
+    "higher": 4,
+    "equal": 9,
+    "lower": 6
+   },
+   "claude_code_haiku": {
+    "higher": 6,
+    "equal": 6,
+    "lower": 7
+   },
+   "base_k2": {
+    "higher": 2,
+    "equal": 1,
+    "lower": 2
+   }
+  },
+  "detailRating": {
+   "archview_claude35": {
+    "higher": 5,
+    "equal": 6,
+    "lower": 8
+   },
+   "claude_code_haiku": {
+    "higher": 6,
+    "equal": 4,
+    "lower": 9
+   },
+   "base_k2": {
+    "higher": 3,
+    "equal": 0,
+    "lower": 2
+   }
+  }
+ },
+ "consensus": {
+  "slm_k2": {
+   "accuracyRating": {
+    "M": 5.2631578947368425,
+    "P": 52.63157894736842,
+    "N": 42.10526315789474
+   },
+   "detailRating": {
+    "M": 13.157894736842104,
+    "P": 52.63157894736842,
+    "N": 34.21052631578947
+   }
+  },
+  "archview_claude35": {
+   "accuracyRating": {
+    "M": 10.526315789473685,
+    "P": 39.473684210526315,
+    "N": 50.0
+   },
+   "detailRating": {
+    "M": 23.68421052631579,
+    "P": 39.473684210526315,
+    "N": 36.8421052631579
+   }
+  },
+  "claude_code_haiku": {
+   "accuracyRating": {
+    "M": 10.526315789473685,
+    "P": 44.73684210526316,
+    "N": 44.73684210526316
+   },
+   "detailRating": {
+    "M": 31.57894736842105,
+    "P": 23.68421052631579,
+    "N": 44.73684210526316
+   }
+  },
+  "base_k2": {
+   "accuracyRating": {
+    "M": 0.0,
+    "P": 13.157894736842104,
+    "N": 86.84210526315789
+   },
+   "detailRating": {
+    "M": 2.6315789473684212,
+    "P": 10.526315789473685,
+    "N": 86.84210526315789
+   }
+  }
+ },
+ "judge_disagreements": [
+  [
+   "S01",
+   "C",
+   "ArchView (Claude 3.5 Sonnet)",
+   "rater1",
+   "clarity",
+   "Partially Meets Expectations",
+   "The view is not understandable"
+  ],
+  [
+   "S01",
+   "C",
+   "ArchView (Claude 3.5 Sonnet)",
+   "rater2",
+   "consistency",
+   "Partially Meets Expectations",
+   "noo, the ground truth is pacakges, but this is icons"
+  ],
+  [
+   "S02",
+   "B",
+   "ArchView (Claude 3.5 Sonnet)",
+   "rater2",
+   "completeness",
+   "Does Not Meet Expectations",
+   "I think it should be partial, because the POV is similar"
+  ],
+  [
+   "S02",
+   "B",
+   "ArchView (Claude 3.5 Sonnet)",
+   "rater2",
+   "consistency",
+   "Does Not Meet Expectations",
+   "it should be partial, although there is no color coding"
+  ],
+  [
+   "S04",
+   "C",
+   "ArchView (Claude 3.5 Sonnet)",
+   "rater1",
+   "consistency",
+   "Partially Meets Expectations",
+   "It is not even clear how this flow is going"
+  ],
+  [
+   "S04",
+   "D",
+   "Claude Code (Haiku 4.5)",
+   "rater1",
+   "completeness",
+   "Partially Meets Expectations",
+   "I feel its more complete with all details here."
+  ],
+  [
+   "S04",
+   "D",
+   "Claude Code (Haiku 4.5)",
+   "rater2",
+   "consistency",
+   "Partially Meets Expectations",
+   "this is completely disagreement with groundtruth"
+  ],
+  [
+   "S06",
+   "B",
+   "Claude Code (Haiku 4.5)",
+   "rater1",
+   "completeness",
+   "Does Not Meet Expectations",
+   "Partially meets.  Some responsibilities are captured well. "
+  ],
+  [
+   "S13",
+   "A",
+   "ViewSmith (K2 Horizon 7B)",
+   "rater1",
+   "completeness",
+   "Does Not Meet Expectations",
+   "\"Partially Meets Expectations\""
+  ],
+  [
+   "S14",
+   "A",
+   "Claude Code (Haiku 4.5)",
+   "rater1",
+   "completeness",
+   "Does Not Meet Expectations",
+   "Partially meets. Many aspects are preserved."
+  ],
+  [
+   "S15",
+   "B",
+   "ViewSmith (K2 Horizon 7B)",
+   "rater1",
+   "completeness",
+   "Does Not Meet Expectations",
+   "Partial expectations. Some components are captured."
+  ]
+ ]
+}

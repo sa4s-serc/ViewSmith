@@ -139,10 +139,11 @@ Tested with Python 3.13 and the pinned versions in `requirements.txt`. All rando
 | `results/judge_archview_slm_key/` | the ratings of the 17 views drawn by ArchView on SLMs (separate blind batch) |
 | `results/archview_slm.json` | ArchView on SLMs: outcome of every drawing attempt (Fig. 2); means and rating counts of all 11 systems with SSIM (Fig. 3, Table III); ViewSmith vs. ArchView on the same SLM (RQ1 text) and the SSIM pairs |
 | `results/claude_code.json`, `claude_code_haiku.json` | Claude Code with Claude 3.5 Sonnet and with Claude Haiku 4.5 (third and fourth blind batches): ratings, structural metrics, SSIM, judge drift against the main batch |
+| `results/human_eval.json` | human evaluation: two blinded raters on 19 repositories, Accuracy and Level of Detail per system averaged over both raters, agreement with the judge's ratings |
 | `results/tables/` | the result tables as CSV, with unrounded values |
 
-A run passes when every number of the paper equals its recomputed value as printed, and the ten result files equal
-those in `results/expected/`. 400 numbers are checked, including those in the running text. One of them counts
+A run passes when every number of the paper equals its recomputed value as printed, and the eleven result files equal
+those in `results/expected/`. 424 numbers are checked, including those in the running text. One of them counts
 words in the judges' justifications (the share of clarity comments about crossing, tangled or overlapping edges); its
 keyword rule is `CROSSING` in `reproduce.py`.
 
