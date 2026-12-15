@@ -1,0 +1,1652 @@
+{
+ "study": "arch-view-eval-v1",
+ "samples": [
+  {
+   "id": "S01",
+   "repository": "batatero/arquiteturaPHP00",
+   "spec": {
+    "Repository Name": "batatero/arquiteturaPHP00",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "low",
+    "Components Nature": "packages, classes, functions",
+    "Connectors Nature": "inheritance, dependencies",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "UML",
+    "Architectural Styles": "MVC",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are labeled and stereotyped, but the layout is cluttered with many long dashed arrows crossing subsystem boundaries, some redundant or circular edges (Doctrine/Cubrid both ways), and a generic 'Model layer' package node nested oddly inside the model subsystem, making the layering hard to follow."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Captures FactoryBusiness, usuarioBusiness, FactoryDAO, GenericDAO and UsuarioDAO, but omits SuaView, CalculadoraSariosFuncionarios, SuaController, UsuarioController, UsuarioFacade/SuaFacade, SuaBusiness, SeuDAO, the Entities package (Usuario, SuaEntities) and all method signatures. Adds CodeIgniter, Doctrine, Cubrid and CI_Controller, which are not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform (component boxes, dashed dependencies, one generalization arrow) and the overall View/Controller/Model layering and the factory-to-business/DAO pattern loosely match the ground truth. However the Facade sits outside the model, View and Controller are reduced to single framework nodes, and the persistence/framework subsystems change the structure away from the original."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Packages and components are labelled and most edges are named, but the very wide layout has long crossing edges (e.g. Business Logic to DAO, index.php to Controller) and dense Doctrine internals that obscure the main layered structure."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Controller, Facade, business factory/logic, DAO factory, DAO and GenericDAO are represented. Missing are the View layer (SuaView, CalculadoraSalariosFuncionarios), Entities (Usuario), the concrete classes (UsuarioFacade, UsuarioBusiness, UsuarioDAO, SeuDAO) and the implementDAO grouping; many extra Doctrine ORM, Symfony and infrastructure components are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Component notation is uniform, but Facade is placed in the presentation layer instead of the Model package, the View layer is absent, and a large Doctrine framework dominates, diverging from the ground truth's View-Controller-Model(Facade/Business/DAO/Entities) structure."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The left-to-right layer flow is easy to follow, but nodes are mostly identical PHP logos distinguished only by captions, a Laravel logo is used for 'Facade', the DAO label sits detached from its icon, and connectors are unlabeled."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only the layer names Controller, Facade, Business and DAO are kept; the View layer, all classes (SuaView, UsuarioController, UsuarioFacade, BusinessFactory, UsuarioBusiness, DAOFactory, GenericDAO, UsuarioDAO/SeuDAO), the Entities package and the generalization and dependency relations are missing; MySQL, MongoDB and a message queue are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Arrow style is uniform and the Controller to Facade to Business to DAO chain mirrors the ground truth's layering, but the diagram swaps UML packages and classes for technology logos and inconsistently mixes framework branding, so it is only partly aligned."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": true
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "repository": "btcpayserver/btcpayserver-doc",
+   "spec": {
+    "Repository Name": "btcpayserver/btcpayserver-doc",
+    "Concern": "deployment",
+    "Behavior": "static",
+    "Granularity": "low",
+    "Components Nature": "packages, containers, functions, devices",
+    "Connectors Nature": "dependencies",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "client-server",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "y",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are clearly labelled and a legend distinguishes plugin repos, the hub repo, docs components and build tools. Readability suffers from many long green dashed 'clone + copy' edges sweeping across the canvas, and edge labels sit far from their lines. The legend items are scattered in a row with no frame and look like ordinary nodes."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Almost none of the ground truth's elements appear: btcpayserver-docker, the btcpay-setup/up/down/update scripts, Docker-Compose-Generator, the .env and BTCPAYGEN variables, the generated docker-compose.yml, Docker fragments, Production nginx template, Docker images / Docker Hub, the CircleCI multi-arch build (ARM32v7, AMD64, Qemu, Raspberry Pi), Tooling / bitcoin-cli and the third-party plugins hub (Shitcoins, Librepatron, Quickbook). Instead the diagram shows a documentation-site build pipeline (VuePress theme, markdown preprocessing, GitHub Actions), which is extra, unrelated content. Only WooCommerce and Docker overlap, loosely."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Internal styling largely follows its legend, though edge colours (blue, black, red, green, purple) and dash patterns are many. However, the diagram is neither structurally nor semantically aligned with the ground truth: it describes a docs repository's build and navigation, not the Docker deployment and tooling architecture with the script-to-compose-generator flow and CI image pipeline."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Readable hub-and-spoke layout with labeled nodes, but edges are unlabeled, 'API Integration' appears twice as separate nodes, and the curved return edges from Build Scripts and Custom Theme are ambiguous."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "None of the ground truth content appears. Missing btcpayserver-docker, the setup/update/up/down scripts, Docker-Compose-Generator, the .env and generated yml files, extensibility, tooling and docker fragments, nginx and Docker images, Docker Hub, the CircleCI multi-arch build (ARM32v7/AMD64), third-party plugins and the legend. Instead it describes an unrelated VuePress documentation site."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Node style is uniform, but there is no structural or semantic match to the ground truth's BTCPay Docker deployment and build pipeline, and the ground truth's color-coded categories (tooling scripts, setup information) are not reflected."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components and packages are clearly named and edges are labelled, but many long curved edges cross between packages (e.g. Docker Container 'contains' and Manual Installation 'requires' arrows), and labels such as 'runs'/'processes' overlap near the Markdown Preprocessor."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Apart from btcpay-setup.sh, environment configuration, Docker and Raspberry Pi, most ground-truth elements are missing: btcpayserver-docker, btcpay-update.sh, btcpay-up/down.sh, Docker-Compose-Generator, BTCPAYGEN variables, generated docker-compose.yml, Build.sh, Extensibility/Tooling/Docker fragments, nginx templates, third-party plugins (Woocommerce etc.), Docker Hub and the CircleCI multi-arch (ARM32v7/AMD64) image pipeline. Documentation-site components (VuePress, Markdown) are extra."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "UML notation is applied uniformly, but the diagram describes a documentation site plus generic BTCPay deployment rather than the ground truth's btcpayserver-docker tooling/setup and image build flow, so it is not structurally or semantically aligned."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean top-down layout with a legend, descriptive node names (BTCPay Server, NBXplorer, Postgresql, LND, ElectrumX, Bitcoin Core) and labeled relations; a couple of edge labels are truncated ('stores, invoices,', 'from bit') but overall it is easy to read."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "The ground truth depicts the btcpayserver-docker deployment tooling: btcpay-setup.sh/up/down/update scripts, Docker-Compose-Generator, .env and BTCPAYGEN variables, docker fragments, nginx template, third-party plugins, Docker Hub, CircleCI multi-arch builds (ARM32v7, AMD64, Raspberry Pi). None of these appear; the generated diagram instead shows a runtime service view with elements not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Internally uniform styling, but structurally and semantically misaligned with the ground truth: it models runtime service dependencies rather than the build/setup script and image pipeline, and the ground truth's color-coding (tooling scripts vs setup information) has no counterpart."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "repository": "bianjieai/tibc",
+   "spec": {
+    "Repository Name": "bianjieai/tibc",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "medium",
+    "Components Nature": "layers, technologies, functions, DBs",
+    "Connectors Nature": "NA",
+    "QAs": "maintainability, security",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes",
+    "Architectural Styles": "layered",
+    "Shapes": "rectangles",
+    "Colored?": "n",
+    "Connectors Direction": "NA",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "n"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are clearly named and grouped, but the many crossing 'uses'/'implements' edges create a dense tangle, and Core Transport (TIBC/TAO) sits unconnected inside the Core Layer."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only Ethereum and BSC (and arguably Tendermint for Cosmos/IRIS Hub) map to the ground truth. Missing WenChang Chain and BSN Hub, the business components updateClient and pendingDatagrams, and the persistence layer's log, config and cache. Adds many elements not in the ground truth (NFT Transfer, Relayer Algorithms, Packet Routing, Host Environments, Proof, TIBC Protocol, ClientState, Routing rules store)."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Styling is uniform, but the ground truth is a simple three-tier stack (Business / Data / Persistence) with no edges, while the generated diagram is a dependency graph with different layers (App, Client, Core), so it is not structurally or semantically aligned."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are named with TICS identifiers and grouped in labeled packages, but orthogonal connectors overlap and cross packages, and several labels (implements, uses semantics) are placed ambiguously, making relationships hard to trace."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Of the ground truth's layered elements only Ethereum, BSC and (as Tendermint) Cosmos/IRIS hubs appear. Missing updateClient and pendingDatagrams (business layer), WenChang Chain and BSN Hub, and the entire persistence layer (log, config, cache); adds TIBC protocol specification components not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Notation is internally uniform, but the structure does not align with the ground truth's three-layer (business/data/persistence) relayer view; it instead depicts the TIBC protocol specification modules, so semantic alignment is weak."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Layered grouping is readable and nodes are labeled, but a tangle of unlabeled crossing connectors between layers obscures relationships, and generic Lambda icons are reused for conceptual modules, giving little visual distinction."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only Ethereum and BSC (as clients) overlap with the ground truth; updateClient, pendingDatagrams, WenChang Chain, BSN Hub, Cosmos/IRIS Hub and the persistence layer (log, config, cache) are missing, while many extras (Client Semantics, Port & Packet, API Gateway, Message Queue, MongoDB state storage, NFT Transfer) are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Both use a layered structure and styling is uniform, but the layers differ (Core Protocol/Client/Relayer/Applications vs Business/Data/Persistence), the ground truth has no inter-component connectors while the generated adds many, and cloud service icons (Lambda, Nginx, RabbitMQ) misrepresent the relayer's modules."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": true
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "repository": "LouisvilleMetro/WazeCCPProcessor",
+   "spec": {
+    "Repository Name": "LouisvilleMetro/WazeCCPProcessor",
+    "Concern": "control_flow",
+    "Behavior": "dynamic",
+    "Granularity": "low",
+    "Components Nature": "functions, data",
+    "Connectors Nature": "control_flow",
+    "QAs": "functional_suitability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "icons_and_arrows",
+    "Architectural Styles": "event-driven",
+    "Shapes": "icons",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": true
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "A clean, numbered top-down flow with descriptive names, but some edge labels are truncated ('into w', 'data via') and the queue directly writing to the database hides the processing step."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Omits the CloudWatch scheduled event, the SNS topic triggered by S3, the processor Lambda, the dead letter SQS queue, the CloudWatch alarms and SNS notifications, the completed S3 bucket, and the optional completion SNS topic; adds a Users/API Consumers node absent from the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform, and the core Waze -> Lambda -> S3 -> queue -> database path matches, but the flow is simplified and partly reordered (Lambda publishes to the queue rather than S3 -> SNS -> SQS), with no failure-handling branch."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are labeled with AWS icons and grouped into Data Collection, Processing Pipeline and Storage & API, but edges carry no labels or step numbers and many lines converge on Monitoring and PostgreSQL, making the flow hard to read compared with the ground truth's numbered annotated steps."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Captures Waze source, download Lambda, S3 inbound bucket, queue, processing Lambda, notifications, monitoring and the database, but omits the scheduled CloudWatch Event trigger, SNS topic triggered by S3 ObjectCreated, dead letter queue with its CloudWatch alarms and SNS notifications, and the completed S3 bucket; adds an API endpoint, waze-data-api and separate alerts/jams/irregularities Lambdas."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Iconography is uniform, but the flow diverges: the ground truth routes S3 -> SNS -> SQS -> processor Lambda -> RDS/completed bucket/SNS, whereas here a Lambda reads S3 directly and feeds a queue to type-specific Lambdas, and the failure-handling path is absent."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Well-organized sequence diagram with descriptive participant names, clearly labeled messages, and phase separators (Ingestion, Processing, API Query) that make the flow easy to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers the main flow: CloudWatch trigger, Lambda fetching Waze data, saving to S3, SNS/SQS-driven processing and database writes. Missing the dead letter queue, CloudWatch alarms with SNS notifications, the completed S3 bucket move, and the failsafe alarm->SNS->Lambda path; adds API Gateway/API Lambda/Client and splits processing into three Lambdas not shown in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is consistent throughout, but a sequence diagram differs structurally from the ground truth's AWS-icon component flow, and some ordering differs (S3 event triggers Lambda directly rather than via SNS topic into SQS)."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "repository": "ShiftLeftSecurity/traceleft",
+   "spec": {
+    "Repository Name": "ShiftLeftSecurity/traceleft",
+    "Concern": "deployment, control_flow",
+    "Behavior": "dynamic",
+    "Granularity": "low",
+    "Components Nature": "technologies, functions",
+    "Connectors Nature": "function_calls",
+    "QAs": "maintainability, functional_suitability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "event-driven",
+    "Shapes": "rectangles, squares, cylinders",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "y",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Boxes are clearly labeled and grouped, but the very wide, flat layout is hard to read and arrows cross cluster borders awkwardly; it describes Go library dependencies rather than a system architecture."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Missing all ground truth elements: Kprobe/Kretprobe/K{ret}probe, Prog Map, Ret Prog Map, Prog ID Map, handle_syscall_write event handler programs, Perf Event Map, TraceLeft, and the Call/Update/Events flows. Shown components (text processing, system calls, CLI) are extraneous."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Internal styling is uniform, but the structure (three independent library trees) has no semantic alignment with the ground truth's eBPF tracing pipeline."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are labeled with descriptive names (BPF maps, probe/probe.go, tracer/tracer.go, eBPF hooks) and flow left-to-right with labeled edges, but the diagram is very wide with small text, mixes file paths with concepts, and the codegen/metrics side branches dilute the core kernel-to-userspace flow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "It captures kprobe hooks on syscalls (sys_write, inet_csk_accept), BPF maps including program-id map and BPF_MAP_TYPE_PROG_ARRAY per-syscall dispatch, an events/ring buffer, and the userspace tracer consuming events. Missing are the explicit Kprobe/Kretprobe split, the Prog Map/Ret Prog Map (pid->fd) tables, the 'Call' tail-call edges to handle_syscall_* event handler programs with perf_event_output, and TraceLeft's 'Update' edges into the maps. It adds codegen (protobuf, generated structs), CLI, and metrics/aggregator elements not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Shapes and colors are applied uniformly by category (folders for generated code, cylinders for data, rounded boxes for Go components) with a legend, but structurally it is a codebase/module view rather than the ground truth's runtime view of main eBPF program, map tables, tail-called handler programs, perf event map and TraceLeft update loop."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The sequence diagram is readable, with clear lifeline names, activation bars and an alt fragment, but several participants (Text Processing with norm/collate/idna, Output Formatter) describe library dependencies rather than meaningful architecture, which makes the purpose of the flow unclear."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Nearly all ground-truth elements are missing: Kprobe/Kretprobe/K(ret)probe, Prog Map, Ret Prog Map, Prog ID Map, Main eBPF Program, handle_syscall_write event handler programs, Perf Event Map, the tail 'Call' links, TraceLeft 'Update' flows and Events path. Only a generic 'eBPF & Monitoring' lifeline hints at this; Unicode/IDNA processing and Windows API branches are extraneous."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Notation is internally uniform UML sequence style, but the diagram is a CLI control-flow sequence that does not align structurally or semantically with the ground truth's eBPF program/map data-flow architecture."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Readable layout with numbered, labeled edges and distinct shapes for storage and maps. Some labels are truncated ('generates events via...', 'uses (eBPF, kprobes, perf ring...'), the Traced Application uses a person icon, and Linux Kernel sits outside the host boundary oddly."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Retains TraceLeft and a perf event map with events flowing to TraceLeft. Missing the Main eBPF Program with Kprobe/Kretprobe/K{ret}probe, Prog Map, Ret Prog Map, Prog ID Map, the event handler eBPF programs (handle_syscall_write), the tail 'Call' links, and TraceLeft's 'Update' of the maps. Adds Event Aggregator, output sinks and Local File Output not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is mostly uniform, but it is a high-level tool/context view rather than the ground truth's internal eBPF program/map dispatch structure, so structural alignment is weak."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "repository": "tarhses/esp-alarm-clock",
+   "spec": {
+    "Repository Name": "tarhses/esp-alarm-clock",
+    "Concern": "control_flow",
+    "Behavior": "dynamic",
+    "Granularity": "medium",
+    "Components Nature": "packages",
+    "Connectors Nature": "control_flow",
+    "QAs": "functional_suitability, reliability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "event-driven",
+    "Shapes": "rectangles, circles",
+    "Colored?": "n",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": true
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Lifelines (Main, Storage, Network, Potentiometer, Alarm, Display, Sound) and messages are clearly labelled, but the very long diagram with deeply nested par/loop/alt fragments is hard to follow compared to the compact event-queue view of the ground truth."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "The central Event queue is absent and the named events (CONNECTED, DISCONNECTED, CHANGED, TICK, ENABLED, DISABLED, STARTED, STOPPED, DELAYED) are not shown; modules communicate directly instead. It adds Main and Storage components and many initialisation details that are not in the ground truth. Module responsibilities (NTP sync, config.json, button interrupts, sound playback, e-paper drawing) are partly covered."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Sequence notation is applied uniformly, and the five modules from the ground truth appear as lifelines. However, the publish/subscribe structure through a single event queue is replaced by direct calls and a control-flow sequence, so it is structurally misaligned."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Module names include source files and roles (e.g. 'Alarm Module (alarm.c) Alarm Logic'), and the clusters help, but the many 'initialize' edges crowd the layout, and some labels float away from their edges (e.g. 'connect', the initialize labels above I/O Components)."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "All five ground truth modules (net, pot, alarm, sound, display) appear with their responsibilities, but the central Event queue and the event types (CONNECTED/DISCONNECTED, CHANGED, TICK/ENABLED/STARTED etc.) are missing. Extra main.c, storage module and hardware/external nodes are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform (component boxes, diamonds for external services, 3D boxes for hardware, cylinders for storage). Structurally, the ground truth's event-queue hub (producers to queue to consumers) is replaced by direct module-to-module calls and main-driven initialization, so alignment is partial."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are named, but the diagram is cluttered with many crossing curved edges, a dangling edge endpoint near the right, an isolated ESP-32 Main node, and a detached 'F7. imports' label."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Network, Potentiometers, Sound, Display and an alarm/clock module are present, but the central event queue and the specific event types (TICK, CHANGED, CONNECTED, STARTED, etc.) are missing; adds Storage, SD card, NTP nodes, User and many import edges not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "The ground truth is a hub-and-spoke design with producers posting events to a single queue consumed by Sound and Display; the generated diagram replaces this with a web of direct import dependencies and two different queues, structurally misaligned."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "repository": "rinkako/CStoreDBMS",
+   "spec": {
+    "Repository Name": "rinkako/CStoreDBMS",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "medium",
+    "Components Nature": "classes, layers, DBs",
+    "Connectors Nature": "inheritance, dependencies",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "NA",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": true
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Layered packages and labeled connectors (manages, queries, tokens, AST) make intent clear, but many long 'extends'/'uses' edges sweep around the diagram and converge on DBObject, adding visual clutter."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Captures the four layers and many key classes (DBController, DBConnectionPool, Pile, CSDatabase, ISyntaxParser, LexicalAnalyzer, FileManager, TableManager, DBLock, DBTransaction, DBAllocator, DBObject, DBCommonUtils). Missing DBProxy, LL1SyntaxParser, LL1SyntaxParserMap, CandidateFunction, SyntaxTreeNode, TokenStream, Token, DBCBase, DBTable, DBBase and StringBuilder; IBridge appears as 'DBBridge'."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform and the layer decomposition (DBInterface, DBCompiler, DBEngine, base/utilities) aligns with the ground truth. Some relations differ: CSDatabase connects directly to all engine components and DBConnectionPool does not link to DBTransaction, whereas the ground truth routes through FileManager/TableManager and the connection pool."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes and edges are labeled, but the hub-centred layout around Cstoreengine produces many curving, crossing edges with repetitive labels ('uses engine services' several times), and package names (DBCompiler, DBEngine) appear as nodes alongside classes, which is ambiguous."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "DBController, DBConnectionPool, a bridge, FileManager, TableManager, DBLock and DBAllocator are present, but the DBCompiler internals (CSDatabase, Pile, DBCProxy, LL1SyntaxParser, LexicalAnalyzer, TokenStream, Token, SyntaxTreeNode, etc.), DBTransaction, DBTable and the whole DBBase package (DBBase, DBObject, DBCommonUtils, StringBuilder) are missing; Cstoreengine is an extra hub."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform, but the ground truth's four packages (DBInterface, DBCompiler, DBEngine, DBBase) with internal class hierarchies are flattened into one CStoreEngine group, mixing package-level and class-level nodes; the DBController -> DBConnectionPool link does match."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean layered layout with clearly labeled layer containers (DBInterface, DBCompiler, DBEngine) and component names matching the domain; arrows are easy to follow, though one label overlaps the DBEngine boundary line."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Captures DBController, DBConnectionPool, Bridge, CSDatabase, Pile, LexicalAnalyzer, a SyntaxParser, FileManager, TableManager, DBAllocator, DBLock and DBTransaction. Missing the entire DBBase layer (DBBase, DBObject, DBCommonUtils, StringBuilder), DBTable, DBCProxy, ISyntaxParser, LL1SyntaxParserMap, CandidateFunction, SyntaxTreeNode, TokenStream, Token and DBCBase; some connections differ (DBTransaction under TableManager rather than from DBConnectionPool/IBridge)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Uniform box and arrow notation and the same layered package structure as the ground truth, but several relationships are reordered (Lexical->Syntax->Pile->CSDatabase instead of IBridge->CSDatabase/Pile->LL1SyntaxParser->Lexical), IBridge renamed DBBridge, and the dashed inheritance relations are absent."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "repository": "kryptokrauts/ae-prediction-cards",
+   "spec": {
+    "Repository Name": "kryptokrauts/ae-prediction-cards",
+    "Concern": "control_flow",
+    "Behavior": "dynamic",
+    "Granularity": "low",
+    "Components Nature": "DBs, services, clients",
+    "Connectors Nature": "function_calls, data_flow",
+    "QAs": "functional_suitability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "SOA, smart-contracts",
+    "Shapes": "rectangles, squares, icons",
+    "Colored?": "y",
+    "Connectors Direction": "bi",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Grouped layers and descriptive node names with labeled edges make it fairly readable, but some edges cross, and the legend adds nothing meaningful."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "It captures the frontend, the oracle service, the process-prediction service, the PredictionCards smart contract and the Aeternity blockchain. Missing: IPFS (loading NFT GIFs), the User actor, and the detailed interactions (create prediction, deposit/rent NFT, claim rewards, dry-run reads, CoinGecko price lookup). The oracle service talks to the prediction processor directly instead of through the chain. It adds a Superhero Wallet and a legend."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Box and edge styles are uniform. The structure partially matches the ground truth's hub of services and frontend around the blockchain/contract, but the contract and the blockchain are drawn as separate nodes rather than nested, and the oracle-processor interaction differs."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "The sequence diagram is cleanly laid out with clearly named participants, labelled messages, phase separators and explanatory notes; the flow is easy to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "User, Frontend, PredictionCards smart contract, aeternity blockchain, process-prediction-service and oracle-service are present, with matching interactions (create prediction, rent/deposit, CLOSED polling, ask_for_winning_option, process_oracle_response, claim). Missing are IPFS with GIF loading, the coingecko price source, and dry-run data fetches."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform, and semantics largely match. However, it is a behavioural sequence view rather than the ground truth's structural overview, and the smart contract is shown as separate from the blockchain rather than nested in it."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": true
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Grouping into off-chain/on-chain/oracle is readable and steps are numbered, but edge labels are truncated ('rents...', 'calls...') and two labels overlap illegibly near CoinGecko; the Smart Contract -> CoinGecko edge is confusing."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "User, Frontend, Process Prediction Service, Oracle Service, smart contract and Aeternity chain are present, but IPFS (loading NFT GIFs) is missing, the frontend's dry-run data path is absent, and the smart contract is not shown inside the blockchain. Superhero Wallet and CoinGecko are added as nodes."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform, and the services-around-a-blockchain structure roughly matches, but the oracle service links to the chain from the wrong direction and the smart contract/chain relationship differs from the ground truth's nesting."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "repository": "rackerlabs/scantron",
+   "spec": {
+    "Repository Name": "rackerlabs/scantron",
+    "Concern": "performance, deployment",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "firewalls, DBs, servers, clients",
+    "Connectors Nature": "communication, data_flow",
+    "QAs": "maintainability, performance_efficiency",
+    "Architecture Scope": "entire+",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "client-server",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "y",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components have descriptive names and are grouped into tiers (Web, API & Service, Job Queue, Engine, Data). However, many long curved crossing connectors (e.g. the Execute Scans and Store Results edges, plus the dashed Ansible deploy lines) clutter the layout."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes Nginx, Django, PostgreSQL, NFS storage for results/targets, the REST API and engines. It is missing the SSH/SSL tunnel between engine and console, the firewalls, TCP 22/80/443 ingress, uWSGI, /static, and scan targets. It adds Ansible, a Redis queue, a scheduler, email and big-data integration not shown in the ground truth. Engine-to-console communication is shown via Redis rather than a tunnel to /api."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Component and package notation is consistent, and the console/engine split is roughly preserved. However, the web flow is inverted (Web Console Django -> Nginx rather than Nginx -> uWSGI -> Django), and the network-security structure of the ground truth is not reflected."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": true
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Simple top-down flow with descriptive names and technology hints, a clear 'Scanning Engines' group, and no crossing edges; edges are unlabeled and all nodes share one shape, but the layout is easy to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes the console, Django API, database, scanning engines and NFS storage, but omits Nginx (TCP 22/80/443), the firewalls, /static and reverse web proxy, uWSGI, the SSH/SSL tunnel between engine and console, engine.py, and the scan targets; PostgreSQL is generalized to 'Database'. Adds Scan Scheduler, Redis Queue, Scan Results Processor and Big Data Analytics not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform throughout, but the ground truth's console/engine split across firewalls connected by a tunnel is replaced by a linear queue-based pipeline, so structural alignment is partial."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are named descriptively and edges labeled, but the API client has many long curved edges to nearly every node, crowding the layout; some labels are truncated ('results, sites, and')."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Captures Console, Engine, PostgreSQL, NFS share and the API. Missing the Nginx/TCP entry point, firewalls, SSH/SSL tunnel between engine and console, static files, reverse proxy/uWSGI/Django stack and the scan targets; adds Redis job queue, Postfix email and nmap/masscan."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Uniform notation; the console/engine split and shared NFS storage align with the ground truth, but the engine is shown connecting via plain REST rather than a tunnel through firewalls, and the console internals are collapsed into one node."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "repository": "mendhak/gpslogger",
+   "spec": {
+    "Repository Name": "mendhak/gpslogger",
+    "Concern": "connectivity",
+    "Behavior": "static",
+    "Granularity": "medium",
+    "Components Nature": "bus, services, clients",
+    "Connectors Nature": "communication",
+    "QAs": "maintainability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "boxes",
+    "Architectural Styles": "event-driven",
+    "Shapes": "rectangles, icons",
+    "Colored?": "y",
+    "Connectors Direction": "bus, uni, bi",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "n"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are labeled and grouped into ui/core/cloud, but many long edges cross over each other and through the core group, and some edge labels (e.g. 'get fixes') are hard to tie to their edges. The bus-centred structure of the ground truth is much less readable here."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The diagram covers the Event Bus, Main Activity, Loggers, Location Providers (listeners), Upload Workers (jobs), and the Drive, Dropbox, Email and OSM uploaders. It is missing the Simple and Detailed views and the logger formats (GPX, KML, NMEA, CSV, URL). It adds a GPS Logging Service and direct upload edges from Loggers and the logging service, which do not match the ground truth's event-bus mediation."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Node and edge styling is uniform. Structurally, though, the ground truth routes everything through a central Event Bus that all parts connect to bidirectionally, while the generated diagram shows the bus as a single sink node and wires many components directly to each other. The semantics are only partly aligned."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Packages and component names are descriptive (Location Acquisition, FileLoggerFactory, the per-format loggers, upload workers/managers), but the diagram is very dense. A tangle of crossing edges between managers, Authentication and External Services, plus long 'config' lines to PreferenceHelper, makes many connections hard to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers the main activity with views, location listeners, loggers (GPX, NMEA, KML, CSV, GeoJSON) and uploaders (Dropbox, Google Drive, email, OSM, etc.) with upload jobs via WorkManager. However, the central Event Bus that connects all parts in the ground truth is missing, and the URL logger is absent. Many extra elements (authentication, preferences, Tasker, ContentProvider) are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "UML component notation is applied uniformly, but the ground truth's publish/subscribe structure around an event bus is replaced by direct point-to-point calls (GpsLoggingService -> loggers -> WorkManager), so the architectural style diverges even though the functional groupings align."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": true
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean left-to-right layout with clearly labeled AWS icons grouped into Frontend, Load Balancing and Core Services; easy to read, though edges are unlabeled."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Misses the central Event Bus, the Main Activity with Simple/Detailed views, Location Listeners, the loggers (GPX, KML, NMEA, CSV, URL), the uploaders (Google Drive, Dropbox, email, OSM) and Upload Jobs; adds unrelated API Gateway, Authentication, Load Balancer, Notifications and PostgreSQL."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "The ground truth is an event-bus-centric mobile app architecture; the generated diagram is a cloud backend pipeline, structurally and semantically misaligned despite uniform styling."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "repository": "orchsym/runtime",
+   "spec": {
+    "Repository Name": "orchsym/runtime",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "sub-systems, DBs",
+    "Connectors Nature": "communication, control_flow",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "event-driven",
+    "Shapes": "rectangles, cylinders",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are clearly named and grouped into colored layers, but several edges (Flow Controller to Process Scheduler/Process Session/Process Group) loop and cross awkwardly, making directionality hard to follow."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Almost none of the ground-truth content is present: the AtlasNiFiFlowLineage reporting task, the Atlas Server Emulator with API v2 and Notification, NiFi Flow Structure, NiFi Data Lineage and the Embedded Kafka ATLAS_HOOK are all missing. Only a Provenance Repository overlaps; the rest (security layer, scheduler, FlowFile repositories) is unrelated NiFi internals."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Notation is internally uniform, but the diagram depicts NiFi's internal framework rather than the NiFi-to-Atlas-emulator lineage reporting architecture, so it is not structurally or semantically aligned with the ground truth."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The layout is tidy and nodes are named, but edges carry only generic 'uses'/'coordinates' labels, the Web UI is unconnected, and the purpose (lineage reporting) is not conveyed."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only NiFi, a provenance store and Kafka loosely correspond to the ground truth. The AtlasNiFi FlowLineage reporting task, the Atlas Server Emulator with API v2 and Notification, NiFi Flow Structure and NiFi Data Lineage are missing. Extra ZooKeeper, Web UI, MySQL and Twitter API are added."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Mixed shapes (rounded boxes, cylinder, pentagon) are used without a legend, and the structure diverges from the ground truth's two-part NiFi to Atlas Emulator layout, with its REST and Kafka notification paths."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "The generated diagram is an extremely wide, dense graph of dozens of nodes (FlowController, bundles, toolkit modules, ZooKeeper, OIDC/registry items) with many crossing orange/green/dashed edges converging on one hub; labels are tiny and hard to read, and the layout does not convey a readable flow, unlike the simple two-box ground truth."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "None of the ground-truth elements appear: no AtlasNiFiFlowLineage reporting task, Provenance Repository link to Kafka, Atlas Server Emulator, API v2, Notification, NiFi Flow Structure, NiFi Data Lineage, or Embedded Kafka ATLAS_HOOK. Instead it adds many unrelated NiFi framework, bundle, and tooling components."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Styling is internally uniform (rounded boxes color-coded by category with a legend), but the diagram is structurally and semantically misaligned with the ground truth: it depicts the overall NiFi codebase rather than the NiFi-to-Atlas lineage reporting architecture with its two containers and Kafka-based notification path."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are clearly named and grouped into labeled packages, but the diagram is large with many long, sweeping and crossing connectors (e.g. Usage Data Collection to StandardFlowService, FlowController to Process Groups), making it hard to read."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only a Provenance Repository and REST API loosely correspond to the ground truth. Missing the AtlasNiFiFlowLineage reporting task, the Atlas server emulator with API v2 and Notification, NiFi flow structure and data lineage outputs, and embedded Kafka ATLAS_HOOK; most content is unrelated NiFi/Orchsym internals."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "UML notation is uniform, but the diagram describes a general NiFi/Orchsym dataflow platform rather than the ground truth's NiFi-to-Atlas lineage reporting setup; structural and semantic alignment is minimal."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "repository": "AmnisIO/AmnisIO",
+   "spec": {
+    "Repository Name": "AmnisIO/AmnisIO",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "clients, technologies",
+    "Connectors Nature": "dependencies",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "NA",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "y",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": true
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean top-down layout with descriptive node names and labeled edges (configures, invokes, transpile, generate, build, deploy); no crossing clutter and the flow is easy to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes AmnisIO, Typewriter transpiler, Gyrus, Rivulet, PlatformIO, user TypeScript code and generated code, but omits the TypeScript Interface, Platform Libraries, Platform-specific Drivers and the 'provided by' relationships to the configurator; adds config files, board configs and Arduino UNO not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform (rounded boxes, labeled arrows), but the diagram is restructured as a build pipeline rather than the ground truth's TypeScript/C/PIO layered dependency view; the language and PIO groupings are absent and relationships are reinterpreted."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are named and grouped (TypeScript, transpilation, build and deploy), but several 'uses' labels are crowded near the CLI and some edges overlap labels (e.g., 'uses imports bindings from'), reducing readability."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "TypeWriter transpiler, PlatformIO, Rivulet stream library, Gyrus framework and a board/framework binding are present, but the TypeScript Interface, AmnisIO Configurator, Platform Libraries, platform-specific Drivers, Generated Application and User Application are missing; AmnisIO CLI, Developer and Arduino UNO are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform and the TypeScript vs C/build split loosely mirrors the ground truth, but the configurator-centric 'provided by/configured by' structure and the TS-interface -> transpiler -> generated app -> drivers -> platform libraries chain are not reproduced; a CLI hub replaces them."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Components have descriptive names with parenthetical roles (Typewriter TypeScript-to-C transpiler, rivulet C stream library, gyrus board abstraction, PlatformIO build & deployment). Every edge is labelled and the top-down layout is clean with few crossings."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes the user's TypeScript code, the AmnisIO configurator (as CLI plus Configuration Manager), Typewriter, Rivulet, Gyrus and PlatformIO. Missing: the TypeScript interface, platform-specific drivers, platform libraries, the generated C application, and the TypeScript/C/PIO grouping. Adds a Target Hardware node."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform (UML components, labelled open-headed arrows). The main relationships roughly align (transpiler uses rivulet/gyrus, PlatformIO builds), but the ground truth's 'provided by/configured by' dependencies on the configurator and the driver-implements-Gyrus relation are reinterpreted as a CLI orchestration flow."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "repository": "IBM/kubernetes-storage",
+   "spec": {
+    "Repository Name": "IBM/kubernetes-storage",
+    "Concern": "deployment, scheduling",
+    "Behavior": "dynamic",
+    "Granularity": "high",
+    "Components Nature": "APIs, containers",
+    "Connectors Nature": "API_calls, data_flow",
+    "QAs": "functional_suitability, performance_efficiency",
+    "Architecture Scope": "entire",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "MVC",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "bi",
+    "Legend?": "y",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are cleanly labeled with a legend and numbered edge labels, but the layout is loose and several edges (e.g. app 'deployed as service' to the cluster node) are semantically vague; the s3fs mount floats with no link to any consumer."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Ground truth's Kube API, Secrets, Storage Class, Kube Scheduler, Kubelet, Container/Volume and the Create Secret/PVC/POD inputs are missing; FlexDriver is folded into the provisioner. Extra elements (Guestbook app, MongoDB StatefulSet) not in ground truth are added. Only PVC, provisioner, S3FS and Cloud Object Storage roughly carry over."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling and notation are uniform, but the diagram is structurally different from the ground truth: no Kubernetes boundary, no API-call vs. data-flow distinction, and the control flow through API/scheduler/kubelet to the FUSE module is replaced by an application-centric view."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean sequence diagram with descriptive participant names and numbered, clearly worded messages; the flow from deployment submission to running pod is easy to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers Kube API, Scheduler, Kubelet, a storage provisioner, cloud storage, PVC/PV binding and the container. Missing Secrets, Storage Class, Kube FlexDriver and the S3FS Fuse module/volume data path, and the distinction between API calls and data flow; adds CI/CD system and Guestbook application not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform, but the sequence view differs structurally from the ground truth's component diagram, and the storage mounting path (FlexDriver -> S3FS -> Cloud Object Storage) is replaced by a generic container runtime mount."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Boxes have descriptive two-line labels and labeled edges (creates, proxied via, references, uses), and the layout is readable; however it is organized as disconnected workshop lab chains (Lab1-Lab7) with legend boxes that float unconnected, so the overall system architecture is not conveyed as a single coherent picture."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Only the Lab5 branch touches the ground truth: PVC_S3, Secret_COS, COS (cloud object storage) and s3fsPlugin (FlexVolume + dynamic provisioner). Missing are Kube API, Storage Class, Object Storage Bucket Provisioner as a separate component, Kube Scheduler, Kubelet, Kube FlexDriver, S3FS Fuse Module, Container/Volume, the Create Secret/PVC/POD request flows, and the API-call vs data-path distinction. Many unrelated elements (Cloudant, Helm/MongoDB, NFS, block storage, hostPath/emptyDir, Guestbook) are added."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Node styling is uniform with color grouping per lab, but ellipse nodes (hostPath, External) are mixed in without explanation, and structurally the diagram is a tutorial-lab hierarchy rather than the ground truth's Kubernetes control-plane flow from Kube API through provisioner/scheduler/kubelet/FlexDriver to S3FS and Cloud Object Storage."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "The diagram is layered and color-coded, with descriptive node names and labeled edges; it is easy to read."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Apart from a generic 'IBM Cloud Object Storage' node, none of the ground truth elements are present: Kube API, Secrets/StorageClass/PVC, Object Storage Bucket Provisioner, Kube Scheduler, Kubelet, FlexDriver, S3FS Fuse Module, Container/Volume, the create flows and the API/data legend. CI/CD, docs and Guestbook nodes are added instead."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Internally uniform, but structurally and semantically unrelated to the ground truth's Kubernetes PVC provisioning and S3FS mount flow to Cloud Object Storage."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "repository": "NodleCode/n1",
+   "spec": {
+    "Repository Name": "NodleCode/n1",
+    "Concern": "deployment",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "servers, clients",
+    "Connectors Nature": "communication",
+    "QAs": "flexibility",
+    "Architecture Scope": "entire+",
+    "Architectural Notation": "icons_and_arrows",
+    "Architectural Styles": "client-server",
+    "Shapes": "icons",
+    "Colored?": "y",
+    "Connectors Direction": "bi",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are clearly named and grouped into labeled packages with labeled arrows, but the layout is spread out and the embedded device is visually disconnected from the mobile app; package names use underscores (e.g. DA14531_Embedded_Device) which are less readable for non-technical readers."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Includes iBeacon firmware, Nodle mobile app and Nodle cloud, but the key ground-truth connection (iBeacon devices broadcasting over Bluetooth to the mobile app) is missing; the app is only linked to the cloud. Adds many internal elements (drivers, memory manager, REST gateway, repository, SPI flash, PCB) not in the ground truth, and a questionable cloud-to-SPI-flash link."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform UML components and packages, but the structure diverges from the ground truth's simple beacons -> app <-> cloud chain: the beacon device is isolated from the app and the app-cloud link is one-directional."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes and edges are labeled, but the icon choices are misleading: a SQL file icon for Nodle Cloud, a Python logo for the human user and a server-rack icon for the beacon dev kit. One edge label is truncated ('relays beacon information (accuracy...')."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The core elements are present: beacon devices (as the Dialog DA14531 dev kit), the Nodle mobile app and Nodle Cloud, with the app-cloud bidirectional link. However, the beacon-to-app wireless link is missing (the beacon connects to a Python script instead) and the three iBeacon devices collapse into one. Fleet Administrator, the Python script and the user are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Connector style is uniform, but icon notation mixes brand logos and generic shapes inconsistently. Structurally the ground truth's linear beacons-to-app-to-cloud flow is only partly preserved, since the app is not connected to the beacons."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean left-to-right layout with recognizable icons and descriptive labels (iBeacon DA14531, Nodle Mobile App, API Gateway, Beacon Handler); grouping into Mobile & Firmware and Cloud Backend is clear. Edges are unlabeled, and the Hardware Files -> iBeacon link is unexplained."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes the iBeacon devices, the Nodle mobile app and the cloud, matching the ground truth's three parts. The app<->cloud link is one-directional instead of bidirectional, multiple beacon devices are shown as one, and the cloud is expanded into extra components (API Gateway, Lambda handler, data store, Python script, Hardware Files) not in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Icons and connectors are styled uniformly. The beacons -> app -> cloud structure aligns with the ground truth, but the added backend internals and hardware-files feedback loop shift the diagram beyond the ground truth's simple three-tier view."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": true
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "repository": "exmgr/GatewayXM",
+   "spec": {
+    "Repository Name": "exmgr/GatewayXM",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "medium",
+    "Components Nature": "layers, services, sub-systems, technologies",
+    "Connectors Nature": "NA",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire+",
+    "Architectural Notation": "boxes",
+    "Architectural Styles": "layered",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "NA",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "n"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Layers and components are clearly named (ModBus Smart Meters, ModBus Driver Bundle, Eclipse Kura (OSGi Runtime), Artemis MQTT Broker), but several curved edges cross (e.g., MQTT Subscribe and Device OTA Updates), and a stray 'Kura' interface circle at the bottom is ambiguous since Kura already appears as a package."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "It captures the ModBus smart meters, the WiFi sensor nodes, the Kura/OSGi gateway and the ModBus driver connecting meters to Kura. Most of the ground truth's detailed Kura stack is missing: Applications, Kura Wires, Connectivity and Delivery, Network Configuration, Basic Gateway Services, Asset Management, the driver set (OPC UA, CANbus, S7), Device Abstraction, Remote Management, Administration GUI and Java SE. It adds Thingsboard, the Artemis broker, OTA updates and Resin.io/Docker."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "UML component notation is used consistently, though realization and dependency arrows are mixed in the Kura package. Structurally, devices feeding a Kura gateway via ModBus/WiFi matches the ground truth, but the ground truth's layered Kura stack is replaced with a bundle/service-registry view plus extra cloud and deployment layers."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clean layout with labeled rounded boxes, labeled arrows (e.g., 'forwards data from ModBus devices', 'OTA updates') and two clearly named groupings (gateway host, external sensor network). ChannelRecord is isolated with no connections, slightly ambiguous."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Ground truth shows ModBus smart meters, WiFi mesh sensor nodes, the ESF ModBus Driver channel table, and the full Kura stack (Applications, Kura Wires, Connectivity, Network Configuration, Basic Gateway Services, Asset Management, Drivers, Device Abstraction, OSGi container, Java SE). Generated omits ModBus smart meters and nearly all Kura stack layers, and adds elements not in the ground truth (Thingsboard bundle, ResinOS, Agile-stack, OTA updates)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform (consistent boxes, arrows, colors). Semantically it partially aligns (sensor nodes, ModBus/OPC UA drivers, Asset service, Eclipse Kura) but its flow-oriented structure differs substantially from the ground truth's layered Kura stack with physical devices attached."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": true
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The vertical layered flow is easy to read, but ModBus Devices and Sensor Nodes appear as icon-less floating labels in a mostly empty Edge Layer, edges are unlabeled, and generic AWS icons (Lambda, SQS, SNS) are used for non-AWS components."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "ModBus smart meters and WiFi sensor nodes feeding a gateway are captured, but the ESF ModBus driver channel configuration and the entire Kura gateway stack (applications, Kura Wires, connectivity, network configuration, gateway services, drivers, asset management, device abstraction, OSGi container, Java SE, remote management, admin GUI) are missing. Message queue, data processor, storage and notification layers are invented."
+      },
+      "Consistency": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Icon style is uniform, but the gateway is reduced to one opaque node and a cloud processing pipeline is added, which departs from the ground truth's focus on the layered Kura framework internals."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "repository": "zalando-incubator/fabric-gateway",
+   "spec": {
+    "Repository Name": "zalando-incubator/fabric-gateway",
+    "Concern": "control_flow",
+    "Behavior": "dynamic",
+    "Granularity": "medium",
+    "Components Nature": "technologies, servers, services",
+    "Connectors Nature": "control_flow",
+    "QAs": "functional_suitability, interaction_capability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "NA",
+    "Shapes": "rectangles, icons",
+    "Colored?": "y",
+    "Connectors Direction": "uni",
+    "Legend?": "y",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": true
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Meets Expectations",
+       "justification": "Clear sequence diagram with descriptive participants, labelled messages and a validation-failed/passed alt fragment; the flow is easy to follow despite its length."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers the create/update FabricGateway request, the admission validation (Validation Webhook), ingress derivation and the creation of Ingress resources for Skipper. Missing the Metacontroller, which is central to the ground truth's async notify/derive/inform loop, and the grouping of both into a Gateway Operator HTTP Service; adds StackSet, filter details and a runtime request path."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform. The ordering broadly follows the ground truth's numbered control flow, but the operator talks to the API directly instead of via the Metacontroller, and the sync/async distinction is not shown."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Planes are grouped and components are clearly named with labeled edges, but the 'tests' edge from E2E Tests runs as a long dangling line with an odd loop into Skipper Routes, the Documentation note is disconnected, and the cluster label 'Data Plane' is overlapped by an edge."
+      },
+      "Completeness": {
+       "rating": "Does Not Meet Expectations",
+       "justification": "Ground truth shows kubectl creating a FabricGateway resource on the Kubernetes API Server, admission controller checks by the Gateway Operator, Metacontroller notification, ingress derivation by the Gateway Operator, informing K8s, and creation of Ingress (Skipper config), with numbered steps and sync/async distinction. The generated diagram omits kubectl, the Kubernetes API Server, Metacontroller, the admission-controller/ingress-derivation split of the operator, the numbered sequence and sync/async legend, and adds unrelated elements (E2E Tests, StackSets, Zalando IAM, policy chain, MkDocs)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Node and edge styles are uniform. Semantically it partially aligns (FabricGateway CRD, Gateway Operator generating Ingress Resources, Skipper, validation webhooks ~ admission controller), but it presents a static plane decomposition rather than the ground truth's control-flow sequence."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Has a legend, groups and numbered labeled edges, but several labels are truncated ('watches FabricGateway CRs;...', 'calls /synch endpoint...'), the Rate Limiter sits outside the cluster boundary, the External services box is mostly empty space, and 'E2E' is an unclear node name."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Kubernetes, Metacontroller, the Gateway operator and Skipper/ingress are present, but the kubectl actor creating the FabricGateway resource, the API server's admission check, the operator's separate admission controller and ingress derivation parts, the async/sync distinction, and the API server creating ingress resources are missing; extras added (Rate Limiter, KeyStore, Authorization Service, Backend service, E2E, Client)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform and explained by the legend, but the control flow diverges: the ground truth centers the Kubernetes API Server mediating kubectl, Metacontroller and the operator, while the generated diagram centers the operator and mixes in a request-path/authorization flow not in the ground truth."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "repository": "jsarcher/zilgraph",
+   "spec": {
+    "Repository Name": "jsarcher/zilgraph",
+    "Concern": "deployment, data_flow",
+    "Behavior": "static",
+    "Granularity": "medium",
+    "Components Nature": "DBs, sub-systems",
+    "Connectors Nature": "data_flow",
+    "QAs": "functional_suitability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "NA",
+    "Shapes": "rectangles",
+    "Colored?": "n",
+    "Connectors Direction": "uni",
+    "Legend?": "n",
+    "Nested Components?": "y",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are named and grouped into labeled zones, but long crossing edges and floating labels (e.g., 'crawls blockchain data from', 'interfaces with') make it hard to tell which label belongs to which edge, and the data-flow direction is less obvious than the ground truth's top-down pipeline."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Seed node, Zilcrawler, Elasticsearch and Zilgraph are present, but the Aggregators layer (Zilswap/Staking contract aggregators) and the per-aggregator MongoDB stores are missing; adds nginx, Bokeh, Kibana and a User not shown in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Uniform box and container styling, but structurally it differs: the Elasticsearch -> aggregators -> MongoDB -> Zilgraph chain is replaced by Bokeh querying Elasticsearch directly, and Zilswap is treated as a crawler-like component."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": true
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are labeled descriptively and grouped into layers, but the long looping 'Raw Transaction Data' edge from Zilcrawler to Elasticsearch crosses other edges and its label floats far from the line; overlapping edge labels near MongoDB reduce readability."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Zilcrawler, Elasticsearch, MongoDB and a Zilgraph frontend are present, but the Local Seed Node / Zilliqa API, the Aggregators block (Zilswap and Staking contract aggregators) and the separate per-aggregator MongoDB stores are missing; extra elements (Zilgraph Oracle, Zilswap Interface, Kibana) are added."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform (cylinders for stores, boxes for components), but the flow diverges from the ground truth's linear top-down pipeline (API -> crawler -> Elasticsearch -> aggregators -> MongoDB -> Zilgraph); Zilcrawler is placed at the bottom fed by a Zilswap Interface, and dashed vs solid edges are mixed without explanation."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Layers and components are clearly named and the main data flow (blockchain -> Zilcrawler -> Elasticsearch -> aggregation -> MongoDB -> dashboard) can be followed. However, snake_case edge labels and dashed note connectors crossing the layers add clutter, and the layer order is not strictly top-down."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Present: Zilliqa source, Zilcrawler, Elasticsearch, an aggregation step, MongoDB and the Zilgraph dashboard (Bokeh). Missing: the Local Seed Node/Zilliqa API, the separate contract-specific aggregators (Zilswap, Staking, ...) and their per-aggregator MongoDB databases. Added: Kibana, Nginx, a User and a future Zilgraph Oracle, none of which are in the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Component and package notation is uniform. The pipeline semantics match the ground truth, but its fan-out structure (multiple aggregators each with its own MongoDB) is collapsed into single components, and the extra infrastructure layer shifts the view toward deployment."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "repository": "annashres/CustomerBot",
+   "spec": {
+    "Repository Name": "annashres/CustomerBot",
+    "Concern": "data_flow",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "DBs, sub-systems",
+    "Connectors Nature": "data_flow",
+    "QAs": "maintainability",
+    "Architecture Scope": "part",
+    "Architectural Notation": "boxes_and_arrows",
+    "Architectural Styles": "NA",
+    "Shapes": "rectangles",
+    "Colored?": "n",
+    "Connectors Direction": "no",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes and edges are labeled and the layout is readable, but the edges have no arrowheads, so direction is ambiguous, and the label call-out marks on the 'uses' edges are odd; names like 'MAAV-1 Bot Service' are unexplained."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Bot Service/Bot Framework, bot code and a Feedback DB (Customer Experience DB) are present, but the Customer Login Pin DB is missing (an unspecified SQL Database stands in), as are the Bot channels and Microsoft App Id & password. Extras are added (User, Dashboard, MAAV-1 Bot Service)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Node styling is uniform, but the ground truth's single Bot Service container holding channels, credentials and code, linked to two databases, is split into separate nodes, with the database links from Bot logic rather than the Bot Service, so alignment is only partial."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Uses recognizable Azure/GitHub/Docker/Teams icons with descriptive labels and labeled edges (PIN auth verify, conversations save, Teams Channel), but duplicated GitHub Repository and Docker Container nodes, overlapping gray loop-back connectors around Azure Bot Service, and floating edge labels ('deploys', 'hosts') make parts ambiguous."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers the ground truth's core: Bot Service, bot channels (Teams, Web Chat, Email), bot code (container/repo), a conversations/feedback database (Azure SQL main, WeeklyCustomerExperienceReport) and a login PIN database (Azure SQL auth app_authcodes). The Microsoft App Id & password item is not shown, and many extra elements (Function App, App Service, PowerBI, Public IP, GitHub, Docker) are added beyond the ground truth."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Icon and connector style are mostly uniform with color-coded edges and grouped layers, and the Bot Service-to-two-databases relationship aligns with the ground truth; however, repeated components and the inconsistent mix of colored vs. gray unlabeled connectors, plus a much broader deployment-level scope, reduce structural alignment with the simple three-box ground truth."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes have descriptive labels and labeled edges (processes, validates, stores/retrieves, feeds), and colors separate core, helper and data nodes. However, the diagram is fairly busy, and the layout puts Adaptive Cards in two places (Presentation Layer and Display Manager), which adds ambiguity."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Covers Bot Channels, bot code (Bot Core) and Pin-Based Authentication, which maps loosely to the Customer Login Pin DB. It merges the separate Customer Experience (feedback) DB and Login Pin DB into one Azure SQL Database and omits the Microsoft App Id & password. It adds many elements the ground truth lacks (Entry Point, Email Parser, Display Manager, Fuzzy Matching, Power BI)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Shapes and connectors are used uniformly, with cylinders for data stores. The ground truth is a simple resource view, a Bot Service box linked to two databases, while the generated diagram is a much more detailed code-level component view. The Bot Service and database relationship survives only partly, with two databases collapsed into one."
+      }
+     }
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components and data flows are clearly labelled in a mostly top-down layout. However, the diagram is much busier than the ground truth, mixes file names (index.js, bot.js, botdisplay.js) with services, and has a long looping 'email input' edge back to Azure Bot Service."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes the Azure Bot Service, bot channels (Emulator, Webchat, Email), bot code, configuration, and an auth credentials DB that roughly corresponds to the Customer Login Pin DB. There is no clear equivalent of the Customer Experience (feedback) DB; Azure SQL/Conversation Data DB are not identified as feedback storage, and the Microsoft App Id & password are not explicit. It adds many components absent from the ground truth (NLP, Power BI, Fuzzy Matcher, formatters)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Component notation is uniform, but the ground truth is a simple resource view (Bot Service linked to two databases). The generated diagram is a detailed internal data-flow view, so it is only partially aligned structurally."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "repository": "yuwen123441/NVMeAutomation",
+   "spec": {
+    "Repository Name": "yuwen123441/NVMeAutomation",
+    "Concern": "general",
+    "Behavior": "static",
+    "Granularity": "high",
+    "Components Nature": "sub-systems",
+    "Connectors Nature": "NA",
+    "QAs": "maintainability",
+    "Architecture Scope": "entire+",
+    "Architectural Notation": "boxes",
+    "Architectural Styles": "layered",
+    "Shapes": "rectangles",
+    "Colored?": "y",
+    "Connectors Direction": "bi",
+    "Legend?": "n",
+    "Nested Components?": "n",
+    "Explicit Ports/Interfaces?": "n",
+    "Explicit Connectors?": "y"
+   },
+   "views": [
+    {
+     "label": "A",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Components are well named and grouped into labeled layers with labeled connectors, but the diagonal staircase layout spreads the diagram widely and some long curved connectors (memory buffers, data transfer, FFI) cross and are harder to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Captures test cases, admin/IO libraries, buffer library, the NVMe ioctl library, the ioctl interface and the OS driver. Missing the Automation framework, the Test Suite element and the NVMe SSD devices; adds extra elements (build system, data structures, logic layer)."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Notation is uniform UML components in layer packages. The layered structure (tests > libraries > ioctl > OS driver) aligns with the ground truth, but the hardware layer and external automation framework are absent, and the layering is split differently."
+      }
+     }
+    },
+    {
+     "label": "B",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Nodes are clearly named, but redundant bidirectional ioctl edges from every layer to both the NVMe device and the OS driver clutter the view. 'ioctrl' is a typo, and the NVMe device appears in two places."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Includes test case/suite, a common library, the NVMe ioctl library, the OS driver and the NVMe device. It collapses the admin, IO and buffer libraries into one 'Common library', omits the automation framework and multiple SSDs, and adds a user actor."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "Styling is uniform and the layer order roughly matches. In the ground truth only the ioctl library talks to the driver, while the generated diagram connects higher layers directly to the device and driver, breaking the strict layering."
+      }
+     }
+    },
+    {
+     "label": "C",
+     "missing": true
+    },
+    {
+     "label": "D",
+     "missing": false,
+     "judge": {
+      "Clarity": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The nested groupings and labels are readable. But nearly every component uses the same Python logo, which does not tell them apart, the edges are unlabeled, and the Buffer Management to SSD and driver-loop routing is hard to follow."
+      },
+      "Completeness": {
+       "rating": "Partially Meets Expectations",
+       "justification": "It covers the test cases, the admin/IO library layer, buffer management, an NVMe driver library and the NVMe SSD. It leaves out the test suite, the automation framework, the explicit ioctl interface and operating system driver layer, and multiple SSDs, and adds Test Engineers, DTOs and a Docker C Library Container."
+      },
+      "Consistency": {
+       "rating": "Partially Meets Expectations",
+       "justification": "The styling is uniform. The overall layering (tests -> libraries -> driver -> SSD) broadly matches the ground truth, but the OS driver boundary and ioctl link are missing, Buffer Management connects directly to the SSD, and the stacked-layer presentation becomes a left-to-right flow."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

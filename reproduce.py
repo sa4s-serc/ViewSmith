@@ -10,6 +10,7 @@ and checks each against the paper (PASS / FAIL) and each result file against res
   5b. RQ3 efficiency: tokens, GPU hours, energy (evaluation/efficiency.py)     -> results/efficiency.json
   5c. Claude Code (third judged batch, alignments, SSIM; evaluation/claude_code.py) -> results/claude_code.json
   5d. Claude Code with Claude Haiku 4.5 (fourth judged batch; same script) -> results/claude_code_haiku.json
+  5e. human evaluation: two blinded raters on 19 repositories (evaluation/human_eval.py) -> results/human_eval.json
   6. the result tables as CSV                                                    -> results/tables/
   7. every number of the paper (paper_numbers.py)                                -> results/report.md
 
@@ -214,10 +215,12 @@ def main():
     av = json.load(open(os.path.join(RES, 'archview_slm.json'), encoding='utf-8'))
     run('evaluation.efficiency', 'data', 'results/efficiency.json')
     eff = json.load(open(os.path.join(RES, 'efficiency.json'), encoding='utf-8'))
+    run('evaluation.human_eval', '--data', 'data/human_eval', '--out', 'results/human_eval.json')
+    human = json.load(open(os.path.join(RES, 'human_eval.json'), encoding='utf-8'))
     C = SimpleNamespace(quality=jsum['means'], ratings=ratings(scores), consistency=jsum['judge_consistency'],
                         friedman={c: v['friedman_p'] for c, v in jsum['secondary_per_criterion'].items() if c != 'as'},
                         pairs=pairs, structural={s: ssum['means'][s]['all_views_failed_0'] for s in SYS},
-                        misc=misc_counts(scores), av=av, eff=eff, scores=merged, cc=cc, cch=cch,
+                        misc=misc_counts(scores), av=av, eff=eff, human=human, scores=merged, cc=cc, cch=cch,
                         sample={r['key']: r for r in csv.DictReader(open(os.path.join(DATA, 'sample.csv'), encoding='utf-8'))})
     for s in BASE:
         C.structural[s] = ssum['means'][s]['all_views_failed_0']
@@ -234,7 +237,7 @@ def main():
         'judge_archview_slm_scores.json': bscores,
         'archview_slm.json': {'failures': av['failures'], 'pairs': av['pairs']},
         'efficiency.json': eff,
-        'claude_code.json': cc, 'claude_code_haiku.json': cch})
+        'claude_code.json': cc, 'claude_code_haiku.json': cch, 'human_eval.json': human})
 
     step('8. every number of the paper')
     lines, fails = [], []
@@ -250,7 +253,7 @@ def main():
     verdict = 'PASS' if not fails and not bad_files else 'FAIL'
     with open(os.path.join(RES, 'report.md'), 'w', encoding='utf-8') as f:
         f.write(f'# Reproduction report: {verdict}\n\n{len(NUMBERS) - len(fails)} of {len(NUMBERS)} numbers of the paper '
-                f'match; {10 - len(bad_files)} of 10 result files match results/expected/.\n\n'
+                f'match; {11 - len(bad_files)} of 11 result files match results/expected/.\n\n'
                 '| | number | where | paper | recomputed |\n|---|---|---|---|---|\n' + '\n'.join(lines) + '\n')
     print(f'{len(NUMBERS) - len(fails)} of {len(NUMBERS)} numbers match (results/report.md)')
     for x in fails:

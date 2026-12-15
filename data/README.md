@@ -129,3 +129,13 @@ values were computed from a lossless PNG re-encoding of the same image (same siz
 for all eight local runs (ViewSmith and ArchView on the four SLMs). `telemetry_interrupted.json`: the ArchView sessions
 that did not finish (stopped for fixes to the baseline, or interrupted), whose work was partly reused and partly redone;
 their GPU time is on top of `telemetry_all.json`. `runs.jsonl`: start, end and wall time of each run on the DGX Spark.
+
+## human_eval/
+
+Blinded human evaluation of 19 repositories of the sample by two raters on a static website.
+Per repository, the views of ViewSmith (K2 Horizon 7B), ArchView (Claude 3.5 Sonnet), Claude Code (Claude Haiku 4.5)
+and ArchView (K2 Horizon 7B) were shown as views A-D in a random order, next to the reference view and the judge's
+3Cs ratings; a system without a view was shown as "no view". `ratings_<rater>.json`: each rater's answers (agreement
+with each judge rating, with a justification when disagreeing; Accuracy and Level of Detail with justifications).
+`key.json`: which system is behind each label. `study.json`: what the raters saw, without the images.
+`evaluation/human_eval.py` computes the results (`results/human_eval.json`).
