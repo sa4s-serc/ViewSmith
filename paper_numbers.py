@@ -54,7 +54,7 @@ for s, (q, cl, co, cs, fa) in T2.items():
         add(f'table2.{s}.{c}', 'Table II', v, lambda C, s=s, c=c: C.quality[s][c], f2)
     add(f'table2.{s}.failed', 'Table II', fa, lambda C, s=s: C.quality[s]['missing'], i)
 
-# --- Table III: passed / partially passed / failed, % of 100 views --------------------------------------------------
+# --- Ratings per criterion (replication package; cited in Sec. IV-A): passed / partially passed / failed, % of 100 views --------------------------------------------------
 T3 = {
     'slm_k2': ((25, 71, 4), (1, 62, 37), (2, 74, 24)), 'slm_qwen9b': ((29, 67, 4), (0, 59, 41), (2, 72, 26)),
     'slm_qwen4b': ((30, 66, 4), (0, 48, 52), (1, 73, 26)), 'slm_ling': ((4, 70, 26), (0, 44, 56), (0, 54, 46)),
@@ -65,7 +65,7 @@ T3 = {
 for s, per in T3.items():
     for c, trio in zip(CRIT, per):
         for j, (lab, v) in enumerate(zip(('P', 'Pa', 'F'), trio)):
-            add(f'table3.{s}.{c}.{lab}', 'Table III', str(v), lambda C, s=s, c=c, j=j: C.ratings[s][c][j], i)
+            add(f'table3.{s}.{c}.{lab}', 'Ratings per criterion', str(v), lambda C, s=s, c=c, j=j: C.ratings[s][c][j], i)
 
 # --- Table IV: the 12 pairs on LLM Quality --------------------------------------------------------------------------
 T4 = [  # (a, b, delta, ci_lo, ci_hi, p_holm, r)

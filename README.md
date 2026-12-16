@@ -137,7 +137,7 @@ Tested with Python 3.13 and the pinned versions in `requirements.txt`. All rando
 | `results/structural_key/rows.json`, `summary.json` | the structural metrics per view; their means |
 | `results/pairs12.json` | the 12 ViewSmith–ArchView pairs on LLM Quality and the structural metrics (not printed in the paper) |
 | `results/judge_archview_slm_key/` | the ratings of the 17 views drawn by ArchView on SLMs (separate blind batch) |
-| `results/archview_slm.json` | ArchView on SLMs: outcome of every drawing attempt (Fig. 2); means and rating counts of all 11 systems with SSIM (Fig. 3, Table III); ViewSmith vs. ArchView on the same SLM (RQ1 text) and the SSIM pairs |
+| `results/archview_slm.json` | ArchView on SLMs: outcome of every drawing attempt (Fig. 2); means and rating counts of all 11 systems with SSIM (Fig. 3, ratings per criterion); ViewSmith vs. ArchView on the same SLM (RQ1 text) and the SSIM pairs |
 | `results/claude_code.json`, `claude_code_haiku.json` | Claude Code with Claude 3.5 Sonnet and with Claude Haiku 4.5 (third and fourth blind batches): ratings, structural metrics, SSIM, judge drift against the main batch |
 | `results/human_eval.json` | human evaluation: two blinded raters on 19 repositories, Accuracy and Level of Detail per system averaged over both raters, agreement with the judge's ratings |
 | `results/tables/` | the result tables as CSV, with unrounded values |
