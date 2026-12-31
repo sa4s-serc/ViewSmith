@@ -20,6 +20,7 @@ in `structural_key/key.json`; in the run folders of ArchView on SLMs, the GPU se
 | `archview_deepseek` | ArchView with DeepSeek V2.5 (views released by ArchView) |
 | `base_k2`, `base_qwen9b`, `base_qwen4b`, `base_ling` | ArchView run with the same four SLMs (`baselines/archview_step0.py`) |
 | `claude_code` | Claude Code with Claude 3.5 Sonnet, the general-purpose agent of ArchView's study (views released with that study) |
+| `claude_code_haiku` | Claude Code with Claude Haiku 4.5: the same agent and prompt, run on the 100 repositories with only the model changed (baseline iii of the paper) |
 
 ## sample.csv, sample_design.json, specs/
 
